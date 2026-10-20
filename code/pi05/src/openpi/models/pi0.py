@@ -120,7 +120,9 @@ class Pi0(_model.BaseModel):
             self.fs_query = nnx.Param(
                 0.02 * jax.random.normal(rngs.params(), (num_queries, action_expert_config.width), jnp.float32)
             )
-            self.fs_out = nnx.Linear(action_expert_config.width, config.fs_dim, rngs=rngs)
+            if config.fs_head_hidden:
+                self.fs_hidden = nnx.Linear(action_expert_config.width, config.fs_head_hidden, rngs=rngs)
+            self.fs_out = nnx.Linear(config.fs_head_hidden or action_expert_config.width, config.fs_dim, rngs=rngs)
         # This attribute gets automatically set by model.train() and model.eval().
         self.deterministic = True
 
@@ -353,7 +355,10 @@ class Pi0(_model.BaseModel):
             adarms_cond=[None, adarms_cond],
         )
         num_queries = self.fs_query.value.shape[0]
-        predicted = self.fs_out(suffix_out[:, -num_queries:]).astype(jnp.float32)
+        hidden = suffix_out[:, -num_queries:]
+        if hasattr(self, "fs_hidden"):
+            hidden = nnx.gelu(self.fs_hidden(hidden))
+        predicted = self.fs_out(hidden).astype(jnp.float32)
         return predicted.reshape(batch, len(self.fs_offsets), self.fs_cameras, self.fs_dim)
 
     @override

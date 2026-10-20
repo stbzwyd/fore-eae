@@ -51,6 +51,8 @@ class Pi0Config(_model.BaseModelConfig):
     fs_real_action_dim: int = 14
     # False gives the action-agnostic future-prediction baseline: queries see a zero chunk instead of the actions.
     fs_action_conditioned: bool = True
+    # Hidden width of a GELU MLP between query outputs and the feature prediction (0: a single linear layer).
+    fs_head_hidden: int = 0
 
     def __post_init__(self):
         if self.max_token_len is None:
