@@ -99,6 +99,28 @@ class Pi0(_model.BaseModel):
             self.action_time_mlp_out = nnx.Linear(action_expert_config.width, action_expert_config.width, rngs=rngs)
         self.action_out_proj = nnx.Linear(action_expert_config.width, config.action_dim, rngs=rngs)
 
+        # EAE foresight head: read-only queries after the action chunk, one per (offset, camera).
+        self.fs_offsets = tuple(config.fs_offsets)
+        if self.fs_offsets:
+            if not config.pi05:
+                raise ValueError("EAE foresight queries are implemented for pi05 only.")
+            self.fs_cameras = config.fs_cameras
+            self.fs_dim = config.fs_dim
+            self.fs_reg_w = config.fs_reg_w
+            self.fs_nce_w = config.fs_nce_w
+            self.fs_nce_temp = config.fs_nce_temp
+            self.fs_negatives = tuple(config.fs_negatives)
+            self.fs_neg_min_change = config.fs_neg_min_change
+            self.fs_gripper_dims = tuple(config.fs_gripper_dims)
+            self.fs_real_action_dim = config.fs_real_action_dim
+            self.fs_action_conditioned = config.fs_action_conditioned
+            if not self.fs_action_conditioned and self.fs_nce_w:
+                raise ValueError("Action-agnostic foresight cannot use the action contrastive loss.")
+            num_queries = len(self.fs_offsets) * self.fs_cameras
+            self.fs_query = nnx.Param(
+                0.02 * jax.random.normal(rngs.params(), (num_queries, action_expert_config.width), jnp.float32)
+            )
+            self.fs_out = nnx.Linear(action_expert_config.width, config.fs_dim, rngs=rngs)
         # This attribute gets automatically set by model.train() and model.eval().
         self.deterministic = True
 
@@ -138,7 +160,12 @@ class Pi0(_model.BaseModel):
 
     @at.typecheck
     def embed_suffix(
-        self, obs: _model.Observation, noisy_actions: _model.Actions, timestep: at.Float[at.Array, " b"]
+        self,
+        obs: _model.Observation | None,
+        noisy_actions: _model.Actions,
+        timestep: at.Float[at.Array, " b"],
+        *,
+        fs_queries: bool = False,
     ) -> tuple[
         at.Float[at.Array, "b s emb"],
         at.Bool[at.Array, "b s"],
@@ -180,6 +207,14 @@ class Pi0(_model.BaseModel):
         input_mask.append(jnp.ones(action_expert_tokens.shape[:2], dtype=jnp.bool_))
         # image/language/state inputs do not attend to action tokens
         ar_mask += [True] + ([False] * (self.action_horizon - 1))
+        if fs_queries:
+            # foresight queries read prefix + actions; action tokens never attend to them
+            query_tokens = jnp.broadcast_to(
+                self.fs_query.value[None], (action_expert_tokens.shape[0], *self.fs_query.value.shape)
+            ).astype(action_expert_tokens.dtype)
+            tokens.append(query_tokens)
+            input_mask.append(jnp.ones(query_tokens.shape[:2], dtype=jnp.bool_))
+            ar_mask += [True] + ([False] * (query_tokens.shape[1] - 1))
         tokens = jnp.concatenate(tokens, axis=1)
         input_mask = jnp.concatenate(input_mask, axis=1)
         ar_mask = jnp.array(ar_mask)
@@ -189,6 +224,11 @@ class Pi0(_model.BaseModel):
     def compute_loss(
         self, rng: at.KeyArrayLike, observation: _model.Observation, actions: _model.Actions, *, train: bool = False
     ) -> at.Float[at.Array, "*b ah"]:
+        return self.compute_loss_and_metrics(rng, observation, actions, train=train)[0]
+
+    def compute_loss_and_metrics(
+        self, rng: at.KeyArrayLike, observation: _model.Observation, actions: _model.Actions, *, train: bool = False
+    ) -> tuple[at.Float[at.Array, "*b ah"], dict[str, at.Array]]:
         preprocess_rng, noise_rng, time_rng = jax.random.split(rng, 3)
         observation = _model.preprocess_observation(preprocess_rng, observation, train=train)
 
@@ -206,12 +246,115 @@ class Pi0(_model.BaseModel):
         ar_mask = jnp.concatenate([prefix_ar_mask, suffix_ar_mask], axis=0)
         attn_mask = make_attn_mask(input_mask, ar_mask)
         positions = jnp.cumsum(input_mask, axis=1) - 1
-        (prefix_out, suffix_out), _ = self.PaliGemma.llm(
+        (prefix_out, suffix_out), kv_cache = self.PaliGemma.llm(
             [prefix_tokens, suffix_tokens], mask=attn_mask, positions=positions, adarms_cond=[None, adarms_cond]
         )
         v_t = self.action_out_proj(suffix_out[:, -self.action_horizon :])
 
-        return jnp.mean(jnp.square(v_t - u_t), axis=-1)
+        fm_loss = jnp.mean(jnp.square(v_t - u_t), axis=-1)
+        if not self.fs_offsets or observation.fs_target is None:
+            return fm_loss, {"fm_loss": jnp.mean(fm_loss)}
+
+        # Prefix keys/values do not depend on the suffix (prefix tokens never attend to it), so the joint pass's
+        # cache prefix equals a prefix-only pass and carries gradients back into the VLM.
+        prefix_len = prefix_tokens.shape[1]
+        prefix_kv = jax.tree.map(lambda x: x[:, :, :prefix_len], kv_cache)
+        candidates = actions[None]  # (1+n, b, ah, ad)
+        negative_valid = None
+        if self.fs_negatives:
+            negatives, negative_valid = self._fs_negatives(jax.random.fold_in(rng, 7), actions)
+            candidates = jnp.concatenate([candidates, negatives], axis=0)
+        num_candidates = candidates.shape[0]
+        predicted = self._fs_predict(
+            jax.tree.map(lambda x: jnp.concatenate([x] * num_candidates, axis=1), prefix_kv),
+            jnp.concatenate([prefix_mask] * num_candidates, axis=0),
+            candidates.reshape(-1, *actions.shape[1:]),
+        ).reshape(num_candidates, *observation.fs_target.shape)
+
+        target = observation.fs_target.astype(jnp.float32)
+        valid = observation.fs_valid.astype(jnp.float32)  # (b, k)
+        valid_count = jnp.sum(valid, axis=-1)
+        error = jnp.mean(jnp.square(predicted - target[None]), axis=(-1, -2))  # (1+n, b, k)
+        error = jnp.sum(error * valid[None], axis=-1) / jnp.maximum(valid_count, 1.0)[None]  # (1+n, b)
+        has_target = valid_count > 0
+        reg_loss = jnp.where(has_target, error[0], 0.0)
+        metrics = {
+            "fm_loss": jnp.mean(fm_loss),
+            "fs_reg": jnp.sum(reg_loss) / jnp.maximum(jnp.sum(has_target), 1),
+        }
+        if num_candidates == 1:
+            return fm_loss + self.fs_reg_w * reg_loss[:, None], metrics
+
+        candidate_valid = jnp.concatenate([jnp.ones_like(negative_valid[:1]), negative_valid], axis=0)
+        logits = jnp.where(candidate_valid, -error / self.fs_nce_temp, -1e9)
+        use_nce = has_target & jnp.any(negative_valid, axis=0)
+        nce_loss = jnp.where(use_nce, -jax.nn.log_softmax(logits, axis=0)[0], 0.0)
+
+        aux = self.fs_reg_w * reg_loss + self.fs_nce_w * nce_loss
+        loss = fm_loss + aux[:, None]
+        negative_error = jnp.where(negative_valid, error[1:], jnp.inf)
+        nce_count = jnp.maximum(jnp.sum(use_nce), 1)
+        metrics.update(
+            fs_nce=jnp.sum(nce_loss) / nce_count,
+            # fraction of samples whose true chunk explains the observed change better than every valid negative
+            fs_acc=jnp.sum(use_nce & (error[0] < jnp.min(negative_error, axis=0))) / nce_count,
+            fs_neg_valid=jnp.mean(negative_valid),
+        )
+        return loss, metrics
+
+    def _fs_negatives(
+        self, rng: at.KeyArrayLike, actions: _model.Actions
+    ) -> tuple[at.Float[at.Array, "n b ah ad"], at.Bool[at.Array, "n b"]]:
+        """Structured counterfactual chunks that share the true chunk's starting point but end elsewhere."""
+        batch, horizon = actions.shape[:2]
+        steps = jnp.arange(horizon)
+        negatives = []
+        for kind in self.fs_negatives:
+            if kind == "freeze":
+                # hold the target reached at a random early step for the rest of the chunk
+                stop = jax.random.randint(rng, (batch, 1), 5, horizon // 2 + 1)
+                index = jnp.broadcast_to(jnp.minimum(steps[None], stop)[..., None], actions.shape)
+                negatives.append(jnp.take_along_axis(actions, index, axis=1))
+            elif kind == "stretch":
+                # same path executed at half speed
+                negatives.append(actions[:, steps // 2])
+            elif kind == "gripper_hold":
+                dims = jnp.zeros(actions.shape[-1], dtype=bool).at[jnp.array(self.fs_gripper_dims)].set(True)
+                negatives.append(jnp.where(dims, actions[:, :1], actions))
+            else:
+                raise ValueError(f"Unknown foresight negative: {kind}")
+        negatives = jnp.stack(negatives, axis=0)
+        real = self.fs_real_action_dim
+        change = jnp.mean(jnp.square(negatives[..., :real] - actions[None, ..., :real]), axis=(-1, -2))
+        return negatives, change > self.fs_neg_min_change
+
+    def _fs_predict(
+        self,
+        prefix_kv: _gemma.KVCache,
+        prefix_mask: at.Bool[at.Array, "b p"],
+        actions: _model.Actions,
+    ) -> at.Float[at.Array, "b k c d"]:
+        """Predict standardized feature change for clean (tau=0) action chunks given a cached prefix."""
+        batch = actions.shape[0]
+        if not self.fs_action_conditioned:
+            actions = jnp.zeros_like(actions)
+        suffix_tokens, suffix_mask, suffix_ar_mask, adarms_cond = self.embed_suffix(
+            None, actions, jnp.zeros((batch,), dtype=jnp.float32), fs_queries=True
+        )
+        suffix_attn_mask = make_attn_mask(suffix_mask, suffix_ar_mask)
+        prefix_attn_mask = einops.repeat(prefix_mask, "b p -> b s p", s=suffix_tokens.shape[1])
+        full_attn_mask = jnp.concatenate([prefix_attn_mask, suffix_attn_mask], axis=-1)
+        positions = jnp.sum(prefix_mask, axis=-1)[:, None] + jnp.cumsum(suffix_mask, axis=-1) - 1
+        (_, suffix_out), _ = self.PaliGemma.llm(
+            [None, suffix_tokens],
+            mask=full_attn_mask,
+            positions=positions,
+            kv_cache=prefix_kv,
+            adarms_cond=[None, adarms_cond],
+        )
+        num_queries = self.fs_query.value.shape[0]
+        predicted = self.fs_out(suffix_out[:, -num_queries:]).astype(jnp.float32)
+        return predicted.reshape(batch, len(self.fs_offsets), self.fs_cameras, self.fs_dim)
 
     @override
     def sample_actions(
@@ -277,3 +420,14 @@ class Pi0(_model.BaseModel):
 
         x_0, _ = jax.lax.while_loop(cond, step, (noise, 1.0))
         return x_0
+
+    def predict_effects(
+        self, observation: _model.Observation, actions: _model.Actions
+    ) -> at.Float[at.Array, "b k c d"]:
+        """Standardized foresight prediction for given (normalized, model-space) action chunks."""
+        observation = _model.preprocess_observation(None, observation, train=False)
+        prefix_tokens, prefix_mask, prefix_ar_mask = self.embed_prefix(observation)
+        prefix_attn_mask = make_attn_mask(prefix_mask, prefix_ar_mask)
+        positions = jnp.cumsum(prefix_mask, axis=1) - 1
+        _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
+        return self._fs_predict(kv_cache, prefix_mask, actions)

@@ -35,3 +35,4 @@
 | 版本 | 内容 |
 |---|---|
 | [v0](versions/v0.md) | fork RoboTwin policy/pi05 |
+| [v1](versions/v1.md) | EAE：动作条件 foresight query + 对比效果损失 |

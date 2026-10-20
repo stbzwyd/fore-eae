@@ -62,6 +62,46 @@ class TransformedDataset(Dataset[T_co]):
         return len(self._dataset)
 
 
+class ForesightTargetDataset(TransformedDataset[T_co]):
+    """Adds EAE foresight targets keyed by the raw LeRobot global frame `index` (dropped by the repack transform).
+
+    `features_dir` holds features.npy (frames, cameras, dim; frozen base SigLIP, mean-pooled), episode_end.npy (last
+    global frame of each frame's episode) and delta_stats.npz (per offset/camera/dim mean and std of the change).
+    """
+
+    def __init__(self, dataset: Dataset, transforms: Sequence[_transforms.DataTransformFn], offsets, features_dir: str):
+        super().__init__(dataset, transforms)
+        self._offsets = np.asarray(offsets, dtype=np.int64)
+        self._features_dir = features_dir
+        self._features = None
+
+    def _load(self):
+        # Opened lazily so every spawned worker maps the shared file itself.
+        self._features = np.load(os.path.join(self._features_dir, "features.npy"), mmap_mode="r")
+        self._episode_end = np.load(os.path.join(self._features_dir, "episode_end.npy"))
+        stats = np.load(os.path.join(self._features_dir, "delta_stats.npz"))
+        if not np.array_equal(stats["offsets"], self._offsets):
+            raise ValueError(f"Foresight stats offsets {stats['offsets']} != model offsets {self._offsets}")
+        self._mean = stats["mean"].astype(np.float32)
+        self._std = stats["std"].astype(np.float32)
+
+    def __getitem__(self, index: SupportsIndex) -> T_co:
+        if self._features is None:
+            self._load()
+        item = self._dataset[index]
+        frame = int(item["index"])
+        result = self._transform(item)
+        future = frame + self._offsets
+        end = self._episode_end[frame]
+        rows = self._features[np.concatenate([[frame], np.minimum(future, end)])].astype(np.float32)
+        result["fs_target"] = (rows[1:] - rows[:1] - self._mean) / self._std
+        result["fs_valid"] = (future <= end).astype(np.float32)
+        return result
+
+    def __len__(self) -> int:
+        return len(self._dataset)
+
+
 class IterableTransformedDataset(IterableDataset[T_co]):
     def __init__(
         self,
@@ -169,7 +209,13 @@ def create_rlds_dataset(
     )
 
 
-def transform_dataset(dataset: Dataset, data_config: _config.DataConfig, *, skip_norm_stats: bool = False) -> Dataset:
+def transform_dataset(
+    dataset: Dataset,
+    data_config: _config.DataConfig,
+    *,
+    skip_norm_stats: bool = False,
+    model_config: _model.BaseModelConfig | None = None,
+) -> Dataset:
     """Transform the dataset by applying the data transforms."""
     norm_stats = {}
     if data_config.repo_id != "fake" and not skip_norm_stats:
@@ -180,15 +226,19 @@ def transform_dataset(dataset: Dataset, data_config: _config.DataConfig, *, skip
             )
         norm_stats = data_config.norm_stats
 
-    return TransformedDataset(
-        dataset,
-        [
-            *data_config.repack_transforms.inputs,
-            *data_config.data_transforms.inputs,
-            _transforms.Normalize(norm_stats, use_quantiles=data_config.use_quantile_norm),
-            *data_config.model_transforms.inputs,
-        ],
-    )
+    transforms = [
+        *data_config.repack_transforms.inputs,
+        *data_config.data_transforms.inputs,
+        _transforms.Normalize(norm_stats, use_quantiles=data_config.use_quantile_norm),
+        *data_config.model_transforms.inputs,
+    ]
+    offsets = getattr(model_config, "fs_offsets", ())
+    if offsets and data_config.repo_id != "fake":
+        features_dir = os.environ.get("EAE_FEATURES_DIR")
+        if not features_dir:
+            raise ValueError("EAE foresight training requires EAE_FEATURES_DIR.")
+        return ForesightTargetDataset(dataset, transforms, offsets, features_dir)
+    return TransformedDataset(dataset, transforms)
 
 
 def transform_iterable_dataset(
@@ -300,7 +350,7 @@ def create_torch_data_loader(
         seed: The seed to use for shuffling the data.
     """
     dataset = create_torch_dataset(data_config, action_horizon, model_config)
-    dataset = transform_dataset(dataset, data_config, skip_norm_stats=skip_norm_stats)
+    dataset = transform_dataset(dataset, data_config, skip_norm_stats=skip_norm_stats, model_config=model_config)
 
     # Use TorchDataLoader for both frameworks
     # For PyTorch DDP, create DistributedSampler and divide batch size by world size

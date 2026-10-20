@@ -32,6 +32,26 @@ class Pi0Config(_model.BaseModelConfig):
     # This config option is not used directly by the model, but it is read by the ModelTransformFactory.
     discrete_state_input: bool = None  # type: ignore
 
+    # EAE (effect-aware action expert). Empty offsets disable it and leave the model identical to upstream.
+    # Read-only query tokens appended after the clean action chunk predict the standardized change of frozen
+    # base-SigLIP features k steps later, for every (offset, camera) pair.
+    fs_offsets: tuple[int, ...] = ()
+    fs_cameras: int = 3
+    fs_dim: int = 2048
+    fs_reg_w: float = 0.1
+    fs_nce_w: float = 0.1
+    fs_nce_temp: float = 0.1
+    # Perturbation types used as InfoNCE negatives; see Pi0._fs_negatives.
+    fs_negatives: tuple[str, ...] = ("freeze", "stretch", "gripper_hold")
+    # Negatives whose mean squared action change (normalized space) is below this are masked out.
+    fs_neg_min_change: float = 1e-3
+    # Gripper dimensions (absolute, not delta) in the 32-d padded action vector.
+    fs_gripper_dims: tuple[int, ...] = (6, 13)
+    # Real (unpadded) action dimensions used to measure perturbation size.
+    fs_real_action_dim: int = 14
+    # False gives the action-agnostic future-prediction baseline: queries see a zero chunk instead of the actions.
+    fs_action_conditioned: bool = True
+
     def __post_init__(self):
         if self.max_token_len is None:
             object.__setattr__(self, "max_token_len", 200 if self.pi05 else 48)
@@ -71,6 +91,16 @@ class Pi0Config(_model.BaseModelConfig):
                 state=jax.ShapeDtypeStruct([batch_size, self.action_dim], jnp.float32),
                 tokenized_prompt=jax.ShapeDtypeStruct([batch_size, self.max_token_len], jnp.int32),
                 tokenized_prompt_mask=jax.ShapeDtypeStruct([batch_size, self.max_token_len], bool),
+                **(
+                    {
+                        "fs_target": jax.ShapeDtypeStruct(
+                            [batch_size, len(self.fs_offsets), self.fs_cameras, self.fs_dim], jnp.float32
+                        ),
+                        "fs_valid": jax.ShapeDtypeStruct([batch_size, len(self.fs_offsets)], jnp.float32),
+                    }
+                    if self.fs_offsets
+                    else {}
+                ),
             )
         action_spec = jax.ShapeDtypeStruct([batch_size, self.action_horizon, self.action_dim], jnp.float32)
 
