@@ -1,0 +1,50 @@
+{
+  "T1_fm_loss_equal": {
+    "passed": true,
+    "max_diff": 0.0
+  },
+  "T1_metric_fm_equal": {
+    "passed": true,
+    "fm": 0.1970907300710678,
+    "aux_total": 0.24192796647548676,
+    "fs_reg": 1.0766215324401855,
+    "fs_nce": 1.3426578044891357,
+    "fs_acc": 0.0,
+    "fs_neg_valid": 1.0
+  },
+  "T1_sample_equal": {
+    "passed": true,
+    "max_diff": 0.0
+  },
+  "T2_joint_cache_matches_prefix_pass": {
+    "passed": true,
+    "manual": 1.076225757598877,
+    "training": 1.0766215324401855
+  },
+  "T2_queries_do_not_touch_actions": {
+    "passed": true,
+    "act_diff": 0.0,
+    "pred_change": 0.8138155937194824
+  },
+  "T2_prediction_depends_on_actions": {
+    "passed": true,
+    "change": 0.19031348824501038
+  },
+  "T2_agnostic_ignores_actions": {
+    "passed": true,
+    "diff": 0.0
+  },
+  "T3_aux_gradients_reach_all": {
+    "passed": true,
+    "fs_query": 0.4083174467086792,
+    "fs_out": 0.2228795289993286,
+    "action_expert": 2.9941389560699463,
+    "vlm_backbone": 0.8285231590270996,
+    "siglip": 0.14542928338050842,
+    "action_in_proj": 0.04743531718850136
+  },
+  "T3_aux_no_grad_to_action_out_proj": {
+    "passed": true,
+    "norm": 0.0
+  }
+}

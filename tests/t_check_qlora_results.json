@@ -1,0 +1,60 @@
+{
+  "Q1_fm_loss_equal": {
+    "passed": true,
+    "max_diff": 0.0
+  },
+  "Q1_metric_fm_equal": {
+    "passed": true,
+    "ck_nce": 1.5430409908294678,
+    "ck_acc": 0.5,
+    "ck_other_acc": 1.0,
+    "ck_progress_mae": 0.3485190272331238,
+    "ck_done_acc": 1.0,
+    "ck_step_frac": 0.5,
+    "ck_cf_acc": 0.0
+  },
+  "Q1_sample_equal": {
+    "passed": true,
+    "max_diff": 0.0
+  },
+  "Q2_chunk_tokens_untouched": {
+    "passed": true,
+    "max_diff": 0.0
+  },
+  "Q2_query_tokens_changed": {
+    "passed": true,
+    "change": 0.35778331756591797
+  },
+  "Q2_zero_lora_equals_no_lora": {
+    "passed": true,
+    "max_diff": 0.0
+  },
+  "Q3_depends_on_lora": {
+    "passed": true,
+    "change": 0.19557741284370422
+  },
+  "Q3_batched_equals_single": {
+    "passed": true,
+    "max_diff": 0.014459416270256042
+  },
+  "Q3_shared_prefix_sampling_matches": {
+    "passed": true,
+    "max_diff": 0.006142020225524902
+  },
+  "Q3_shared_prefix_check_matches": {
+    "passed": true,
+    "max_diff": 0.0
+  },
+  "Q4_grads_reach_lora_and_heads": {
+    "passed": true,
+    "ck_query": 0.18693740665912628,
+    "ck_out": 0.851506769657135,
+    "lora_attn": 0.44889864325523376,
+    "lora_mlp": 0.28451257944107056,
+    "lora_tensors": 10.0
+  },
+  "Q4_no_grad_to_action_out_proj": {
+    "passed": true,
+    "norm": 0.0
+  }
+}

@@ -52,15 +52,19 @@ class Einsum(nn.Module):
             self.w_b = self.param("lora_b", config.init_fn, shape_b)
 
     @nn.compact
-    def __call__(self, eqn: str, x):
+    def __call__(self, eqn: str, x, lora_mask=None):
+        """lora_mask: None applies LoRA to every token, False to none, a (batch, tokens) array only where it is 1."""
         dtype = x.dtype  # original dtype, could be half-precision
         result = jnp.einsum(eqn, x, self.w.astype(dtype))
 
-        if config := self.lora_config:
+        if (config := self.lora_config) and lora_mask is not False:
             eqn_a, eqn_b = self._make_lora_eqns(eqn)
             lora = jnp.einsum(eqn_a, x, self.w_a.astype(dtype))
             lora = jnp.einsum(eqn_b, lora, self.w_b.astype(dtype))
-            result = result + lora * config.scaling_value
+            lora = lora * config.scaling_value
+            if lora_mask is not None:
+                lora = lora * _token_mask(lora_mask, eqn.split("->")[1], dtype)
+            result = result + lora
 
         return result
 
@@ -121,28 +125,45 @@ class FeedForward(nn.Module):
             )
 
     @nn.compact
-    def __call__(self, x):
+    def __call__(self, x, lora_mask=None):
+        """lora_mask as in Einsum.__call__."""
         dtype = x.dtype  # original dtype, could be half-precision
+        use = lora_mask is not False
         ff_gate = self._dot(
             x,
             self.w_gating[0],
-            None if self.w_gating_lora is None else (self.w_gating_lora[0][0], self.w_gating_lora[1][0]),
+            None if self.w_gating_lora is None or not use else (self.w_gating_lora[0][0], self.w_gating_lora[1][0]),
+            lora_mask,
         )
         gate_value = nn.gelu(ff_gate)
 
         ff1 = self._dot(
             x,
             self.w_gating[1],
-            None if self.w_gating_lora is None else (self.w_gating_lora[0][1], self.w_gating_lora[1][1]),
+            None if self.w_gating_lora is None or not use else (self.w_gating_lora[0][1], self.w_gating_lora[1][1]),
+            lora_mask,
         )
         activations = gate_value * ff1
 
-        outputs = self._dot(activations, self.w_linear, self.w_linear_lora)
+        outputs = self._dot(activations, self.w_linear, self.w_linear_lora if use else None, lora_mask)
         assert outputs.dtype == dtype
         return outputs
 
-    def _dot(self, x: at.Array, w: at.Array, lora_weights: tuple[at.Array, at.Array] | None) -> at.Array:
+    def _dot(
+        self, x: at.Array, w: at.Array, lora_weights: tuple[at.Array, at.Array] | None, lora_mask=None
+    ) -> at.Array:
         base = jnp.dot(x, w.astype(x.dtype))
         if lora_weights is None:
             return base
-        return base + jnp.dot(jnp.dot(x, lora_weights[0].astype(x.dtype)), lora_weights[1].astype(x.dtype))
+        lora = jnp.dot(jnp.dot(x, lora_weights[0].astype(x.dtype)), lora_weights[1].astype(x.dtype))
+        if lora_mask is not None:
+            lora = lora * lora_mask.astype(x.dtype)[..., None]
+        return base + lora
+
+
+def _token_mask(mask: at.Array, out: str, dtype) -> at.Array:
+    """(batch, tokens) mask broadcast to an einsum output with axes `out` (batch "B", tokens "T" or "S")."""
+    shape = [1] * len(out)
+    shape[out.index("B")] = mask.shape[0]
+    shape[out.index("T" if "T" in out else "S")] = mask.shape[1]
+    return mask.astype(dtype).reshape(shape)

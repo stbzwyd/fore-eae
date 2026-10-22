@@ -1,0 +1,40 @@
+{
+  "W": {
+    "passed": true,
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/checkQ_5k/5000",
+    "shared": 51,
+    "only_ck": [
+      "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_a",
+      "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_b",
+      "PaliGemma/llm/layers/attn/kv_einsum_1/lora_a",
+      "PaliGemma/llm/layers/attn/kv_einsum_1/lora_b",
+      "PaliGemma/llm/layers/attn/q_einsum_1/lora_a",
+      "PaliGemma/llm/layers/attn/q_einsum_1/lora_b",
+      "PaliGemma/llm/layers/mlp_1/gating_einsum_lora_a",
+      "PaliGemma/llm/layers/mlp_1/gating_einsum_lora_b",
+      "PaliGemma/llm/layers/mlp_1/linear_lora_a",
+      "PaliGemma/llm/layers/mlp_1/linear_lora_b",
+      "ck_out/bias",
+      "ck_out/kernel",
+      "ck_query"
+    ],
+    "changed": 0,
+    "worst": []
+  },
+  "P1": {
+    "passed": true,
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/checkQ_5k/5000",
+    "max_abs": 0.0
+  },
+  "P2": {
+    "passed": true,
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/checkQ_5k/5000",
+    "max_abs": 0.004850880411874536
+  },
+  "P3": {
+    "passed": true,
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/checkQ_5k/5000",
+    "max_abs": 0.007483646381974296,
+    "spread_between_candidates": 1.8595146104654892
+  }
+}

@@ -32,8 +32,9 @@
 - **E1 任务成功率**：`eae_launch.py --arm fixed --execute 25`，dev8 × 20 回合，使用任务级指令。B0 为 103/160。
 
 ## 版本
-| 版本 | 内容 |
 |---|---|
+ 内容 |
 | [v0](versions/v0.md) | fork RoboTwin policy/pi05 |
 | [v1](versions/v1.md) | EAE：动作条件 foresight query + 对比效果损失 |
 | [v2](versions/v2.md) | 可选的 GELU MLP foresight 头 |
+| [v3](versions/v3.md) | 步骤检查 token（check）+ 只作用于 check token 的 LoRA（check_qlora）+ 完整评测栈 |

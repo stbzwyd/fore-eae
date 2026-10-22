@@ -1,0 +1,60 @@
+{
+ "task": "beat_block_hammer",
+ "episode": 0,
+ "steps": 3,
+ "expert_build_s": 188.5735936369747,
+ "rows": [
+  {
+   "stop_at": 1,
+   "qpos_diff": 0.0,
+   "success": [
+    null,
+    null
+   ],
+   "planner": [
+    "CuroboPlanner",
+    "ReplayPlanner"
+   ],
+   "build_s": [
+    60.6,
+    0.4
+   ],
+   "passed": true
+  },
+  {
+   "stop_at": 2,
+   "qpos_diff": 0.0,
+   "success": [
+    null,
+    null
+   ],
+   "planner": [
+    "CuroboPlanner",
+    "ReplayPlanner"
+   ],
+   "build_s": [
+    90.5,
+    0.4
+   ],
+   "passed": true
+  },
+  {
+   "stop_at": null,
+   "qpos_diff": 0.0,
+   "success": [
+    true,
+    true
+   ],
+   "planner": [
+    "CuroboPlanner",
+    "ReplayPlanner"
+   ],
+   "build_s": [
+    146.5,
+    0.4
+   ],
+   "passed": true
+  }
+ ],
+ "passed": true
+}

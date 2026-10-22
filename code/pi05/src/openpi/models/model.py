@@ -110,6 +110,13 @@ class Observation(Generic[ArrayT]):
     fs_target: at.Float[ArrayT, "*b k c d"] | None = None
     fs_valid: at.Float[ArrayT, "*b k"] | None = None
 
+    # Step check labels (training only): counterfactual-instruction prompt, the action chunk of another step of the
+    # same demo, and [step-caption prompt, progress, step ends within chunk, counterfactual valid, other chunk valid].
+    ck_cf_tokenized_prompt: at.Int[ArrayT, "*b l"] | None = None
+    ck_cf_tokenized_prompt_mask: at.Bool[ArrayT, "*b l"] | None = None
+    ck_other_actions: at.Float[ArrayT, "*b ah ad"] | None = None
+    ck_labels: at.Float[ArrayT, "*b 5"] | None = None
+
     @classmethod
     def from_dict(cls, data: at.PyTree[ArrayT]) -> "Observation[ArrayT]":
         """This method defines the mapping between unstructured data (i.e., nested dict) to the structured Observation format."""
@@ -132,6 +139,10 @@ class Observation(Generic[ArrayT]):
             token_loss_mask=data.get("token_loss_mask"),
             fs_target=data.get("fs_target"),
             fs_valid=data.get("fs_valid"),
+            ck_cf_tokenized_prompt=data.get("ck_cf_tokenized_prompt"),
+            ck_cf_tokenized_prompt_mask=data.get("ck_cf_tokenized_prompt_mask"),
+            ck_other_actions=data.get("ck_other_actions"),
+            ck_labels=data.get("ck_labels"),
         )
 
     def to_dict(self) -> at.PyTree[ArrayT]:
@@ -213,6 +224,10 @@ def preprocess_observation(
         token_loss_mask=observation.token_loss_mask,
         fs_target=observation.fs_target,
         fs_valid=observation.fs_valid,
+        ck_cf_tokenized_prompt=observation.ck_cf_tokenized_prompt,
+        ck_cf_tokenized_prompt_mask=observation.ck_cf_tokenized_prompt_mask,
+        ck_other_actions=observation.ck_other_actions,
+        ck_labels=observation.ck_labels,
     )
 
 

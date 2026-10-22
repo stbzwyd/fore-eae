@@ -1,3 +1,4 @@
+import dataclasses
 import logging
 
 import einops
@@ -10,6 +11,7 @@ from typing_extensions import override
 from openpi.models import model as _model
 from openpi.models import pi0_config
 import openpi.models.gemma as _gemma
+import openpi.models.lora as _lora
 import openpi.models.siglip as _siglip
 from openpi.shared import array_typing as at
 
@@ -69,6 +71,13 @@ class Pi0(_model.BaseModel):
         self.pi05 = config.pi05
         paligemma_config = _gemma.get_config(config.paligemma_variant)
         action_expert_config = _gemma.get_config(config.action_expert_variant)
+        if config.ck_lora_rank:
+            if not config.ck_queries or action_expert_config.lora_configs:
+                raise ValueError("ck_lora_rank needs check tokens and an action expert without LoRA.")
+            ck_lora = _lora.LoRAConfig(rank=config.ck_lora_rank, alpha=float(config.ck_lora_rank))
+            action_expert_config = dataclasses.replace(
+                action_expert_config, lora_configs={"attn": ck_lora, "ffn": ck_lora}, lora_token_masked=True
+            )
         # TODO: rewrite gemma in NNX. For now, use bridge.
         llm = nnx_bridge.ToNNX(
             _gemma.Module(
@@ -123,6 +132,25 @@ class Pi0(_model.BaseModel):
             if config.fs_head_hidden:
                 self.fs_hidden = nnx.Linear(action_expert_config.width, config.fs_head_hidden, rngs=rngs)
             self.fs_out = nnx.Linear(config.fs_head_hidden or action_expert_config.width, config.fs_dim, rngs=rngs)
+        # Step check tokens: read-only queries after the clean action chunk -> [instruction score, progress, done].
+        self.ck_queries = config.ck_queries
+        if self.ck_queries:
+            if not config.pi05:
+                raise ValueError("Step check tokens are implemented for pi05 only.")
+            self.ck_nce_w = config.ck_nce_w
+            self.ck_progress_w = config.ck_progress_w
+            self.ck_done_w = config.ck_done_w
+            self.ck_negatives = tuple(config.ck_negatives)
+            self.ck_counterfactual_prompt = config.ck_counterfactual_prompt
+            # chunk perturbations share the foresight settings (Pi0._fs_negatives)
+            self.fs_neg_min_change = config.fs_neg_min_change
+            self.fs_gripper_dims = tuple(config.fs_gripper_dims)
+            self.fs_real_action_dim = config.fs_real_action_dim
+            self.ck_query = nnx.Param(
+                0.02 * jax.random.normal(rngs.params(), (config.ck_queries, action_expert_config.width), jnp.float32)
+            )
+            self.ck_out = nnx.Linear(action_expert_config.width, 3, rngs=rngs)
+        self.ck_lora = bool(config.ck_lora_rank)
         # This attribute gets automatically set by model.train() and model.eval().
         self.deterministic = True
 
@@ -168,6 +196,7 @@ class Pi0(_model.BaseModel):
         timestep: at.Float[at.Array, " b"],
         *,
         fs_queries: bool = False,
+        ck_queries: bool = False,
     ) -> tuple[
         at.Float[at.Array, "b s emb"],
         at.Bool[at.Array, "b s"],
@@ -209,11 +238,12 @@ class Pi0(_model.BaseModel):
         input_mask.append(jnp.ones(action_expert_tokens.shape[:2], dtype=jnp.bool_))
         # image/language/state inputs do not attend to action tokens
         ar_mask += [True] + ([False] * (self.action_horizon - 1))
-        if fs_queries:
-            # foresight queries read prefix + actions; action tokens never attend to them
-            query_tokens = jnp.broadcast_to(
-                self.fs_query.value[None], (action_expert_tokens.shape[0], *self.fs_query.value.shape)
-            ).astype(action_expert_tokens.dtype)
+        if fs_queries or ck_queries:
+            # foresight / check queries read prefix + actions; action tokens never attend to them
+            query = self.fs_query.value if fs_queries else self.ck_query.value
+            query_tokens = jnp.broadcast_to(query[None], (action_expert_tokens.shape[0], *query.shape)).astype(
+                action_expert_tokens.dtype
+            )
             tokens.append(query_tokens)
             input_mask.append(jnp.ones(query_tokens.shape[:2], dtype=jnp.bool_))
             ar_mask += [True] + ([False] * (query_tokens.shape[1] - 1))
@@ -254,13 +284,29 @@ class Pi0(_model.BaseModel):
         v_t = self.action_out_proj(suffix_out[:, -self.action_horizon :])
 
         fm_loss = jnp.mean(jnp.square(v_t - u_t), axis=-1)
-        if not self.fs_offsets or observation.fs_target is None:
-            return fm_loss, {"fm_loss": jnp.mean(fm_loss)}
+        metrics = {"fm_loss": jnp.mean(fm_loss)}
+        use_fs = bool(self.fs_offsets) and observation.fs_target is not None
+        use_ck = bool(self.ck_queries) and observation.ck_labels is not None
+        if not use_fs and not use_ck:
+            return fm_loss, metrics
 
         # Prefix keys/values do not depend on the suffix (prefix tokens never attend to it), so the joint pass's
         # cache prefix equals a prefix-only pass and carries gradients back into the VLM.
         prefix_len = prefix_tokens.shape[1]
         prefix_kv = jax.tree.map(lambda x: x[:, :, :prefix_len], kv_cache)
+        aux = jnp.zeros(batch_shape, jnp.float32)
+        if use_fs:
+            fs_aux, fs_metrics = self._fs_loss(rng, observation, actions, prefix_kv, prefix_mask)
+            aux, metrics = aux + fs_aux, metrics | fs_metrics
+        if use_ck:
+            ck_aux, ck_metrics = self._ck_loss(
+                rng, observation, actions, prefix_kv, prefix_tokens, prefix_mask, prefix_ar_mask
+            )
+            aux, metrics = aux + ck_aux, metrics | ck_metrics
+        return fm_loss + aux[:, None], metrics
+
+    def _fs_loss(self, rng, observation, actions, prefix_kv, prefix_mask):
+        """Foresight regression + effect InfoNCE per sample, and metrics."""
         candidates = actions[None]  # (1+n, b, ah, ad)
         negative_valid = None
         if self.fs_negatives:
@@ -280,12 +326,9 @@ class Pi0(_model.BaseModel):
         error = jnp.sum(error * valid[None], axis=-1) / jnp.maximum(valid_count, 1.0)[None]  # (1+n, b)
         has_target = valid_count > 0
         reg_loss = jnp.where(has_target, error[0], 0.0)
-        metrics = {
-            "fm_loss": jnp.mean(fm_loss),
-            "fs_reg": jnp.sum(reg_loss) / jnp.maximum(jnp.sum(has_target), 1),
-        }
+        metrics = {"fs_reg": jnp.sum(reg_loss) / jnp.maximum(jnp.sum(has_target), 1)}
         if num_candidates == 1:
-            return fm_loss + self.fs_reg_w * reg_loss[:, None], metrics
+            return self.fs_reg_w * reg_loss, metrics
 
         candidate_valid = jnp.concatenate([jnp.ones_like(negative_valid[:1]), negative_valid], axis=0)
         logits = jnp.where(candidate_valid, -error / self.fs_nce_temp, -1e9)
@@ -293,7 +336,6 @@ class Pi0(_model.BaseModel):
         nce_loss = jnp.where(use_nce, -jax.nn.log_softmax(logits, axis=0)[0], 0.0)
 
         aux = self.fs_reg_w * reg_loss + self.fs_nce_w * nce_loss
-        loss = fm_loss + aux[:, None]
         negative_error = jnp.where(negative_valid, error[1:], jnp.inf)
         nce_count = jnp.maximum(jnp.sum(use_nce), 1)
         metrics.update(
@@ -302,16 +344,79 @@ class Pi0(_model.BaseModel):
             fs_acc=jnp.sum(use_nce & (error[0] < jnp.min(negative_error, axis=0))) / nce_count,
             fs_neg_valid=jnp.mean(negative_valid),
         )
-        return loss, metrics
+        return aux, metrics
+
+    def _ck_loss(self, rng, observation, actions, prefix_kv, prefix_tokens, prefix_mask, prefix_ar_mask):
+        """Step check losses per sample, and metrics.
+
+        Instruction score: InfoNCE of the true (prompt, chunk) pair against perturbed chunks, the chunk of another
+        step of the same demo, and the true chunk under a counterfactual instruction (second prefix pass reusing the
+        image embeddings). Progress (sigmoid regression) and step-ends-within-chunk (logistic) only for samples whose
+        prompt is a step caption.
+        """
+        step, progress, done, cf_valid, other_valid = jnp.moveaxis(observation.ck_labels.astype(jnp.float32), -1, 0)
+        candidates, valid = [actions[None]], [jnp.ones((1, actions.shape[0]), dtype=bool)]
+        if self.ck_negatives:
+            negatives, negative_valid = self._fs_negatives(jax.random.fold_in(rng, 11), actions, self.ck_negatives)
+            candidates.append(negatives)
+            valid.append(negative_valid)
+        candidates.append(observation.ck_other_actions[None].astype(actions.dtype))
+        valid.append((other_valid > 0)[None])
+        candidates = jnp.concatenate(candidates, axis=0)  # (n, b, ah, ad)
+        num_candidates = candidates.shape[0]
+        out = self._ck_predict(
+            jax.tree.map(lambda x: jnp.concatenate([x] * num_candidates, axis=1), prefix_kv),
+            jnp.concatenate([prefix_mask] * num_candidates, axis=0),
+            candidates.reshape(-1, *actions.shape[1:]),
+        ).reshape(num_candidates, actions.shape[0], 3)
+        scores = out[..., 0]
+        if self.ck_counterfactual_prompt and observation.ck_cf_tokenized_prompt is not None:
+            language = observation.tokenized_prompt.shape[1]  # the prompt is the last part of the prefix
+            cf_tokens = jnp.concatenate(
+                [prefix_tokens[:, :-language], self.PaliGemma.llm(observation.ck_cf_tokenized_prompt, method="embed")],
+                axis=1,
+            )
+            cf_mask = jnp.concatenate([prefix_mask[:, :-language], observation.ck_cf_tokenized_prompt_mask], axis=1)
+            _, cf_kv = self.PaliGemma.llm(
+                [cf_tokens, None], mask=make_attn_mask(cf_mask, prefix_ar_mask), positions=jnp.cumsum(cf_mask, axis=1) - 1
+            )
+            cf_scores = self._ck_predict(cf_kv, cf_mask, actions)[..., 0]
+            scores = jnp.concatenate([scores, cf_scores[None]], axis=0)
+            valid.append((cf_valid > 0)[None])
+        valid = jnp.concatenate(valid, axis=0)
+        logits = jnp.where(valid, scores, -1e9)
+        use_nce = jnp.any(valid[1:], axis=0)
+        nce_loss = jnp.where(use_nce, -jax.nn.log_softmax(logits, axis=0)[0], 0.0)
+        progress_loss = step * jnp.square(jax.nn.sigmoid(out[0, :, 1]) - progress)
+        done_loss = -step * (done * jax.nn.log_sigmoid(out[0, :, 2]) + (1 - done) * jax.nn.log_sigmoid(-out[0, :, 2]))
+        aux = self.ck_nce_w * nce_loss + self.ck_progress_w * progress_loss + self.ck_done_w * done_loss
+
+        def rate(hit, mask):
+            return jnp.sum(hit & mask) / jnp.maximum(jnp.sum(mask), 1)
+
+        nce_count = jnp.maximum(jnp.sum(use_nce), 1)
+        step_count = jnp.maximum(jnp.sum(step), 1)
+        metrics = {
+            "ck_nce": jnp.sum(nce_loss) / nce_count,
+            # true pair outscores every valid alternative
+            "ck_acc": rate(jnp.all(jnp.where(valid[1:], scores[0] > scores[1:], True), axis=0), use_nce),
+            "ck_other_acc": rate(scores[0] > scores[num_candidates - 1], other_valid > 0),
+            "ck_progress_mae": jnp.sum(step * jnp.abs(jax.nn.sigmoid(out[0, :, 1]) - progress)) / step_count,
+            "ck_done_acc": rate((out[0, :, 2] > 0) == (done > 0.5), step > 0),
+            "ck_step_frac": jnp.mean(step),
+        }
+        if scores.shape[0] > num_candidates:
+            metrics["ck_cf_acc"] = rate(scores[0] > scores[-1], cf_valid > 0)
+        return aux, metrics
 
     def _fs_negatives(
-        self, rng: at.KeyArrayLike, actions: _model.Actions
+        self, rng: at.KeyArrayLike, actions: _model.Actions, kinds: tuple[str, ...] | None = None
     ) -> tuple[at.Float[at.Array, "n b ah ad"], at.Bool[at.Array, "n b"]]:
         """Structured counterfactual chunks that share the true chunk's starting point but end elsewhere."""
         batch, horizon = actions.shape[:2]
         steps = jnp.arange(horizon)
         negatives = []
-        for kind in self.fs_negatives:
+        for kind in self.fs_negatives if kinds is None else kinds:
             if kind == "freeze":
                 # hold the target reached at a random early step for the rest of the chunk
                 stop = jax.random.randint(rng, (batch, 1), 5, horizon // 2 + 1)
@@ -340,26 +445,45 @@ class Pi0(_model.BaseModel):
         batch = actions.shape[0]
         if not self.fs_action_conditioned:
             actions = jnp.zeros_like(actions)
+        hidden = self._query_outputs(prefix_kv, prefix_mask, actions, fs_queries=True)
+        if hasattr(self, "fs_hidden"):
+            hidden = nnx.gelu(self.fs_hidden(hidden))
+        predicted = self.fs_out(hidden).astype(jnp.float32)
+        return predicted.reshape(batch, len(self.fs_offsets), self.fs_cameras, self.fs_dim)
+
+    def _ck_predict(
+        self,
+        prefix_kv: _gemma.KVCache,
+        prefix_mask: at.Bool[at.Array, "b p"],
+        actions: _model.Actions,
+    ) -> at.Float[at.Array, "b 3"]:
+        """[instruction score, progress logit, done logit] of clean (tau=0) chunks given a cached prefix."""
+        hidden = self._query_outputs(prefix_kv, prefix_mask, actions, ck_queries=True)
+        return self.ck_out(jnp.mean(hidden, axis=1)).astype(jnp.float32)
+
+    def _query_outputs(self, prefix_kv, prefix_mask, actions, *, fs_queries=False, ck_queries=False):
+        """Action-expert outputs of the read-only query tokens appended after a clean chunk."""
+        batch = actions.shape[0]
         suffix_tokens, suffix_mask, suffix_ar_mask, adarms_cond = self.embed_suffix(
-            None, actions, jnp.zeros((batch,), dtype=jnp.float32), fs_queries=True
+            None, actions, jnp.zeros((batch,), dtype=jnp.float32), fs_queries=fs_queries, ck_queries=ck_queries
         )
         suffix_attn_mask = make_attn_mask(suffix_mask, suffix_ar_mask)
         prefix_attn_mask = einops.repeat(prefix_mask, "b p -> b s p", s=suffix_tokens.shape[1])
         full_attn_mask = jnp.concatenate([prefix_attn_mask, suffix_attn_mask], axis=-1)
         positions = jnp.sum(prefix_mask, axis=-1)[:, None] + jnp.cumsum(suffix_mask, axis=-1) - 1
+        num_queries = (self.fs_query if fs_queries else self.ck_query).value.shape[0]
+        lora_mask = None
+        if ck_queries and self.ck_lora:  # the check-only LoRA acts on the query tokens, not the chunk's
+            lora_mask = [None, jnp.zeros(suffix_mask.shape, jnp.float32).at[:, -num_queries:].set(1.0)]
         (_, suffix_out), _ = self.PaliGemma.llm(
             [None, suffix_tokens],
             mask=full_attn_mask,
             positions=positions,
             kv_cache=prefix_kv,
             adarms_cond=[None, adarms_cond],
+            lora_mask=lora_mask,
         )
-        num_queries = self.fs_query.value.shape[0]
-        hidden = suffix_out[:, -num_queries:]
-        if hasattr(self, "fs_hidden"):
-            hidden = nnx.gelu(self.fs_hidden(hidden))
-        predicted = self.fs_out(hidden).astype(jnp.float32)
-        return predicted.reshape(batch, len(self.fs_offsets), self.fs_cameras, self.fs_dim)
+        return suffix_out[:, -num_queries:]
 
     @override
     def sample_actions(
@@ -373,7 +497,6 @@ class Pi0(_model.BaseModel):
         observation = _model.preprocess_observation(None, observation, train=False)
         # note that we use the convention more common in diffusion literature, where t=1 is noise and t=0 is the target
         # distribution. yes, this is the opposite of the pi0 paper, and I'm sorry.
-        dt = -1.0 / num_steps
         batch_size = observation.state.shape[0]
         if noise is None:
             noise = jax.random.normal(rng, (batch_size, self.action_horizon, self.action_dim))
@@ -383,6 +506,12 @@ class Pi0(_model.BaseModel):
         prefix_attn_mask = make_attn_mask(prefix_mask, prefix_ar_mask)
         positions = jnp.cumsum(prefix_mask, axis=1) - 1
         _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
+        return self._denoise(observation, prefix_mask, kv_cache, noise, num_steps)
+
+    def _denoise(self, observation, prefix_mask, kv_cache, noise, num_steps):
+        """Euler integration of the flow from noise (t=1) to actions (t=0) given a cached prefix."""
+        dt = -1.0 / num_steps
+        batch_size = noise.shape[0]
 
         def step(carry):
             x_t, time = carry
@@ -401,7 +530,7 @@ class Pi0(_model.BaseModel):
             assert full_attn_mask.shape == (
                 batch_size,
                 suffix_tokens.shape[1],
-                prefix_tokens.shape[1] + suffix_tokens.shape[1],
+                prefix_mask.shape[1] + suffix_tokens.shape[1],
             )
             # `positions` is shape (b, suffix_len) indicating the positions of the suffix tokens
             positions = jnp.sum(prefix_mask, axis=-1)[:, None] + jnp.cumsum(suffix_mask, axis=-1) - 1
@@ -436,3 +565,43 @@ class Pi0(_model.BaseModel):
         positions = jnp.cumsum(prefix_mask, axis=1) - 1
         _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
         return self._fs_predict(kv_cache, prefix_mask, actions)
+
+    def check_chunks(
+        self, observation: _model.Observation, actions: at.Float[at.Array, "b n ah ad"]
+    ) -> at.Float[at.Array, "b n 3"]:
+        """Step check outputs [instruction score, progress logit, done logit] of n candidate chunks per observation,
+        all sharing one prefix pass."""
+        observation = _model.preprocess_observation(None, observation, train=False)
+        prefix_tokens, prefix_mask, prefix_ar_mask = self.embed_prefix(observation)
+        prefix_attn_mask = make_attn_mask(prefix_mask, prefix_ar_mask)
+        positions = jnp.cumsum(prefix_mask, axis=1) - 1
+        _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
+        n = actions.shape[1]
+        out = self._ck_predict(
+            jax.tree.map(lambda x: jnp.repeat(x, n, axis=1), kv_cache),
+            jnp.repeat(prefix_mask, n, axis=0),
+            actions.reshape(-1, *actions.shape[2:]),
+        )
+        return out.reshape(actions.shape[0], n, 3)
+
+    def sample_and_check(
+        self,
+        observation: _model.Observation,
+        noise: at.Float[at.Array, "b n ah ad"],
+        *,
+        num_steps: int | at.Int[at.Array, ""] = 10,
+    ) -> tuple[at.Float[at.Array, "b n ah ad"], at.Float[at.Array, "b n 3"]]:
+        """Best-of-n support: n chunks per observation from one shared prefix pass, and their step check outputs."""
+        observation = _model.preprocess_observation(None, observation, train=False)
+        prefix_tokens, prefix_mask, prefix_ar_mask = self.embed_prefix(observation)
+        prefix_attn_mask = make_attn_mask(prefix_mask, prefix_ar_mask)
+        positions = jnp.cumsum(prefix_mask, axis=1) - 1
+        _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
+        b, n = noise.shape[:2]
+        kv_cache = jax.tree.map(lambda x: jnp.repeat(x, n, axis=1), kv_cache)
+        prefix_mask = jnp.repeat(prefix_mask, n, axis=0)
+        actions = self._denoise(None, prefix_mask, kv_cache, noise.reshape(b * n, *noise.shape[2:]), num_steps)
+        if not self.ck_queries:  # candidates only (selection baselines on a model without check tokens)
+            return actions.reshape(noise.shape), jnp.zeros((b, n, 3), jnp.float32)
+        out = self._ck_predict(kv_cache, prefix_mask, actions)
+        return actions.reshape(noise.shape), out.reshape(b, n, 3)

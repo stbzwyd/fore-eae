@@ -1,0 +1,67 @@
+{
+  "W": {
+    "passed": false,
+    "shared": 51,
+    "only_ck": [
+      "ck_out/bias",
+      "ck_out/kernel",
+      "ck_query"
+    ],
+    "changed": 51,
+    "worst": [
+      [
+        "PaliGemma/img/pos_embedding",
+        0.5948486328125
+      ],
+      [
+        "PaliGemma/img/Transformer/encoderblock/LayerNorm_1/bias",
+        0.23067474365234375
+      ],
+      [
+        "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_1/bias",
+        0.09366798400878906
+      ],
+      [
+        "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_0/kernel",
+        0.09233716130256653
+      ],
+      [
+        "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_1/kernel",
+        0.08758455514907837
+      ],
+      [
+        "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_0/bias",
+        0.0688433051109314
+      ],
+      [
+        "PaliGemma/img/Transformer/encoderblock/LayerNorm_1/scale",
+        0.060649871826171875
+      ],
+      [
+        "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/query/bias",
+        0.030546188354492188
+      ],
+      [
+        "PaliGemma/llm/layers/pre_ffw_norm/scale",
+        0.030335426330566406
+      ],
+      [
+        "PaliGemma/llm/embedder/input_embedding",
+        0.02894115447998047
+      ]
+    ]
+  },
+  "P1": {
+    "passed": false,
+    "max_abs": 0.42268980213939267
+  },
+  "P2": {
+    "passed": false,
+    "max_abs": 0.008911139330433304
+  },
+  "P3": {
+    "passed": false,
+    "max_abs": 0.014851898884056247,
+    "spread_between_candidates": 1.80505282559276
+  }
+}

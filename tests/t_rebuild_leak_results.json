@@ -1,0 +1,58 @@
+{
+ "task": "blocks_ranking_size",
+ "builds": 300,
+ "rows": [
+  {
+   "build": 0,
+   "gpu_mib": 3646,
+   "s": 52.4
+  },
+  {
+   "build": 10,
+   "gpu_mib": 3646,
+   "s": 161.9
+  },
+  {
+   "build": 20,
+   "gpu_mib": 3646,
+   "s": 267.2
+  },
+  {
+   "build": 30,
+   "gpu_mib": 3646,
+   "s": 373.6
+  },
+  {
+   "build": 40,
+   "gpu_mib": 3646,
+   "s": 482.5
+  },
+  {
+   "build": 50,
+   "gpu_mib": 3646,
+   "s": 599.9
+  },
+  {
+   "build": 60,
+   "gpu_mib": 3646,
+   "s": 718.3
+  },
+  {
+   "build": 70,
+   "gpu_mib": 3646,
+   "s": 842.1
+  },
+  {
+   "build": 80,
+   "gpu_mib": 3646,
+   "s": 968.8
+  },
+  {
+   "build": 90,
+   "gpu_mib": 3646,
+   "s": 1094.6
+  }
+ ],
+ "error": "build 100: RuntimeError: vk::Queue::submit: ErrorDeviceLost",
+ "passed": false
+}

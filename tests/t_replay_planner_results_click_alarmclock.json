@@ -1,0 +1,60 @@
+{
+ "task": "click_alarmclock",
+ "episode": 0,
+ "steps": 3,
+ "expert_build_s": 48.6760020959191,
+ "rows": [
+  {
+   "stop_at": 1,
+   "qpos_diff": 0.0,
+   "success": [
+    null,
+    null
+   ],
+   "planner": [
+    "CuroboPlanner",
+    "ReplayPlanner"
+   ],
+   "build_s": [
+    19.4,
+    0.4
+   ],
+   "passed": true
+  },
+  {
+   "stop_at": 2,
+   "qpos_diff": 0.0,
+   "success": [
+    null,
+    null
+   ],
+   "planner": [
+    "CuroboPlanner",
+    "ReplayPlanner"
+   ],
+   "build_s": [
+    19.6,
+    0.4
+   ],
+   "passed": true
+  },
+  {
+   "stop_at": null,
+   "qpos_diff": 0.0,
+   "success": [
+    true,
+    true
+   ],
+   "planner": [
+    "CuroboPlanner",
+    "ReplayPlanner"
+   ],
+   "build_s": [
+    23.6,
+    0.4
+   ],
+   "passed": true
+  }
+ ],
+ "passed": true
+}

@@ -102,6 +102,121 @@ class ForesightTargetDataset(TransformedDataset[T_co]):
         return len(self._dataset)
 
 
+class StepCheckDataset(TransformedDataset[T_co]):
+    """Adds step check inputs (Pi0 ck_* fields) keyed by the raw LeRobot global frame `index`.
+
+    `steps_dir` holds captions.json ("task/i" -> steps: start, end, caption, counterfactuals; frames of the episode,
+    which are its LeRobot frames) and index.json ("task/i" -> lerobot_episode, lerobot_start). `lowdim` is
+    lowdim.npz (state, action, episode per global frame). Per sample:
+      - a frame inside an annotated step gets, with probability ck_step_prompt_prob, the step caption as prompt,
+        labels (progress within the step, step ends within ck_done_within actions) and one counterfactual caption
+        (kind drawn uniformly, then caption);
+      - the other chunk is the action chunk of a random frame of another step of the episode (unannotated
+        episodes: a frame at least one horizon away), with its arm joints shifted to start from the current state
+        (deltas are taken w.r.t. the current state; grippers stay absolute). It goes through the same transforms
+        as the true chunk by stacking the two along time.
+    Labels: [step prompt, progress, done, counterfactual valid, other chunk valid]. Draws use fresh OS entropy.
+    """
+
+    def __init__(self, dataset: Dataset, transforms: Sequence[_transforms.DataTransformFn], model_config,
+                 steps_dir: str, lowdim: str):
+        super().__init__(dataset, transforms)
+        self._tokenize = next(t for t in transforms if isinstance(t, _transforms.TokenizePrompt))
+        self._horizon = model_config.action_horizon
+        self._prob = model_config.ck_step_prompt_prob
+        self._done_within = model_config.ck_done_within
+        self._gripper = list(model_config.fs_gripper_dims)
+        self._steps_dir, self._lowdim = steps_dir, lowdim
+        self._state = None
+
+    def _load(self):
+        import json
+
+        data = np.load(self._lowdim)
+        self._state, self._action, episode = data["state"], data["action"], data["episode"]
+        self._ep_start = np.searchsorted(episode, episode, side="left")
+        self._ep_end = np.searchsorted(episode, episode, side="right")
+        captions = json.loads(open(os.path.join(self._steps_dir, "captions.json")).read())
+        index = json.loads(open(os.path.join(self._steps_dir, "index.json")).read())["episodes"]
+        self._step_of = np.full(len(episode), -1, dtype=np.int64)
+        self._steps, self._siblings = [], []
+        for key, steps in captions.items():
+            start = index[key]["lerobot_start"]
+            end = self._ep_end[start]
+            if self._ep_start[start] != start or episode[start] != index[key]["lerobot_episode"]:
+                raise ValueError(f"{key}: step index does not match lowdim episode layout")
+            ids = []
+            for step in steps:
+                lo, hi = start + step["start"], min(start + step["end"], end)
+                if hi <= lo:
+                    continue
+                pools = {}
+                for cf in step["counterfactuals"]:
+                    pools.setdefault(cf["kind"], []).append(cf["caption"])
+                ids.append(len(self._steps))
+                self._step_of[lo:hi] = len(self._steps)
+                self._steps.append(dict(lo=lo, hi=hi, caption=step["caption"], pools=pools))
+            self._siblings += [ids] * len(ids)
+
+    def _other_frame(self, rng, frame, step):
+        if step >= 0:
+            others = [s for s in self._siblings[step] if s != step]
+            if not others:
+                return None
+            other = self._steps[others[rng.integers(len(others))]]
+            return int(rng.integers(other["lo"], other["hi"]))
+        lo, hi = self._ep_start[frame], self._ep_end[frame]
+        for _ in range(10):
+            j = int(rng.integers(lo, hi))
+            if abs(j - frame) >= self._horizon:
+                return j
+        return None
+
+    def __getitem__(self, index: SupportsIndex) -> T_co:
+        if self._state is None:
+            self._load()
+        rng = np.random.default_rng()
+        item = dict(self._dataset[index])
+        frame = int(item["index"])
+        step = int(self._step_of[frame])
+        labels = np.zeros(5, dtype=np.float32)
+        counterfactual = None
+        if step >= 0 and rng.random() < self._prob:
+            s = self._steps[step]
+            item["prompt"] = s["caption"]
+            labels[:3] = 1.0, (frame - s["lo"]) / (s["hi"] - s["lo"]), float(s["hi"] - frame <= self._done_within)
+            if s["pools"]:
+                kinds = sorted(s["pools"])
+                pool = s["pools"][kinds[rng.integers(len(kinds))]]
+                counterfactual = pool[rng.integers(len(pool))]
+                labels[3] = 1.0
+        true = np.asarray(item["action"], dtype=np.float32)
+        other = np.zeros_like(true)
+        j = self._other_frame(rng, frame, step)
+        if j is not None:
+            other = self._action[np.minimum(np.arange(j, j + len(true)), self._ep_end[frame] - 1)].copy()
+            joints = np.ones(other.shape[-1], dtype=bool)
+            joints[self._gripper] = False
+            other[:, joints] += self._state[frame, joints] - self._state[j, joints]
+            labels[4] = 1.0
+        item["action"] = np.concatenate([true, other], axis=0)
+        result = self._transform(item)
+        actions = result["actions"]
+        result["actions"], result["ck_other_actions"] = actions[: len(true)], actions[len(true) :]
+        if counterfactual is not None:
+            tokens = self._tokenize({"prompt": counterfactual, "state": result["state"][: true.shape[-1]]})
+            cf_tokens, cf_mask = tokens["tokenized_prompt"], tokens["tokenized_prompt_mask"]
+        else:
+            cf_tokens = np.zeros_like(result["tokenized_prompt"])
+            cf_mask = np.zeros_like(result["tokenized_prompt_mask"])
+        result["ck_cf_tokenized_prompt"], result["ck_cf_tokenized_prompt_mask"] = cf_tokens, cf_mask
+        result["ck_labels"] = labels
+        return result
+
+    def __len__(self) -> int:
+        return len(self._dataset)
+
+
 class IterableTransformedDataset(IterableDataset[T_co]):
     def __init__(
         self,
@@ -233,6 +348,13 @@ def transform_dataset(
         *data_config.model_transforms.inputs,
     ]
     offsets = getattr(model_config, "fs_offsets", ())
+    if getattr(model_config, "ck_queries", 0) and data_config.repo_id != "fake":
+        if offsets:
+            raise NotImplementedError("Foresight targets and step check inputs together are not wired up.")
+        steps_dir, lowdim = os.environ.get("EAE_STEPS_DIR"), os.environ.get("EAE_LOWDIM")
+        if not steps_dir or not lowdim:
+            raise ValueError("Step check training requires EAE_STEPS_DIR and EAE_LOWDIM.")
+        return StepCheckDataset(dataset, transforms, model_config, steps_dir, lowdim)
     if offsets and data_config.repo_id != "fake":
         features_dir = os.environ.get("EAE_FEATURES_DIR")
         if not features_dir:

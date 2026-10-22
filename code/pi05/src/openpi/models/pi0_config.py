@@ -54,6 +54,26 @@ class Pi0Config(_model.BaseModelConfig):
     # Hidden width of a GELU MLP between query outputs and the feature prediction (0: a single linear layer).
     fs_head_hidden: int = 0
 
+    # Step check tokens (0 disables). Read-only query tokens after the clean action chunk score whether the chunk
+    # carries out the prompt's instruction (InfoNCE against perturbed chunks, the chunk of another step of the same
+    # demo, and the same chunk under a counterfactual instruction), and predict the step's progress at the current
+    # frame and whether the step ends within the chunk. Samples carry step labels only when their prompt is a step
+    # caption (ck_valid); the action-perturbation negatives are used for every sample.
+    ck_queries: int = 0
+    ck_nce_w: float = 0.1
+    ck_progress_w: float = 0.1
+    ck_done_w: float = 0.1
+    ck_negatives: tuple[str, ...] = ("freeze", "stretch", "gripper_hold")
+    # Second prefix pass with the counterfactual instruction (instruction negative).
+    ck_counterfactual_prompt: bool = True
+    # Rank of a LoRA on the action expert (attention + MLP) that acts only on the check query tokens (0: none). The
+    # policy's tokens never pass through it, so actions stay those of the frozen policy.
+    ck_lora_rank: int = 0
+    # Data (StepCheckDataset): probability that an annotated frame's prompt is replaced by its step caption, and
+    # the horizon (actions) within which a step counts as ending ("done" label; the executed part of the chunk).
+    ck_step_prompt_prob: float = 0.5
+    ck_done_within: int = 25
+
     def __post_init__(self):
         if self.max_token_len is None:
             object.__setattr__(self, "max_token_len", 200 if self.pi05 else 48)
@@ -101,6 +121,18 @@ class Pi0Config(_model.BaseModelConfig):
                         "fs_valid": jax.ShapeDtypeStruct([batch_size, len(self.fs_offsets)], jnp.float32),
                     }
                     if self.fs_offsets
+                    else {}
+                ),
+                **(
+                    {
+                        "ck_cf_tokenized_prompt": jax.ShapeDtypeStruct([batch_size, self.max_token_len], jnp.int32),
+                        "ck_cf_tokenized_prompt_mask": jax.ShapeDtypeStruct([batch_size, self.max_token_len], bool),
+                        "ck_other_actions": jax.ShapeDtypeStruct(
+                            [batch_size, self.action_horizon, self.action_dim], jnp.float32
+                        ),
+                        "ck_labels": jax.ShapeDtypeStruct([batch_size, 5], jnp.float32),
+                    }
+                    if self.ck_queries
                     else {}
                 ),
             )

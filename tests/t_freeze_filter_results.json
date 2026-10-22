@@ -1,0 +1,61 @@
+{
+  "check": {
+    "passed": true,
+    "trainable": [
+      "ck_out/bias",
+      "ck_out/kernel",
+      "ck_query"
+    ],
+    "outside_heads": []
+  },
+  "check_qlora": {
+    "passed": true,
+    "trainable": [
+      "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_a",
+      "PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_b",
+      "PaliGemma/llm/layers/attn/kv_einsum_1/lora_a",
+      "PaliGemma/llm/layers/attn/kv_einsum_1/lora_b",
+      "PaliGemma/llm/layers/attn/q_einsum_1/lora_a",
+      "PaliGemma/llm/layers/attn/q_einsum_1/lora_b",
+      "PaliGemma/llm/layers/mlp_1/gating_einsum_lora_a",
+      "PaliGemma/llm/layers/mlp_1/gating_einsum_lora_b",
+      "PaliGemma/llm/layers/mlp_1/linear_lora_a",
+      "PaliGemma/llm/layers/mlp_1/linear_lora_b",
+      "ck_out/bias",
+      "ck_out/kernel",
+      "ck_query"
+    ],
+    "outside_heads": []
+  },
+  "eae": {
+    "passed": true,
+    "trainable": [
+      "fs_out/bias",
+      "fs_out/kernel",
+      "fs_query"
+    ],
+    "outside_heads": []
+  },
+  "eae_mlp": {
+    "passed": true,
+    "trainable": [
+      "fs_hidden/bias",
+      "fs_hidden/kernel",
+      "fs_out/bias",
+      "fs_out/kernel",
+      "fs_query"
+    ],
+    "outside_heads": []
+  },
+  "agnostic_mlp": {
+    "passed": true,
+    "trainable": [
+      "fs_hidden/bias",
+      "fs_hidden/kernel",
+      "fs_out/bias",
+      "fs_out/kernel",
+      "fs_query"
+    ],
+    "outside_heads": []
+  }
+}
