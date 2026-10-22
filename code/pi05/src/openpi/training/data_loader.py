@@ -177,28 +177,36 @@ class StepCheckDataset(TransformedDataset[T_co]):
             self._load()
         rng = np.random.default_rng()
         item = dict(self._dataset[index])
-        frame = int(item["index"])
-        step = int(self._step_of[frame])
-        labels = np.zeros(5, dtype=np.float32)
-        counterfactual = None
-        if step >= 0 and rng.random() < self._prob:
-            s = self._steps[step]
-            item["prompt"] = s["caption"]
-            labels[:3] = 1.0, (frame - s["lo"]) / (s["hi"] - s["lo"]), float(s["hi"] - frame <= self._done_within)
-            if s["pools"]:
-                kinds = sorted(s["pools"])
-                pool = s["pools"][kinds[rng.integers(len(kinds))]]
-                counterfactual = pool[rng.integers(len(pool))]
-                labels[3] = 1.0
         true = np.asarray(item["action"], dtype=np.float32)
-        other = np.zeros_like(true)
-        j = self._other_frame(rng, frame, step)
-        if j is not None:
-            other = self._action[np.minimum(np.arange(j, j + len(true)), self._ep_end[frame] - 1)].copy()
-            joints = np.ones(other.shape[-1], dtype=bool)
-            joints[self._gripper] = False
-            other[:, joints] += self._state[frame, joints] - self._state[j, joints]
-            labels[4] = 1.0
+        labels = np.zeros(5, dtype=np.float32)
+        counterfactual = other = None
+        cf = item.pop("cf_check", None)
+        if cf is not None:
+            # CfDemoDataset segment: the prompt already is its step caption; labels and other chunk come with it
+            labels[:3] = 1.0, cf["progress"], cf["done"]
+            counterfactual, other = cf["negative"], cf["other"]
+            labels[3], labels[4] = counterfactual is not None, other is not None
+        else:
+            frame = int(item["index"])
+            step = int(self._step_of[frame])
+            if step >= 0 and rng.random() < self._prob:
+                s = self._steps[step]
+                item["prompt"] = s["caption"]
+                labels[:3] = 1.0, (frame - s["lo"]) / (s["hi"] - s["lo"]), float(s["hi"] - frame <= self._done_within)
+                if s["pools"]:
+                    kinds = sorted(s["pools"])
+                    pool = s["pools"][kinds[rng.integers(len(kinds))]]
+                    counterfactual = pool[rng.integers(len(pool))]
+                    labels[3] = 1.0
+            j = self._other_frame(rng, frame, step)
+            if j is not None:
+                other = self._action[np.minimum(np.arange(j, j + len(true)), self._ep_end[frame] - 1)].copy()
+                joints = np.ones(other.shape[-1], dtype=bool)
+                joints[self._gripper] = False
+                other[:, joints] += self._state[frame, joints] - self._state[j, joints]
+                labels[4] = 1.0
+        if other is None:
+            other = np.zeros_like(true)
         item["action"] = np.concatenate([true, other], axis=0)
         result = self._transform(item)
         actions = result["actions"]
@@ -215,6 +223,82 @@ class StepCheckDataset(TransformedDataset[T_co]):
 
     def __len__(self) -> int:
         return len(self._dataset)
+
+
+class CfDemoDataset(Dataset):
+    """Expert step segments packed by training/build_cf_demos.py (followed true / counterfactual step captions of
+    eval/cf_expert.py), as raw LeRobot items: three 240x320 cameras (CHW uint8, the eval resolution), state = qpos,
+    action chunk = the next qpos (collect convention action[t] = qpos[t+1]), held at the segment's last frame, and
+    prompt = the step caption. `cf_check` (popped by StepCheckDataset, dropped by the repack transform otherwise)
+    carries the step progress / done labels, one negative caption (a caption of the same step this segment does not
+    follow) and the chunk of another segment from the same start state at the same step time, its arm joints shifted
+    to start from the current state (grippers absolute). Draws use fresh OS entropy.
+    """
+
+    CAMERAS = ("cam_high", "cam_left_wrist", "cam_right_wrist")
+
+    def __init__(self, path: str, action_horizon: int, done_within: int, gripper_dims):
+        import json
+
+        self._path, self._horizon, self._done_within = path, action_horizon, done_within
+        self._gripper = list(gripper_dims)
+        self._segments = json.loads(open(os.path.join(path, "segments.json")).read())
+        self._state = np.load(os.path.join(path, "state.npy"))
+        self._seg_of = np.zeros(len(self._state), dtype=np.int64)
+        self._groups = {}
+        for i, s in enumerate(self._segments):
+            self._seg_of[s["lo"] : s["hi"]] = i
+            self._groups.setdefault(s["group"], []).append(i)
+        self._images = None
+
+    def _chunk(self, s, t):
+        return self._state[np.minimum(np.arange(s["lo"] + t + 1, s["lo"] + t + 1 + self._horizon), s["hi"] - 1)]
+
+    def __getitem__(self, index: SupportsIndex) -> dict:
+        if self._images is None:
+            # opened lazily so every spawned worker maps the file itself
+            self._images = np.load(os.path.join(self._path, "images.npy"), mmap_mode="r")
+        rng = np.random.default_rng()
+        frame = index.__index__()
+        s = self._segments[self._seg_of[frame]]
+        t = frame - s["lo"]
+        item = {f"observation.images.{name}": np.ascontiguousarray(self._images[frame, c].transpose(2, 0, 1))
+                for c, name in enumerate(self.CAMERAS)}
+        item.update({"observation.state": self._state[frame].copy(), "action": self._chunk(s, t), "prompt": s["caption"]})
+        negative = s["negatives"][rng.integers(len(s["negatives"]))] if s["negatives"] else None
+        other = None
+        siblings = [i for i in self._groups[s["group"]] if self._segments[i] is not s]
+        if siblings:
+            o = self._segments[siblings[rng.integers(len(siblings))]]
+            u = min(t, o["hi"] - o["lo"] - 1)
+            other = self._chunk(o, u)
+            joints = np.ones(other.shape[-1], dtype=bool)
+            joints[self._gripper] = False
+            other[:, joints] += self._state[frame, joints] - self._state[o["lo"] + u, joints]
+        item["cf_check"] = dict(progress=t / (s["hi"] - s["lo"]), done=float(s["hi"] - frame <= self._done_within),
+                                negative=negative, other=other)
+        return item
+
+    def __len__(self) -> int:
+        return len(self._state)
+
+
+class MixtureDataset(Dataset):
+    """`base` followed by `extra` repeated so that extra makes up `fraction` of the indices."""
+
+    def __init__(self, base: Dataset, extra: Dataset, fraction: float):
+        if not 0 < fraction < 1:
+            raise ValueError(f"Mixture fraction must be in (0, 1): {fraction}")
+        self._base, self._extra = base, extra
+        self._len = int(round(len(base) / (1 - fraction)))
+
+    def __getitem__(self, index: SupportsIndex) -> dict:
+        i = index.__index__()
+        n = len(self._base)
+        return self._base[i] if i < n else self._extra[(i - n) % len(self._extra)]
+
+    def __len__(self) -> int:
+        return self._len
 
 
 class IterableTransformedDataset(IterableDataset[T_co]):
@@ -302,6 +386,11 @@ def create_torch_dataset(
 
     if data_config.prompt_from_task:
         dataset = TransformedDataset(dataset, [_transforms.PromptFromLeRobotTask(dataset_meta.tasks)])
+
+    cf_demos = os.environ.get("EAE_CF_DEMOS")
+    if cf_demos:
+        extra = CfDemoDataset(cf_demos, action_horizon, model_config.ck_done_within, model_config.fs_gripper_dims)
+        dataset = MixtureDataset(dataset, extra, float(os.environ["EAE_CF_FRACTION"]))
 
     return dataset
 

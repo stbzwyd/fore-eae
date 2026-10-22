@@ -171,6 +171,8 @@ def main(argv=None):
     parser.add_argument("--schedule", action="append", default=[], help="lr schedule field=json value")
     parser.add_argument("--smoke-steps", type=int, default=0, help="short real-data run in validation/")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--cf-demos", default=None, help="training/build_cf_demos.py output mixed into the data")
+    parser.add_argument("--cf-fraction", type=float, default=0.25, help="share of samples drawn from --cf-demos")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO)
     prepare_imports()
@@ -185,6 +187,9 @@ def main(argv=None):
     if actual.model.ck_queries:
         os.environ.setdefault("EAE_STEPS_DIR", str(STEPS))
         os.environ.setdefault("EAE_LOWDIM", str(FEATURES / "lowdim.npz"))
+    if args.cf_demos:
+        os.environ["EAE_CF_DEMOS"] = str(Path(args.cf_demos).resolve())
+        os.environ["EAE_CF_FRACTION"] = str(args.cf_fraction)
     if args.smoke_steps:
         actual = smoke_config(actual, args.smoke_steps)
     install_loader_compatibility()
@@ -196,6 +201,7 @@ def main(argv=None):
         "ema_decay": actual.ema_decay, "params_path": actual.weight_loader.params_path,
         "checkpoint_dir": str(actual.checkpoint_dir), "features_dir": os.environ.get("EAE_FEATURES_DIR"),
         "steps_dir": os.environ.get("EAE_STEPS_DIR"), "lowdim": os.environ.get("EAE_LOWDIM"),
+        "cf_demos": os.environ.get("EAE_CF_DEMOS"), "cf_fraction": os.environ.get("EAE_CF_FRACTION"),
         "num_train_steps": actual.num_train_steps, "batch_size": actual.batch_size,
         "lr_schedule": repr(actual.lr_schedule), "fsdp_devices": actual.fsdp_devices,
     }
