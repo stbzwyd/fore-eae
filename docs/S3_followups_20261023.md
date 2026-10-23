@@ -1,0 +1,139 @@
+# 阶段 3 后续实验：对照组、仿真可行性审计、换物体失败排查（2026-10-23）
+
+所在目录：`v2/runs/20261020_eae/`（下文简称 E）。所有命令都在 E 下执行。B0 run、官方评测和 upstream 一律只读，不修改。
+
+- SIM python：`/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python`
+- JAX python：`/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python`
+
+## 0. 更正：E0 本来就是留出场景
+
+- 阶段 3 的反事实训练数据（`training/cf_demos/dev8_ep0_9`、`dev8_ep0_29`）来自训练面板 `eval/scene_panels/train_s200000`，种子是 **200000–200029**。
+- E0 和 E1 用的是官方评测场景，种子是 **100000–100019**（见 `results/e0_*/<task>/episode*/result.json` 里的 `seed` 字段）。
+- 因此 v1 和 v2 在 E0 上测的都是**训练中没见过的场景**。之前说 v1 的 ep0–9 "见过"、ep10–19 "没见过"，这是错的：两半都没见过，只是 episode 编号相同。
+- 这也意味着用户提出的"v2 泛化测试，测 160 个场景"，已有的 E0 就是答案：v2 的 arm/feasible 为 0.888，object/feasible 为 0.567，测的是 160 个留出场景。
+- 注意：本文第 2 节在官方场景上生成的 cf_expert 数据只能用于审计，**绝不能放进训练数据**，否则 E0 就不再是留出测试。
+
+## 1. 对照组：确认提升来自反事实数据
+
+**目的**：v1/v2 和 B0 之间有三处不同：(a) 多训练了 5K 步；(b) StepCheckDataset 会以 0.5 的概率把 prompt 换成真实步骤描述（只用原始演示）；(c) 混入 25% 的反事实专家演示。
+对照组只去掉 (c)，其余完全一样。
+
+**命令**（A100-3，2026-10-23 01:30Z 已启动）：
+```
+cd training
+B0=/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params
+setsid nohup env CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 XLA_PYTHON_CLIENT_MEM_FRACTION=0.9 $JAX -u eae_config.py --mode train --stage B \
+  --variant check --exp-name s3B_ctrl_5k_g8 --steps 5000 --fsdp-devices 8 --override ck_counterfactual_prompt=false \
+  --init-params $B0 --schedule warmup_steps=200 --schedule peak_lr=1e-5 --schedule decay_steps=5000 --schedule decay_lr=1e-6 \
+  > ../logs/train_s3B_ctrl_5k_g8.log 2>&1 < /dev/null & disown
+cd ../eval; setsid nohup bash queue_s3.sh s3B_ctrl_5k_g8 s3ctrl > /dev/null 2>&1 < /dev/null & disown
+```
+与 v2 相比，只少了 `--cf-demos cf_demos/dev8_ep0_29 --cf-fraction 0.25`。v2 的完整参数见 `launch_receipts/*s3B_ep0_29_5k_g8_train.json`。
+
+**时间**：数据加载约 16 分钟，训练约 1.2 s/it，共约 1.8 小时。之后 `queue_s3.sh` 自动跑 E0（约 1.5 小时），再跑 E1（约 1.5 小时）。
+日志：`logs/queue_s3_s3ctrl.log`。结果：`eval/results/e0_s3ctrl_dev8`、`eval/results/e1_s3ctrl_exec25_dev8`。
+
+**分析**：
+```
+$SIM s3_e0_compare.py e0_b0_dev8 e0_s3ctrl_dev8 e0_s3v1_dev8 e0_s3v2_dev8
+$SIM e1_compare.py e1_b0_exec25_dev1+e1_b0_exec25_dev2 e1_s3ctrl_exec25_dev8 e1_s3v1_exec25_dev8 e1_s3v2_exec25_dev8
+```
+
+**判读**：
+- 如果对照组的 arm/feasible 仍在 0.05 左右，说明换手臂能力完全来自反事实数据，这是预期结果。
+- 如果对照组也明显上升，说明光是步骤描述训练就有作用，需要重新表述贡献。
+- E1：如果对照组约 103、v2 约 105，说明反事实数据不伤任务能力。
+- step/hover：B0 是 0，如果对照组也升到 1，说明这一项来自步骤描述训练，与反事实数据无关。
+
+## 2. 仿真可行性审计：换物体失败是不是 RoboTwin 自身的限制
+
+**问题**：E0 的 object 条件会在每一步的所有换物体描述里随机挑一个（`step_eval.py` 第 101 行），**不检查这个指令在仿真里能不能做到**。
+cf_expert 换物体时**保留原来的手臂**（只把 grasp_actor 的 actor 换掉）。RoboTwin 的专家是按物体的 x 坐标选手臂的，所以换成对侧的物体后，原来的手臂可能根本够不着，或者 cuRobo 找不到抓取位姿。
+有些物体本身也不能单臂抓，例如 move_can_pot 的 "grasp the pot with the left arm"，在第 0 号场景里专家就是 plan_failed。
+在训练面板上，专家只成功执行了约 64% 的换物体指令（ep0–9 为 97/146，ep10–29 为 186/295）。所以 E0 的 object 分母里很可能包含大量连专家都做不到的指令。
+
+**做法**：在 E0 的 160 个官方场景上运行同一个专家（cf_expert.py），得到 E0 每条反事实指令的专家结果，然后按专家结果拆分策略的跟随率。
+
+```
+# 2a 把官方场景写成面板格式，并复制 E0 的专家缓存（保证步骤和描述与 E0 完全一致；E0 有 129 个缓存，bbh 没有，会重新规划）
+$SIM make_official_panel.py --tasks @dev_8.txt --panel scene_panels/official_dev8 --seed-from results/e0_b0_dev8 --out results/s3_cf_official_dev8
+# 2b 专家执行反事实指令（A100-2，16 个 worker 分布在 8 张卡上，--stride 25 只保存少量图像；2026-10-23 01:35Z 已启动，约 2.5 小时）
+setsid nohup $SIM -u cf_expert.py --name s3_cf_official_dev8 --tasks @dev_8.txt --episodes 0-19 --panel scene_panels/official_dev8 \
+  --stride 25 --gpus 0-7 --num-shards 16 > ../logs/s3_cf_official_dev8.log 2>&1 < /dev/null & disown
+# 2c 进度：数一下已完成的场景数（160 个即完成）
+ls results/s3_cf_official_dev8/*/episode*/result.json | wc -l
+# 2d 审计
+$SIM s3_object_audit.py e0_b0_dev8 e0_s3v1_dev8 e0_s3v2_dev8 [e0_s3ctrl_dev8] > results/s3_cf_official_dev8/object_audit.txt
+```
+
+**注意事项**：
+- cf_expert 会 chdir 到 RoboTwin 目录，所以 `--panel` 和 `--name` 由脚本自己解析成绝对路径，不要改成相对路径传给 worker。
+- 如果 worker 崩溃（Vulkan DeviceLost），直接用同样的命令重新启动即可：已有 `result.json` 的场景会跳过，`rows.json` 会续跑。
+- bbh 没有 E0 缓存，需要重新规划，专家给出的步骤可能和 E0 不同。描述对不上的行会显示为 `no_cf_row`，不计入任何专家结果组。
+
+**判读**（看 `object/grasp/<专家结果>` 这几行）：
+- 如果在 `followed`（专家能做到的）子集上，v2 的跟随率明显高于全体的 0.49，而 `plan_failed` 子集上很低，说明**换物体的天花板主要是仿真和任务本身的限制**。论文里应该报告专家可行子集上的跟随率，并同时给出专家可行率。
+- 如果在 `followed` 子集上也只有约 0.5，那就是策略本身的问题，转到第 3 节。
+
+## 3. 换物体失败排查
+
+`s3_object_audit.py` 的第二张表会按轨迹把 grasp 换物体的 rollout 分成五类：
+- follow：更接近被指令的物体；
+- ignored：仍完成了原来的演示步骤；
+- stalled：被指令的手臂几乎没动（<5 cm）；
+- reached：到过被指令物体 5 cm 以内，但更接近原物体；
+- other：其他情况。
+
+第三张表是各任务的专家结果分布。
+
+**判读**：
+- other 多：手臂动了，但既没去原物体也没到新物体，可能是够不着、去错了位置，或者中途停住。下一步看 `step*_object.npz` 的 ee 轨迹，并对照 `results/s3_cf_official_dev8` 里专家的图像（stride 25）。
+- reached 多：去了新物体但没抓住，是抓取位姿的问题。
+- 集中在某个任务（例如 blocks_ranking_size 里三个积木挨得很近、handover_block）：说明是该任务的几何问题。
+
+## 4. 状态和结果
+
+- [ ] 对照组：训练（A100-3，02:15Z 时进行到 1250/5000 步，预计约 03:32Z 结束）→ E0（约 05:00Z）→ E1（约 06:30Z）
+- [x] 审计：cf_expert 已完成 160/160，没有跳过的场景，也没有报错（02:05Z）。输出文件都在 `results/s3_cf_official_dev8/` 下：
+  - `object_audit.txt`：`s3_object_audit.py` 的结果；
+  - `object_pertask.txt`：`s3_object_pertask.py` 的结果，即可行换物体指令按任务拆分；
+  - `grasp_distance.txt`：`s3_grasp_distance.py` 的结果，即真实抓取距离的标定和换物体 rollout 的结束状态。
+- [ ] 结论写入 `versions/v4.md`
+
+### 4.1 审计结果（2026-10-23，如实记录）
+
+**(1) 约 1/3 的 E0 换物体指令，连 RoboTwin 专家也做不到。**
+- E0 的 grasp 换物体共 180 条，其中专家 followed 111 条、plan_failed 61 条、not_followed 8 条。
+- handover_block 的 40 条全部 plan_failed。move_can_pot 的 20 条中，plan_failed 12 条、not_followed 8 条，例如"单手抓锅"。
+- 也就是说，这两个任务的换物体指令在仿真里本来就无法执行，这是仿真和任务设计的限制。
+- 在这些做不到的指令上，v2 有 41/61 条退回去执行原来的演示步骤，是合理的行为。B0 的 "follow" 有 0.41，那是指标的假阳性。
+
+**(2) 在专家能做到的子集上，跟随率（原指标，比较"靠近距离的增益"）：**
+
+| 子集 | B0 | v1 | v2 |
+|---|---|---|---|
+| object/grasp | 0.261 | 0.622 | 0.667 |
+| arm/grasp | 0.079 | 0.865 | 0.888 |
+
+**(3) 剩下的约 1/3 "失败"，大多是指标造成的假象。**
+- 原指标比较的是"接近被指令物体的距离增益"和"接近原物体的距离增益"哪个大。当原物体就在去往新物体的路上时，这个比较会判错。
+- E0 里的 ee 是 `get_arm_pose` 返回的手腕点，不是指尖。真实抓取时 ee 到物体的距离按物体不同在 0.12–0.24 m 之间（例如 pillbottle 约 0.24 m，积木约 0.136 m），所以审计脚本里"5 cm 以内"的 reached 判定本身不成立。
+- 改用结束状态来判断，看专家能做到的单帧 grasp 换物体（`grasp_distance.txt`）：
+
+| 任务 | 结束时离被指令物体更近（B0 → v2） | 在真实抓取距离内闭合夹爪（B0 → v2） |
+|---|---|---|
+| beat_block_hammer | 0.30 → 1.00 | 不适用（锤子和积木的抓取几何不同） |
+| blocks_ranking_size | 0.29 → 0.88 | 0.00 → 0.58 |
+| move_pillbottle_pad | 0.05 → 1.00 | 0.00 → 1.00 |
+| move_stapler_pad | 0.05 → 1.00 | 0.00 → 0.95 |
+
+- B0 在 75–100% 的情况下移动了原物体（也就是抓了原物体），v2 只有 0–5%。
+
+**结论**：
+- 换物体"只有 0.5"，主要由两部分组成：一是仿真做不到的指令（约 1/3），二是指标的假阴性。
+- 在专家能做到的换物体指令上，v2 基本都去了被指令的物体并闭合了夹爪。
+- 论文里换物体应该这样报告：先给专家可行率，再在专家可行子集上，同时给出原指标和结束状态指标。
+
+**仍需注意**：
+- blocks_ranking_size 在真实抓取距离内闭合的比例只有 0.58，三个积木挨得很近，抓取精度有待确认。
+- 物体位移 >2 cm 的比例只有 0.15–0.21，因为 grasp 步骤只执行 25 个动作，大多还没到抬起。这说明不了抓牢没有，要确认需要延长执行步数或看图像。
