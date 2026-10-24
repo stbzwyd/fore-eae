@@ -39,3 +39,4 @@
 | [v2](versions/v2.md) | 可选的 GELU MLP foresight 头 |
 | [v3](versions/v3.md) | 步骤检查 token（check）+ 只作用于 check token 的 LoRA（check_qlora）+ 完整评测栈 |
 | [v4](versions/v4.md) | 阶段 3：用反事实专家演示训练步骤指令跟随 |
+| [v5](versions/v5.md) | 对照组、E1 复测、G1/G2 门槛实验、细粒度指令重新对焦（motion 判定、E0 协议问题、闭环挑选） |
