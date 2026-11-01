@@ -906,3 +906,30 @@ FM42末尾480场已注册为8个任务×60场，仍deferred，不抢主线；原
 | H20-4 | 7 | 已有GPU进程；旧评测及新CFG扫描继续 | 18.5 GiB | 100% |
 
 A100-3实测每卡80GiB，H20-4每卡约140GiB。低瞬时利用率可能在建场景；这些卡都有已知运行链路，不据此抢卡。A100-1/2、H20-1/2/3本轮未调用，不把未检查当空闲。证据validation/four_tweaks_20261031/RESOURCE_SNAPSHOT_1204.json含H20现有认证通道原始回读；未发起新登录。
+
+
+<!-- gpt-deep-research-craft-support-20261101 -->
+### 2026-11-01 19:51 北京：细粒度跟随文献研究与CRAFT目标修复
+
+用户本轮要求实时进度、审查可修复点并深度阅读论文。研究主文 `docs/research_20261101/RESEARCH_SYNTHESIS.md`；逐篇原文核验 `LITERATURE_AUDIT.md`；代码/数据审计 `CRAFT_AUDIT.md`。已核验CRAFT/CAST/CounterAlign/FineART/KI/APT/SAM/CAG/Anchor-Align，以及ECT、FineVLA、SkillNet等；论文已知原子技能重组与我们新verb-object迁移明确区分。原PCC/CFG负结果不撤回，E3不能否定推理实际消费子任务的FineART方案。新研究候选不自动加进当前训练。
+
+发现当前L_skill可只靠18个padding维降低CE（真实14维完全不变：1.386→0.0108）；保存的2000条数据中724有效锚点，543跨步骤，raise→press平均仅7.28帧属于当前步骤。新版本只修辅助目标执行14维/步骤mask/同支持sigma，FM原32维、数据、初始化、batch、训练步数/LR保持。不是旧目标数值等价。独立名 `craft_20261101_obj14_*_s42`；8CPU合同覆盖PASS，新native/serial/staged更新一致，原目标/失败/成功原件都保留。下一步核对动态配方和H20新outbox接续后，替换仍在WAIT_ALL_GPU的旧CPU队列，重新单卡20→8卡50→已批准三段，不跳GPU验收、不新增科研门槛。
+
+19:38实查A100七卡空、GPU7最后ctrl43为82/120；H20-3/4各8卡空。CRAFT未正式训练、无行为结果。FM42/43变体换手joint14/60、16/60，ctrl42为0/60；桥/E4.02各15/60；原手joint ctrl51、FM41/42（各60），执行代价一起保留。H20 CRAFT基线E0双重复完成、E1 screen2=98/160；保留三项CFGwhole已完成且低于同批FM。完整来源validation/research_20261101/live_status/。
+
+
+### 2026-11-01 19:58 北京：CRAFT obj14 修复链路已实际接续
+
+<!-- gpt-craft-obj14-deployed-20261101 -->
+
+新目标8项CPU合同PASS、41源SHA固定，6种动态配置与原配方逐项比较PASS（除模型类/独立名字及有意修正的辅助目标）。原32维FM、初始化、数据比例、batch、学习率、步数保持。旧空闲WAIT_ALL_GPU队列及其看门狗按UID/argv/PID/start_ticks精确退休；旧20/20通过和OOM等全部原件保留。
+
+新supervisor 3395031、queue 3395041、trainer 3395054，GPU0独立 `smoke20_obj1` 已启动，当前加载/初始化，尚无新目标GPU PASS。GPU7最后ctrl43变体评测继续，没杀任何仿真。试跑通过后等全部8卡空，再做50步，自动S1→完整→瓶颈对照。
+
+H20链路13项CPU合同PASS并实际部署：新中转3393640/3393651，H20 controller248987/keeper197866；现有3项FM基线保持，新方法评测0项。完整4000/9000、对照9000仅在真实权重两端SHA完成后注册同批dev。现在WAIT_CHECKPOINT不等于已完成传输。
+
+完整研究见 `docs/research_20261101/RESEARCH_SYNTHESIS.md` 和 `LITERATURE_AUDIT.md`；本轮修复不含新的技能效果接口/SAM/MoE训练臂。后续候选与当前实验分开，先让修正CRAFT产出行为结果。
+
+收据：`training/craft_20261101_objective_fix/DEPLOYMENT_VERIFIED.json`、`RECIPE_COMPARE.json`；`transfers/craft_objective_20261101/DEPLOYMENT_FINAL.json`。
+
+补充时间更正：上条“19:58北京”是草拟标题误差，实际部署收据为2026-11-01 11:56:18Z（19:56北京）；新试跑实际启动11:54:27Z。进程、状态和验收内容不变，以JSON时间戳为准。

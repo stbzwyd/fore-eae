@@ -1,0 +1,74 @@
+{
+  "status": "PREPARED_NOT_STARTED",
+  "names": {
+    "s1": "craft_20261101_obj14_s1_s42",
+    "full": "craft_20261101_obj14_full_s42",
+    "control": "craft_20261101_obj14_fmonly_s42"
+  },
+  "original_recipe": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/launch.py",
+  "seed": 42,
+  "model": "CraftObjectiveFixConfig",
+  "objective": "FM unchanged; auxiliary executable14D and step-time masks",
+  "stages": {
+    "s1": {
+      "exp_name": "craft_20261101_obj14_s1_s42",
+      "steps": 1000,
+      "init_params": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params",
+      "fm_only": true,
+      "warmup_steps": 200,
+      "peak_lr": 2.5e-05,
+      "decay_lr": 2.5e-05
+    },
+    "full": {
+      "exp_name": "craft_20261101_obj14_full_s42",
+      "steps": 9000,
+      "init_params": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_s1_s42/1000/params",
+      "fm_only": false,
+      "warmup_steps": 200,
+      "peak_lr": 2.5e-05,
+      "decay_lr": 1e-06
+    },
+    "control": {
+      "exp_name": "craft_20261101_obj14_fmonly_s42",
+      "steps": 9000,
+      "init_params": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_s1_s42/1000/params",
+      "fm_only": true,
+      "warmup_steps": 200,
+      "peak_lr": 2.5e-05,
+      "decay_lr": 1e-06
+    }
+  },
+  "smoke": {
+    "single_steps": 20,
+    "single_batch": 8,
+    "all_gpu_steps": 50,
+    "all_gpu_batch": 64
+  },
+  "data": {
+    "cf_demos": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z",
+    "cf_fraction": 0.25,
+    "steps_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50",
+    "lowdim": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/features/siglip_base_meanpool/lowdim.npz"
+  },
+  "batch_size": 64,
+  "ema_decay": 0.99,
+  "aux_samples": 16,
+  "allowed_oom_fallback_aux_samples": 8,
+  "checkpoint_requests": [
+    {
+      "stage": "full",
+      "step": 4000,
+      "experiment": "craft_20261101_obj14_full_s42"
+    },
+    {
+      "stage": "full",
+      "step": 9000,
+      "experiment": "craft_20261101_obj14_full_s42"
+    },
+    {
+      "stage": "control",
+      "step": 9000,
+      "experiment": "craft_20261101_obj14_fmonly_s42"
+    }
+  ]
+}

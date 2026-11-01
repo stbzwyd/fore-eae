@@ -1,0 +1,31 @@
+{
+  "note": "Analytic counterexample: all predictions identical to target on 14 executed dims; only three negatives have a constant offset on 18 padding dimensions, positive is exact; target actions zero so sigma=1. No actual model evaluation.",
+  "tau": 0.1,
+  "results": [
+    {
+      "padded_velocity_error": 0,
+      "real_14d_error": 0,
+      "skill_CE": 1.3862943611198906
+    },
+    {
+      "padded_velocity_error": 0.1,
+      "real_14d_error": 0,
+      "skill_CE": 1.3444062625637139
+    },
+    {
+      "padded_velocity_error": 0.5,
+      "real_14d_error": 0,
+      "skill_CE": 0.5511120867310858
+    },
+    {
+      "padded_velocity_error": 1.0,
+      "real_14d_error": 0,
+      "skill_CE": 0.010761575376663078
+    },
+    {
+      "padded_velocity_error": 2.0,
+      "real_14d_error": 0,
+      "skill_CE": 5.075693197786616e-10
+    }
+  ]
+}

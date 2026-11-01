@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-01T11:50:27.423560+00:00",
+  "rows": [
+    {
+      "stage": "s1",
+      "smoke": 0,
+      "k": 16,
+      "batch": 64,
+      "steps": 1000,
+      "old_model": "CraftPi0Config",
+      "new_model": "CraftObjectiveFixConfig",
+      "all_other_fields_equal_after_name_mapping": true
+    },
+    {
+      "stage": "full",
+      "smoke": 0,
+      "k": 16,
+      "batch": 64,
+      "steps": 9000,
+      "old_model": "CraftPi0Config",
+      "new_model": "CraftObjectiveFixConfig",
+      "all_other_fields_equal_after_name_mapping": true
+    },
+    {
+      "stage": "control",
+      "smoke": 0,
+      "k": 16,
+      "batch": 64,
+      "steps": 9000,
+      "old_model": "CraftPi0Config",
+      "new_model": "CraftObjectiveFixConfig",
+      "all_other_fields_equal_after_name_mapping": true
+    },
+    {
+      "stage": "full",
+      "smoke": 20,
+      "k": 16,
+      "batch": 8,
+      "steps": 9000,
+      "old_model": "CraftPi0Config",
+      "new_model": "CraftObjectiveFixConfig",
+      "all_other_fields_equal_after_name_mapping": true
+    },
+    {
+      "stage": "full",
+      "smoke": 50,
+      "k": 16,
+      "batch": 64,
+      "steps": 9000,
+      "old_model": "CraftPi0Config",
+      "new_model": "CraftObjectiveFixConfig",
+      "all_other_fields_equal_after_name_mapping": true
+    },
+    {
+      "stage": "full",
+      "smoke": 50,
+      "k": 8,
+      "batch": 64,
+      "steps": 9000,
+      "old_model": "CraftPi0Config",
+      "new_model": "CraftObjectiveFixConfig",
+      "all_other_fields_equal_after_name_mapping": true
+    }
+  ],
+  "scope": "Dynamic configuration comparison; no GPU use or training."
+}

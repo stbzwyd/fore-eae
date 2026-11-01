@@ -1,0 +1,120 @@
+{
+  "status": "DEPLOYED_WAITING_NEW_CHECKPOINT",
+  "utc": "2026-11-01T11:53:00.304062+00:00",
+  "source": {
+    "status": "WAIT_CHECKPOINT",
+    "objective_revision": "obj14_tmask_20261101",
+    "source_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests",
+    "completed": [],
+    "failed": [],
+    "owner": {
+      "pid": 3393651,
+      "start_ticks": 381593074,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "watch"
+      ]
+    },
+    "utc": "2026-11-01T11:52:51.045712+00:00"
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "owner": {
+      "pid": 3393640,
+      "start_ticks": 381593058,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "supervise"
+      ]
+    },
+    "child": {
+      "pid": 3393651,
+      "start_ticks": 381593074,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "watch"
+      ]
+    },
+    "attempt": 0,
+    "utc": "2026-11-01T11:52:50.947555+00:00"
+  },
+  "h20": {
+    "status": "READY_WAITING_CHECKPOINT",
+    "utc": "2026-11-01T11:53:00.776635+00:00",
+    "registry_jobs": 3,
+    "new_methods_registered": 0,
+    "baseline_unchanged_sha256": "16accc2547e1f9f8e1d3d375faabd2e04f95274a8fa03082cc6f2830d622dcb2",
+    "controller": {
+      "pid": 248987,
+      "phase": "WAIT_NEXT_CHECKPOINT",
+      "heartbeat_utc": "2026-11-01T11:52:59.544861+00:00"
+    },
+    "keeper": {
+      "pid": 197866,
+      "status": "RUNNING",
+      "utc": "2026-11-01T11:52:56.259530+00:00"
+    },
+    "source_sha_verified": true,
+    "initial_deploy_receipt_valid_json": true,
+    "new_weights_transferred": false
+  },
+  "old_idle_transfer_retired": {
+    "status": "RETIRED_IDLE_WAIT_CHECKPOINT",
+    "utc": "2026-11-01T11:51:50.623615+00:00",
+    "identities": [
+      {
+        "pid": 2861242,
+        "start_ticks": 378116507,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_20261101/handoff.py",
+          "supervise"
+        ]
+      },
+      {
+        "pid": 2861245,
+        "start_ticks": 378116518,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_20261101/handoff.py",
+          "watch"
+        ]
+      }
+    ],
+    "reason": "New objective outbox replaces unused original CRAFT outbox; no checkpoint transfer interrupted"
+  },
+  "checkpoint_mapping": {
+    "obj14_full_4000": {
+      "event": "full_4000",
+      "stage": "full",
+      "step": 4000,
+      "experiment": "craft_20261101_obj14_full_s42"
+    },
+    "obj14_full_9000": {
+      "event": "full_9000",
+      "stage": "full",
+      "step": 9000,
+      "experiment": "craft_20261101_obj14_full_s42"
+    },
+    "obj14_control_9000": {
+      "event": "control_9000",
+      "stage": "control",
+      "step": 9000,
+      "experiment": "craft_20261101_obj14_fmonly_s42"
+    }
+  },
+  "behavior_result": false
+}

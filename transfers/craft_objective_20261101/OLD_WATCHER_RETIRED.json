@@ -1,0 +1,29 @@
+{
+  "status": "RETIRED_IDLE_WAIT_CHECKPOINT",
+  "utc": "2026-11-01T11:51:50.623615+00:00",
+  "identities": [
+    {
+      "pid": 2861242,
+      "start_ticks": 378116507,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_20261101/handoff.py",
+        "supervise"
+      ]
+    },
+    {
+      "pid": 2861245,
+      "start_ticks": 378116518,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_20261101/handoff.py",
+        "watch"
+      ]
+    }
+  ],
+  "reason": "New objective outbox replaces unused original CRAFT outbox; no checkpoint transfer interrupted"
+}

@@ -1,0 +1,25 @@
+{
+  "evaluation_id": "craft_objective_support_audit_20261101",
+  "name": "CRAFT executable14D and current-step support repair",
+  "status": "CPU_PASS_GPU_NOT_STARTED",
+  "eval_machine": "deepx-a100-40g-3",
+  "eval_batch": "craft_objective_support_20261101",
+  "seed": 42,
+  "data_change": "Auxiliary objective now executable14D and matched timestep support; original32D demonstrated FM unchanged. New objective, not equivalent to old aux.",
+  "train_machine_batch": "A100-3 / prepared obj14 revision",
+  "eval_set_n": "8 CPU contracts covered; native/serial/staged new-target update checks; stored 2000-row data audit",
+  "panels": {},
+  "whole": {
+    "valid_anchors": 724,
+    "cross_step_anchors": 543,
+    "padding_only_old_CE": 0.010761575376663078,
+    "padding_only_repaired_CE": 1.3862943611198906
+  },
+  "verdict": "Two objective loopholes demonstrated; CPU repair passed. Does not establish learned behavior or GPU pass; old objective and all records preserved.",
+  "observed_utc": "2026-11-01T11:51:01.988081+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/CPU_ACCEPTANCE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/docs/research_20261101/CRAFT_DATA_AUDIT_20261101.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/docs/research_20261101/CRAFT_SCORING_REPAIR_CPU.json"
+  ]
+}

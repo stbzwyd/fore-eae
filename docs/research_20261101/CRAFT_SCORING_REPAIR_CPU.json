@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "device": "TFRT_CPU_0",
+  "production_integrated": false,
+  "padding_counterexample": {
+    "old_CE": 0.010761559940874577,
+    "repaired_CE": 1.3862943649291992,
+    "changed_executed_predictions": false
+  },
+  "boundary_counterexample": {
+    "old_CE": 0.0673564001917839,
+    "repaired_CE": 1.3862943649291992,
+    "changed_current_step_predictions": false
+  },
+  "gradient_padding_max_abs": 0.0,
+  "gradient_future_max_abs": 0.0,
+  "real_current_step_gradient_nonzero": true,
+  "normalization_support_consistent": true,
+  "zero_timestep_mask_finite": true,
+  "jit_consistent": true,
+  "note": "These are objective counterexamples and helper checks, not evidence that a trained model exploited them."
+}

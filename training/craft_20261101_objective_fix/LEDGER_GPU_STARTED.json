@@ -1,0 +1,23 @@
+{
+  "evaluation_id": "craft_obj14_smoke20_obj1_20261101",
+  "name": "CRAFT repaired executable14D/current-step auxiliary single-GPU smoke",
+  "status": "RUNNING_INITIALIZATION",
+  "eval_machine": "deepx-a100-40g-3",
+  "eval_batch": "craft_obj14_20261101",
+  "seed": 42,
+  "data_change": "Same FM/data/recipe; independent auxiliary support repair. Old target smoke not reused.",
+  "train_machine_batch": "A100-3 / craft_20261101_obj14 / GPU0",
+  "eval_set_n": "20 requested smoke updates; no completed updates verified at receipt time",
+  "panels": {},
+  "whole": {
+    "CPU_contracts": "8/8 PASS",
+    "recipe_comparisons": "6/6 PASS",
+    "behavior_results": false
+  },
+  "verdict": "Technical smoke running; no behavior claim. Automatic guarded8GPU50->S1->full->control and SHA-verified H20 dev handoff deployed.",
+  "observed_utc": "2026-11-01T11:56:18.743999+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/DEPLOYMENT_VERIFIED.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/DEPLOYMENT_FINAL.json"
+  ]
+}

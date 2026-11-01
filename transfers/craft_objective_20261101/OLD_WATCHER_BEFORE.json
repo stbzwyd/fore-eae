@@ -1,0 +1,39 @@
+{
+  "state": {
+    "status": "WAIT_CHECKPOINT",
+    "completed": [],
+    "failed": [],
+    "utc": "2026-11-01T11:51:42.960275+00:00"
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "pid": 2861242,
+    "child_pid": 2861245,
+    "attempt": 0,
+    "utc": "2026-11-01T11:51:47.893280+00:00"
+  },
+  "identities": [
+    {
+      "pid": 2861242,
+      "start_ticks": 378116507,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_20261101/handoff.py",
+        "supervise"
+      ]
+    },
+    {
+      "pid": 2861245,
+      "start_ticks": 378116518,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_20261101/handoff.py",
+        "watch"
+      ]
+    }
+  ]
+}

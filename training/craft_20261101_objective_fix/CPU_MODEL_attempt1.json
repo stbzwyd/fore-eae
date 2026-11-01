@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "contracts": [
+    1,
+    2,
+    3,
+    4,
+    8
+  ],
+  "parity": {
+    "note": "Auxiliary objective intentionally changed; only FM/inference compare to old recipe",
+    "old_total": 9.325594902038574,
+    "new_total": 9.740456581115723,
+    "fm_loss_difference": 0.0
+  },
+  "exact_prefix_difference": 0,
+  "state_instruction_difference": 0,
+  "state_change_difference": 3.440428137779236,
+  "bottleneck_difference": 0,
+  "cf_action_gradient_max": 0,
+  "cf_skill_gradient_max": 2.524672269821167,
+  "skill_state_gradient_max": 0,
+  "sample_shape": [
+    2,
+    3,
+    32
+  ],
+  "sample_original_difference": 7.152557373046875e-07
+}

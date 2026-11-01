@@ -1,0 +1,50 @@
+{
+  "status": "STARTED_PENDING_HEARTBEAT",
+  "utc": "2026-11-01T11:54:25.880083+00:00",
+  "retired_idle_owners": [
+    {
+      "pid": 3240060,
+      "start_ticks": 380138316,
+      "state": "S",
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/queue_memory.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 3240062,
+      "start_ticks": 380138331,
+      "state": "S",
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/queue_memory.py",
+        "--run"
+      ]
+    }
+  ],
+  "new_supervisor": {
+    "pid": 3395031,
+    "start_ticks": 381608581,
+    "state": "R",
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/queue_objective.py",
+      "--supervise"
+    ]
+  },
+  "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/supervisor_launch_1793534065863206395.log",
+  "old_runtime_archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/handoff_20261101T1156Z",
+  "recipe_comparison": "PASS",
+  "source_proof": "41 SHA verified",
+  "gpu7_untouched": true
+}

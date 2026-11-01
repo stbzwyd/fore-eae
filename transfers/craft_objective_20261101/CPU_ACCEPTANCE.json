@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "checks": {
+    "three_expected_obj14_keys": true,
+    "new_outbox_only": true,
+    "old_experiment_rejected": true,
+    "bad_bytes_rejected": true,
+    "bad_bytes_preserved": true,
+    "sha_promotion_registered_six_jobs": true,
+    "promotion_idempotent": true,
+    "baseline_exactly_unchanged": true,
+    "three_checkpoints_nine_dev_jobs": true,
+    "all_mappings_exact": true,
+    "dev_only_same_frozen_batch": true,
+    "sealed_only_after_all_three": true,
+    "existing_receiver_key_rejected": true
+  },
+  "fixture": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/validation/1793533818042354671",
+  "source_sha256": {
+    "transfers/craft_objective_20261101/handoff.py": "f81bfb256b95e57cee27e1c0c7907233b5fb28d33fb5897c4b20f8ad75d2adf9",
+    "transfers/craft_objective_20261101/check_cpu.py": "b346e98a971c246ecb17b0eaa471894434651d82dcc2069d0010f1bb4c7d37b0",
+    "transfers/craft_20261101/handoff.py": "368604943a3c675e9f14208f5c86f06ff76fd454ced2c956e07921e0b3cab0cc"
+  },
+  "transport_chunk_size": 268435456,
+  "existing_authenticated_channel_only": true,
+  "note": "CPU fixture only; does not mean real checkpoint transferred or evaluation started."
+}

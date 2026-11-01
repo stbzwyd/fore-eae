@@ -1,0 +1,22 @@
+{
+  "status": "PASS_STATIC_PREPARATION_ONLY",
+  "utc": "2026-11-01T11:46:19.864877+00:00",
+  "checks": [
+    "three files parse",
+    "launcher and queue plan agree",
+    "1000/9000/9000 stage steps",
+    "same independent S1 init for full/control",
+    "no new runtime or process started"
+  ],
+  "source_sha256": {
+    "launch.py": "8d235ffe0cd9036e6b00a198bb3539db150ffc6592aacefcd2cd6119dfe327c0",
+    "queue_objective.py": "15078e7e53da0486e257a8a303212997421c31d6576a063b6f47a69b16c15a41",
+    "train_runner.py": "719b9098b8ca1434e04b4cead77db555a86d1bcf0cdca43a98ce9fdb2a55281e"
+  },
+  "not_validated": [
+    "new objective CPU contracts",
+    "dynamic imported recipe equivalence",
+    "GPU smoke",
+    "H20 integration deployment"
+  ]
+}

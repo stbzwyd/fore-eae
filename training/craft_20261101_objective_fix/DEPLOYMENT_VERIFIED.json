@@ -1,0 +1,170 @@
+{
+  "status": "RUNNING_NEW_OBJECTIVE_SINGLE_GPU_SMOKE",
+  "observed_utc": "2026-11-01T11:56:18.743999+00:00",
+  "current": {
+    "phase": "RUNNING_smoke20_obj1",
+    "utc": "2026-11-01T11:56:09.073656+00:00",
+    "owner": {
+      "pid": 3395041,
+      "start_ticks": 381608646
+    },
+    "child": {
+      "pid": 3395051,
+      "start_ticks": 381608765
+    },
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/jobs/smoke20_obj1/train_1793534067712588092.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "16"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "1"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "1"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "1"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "1"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "1"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "1"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "14064"
+      ]
+    },
+    "compute_apps": "3275741, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n3277644, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-01T11:56:06.731635+00:00",
+    "owner": {
+      "pid": 3395031,
+      "start_ticks": 381608581
+    },
+    "child": {
+      "pid": 3395041,
+      "start_ticks": 381608646
+    },
+    "attempt": 0,
+    "objective_revision": "obj14_tmask_20261101"
+  },
+  "trainer": {
+    "pid": 3395054,
+    "argv": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/launch.py",
+      "--mode",
+      "train",
+      "--stage",
+      "full",
+      "--smoke",
+      "20"
+    ],
+    "started_epoch": 1793534067.898523
+  },
+  "old_smoke_status": "20/20 PASS on old objective, not reused as new GPU evidence",
+  "new_gpu_smoke_pass": false,
+  "new_behavior_results": false,
+  "chain": "single20 -> all8 smoke50 -> S1 1000 -> full9000 -> control9000",
+  "first_dev": "full4000 -> SHA transfer -> existing H20 frozen dev batch",
+  "recipe_comparison": {
+    "status": "PASS",
+    "utc": "2026-11-01T11:50:27.423560+00:00",
+    "rows": [
+      {
+        "stage": "s1",
+        "smoke": 0,
+        "k": 16,
+        "batch": 64,
+        "steps": 1000,
+        "old_model": "CraftPi0Config",
+        "new_model": "CraftObjectiveFixConfig",
+        "all_other_fields_equal_after_name_mapping": true
+      },
+      {
+        "stage": "full",
+        "smoke": 0,
+        "k": 16,
+        "batch": 64,
+        "steps": 9000,
+        "old_model": "CraftPi0Config",
+        "new_model": "CraftObjectiveFixConfig",
+        "all_other_fields_equal_after_name_mapping": true
+      },
+      {
+        "stage": "control",
+        "smoke": 0,
+        "k": 16,
+        "batch": 64,
+        "steps": 9000,
+        "old_model": "CraftPi0Config",
+        "new_model": "CraftObjectiveFixConfig",
+        "all_other_fields_equal_after_name_mapping": true
+      },
+      {
+        "stage": "full",
+        "smoke": 20,
+        "k": 16,
+        "batch": 8,
+        "steps": 9000,
+        "old_model": "CraftPi0Config",
+        "new_model": "CraftObjectiveFixConfig",
+        "all_other_fields_equal_after_name_mapping": true
+      },
+      {
+        "stage": "full",
+        "smoke": 50,
+        "k": 16,
+        "batch": 64,
+        "steps": 9000,
+        "old_model": "CraftPi0Config",
+        "new_model": "CraftObjectiveFixConfig",
+        "all_other_fields_equal_after_name_mapping": true
+      },
+      {
+        "stage": "full",
+        "smoke": 50,
+        "k": 8,
+        "batch": 64,
+        "steps": 9000,
+        "old_model": "CraftPi0Config",
+        "new_model": "CraftObjectiveFixConfig",
+        "all_other_fields_equal_after_name_mapping": true
+      }
+    ],
+    "scope": "Dynamic configuration comparison; no GPU use or training."
+  }
+}
