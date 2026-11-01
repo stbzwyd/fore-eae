@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-01T02:57:02.285371+00:00",
+  "queue_pointer": {
+    "registry": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/queue_revision_cfg_stop_1793501455200710755.json",
+    "sha256": "7a6bb44453ff7ca6708b9d6e3b92e34e4fd5f62d75a180afa951abc812019401",
+    "reason": "claude-cfg-stop-20261101"
+  },
+  "cancelled": {
+    "a100fx_20261031_e0_fm42cfg15_r1": {
+      "status": "STOPPED_BY_DECISION_20261101",
+      "attempt": 0,
+      "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42cfg15_r1/attempt0",
+      "runner": null,
+      "gpu": 2,
+      "actual_name": "a100fx_20261031_e0_fm42cfg15_r1",
+      "primary_attempt_policy": "earliest valid native attempt, independent of score",
+      "extra_attempts": [],
+      "adopted_native_without_runner": false,
+      "started_utc": "2026-10-31T22:30:28.406729+00:00",
+      "decision_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cfg_stop_20261101/a100_1793501455127274336/RESULT.json",
+      "completed_scenes": 54
+    },
+    "a100fx_20261031_e0_fm43cfg15_r1": {
+      "status": "STOPPED_BY_DECISION_20261101",
+      "attempt": 0,
+      "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43cfg15_r1/attempt0",
+      "runner": null,
+      "gpu": 5,
+      "actual_name": "a100fx_20261031_e0_fm43cfg15_r1",
+      "primary_attempt_policy": "earliest valid native attempt, independent of score",
+      "extra_attempts": [],
+      "adopted_native_without_runner": false,
+      "started_utc": "2026-10-31T21:25:02.696488+00:00",
+      "decision_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cfg_stop_20261101/a100_1793501455127274336/RESULT.json",
+      "completed_scenes": 84
+    },
+    "a100fx_20261031_e0_fm43cfg15_r0": {
+      "status": "STOPPED_BY_DECISION_20261101",
+      "attempt": 0,
+      "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43cfg15_r0/attempt0",
+      "runner": null,
+      "gpu": 6,
+      "actual_name": "a100fx_20261031_e0_fm43cfg15_r0",
+      "primary_attempt_policy": "earliest valid native attempt, independent of score",
+      "extra_attempts": [],
+      "adopted_native_without_runner": false,
+      "started_utc": "2026-10-31T21:03:41.589211+00:00",
+      "decision_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cfg_stop_20261101/a100_1793501455127274336/RESULT.json",
+      "completed_scenes": 88
+    },
+    "a100fx_20261031_e0_fm42cfg15_r0": {
+      "status": "STOPPED_BY_DECISION_20261101",
+      "attempt": 0,
+      "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42cfg15_r0/attempt0",
+      "runner": null,
+      "gpu": 1,
+      "actual_name": "a100fx_20261031_e0_fm42cfg15_r0",
+      "primary_attempt_policy": "earliest valid native attempt, independent of score",
+      "extra_attempts": [],
+      "adopted_native_without_runner": false,
+      "started_utc": "2026-10-31T22:18:31.327007+00:00",
+      "decision_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cfg_stop_20261101/a100_1793501455127274336/RESULT.json",
+      "completed_scenes": 62
+    }
+  },
+  "kept_running": [
+    {
+      "name": "a100r2_20261030_e1_fm43cfg15_original",
+      "gpu": 4
+    },
+    {
+      "name": "a100r2_20261030_e1_fm43cfg15_screen2",
+      "gpu": 0
+    },
+    {
+      "name": "a100r2add_20261031_e1_fm42cfg15_original",
+      "gpu": 3
+    }
+  ],
+  "controller": 2990792,
+  "heartbeat": "2026-11-01T02:56:56.627580+00:00",
+  "craft": {
+    "phase": "RUNNING_smoke20",
+    "utc": "2026-11-01T02:56:52.165852+00:00",
+    "owner": {
+      "pid": 2814092,
+      "start_ticks": 378024974
+    },
+    "child": {
+      "pid": 2988250,
+      "start_ticks": 378348823
+    },
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/runtime/jobs/smoke20/train_1793501468286570357.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "19482"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "434"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "2"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "17362"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "19762"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "2"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "2"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "14149"
+      ]
+    },
+    "compute_apps": "2036180, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n2046777, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n2046780, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n2988251, GPU-38657441-775e-5c15-393d-3ad035227f36\n2250224, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n2259096, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n2259097, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n1996874, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n2007597, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n2007596, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n2974457, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n2984827, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "gpu": "0, 19482 MiB, 100 %\n1, 434 MiB, 0 %\n2, 2 MiB, 0 %\n3, 17858 MiB, 88 %\n4, 19762 MiB, 100 %\n5, 2 MiB, 0 %\n6, 2 MiB, 0 %\n7, 14149 MiB, 0 %\n",
+  "note": "First refresh observation timed out after30s while controller waited on NFS; later heartbeat confirms restart with cancellations preserved. No second restart."
+}

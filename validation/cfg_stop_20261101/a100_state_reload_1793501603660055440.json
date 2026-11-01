@@ -1,0 +1,2127 @@
+{
+  "before": {
+    "jobs": {
+      "a100r2_20261030_e0_press43_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e0_press43_r0/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e0_press43_r0",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e0_press43_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2551,
+          "conditions": {
+            "task": {
+              "rollouts": 737,
+              "successes": 697
+            },
+            "step": {
+              "rollouts": 737,
+              "successes": 698
+            },
+            "arm": {
+              "rollouts": 686,
+              "successes": 487
+            },
+            "object": {
+              "rollouts": 436,
+              "successes": 274
+            },
+            "motion": {
+              "rollouts": 697,
+              "successes": 395
+            }
+          },
+          "time": 1793363435.5264986
+        },
+        "finished_utc": "2026-10-30T12:30:49.832443+00:00",
+        "started_utc": "2026-10-30T02:26:07.936842+00:00"
+      },
+      "a100r2_20261030_e0_press43_r1": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e0_press43_r1/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e0_press43_r1",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e0_press43_r1",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2559,
+          "conditions": {
+            "task": {
+              "rollouts": 737,
+              "successes": 692
+            },
+            "step": {
+              "rollouts": 737,
+              "successes": 705
+            },
+            "arm": {
+              "rollouts": 686,
+              "successes": 493
+            },
+            "object": {
+              "rollouts": 436,
+              "successes": 274
+            },
+            "motion": {
+              "rollouts": 697,
+              "successes": 395
+            }
+          },
+          "time": 1793363303.1813362
+        },
+        "finished_utc": "2026-10-30T12:28:37.390804+00:00",
+        "started_utc": "2026-10-30T02:26:08.050619+00:00"
+      },
+      "a100r2_20261030_e0_fm43_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e0_fm43_r0/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e0_fm43_r0",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e0_fm43_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2613,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 709
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 705
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 498
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 282
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 419
+            }
+          },
+          "time": 1793363350.5192215
+        },
+        "finished_utc": "2026-10-30T12:29:13.576528+00:00",
+        "started_utc": "2026-10-30T02:26:08.158714+00:00"
+      },
+      "a100r2_20261030_e0_fm43_r1": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e0_fm43_r1/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e0_fm43_r1",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e0_fm43_r1",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2609,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 702
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 713
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 496
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 279
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 419
+            }
+          },
+          "time": 1793363317.2262263
+        },
+        "finished_utc": "2026-10-30T12:28:55.900044+00:00",
+        "started_utc": "2026-10-30T02:26:08.390851+00:00"
+      },
+      "a100r2_20261030_e0_cfgplain_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e0_cfgplain_r0/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e0_cfgplain_r0",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e0_cfgplain_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2573,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 710
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 707
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 495
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 280
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 381
+            }
+          },
+          "time": 1793363038.9790907
+        },
+        "finished_utc": "2026-10-30T12:24:08.874491+00:00",
+        "started_utc": "2026-10-30T02:26:08.543481+00:00"
+      },
+      "a100r2_20261030_e0_cfgplain_r1": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e0_cfgplain_r1/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e0_cfgplain_r1",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e0_cfgplain_r1",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2563,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 706
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 712
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 499
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 277
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 369
+            }
+          },
+          "time": 1793363087.90697
+        },
+        "finished_utc": "2026-10-30T12:24:58.884322+00:00",
+        "started_utc": "2026-10-30T02:26:08.677600+00:00"
+      },
+      "a100r2_20261030_e0_cfg15_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e0_cfg15_r0/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e0_cfg15_r0",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e0_cfg15_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2550,
+          "conditions": {
+            "task": {
+              "rollouts": 737,
+              "successes": 699
+            },
+            "step": {
+              "rollouts": 737,
+              "successes": 705
+            },
+            "arm": {
+              "rollouts": 686,
+              "successes": 499
+            },
+            "object": {
+              "rollouts": 436,
+              "successes": 280
+            },
+            "motion": {
+              "rollouts": 697,
+              "successes": 367
+            }
+          },
+          "time": 1793363766.7121725
+        },
+        "finished_utc": "2026-10-30T12:36:20.116887+00:00",
+        "started_utc": "2026-10-30T02:26:08.846259+00:00"
+      },
+      "a100r2_20261030_e1_fm43_original": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43_original/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_fm43_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43_original/attempt1",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43_original/attempt2"
+        ],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_fm43_original",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 112,
+          "success_rate": 0.7,
+          "calls": 2154,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 17
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 8
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 16
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 13
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 13
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 20
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 9
+            }
+          },
+          "time": 1793395019.7002347
+        },
+        "finished_utc": "2026-10-31T01:54:10.479840+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793411650479864532.json"
+      },
+      "a100r2_20261030_e1_press43_original": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_press43_original/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_press43_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_press43_original/attempt1",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_press43_original/attempt2"
+        ],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_press43_original",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 95,
+          "success_rate": 0.59375,
+          "calls": 2404,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 18
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 5
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 11
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 16
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 11
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 15
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 5
+            }
+          },
+          "time": 1793399297.9280114
+        },
+        "finished_utc": "2026-10-31T01:54:20.149949+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793411660149973589.json"
+      },
+      "a100r2_20261030_e1_fm43_screen2": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43_screen2/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_fm43_screen2",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_fm43_screen2",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 109,
+          "success_rate": 0.68125,
+          "calls": 2116,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 18
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 9
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 15
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 9
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 7
+            }
+          },
+          "time": 1793394924.64338
+        },
+        "finished_utc": "2026-10-31T01:54:22.884772+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793411662884791286.json"
+      },
+      "a100r2_20261030_e1_press43_screen2": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_press43_screen2/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_press43_screen2",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_press43_screen2",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 104,
+          "success_rate": 0.65,
+          "calls": 2236,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 9
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 15
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 14
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 13
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 15
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 5
+            }
+          },
+          "time": 1793429871.041638
+        },
+        "finished_utc": "2026-10-31T06:58:03.145635+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793429883145647386.json"
+      },
+      "a100r2_20261030_e0_fm42_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e0_fm42_r0/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e0_fm42_r0",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e0_fm42_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2596,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 707
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 715
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 507
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 280
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 387
+            }
+          },
+          "time": 1793430812.6570828
+        },
+        "finished_utc": "2026-10-31T07:13:36.907803+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793430816907830895.json"
+      },
+      "a100r2_20261030_e1_fm42_original": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm42_original/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_fm42_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_fm42_original",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 113,
+          "success_rate": 0.70625,
+          "calls": 2077,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 20
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 9
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 13
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 13
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 9
+            }
+          },
+          "time": 1793442149.0823257
+        },
+        "finished_utc": "2026-10-31T10:22:43.520884+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793442163520903680.json"
+      },
+      "a100r2_20261030_e1_cfgplain_original": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_cfgplain_original/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_cfgplain_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_cfgplain_original",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 98,
+          "success_rate": 0.6125,
+          "calls": 2327,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 6
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 15
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 13
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 9
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 15
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 4
+            }
+          },
+          "time": 1793446244.6683815
+        },
+        "finished_utc": "2026-10-31T11:30:50.592025+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793446250592048580.json"
+      },
+      "a100r2_20261030_e1_cfg15_original": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_cfg15_original/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_cfg15_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_cfg15_original",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 96,
+          "success_rate": 0.6,
+          "calls": 2395,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 16
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 7
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 14
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 12
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 8
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 15
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 7
+            }
+          },
+          "time": 1793447237.2121954
+        },
+        "finished_utc": "2026-10-31T11:47:30.645027+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793447250645048316.json"
+      },
+      "a100r2_20261030_e1_bridgepos_original": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_bridgepos_original/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_bridgepos_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_bridgepos_original",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 100,
+          "success_rate": 0.625,
+          "calls": 2301,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 20
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 9
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 9
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 11
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 10
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 6
+            }
+          },
+          "time": 1793445374.7587566
+        },
+        "finished_utc": "2026-10-31T11:16:28.532142+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793445388532164425.json"
+      },
+      "a100r2_20261030_e1_fm42_screen2": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm42_screen2/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_fm42_screen2",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_fm42_screen2",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 101,
+          "success_rate": 0.63125,
+          "calls": 2237,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 16
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 8
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 15
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 7
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 15
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 15
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 8
+            }
+          },
+          "time": 1793444349.609458
+        },
+        "finished_utc": "2026-10-31T10:59:16.689277+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793444356689297774.json"
+      },
+      "a100fx_20261031_e0_press43_r0__fix_hammer20": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_press43_r0__fix_hammer20/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_press43_r0__fix_hammer20",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_press43_r0__fix_hammer20",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 214,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 39
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 20
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 35
+            }
+          },
+          "time": 1793432793.0800986
+        },
+        "finished_utc": "2026-10-31T07:46:37.210410+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793432797210420925.json"
+      },
+      "a100fx_20261031_e0_press43_r0__fix_ranking11": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_press43_r0__fix_ranking11/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_press43_r0__fix_ranking11",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_press43_r0__fix_ranking11",
+          "complete": true,
+          "episodes": 11,
+          "expected": 11,
+          "successes": 459,
+          "conditions": {
+            "task": {
+              "rollouts": 132,
+              "successes": 121
+            },
+            "step": {
+              "rollouts": 132,
+              "successes": 119
+            },
+            "arm": {
+              "rollouts": 115,
+              "successes": 94
+            },
+            "object": {
+              "rollouts": 99,
+              "successes": 50
+            },
+            "motion": {
+              "rollouts": 130,
+              "successes": 75
+            }
+          },
+          "time": 1793437248.6694415
+        },
+        "finished_utc": "2026-10-31T09:00:50.450429+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793437250450438469.json"
+      },
+      "a100fx_20261031_e0_press43_r1__fix_hammer20": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_press43_r1__fix_hammer20/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_press43_r1__fix_hammer20",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_press43_r1__fix_hammer20",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 214,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 40
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 20
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 34
+            }
+          },
+          "time": 1793435668.8785937
+        },
+        "finished_utc": "2026-10-31T08:34:34.298752+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793435674298761520.json"
+      },
+      "a100fx_20261031_e0_press43_r1__fix_ranking11": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_press43_r1__fix_ranking11/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_press43_r1__fix_ranking11",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_press43_r1__fix_ranking11",
+          "complete": true,
+          "episodes": 11,
+          "expected": 11,
+          "successes": 463,
+          "conditions": {
+            "task": {
+              "rollouts": 132,
+              "successes": 120
+            },
+            "step": {
+              "rollouts": 132,
+              "successes": 123
+            },
+            "arm": {
+              "rollouts": 115,
+              "successes": 96
+            },
+            "object": {
+              "rollouts": 99,
+              "successes": 50
+            },
+            "motion": {
+              "rollouts": 130,
+              "successes": 74
+            }
+          },
+          "time": 1793442092.935057
+        },
+        "finished_utc": "2026-10-31T10:21:35.481415+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793442095481427876.json"
+      },
+      "a100fx_20261031_e0_fm43_r1__fix_hammer20": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43_r1__fix_hammer20/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_fm43_r1__fix_hammer20",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_fm43_r1__fix_hammer20",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 212,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 39
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 20
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 33
+            }
+          },
+          "time": 1793440147.013214
+        },
+        "finished_utc": "2026-10-31T09:49:19.927964+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793440159927973307.json"
+      },
+      "a100fx_20261031_e0_fm43_r1__fix_ranking11": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43_r1__fix_ranking11/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_fm43_r1__fix_ranking11",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_fm43_r1__fix_ranking11",
+          "complete": true,
+          "episodes": 11,
+          "expected": 11,
+          "successes": 473,
+          "conditions": {
+            "task": {
+              "rollouts": 132,
+              "successes": 118
+            },
+            "step": {
+              "rollouts": 132,
+              "successes": 125
+            },
+            "arm": {
+              "rollouts": 115,
+              "successes": 98
+            },
+            "object": {
+              "rollouts": 99,
+              "successes": 55
+            },
+            "motion": {
+              "rollouts": 130,
+              "successes": 77
+            }
+          },
+          "time": 1793446803.7212844
+        },
+        "finished_utc": "2026-10-31T11:40:09.884506+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793446809884528238.json"
+      },
+      "a100fx_20261031_e0_fm42_r1": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42_r1/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_fm42_r1",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_fm42_r1",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2601,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 706
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 719
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 510
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 280
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 386
+            }
+          },
+          "time": 1793475076.8021867
+        },
+        "finished_utc": "2026-10-31T19:31:32.064926+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793475092064937763.json"
+      },
+      "a100fx_20261031_e0_cfg15_r1": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_cfg15_r1/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_cfg15_r1",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_cfg15_r1",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2564,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 704
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 713
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 495
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 281
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 371
+            }
+          },
+          "time": 1793475872.068097
+        },
+        "finished_utc": "2026-10-31T19:44:37.567396+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793475877567408319.json"
+      },
+      "a100fx_20261031_e0_bridgepos_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_bridgepos_r0/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_bridgepos_r0",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_bridgepos_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2623,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 713
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 706
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 510
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 283
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 411
+            }
+          },
+          "time": 1793477521.0242658
+        },
+        "finished_utc": "2026-10-31T20:12:14.435913+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793477534435929960.json"
+      },
+      "a100fx_20261031_e0_bridgepos_r1": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_bridgepos_r1/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_bridgepos_r1",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_bridgepos_r1",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2620,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 710
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 717
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 507
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 280
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 406
+            }
+          },
+          "time": 1793478683.780613
+        },
+        "finished_utc": "2026-10-31T20:31:41.386801+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793478701386827699.json"
+      },
+      "a100r2_20261030_e1_cfgplain_screen2": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_cfgplain_screen2/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_cfgplain_screen2",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_cfgplain_screen2",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 105,
+          "success_rate": 0.65625,
+          "calls": 2190,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 18
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 6
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 15
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 9
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 8
+            }
+          },
+          "time": 1793478790.2267838
+        },
+        "finished_utc": "2026-10-31T20:33:24.612423+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793478804612446075.json"
+      },
+      "a100r2_20261030_e1_cfg15_screen2": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_cfg15_screen2/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_cfg15_screen2",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_cfg15_screen2",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 101,
+          "success_rate": 0.63125,
+          "calls": 2219,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 18
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 8
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 13
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 6
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 8
+            }
+          },
+          "time": 1793479859.5642254
+        },
+        "finished_utc": "2026-10-31T20:51:08.169797+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793479868169819881.json"
+      },
+      "a100r2_20261030_e1_bridgepos_screen2": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_bridgepos_screen2/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100r2_20261030_e1_bridgepos_screen2",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100r2_20261030_e1_bridgepos_screen2",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 105,
+          "success_rate": 0.65625,
+          "calls": 2168,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 16
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 10
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 13
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 9
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 9
+            }
+          },
+          "time": 1793479050.2657049
+        },
+        "finished_utc": "2026-10-31T20:37:42.188216+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793479062188235271.json"
+      },
+      "a100fx_20261031_e0_cfgplain_r0__fix_hammer20": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_cfgplain_r0__fix_hammer20/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_cfgplain_r0__fix_hammer20",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_cfgplain_r0__fix_hammer20",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 213,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 40
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 20
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 33
+            }
+          },
+          "time": 1793478127.7267287
+        },
+        "finished_utc": "2026-10-31T20:22:13.761769+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793478133761779511.json"
+      },
+      "a100fx_20261031_e0_cfgplain_r0__fix_ranking11": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_cfgplain_r0__fix_ranking11/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_cfgplain_r0__fix_ranking11",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_cfgplain_r0__fix_ranking11",
+          "complete": true,
+          "episodes": 11,
+          "expected": 11,
+          "successes": 459,
+          "conditions": {
+            "task": {
+              "rollouts": 132,
+              "successes": 119
+            },
+            "step": {
+              "rollouts": 132,
+              "successes": 119
+            },
+            "arm": {
+              "rollouts": 115,
+              "successes": 96
+            },
+            "object": {
+              "rollouts": 99,
+              "successes": 54
+            },
+            "motion": {
+              "rollouts": 130,
+              "successes": 71
+            }
+          },
+          "time": 1793482822.7161937
+        },
+        "finished_utc": "2026-10-31T21:40:29.764220+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793482829764229408.json"
+      },
+      "a100fx_20261031_e0_cfgplain_r1__fix_hammer20": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_cfgplain_r1__fix_hammer20/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_cfgplain_r1__fix_hammer20",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_cfgplain_r1__fix_hammer20",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 210,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 40
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 20
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 30
+            }
+          },
+          "time": 1793480614.0004363
+        },
+        "finished_utc": "2026-10-31T21:03:40.799047+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793480620799058550.json"
+      },
+      "a100fx_20261031_e0_cfgplain_r1__fix_ranking11": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_cfgplain_r1__fix_ranking11/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_cfgplain_r1__fix_ranking11",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_cfgplain_r1__fix_ranking11",
+          "complete": true,
+          "episodes": 11,
+          "expected": 11,
+          "successes": 454,
+          "conditions": {
+            "task": {
+              "rollouts": 132,
+              "successes": 119
+            },
+            "step": {
+              "rollouts": 132,
+              "successes": 119
+            },
+            "arm": {
+              "rollouts": 115,
+              "successes": 95
+            },
+            "object": {
+              "rollouts": 99,
+              "successes": 54
+            },
+            "motion": {
+              "rollouts": 130,
+              "successes": 67
+            }
+          },
+          "time": 1793485094.384922
+        },
+        "finished_utc": "2026-10-31T22:18:30.400905+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793485110400916800.json"
+      },
+      "a100fx_20261031_e0_cfg15_r0__fix_hammer20": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_cfg15_r0__fix_hammer20/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_cfg15_r0__fix_hammer20",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_cfg15_r0__fix_hammer20",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 214,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 40
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 20
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 34
+            }
+          },
+          "time": 1793481896.655541
+        },
+        "finished_utc": "2026-10-31T21:25:02.228349+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793481902228367338.json"
+      },
+      "a100fx_20261031_e0_cfg15_r0__fix_ranking11": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_cfg15_r0__fix_ranking11/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_cfg15_r0__fix_ranking11",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_cfg15_r0__fix_ranking11",
+          "complete": true,
+          "episodes": 11,
+          "expected": 11,
+          "successes": 457,
+          "conditions": {
+            "task": {
+              "rollouts": 132,
+              "successes": 120
+            },
+            "step": {
+              "rollouts": 132,
+              "successes": 120
+            },
+            "arm": {
+              "rollouts": 115,
+              "successes": 95
+            },
+            "object": {
+              "rollouts": 99,
+              "successes": 53
+            },
+            "motion": {
+              "rollouts": 130,
+              "successes": 69
+            }
+          },
+          "time": 1793485825.461159
+        },
+        "finished_utc": "2026-10-31T22:30:27.885258+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793485827885266813.json"
+      },
+      "a100fx_20261031_e0_fm42_r0__fix_hammer20": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42_r0__fix_hammer20/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_fm42_r0__fix_hammer20",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_fm42_r0__fix_hammer20",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 201,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 38
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 20
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 23
+            }
+          },
+          "time": 1793482207.8947537
+        },
+        "finished_utc": "2026-10-31T21:30:15.940379+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793482215940396431.json"
+      },
+      "a100fx_20261031_e0_fm42_r0__fix_ranking11": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42_r0__fix_ranking11/attempt0",
+        "runner": null,
+        "gpu": null,
+        "actual_name": "a100fx_20261031_e0_fm42_r0__fix_ranking11",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "summary": {
+          "name": "a100fx_20261031_e0_fm42_r0__fix_ranking11",
+          "complete": true,
+          "episodes": 11,
+          "expected": 11,
+          "successes": 476,
+          "conditions": {
+            "task": {
+              "rollouts": 132,
+              "successes": 122
+            },
+            "step": {
+              "rollouts": 132,
+              "successes": 127
+            },
+            "arm": {
+              "rollouts": 115,
+              "successes": 99
+            },
+            "object": {
+              "rollouts": 99,
+              "successes": 54
+            },
+            "motion": {
+              "rollouts": 130,
+              "successes": 74
+            }
+          },
+          "time": 1793486772.7965276
+        },
+        "finished_utc": "2026-10-31T22:46:25.692860+00:00",
+        "reconciliation_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/reconciliation_r3/correction_1793486785692882117.json"
+      },
+      "a100fx_20261031_e0_fm43cfg15_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43cfg15_r0/attempt0",
+        "runner": {
+          "pid": 1883917,
+          "ticks": 376264152,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43cfg15_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43cfg15_r0/attempt0/job.json",
+            "--gpu",
+            "6",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 6,
+        "actual_name": "a100fx_20261031_e0_fm43cfg15_r0",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T21:03:41.589211+00:00"
+      },
+      "a100fx_20261031_e0_fm43cfg15_r1": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43cfg15_r1/attempt0",
+        "runner": {
+          "pid": 1977612,
+          "ticks": 376392263,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43cfg15_r1/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm43cfg15_r1/attempt0/job.json",
+            "--gpu",
+            "5",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 5,
+        "actual_name": "a100fx_20261031_e0_fm43cfg15_r1",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T21:25:02.696488+00:00"
+      },
+      "a100r2_20261030_e1_fm43cfg15_original": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_original/attempt0",
+        "runner": {
+          "pid": 1996777,
+          "ticks": 376423662,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_original/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_original/attempt0/job.json",
+            "--gpu",
+            "4",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 4,
+        "actual_name": "a100r2_20261030_e1_fm43cfg15_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T21:30:16.692239+00:00"
+      },
+      "a100r2_20261030_e1_fm43cfg15_screen2": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_screen2/attempt0",
+        "runner": {
+          "pid": 2036028,
+          "ticks": 376485051,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_screen2/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_screen2/attempt0/job.json",
+            "--gpu",
+            "0",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 0,
+        "actual_name": "a100r2_20261030_e1_fm43cfg15_screen2",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T21:40:30.581077+00:00"
+      },
+      "a100fx_20261031_e0_fm42cfg15_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42cfg15_r0/attempt0",
+        "runner": {
+          "pid": 2163508,
+          "ticks": 376713126,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42cfg15_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42cfg15_r0/attempt0/job.json",
+            "--gpu",
+            "1",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 1,
+        "actual_name": "a100fx_20261031_e0_fm42cfg15_r0",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T22:18:31.327007+00:00"
+      },
+      "a100fx_20261031_e0_fm42cfg15_r1": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42cfg15_r1/attempt0",
+        "runner": {
+          "pid": 2201811,
+          "ticks": 376784834,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42cfg15_r1/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100fx_20261031_e0_fm42cfg15_r1/attempt0/job.json",
+            "--gpu",
+            "2",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 2,
+        "actual_name": "a100fx_20261031_e0_fm42cfg15_r1",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T22:30:28.406729+00:00"
+      },
+      "a100r2add_20261031_e1_fm42cfg15_original": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_original/attempt0",
+        "runner": {
+          "pid": 2250133,
+          "ticks": 376880655,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_original/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_original/attempt0/job.json",
+            "--gpu",
+            "3",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 3,
+        "actual_name": "a100r2add_20261031_e1_fm42cfg15_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T22:46:26.622081+00:00"
+      }
+    },
+    "smoke_peak_MiB": {
+      "0": 8643,
+      "1": 14049
+    },
+    "pid": 2251014,
+    "heartbeat_utc": "2026-11-01T02:53:05.482181+00:00",
+    "batch_id": "a100_round2_20261030_v1",
+    "machine": "a100-3",
+    "phase": "EVALUATING_OR_WAIT_MANIFEST",
+    "smoke_accepted": true,
+    "sims_per_gpu": 2,
+    "fixed_resources": {
+      "gpus_per_job": 1,
+      "sims_per_gpu": 2,
+      "OMP_NUM_THREADS": 8
+    },
+    "gpu_dynamic_peak_MiB": {
+      "0": 21242,
+      "1": 22442,
+      "2": 21316,
+      "3": 21147,
+      "4": 21939,
+      "5": 20920,
+      "6": 20915
+    },
+    "waiting_errors": {
+      "a100r2_20261030_e0_fm42_r1": "TECHNICAL_HOLD_E0_EXPERT_PAIRING",
+      "a100r2_20261030_e0_cfg15_r1": "TECHNICAL_HOLD_E0_EXPERT_PAIRING",
+      "a100r2_20261030_e0_bridgepos_r0": "TECHNICAL_HOLD_E0_EXPERT_PAIRING",
+      "a100r2_20261030_e0_bridgepos_r1": "TECHNICAL_HOLD_E0_EXPERT_PAIRING"
+    },
+    "training_drain_active": true
+  },
+  "keeper": {
+    "pid": 2251012,
+    "ppid": 1,
+    "ticks": 370051772,
+    "state": "S",
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-u",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/keeper_r5.py"
+    ]
+  },
+  "old_controller": {
+    "pid": 2251014,
+    "ticks": 370051804,
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-u",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/controller_r4.py",
+      "--run"
+    ],
+    "state": "S",
+    "script": null
+  },
+  "cancelled": [
+    "a100fx_20261031_e0_fm42cfg15_r0",
+    "a100fx_20261031_e0_fm42cfg15_r1",
+    "a100fx_20261031_e0_fm43cfg15_r0",
+    "a100fx_20261031_e0_fm43cfg15_r1"
+  ]
+}

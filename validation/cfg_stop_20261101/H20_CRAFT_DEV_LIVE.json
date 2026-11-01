@@ -1,0 +1,161 @@
+{
+  "jobs": {
+    "craftdev_20261101_fm42_e0_r0": {
+      "status": "RUNNING",
+      "attempt": 0,
+      "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e0_r0/attempt0",
+      "actual_name": "craftdev_20261101_fm42_e0_r0",
+      "runner": {
+        "pid": 739936,
+        "ticks": 818816499,
+        "uid": 0,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+          "--attempt-dir",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e0_r0/attempt0",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e0_r0/attempt0/job.json",
+          "--gpu",
+          "1",
+          "--sims",
+          "2"
+        ],
+        "state": "S",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+        "native_without_runner": false
+      },
+      "primary_attempt_policy": "earliest_valid_no_score_selection",
+      "started_utc": "2026-11-01T02:57:56.132908+00:00",
+      "gpu": 1
+    },
+    "craftdev_20261101_fm42_e0_r1": {
+      "status": "RUNNING",
+      "attempt": 0,
+      "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e0_r1/attempt0",
+      "actual_name": "craftdev_20261101_fm42_e0_r1",
+      "runner": {
+        "pid": 739937,
+        "ticks": 818816499,
+        "uid": 0,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+          "--attempt-dir",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e0_r1/attempt0",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e0_r1/attempt0/job.json",
+          "--gpu",
+          "2",
+          "--sims",
+          "2"
+        ],
+        "state": "S",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+        "native_without_runner": false
+      },
+      "primary_attempt_policy": "earliest_valid_no_score_selection",
+      "started_utc": "2026-11-01T02:57:56.133912+00:00",
+      "gpu": 2
+    },
+    "craftdev_20261101_fm42_e1_r0": {
+      "status": "RUNNING",
+      "attempt": 0,
+      "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e1_r0/attempt0",
+      "actual_name": "craftdev_20261101_fm42_e1_r0",
+      "runner": {
+        "pid": 739938,
+        "ticks": 818816499,
+        "uid": 0,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+          "--attempt-dir",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e1_r0/attempt0",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_fm42_e1_r0/attempt0/job.json",
+          "--gpu",
+          "3",
+          "--sims",
+          "2"
+        ],
+        "state": "S",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+        "native_without_runner": false
+      },
+      "primary_attempt_policy": "earliest_valid_no_score_selection",
+      "started_utc": "2026-11-01T02:57:56.134836+00:00",
+      "gpu": 3
+    }
+  },
+  "pid": 248987,
+  "heartbeat_utc": "2026-11-01T02:58:20.625221+00:00",
+  "machine": "h20-4",
+  "batch_id": "h20_craft_dev_20261101",
+  "registered_jobs": 3,
+  "idle_since": {
+    "4": 1793501490.3892896,
+    "5": 1793501490.3893335,
+    "6": 1793501490.3893747,
+    "7": 1793501490.3894143
+  },
+  "resources": {
+    "utc": "2026-11-01T02:58:20.625181+00:00",
+    "rows": {
+      "0": [
+        "0",
+        "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+        "9879"
+      ],
+      "1": [
+        "1",
+        "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+        "8551"
+      ],
+      "2": [
+        "2",
+        "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+        "8547"
+      ],
+      "3": [
+        "3",
+        "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+        "8547"
+      ],
+      "4": [
+        "4",
+        "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+        "1"
+      ],
+      "5": [
+        "5",
+        "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+        "1"
+      ],
+      "6": [
+        "6",
+        "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+        "1"
+      ],
+      "7": [
+        "7",
+        "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+        "1"
+      ]
+    },
+    "compute_apps": "3871472, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n3874089, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n3874090, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n572962, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n572963, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n572961, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n",
+    "free_after_priority_grace": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "phase": "EVALUATING"
+}

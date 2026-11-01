@@ -1,0 +1,4495 @@
+{
+  "registry": {
+    "protocol": "cfg_strength_scan_fixed_expert160_v1",
+    "batch_id": "h20_cfgscan_20261031_v1",
+    "machine": "h20-4",
+    "host": "dsw-256313-7c5577578f-l44qk",
+    "created_utc": "2026-10-31T03:51:40.606629+00:00",
+    "jobs": [
+      {
+        "name": "h20cfg_20261031_fm42_plain_e0_r0",
+        "kind": "e0",
+        "case": "fm42_plain",
+        "model_group": "fm42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+            "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+            "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+          }
+        ],
+        "service": "plain",
+        "guidance_scale": 1.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm42_plain_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "wait_original_drop15": false,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_fm42_plain_e1_r0",
+        "kind": "e1",
+        "case": "fm42_plain",
+        "model_group": "fm42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+            "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+            "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+          }
+        ],
+        "service": "plain",
+        "guidance_scale": 1.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm42_plain_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          0,
+          0,
+          1,
+          1.0
+        ],
+        "wait_original_drop15": false,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_fm42_cfg125_e0_r0",
+        "kind": "e0",
+        "case": "fm42_cfg125",
+        "model_group": "fm42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+            "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+            "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.25,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm42_cfg125_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          0,
+          0,
+          1.25
+        ],
+        "wait_original_drop15": false,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_fm42_cfg125_e1_r0",
+        "kind": "e1",
+        "case": "fm42_cfg125",
+        "model_group": "fm42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+            "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+            "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.25,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm42_cfg125_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          0,
+          1,
+          1.25
+        ],
+        "wait_original_drop15": false,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_fm42_cfg150_e0_r0",
+        "kind": "e0",
+        "case": "fm42_cfg150",
+        "model_group": "fm42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+            "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+            "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.5,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm42_cfg150_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          0,
+          0,
+          1.5
+        ],
+        "wait_original_drop15": false,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_fm42_cfg150_e1_r0",
+        "kind": "e1",
+        "case": "fm42_cfg150",
+        "model_group": "fm42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+            "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+            "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.5,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm42_cfg150_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          0,
+          1,
+          1.5
+        ],
+        "wait_original_drop15": false,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_fm42_cfg200_e0_r0",
+        "kind": "e0",
+        "case": "fm42_cfg200",
+        "model_group": "fm42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+            "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+            "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 2.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm42_cfg200_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          0,
+          0,
+          2.0
+        ],
+        "wait_original_drop15": false,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_fm42_cfg200_e1_r0",
+        "kind": "e1",
+        "case": "fm42_cfg200",
+        "model_group": "fm42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+            "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+            "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 2.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm42_cfg200_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          0,
+          1,
+          2.0
+        ],
+        "wait_original_drop15": false,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_fm43_plain_e0_r0",
+        "kind": "e0",
+        "case": "fm43_plain",
+        "model_group": "fm43",
+        "training_seed": 43,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+            "sha256": "423d68c4d5dbb46ea6b2366e36d3020617207799d2a8d50979aa1f7627a94ef0"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.manifest.json",
+            "sha256": "65f2c338269ffe5f311c23e7d5a449dfac8ca39c764548a84ff9af353680270b"
+          }
+        ],
+        "service": "plain",
+        "guidance_scale": 1.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm43_plain_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          0,
+          1,
+          0,
+          1.0
+        ],
+        "wait_original_drop15": false,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_fm43_plain_e1_r0",
+        "kind": "e1",
+        "case": "fm43_plain",
+        "model_group": "fm43",
+        "training_seed": 43,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+            "sha256": "423d68c4d5dbb46ea6b2366e36d3020617207799d2a8d50979aa1f7627a94ef0"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.manifest.json",
+            "sha256": "65f2c338269ffe5f311c23e7d5a449dfac8ca39c764548a84ff9af353680270b"
+          }
+        ],
+        "service": "plain",
+        "guidance_scale": 1.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm43_plain_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          0,
+          1,
+          1,
+          1.0
+        ],
+        "wait_original_drop15": false,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_fm43_cfg125_e0_r0",
+        "kind": "e0",
+        "case": "fm43_cfg125",
+        "model_group": "fm43",
+        "training_seed": 43,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+            "sha256": "423d68c4d5dbb46ea6b2366e36d3020617207799d2a8d50979aa1f7627a94ef0"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.manifest.json",
+            "sha256": "65f2c338269ffe5f311c23e7d5a449dfac8ca39c764548a84ff9af353680270b"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.25,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm43_cfg125_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          1,
+          0,
+          1.25
+        ],
+        "wait_original_drop15": false,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_fm43_cfg125_e1_r0",
+        "kind": "e1",
+        "case": "fm43_cfg125",
+        "model_group": "fm43",
+        "training_seed": 43,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+            "sha256": "423d68c4d5dbb46ea6b2366e36d3020617207799d2a8d50979aa1f7627a94ef0"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.manifest.json",
+            "sha256": "65f2c338269ffe5f311c23e7d5a449dfac8ca39c764548a84ff9af353680270b"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.25,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm43_cfg125_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          1,
+          1,
+          1.25
+        ],
+        "wait_original_drop15": false,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_fm43_cfg150_e0_r0",
+        "kind": "e0",
+        "case": "fm43_cfg150",
+        "model_group": "fm43",
+        "training_seed": 43,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+            "sha256": "423d68c4d5dbb46ea6b2366e36d3020617207799d2a8d50979aa1f7627a94ef0"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.manifest.json",
+            "sha256": "65f2c338269ffe5f311c23e7d5a449dfac8ca39c764548a84ff9af353680270b"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.5,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm43_cfg150_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          1,
+          0,
+          1.5
+        ],
+        "wait_original_drop15": false,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_fm43_cfg150_e1_r0",
+        "kind": "e1",
+        "case": "fm43_cfg150",
+        "model_group": "fm43",
+        "training_seed": 43,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+            "sha256": "423d68c4d5dbb46ea6b2366e36d3020617207799d2a8d50979aa1f7627a94ef0"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.manifest.json",
+            "sha256": "65f2c338269ffe5f311c23e7d5a449dfac8ca39c764548a84ff9af353680270b"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.5,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm43_cfg150_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          1,
+          1,
+          1.5
+        ],
+        "wait_original_drop15": false,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_fm43_cfg200_e0_r0",
+        "kind": "e0",
+        "case": "fm43_cfg200",
+        "model_group": "fm43",
+        "training_seed": 43,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+            "sha256": "423d68c4d5dbb46ea6b2366e36d3020617207799d2a8d50979aa1f7627a94ef0"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.manifest.json",
+            "sha256": "65f2c338269ffe5f311c23e7d5a449dfac8ca39c764548a84ff9af353680270b"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 2.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm43_cfg200_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          1,
+          0,
+          2.0
+        ],
+        "wait_original_drop15": false,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_fm43_cfg200_e1_r0",
+        "kind": "e1",
+        "case": "fm43_cfg200",
+        "model_group": "fm43",
+        "training_seed": 43,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.json",
+            "sha256": "423d68c4d5dbb46ea6b2366e36d3020617207799d2a8d50979aa1f7627a94ef0"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/followup_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s43.manifest.json",
+            "sha256": "65f2c338269ffe5f311c23e7d5a449dfac8ca39c764548a84ff9af353680270b"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 2.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_fm43_cfg200_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          1,
+          1,
+          1,
+          2.0
+        ],
+        "wait_original_drop15": false,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_drop42_plain_e0_r0",
+        "kind": "e0",
+        "case": "drop42_plain",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "plain",
+        "guidance_scale": 1.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_plain_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          0,
+          1.0
+        ],
+        "wait_original_drop15": true,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_drop42_plain_e1_r0",
+        "kind": "e1",
+        "case": "drop42_plain",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "plain",
+        "guidance_scale": 1.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_plain_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          1,
+          1.0
+        ],
+        "wait_original_drop15": true,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_drop42_cfg125_e0_r0",
+        "kind": "e0",
+        "case": "drop42_cfg125",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.25,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          0,
+          1.25
+        ],
+        "wait_original_drop15": true,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_drop42_cfg125_e1_r0",
+        "kind": "e1",
+        "case": "drop42_cfg125",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.25,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          1,
+          1.25
+        ],
+        "wait_original_drop15": true,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_drop42_cfg150_e0_r0",
+        "kind": "e0",
+        "case": "drop42_cfg150",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.5,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          0,
+          1.5
+        ],
+        "wait_original_drop15": true,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_drop42_cfg150_e1_r0",
+        "kind": "e1",
+        "case": "drop42_cfg150",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.5,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          1,
+          1.5
+        ],
+        "wait_original_drop15": true,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      {
+        "name": "h20cfg_20261031_drop42_cfg200_e0_r0",
+        "kind": "e0",
+        "case": "drop42_cfg200",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 2.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          0,
+          2.0
+        ],
+        "wait_original_drop15": true,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      {
+        "name": "h20cfg_20261031_drop42_cfg200_e1_r0",
+        "kind": "e1",
+        "case": "drop42_cfg200",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 2.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          1,
+          2.0
+        ],
+        "wait_original_drop15": true,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      }
+    ],
+    "additional_scale15_reason": "Same-machine same-batch fixed-cache comparison needed to select among1.25/1.5/2.0; old scale1.5 results kept separately",
+    "original_drop15_gate": [
+      "e0_round220261029_cfgdrop10_cfg15",
+      "e1_round220261029_cfgdrop10_cfg15"
+    ],
+    "phase2_selection": "root CPU reporter writes immutable phase2 registry pointer; no selection by controller",
+    "phase1_base_jobs": 12,
+    "phase1_extra_same_batch_scale15_jobs": 4,
+    "conditional_drop_jobs": 8
+  },
+  "pointer": null,
+  "state": {
+    "jobs": {
+      "h20cfg_20261031_fm42_plain_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 3,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_plain_e0_r0/attempt3",
+        "actual_name": "h20cfg_20261031_fm42_plain_e0_r0_retry3",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T03:59:51.845360+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm42_plain_e0_r0_retry3",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2600,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 707
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 716
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 509
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 280
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 388
+            }
+          },
+          "time": 1793443459.8769774
+        },
+        "finished_utc": "2026-10-31T10:44:36.556392+00:00",
+        "gpu": 0
+      },
+      "h20cfg_20261031_fm42_plain_e1_r0": {
+        "status": "COMPLETE",
+        "attempt": 2,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_plain_e1_r0/attempt2",
+        "actual_name": "h20cfg_20261031_fm42_plain_e1_r0_retry2",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T07:24:47.688796+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm42_plain_e1_r0_retry2",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 107,
+          "success_rate": 0.66875,
+          "calls": 2178,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 8
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 16
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 13
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 4
+            }
+          },
+          "time": 1793456912.6209726
+        },
+        "finished_utc": "2026-10-31T14:28:50.333534+00:00",
+        "gpu": 5
+      },
+      "h20cfg_20261031_fm43_plain_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm43_plain_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm43_plain_e0_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T07:24:47.689968+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm43_plain_e0_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2617,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 712
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 706
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 498
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 280
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 421
+            }
+          },
+          "time": 1793456330.7052646
+        },
+        "finished_utc": "2026-10-31T14:18:58.687205+00:00",
+        "gpu": 6
+      },
+      "h20cfg_20261031_fm43_plain_e1_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm43_plain_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm43_plain_e1_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T07:24:47.691055+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm43_plain_e1_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 112,
+          "success_rate": 0.7,
+          "calls": 2092,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 10
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 15
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 11
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 15
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 9
+            }
+          },
+          "time": 1793456112.3628364
+        },
+        "finished_utc": "2026-10-31T14:15:14.024400+00:00",
+        "gpu": 7
+      },
+      "h20cfg_20261031_fm42_cfg125_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_cfg125_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm42_cfg125_e0_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T07:47:33.747104+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm42_cfg125_e0_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2596,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 715
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 715
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 508
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 281
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 377
+            }
+          },
+          "time": 1793458071.6222973
+        },
+        "finished_utc": "2026-10-31T14:47:59.237645+00:00",
+        "gpu": 1
+      },
+      "h20cfg_20261031_fm42_cfg150_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_cfg150_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm42_cfg150_e0_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T07:47:33.748336+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm42_cfg150_e0_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2591,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 710
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 719
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 507
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 279
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 376
+            }
+          },
+          "time": 1793458071.6823952
+        },
+        "finished_utc": "2026-10-31T14:47:59.311613+00:00",
+        "gpu": 2
+      },
+      "h20cfg_20261031_fm42_cfg200_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_cfg200_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm42_cfg200_e0_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T07:47:33.749584+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm42_cfg200_e0_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2563,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 706
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 711
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 501
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 278
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 367
+            }
+          },
+          "time": 1793458492.1574326
+        },
+        "finished_utc": "2026-10-31T14:55:11.008128+00:00",
+        "gpu": 4
+      },
+      "h20cfg_20261031_fm42_cfg125_e1_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_cfg125_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm42_cfg125_e1_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T10:44:36.846536+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm42_cfg125_e1_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 102,
+          "success_rate": 0.6375,
+          "calls": 2283,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 18
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 6
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 14
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 13
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 11
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 7
+            }
+          },
+          "time": 1793470146.908629
+        },
+        "finished_utc": "2026-10-31T18:09:09.420053+00:00",
+        "gpu": 0
+      },
+      "h20cfg_20261031_fm42_cfg150_e1_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_cfg150_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm42_cfg150_e1_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T11:35:15.424435+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm42_cfg150_e1_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 94,
+          "success_rate": 0.5875,
+          "calls": 2351,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 14
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 7
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 13
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 14
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 12
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 12
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 5
+            }
+          },
+          "time": 1793473395.8302414
+        },
+        "finished_utc": "2026-10-31T19:03:30.973304+00:00",
+        "gpu": 3
+      },
+      "h20cfg_20261031_fm42_cfg200_e1_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_cfg200_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm42_cfg200_e1_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T14:16:56.527544+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm42_cfg200_e1_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 98,
+          "success_rate": 0.6125,
+          "calls": 2304,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 12
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 7
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 19
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 17
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 9
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 13
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 4
+            }
+          },
+          "time": 1793483071.4454892
+        },
+        "finished_utc": "2026-10-31T21:44:44.932155+00:00",
+        "gpu": 7
+      },
+      "h20cfg_20261031_fm43_cfg125_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm43_cfg125_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm43_cfg125_e0_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T14:20:40.688401+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm43_cfg125_e0_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2603,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 709
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 704
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 496
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 282
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 412
+            }
+          },
+          "time": 1793480047.4749548
+        },
+        "finished_utc": "2026-10-31T20:54:20.424144+00:00",
+        "gpu": 6
+      },
+      "h20cfg_20261031_fm43_cfg150_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm43_cfg150_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm43_cfg150_e0_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T14:30:33.901943+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm43_cfg150_e0_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2594,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 710
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 705
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 494
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 275
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 410
+            }
+          },
+          "time": 1793480645.83779
+        },
+        "finished_utc": "2026-10-31T21:04:13.160010+00:00",
+        "gpu": 5
+      },
+      "h20cfg_20261031_fm43_cfg200_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm43_cfg200_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm43_cfg200_e0_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T14:49:41.932522+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm43_cfg200_e0_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2567,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 701
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 700
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 493
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 270
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 403
+            }
+          },
+          "time": 1793481798.9976895
+        },
+        "finished_utc": "2026-10-31T21:23:38.446888+00:00",
+        "gpu": 1
+      },
+      "h20cfg_20261031_fm43_cfg125_e1_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm43_cfg125_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm43_cfg125_e1_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T14:49:41.934346+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm43_cfg125_e1_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 100,
+          "success_rate": 0.625,
+          "calls": 2325,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 15
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 7
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 13
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 14
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 9
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 20
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 6
+            }
+          },
+          "time": 1793485632.0937433
+        },
+        "finished_utc": "2026-10-31T22:27:24.273652+00:00",
+        "gpu": 2
+      },
+      "h20cfg_20261031_fm43_cfg150_e1_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm43_cfg150_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm43_cfg150_e1_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T14:56:53.802460+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm43_cfg150_e1_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 104,
+          "success_rate": 0.65,
+          "calls": 2197,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 18
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 9
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 13
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 15
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 10
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 5
+            }
+          },
+          "time": 1793484423.5780985
+        },
+        "finished_utc": "2026-10-31T22:07:16.940099+00:00",
+        "gpu": 4
+      },
+      "h20cfg_20261031_fm43_cfg200_e1_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm43_cfg200_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_fm43_cfg200_e1_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T18:09:09.644051+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_fm43_cfg200_e1_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 95,
+          "success_rate": 0.59375,
+          "calls": 2361,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 5
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 13
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 14
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 11
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 13
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 4
+            }
+          },
+          "time": 1793497944.623336
+        },
+        "finished_utc": "2026-11-01T01:52:26.432525+00:00",
+        "gpu": 0
+      },
+      "h20cfg_20261031_drop42_plain_e0_r0": {
+        "status": "COMPLETE",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_plain_e0_r0",
+        "runner": null,
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T19:05:13.120939+00:00",
+        "summary": {
+          "name": "h20cfg_20261031_drop42_plain_e0_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 2567,
+          "conditions": {
+            "task": {
+              "rollouts": 740,
+              "successes": 711
+            },
+            "step": {
+              "rollouts": 740,
+              "successes": 702
+            },
+            "arm": {
+              "rollouts": 689,
+              "successes": 498
+            },
+            "object": {
+              "rollouts": 438,
+              "successes": 280
+            },
+            "motion": {
+              "rollouts": 700,
+              "successes": 376
+            }
+          },
+          "time": 1793497120.29624
+        },
+        "finished_utc": "2026-11-01T01:38:51.493605+00:00",
+        "gpu": 3
+      },
+      "h20cfg_20261031_drop42_cfg125_e0_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg125_e0_r0",
+        "runner": {
+          "pid": 2771817,
+          "ticks": 816645135,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0/job.json",
+            "--gpu",
+            "6",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T20:56:02.489901+00:00",
+        "gpu": 6
+      },
+      "h20cfg_20261031_drop42_cfg150_e0_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg150_e0_r0",
+        "runner": {
+          "pid": 2810219,
+          "ticks": 816704436,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0/job.json",
+            "--gpu",
+            "5",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T21:05:55.496671+00:00",
+        "gpu": 5
+      },
+      "h20cfg_20261031_drop42_cfg200_e0_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg200_e0_r0",
+        "runner": {
+          "pid": 2884227,
+          "ticks": 816820969,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0/job.json",
+            "--gpu",
+            "1",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T21:25:20.833147+00:00",
+        "gpu": 1
+      },
+      "h20cfg_20261031_drop42_plain_e1_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_plain_e1_r0",
+        "runner": {
+          "pid": 2961922,
+          "ticks": 816947654,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0/job.json",
+            "--gpu",
+            "7",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T21:46:27.681837+00:00",
+        "gpu": 7
+      },
+      "h20cfg_20261031_drop42_cfg125_e1_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg125_e1_r0",
+        "runner": {
+          "pid": 3048812,
+          "ticks": 817082854,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0/job.json",
+            "--gpu",
+            "4",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T22:08:59.685584+00:00",
+        "gpu": 4
+      },
+      "h20cfg_20261031_drop42_cfg150_e1_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg150_e1_r0",
+        "runner": {
+          "pid": 3125216,
+          "ticks": 817203705,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0/job.json",
+            "--gpu",
+            "2",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T22:29:08.194163+00:00",
+        "gpu": 2
+      },
+      "h20cfg_20261031_drop42_cfg200_e1_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg200_e1_r0",
+        "runner": {
+          "pid": 4061172,
+          "ticks": 818352218,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0/job.json",
+            "--gpu",
+            "3",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-01T01:40:33.325669+00:00",
+        "gpu": 3
+      },
+      "h20cfg_20261031_fm42_plain_e0_r1": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_plain_e0_r1/attempt0",
+        "actual_name": "h20cfg_20261031_fm42_plain_e0_r1",
+        "runner": {
+          "pid": 4131728,
+          "ticks": 818423558,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_plain_e0_r1/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_fm42_plain_e0_r1/attempt0/job.json",
+            "--gpu",
+            "0",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-01T01:52:26.721501+00:00",
+        "gpu": 0
+      }
+    },
+    "pid": 1382729,
+    "heartbeat_utc": "2026-11-01T02:51:07.299489+00:00",
+    "machine": "h20-4",
+    "batch_id": "h20_cfgscan_20261031_v1",
+    "registered_jobs": 32,
+    "idle_since": {},
+    "resources": {
+      "utc": "2026-11-01T02:51:07.299407+00:00",
+      "rows": {
+        "0": [
+          "0",
+          "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+          "12569"
+        ],
+        "1": [
+          "1",
+          "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+          "12378"
+        ],
+        "2": [
+          "2",
+          "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+          "18930"
+        ],
+        "3": [
+          "3",
+          "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+          "18946"
+        ],
+        "4": [
+          "4",
+          "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+          "18934"
+        ],
+        "5": [
+          "5",
+          "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+          "12344"
+        ],
+        "6": [
+          "6",
+          "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+          "14720"
+        ],
+        "7": [
+          "7",
+          "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+          "18928"
+        ]
+      },
+      "compute_apps": "3871472, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n3874089, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n3874090, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n2247122, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n2248619, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n2248618, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n2578194, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n2579718, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n2579719, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n3784281, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n3785644, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n3785643, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n2473198, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n2474929, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n2474928, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n2145706, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n2147290, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n2147289, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n2093401, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n2095097, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n2095096, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n2354604, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n2356187, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n2356188, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n",
+      "free_after_priority_grace": []
+    },
+    "phase": "EVALUATING",
+    "retry_limit_index": {
+      "h20cfg_20261031_fm42_plain_e0_r0": 5,
+      "h20cfg_20261031_fm42_plain_e1_r0": 4
+    }
+  },
+  "targets": [
+    {
+      "job": {
+        "name": "h20cfg_20261031_drop42_plain_e1_r0",
+        "kind": "e1",
+        "case": "drop42_plain",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "plain",
+        "guidance_scale": 1.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_plain_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          1,
+          1.0
+        ],
+        "wait_original_drop15": true,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      "previous_state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_plain_e1_r0",
+        "runner": {
+          "pid": 2961922,
+          "ticks": 816947654,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0/job.json",
+            "--gpu",
+            "7",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T21:46:27.681837+00:00",
+        "gpu": 7
+      },
+      "launchers": [
+        {
+          "pid": 2961925,
+          "ppid": 2961922,
+          "ticks": 816947657,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0/job.json",
+            "--gpus",
+            "7",
+            "--sims-per-gpu",
+            "2"
+          ]
+        }
+      ],
+      "descendants": [
+        {
+          "pid": 2961925,
+          "ppid": 2961922,
+          "ticks": 816947657,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0/job.json",
+            "--gpus",
+            "7",
+            "--sims-per-gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 2961999,
+          "ppid": 2961925,
+          "ticks": 816947709,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_serve.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+            "--variant",
+            "check",
+            "--port",
+            "62507",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_plain_e1_r0/server7_ready.json"
+          ]
+        },
+        {
+          "pid": 2963188,
+          "ppid": 2961925,
+          "ticks": 816949210,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_plain_e1_r0/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "2",
+            "--port",
+            "62507"
+          ]
+        },
+        {
+          "pid": 2963189,
+          "ppid": 2961925,
+          "ticks": 816949210,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_plain_e1_r0/spec.json",
+            "--shard",
+            "1",
+            "--num-shards",
+            "2",
+            "--port",
+            "62507"
+          ]
+        }
+      ],
+      "folders": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_plain_e1_r0/attempt0"
+      ]
+    },
+    {
+      "job": {
+        "name": "h20cfg_20261031_drop42_cfg125_e0_r0",
+        "kind": "e0",
+        "case": "drop42_cfg125",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.25,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          0,
+          1.25
+        ],
+        "wait_original_drop15": true,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      "previous_state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg125_e0_r0",
+        "runner": {
+          "pid": 2771817,
+          "ticks": 816645135,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0/job.json",
+            "--gpu",
+            "6",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T20:56:02.489901+00:00",
+        "gpu": 6
+      },
+      "launchers": [
+        {
+          "pid": 2771818,
+          "ppid": 2771817,
+          "ticks": 816645137,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0/job.json",
+            "--gpus",
+            "6",
+            "--sims-per-gpu",
+            "2"
+          ]
+        }
+      ],
+      "descendants": [
+        {
+          "pid": 2771818,
+          "ppid": 2771817,
+          "ticks": 816645137,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0/job.json",
+            "--gpus",
+            "6",
+            "--sims-per-gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 2771823,
+          "ppid": 2771818,
+          "ticks": 816645178,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/explore_cfg_metadata_serve_20261027.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+            "--variant",
+            "check",
+            "--port",
+            "62506",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e0_r0/server6_ready.json",
+            "--guidance-scale",
+            "1.25"
+          ]
+        },
+        {
+          "pid": 2773002,
+          "ppid": 2771818,
+          "ticks": 816646679,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/step_eval_fixed_panel_20261031.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e0_r0/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "2",
+            "--port",
+            "62506"
+          ]
+        },
+        {
+          "pid": 2773003,
+          "ppid": 2771818,
+          "ticks": 816646679,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/step_eval_fixed_panel_20261031.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e0_r0/spec.json",
+            "--shard",
+            "1",
+            "--num-shards",
+            "2",
+            "--port",
+            "62506"
+          ]
+        }
+      ],
+      "folders": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e0_r0/attempt0"
+      ]
+    },
+    {
+      "job": {
+        "name": "h20cfg_20261031_drop42_cfg125_e1_r0",
+        "kind": "e1",
+        "case": "drop42_cfg125",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.25,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          1,
+          1.25
+        ],
+        "wait_original_drop15": true,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      "previous_state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg125_e1_r0",
+        "runner": {
+          "pid": 3048812,
+          "ticks": 817082854,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0/job.json",
+            "--gpu",
+            "4",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T22:08:59.685584+00:00",
+        "gpu": 4
+      },
+      "launchers": [
+        {
+          "pid": 3048813,
+          "ppid": 3048812,
+          "ticks": 817082857,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0/job.json",
+            "--gpus",
+            "4",
+            "--sims-per-gpu",
+            "2"
+          ]
+        }
+      ],
+      "descendants": [
+        {
+          "pid": 3048813,
+          "ppid": 3048812,
+          "ticks": 817082857,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0/job.json",
+            "--gpus",
+            "4",
+            "--sims-per-gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 3048847,
+          "ppid": 3048813,
+          "ticks": 817082884,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/explore_cfg_metadata_serve_20261027.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+            "--variant",
+            "check",
+            "--port",
+            "62504",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e1_r0/server4_ready.json",
+            "--guidance-scale",
+            "1.25"
+          ]
+        },
+        {
+          "pid": 3050183,
+          "ppid": 3048813,
+          "ticks": 817084385,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e1_r0/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "2",
+            "--port",
+            "62504"
+          ]
+        },
+        {
+          "pid": 3050184,
+          "ppid": 3048813,
+          "ticks": 817084385,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg125_e1_r0/spec.json",
+            "--shard",
+            "1",
+            "--num-shards",
+            "2",
+            "--port",
+            "62504"
+          ]
+        }
+      ],
+      "folders": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg125_e1_r0/attempt0"
+      ]
+    },
+    {
+      "job": {
+        "name": "h20cfg_20261031_drop42_cfg150_e0_r0",
+        "kind": "e0",
+        "case": "drop42_cfg150",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.5,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          0,
+          1.5
+        ],
+        "wait_original_drop15": true,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      "previous_state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg150_e0_r0",
+        "runner": {
+          "pid": 2810219,
+          "ticks": 816704436,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0/job.json",
+            "--gpu",
+            "5",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T21:05:55.496671+00:00",
+        "gpu": 5
+      },
+      "launchers": [
+        {
+          "pid": 2810220,
+          "ppid": 2810219,
+          "ticks": 816704438,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0/job.json",
+            "--gpus",
+            "5",
+            "--sims-per-gpu",
+            "2"
+          ]
+        }
+      ],
+      "descendants": [
+        {
+          "pid": 2810220,
+          "ppid": 2810219,
+          "ticks": 816704438,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0/job.json",
+            "--gpus",
+            "5",
+            "--sims-per-gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 2810229,
+          "ppid": 2810220,
+          "ticks": 816704484,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/explore_cfg_metadata_serve_20261027.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+            "--variant",
+            "check",
+            "--port",
+            "62505",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e0_r0/server5_ready.json",
+            "--guidance-scale",
+            "1.5"
+          ]
+        },
+        {
+          "pid": 2811216,
+          "ppid": 2810220,
+          "ticks": 816705984,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/step_eval_fixed_panel_20261031.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e0_r0/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "2",
+            "--port",
+            "62505"
+          ]
+        },
+        {
+          "pid": 2811217,
+          "ppid": 2810220,
+          "ticks": 816705984,
+          "state": "D",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/step_eval_fixed_panel_20261031.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e0_r0/spec.json",
+            "--shard",
+            "1",
+            "--num-shards",
+            "2",
+            "--port",
+            "62505"
+          ]
+        }
+      ],
+      "folders": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e0_r0/attempt0"
+      ]
+    },
+    {
+      "job": {
+        "name": "h20cfg_20261031_drop42_cfg150_e1_r0",
+        "kind": "e1",
+        "case": "drop42_cfg150",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 1.5,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          1,
+          1.5
+        ],
+        "wait_original_drop15": true,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      "previous_state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg150_e1_r0",
+        "runner": {
+          "pid": 3125216,
+          "ticks": 817203705,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0/job.json",
+            "--gpu",
+            "2",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T22:29:08.194163+00:00",
+        "gpu": 2
+      },
+      "launchers": [
+        {
+          "pid": 3125217,
+          "ppid": 3125216,
+          "ticks": 817203708,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0/job.json",
+            "--gpus",
+            "2",
+            "--sims-per-gpu",
+            "2"
+          ]
+        }
+      ],
+      "descendants": [
+        {
+          "pid": 3125217,
+          "ppid": 3125216,
+          "ticks": 817203708,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0/job.json",
+            "--gpus",
+            "2",
+            "--sims-per-gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 3125266,
+          "ppid": 3125217,
+          "ticks": 817203771,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/explore_cfg_metadata_serve_20261027.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+            "--variant",
+            "check",
+            "--port",
+            "62502",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e1_r0/server2_ready.json",
+            "--guidance-scale",
+            "1.5"
+          ]
+        },
+        {
+          "pid": 3126361,
+          "ppid": 3125217,
+          "ticks": 817205271,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e1_r0/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "2",
+            "--port",
+            "62502"
+          ]
+        },
+        {
+          "pid": 3126362,
+          "ppid": 3125217,
+          "ticks": 817205271,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg150_e1_r0/spec.json",
+            "--shard",
+            "1",
+            "--num-shards",
+            "2",
+            "--port",
+            "62502"
+          ]
+        }
+      ],
+      "folders": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg150_e1_r0/attempt0"
+      ]
+    },
+    {
+      "job": {
+        "name": "h20cfg_20261031_drop42_cfg200_e0_r0",
+        "kind": "e0",
+        "case": "drop42_cfg200",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 2.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e0_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          0,
+          2.0
+        ],
+        "wait_original_drop15": true,
+        "expert_panel": {
+          "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1",
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/e0_expert_panel_20261031_v1/MANIFEST.json",
+          "manifest_sha256": "2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154"
+        },
+        "protocol_revision": "e0_fixed_expert160_20261031_v1"
+      },
+      "previous_state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg200_e0_r0",
+        "runner": {
+          "pid": 2884227,
+          "ticks": 816820969,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0/job.json",
+            "--gpu",
+            "1",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-10-31T21:25:20.833147+00:00",
+        "gpu": 1
+      },
+      "launchers": [
+        {
+          "pid": 2884228,
+          "ppid": 2884227,
+          "ticks": 816820972,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0/job.json",
+            "--gpus",
+            "1",
+            "--sims-per-gpu",
+            "2"
+          ]
+        }
+      ],
+      "descendants": [
+        {
+          "pid": 2884228,
+          "ppid": 2884227,
+          "ticks": 816820972,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0/job.json",
+            "--gpus",
+            "1",
+            "--sims-per-gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 2884245,
+          "ppid": 2884228,
+          "ticks": 816821024,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/explore_cfg_metadata_serve_20261027.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+            "--variant",
+            "check",
+            "--port",
+            "62501",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e0_r0/server1_ready.json",
+            "--guidance-scale",
+            "2.0"
+          ]
+        },
+        {
+          "pid": 2885381,
+          "ppid": 2884228,
+          "ticks": 816822524,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/step_eval_fixed_panel_20261031.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e0_r0/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "2",
+            "--port",
+            "62501"
+          ]
+        },
+        {
+          "pid": 2885382,
+          "ppid": 2884228,
+          "ticks": 816822524,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/step_eval_fixed_panel_20261031.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e0_r0/spec.json",
+            "--shard",
+            "1",
+            "--num-shards",
+            "2",
+            "--port",
+            "62501"
+          ]
+        }
+      ],
+      "folders": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e0_r0/attempt0"
+      ]
+    },
+    {
+      "job": {
+        "name": "h20cfg_20261031_drop42_cfg200_e1_r0",
+        "kind": "e1",
+        "case": "drop42_cfg200",
+        "model_group": "drop42",
+        "training_seed": 42,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+        "checkpoint_layout": "params_assets_verified",
+        "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+        "checkpoint_evidence": [
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.json",
+            "sha256": "fd8ad066242e7b80f247092d5e306563cfc9279a85f9dd60fb4ee4544008af58"
+          },
+          {
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/round2_handoff_20261029/checkpoints/explore_cfgdrop10_s42_20261029.manifest.json",
+            "sha256": "de7e2d77306eddfb7f26ad0b29c6944ea6aa16d0223ed4db9fe6aa7678660b4f"
+          }
+        ],
+        "service": "cfg",
+        "guidance_scale": 2.0,
+        "replicate": 0,
+        "tasks": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e1_r0",
+        "batch_id": "h20_cfgscan_20261031_v1",
+        "machine": "h20-4",
+        "panel": "original",
+        "smoke": false,
+        "gpus_per_job": 1,
+        "OMP_NUM_THREADS": 8,
+        "port_base": 62500,
+        "max_retries": 2,
+        "phase": 1,
+        "schedule_priority": [
+          2,
+          1,
+          1,
+          2.0
+        ],
+        "wait_original_drop15": true,
+        "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels"
+      },
+      "previous_state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0",
+        "actual_name": "h20cfg_20261031_drop42_cfg200_e1_r0",
+        "runner": {
+          "pid": 4061172,
+          "ticks": 818352218,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0/job.json",
+            "--gpu",
+            "3",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-01T01:40:33.325669+00:00",
+        "gpu": 3
+      },
+      "launchers": [
+        {
+          "pid": 4061175,
+          "ppid": 4061172,
+          "ticks": 818352221,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0/job.json",
+            "--gpus",
+            "3",
+            "--sims-per-gpu",
+            "2"
+          ]
+        }
+      ],
+      "descendants": [
+        {
+          "pid": 4061175,
+          "ppid": 4061172,
+          "ticks": 818352221,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/launch_h204_r2.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0/job.json",
+            "--gpus",
+            "3",
+            "--sims-per-gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 4061180,
+          "ppid": 4061175,
+          "ticks": 818352253,
+          "state": "S",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/explore_cfg_metadata_serve_20261027.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_cfgdrop10_s42_20261029/5000",
+            "--variant",
+            "check",
+            "--port",
+            "62503",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e1_r0/server3_ready.json",
+            "--guidance-scale",
+            "2.0"
+          ]
+        },
+        {
+          "pid": 4062152,
+          "ppid": 4061175,
+          "ticks": 818353753,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e1_r0/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "2",
+            "--port",
+            "62503"
+          ]
+        },
+        {
+          "pid": 4062153,
+          "ppid": 4061175,
+          "ticks": 818353753,
+          "state": "R",
+          "uid": 0,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/h20cfg_20261031_drop42_cfg200_e1_r0/spec.json",
+            "--shard",
+            "1",
+            "--num-shards",
+            "2",
+            "--port",
+            "62503"
+          ]
+        }
+      ],
+      "folders": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cfg_scan_20261031/runtime/attempts/h20cfg_20261031_drop42_cfg200_e1_r0/attempt0"
+      ]
+    }
+  ]
+}

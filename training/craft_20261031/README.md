@@ -75,7 +75,8 @@ dev选定checkpoint后再开放test，不能用test选择checkpoint。
 共享盘剩余空间须保留 150 GiB；不会自行发起密码或 OTP 登录。
 
 `eval/craft_h20_20261101/` 是独立的 dev 调度器。每个 checkpoint 跑 E0 奇数场景
-的 rep0/rep1，以及 E1 screen2；首个 checkpoint 同时登记本批 FM42 基线。
+的 rep0/rep1，以及 E1 screen2；本批 FM42 基线已在 CFG 收尾释放的空卡上提前登记。
+中转程序发现基线已登记后只追加 CRAFT 作业，避免重复评测。
 三个 checkpoint 全部到齐，共 12 个作业。test 和变体 r4 仍须 dev 选定后才能开放。
 
 H20 原有 OpenPI 与 A100 源码不同，本批 FM 和 CRAFT 均使用同一份 A100 源码快照

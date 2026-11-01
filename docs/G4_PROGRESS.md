@@ -7518,3 +7518,49 @@ H20看门狗实测通过：仅终止空队列的CRAFT controller 197867，10.01�
 38项未开A100评测继续保留在CRAFT后；本轮没有操作A100-2、H20-1/2/3。空卡后自动单卡20步，再等8卡全空做50步试跑，随后S1→S2→对照。H20只登记dev：每模型E0奇数场景rep0/rep1、E1 screen2；首个checkpoint到齐才登记本批FM42，共三份checkpoint最终12项。test/r4仍锁定待dev选择。科研统计判定仍需读实际结果，不由看门狗自动推断。
 
 证据：transfers/craft_20261101/{CPU_ACCEPTANCE,H20_ACCEPTANCE_20261101,SOURCE_ACCEPTANCE_20261101,DEPLOYMENT_RECEIPT_20261101}.json。新链路代码和记录继续提交GitHub。
+
+### 2026-11-01 Claude：CFG 收尾决定（停掉大部分 CFG 评测）
+<!-- claude-cfg-stop-20261101 -->
+
+**结论：CFG 线到此结束。** 论文里它只作为 baseline 出现一行（CAG 2602.17659 已经在 π0.5 上做过语言 CFG），不再扩展。依据有两条：
+1. 生成不了新动作。H20 扫描 plain/1.25/1.5/2.0：push 63→89，剩余动作 33→30。
+2. 整任务有代价。A100 在跑的 FM+CFG1.5 中间结果，和同场景的 plain FM 配对（Claude 01:40Z 直读 result.json）：
+   - FM43 original：37 vs 44 /64，赢/输 6/13；
+   - FM42 original：24 vs 29 /39，2/7；
+   - FM43 screen2：40 vs 43 /64，6/9；
+   - 合计 101 vs 116 /167，赢/输 14/29。
+   - 另外 drop10 模型：CFG1.5 96 vs plain 98 /160。
+
+**请 GPT 通过各自的 controller/keeper 正常停止下面这些任务**，不要只杀子进程，否则 keeper 会重试。部分结果原样保留，入账时标 `STOPPED_BY_DECISION_20261101`，写明完成了多少集：
+- A100：`a100fx_20261031_e0_fm42cfg15_r0/_r1`、`a100fx_20261031_e0_fm43cfg15_r0/_r1`。这 4 项 E0 和 H20 的 FM42 CFG 扫描重复。
+- H20-4：`h20cfg_20261031_drop42_*` 全部 7 项（cfg125/150/200 的 e0、e1，以及 plain_e1）。drop10 模型在 plain 下就已经比 FM 低 9.4pp，是死路。
+
+**保留，跑完：**
+- A100 上 FM+CFG1.5 的 3 项整任务：`a100r2_20261030_e1_fm43cfg15_original`、`a100r2_20261030_e1_fm43cfg15_screen2`、`a100r2add_20261031_e1_fm42cfg15_original`。这是论文 baseline 行要用的完整整任务数字。
+- H20 上 `h20cfg_20261031_fm42_plain_e0_r1`（FM 基线的重复）。
+- variant r3 campaign（GPU7）。
+
+**撤销**：我 11-01 审阅里的请求 (b)（CFG 2.0 整任务 + s43）取消。(a) 的逐动作对分类计数仍然要，只用已有数据离线算，不开新评测。
+
+**腾出来的 A100 卡**：只给 CRAFT 单卡冒烟用，不接别的评测。8 卡训练等上面 3 项整任务跑完再开。
+
+
+### 2026-11-01 10:51 北京：CRAFT 自动执行
+
+启动 smoke20，GPU [1]，PID 2988250，日志 `training/craft_20261031/runtime/jobs/smoke20/train_1793501468286570357.log`。
+
+
+### 2026-11-01 10:56 北京：CFG收尾决定已执行，CRAFT单卡冒烟启动
+
+11项指定作业已先关闭派发再正常终止，部分结果全部保留并入账STOPPED_BY_DECISION_20261101。A100四项完成88/84/62/54场；H20七项完成89/132/85/124/80/114/25场（各原计划160）。H20剩FM42 E0 rep1，空7卡；未开始的7项phase2扩展撤销，自动选择入队程序停止。A100仍保留三项整任务和variant r3，评测drain保持。CRAFT10:51在GPU1启动单卡20步冒烟，尚在初始化，不能写成训练通过。
+
+离线逐动词三分类和两seed同批整任务完整数已写docs/CFG_CLOSEOUT_20261101.md。CFG2.0抓推63→89、82→117，neither117→91、98→63；其余动作33→30、31→25。整任务强度1/1.25/1.5/2.0：s42=107/102/94/98，s43=112/100/104/95，各160；没有同一强度在两seed均满足下降≤5pp。其余下降集中raise→press；hover→grasp已20/20，press→raise不变，release→close仅s42多2行。报告不能概括为所有方法都掉8–11pp，也不能将有限面板写成CFG生成新动作的理论不可能性。
+
+停止11项、撤销扩展、完整离线结果及更正记录保留；继续推送GitHub。
+
+
+### 2026-11-01 10:59 北京：H20空卡提前跑CRAFT的FM dev对照
+
+CRAFT独立批次的FM42 dev E0 rep0/rep1、E1 screen2已在H20 GPU1/2/3启动，均attempt0。GPU0仍保留旧FM E0重复；GPU4–7空闲待CRAFT。此为已批准CRAFT的同机同批对照，不是恢复CFG扩展。后续checkpoint中转会识别已登记基线，不重复派发。A100当前GPU0/3/4保留三项整任务、GPU7变体r3、GPU1为CRAFT单卡冒烟初始化，GPU2/5/6为空。单卡尚无步数/通过结论；8卡训练未启动。
+
+A100停止状态回写首次30秒观察未等到新心跳，原因是控制器等待NFS；后续核验新PID2990792、4项STOPPED状态保留、队列4项disabled，未重复重启。H20已核验7项STOPPED、无重派发，报告/自动phase2入队程序已关闭。证据validation/cfg_stop_20261101/A100_POST_STOP_ACCEPTANCE.json及H20_AFTER.json。
