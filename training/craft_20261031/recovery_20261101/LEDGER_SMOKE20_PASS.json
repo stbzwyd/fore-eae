@@ -1,0 +1,26 @@
+{
+  "evaluation_id": "craft_memory_smoke20_mem1_20261101",
+  "name": "CRAFT bounded-memory single-GPU full-objective smoke",
+  "status": "PASS_SINGLE_GPU_20",
+  "eval_machine": "deepx-a100-40g-3",
+  "eval_batch": "craft_memory_20261101",
+  "seed": 42,
+  "data_change": "Same initialization, data, batch8 and full objective; sequential gradients and host Adam/EMA for single-GPU only",
+  "train_machine_batch": "A100-3 / smoke20_mem1",
+  "eval_set_n": "20 actual finite optimizer updates + completed checkpoint",
+  "panels": {},
+  "whole": {
+    "steps": 20,
+    "exit_code": 0,
+    "peak_observed_GiB": 73.2255859375,
+    "wall_s": 2711.269485665951,
+    "final_fm_loss": 0.11270277947187424,
+    "final_loss": 0.18355268239974976
+  },
+  "verdict": "Original single-GPU OOM resolved. Technical smoke only, no CRAFT behavior result. Eight-GPU smoke waits for retained variant campaign.",
+  "observed_utc": "2026-11-01T08:36:30.019090+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/SMOKE20_PASS.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/CPU_ACCEPTANCE.json"
+  ]
+}

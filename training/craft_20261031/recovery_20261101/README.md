@@ -40,3 +40,7 @@ GPU 仍执行完整 batch8 的全部模型梯度，没有冻结或减少参数�
 
 见本目录最新 `CPU_MEMORY_attempt*.json`、`COMPILE_MEMORY_attempt*.json` 和原 runtime/CURRENT.json。
 本文记录的是实现和验收设计，不提前宣告修复成功。
+
+## 单卡实际通过，2026-11-01 16:35 北京
+
+`SMOKE20_PASS.json`：20/20实际有限更新、exit=0、checkpoint保存完成；采样峰值73.23GiB/80GiB。原OOM已在单卡全目标冒烟中排除。队列自动进入WAIT_ALL_GPU；8卡试跑及正式训练尚未开始，保留GPU7变体campaign自然结束。

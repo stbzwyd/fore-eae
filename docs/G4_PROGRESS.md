@@ -7617,3 +7617,18 @@ H20 CRAFT基线E0两次均80/80完成，E1为57/160；旧FM E0复测108/160。A1
 ### 2026-11-01 15:49 北京：CRAFT 自动执行
 
 启动 smoke20_mem1，GPU [0]，PID 3240078，日志 `training/craft_20261031/runtime/jobs/smoke20_mem1/train_1793519364032550524.log`。
+
+
+### 2026-11-01 16:34 北京：CRAFT 自动执行
+
+smoke20_mem1 COMPLETE，exit=0。完整日志和失败原件均保留。
+
+
+<!-- gpt-craft-memory-smoke20-pass-20261101 -->
+### 2026-11-01 16:36 北京：CRAFT 原单卡 OOM 修复，真实 20 步通过
+
+smoke20_mem1 已完成20/20步，全部已完成步经独立有限值检查，exit=0；参数、训练状态和assets checkpoint已正常完成保存。末步fm_loss=0.112703、总loss=0.183553、grad_norm=2.743383，无NaN/OOM。2秒采样显存峰值74983MiB=73.23GiB，实测卡容量80GiB。保存路径：`validation/checkpoints/pi05_aloha_full_base/smoke_craft_20261031_full_s42_20261101T075124/20`；不可变验收回执 `training/craft_20261031/recovery_20261101/SMOKE20_PASS.json`。原11:14失败、所有诊断失败和原始日志全部保留。
+
+本次修复只改变计算/内存调度：全3B、batch8、全部目标及系数、数据和初始化不变，四项梯度累加后一次Adam/EMA；单卡把优化器状态放CPU。29个验收依赖SHA再次核对无变化。总耗时45.2分钟，含数据/模型初始化、首次编译和保存；单卡host卸载速度不能拿来估计正式8卡吞吐。
+
+队列已自动进入WAIT_ALL_GPU；supervisor3240060、queue3240062心跳正常。GPU0–6空闲，GPU7保留variant r3（当前fm43，后续ctrl43），按已有决策自然收尾。A100评测drain仍开，不派发38项旧pending。等待8卡后自动50步试跑（GPU FSDP），通过后S1→完整方法→瓶颈对照；8卡试跑和正式训练目前均未开始。本记录为技术修复通过，不是CRAFT方法有效的行为证据。

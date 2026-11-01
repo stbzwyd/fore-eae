@@ -1,0 +1,180 @@
+{
+  "status": "PASS_SINGLE_GPU_20",
+  "observed_utc": "2026-11-01T08:36:30.019090+00:00",
+  "machine": "deepx-a100-40g-3",
+  "gpu": 0,
+  "batch": 8,
+  "steps": 20,
+  "seed": 42,
+  "terminal": {
+    "status": "COMPLETE",
+    "started_utc": "2026-11-01T07:49:24.045889+00:00",
+    "owner": {
+      "pid": 3240078,
+      "start_ticks": 380138398
+    },
+    "command": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/launch.py",
+      "--mode",
+      "train",
+      "--stage",
+      "full",
+      "--smoke",
+      "20"
+    ],
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/runtime/jobs/smoke20_mem1/train_1793519364032550524.log",
+    "gpus": [
+      0
+    ],
+    "exit_code": 0,
+    "finite_logged_metrics": true,
+    "total_wall_s": 2711.269485665951,
+    "peak_gpu_used_mb": {
+      "0": 74983
+    },
+    "logged_s_per_it": [
+      "51.3",
+      "45.1",
+      "40.5",
+      "37.3",
+      "35.3"
+    ],
+    "finished_utc": "2026-11-01T08:34:35.315979+00:00",
+    "oom": false,
+    "observed_last_logged_step": 19,
+    "durable_step": 20,
+    "finite_recorded_metrics": true
+  },
+  "last_step": {
+    "step": 20,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 0.625,
+      "craft_change": 0.004086149390786886,
+      "craft_neg_arm": 0.375,
+      "craft_neg_motion": 0.625,
+      "craft_neg_object": 0.375,
+      "craft_pres": 0.04505108296871185,
+      "craft_ref_arm_verb": 0.0,
+      "craft_ref_exact": 0.125,
+      "craft_skill": 0.7237555980682373,
+      "craft_skill_acc": 0.20000000298023224,
+      "craft_valid": 0.625,
+      "fm_loss": 0.11270277947187424,
+      "grad_norm": 2.7433829307556152,
+      "loss": 0.18355268239974976,
+      "param_norm": 1806.6441650390625
+    },
+    "utc": "2026-11-01T08:33:22.323778+00:00"
+  },
+  "exit": {
+    "returncode": 0,
+    "finished_epoch": 1793522063.353693,
+    "trainer_pid": 3240081
+  },
+  "memory": {
+    "status": "FINISHED",
+    "gpu": 0,
+    "peak_MiB": 74983,
+    "samples": 860,
+    "sample_interval_s": 2,
+    "note": "Observed sampled peak, not an allocation trace.",
+    "utc": "2026-11-01T08:34:21.968961+00:00"
+  },
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/checkpoints/pi05_aloha_full_base/smoke_craft_20261031_full_s42_20261101T075124/20",
+  "source_sha256": {
+    "training/craft_20261031/runtime/jobs/smoke20_mem1/TERMINAL.json": "3693ebaa090c4bfbf4a81b504cc4e02de8202b1ca8287a49c5a43eb352d7ac2c",
+    "training/craft_20261031/runtime/jobs/smoke20_mem1/STEP.json": "324471b77a5b4815ea9cae4042a3140544a2f5b42342690790ac65affbb53bae",
+    "training/craft_20261031/runtime/jobs/smoke20_mem1/EXIT.json": "c02c567b3508c07d39103df3361ea5aaae4c813b8a035feaf71e89becf12d42c",
+    "training/craft_20261031/runtime/jobs/smoke20_mem1/MEMORY_MAX.json": "436950072865e1108ba086dda56f5d329e0ac46d8356c78eba5152f056bed012",
+    "training/craft_20261031/runtime/jobs/smoke20_mem1/MEMORY_SAMPLES.jsonl": "139ec64bca728e936609f79beb38eaa6c1635cee979284ce833a1a53ea3d2d5c",
+    "training/craft_20261031/runtime/jobs/smoke20_mem1/train_1793519364032550524.log": "f843c3fadd277aacf6c6b311de76913b72dddab4e3670c688a94caa4d0d3a37d",
+    "validation/checkpoints/pi05_aloha_full_base/smoke_craft_20261031_full_s42_20261101T075124/20/_CHECKPOINT_METADATA": "565f99f5696def6d8f0200d7dedf1e04d8f00d3412004891c2958e3a28c4d81f",
+    "validation/checkpoints/pi05_aloha_full_base/smoke_craft_20261031_full_s42_20261101T075124/20/params/_METADATA": "957993ae1784cd58dbcefe325eda19f557fddfa328114151a1e9e1eaf064ce64",
+    "validation/checkpoints/pi05_aloha_full_base/smoke_craft_20261031_full_s42_20261101T075124/20/train_state/_METADATA": "5a09a1e611da667dffccc820f52ad5409747f8d385e996e07c7b7a98b3de2e19"
+  },
+  "unchanged_pinned_source_count": 29,
+  "queue_snapshot": {
+    "phase": "WAIT_ALL_GPU",
+    "utc": "2026-11-01T08:36:17.303963+00:00",
+    "owner": {
+      "pid": 3240062,
+      "start_ticks": 380138331
+    },
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "16"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "1"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "1"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "1"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "1"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "1"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "1"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "14149"
+      ]
+    },
+    "compute_apps": "2974457, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n2984827, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "supervisor_snapshot": {
+    "status": "RUNNING",
+    "utc": "2026-11-01T08:36:10.035666+00:00",
+    "owner": {
+      "pid": 3240060,
+      "start_ticks": 380138316
+    },
+    "child": {
+      "pid": 3240062,
+      "start_ticks": 380138331
+    },
+    "attempt": 0,
+    "repair": "memory_20261101"
+  },
+  "next": "Wait for retained variant r3 campaign on GPU7; then original authorized eight-GPU smoke50 and S1/full/control chain",
+  "limits": [
+    "Single-GPU technical smoke only; not a scientific result",
+    "Eight-GPU smoke and formal training have not started",
+    "Peak is sampled every 2 seconds, not an allocator trace",
+    "Single-GPU optimizer and EMA on host; eight-GPU path keeps optimizer on GPU"
+  ]
+}
