@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": {
+    "code/pi05/src/openpi/models/pi0.py": true,
+    "code/pi05/src/openpi/models/model.py": true,
+    "code/pi05/scripts/train.py": true,
+    "eval/step_eval.py": true,
+    "eval/eae_launch.py": true,
+    "eval/eae_serve.py": true,
+    "eval/eae_run.py": true,
+    "training/loss_variants/craft_model_20261031.py": true,
+    "training/loss_variants/craft_data_20261031.py": true,
+    "training/craft_20261031/launch.py": true,
+    "training/craft_20261031/craft_queue.py": true,
+    "training/craft_20261031/train_runner.py": true,
+    "eval/craft_serve_20261031.py": true,
+    "eval/craft_launch_20261031.py": true
+  },
+  "notes": "Original failed implementation and protected sources preserved; optimization isolated in a new subclass."
+}

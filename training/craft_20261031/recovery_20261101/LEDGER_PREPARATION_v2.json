@@ -1,0 +1,23 @@
+{
+  "evaluation_id": "craft_memory_repair_cpu_20261101",
+  "name": "CRAFT memory repair CPU and compile audit",
+  "status": "CPU_AND_COMPILE_PASS_GPU_SMOKE_RUNNING",
+  "eval_machine": "deepx-a100-40g-3",
+  "eval_batch": "craft_memory_20261101",
+  "seed": 42,
+  "data_change": "Same batch, data, initialization and full objective; serial gradients and single-GPU host Adam/EMA",
+  "train_machine_batch": "A100-3 / smoke20_mem1",
+  "eval_set_n": "8 CPU contracts covered; 4 GPU component compilations",
+  "panels": {},
+  "whole": {
+    "compiler_peak_GiB": 72.607347548,
+    "parameter_update_max_abs_diff": 8.924416761146858e-12
+  },
+  "verdict": "Technical preparation only: real 20-step GPU smoke started, not yet passed; no behavior conclusion",
+  "observed_utc": "2026-11-01T07:50:35.727885+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/CPU_ACCEPTANCE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/COMPILE_STAGED_attempt1.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/CPU_STAGED_attempt1.json"
+  ]
+}

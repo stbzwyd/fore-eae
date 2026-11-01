@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-01T07:49:22.853304+00:00",
+  "contracts": [
+    {
+      "id": 1,
+      "status": "PASS",
+      "evidence": "CPU_MEMORY_attempt4.json",
+      "rerun_on_optimized_model": true
+    },
+    {
+      "id": 2,
+      "status": "PASS",
+      "evidence": "CPU_MEMORY_attempt4.json",
+      "rerun_on_optimized_model": true
+    },
+    {
+      "id": 3,
+      "status": "PASS",
+      "evidence": "CPU_MEMORY_attempt4.json",
+      "rerun_on_optimized_model": true
+    },
+    {
+      "id": 4,
+      "status": "PASS",
+      "evidence": "CPU_MEMORY_attempt4.json",
+      "rerun_on_optimized_model": true
+    },
+    {
+      "id": 5,
+      "status": "PASS",
+      "evidence": "../CPU_DATA_attempt1.json",
+      "reused_unchanged_source": true,
+      "source_sha_reverified": true
+    },
+    {
+      "id": 6,
+      "status": "PASS",
+      "evidence": "../CPU_DATA_attempt1.json",
+      "reused_unchanged_source": true,
+      "source_sha_reverified": true
+    },
+    {
+      "id": 7,
+      "status": "PASS",
+      "evidence": "../CPU_LEGACY_attempt1.json",
+      "reused_unchanged_source": true,
+      "source_sha_reverified": true
+    },
+    {
+      "id": 8,
+      "status": "PASS",
+      "evidence": "CPU_MEMORY_attempt4.json",
+      "rerun_on_optimized_model": true
+    }
+  ],
+  "source_sha256": {
+    "code/pi05/src/openpi/models/pi0.py": "33d3820c0a6062e09fff1ca92b929ab990cf93c7eb4ef7db3a40d7881603dd53",
+    "code/pi05/src/openpi/models/model.py": "a05f36ce05e0f0881a0135924735fc4889693c0e9d52df34509bcb54362246b2",
+    "code/pi05/scripts/train.py": "a9900421f941e14523f0227c512de05b5ac6ed6a1f326a48a222392c402eaa95",
+    "eval/step_eval.py": "c5dc6785962efb1bef0f52a8eb66cee62ad78dc7e5ded1a0445a0669b7a60101",
+    "eval/eae_launch.py": "8a1e878562333fa74211fefeefd8bc606c2c390793a4db9cd9d39f6ff006a464",
+    "eval/eae_serve.py": "80411d8c71f669c0ef1c9f9c8b22409e7e337e3ba88c5e9cbe356261bb5d0ba0",
+    "eval/eae_run.py": "c68b59ec7078023ec7e7fa7c4fccbcc7b37fcd9d969133c2fdc3c595b07c0049",
+    "training/loss_variants/craft_model_20261031.py": "a651ffcab5487b28c5a5a066bb5b69b301af6a575b25abcfeb8e76c31adb4812",
+    "training/loss_variants/craft_data_20261031.py": "b474377095a6b62324fa55b9bca5dc09909befc25da138a4809054af0bb4553c",
+    "training/craft_20261031/launch.py": "2e33823b5f7bce9bea920a29d163f608c20c0fba6acad651b4c87f8bb090bc45",
+    "training/craft_20261031/craft_queue.py": "4f5f2ff1113a482b47bee49c5c491516b0e87acc047ad31d0da87f7a55e1f61b",
+    "training/craft_20261031/train_runner.py": "c84d0c1488be527024a39659197baf03e8d0e105f2c10fbeb243f400acb9835b",
+    "eval/craft_serve_20261031.py": "e873ebdf4d7afae59f3b09b3da0313bd80e150f50223d942419666da59a6cf8f",
+    "eval/craft_launch_20261031.py": "ff1b7aace79309257ccb841ef85b0214e5c860d5e24166475cf3b2f07974e58a",
+    "training/loss_variants/craft_memory_20261101.py": "8d81a28d8f874febbfa499d05fdfd6779401d0733f0315b7ee1c25e8020b7b26",
+    "training/loss_variants/craft_serial_grad_20261101.py": "92adbe9872f0eff7e260d9111990931d286fe61b06d9a3fa5c6e96160460217f",
+    "training/craft_20261031/recovery_20261101/train_runner.py": "fa29fa6f7bc691a07b6b89cd51ac28901b72db0066ccd8335368c0e71c851abf",
+    "training/craft_20261031/recovery_20261101/trace_memory.py": "ea3827a5e071b16eacbbc050d5a21cdc33c55e3db938ac98b10c19b4bc7a2cae",
+    "training/craft_20261031/recovery_20261101/queue_memory.py": "5d5b643271602b19a64c54a87f61562ddf49a4c2d03656a369bdd2946257ef31",
+    "training/craft_20261031/recovery_20261101/launch.py": "4d967a62348f98502cd79da404586db9e675463240e56e1189c13e9a02f188e6",
+    "training/craft_20261031/recovery_20261101/compile_staged.py": "f665f0dafc3e0c1007a724a14c26359bbf8a642d6f906beee02178a78d0db1cf",
+    "training/craft_20261031/recovery_20261101/compile_memory.py": "39962cb3d48fda5ba67c9794c150e01dff144a653e5d830ebe627ae89f82e29a",
+    "training/craft_20261031/recovery_20261101/audit_staged.py": "916f50d22d6c766548e5b6961b68e5975ed7edf66a072ebb299b2ffeed35ac7b",
+    "training/craft_20261031/recovery_20261101/audit_serial_v2.py": "3b96ac8044d079153aa4550315908806a3c5df55a77981c521f4a615986d50aa",
+    "training/craft_20261031/recovery_20261101/audit_serial.py": "a43c100be2b875a2c8be3660ab9589856385b9aa53765b818ce19bdf68022021",
+    "training/craft_20261031/recovery_20261101/audit_memory.py": "1b73b0ed62939cb1c774ece480457af54d709ccdeafcacb93d09533f22fa00a4",
+    "training/craft_20261031/recovery_20261101/accept.py": "da70f192fa92d52840b953ce862253a589776dc030c2f4c0900199a83fa3713e",
+    "training/loss_variants/craft_staged_train_20261101.py": "1b109d779518d5afbdead516983d60a86fd1ae7d9580142730834a289e97cea8",
+    "training/loss_variants/craft_progress_20261101.py": "d248388a39f2e2e51f6412a4d341ba50e8c016b7bd0b390b9edd456f27a00be9"
+  },
+  "adam_ema_equivalence": "CPU_SERIAL_attempt2.json",
+  "staged_update_equivalence": "CPU_STAGED_attempt1.json",
+  "compiler_estimate_GiB": 72.60734754800797,
+  "compiler_evidence": "COMPILE_STAGED_attempt1.json",
+  "original_source_proof": "../CPU_ACCEPTANCE.json",
+  "notes": [
+    "All eight contracts covered; data/transforms/legacy evidence reused only after exact SHA verification.",
+    "Full loss, gradients and one Adam/EMA update compared; nonzero action gates in CPU fixture only.",
+    "Batch8/64, K16, objectives, weights, noise and initialization unchanged.",
+    "Single GPU: gradients on GPU, Adam/EMA offloaded to CPU; eight GPUs: serial objective gradients with GPU FSDP optimizer.",
+    "No GPU smoke or training PASS is implied by this CPU/compile record."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "phase": "NEEDS_ATTENTION",
+  "utc": "2026-11-01T03:14:43.188154+00:00",
+  "owner": {
+    "pid": 2814092,
+    "start_ticks": 378024974
+  },
+  "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/craft_queue.py\", line 213, in <module>\n    try:run()\n        ^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/craft_queue.py\", line 169, in run\n    if result['status']!='COMPLETE':raise RuntimeError('Single GPU smoke failed; inspect actual failure')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Single GPU smoke failed; inspect actual failure\n"
+}

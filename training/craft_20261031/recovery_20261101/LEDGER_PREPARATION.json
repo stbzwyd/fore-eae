@@ -1,0 +1,20 @@
+{
+  "id": "craft_memory_repair_cpu_20261101",
+  "arm": "CRAFT memory repair",
+  "data": "Original CRAFT data/initialization/batch/objective unchanged",
+  "change": "Sequential loss gradients; single-GPU host Adam/EMA; durable finite-step receipts",
+  "machine": "deepx-a100-40g-3",
+  "batch": "craft_memory_20261101",
+  "n": "8 CPU contracts; 4 real3B GPU component compilations",
+  "status": "CPU_AND_COMPILE_PASS_GPU_SMOKE_RUNNING",
+  "results": {
+    "compiler_peak_GiB": 72.607347548,
+    "gpu_smoke": "smoke20_mem1 started, not yet passed",
+    "native_vs_staged_parameter_max_abs_diff": 8.924416761146858e-12
+  },
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/CPU_ACCEPTANCE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/COMPILE_STAGED_attempt1.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/recovery_20261101/CPU_STAGED_attempt1.json"
+  ]
+}
