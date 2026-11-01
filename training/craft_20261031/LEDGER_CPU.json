@@ -1,0 +1,36 @@
+[
+  {
+    "evaluation_id": "craft_cpu_20261101_technical_failure",
+    "name": "CRAFT 首轮CPU掩码",
+    "status": "TECHNICAL_FAILURE",
+    "seed": 42,
+    "eval_machine": "a100-3 CPU",
+    "eval_batch": "craft_implementation_20261101",
+    "data_change": "技能/状态query瓶颈+技能对比+参考改变/保持项；FM数据混合不变",
+    "train_machine_batch": "尚未训练",
+    "eval_set_n": "8项合同；2000真实训练样本",
+    "whole": "非行为评测",
+    "verdict": "实现检查；不能作为方法有效的证据",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/CPU_MODEL_attempt1.json"
+    ],
+    "observed_utc": "2026-11-01T01:57:08.998173+00:00"
+  },
+  {
+    "evaluation_id": "craft_cpu_20261101_pass",
+    "name": "CRAFT CPU验收",
+    "status": "PASS",
+    "seed": 42,
+    "eval_machine": "a100-3 CPU",
+    "eval_batch": "craft_implementation_20261101",
+    "data_change": "技能/状态query瓶颈+技能对比+参考改变/保持项；FM数据混合不变",
+    "train_machine_batch": "尚未训练",
+    "eval_set_n": "8项合同；2000真实训练样本",
+    "whole": "非行为评测",
+    "verdict": "实现检查；不能作为方法有效的证据",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/CPU_ACCEPTANCE.json"
+    ],
+    "observed_utc": "2026-11-01T01:57:08.998173+00:00"
+  }
+]

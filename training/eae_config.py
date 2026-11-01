@@ -60,6 +60,16 @@ def prepare_imports() -> None:
 
 
 def source_receipt() -> dict:
+    if not (CODE / ".git").exists():
+        # H20 mirrors intentionally exclude .git. Verify an exported A100
+        # receipt against every shipped code file before using its provenance.
+        manifest_path = TRAINING / "g4_source_receipt.json"
+        manifest = json.loads(manifest_path.read_text())
+        for relative, expected in manifest["files"].items():
+            path = CODE / relative
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                raise RuntimeError(f"Mirrored source does not match A100 receipt: {relative}")
+        return dict(manifest["source"], portable_manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest())
     head = subprocess.check_output(["git", "-C", str(CODE), "rev-parse", "HEAD"], text=True).strip()
     diff = subprocess.check_output(["git", "-C", str(CODE), "diff", "HEAD"], text=True)
     return {"fork_head": head, "fork_uncommitted_diff_sha256": hashlib.sha256(diff.encode()).hexdigest(),
@@ -77,7 +87,7 @@ def features_dir() -> Path:
 
 def build_config(*, variant: str, exp_name: str, fsdp_devices: int = 4, steps: int = 30_000,
                  stage: str = "B", resume: bool = False, init_params: str | None = None,
-                 overrides: dict | None = None, schedule: dict | None = None):
+                 overrides: dict | None = None, schedule: dict | None = None, seed: int | None = None):
     from openpi.training import config as upstream_config
     import flax.nnx as nnx
     import openpi.shared.nnx_utils as nnx_utils
@@ -112,6 +122,8 @@ def build_config(*, variant: str, exp_name: str, fsdp_devices: int = 4, steps: i
         resume=resume,
         **extra,
     )
+    if seed is not None:
+        actual = dataclasses.replace(actual, seed=seed)
     upstream_config._CONFIGS_DICT[CONFIG_NAME] = actual
     return original, actual
 
@@ -165,6 +177,7 @@ def main(argv=None):
     parser.add_argument("--stage", choices=("A", "B"), default="B")
     parser.add_argument("--exp-name", required=True)
     parser.add_argument("--steps", type=int, default=30_000)
+    parser.add_argument("--seed", type=int, default=None, help="TrainConfig.seed (default: the recipe's)")
     parser.add_argument("--fsdp-devices", type=int, default=4)
     parser.add_argument("--init-params", default=None, help="params dir; default is the pi05 base")
     parser.add_argument("--override", action="append", default=[], help="model field=json value")
@@ -172,6 +185,7 @@ def main(argv=None):
     parser.add_argument("--smoke-steps", type=int, default=0, help="short real-data run in validation/")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--cf-demos", default=None, help="training/build_cf_demos.py output mixed into the data")
+    parser.add_argument("--cf-episodes", default=None, help="inclusive CF demonstration episode range lo-hi")
     parser.add_argument("--cf-fraction", type=float, default=0.25, help="share of samples drawn from --cf-demos")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO)
@@ -181,7 +195,7 @@ def main(argv=None):
     schedule = {k: json.loads(v) for k, v in (o.split("=", 1) for o in args.schedule)}
     original, actual = build_config(variant=args.variant, exp_name=args.exp_name, fsdp_devices=args.fsdp_devices,
                                     steps=args.steps, stage=args.stage, resume=args.resume,
-                                    init_params=args.init_params, overrides=overrides, schedule=schedule)
+                                    init_params=args.init_params, overrides=overrides, schedule=schedule, seed=args.seed)
     if actual.model.fs_offsets:
         os.environ["EAE_FEATURES_DIR"] = str(features_dir())
     if actual.model.ck_queries:
@@ -190,6 +204,15 @@ def main(argv=None):
     if args.cf_demos:
         os.environ["EAE_CF_DEMOS"] = str(Path(args.cf_demos).resolve())
         os.environ["EAE_CF_FRACTION"] = str(args.cf_fraction)
+    if args.cf_episodes:
+        import re
+
+        matched = re.fullmatch(r"(\d+)-(\d+)", args.cf_episodes)
+        if matched is None or int(matched[1]) > int(matched[2]):
+            parser.error("--cf-episodes must be lo-hi with 0 <= lo <= hi")
+        if not args.cf_demos:
+            parser.error("--cf-episodes requires --cf-demos")
+        os.environ["EAE_CF_EPISODES"] = args.cf_episodes
     if args.smoke_steps:
         actual = smoke_config(actual, args.smoke_steps)
     install_loader_compatibility()
@@ -202,7 +225,8 @@ def main(argv=None):
         "checkpoint_dir": str(actual.checkpoint_dir), "features_dir": os.environ.get("EAE_FEATURES_DIR"),
         "steps_dir": os.environ.get("EAE_STEPS_DIR"), "lowdim": os.environ.get("EAE_LOWDIM"),
         "cf_demos": os.environ.get("EAE_CF_DEMOS"), "cf_fraction": os.environ.get("EAE_CF_FRACTION"),
-        "num_train_steps": actual.num_train_steps, "batch_size": actual.batch_size,
+        "cf_episodes": os.environ.get("EAE_CF_EPISODES"),
+        "num_train_steps": actual.num_train_steps, "batch_size": actual.batch_size, "seed": actual.seed,
         "lr_schedule": repr(actual.lr_schedule), "fsdp_devices": actual.fsdp_devices,
     }
     receipts = RUN / "launch_receipts"

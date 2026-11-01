@@ -74,7 +74,30 @@ class Pi0Config(_model.BaseModelConfig):
     ck_step_prompt_prob: float = 0.5
     ck_done_within: int = 25
 
+    # Policy-level counterfactual contrast (0 disables): the true chunk's flow-matching error under a
+    # counterfactual prompt must exceed (1 + ck_pc_ratio) times its stop-gradient true-prompt error.
+    ck_pc_w: float = 0.0
+    ck_pc_ratio: float = 1.0
+    # False 时 hinge 对 e_true 也回传梯度，防止 e_true 被带高形成正反馈。
+    ck_pc_sg_true: bool = True
+    # Zero preserves the full action space; 14 excludes RoboTwin's padded coordinates from PCC only.
+    ck_pc_action_dims: int = 0
+    # Data (StepCheckDataset): only apply PCC if this many frames remain in the current step; 0 disables.
+    ck_pc_min_remaining: int = 0
+    ck_pc_kinds: tuple[str, ...] = ("arm", "object", "motion", "sibling")
+    # Empty preserves sampling from every old StepCheckDataset caption pool.
+    ck_cf_kinds: tuple[str, ...] = ()
+    # Use the caption of the same-start sibling whose actions become ck_other_actions.
+    ck_sibling_negative: bool = False
+    ck_sibling_min_diff: float = 0.01
+
     def __post_init__(self):
+        if self.ck_pc_w and not self.ck_queries:
+            raise ValueError("ck_pc_w needs ck_queries")
+        if not 0 <= self.ck_pc_action_dims <= self.action_dim:
+            raise ValueError("ck_pc_action_dims must be between 0 and action_dim")
+        if self.ck_pc_min_remaining < 0:
+            raise ValueError("ck_pc_min_remaining must be nonnegative")
         if self.max_token_len is None:
             object.__setattr__(self, "max_token_len", 200 if self.pi05 else 48)
         if self.discrete_state_input is None:
@@ -130,7 +153,7 @@ class Pi0Config(_model.BaseModelConfig):
                         "ck_other_actions": jax.ShapeDtypeStruct(
                             [batch_size, self.action_horizon, self.action_dim], jnp.float32
                         ),
-                        "ck_labels": jax.ShapeDtypeStruct([batch_size, 5], jnp.float32),
+                        "ck_labels": jax.ShapeDtypeStruct([batch_size, 6], jnp.float32),
                     }
                     if self.ck_queries
                     else {}

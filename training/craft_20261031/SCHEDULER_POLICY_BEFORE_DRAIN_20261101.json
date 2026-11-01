@@ -1,0 +1,11 @@
+{
+  "defer_main_rest": true,
+  "reason": "Claude 2026-10-31 four-tweaks decision: main_rest480 after interpolation and C/D training/evaluation",
+  "reserved_gpu7": "variant expansion and root-managed acceptance; scheduler allocates GPUs0-6 only",
+  "training_drain": {
+    "enabled": false,
+    "training_started": false,
+    "requires_explicit_activation": true,
+    "scope": "no new evaluation dispatch while waiting for all eight cards and locks to clear"
+  }
+}

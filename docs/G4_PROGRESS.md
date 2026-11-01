@@ -1,0 +1,7497 @@
+# G4 PCC 实验进度
+
+执行依据：`PAPER_PLAN_20261024.md`、`SPEC_G4_PCC_20261024.md`。用户已授权按该实验运行。
+
+## 执行登记 2026-10-24
+
+- 主机：A100-3；工作树：`v2/runs/20261020_eae`。
+- 主方法为策略流匹配误差上的 PCC；早期配对头建议已由后续 PCC 规格取代。
+- 只读保护：B0、上游与官方仿真、旧 checkpoint / results、`eval/step_eval.py`、`eval/eae_launch.py`、`E/git`。
+- 开始时 A100-3 的 8 张 GPU 均无计算进程。GPU0 用于模型验收，GPU1 用于探针；每次启动前重新检查。
+- 并行工作：Step1 CPU 离线重算；Step2 模型和数据改动；H20-4 访问及数据就绪检查。
+- 本文件只记录实际结果；正式训练须通过单元测试、哈希核验、H20 冒烟及评测一致性检查。
+- Step8 仅为设计，需结果审阅后决定，不在本次自动扩展范围。
+
+## Step1 当前验收 2026-10-24 04:52 UTC
+
+- 三组 legacy 已实际完成：main4 3307 / BoN-v2 2489 / BoN-checkQ 2545；旧表全部51/40/40行的 n、三位均值和胜负计数精确一致。
+- main4 v1.1 已完成：剔除328行（task/step/arm/motion各82，object0），保留2979。
+- 专家 followed：arm n106，B0/ctrl/v1/v2=0.066038/0.037736/0.886792/0.905660；object 原指标 n125=0.240/0.232/0.616/0.656。
+- 固定合并 object 端状态 nearer（单帧 grasp+place）n97=0.164948/0.134021/0.886598/0.917526；分项和CI/p见 results/e0_v11/main4.json。
+- 注册方案的实际偏差：复用旧 motion judge 后，ctrl 的 judged follow 是39/298=0.130872，B0为36/298=0.120805，包含已知的阈值假阳性；计划写的motion≈0与该自动判定口径不符。保留注册阈值，但过0.15不能独自证明从零产生新的动作能力。
+
+## Step2/3 当前状态 2026-10-24 04:52 UTC
+
+- CfDemoDataset原有C1–C4全部PASS（真实数据）；t_check.py的11项全部PASS。新增PCC与3000+3000基础样本/2000CF数据检查正在运行，未标记完成。
+- PCC配置、模型、六列标签、按kind字幕池和兄弟字幕配对、训练seed已落地。旧文件已备份到scratch/pre_pcc_backup。
+- B0探针3场景smoke通过，共143行；正式5臂在GPU1–5运行，GPU0执行PCC验收。
+- 新建H20 Vulkan包装器、smoke脚本、注册队列和按PID管理的训练健康监控；仅静态校验通过，尚未在H20执行。队列固定ctrlpcc_s42 → v2_s43 → v2pcc_s42 → v2cknce_s42。
+- eae_launch.py同名同spec支持续跑，变更spec拒绝；launcher退出0仍可能结果不全，因此新队列额外检查summary.complete。
+
+## Step4 传输与连接 2026-10-24 04:52 UTC
+
+- 三份源sha256清单已生成，B0 params已有HF副本；主新增上传200,753,963,089bytes，后台初始化/传输中，不能当作H20已就绪。
+- 用户另明确授权补充held-out E0缓存和基线日志：5files/430,555,201bytes已上传且远端哈希验证通过，private repo commit16c261461ec6c0f72e1b075b3a5d353917b50123。最终恢复要pin主上传完成后的commit。
+- 当前会话在A100-3。文档H20 control socket仅位于用户本机；现有isaac4090反向中转127.0.0.1:22023拒绝连接，A100-2默认身份publickey拒绝。H20当前磁盘/GPU/数据/代码均未现场验收。
+- 用户已明确要求恢复A100与H20 SSH/中转连接；正在准备复用既有本机control master的中转恢复方式。
+- E/git只读检查：clean，HEAD仍为5e392b64ad6bace9f5cf913b76380892aa5964e1。
+
+## 周末方案更新 2026-10-24T05:21:43.973333+00:00
+
+- 最新排程以WEEKEND_PLAN_20261024.md和用户本条分工为准：A100-3连续10臂训练；H20-4评测，先B0一致性及ctrl/v2重评；E1先rep0；周一2026-10-26 00:00Z之后不新开训练。旧H20训练队列不会启动。
+- 已读SPEC_G4_ADDENDUM_A100_20261024.md，H_A motion已改相对ctrl提升>=0.15、p<0.05、ignore下降>=0.10并20条人工复核>=50%；H_B保留原提升/arm门槛，motion另加人工复核。缺人工复核不作为motion通过证据。
+- SSH实际可用链路为A100-3→127.0.0.1:22024→sh-xi608→现有H20-4 control master；已实测命令执行。旧22023配置已过时，用户两次forward失败没有创建新监听；无需继续操作该端口。
+- H20 B017文件12.4405GB及support4663文件均已通过哈希验证，validation/g4_b0_ready.json由真实收据发布。HF已发布两baseline READY，H20直接下载中。
+- A100全部要求单元验收结果：{"t_check_results.json": {"checks": 11, "passed": true}, "t_check_qlora_results.json": {"checks": 12, "passed": true}, "t_pcc_results.json": {"checks": 7, "passed": true}, "t_cf_dataset_results.json": {"checks": 4, "passed": true}, "t_pcc_data_results.json": {"checks": 5, "passed": true}, "t_pcc_data_d6_results.json": {"checks": 1, "passed": true}}。D6后已重新实际运行t_cf_dataset，C1-C4均PASS；D6筛选7328/73955帧=9.9087%，152/1517segments。
+- PCC P5端点logratio由-0.00593355升至-0.00580901；严格逐步单调不满足，按规格括号中的端点判据通过，未当作训练效果证据。
+- 新训练队列按文件重读、原子claim、周一截止、独立非阻塞checkpoint publisher已准备；正式开训还等待五臂FM探针的可靠性验收。
+- H20源码导入及seed43实际PASS。因为按规格排除.git，新增portable source receipt回退验证80个代码SHA，避免H20训练/检查收据因缺Git失败；A100保留原Git来源记录。
+- 首次大包经嵌套SSH stdin同步超时，首次H20 controller因wrapper尚未到位直接退出，未启动GPU；正在改用现有逐文件SHA relay传5.8MB快照。旧失败日志保留，新启动使用新日志名。
+
+
+<!-- g4-weekend-monitor:e74676f16a7f27c2f45e7f011122cfb93c3c542d4cacb18dba95c274e2041625 -->
+### H20 自动完成记录：e0h20_b0_check
+
+完成 e0h20_b0_check：10 scenes，skipped=n/a。
+来源阶段receipt SHA256：`093a471369c2f185de1487d44453ce7d7273dc0a9c2972e60ea73f3db76548c5`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:260a2f8652ac87c124cfcd0aa902751ad82815384fdd45472ef0e92ed1088856 -->
+### H20 自动完成记录：parity_acceptance
+
+一致性 PASS；共同rollout 130，物理qpos抽查 4 个指定起点。该抽查不代表全部起点同源。
+来源阶段receipt SHA256：`3c0705c9b8ccc32eb13362b6c26ec384532cee6728543c125fc7e5eab6dfc1bc`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:5d4b78eaf391bc62504da182509ff8b8b5ddb558443ab1772cfb953a7649f1ef -->
+### H20 自动完成记录：qpos_h20
+
+完成 qpos_h20：n/a scenes，skipped=n/a。
+来源阶段receipt SHA256：`b12c973a6a6c1c14c42051127adcbf664b4a43a6503dd7f0d10d5992ba021092`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:82c0aa9d5cbc7861d87159b8efdea97d9f3ced38975278492a1055e9ff378bcf -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=download_s3B_ctrl_5k_g8，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-weekend-monitor:527de40927d1ece29c4852aa9143133bd105accf75db8e2b0ecce6c0e6668d94 -->
+### H20 自动完成记录：download_s3B_ctrl_5k_g8
+
+Checkpoint `s3B_ctrl_5k_g8` 已完成验证；16 文件，12440191081 bytes。
+来源阶段receipt SHA256：`5b5e5594e5f11b4d4afdea249549d03e8dd9ba50f71aecc7d5d59f1dcb2ec0df`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+<!-- g4-pcc-probe-final:20261024 -->
+## Step2/3 完成与停止训练记录 2026-10-24T05:40:00.011616+00:00
+
+**当前结论：五臂 FM 探针全部完成，但注册验收 FAIL；A100 60-step 训练冒烟和 G4 正式训练均未启动。** 不修改阈值，不自动越过门槛。该结论覆盖前面“探针运行中”的历史状态；H20 已获授权的基线评测可独立继续。
+
+### 已完成的代码与验收
+
+- PCC 实现已完成：复用同一个真指令前向的噪声、时间步和图像特征，仅替换反事实文本；hinge 真指令一侧 stop-gradient，默认关闭保持旧行为。新增 flow_errors；旧 check 路径只扩展第六列 kind，五列旧标签的语义保持一致。
+- 实际 GPU/CPU 结果：`t_check_results.json` 11/11 PASS；`t_check_qlora_results.json` 12/12 PASS；`t_pcc_results.json` 7/7 PASS；`t_cf_dataset_results.json` 4/4 PASS；`t_pcc_data_results.json` 5/5 PASS；`t_pcc_data_d6_results.json` 1/1 PASS。
+- P2 相同指令误差完全一致（e_true=e_cf=0.3325387836，logratio=0）；P4 梯度确实到达 action expert / VLM / action output projection，两个 check head 梯度为 0。
+- P5 按规格括号里的第20步大于第1步判据通过：logratio -0.00593355 → -0.00580901；严格逐步单调为 false。这不是 PCC 有效性的证据，完整轨迹保留在原结果 JSON。
+- D6 已实际验证 7328/73955 帧=9.9087%、152/1517 段，128 个样本检查兄弟集合；D6 后旧 CfDemoDataset C1–C4 已复测 PASS。
+- Python 静态编译、训练队列 bash -n、10 臂配置实际构造、60-step 冒烟验收边界夹具、探针 gate 哈希/缺失/FAIL 拒绝夹具均通过。队列只做准备和验证，没有启动。
+
+### 五臂正式探针
+
+- 共同面板为 2289 帧、129 场景、7 任务，stride=1，每条指令共享 8 组噪声/时间步。五臂行键、指令和随机种子均对齐。
+- 原输入有 129 个有效 scene JSON/NPZ 配对、31 个 .error.json（beat_block_hammer 20、blocks_ranking_size 11）；标准 scene JSON 缺 NPZ 数为 0。beat_block_hammer 没有有效场景，不能声称本探针覆盖八任务。详见 `eval/results/fm_probe/source_coverage.json`。
+- 表中每格为“误差排序 acc / 中位 log(e_cf/e_true)”；FM 均方误差不是归一化动作对数似然。arm/object/motion/other_step 的 N 分别为 2058/1380/2118/2289，区间按场景 bootstrap。
+
+| 模型 | Arm | Object | Motion | Other step |
+|---|---:|---:|---:|---:|
+| B0 | 0.527 / 0.0014 | 0.582 / 0.0254 | 0.540 / 0.0136 | 0.522 / 0.0073 |
+| ctrl | 0.522 / 0.0006 | 0.596 / 0.0258 | 0.687 / 0.1052 | 0.707 / 0.1470 |
+| v1 | 0.533 / 0.0045 | 0.464 / -0.0320 | 0.656 / 0.1740 | 0.575 / 0.0914 |
+| v2 | 0.552 / 0.0120 | 0.486 / -0.0140 | 0.631 / 0.1386 | 0.537 / 0.0470 |
+| checkQ | 0.530 / 0.0014 | 0.579 / 0.0250 | 0.538 / 0.0137 | 0.517 / 0.0053 |
+
+- 验收1 PASS：checkQ/B0 逐行真指令误差的相对差中位数 0.0013683176 ≤ 0.01。
+- 验收2 FAIL：v2 arm acc 0.552478，场景 bootstrap 95% CI [0.524728, 0.583296]，低于注册门槛 0.85；B0 为 0.526725。v2 motion acc 0.630784，没有触发整体 ≥0.90 的额外报告条件。
+- `validation/g4_probe_gate.json` 已原子写入 status=FAIL，固定五份 summary 和五份 rows 的 SHA256；本次写入进度前再次核对十份文件哈希全部一致。
+- `eval/results/fm_probe/report.md` 和 comparison.csv 保存完整指标，comparison.pdf / .svg / .png 为可导出的图。`docs/G4_MODEL_IMPLEMENTATION.md` 记录实现和局限。
+
+### 分任务检查
+
+| 任务 | Arm N | B0 arm acc | v2 arm acc | Object N | B0 object acc | v2 object acc |
+|---|---:|---:|---:|---:|---:|---:|
+| blocks_ranking_size | 322 | 0.5342 | 0.4596 | 390 | 0.5000 | 0.7128 |
+| click_alarmclock | 178 | 0.5562 | 0.6573 | 0 | — | — |
+| click_bell | 162 | 0.5123 | 0.7222 | 0 | — | — |
+| handover_block | 458 | 0.4869 | 0.4083 | 416 | 0.5986 | 0.2115 |
+| move_can_pot | 310 | 0.5581 | 0.5516 | 203 | 0.5961 | 0.3251 |
+| move_pillbottle_pad | 307 | 0.4984 | 0.6254 | 190 | 0.6737 | 0.5421 |
+| move_stapler_pad | 321 | 0.5639 | 0.6386 | 181 | 0.6077 | 0.7459 |
+
+- v2 七个任务的 arm acc 全部 <0.85（范围 0.4083–0.7222），所以失败不是被单一任务拉低。Object 差异较大：blocks_ranking_size/stapler 提升，但 handover_block 降到 0.2115（N=416）、move_can_pot 降到 0.3251。
+- click_alarmclock / click_bell 的 object N=0 来自没有该类反事实字幕，表中“—”不是零准确率。
+- click_bell 的 motion 局部 acc 很高：ctrl 0.9691、v1 0.9321、v2 0.9383；整体 v2 仍只有 0.6308。ctrl 整体 motion 0.6870、other_step 0.7069 也高于 v2，说明误差排序不能直接解释为执行跟随能力。
+- 本探针注册误差平均全32维，其中14维用于机器人、18维为padding；需要独立审计/分解才能判断padding的影响。当前不改变已注册目标或既有数据。
+
+### 必须停止的依据与实际状态
+
+`SPEC_G4_PCC_20261024.md` 第359行原文：“v2 的 arm acc 明显高于 b0：预期 b0 约 0.5–0.65，v2 ≥0.85。如果不是这样，探针或者假设有问题，停下来报告。”
+
+`SPEC_G4_ADDENDUM_A100_20261024.md` §2 第2条要求启动条件“全部满足才能开始”，其中(b)为“Step 3 的 5 个探针臂跑完，验收 1 和 2 通过”。验收2不通过，因此不能启动 A100 冒烟或正式训练。Step3 第4条 motion 警示中的“G4照常跑”仅针对该条警示，不能覆盖验收2的停止要求。
+
+- 最后现场检查 A100-3 的八张卡显存均为 0 MiB，无训练/队列计算进程；没有运行 60-step ctrlpcc smoke，没有启动任一 G4 5000-step arm。
+- 此结果推翻的是“该注册 FM 探针应该给出 v2 arm ≥0.85”的预期；它没有推翻既有 E0 跟随改进，也不能判断尚未训练的 PCC 最终是否有效。后续等待独立探针审计与研究者决策。
+
+
+
+<!-- g4-weekend-monitor:7530b7c6e03483ec5d5ceb817d28e18239cd3309fffbb84e0116ec810dec6804 -->
+### A100 自动准入状态
+
+探针门槛 FAIL：v2 arm=0.552478，注册要求≥0.85。训练准入被阻止；空队列不代表训练已完成。冒烟和正式训练的实际执行以独立收据为准。监控器不会修改门槛或启动训练。
+
+
+
+## 传输与监控核验 2026-10-24 05:42 UTC
+
+- H20 extras 固定 snapshot 16c261461ec6c0f72e1b075b3a5d353917b50123 恢复 PASS：held-out E0 298文件/1,585,000,465字节，基线日志1文件/165,321字节。
+- H20上原A100 ctrl/v2 E0各160个result.json与源逐个SHA一致；最终80代码文件和最后12文件补丁SHA全部一致，含D6。审计：transfers/g4_hf_20261024/h20_final_integrity_audit.json。
+- HF大数据尚未传完：05:41Z远端已提交基础数据56.75/149.56GB；CF两个小文件已提交、两个大文件仍未完成。pre-upload缓存不计入完成量。该状态不阻碍当前H20评测。
+- CPU监控改为明确报告 training_admission=blocked_probe_gate，单次真实门槛读取检查通过；仅替换原监控PID1402200，新PID1408265，未触碰GPU作业。H20当前阶段为e0h20_s3ctrl_dev8。
+- 已向用户提交训练门槛决策：保留正式FAIL前提下先跑两主臂、继续完整队列、或停训修订探针；未收到答复前不启动冒烟/正式训练。70帧独立诊断在GPU7运行，原注册门槛及输出不变。
+
+## Claude 审查与决策 2026-10-24 06:05 UTC
+
+### A. 审查结论（代码、测试、探针）
+- **代码**：diff 对照 `scratch/pre_pcc_backup`，与 SPEC 一致。
+  - `_pc_loss` 复用了主前向的 suffix_tokens、adarms_cond、u_t，没有重新采样；
+  - e_true 加了 stop_gradient；valid = cf_valid ∧ kind∈codes；
+  - 默认配置下旧行为不变（P1、P3 逐位相等）；
+  - ck_labels 已改为 6 列，`_ck_loss` 只取前 5 列；
+  - 兄弟段 kind 5/7 的 diff 是用平移后的 other 和 own 算的，正确；
+  - `--seed`、`--cf-episodes` 已实现并写进 receipt；D6 已验证。
+- **测试**：全部 PASS，数值合理。
+  - P2 相对差为 0；
+  - P4 的梯度只到策略，不到检查头；
+  - D3：kind=7 占 27.0%，低于 30% 的报告线；kind=6（无兄弟段）占 27.7%，按设计这部分不进 PCC。
+  - P5 只有"第 20 步 > 第 1 步"这一条成立，严格单调不成立，所以不能作为 PCC 有效的证据。GPT 已如实标注，我同意。
+- **停止训练是对的**：严格按门槛执行，没有越权。感谢。
+
+### B. 门槛决策：探针前提被支持，失败原因是门槛定义错了，**解除训练阻塞**
+依据 `eval/results/fm_probe_components/cpu_audit.json`：按"当前步骤剩余帧数"分层后，arm acc 如下。
+
+| | 剩余 ≥50 帧（动作块完全落在本步骤内，n=450） | 剩余 <50 帧（动作块跨进下一步，n=1608） |
+|---|---|---|
+| B0 | 0.627 | 0.499 |
+| ctrl | 0.589 | 0.503 |
+| v1 | 0.818 | 0.453 |
+| v2 | 0.833 | 0.474 |
+
+- 78% 的探针帧处在动作块跨步骤边界的区间。这里的真动作块后半段属于下一步，换指令本来就分辨不出来。这些帧把总体拉到了 0.55。
+- 在动作块落在本步骤内的帧上，v2 是 0.833，B0 是 0.627。这和 E0 的行为跟随（v2 0.91 对 B0 0.07）方向一致、幅度也相当。所以前提（策略似然对指令的敏感度和行为一致）是被支持的。
+- 注册门槛 0.85 形式上仍然是 FAIL：0.833 < 0.85，而且原定义是不分层的。`validation/g4_probe_gate.json` 保持原样不改。
+- 由 Claude 写一份 override 记录 `validation/g4_probe_gate_override.json`，内容包括：决策人 Claude、时间、上面的分层数字、理由（门槛没有排除跨步骤帧）、原 FAIL 文件的 sha256。队列的准入条件改为"gate PASS，或者存在有效的 override"。
+- 论文里要如实写："注册的不分层门槛未通过；分层后支持前提；分层规则是看到数据之后确定的。"
+
+### C. 训练前必须改的两处（这次审查发现的问题）
+**F1（严重：PCC 有一个可以绕过的漏洞）**
+- 问题：e_true 和 e_cf 都是在 32 维上取平均，其中 18 维是 padding。模型只要在反事实指令下把 padding 维的速度预测弄乱，就能抬高 e_cf、满足 hinge，而机器人实际执行的 14 维动作完全不变。这样 PCC 对行为的作用可能是零。
+- 改法：
+  - `pi0_config.py` 新增 `ck_pc_action_dims: int = 0`（0 表示全部维度，保持旧行为）。
+  - `_pc_loss` 里取 `d = self.ck_pc_action_dims or u_t.shape[-1]`，然后：
+    - `e_cf = mean(square(v_cf[..., :d] - u_t[..., :d]), axis=(-1,-2))`；
+    - e_true 也在前 d 维上重新算：`mean(square(v_t[..., :d] - u_t[..., :d]))`。这需要把 v_t 传进 `_pc_loss`，或者在主路径里先算好 per-dim 的平方误差再传进去，不能直接用 32 维的 fm_loss。
+  - 主 FM 损失不变，仍然是 32 维。
+  - `flow_errors` 加一个可选参数 `dims=None`，用于探针。
+- 新增测试 P6：令 `ck_pc_action_dims=14`，把 v_cf 的第 14–31 维加上大扰动（在测试里对 `action_out_proj` 的输出做 monkeypatch，或者直接构造输入调用误差函数），pc 和 pc_logratio 都不能变；把第 0–13 维加同样的扰动，pc 必须变。
+
+**F2（重要：只对动作块完全落在本步骤内的帧施加 PCC）**
+- 理由：就是上面 B 的分层结果。跨步骤边界的帧对反事实指令天然分辨不出来，在这些帧上强加对比只会引入噪声，还会伤到 FM。
+- 改法：
+  - `pi0_config.py` 新增 `ck_pc_min_remaining: int = 0`（0 表示不限制）。
+  - StepCheckDataset 的基础样本分支里，选好反事实之后：`if self._pc_min_remaining and s["hi"] - frame < self._pc_min_remaining: labels[5] = 9`。
+  - pi0 和 data_loader 的 kind 表都加上 `"late": 9`。9 不在 ck_pc_kinds 里，所以 PCC 会自动跳过这些帧。检查头的 NCE 用的是 labels[3]，不受影响。
+  - cf_demos 样本不受这个限制：segment 结束后动作块保持在终点，不会混进下一步。
+- 新增测试 D7：设 `min_remaining=50`，抽 3000 个基础样本，所有剩余 <50 帧且有反事实的样本 kind=9，剩余 ≥50 帧的样本 kind ∈{1,2,3}；报告 PCC 有效样本的比例。我预计在 0.1 左右，如果 <0.05 就报告。cf 样本的 kind 分布和 D3 一致。
+
+**F3（次要，v2cknce 开训之前改好即可）**
+- 问题：`ck_sibling_negative=True` 时，kind=7（兄弟段动作太接近，或者 caption 相同）仍然把 o["caption"] 作为负例，并且 labels[3]=1。在 v2cknce 里，检查头的 NCE 就会把几乎等价、甚至完全相同的 caption 当成负例来训。
+- 改法：kind=7 时令 `negative = None`，这样 labels[3]=0。对 PCC 臂没有影响（kind 7 本来就被排除）；对 v2cknce 来说，负例集合就和 PCC 一致了，H_C 的比较更公平。
+- 注意：**改 data_loader 只能在没有训练运行时做**。worker 可能用 spawn 方式重新 import 模块。改完要重新生成 H20 用的源码清单 `g4_source_receipt.json`。
+
+F1 和 F2 改完以后：重跑 t_pcc（P1–P6）、t_pcc_data（D1–D7）、t_check、t_check_qlora，全部 PASS 后再做冒烟。
+
+### D. 队列更新（`eval/g4_train_queue.txt` 和 queue 里每个臂的 case）
+- 所有 PCC 臂（ctrlpcc*、v2pcc*）都加上 `--override ck_pc_action_dims=14 --override ck_pc_min_remaining=50`。
+- 新增消融臂 `ctrlpcc_allfr_s42`：和 ctrlpcc_s42 一样，但是 `ck_pc_min_remaining=0`（仍然 `ck_pc_action_dims=14`）。用来检验 F2 是否必要。
+- 新顺序：
+  1. ctrlpcc_s42
+  2. v2pcc_s42
+  3. v2_s43
+  4. v2cknce_s42（F3 改完才能开训）
+  5. ctrlpcc_s43
+  6. v2pcc_s43
+  7. v2pcc_nosib_s42
+  8. ctrlpcc_allfr_s42
+  9. v2pcc_r3_s42
+  10. v2_cf10_s42
+  11. v2pcc_cf10_s42
+- 冒烟改用 `smoke_g4_ctrlpcc_a100b`（新名字），验收同 ADDENDUM §2.3。另外 pc_frac 预期约 0.1（受 F2 影响），不再是 0.4–0.6。
+- 节点一（2000 步）判据不变：pc_logratio 是否接近 log2。注意现在 pc_logratio 只在 14 维、本步骤内的帧上计算。
+
+### E. 探针补充（不阻塞训练）
+- 正式探针报告补两组分层结果：(i) 剩余 ≥50 帧对 <50 帧；(ii) 14 维对 32 维。五个臂都要有，作为论文分析图的主口径。
+- 之后每个 G4 checkpoint 的探针都用这个口径，旧口径并列报告。
+- GPT 正在跑的 v2_70 组件诊断结果出来以后，追加到这里。
+
+
+<!-- g4-weekend-monitor:14903138bf145edf0a27e941222c25f08b2d391402f111feaa9aeaa8db4eb4ae -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e0h20_s3ctrl_dev8，已完成臂=[]。错误={}。
+
+<!-- g4-two-arm-override-start:20261024 -->
+## 用户授权两主臂探索 2026-10-24T05:46:29.528227+00:00
+
+用户后续明确选择“先跑两个主臂，评测后再决定”。原 `validation/g4_probe_gate.json` 保持 FAIL；新增 `validation/g4_probe_override_20261024.json` 只豁免 `v2_arm_at_least_085`，允许60步训练冒烟、`ctrlpcc_s42` 和 `v2pcc_s42`。其余探针验收、输出SHA、单测、健康监控和周一截止条件仍然有效。这是探索授权，不是探针通过。
+
+- 授权收据 SHA256：`96be634b80bdfd717ce16997900f354fe28b1663a3c720ea5405c63e0c19ea99`；绑定的原 FAIL gate SHA256：`eddb7af4810ddea85b7e152ee5b3c9fe0bee6c4ce912e18706c9967af0d98efe`。
+- 队列新增显式 `--probe-override PATH`；无参数仍严格拒绝 FAIL。每次选臂、smoke和开训前验证收据固定SHA、五臂十份输出SHA与未豁免check；原10臂文件保留，但每轮硬过滤为上述两臂，结束后退出。
+- `scratch/g4_override_validation/results.json` 的11项CPU边界检查全PASS，覆盖缺参、错SHA、越权臂/豁免、缺smoke授权、合法两臂和原10臂过滤；`bash -n` 通过。
+- 实际启动：2026-10-24 05:45:38 UTC，queue PID `1412139`；日志 `logs/g4/a100_two_arm_override_20261024T054538Z.log`，启动收据 `validation/g4_two_arm_queue_started.json`。
+- 60步smoke日志 `logs/g4/smoke_ctrlpcc_20261024T054539Z.log`，watcher PID `1412163`、child PID/PGID `1412173`。发现诊断PID `1411162` 尚在加载时，准确SIGSTOP这三个本方进程；smoke当时仍在CPU导入，尚无GPU分配。等待诊断退出且全8卡空闲后恢复原进程，避免覆盖或重复启动。该资源竞态的原因是CPU加载阶段不会出现在nvidia-smi；后续不能只凭显存0判断已知GPU任务已退出。
+- 当前尚无60步冒烟验收结果，也没有正式5000步训练结果。后续只在真实smoke通过后自动启动两臂。
+
+
+<!-- g4-weekend-monitor:b3c3a2e2f29d04e0a75bc6b3fc96555e6914c7b3ddfd40135f448fd8b1962d69 -->
+### A100 探索范围获用户批准
+
+正式探针继续标为FAIL；用户明确授权60步冒烟及ctrlpcc_s42、v2pcc_s42两个主臂，评测后再决定其余训练。授权收据已绑定失败gate的SHA；该授权不等于探针验收通过。
+
+
+
+<!-- g4-weekend-monitor:f7ab20b77e10f1d382919c7e6846aeac11295437e5ee236daaf0821d5b6ae951 -->
+### G4 自动队列记录：probe_gate_override
+
+UTC 2026-10-24T05:45:39.088933+00:00，arm=n/a，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_probe_override_20261024.json sha256=96be634b80bdfd717ce16997900f354fe28b1663a3c720ea5405c63e0c19ea99; only ctrlpcc_s42,v2pcc_s42; original gate remains FAIL。
+
+
+
+<!-- g4-weekend-monitor:9dac4ab241115e4fadcc807104794a7846cb40648556e571a9fd1a9a068171ad -->
+### G4 自动队列记录：smoke_start
+
+UTC 2026-10-24T05:45:39.697579+00:00，arm=ctrlpcc_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/g4/smoke_ctrlpcc_20261024T054539Z.log。
+- 2026-10-24 05:46:34 UTC：两诊断均已退出，nvidia无计算PID且全8卡0MiB，已SIGCONT同一queue/watcher/smoke；日志与进程未重建，继续真实60步冒烟。
+
+<!-- g4-old-smoke-stopped-f1f2:20261024 -->
+### 旧冒烟已停止，等待F1/F2修正 2026-10-24T05:50:19.987897+00:00
+
+收到“Claude 审查与决策 06:05”后的停止指令，已TERM旧queue PID1412139，由其trap终止准确watcher1412163和smoke child1412173。三者均已退出，八卡显存0MiB且无计算PID。旧smoke在首个Step指标前中止，日志和临时checkpoint保留；没有任何正式train_start事件或arm claim，没有开始5000步训练。旧冒烟不算通过，须完成14维误差F1、步骤内帧F2及新增验收后使用新名smoke_g4_ctrlpcc_a100b重新冒烟。
+
+
+<!-- g4-weekend-monitor:c361c5c43a04667f990820aa3fa81e9fcb9471774af48a91e948a56f2289bf7f -->
+### A100 修订协议自动准入状态
+
+正式探针继续为 FAIL；最新用户授权范围为 F1/F2/F3 修订后的 11 臂，旧两臂授权已被替代。训练前验收仍待完成或复核：current source-bound F1/F2/F3 joint acceptance is missing, incomplete or stale。
+
+此状态只描述授权和证据，实际训练是否启动以新的 train_start 事件及训练日志为准；监控器不会启动训练。
+
+
+
+## 用户新审查修正执行（按文档06:05标签，实际记录UTC 2026-10-24T05:57:52.606626+00:00）
+
+- 用户转达的最新F1/F2/F3与D段11臂顺序已替代先前两臂探索范围。旧queue1412139/watcher1412163/smoke1412173均已退出，旧日志和临时checkpoint保留；没有train_start事件、没有正式训练步。
+- F1生产PCC真/反事实误差均改为可配置前d维，所有PCC臂d=14；主FM保持32维。F2基础步剩余<50时kind=9，保留check-head有效标签；CF段不受边界限制。F3 kind7负字幕置None，对应labels[3]=0，其他动作负例保留。默认新字段0，原路径保留。
+- t_pcc新增P6 padding不变性；t_pcc_data新增D7真实3000基础帧边界与128份CF同输入前后kind/无效字幕检查。旧测试结果已备份scratch/pre_f1_f2_f3_test_results_20261024。模型和数据测试均在实际重跑，尚未宣告PASS。
+- 新override由GPT按用户明确转达的Claude决策记录为validation/g4_probe_gate_override.json，未冒充独立Claude批准；SHA70c9de810f7c9110b58c1c772711e2e800eb227969ba4ef409748ba3e8499171，required_revision=f1_f2_f3，全11臂，绑定原gate FAIL SHA。原FAIL及旧两臂收据保留不改。
+- queue新smoke必须protocol_revision=f1_f2_f3，名为smoke_g4_ctrlpcc_a100b；60步mean_pc_frac验收[0.05,0.20]（预期约0.1）。还必须联合源码/测试SHA收据PASS，防旧测试/旧smoke被复用。queue 29项CPU边界、11臂实际配置构造通过；这不替代真实smoke。
+- 80文件源码receipt已更新SHA ef898902f6e3524cc8bfd4444af54362b43134af4761551be014313e0fa7b48e，之后安全同步H20。CPU分层报告eval/results/fm_probe_stratified/baselines_legacy32_posthoc.json保留旧32/all逐数相同；14维仍NOT_MEASURED，事后分层已显式说明。
+
+<!-- f1-first-test-attempt:20261024 -->
+### F1/F2/F3 首次复测状态 2026-10-24T06:01:57.298752+00:00
+
+模型F1、loader F2/F3和11臂新队列已实现；新授权为 `validation/g4_probe_gate_override.json`（SHA `70c9de810f7c9110b58c1c772711e2e800eb227969ba4ef409748ba3e8499171`），原gate仍FAIL。新队列只接受 `required_revision=f1_f2_f3`，必须有绑定源码/测试SHA的联合验收，且新smoke要使用a100b、pc_frac均值[0.05,0.20]。11臂实际配置构造和29项CPU准入/边界测试通过，未开启新smoke。
+
+首次t_pcc（PID1417888，已退出）的8项中P1三项、P2、P4和新P6通过；P3严格逐位差 `3.5762786865234375e-7`，P5端点由 `-0.00593355298` 变为 `-0.00629720092`，均FAIL。P6证明在14维设置下，padding大扰动不会改变pc/logratio（pc仍0.07），真实14维扰动会改变它们（pc变0）。失败JSON、原始日志及摘要保存到 `scratch/f1_attempt1_failure/`。旧32维默认归约图的兼容修复待剩余C/Q测试退出后实施，不修改判据/学习率/seed。当前没有满足联合验收，训练保持停止。
+
+## Claude 决策 2026-10-24 06:15 UTC（F1 复测中 P3 和 P5 失败的处理）
+- **P3（PCC 打开但全部样本被屏蔽时，loss 和 PCC 关闭时完全相同）**：改为容差判据。
+  - 实测差值 3.6e-7，相对差约 1e-6。原因是 F1 之后 PCC 分支要用到 v_t，XLA 的融合和求和顺序变了。这是浮点重排，不是逻辑错误。
+  - "PCC 关闭时和旧代码逐位相等"（P1）仍然要求**逐位一致**，这条才是保证旧行为不变的关键，P1 已经通过。
+  - 新的 P3 判据：|Δloss| ≤ 1e-5·|loss| 并且 ≤ 1e-6 绝对值；pc_frac=0；pc 项的梯度全为 0。
+  - **不要为了让 P3 逐位相等去改默认 32 维的归约代码**，这样只会增加风险、拖延开训。
+- **P5（方向测试）**：原来的设计有问题，是我的责任。
+  - SGD、lr=1e-5、fm 加 pc 一起优化 20 步，对 3B 模型来说参数几乎不动，logratio 只在小数点后第 4 位上波动，看不出方向。
+  - 改为 P5'：固定同一个 batch、噪声和时间；**只优化 pc**（loss = mean(pc)）；用 `optax.adam(1e-5)`（和正式训练的峰值 lr 同一量级）；只更新 action expert 和 action_out_proj（显存放得下）；跑 20 步。
+  - 判据：第 20 步的 pc_logratio 比第 1 步至少高 0.02，并且 pc_loss 下降。
+  - 原来的 P5 结果原样保存，标为"设计失效，已废弃"。
+- P1、P2、P4、P6 已经通过。改好 P3 判据、跑完 P5'、t_pcc_data 的 D1–D7 也通过以后，立即做冒烟 a100b，然后进入正式队列。
+  - 卡已经空闲约 35 分钟了，请优先推进。探针分层和 14 维的补充分析排在后面，用空闲的卡跑，不要和训练抢卡。
+
+<!-- f1-second-test-attempt:20261024 -->
+### F1兼容修复后二次完整PCC复测 2026-10-24T06:12:10.375554+00:00
+
+C/Q已实际完成并退出：t_check 11/11、t_check_qlora 12/12 PASS。确认所有在跑模型测试退出后，默认 `ck_pc_action_dims=0` 路径恢复旧 `mean(fm_loss, axis=-1)` 共享计算图；14维路径仍从真实v_t重新计算误差，公开flow_errors不变。未更改PCC判据、学习率或seed。随后完整PCC重跑PID1444140已退出，结果7/8 PASS：
+
+- P1三项、P2、P3、P4、P6通过；P3 max_loss_diff=0，P2 relative_error=8.96375e-8。
+- P5仍FAIL：第1步logratio=-0.005479961633682251，第20步=-0.005482017993927002，差=-2.05636e-6，严格逐步单调也不成立。
+- 二次完整JSON、原始日志和对应源码保存于 `scratch/f1_attempt2_failure/`；canonical结果SHA256为 `63079a430bee8eb5fb14cb96421f0bef4d51865087373efebd54b4b92c3662c4`。不继续重跑挑选PASS，也不把该项改为通过。
+- 06:05审查要求的联合验收仍不能标PASS；新a100b冒烟和11臂正式训练均未启动。最后检查8卡0MiB、无计算PID。GPU7最小诊断也已由其owner确认exit0。
+- `G4_MODEL_IMPLEMENTATION.md` 和 `G4_TRAIN_QUEUE.md` 的主体已更新为F1/F2/F3、11臂新override和当前P5未通过状态；原不分层probe仍保留FAIL。
+
+
+## F1/F2/F3 真实数据验收完成 2026-10-24T06:17:36.849261+00:00
+
+- D1–D7全部PASS；真实基础样本3000 restricted +3000 default +3000 within-step，CF2000，另D6/D7控制抽查。D7有效PCC=368/3000=12.2667%，late=1126，kind0=1506，arm/object/motion=126/84/158。所有有CF且剩余<50帧的样本kind9，>=50帧kind1/2/3，CF token有效性未被F2误关。
+- D3 kind7=535/2000=26.75%（不触发>30%报告），kind5=857，kind6=554，kind0=54；other动作最大误差0。D7同128份CF在min_remaining=50前后kind分布严格相同（0/7/5/6=4/26/51/47），26份kind7的负字幕均None、labels[3]=0且other有效。D6仍7328/73955=9.9087%、152/1517segments。
+- 原CF路径回归4/4、C/Q 11/11及12/12通过。PCC第二轮7/8，P3逐位差0、P6通过，但P5端点-0.0054799616→-0.0054820180为FAIL；失败记录不改。具体数学与固定输入审计见docs/P5_DIRECTION_AUDIT_20261024.md。
+- 已请求用户决定是否将P5保留为诊断项；决定到达前不会发布联合PASS，不启动新smoke/正式训练。当前完整测试摘要在validation/g4_f123_ready_except_p5.json。
+
+
+<!-- g4-weekend-monitor:d48c1c41658b7ffb417fb68ce7282a1c62eada7ab2f748c2100d2b07b50bac5d -->
+### A100 修订协议自动准入状态
+
+正式探针继续为 FAIL；最新用户授权范围为 F1/F2/F3 修订后的 11 臂，旧两臂授权已被替代。训练前验收仍待完成或复核：current source-bound revised 60-step smoke acceptance is missing, incomplete or stale。
+
+此状态只描述授权和证据，实际训练是否启动以新的 train_start 事件及训练日志为准；监控器不会启动训练。
+
+<!-- p5-diagnostic-approved-queue-start:20261024 -->
+## P5诊断授权与新a100b冒烟启动 2026-10-24T06:22:16.854797+00:00
+
+用户明确批准“P5保留为诊断，其余通过后继续冒烟”。原P5=false和原不分层probe=FAIL均保持不变。新独立收据 `validation/g4_p5_diagnostic_override.json`（SHA `b76a05f9928e457e228d02f11ade39076cc545879940b0f56e30c01f08c09eb3`）只授权P5诊断例外，绑定PCC结果SHA `63079a430bee8eb5fb14cb96421f0bef4d51865087373efebd54b4b92c3662c4`；任何其它失败仍然拒绝。
+
+- 联合准入 `validation/g4_f1_f2_f3_acceptance.json` 已只读发布，SHA `6c76e37885e9eada930600bd162ab071c630821364e9e329fdb697ee67a93c25`。`status=PASS`表示预飞行准入获批，明确 `all_tests_passed=false`、`p5_diagnostic_failures_preserved=true`；9个source及6个test SHA均已实际核验。
+- 最终queue SHA `009f0c433cdca92fe0e9c3a5e339befa029083d12cac95334dccb2e6395ce31b`。14项P5专用CPU边界验收全PASS，覆盖缺参/错hash/越权失败/把P5改true/旧source/假allpass的拒绝；记录 `scratch/g4_p5_override_validation/results.json`。
+- 已用两个显式override实际启动完整11臂队列：2026-10-24 06:21:57 UTC，PID `1457492`，日志 `logs/g4/a100_f123_p5diag_queue_20261024T062157Z.log`，启动收据 `validation/g4_f123_queue_started.json`。
+- 新60步smoke于06:21:58启动：watcher `1457544`，child `1457546`；日志 `logs/g4/smoke_ctrlpcc_a100b_20261024T062158Z.log`。PCC仅前14维、base剩余至少50帧；原32维主FM不变。当前尚未生成实际step验收，不把启动当作通过。
+- 启动前8卡均0MiB且无计算PID，已明确确认之前GPU0/7的测试和诊断均退出。后续只有该新smoke通过全部数值/速度门槛，才自动从ctrlpcc_s42开始正式11臂训练。
+
+
+<!-- g4-weekend-monitor:83bdd7bf3d89b7f2d879ae77519e77af9c65983932913be7d12d2705879f11f1 -->
+### G4 自动队列记录：probe_gate_override
+
+UTC 2026-10-24T06:21:57.702018+00:00，arm=n/a，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_probe_gate_override.json sha256=70c9de810f7c9110b58c1c772711e2e800eb227969ba4ef409748ba3e8499171; F1/F2/F3 and receipt arm allowlist required; original gate remains FAIL。
+
+
+
+<!-- g4-weekend-monitor:610aac908fa6b7c366322aa375558bdefceadc8353aac4a14b89bc583ecc520d -->
+### G4 自动队列记录：smoke_start
+
+UTC 2026-10-24T06:21:58.886767+00:00，arm=ctrlpcc_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/g4/smoke_ctrlpcc_a100b_20261024T062158Z.log。
+
+
+
+<!-- g4-weekend-monitor:ce8b949ce2d61b497ad7b8f71431d5e3c018e95c10358060d15e1820307e9f6a -->
+### A100 修订协议自动准入状态
+
+正式探针继续为 FAIL；最新用户授权范围为 F1/F2/F3 修订后的 11 臂，旧两臂授权已被替代。训练前验收仍待完成或复核：current source-bound revised 60-step smoke acceptance is missing, incomplete or stale。
+
+PCC原始测试7/8；P5：FAIL_DIAGNOSTIC_APPROVED，原始passed=False，端点-0.00547996→-0.00548202。已核对诊断授权文件SHA与其绑定的PCC结果SHA；失败原样保留。联合收据的PASS仅表示预飞行准入，all_tests_passed仍为false。
+
+此状态只描述授权和证据，实际训练是否启动以新的 train_start 事件及训练日志为准；监控器不会启动训练。
+
+
+## Claude 决策 2026-10-24 06:35 UTC（P5 诊断化之后的复核：冒烟进度、训练早期判据）
+
+### 1. 冒烟 smoke_ctrlpcc_a100b：目前正常，继续等
+- 06:24:36 打出 `local_batch_size: 64` 之后就没有新日志，GPU0 占 61G、利用率 0%。这是正常的：旧训练 `train_agnA_mlp_5k` 从 `local_batch_size` 到 `Initialized data loader` 也用了 15.6 分钟（16:04:35→16:20:11）。
+- 预计 06:40 左右开始第一步；再加上编译，冒烟约 06:50–07:00 结束。
+- **只有到 07:05 还没出现 `Initialized data loader`，才按卡死处理**：GPT 先看进程和 worker 的状态（D 状态、IO）并报告，不要直接杀。
+- 验收不变：pc 相关 metrics 齐全、没有 NaN、pc_frac 在 [0.05, 0.20]（D7 实测有效比例 12.3%），并记录 s/it。
+- 已知开销：每个臂的数据加载初始化约 16 分钟，11 个臂合计约 3 小时。**队列运行期间不为此改 data_loader**，只记录。
+
+### 2. P5：接受 GPT 的数学审计，不再补跑 P5'
+- 审计结论正确：在 PC+FM 下，log(e_cf/e_true) 这个比值没有单调性保证（审计里有精确反例）。P5 失败不能说明实现有错。
+- 这次实测 20 步只变了 −2e-6，说明这个测试步长下参数几乎没动。所以 P5 对"PCC 能不能优化"**两个方向都不提供证据**。
+- 我在 06:15 提的 P5'（只用 pc 损失、adam）没有执行。现在 8 张卡要给训练用，**不再补跑**。真正的检验改成 ctrlpcc_s42 训练早期的曲线，比 20 步的玩具测试强得多。
+- 补充一点观察：P5 第一步的 logratio ≈ −0.0055，说明 B0 初始化时 e_cf ≈ e_true，策略在 flow 误差层面几乎不看指令，这和 E0 上 B0 不跟随指令一致。因此开训时 hinge 应该几乎全部激活：pc_active ≈ 1，pc_loss ≈ e_true。
+
+### 3. ctrlpcc_s42 的早期判据（新增，在原节点一之前）
+指标都取 100 步窗口均值，基线为第 1–100 步。
+
+| 步数 | 判据 | 不满足时 |
+|---|---|---|
+| 500 | pc_logratio 比基线上升 ≥ 0.05，**或者** pc_active 下降 ≥ 0.05 | 只记录、标黄，不停 |
+| 1000 | pc_logratio 上升 ≥ 0.15，同时 fm_loss 不高于 ctrl 同步数值的 1.2 倍 | 标红；Claude 在下一次 cron 检查时决定是否把 `ctrlpcc_w3_s42` 插到第 5 行 |
+| 2000 | 原节点一：pc_logratio 接近 log2 ≈ 0.69，pc_active 明显下降 | 照旧 |
+
+- 出现 NaN、grad_norm 爆炸，或者 fm_loss 高于 ctrl 同步数值的 1.5 倍：允许 GPT 立即停掉该臂（按 PID），写进 G4_PROGRESS，队列跳到下一行。
+- GPT 每到 500、1000、2000 步，把上面这张表的实测值贴进来，同时贴 ctrl 和 v2 同步数值，以及 pc_logratio_{arm,object,motion}。ctrl 臂没有 sibling，这一项会是 0，属于正常。
+
+### 4. 时间线
+- 如果 ctrlpcc 06:55 开训，按 2–2.5 s/it 计算，加上 16 分钟初始化，每个臂约 3.2–3.8 小时。
+- 周一 00:00Z 截止前大约能训完 10–11 个臂。如果第 10、11 行（cf10）被截断就算了，不为它们调整前面的顺序。
+
+### 5. H20
+- e0h20_s3ctrl_dev8 已经跑了约 1 小时，8 卡各占 14–18G，GPU 利用率很低（仿真受 CPU 限制）。这正常，继续跑。
+- 按 WEEKEND_PLAN §6：基础数据在 H20 上 sha 校验通过后，先做 H20 训练冒烟、测 s/it，再决定 H20 要不要参与训练。
+
+
+<!-- g4-weekend-monitor:6ead980bf57e7fa3427ec7cdfff79bb66251482ca9e4887d6d574a5b62d49c7b -->
+### A100 修订协议自动准入状态
+
+正式探针继续为 FAIL；最新用户授权范围为 F1/F2/F3 修订后的 11 臂，旧两臂授权已被替代。当前联合验收及修订版 60 步冒烟的来源 SHA 均通过校验，可按授权队列训练。
+
+PCC原始测试7/8；P5：FAIL_DIAGNOSTIC_APPROVED，原始passed=False，端点-0.00547996→-0.00548202。已核对诊断授权文件SHA与其绑定的PCC结果SHA；失败原样保留。联合收据的PASS仅表示预飞行准入，all_tests_passed仍为false。
+
+此状态只描述授权和证据，实际训练是否启动以新的 train_start 事件及训练日志为准；监控器不会启动训练。
+
+
+
+<!-- g4-weekend-monitor:d06168e26ecbd238856952bca72f06132a0cd8f4045f5989c7582d8ccda9d86d -->
+### G4 自动队列记录：smoke_pass
+
+UTC 2026-10-24T06:47:00.958014+00:00，arm=ctrlpcc_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_a100_smoke/acceptance.json。
+
+
+
+<!-- g4-weekend-monitor:1878f2b2615b2a7b24643d78a9a8ad5082fb9abf3708e527732939619080da44 -->
+### G4 自动队列记录：queue_started
+
+UTC 2026-10-24T06:47:01.114074+00:00，arm=n/a，deadline=2026-10-26T00:00:00Z queue=/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue.txt override=/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_probe_gate_override.json override_sha256=70c9de810f7c9110b58c1c772711e2e800eb227969ba4ef409748ba3e8499171 p5_diagnostic_override=/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_p5_diagnostic_override.json p5_override_sha256=b76a05f9928e457e228d02f11ade39076cc545879940b0f56e30c01f08c09eb3。
+
+
+
+<!-- g4-weekend-monitor:28ac042dca1457b97fef7c7f096677445a04887ca2d9ef2226b3179168b6f4ec -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-24T06:47:02.433927+00:00，arm=ctrlpcc_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log。
+
+
+
+<!-- f123-smoke-complete-formal-start:20261024 -->
+## F1/F2/F3 revised smoke complete; first formal arm started — 2026-10-24T06:48:16.321793+00:00
+
+- The unchanged `g4_ctrlpcc_a100b` smoke passed all six registered checks at 06:47:00.804594 UTC; receipt: `validation/g4_a100_smoke/acceptance.json`. Last observed step 59 and finalized checkpoint 60 confirm the 60-step loop completed. Observed mean `pc_frac=0.123581818`, maximum observed `grad_norm=1.0469`, final-five median 2.1 s/it; initialization through first step took 1,292 seconds. The canonical receipt and frozen source files were not altered after this result.
+- Logging limitation retained: stdout contains 2,160 NUL bytes and 55/60 Step rows; missing steps 27, 28, 29, 30, 32 are also absent from the 51-row health trace. Registered step acceptance is `max(parsed_step)>=59`, not a 60-row count. Finite/gradient and mean-fraction statements cover observed rows only; no claim that all 60 metric rows survived. Closed-file/cache-discard rereads did not restore missing rows. Independent hash-bound audit: `validation/g4_a100_smoke/log_coverage_audit_20261024.json`.
+- Queue event `train_start` is real at 06:47:02.433927 UTC for `ctrlpcc_s42`; queue PID 1457492, watcher PID 1472247, training child PID 1472248. All were alive at the 06:47:48 UTC check, with child in initialization. Log: `logs/train_g4_ctrlpcc_s42.log`; claim: `eval/g4_claims/ctrlpcc_s42/owner.json`. No completed formal-arm result is claimed.
+- Original five-model probe remains FAIL and original P5 remains false (diagnostic exception explicitly authorized). These smoke results do not establish H_A/H_B or instruction-following efficacy. The root-owned independent early watcher was started separately; no frozen training code was modified.
+- HF quota guard has paused publisher PID 1472218 without deleting requests or blocking training. Transfer ownership remains with the checkpoint-transfer agent/root; this entry does not claim a successful HF checkpoint upload.
+
+
+<!-- g4-weekend-monitor:de1b8a74315a12522e7c8354c1c309d4d8aa0a9ab2bfb5abd320c9c547e68652 -->
+### H20 自动完成记录：e0h20_s3ctrl_dev8
+
+完成 e0h20_s3ctrl_dev8：160 scenes，skipped=4。
+来源阶段receipt SHA256：`4ecdd6a0be288b214d069b3501f30fcd73d531ed96a17819fe325cb3e7108c17`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:560d37c70e3d1b7ad1c053265867c9f6cb2706eeaece88039d310824a1cd1a0b -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e0h20_s3ctrl_dev8_report，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-new-early-rules-live:20261024 -->
+## 06:35追加规则落实与HF额度处置 2026-10-24T06:50:01.875725+00:00
+
+- 不再运行P5′，模型、数据加载、queue及原watcher保持冻结；9份源码+6份测试结果SHA再次全量一致，E/git仍为clean v5。
+- 独立CPU监控 `eval/g4_early_watch.py` 已启动PID1472638，queue1457492/start_ticks310493697绑定。Step100为真实logger第1–100步均值；500/1000/2000按最新判据只报告，不自动插入w3、不调参数，缺窗口/同步参考时WAITING、不插值。日志100步窗口FM严格>ctrl同步1.5倍时，只有正式ctrlpcc_s42的claim、UID、PID/start_ticks及PPID/完整命令链均通过两次核验，才以pidfd TERM原watcher；原queue处理失败并推进。NaN及连续梯度异常由原watcher处理。该新增ctrl参考健康线按§3标题作用于ctrlpcc_s42，不能把含CF数据臂的FM直接与no-CF ctrl混比。启动收据 `validation/g4_early_watch_started.json`。
+- 用户07:05加载调查条件未触发：新a100b于06:40:50已完成数据加载，随后60步及checkpoint60完成；正式首臂06:47:02开始新一轮初始化。旧probe FAIL及P5=false均保留。
+- HF首次合并大commit报private storage limit reached，当前没有证据能靠缩batch解决。精准停止我们自己的bulk1462377和waiter1455347；自动publisher1472218由外部quota guard1472277暂停为T，保留全部source/cache/requests/远端内容，没有删除、改公开或购买。相关收据在 `transfers/g4_hf_20261024/bulk_stopped_private_storage_quota.json`、`transfers/g4_checkpoints/quota_pause_guard.json`。
+- 已审查独立SSH checkpoint中转：仅读已完成的params/assets，通过用户已授权的PC relay到H20新inbox，全量size/SHA复核后原子READY-last；冲突拒绝覆盖。H20 reader优先本地verified inbox，G4 E0/E1仍优先于五baseline probe。当前旧controller不识别SSH inbox，且HF G4发布保持暂停，避免旧版本提前评G4；新controller仅在ctrl/v2及B0参考自然完成、安全空闲后升级。
+- 基础训练数据HF仅部分到位，H20训练冒烟仍等待完整数据SHA通过；A100正式训练不依赖这批传输，不受额度限制影响。
+
+
+<!-- g4-quota-pause-ssh-v1-start:20261024T0653 -->
+## HF 配额暂停与 SSH checkpoint 中转实况 — 2026-10-24T06:53:39.718866+00:00
+
+- HF private storage quota 已确认。自有 bulk PID1462377 和 waiter PID1455347 已精准 TERM 并退出；publisher PID1472218（start_ticks310644095）保持 SIGSTOP/T，独立 quota guard PID1472277（310644378）存活。source、缓存、requests 和远端文件全部保留；不购买额度、不改可见性。未获新评测 runtime 已加载 SSH 协议的确认前，不向 HF 发布任何新 G4 READY。
+- 已审阅 3 个 SSH 脚本并通过 13 项 CPU 边界检查。writer PID1474202（start_ticks310659590）后台存活；PC v1 worker PID2306294、relay PID2306361。A100 日志 `transfers/g4_ssh_checkpoints/writer_20261024T0650.log`，启动收据 `transfers/g4_ssh_checkpoints/writer_launch.json`。传输仅读 final5000 的 params/assets；已完成 G4 会优先于尚未开始的 v1，其余训练代码和当前 H20 worker 不变。
+- v1 `s3B_ep0_9_5k_g8` 共 16 文件、12,440,181,746 字节，manifest SHA256 `df81e717ba204447c6de4d33f2e946d142a5e27ddeb8b944f8d29b1c2a314364`。截至 2026-10-24T06:53:16.567577+00:00，H20 目标实际文件为 0、0 字节，尚无 verification/READY；PC 正从 A100 拉取首批。随后 PC 暂存实际从 414,018,495 增至 431,057,855 字节（包含未完成 rsync 临时文件），5 秒采样约 3.40 MB/s。该暂存量不代表到达 H20，也不代表 checkpoint 完成；当前日志无错误、冲突为 0。
+- 链路依赖用户电脑在线、现有 A100/H20 SSH control master 和 A100→PC 22024 中转保持可用；当前模式是 A100→PC 暂存→H20，不是两集群直连。首批未结束前 H20 可以仍为 0 字节。全量 H20 SHA256/size 校验尚未完成，只有通过后才原子发布本地 READY，发生冲突不覆盖。证据：`transfers/g4_ssh_checkpoints/relay_observation_20261024T0652.json` 与 `relay_pc_progress_20261024T0653.json`。
+
+
+<!-- g4-weekend-monitor:60831931f0ef31a990ba53191f34296d309352826bf367a88642e18ddb5dc1ca -->
+### H20 自动完成记录：download_s3B_ep0_29_5k_g8
+
+Checkpoint `s3B_ep0_29_5k_g8` 已完成验证；16 文件，12440179886 bytes。
+来源阶段receipt SHA256：`2e9ec66f76e35c9cdc0e8b2e1ebec469dabb680543cc5b5d139ea451c4d2883d`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:ba6c3ed78ed9184e16ae8bd70e2b4d65101e3b6f7aac218e49e2c5022051086b -->
+### H20 自动完成记录：e0h20_s3ctrl_dev8_report
+
+完成 e0h20_s3ctrl_dev8：n/a scenes，skipped=n/a。
+来源阶段receipt SHA256：`81f585088f701191752e193061fc956a16267851c6ddd762e5d87434fdfe89b8`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:6da57dfea1deea6b52aabad43ba448a981f925c52718faeb48fcf25318caba00 -->
+### H20 自动完成记录：weekend_h20_sigma_eval_ctrl
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0_s3ctrl_dev8 | 0.0392157 [0.0097064, 0.0776889] | 0 | 1 |
+| arm/expert_followed | 102 | e0h20_s3ctrl_dev8 | 0.0392157 [0.0097064, 0.0776889] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_s3ctrl_dev8 | 0.122222 [0.0574713, 0.195652] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0h20_s3ctrl_dev8 | 0.122222 [0.0609756, 0.191011] | 0 | 1 |
+| motion/judged_follow | 290 | e0_s3ctrl_dev8 | 0.134483 [0.0985382, 0.175266] | 0 | 1 |
+| motion/judged_follow | 290 | e0h20_s3ctrl_dev8 | 0.127586 [0.0917389, 0.169173] | -0.00689655 | 0.625 |
+| motion/all | 598 | e0_s3ctrl_dev8 | 0.869565 [0.836552, 0.896243] | 0 | 1 |
+| motion/all | 598 | e0h20_s3ctrl_dev8 | 0.877926 [0.846154, 0.9029] | 0.0083612 | 0.0625 |
+来源阶段receipt SHA256：`65cab5095508d4f1aae4d9beb8b77ac364c7bc13f4f2c0c005550176a68652cd`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:09873ac72a7258c4935fbdcd02f82217b60025a719256788b2aab33f943b6108 -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e0h20_s3v2_dev8，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-h20-inbox-runtime-installed:20261024 -->
+## H20 SSH评测旁路已部署，控制器升级仍待空闲 2026-10-24T06:55:38.339723+00:00
+
+- `eval/g4_checkpoint_inbox.py` reader/factory接入通过18项CPU边界检查；SHA/路径/缺失/损坏本地READY/旧HF缓存/冲突覆盖均有拒绝边界。五baseline批次固定同2289帧/129场景、相同提示及输入SHA，GPU0–4，14/32维同前向，8draws/stride1，3小时上限；G4 E0/E1优先。这里只是部署，不是这些GPU结果已完成。
+- 隔离部署包 `transfers/g4_eval_inbox_deploy_20261024T065147Z`：19份payload，实际变化9份；H20完整runtime99份SHA通过，code与training文件均原样相同。旧文件备份保留；不写冻结worker、CONTROL源码、环境或.so，不重启当前基线。安装收据 `transfers/g4_eval_inbox_deploy_20261024T065147Z/h20_install_receipt.json`。
+- 精准停止旧waiting upgrader671892/start_ticks750936522，未向controller322532发送信号。新等待器PID930378、5秒轮询，绑定readonly新READY SHA fcc80d466b21b7501bf1eb3531ccc0c4768a8c5a83954d4d9128604159b06249。现在phase=waiting_safe_window、upgrade_applied=false；等旧ctrl/v2及B0完整且所有子进程/GPU退出才切换。新等待目录 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_h20_upgrade_inbox_20261024T065431Z`。
+- 最新H20 ctrl E0已完整并生成报告/sigma_eval，v2 E0正在跑，errors为空。没有任何G4 HF READY被发布，SSH inbox旧controller不可见；新版本必须先核loaded_runtime与11臂/14+32协议后才开始新G4队列。
+- A100独立SSH writer1474202已后台运行，首个v1仍在传输，不把worker启动当READY；后续只读取complete claim的g4_*，全量SHA通过后才对新controller可见。PC暂存链路近期采样约3.4MB/s、依赖用户电脑/control master在线；因此不沿用此前未实测的HF十分钟估计。
+
+
+<!-- g4-early-watch:3bae69c1f3ded347455c3533fab13214286c2256eccf3df9625c267d548f4800 -->
+### ctrlpcc_s42 完整窗口FM健康线
+
+Step600：FM=0.0028，ctrl同步=0.0017，比值=1.647059>1.5。处理=WATCHER_TERM_SENT。只允许向身份核验通过的该臂原watcher发送TERM，由原queue处理失败并推进；未直接终止queue或其它进程。
+
+
+<!-- g4-early-watch:c60ab214d778a546a3e610b4860cda4b5f859a4856487aa13152ba1895b4627c -->
+### ctrlpcc_s42 早期监控：Step 500 / WAITING
+
+100步窗口 [401, 500]，基线1–100；Step0不计入，无插值。
+
+| 指标 | baseline1–100 | ctrlpcc_s42 | ctrl 同步 | v2 同步 |
+|---|---:|---:|---:|---:|
+| fm_loss | n/a | 0.0023 | 0.0017 | 0.0024 |
+| pc_logratio | n/a | 1.1819 | n/a | n/a |
+| pc_active | n/a | 0.6733 | n/a | n/a |
+| pc_logratio_arm | n/a | 0.0257 | n/a | n/a |
+| pc_logratio_object | n/a | 0.2765 | n/a | n/a |
+| pc_logratio_motion | n/a | 2.2637 | n/a | n/a |
+| pc_logratio_sibling | n/a | 0 | n/a | n/a |
+
+logratio增量=n/a；activation下降=n/a；logratio−log(2)=0.4887528。本里程碑只报告，不停止训练或插入新臂。
+
+
+<!-- g4-early-watch:224575c0c32f606e1962d2fa7af53abf0dfaf47e2290d84c9040e65bcee01639 -->
+### ctrlpcc_s42 完整窗口FM健康线
+
+Step600：FM=0.0028，ctrl同步=0.0017，比值=1.647059>1.5。处理=STOP_ALREADY_SENT。只允许向身份核验通过的该臂原watcher发送TERM，由原queue处理失败并推进；未直接终止queue或其它进程。
+
+
+<!-- g4-weekend-monitor:9d7c12f68bcdf45f622df0f3fd76cfd48dd840814d82d31b4a8082f7b989d873 -->
+### G4 自动队列记录：train_failed
+
+UTC 2026-10-24T07:27:04.693965+00:00，arm=ctrlpcc_s42，watcher_exit=2; preserved checkpoint/log; trying next eligible arm。
+
+
+
+<!-- g4-weekend-monitor:f38f936e4d5c60f1e22edbd757902c955b454172c4322544609351a1725b1dc4 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-24T07:27:06.101164+00:00，arm=v2pcc_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log。
+
+
+
+## Claude 决策 2026-10-24 07:50 UTC（ctrlpcc_s42 因 FM 上升被停：所有 PCC 臂改为 w=0.3）
+
+### 1. 事实
+ctrlpcc_s42 于 06:47 开训，07:26 在第 600 步被 early_watch 停掉。触发条件是我 06:35 定的硬线：FM 超过 ctrl 同步数值的 1.5 倍。queue 随后在 07:27 自动启动了 v2pcc_s42（w=1），截至 07:46 仍在数据加载初始化，还没有开始训练步。
+
+下表每个值都是日志里该步之前 100 步的均值。
+
+| 步 | fm(ctrlpcc) | fm(ctrl) | 比值 | fm(v2) | pc_e_true | pc_logratio | pc_active | arm / object / motion |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.0015 | 0.0011 | — | 0.0112 | 0.0134 | 0.10 | 0.83 | 0.01 / 0.64 / −0.34 |
+| 200 | 0.0018 | 0.0018 | 1.00 | 0.0042 | 0.0075 | 0.95 | 0.74 | 0.02 / 0.12 / 1.90 |
+| 300 | 0.0022 | 0.0019 | 1.16 | 0.0027 | 0.0083 | 1.18 | 0.69 | 0.07 / 0.19 / 2.41 |
+| 500 | 0.0023 | 0.0017 | 1.35 | 0.0024 | 0.0115 | 1.18 | 0.67 | 0.03 / 0.28 / 2.26 |
+| 600 | 0.0028 | 0.0017 | 1.65 | 0.0023 | 0.0190 | 1.08 | 0.66 | 0.01 / 0.40 / 2.21 |
+
+### 2. 判断
+- **PCC 的优化本身有效。** 到第 200 步 pc_logratio 就超过了 log2（0.69），pc_active 从 0.83 降到 0.66，提前满足了节点一的判据。06:35 定的第 500 步早期判据也满足了。
+- **代价是 FM 持续变差。** FM 和 ctrl 的比值一路上升（1.00→1.16→1.35→1.65），同期 ctrl 自己在下降。PCC 帧上的 pc_e_true 从 0.0075 涨到 0.019（2.5 倍）。这是趋势，不是单个窗口的噪声，停训是对的。
+  - 说明：06:35 的 1.5 倍线比 SPEC 6.2 原来的"2 倍于 v2"更严。按 SPEC 原线（v2 第 600 步 0.0023）只有 1.2 倍，不会触发。我维持 06:35 的线，因为这里的趋势是单调变坏的。
+- **原因推断。** 在 PCC 帧上，pc_loss（约 0.015）是 fm_loss 的 5 倍左右，再乘以有效比例 0.12，PCC 的总贡献已经和 FM 相当。motion 和 object 的 hinge 很快就满足了；arm 分项一直在 0.0–0.07，几乎没有分离。所以剩下仍然激活的 hinge 大多来自 arm 样本，它们持续推着共享参数，把真指令下的误差 e_true 也带高了。
+- **对 H_A 的提前信号（只记录，不改判据）**：只用字幕负例时，arm 指令在 flow 误差层面几乎分不开，motion 分得很开（2.2）。如果最终 E0 里 H_A 不成立，这条曲线可以作为解释。
+
+### 3. 决策
+1. **所有 PCC 臂统一改成 `ck_pc_w=0.3`**，即 SPEC 6.2 的回退方案，并且全部用新名字。H_A、H_B、消融都在同一个 w 下比较，结论才一致。
+2. **v2pcc_s42（w=1）的处理：**
+   - GPT 看到本条时，如果它还**不到 1000 步**：通过该臂的 watcher 正常 TERM（按 PID，和 ctrlpcc 的处理方式一样），写 `failed.json`，原因写 "superseded by w03 (Claude 07:50)"，保留日志。
+   - 如果已经 **≥1000 步**：让它跑完，作为 w=1 的数据点，排在 E0 评测队列的最后。
+3. **新的 `g4_train_queue.txt`**（Claude 已改；queue 会在当前臂结束后重新读取）：
+   1. v2pcc_w03_s42
+   2. v2_s43
+   3. ctrlpcc_w03_s42
+   4. v2cknce_s42
+   5. v2pcc_w03_s43
+   6. ctrlpcc_w03_s43
+   7. v2pcc_nosib_w03_s42
+   8. ctrlpcc_allfr_w03_s42
+   9. v2pcc_r3_w03_s42
+   10. v2_cf10_s42
+   11. v2pcc_cf10_w03_s42
+   - 主臂 v2pcc 排第一，它的 seed 对照 v2_s43 紧接着。ctrlpcc 改到第 3 个：它已经证明 PCC 能优化，剩下的问题只是 E0 上有没有效果，可以稍后再跑。
+4. **GPT 要做的事（在 v2pcc_s42 结束或被停之前完成）：**
+   - (a) 在 `queue_g4_train.sh` 的 `arm_args` 里注册 7 个新臂：参数和对应的旧臂完全一样，只多加 `--override ck_pc_w=0.3`。exp 名为 `g4_<arm>`。
+   - (b) 把这 7 个新臂加进 probe override 的 `allowed_arms`。这是新的 override 收据，写明是 Claude 07:50 的决定；原收据保留，不删除。
+   - (c) 把 early_watch 改成每个 PCC 臂都监控，不再写死 ctrlpcc_s42：
+     - ctrlpcc* 用 ctrl 日志做参照，v2pcc* 用 v2 日志（`train_s3B_ep0_29_5k_g8.log`）做参照；
+     - 硬线仍然是 100 步窗口的 fm 超过参照的 1.5 倍，但 **v2pcc 从第 300 步开始才判**，因为 v2 前 200 步的 FM 本身就在剧烈下降，这段时间的比值没有意义；
+     - 第 500、1000、2000 步的里程碑表按每个臂分别输出。
+   - (d) 跑 `bash -n`，再用 `--dry-run` 或者 config 校验，确认 7 个新臂都能解析出预期的 `ck_pc_w=0.3`、`ck_pc_action_dims=14`、`ck_pc_min_remaining=50`，把结果贴到这里。
+   - 如果来不及完成，queue 遇到没注册的臂会记一条 `unknown_arm` 然后跳过，自动去跑 v2_s43。这可以接受，但要尽快补上。
+5. **w=0.3 的判据：**
+   - 第 1000 步时 pc_logratio ≥ 0.5，而且 fm 不超过参照的 1.3 倍：正常。
+   - fm 仍然超过参照的 1.5 倍：停掉并报告 Claude，**不要自动再降 w**。
+   - pc_logratio < 0.3：照常跑完，标出来，由 Claude 判断。
+6. **节点一记录**：ctrlpcc_s42 没有跑到 2000 步（停在第 600 步）。按判据，PCC 优化在第 200 步就达标，所以 w=3 那个臂没有必要，**不插入 ctrlpcc_w3_s42**。
+
+
+<!-- g4-weekend-monitor:a4aae29102a66ac788af76ea8f7bb8be5a2890b82f2446746cca4de2223b46fa -->
+### G4 自动健康记录：v2pcc_s42
+
+实际step=300，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-weekend-monitor:c2435a675d7fd1a30076320cd6f3b91cd339e048c2e59a4214dd8fa304df3f81 -->
+### G4 自动健康记录：v2pcc_s42
+
+实际step=400，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-weekend-monitor:d29d63e12476da158b0a0d58bf2ecc0d8d4f57b16503bfa5830c618dea86cedf -->
+### G4 自动健康记录：v2pcc_s42
+
+实际step=500，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-weekend-monitor:cadb481a09df26d9234aee91dc854665b10d5d3dbbcb42712631ff3bc01d0d88 -->
+### H20 自动完成记录：e0h20_s3v2_dev8
+
+完成 e0h20_s3v2_dev8：160 scenes，skipped=4。
+来源阶段receipt SHA256：`e9e04b363c5bb426695e317eaa685dcd5956fc0b18a6bb0c5f88f826b96b684c`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:b07d78cf7454ec969878b7a736461fa9e7fd3e0abac831059b6c998302b8cb14 -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e0h20_s3v2_dev8_report，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-weekend-monitor:33c88a07bb16ae394ee204c0fcce6f8e37274c8534f2aec1cb9a27a3e00430ce -->
+### G4 自动健康记录：v2pcc_s42
+
+实际step=600，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-weekend-monitor:47fdc1e331a05249dcdd0d06e7d6b4b16beafdedb94c7dc422c995451f422736 -->
+### H20 自动完成记录：e0h20_s3v2_dev8_report
+
+完成 e0h20_s3v2_dev8：n/a scenes，skipped=n/a。
+来源阶段receipt SHA256：`23b40240681f5846095dd666484d48ed43ee1e479dd3b36cef742e42a37cab37`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:7c6d0df3eeea154d884303119e1088a3dffdd949feecf80d38aa1e7030cc210b -->
+### H20 自动完成记录：weekend_h20_sigma_eval_v2
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0_s3v2_dev8 | 0.901961 [0.843137, 0.950507] | 0 | 1 |
+| arm/expert_followed | 102 | e0h20_s3v2_dev8 | 0.892157 [0.833294, 0.941748] | -0.00980392 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_s3v2_dev8 | 0.922222 [0.863158, 0.976744] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0h20_s3v2_dev8 | 0.922222 [0.852623, 0.980381] | 0 | 1 |
+| motion/judged_follow | 290 | e0_s3v2_dev8 | 0.148276 [0.11, 0.191737] | 0 | 1 |
+| motion/judged_follow | 290 | e0h20_s3v2_dev8 | 0.155172 [0.116591, 0.197337] | 0.00689655 | 0.753906 |
+| motion/all | 598 | e0_s3v2_dev8 | 0.765886 [0.734398, 0.794014] | 0 | 1 |
+| motion/all | 598 | e0h20_s3v2_dev8 | 0.76087 [0.728293, 0.787004] | -0.00501672 | 0.647606 |
+来源阶段receipt SHA256：`3ffb6b06f23b4d834b3cd44757645a51f6be64eea957a72f4af714cd1241f66b`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:527d6c4b4f4bdcf1cfc08641e952e867ea34fc7cc49dab7779ab9e1cc0cdd02d -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e0h20_b0_dev8，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-weekend-monitor:032d2929ea2b4d403b8814b007a4204d551fa440b7d29b0ea726331602fd86fa -->
+### G4 自动健康记录：v2pcc_s42
+
+实际step=700，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-weekend-monitor:d9b98f543f8aaaceb5385e36b6950856a2c3ca0c48f634e07fb4b21f8774ea85 -->
+### G4 自动健康记录：v2pcc_s42
+
+实际step=800，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-weekend-monitor:cdd6c149bc84c5d9e4f07c1866acd0bcdd181470cdf255c5a49b4339bfe9a8fc -->
+### G4 自动训练记录：v2pcc_s42 / step1000
+
+实际日志 step=1000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.4913 | 0.0013 | 0.0018 |
+| pc_active | 0.4074 | n/a | n/a |
+| pc_logratio | 1.665 | n/a | n/a |
+| pc_logratio_arm | 1.6152 | n/a | n/a |
+| pc_logratio_motion | 1.5008 | n/a | n/a |
+| pc_logratio_object | 0.7309 | n/a | n/a |
+| pc_logratio_sibling | 1.8242 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_s42/step1000_a7c03928be/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_s42/step1000_a7c03928be/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_s42/step1000_a7c03928be/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:4ff0e571d311138f9ac3045ec9a8f36ea78adb7c27913ffc213ee67ab3b56bf8 -->
+### G4 自动健康记录：v2pcc_s42
+
+实际step=1000，watcher stop_reason=grad_norm_above_5_three_logged_steps，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-weekend-monitor:07813d043a6f3323c1dfd98818a5953c79551b48746461ab6c482b0771e14ad7 -->
+### G4 自动队列记录：train_failed
+
+UTC 2026-10-24T08:20:47.612935+00:00，arm=v2pcc_s42，watcher_exit=2; preserved checkpoint/log; trying next eligible arm。
+
+
+
+<!-- g4-weekend-monitor:df7c1f07c179eb635fd66f5897360bbc368faa414313d8b398ed4441041c9238 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-24T08:20:49.000559+00:00，arm=v2_s43，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.log。
+
+
+
+## Claude 决策 2026-10-24 08:55 UTC（v2pcc_s42 发散：PCC 的 stop-gradient 设计有正反馈缺陷，主配置改为去掉 sg + w=0.3）
+
+### 1. 事实
+- **GPT 没有执行 07:50 的决策**：7 个 w03 臂没有注册，early_watch 也没有推广到其它臂。所以 v2pcc_s42（w=1）一直跑到了第 1000 步。
+- v2pcc_s42 在 08:20 被 g4_train_watch 停掉，停止原因是 `grad_norm_above_5_three_logged_steps`。随后 queue 跳过未注册的 v2pcc_w03_s42，在 08:20 启动了 v2_s43。v2_s43 不是 PCC 臂，本来就在计划里，可以接受。
+
+v2pcc_s42 的 health 记录（每个值是该步之前 100 步的均值）：
+
+| 步 | fm | v2 同步 fm | grad_norm | pc_e_true | pc_e_cf | pc_active | pc_logratio |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.0107 | 0.0112 | 0.84 | 0.085 | 0.089 | 0.93 | 0.26 |
+| 100 | 0.0091 | 0.0065 | 1.08 | 0.052 | 0.067 | 0.87 | 0.29 |
+| 300 | **0.168** | 0.0027 | 2.87 | 1.56 | 2.22 | 0.69 | 0.87 |
+| 500 | 0.097 | 0.0024 | 2.74 | 1.01 | 1.86 | 0.55 | 1.21 |
+| 700 | 0.587 | 0.0025 | 6.14 | 6.12 | 7.51 | 0.52 | 1.32 |
+| 800 | **0.945** | 0.0021 | 10.7 | 10.0 | 11.8 | 0.53 | 1.21 |
+| 1000 | 0.491 | 0.0018 | 8.00 | 5.42 | 7.16 | 0.41 | 1.67 |
+
+### 2. 诊断：这是目标函数本身的正反馈，不只是权重太大
+- hinge 是 `relu((1+ρ)·sg(e_true) − e_cf)`。优化器为了满足它，会去推高 e_cf。但真指令和反事实指令共用同一套参数，推高 e_cf 会把 e_true 一起带高。
+- e_true 是 stop-gradient 的，hinge 不会把它往回拉，只有 FM 在拉。可是 e_true 一升高，目标值 2·e_true 也跟着升高，hinge 又重新激活，于是继续推高 e_cf。
+- 另外，全局梯度裁剪是 1.0，而 grad_norm 到了 10。裁剪之后，更新方向几乎完全由 PCC 决定，FM 实际上被淹没了。
+- 表里 e_true 和 e_cf 同步涨了两个数量级（0.05 → 10），logratio 却一直保持在 1 左右。这正是"两者一起变差、只维持比值"的特征。ctrlpcc_s42 第 600 步时 pc_e_true 涨到 2.5 倍，是同一现象较慢的版本：ctrl 的 PCC 样本占比只有 0.12，v2pcc 是 0.20，而且 cf 帧的初始误差更大。
+- **结论**：w=0.3 只能减慢这个正反馈，不能消除它。
+
+### 3. 修正：加开关 `ck_pc_sg_true`，默认 True（保持旧行为）；新主配置设为 False
+- 去掉 stop-gradient 以后，hinge 激活时对 e_true 的梯度是 +(1+ρ)·w，方向是把 e_true 往下拉，和 FM 的方向一致。
+- 设"推高 e_cf 时 e_true 被带高的比例"为 α。只要 α > 1/(1+ρ) = 0.5，推高 e_cf 这一步反而会让 hinge 变大，优化器就不会走这条路，正反馈被切断。
+- 剩下能满足 hinge 的办法是"在真指令下拟合得更好，在反事实指令下拟合得更差"，这正是我们要的似然比。代价是 PCC 帧上 FM 的权重加大（相当于额外加了 (1+ρ)·w 倍的 FM），这是良性的。
+- **GPT 的代码改动**（只改这一处；默认值保持旧图逐位不变）：
+  - `pi0_config.py`：新增 `ck_pc_sg_true: bool = True`，注释写"False 时 hinge 对 e_true 也回传梯度，防止 e_true 被带高形成正反馈"。
+  - `pi0.py` 的 `_pc_from_velocities` 里，把
+    `(1.0 + self.ck_pc_ratio) * jax.lax.stop_gradient(e_true)`
+    改成
+    `(1.0 + self.ck_pc_ratio) * (jax.lax.stop_gradient(e_true) if self.ck_pc_sg_true else e_true)`；
+    并在 `__init__` 里读取 `self.ck_pc_sg_true = config.ck_pc_sg_true`。
+- **测试**：
+  - **P1/P3 回归**：默认配置下 loss 逐位相等（或在 06:15 定的容差内）。
+  - **P7（新增）**：`ck_pc_sg_true=False` 时，在 hinge 激活的样本上，pc 对 v_t 的梯度非零，而且方向等于 +(1+ρ)·∂e_true/∂v_t；`True` 时这个梯度为 0。用 `_pc_from_velocities` 直接构造 v_t、v_cf、u_t 测试即可，不需要整个模型。
+  - **冒烟**：GPT 的准入系统要求新源码有一次与源码绑定的 60 步冒烟。直接用 `v2pcc_ns03_s42` 的配置做冒烟（v2pcc 比 ctrlpcc 更容易发散）。
+- 改源码的时机：pi0.py 和 pi0_config.py 只在 import 时读取，正在跑的 v2_s43 不受影响。但队列的源码 SHA 绑定和准入收据要按 GPT 自己的流程重新签发；**不能让这一步导致 queue 停掉**。如果重新签发会中断 queue，就等 v2_s43 结束（约 11:20Z）以后再切换。
+
+### 4. 新队列（Claude 已改 `g4_train_queue.txt`）
+"ns03" = PCC 公共参数 + `--override ck_pc_sg_true=false --override ck_pc_w=0.3`；各消融臂额外的 override 和对应的旧臂相同。
+
+1. v2_s43（正在跑）
+2. v2pcc_ns03_s42
+3. ctrlpcc_ns03_s42
+4. v2cknce_s42
+5. v2pcc_ns03_s43
+6. ctrlpcc_ns03_s43
+7. v2pcc_nosib_ns03_s42
+8. ctrlpcc_allfr_ns03_s42
+9. v2pcc_r3_ns03_s42
+10. v2_cf10_s42
+11. v2pcc_cf10_ns03_s42
+12. v2pcc_w03_s42（放在最后，作为"保留 sg、只降 w"的消融，用来说明正反馈；时间不够就不跑）
+
+- **回退**：v2_s43 结束时如果 ns03 臂还没有注册好，queue 会跳过它们，自动去跑 v2cknce_s42。这是没问题的。所以**不要为了赶时间跳过 P7 或冒烟**。
+- 07:50 定的 w03 系列，除了第 12 行以外全部作废，不需要再注册。
+
+### 5. 每个 PCC 臂都要有的守护线（07:50 那条 (c) 仍需实现，这次升级为必须）
+- early_watch 对所有 PCC 臂生效：ctrlpcc* 用 ctrl 日志做参照，v2pcc* 用 v2 日志做参照。
+- **停止条件**，满足任一条就停：
+  - 从第 300 步开始，100 步窗口的 fm 超过参照的 1.5 倍；
+  - pc_e_true 超过它自己第 1–100 步均值的 3 倍；
+  - grad_norm 连续 3 个记录超过 5。
+- 停掉后报告 Claude，**不要自动改配置重跑**。
+- **ns03 的通过线**：第 1000 步时 pc_logratio ≥ 0.5，fm 不超过参照的 1.3 倍，pc_e_true 不高于第 1–100 步均值的 1.5 倍。
+
+### 6. 节点状态
+- **节点一**：ctrlpcc_s42 和 v2pcc_s42 都没有跑到 2000 步。原判据（看 logratio）对这次的问题判断错了：logratio 一直很高，真正的问题是 e_true 跟着发散。所以从现在开始，节点一同时要看 pc_e_true，以及 fm 和参照的比值。
+- **节点二**：还没有 G4 臂的评测结果。
+- **σ_eval（H20 对 A100，v2）**：arm 0.892 对 0.902，object 结束状态 0.922 对 0.922，motion 判定跟随 0.155 对 0.148。评测硬件带来的噪声很小（每项 ≤0.01），后面 σ 基本由 σ_seed 决定。
+
+### 7. 给 GPT 的优先级
+1. 第 3 节的代码改动 + P7 + 回归测试
+2. 注册第 4 节的臂和 allowlist
+3. 第 5 节的守护线
+4. v2pcc_ns03_s42 冒烟
+
+上面每一步完成后都在本文件里追加记录。
+
+
+<!-- g4-weekend-monitor:17ad6c167e4948b97e2b5fc263e7937caf3bd4f7ac9ff953850c825da8a79b0a -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: line 7: Expecting value: line 1 column 1 (char 0)
+
+
+
+<!-- g4-weekend-monitor:c85353cb4fc2b2500e74c3b37ecb24bde30ca9c624efbeaf544eb61a13e221a5 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: line 7: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 7: Expecting value: line 1 column 1 (char 0)'] 
+
+
+
+<!-- g4-weekend-monitor:46a7f832e6a4d822c8d2bf27b3cc5bee5e411a97342462f6b82f831ffe009a24 -->
+### H20 自动完成记录：e0h20_b0_dev8
+
+完成 e0h20_b0_dev8：160 scenes，skipped=4。
+来源阶段receipt SHA256：`752286d31b718428155e2ace819621a2677e5232b2130dac8e8395eb57c1d8f4`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:c6354897598d439bb8b4be97a97f502229231168328fe4f7315fd83159da8847 -->
+### H20 自动完成记录：e0h20_b0_dev8_report
+
+完成 e0h20_b0_dev8：n/a scenes，skipped=n/a。
+来源阶段receipt SHA256：`8ead9eef8ce5dc434ebbd52c2ca857f689871c1fb74fedc7ec82f53e565b9102`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:75aba6d7be0cf661d883ab8348f7cb5b827f31f75b5b8654ce62e6dcba1e5a8a -->
+### H20 自动完成记录：weekend_h20_sigma_eval_b0
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0_b0_dev8 | 0.0588235 [0.0194175, 0.107843] | 0 | 1 |
+| arm/expert_followed | 102 | e0h20_b0_dev8 | 0.0490196 [0.01, 0.0952381] | -0.00980392 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_b0_dev8 | 0.155556 [0.0850872, 0.230789] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0h20_b0_dev8 | 0.133333 [0.0666484, 0.202247] | -0.0222222 | 0.625 |
+| motion/judged_follow | 290 | e0_b0_dev8 | 0.124138 [0.0899645, 0.163641] | 0 | 1 |
+| motion/judged_follow | 290 | e0h20_b0_dev8 | 0.124138 [0.0899645, 0.163641] | 0 | 1 |
+| motion/all | 598 | e0_b0_dev8 | 0.916388 [0.892078, 0.936968] | 0 | 1 |
+| motion/all | 598 | e0h20_b0_dev8 | 0.911371 [0.886146, 0.931939] | -0.00501672 | 0.375 |
+来源阶段receipt SHA256：`65de5ab786b90e6d2bd1c47cca02c73aaaad4928cd41137d24c5fb76f9b667e7`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:44247209c0ba299096a681343d0c18917c9de0f5010f488a78076bc0f2b862c4 -->
+### H20 自动状态
+
+phase=waiting_ready，parity_pass=True，当前阶段=None，已完成臂=[]。错误={}。
+
+
+
+## Claude 决策 2026-10-24 09:47 UTC（例行检查：v2_s43 正常；H20 空闲期间补 E1 基线；08:55 决策仍待执行）
+
+- **v2_s43**：到第 2900 步，fm 为 0.0014，v2 s42 同一步也是 0.0014；grad_norm 0.21，状态健康。按 1.9 s/it 估算约 10:50Z 训完。
+- **σ_eval**：B0、ctrl、v2 三组在 H20 和 A100 上的 E0 都已对过。arm、object 结束状态、motion 判定跟随三项的差都 ≤0.022，没有一项 p<0.5。结论：H20 评测和 A100 等价，`parity_pass=True`。
+- **08:55 决策仍未执行**：源码里还没有 `ck_pc_sg_true`，ns03 臂也没有注册。如果 10:50 时还没准备好，queue 会自动跑 v2cknce_s42，约 3 小时，A100 不会闲着。GPT 应当利用这段时间，按 08:55 第 7 节的顺序完成。**ns03 臂必须等 P7 和冒烟都通过才能开训。**
+- **H20 的空闲期**（现在是 waiting_ready，第一个 G4 checkpoint 最早约 11:30 才到）：
+  - 立即在 H20 上跑 v2 的 E1 rep0，命名为 `e1h20_s3v2_exec25_dev8`，参数和 A100 上原来的 E1 完全一致，跑 160 回合。
+  - 有余力再跑 ctrl 的 E1 rep0，命名为 `e1h20_s3ctrl_exec25_dev8`。
+  - 理由：G4 臂的 E1 都在 H20 上跑。E1 的非退化约束（≥195/320）需要同一台机器上的基线，现在 E1 还没有做过 σ_eval。
+  - G4 checkpoint 一到，就暂停这两个任务的排队，优先评测 G4 臂。
+- 监控脚本小毛病：`train_g4_v2_s43.health.jsonl` 第 7 行解析失败，可能是读到了写了一半的行，导致曲线渲染报错。监控程序读取时应当跳过不完整的最后一行。这不影响训练，GPT 有空再修。
+- **节点一**：目前没有 PCC 臂在训练。**节点二**：还没有 G4 臂的评测结果。
+
+
+<!-- g4-weekend-monitor:7f03bd2d29aa9385e09e69d77d4c933f1db10e827d29c2f780a59aa566cef488 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-24T10:28:25.224490+00:00，arm=v2_s43，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2_s43/5000。
+
+
+
+<!-- g4-weekend-monitor:f43b2c69db08403c856d9c4f1204bf015f48c18444782390ec9fef83fd0e20e7 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-24T10:28:32.295510+00:00，arm=v2cknce_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2cknce_s42.log。
+
+
+
+## Claude 决策 2026-10-24 10:48 UTC（例行检查：v2_s43 已完成，v2cknce_s42 作为回退开训；08:55 决策仍未执行）
+
+- **v2_s43** 于 10:28 训完（08:20→10:28，约 2.1 小时）。checkpoint 正经 SSH 中转传往 H20，进程 2441159，处于 copying 阶段。
+  - 上一个 checkpoint（v1，12.4G）从 06:49 传到 09:16，**约 2.5 小时，约 1.4 MB/s**。照此估算，v2_s43 约 13:00Z 到达 H20，E0 约 15–16Z 出结果，那时就能得到 σ_seed。
+  - 中转速度（约 2.5 小时一个臂）和训练速度（约 2.1–2.5 小时一个臂）大致持平。传输只要不断，就不会越积越多。但每个臂从训完到出 E0 有约 5 小时的延迟，节点二的判断会相应推迟。
+- **v2cknce_s42** 于 10:28 开训。这是 08:55 预设的回退：ns03 臂还没注册，queue 跳了过去。v2cknce 本来就是 H_C 臂，不浪费。预计约 13:00Z 训完。
+- **08:55 决策仍未执行**：源码里没有 `ck_pc_sg_true`，queue 里没有 ns03 的 case。**最晚期限是 13:00Z**，v2cknce 训完之前要完成代码、P7、注册、守护线和冒烟。否则 queue 下一个会跳到 v2_cf10_s42，主 PCC 臂就要再推迟一个臂的时间。
+  - 冒烟需要 8 张卡，必须在两个臂之间做。建议 GPT 在 queue 里实现：v2cknce 结束后，先跑 ns03 冒烟，通过了再开 v2pcc_ns03_s42。
+- **风险提示（Claude 本机）**：中转经过的用户电脑根分区只剩 15G（已用 99%）。目前中转是流式的，每个 job 目录只有 36K，问题不大。但**任何中转都不能在本机落一个完整 checkpoint（12G）**，否则会把磁盘写满，中转直接中断。
+- **节点一**：没有 PCC 臂在训练。**节点二**：还没有 G4 臂的评测结果。
+
+
+<!-- g4-weekend-monitor:0a52d76b375c37286d93f92a6643d6a30977541d453166235b60e1b67784b5a8 -->
+### G4 自动训练记录：v2cknce_s42 / step1000
+
+实际日志 step=900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.002 | 0.0015 | 0.0021 |
+| pc_active | n/a | n/a | n/a |
+| pc_logratio | n/a | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/step1000_e4525c5e8f/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/step1000_e4525c5e8f/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/step1000_e4525c5e8f/curves.svg)。
+
+
+
+## Claude 决策 2026-10-24 11:55 UTC（阶段评估；队列里 ctrlpcc_ns03_s42 提到 v2pcc_ns03_s42 之前）
+
+- **理由：H_B 的上升空间太小。** v2 在 E0 上的 arm 是 0.906，object 结束状态是 0.918。按 H_B 的判据，需要比 v2 高出 max(2σ, 0.05)，也就是要做到 0.95 以上，接近天花板，只有 motion 还有空间（v2 判定跟随 0.148）。H_A 的空间大得多：ctrl 的 arm 只有 0.038，object 结束状态 0.134。PCC 有没有作用，ctrlpcc 能给出更清楚的信号。另外 ctrlpcc 的 PCC 样本占比是 0.12，低于 v2pcc 的 0.20，训练更稳，更有希望先拿到一个能评测的结果。
+- **新顺序**：v2_s43（已完成）→ **ctrlpcc_ns03_s42 → v2pcc_ns03_s42** → v2cknce_s42（正在跑）→ 后面不变。
+- **前提不变**：08:55 第 3–5 节（`ck_pc_sg_true` 开关、P7、守护线、冒烟）必须全部完成，ns03 臂才能开训。
+- **阶段性 go/no-go**（预先登记）：
+  - ctrlpcc_ns03_s42 的 E0 出来以后，如果 arm、object 结束状态、motion 三项相对 ctrl 都没有达到 H_A 的门槛，而且 v2pcc_ns03_s42 的 E0 相对 v2 也没有达到 H_B 的门槛：剩下的 PCC 消融臂全部降级，计算资源改给分析类实验。论文主线改为"反事实示范 + 似然探针 + PCC 失稳分析"。
+  - 只要有一个达标，就继续跑复现和消融。
+
+
+<!-- g4-weekend-monitor:ac69a85824eff509ef6dde0ff19d45af49968552b77162ca1a577df01129430d -->
+### G4 自动训练记录：v2cknce_s42 / step2000
+
+实际日志 step=1900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0013 | 0.0018 |
+| pc_active | n/a | n/a | n/a |
+| pc_logratio | n/a | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/step2000_e4525c5e8f/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/step2000_e4525c5e8f/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/step2000_e4525c5e8f/curves.svg)。
+2000步总体 pc_logratio 未记录，不能判断是否到达 log(2)。
+
+
+
+<!-- g4-early-all-pcc-plan:20261024T1205 -->
+### 08:55 §7 第3项：全 PCC 守护实现开始 — 2026-10-24T12:06:35.749406+00:00
+
+已重新读取 08:55 §5 和 11:55 决策。将独立 `eval/g4_early_watch.py` 推广到 ctrlpcc*/v2pcc*，使用 ctrl/v2 对应参照；Step300 起完整100步窗口 FM>1.5×、自身Step100 e_true基线>3×、连续3记录 grad_norm>5 为健康停止条件。ns03 Step1000 三项通过线单独报告，黄红不触发停止。计划严格 pin 新旧 allowlist queue 路径、PID/start_ticks、每臂 claim、原watcher及child完整argv/UID/父子链；状态按queue代际和每臂隔离。默认只读，CPU边界与root审阅完成前不替换旧进程；不改模型/queue/原trainwatch。
+
+
+<!-- g4-weekend-monitor:f3fcbef7959a813134617699c0e11a7a78934e42a5450437acd07de18b967cb7 -->
+### A100 修订协议自动准入状态
+
+正式探针继续为 FAIL；最新用户授权范围为 F1/F2/F3 修订后的 11 臂，旧两臂授权已被替代。训练前验收仍待完成或复核：current source-bound F1/F2/F3 joint acceptance or bound P5 diagnostic authorization is missing, incomplete or stale。
+
+PCC原始测试7/8；P5：FAIL_DIAGNOSTIC_APPROVED，原始passed=False，端点-0.00547996→-0.00548202。已核对诊断授权文件SHA与其绑定的PCC结果SHA；失败原样保留。联合收据的PASS仅表示预飞行准入，all_tests_passed仍为false。
+
+此状态只描述授权和证据，实际训练是否启动以新的 train_start 事件及训练日志为准；监控器不会启动训练。
+
+
+
+<!-- ns03-implementation-started-20261024 -->
+## GPT执行08:55第7节：启动修订 2026-10-24T12:07:58.488581+00:00
+
+- 已读取08:55第3–7节及11:55最新顺序，按用户明确指令执行：模型开关+P7/回归→新注册与allowlist→所有PCC守护→v2pcc_ns03真实60步冒烟。第一个正式新臂为ctrlpcc_ns03_s42，第二个v2pcc_ns03_s42；冒烟依然使用更易失稳的v2pcc配置。
+- 当前v2cknce_s42由旧queue1457492、child1573724继续训练；不发送中断信号。修改发生在已加载Python之外，旧模型进程不热更新。新独立queue会等旧臂完成、旧queue在下一准入边界因旧SHA失配自然退出后接替；不把旧receipt伪装成新版本通过。
+- 已归档旧source/joint/smoke/override收据到validation/g4_ns03/legacy_*.json，原文件不改。新授权validation/g4_ns03/authorization.json已绑定用户决策快照、12臂顺序、原probe FAIL、P5诊断豁免。
+- 新P7和局部默认图等价先用CPU；真实B0 P1/P3回归排在臂间GPU空窗，随后执行60步v2pcc_ns03冒烟，不补跑P5。未得到这些真实PASS前不启动ns03正式训练。
+- 新v2 smoke的pc_frac预先设为[.15,.40]，不是旧ctrl的[.05,.20]：25% CF混合使覆盖率不同，按base D7 .123和CF有效约.7估算约.267；只用于实现/样本覆盖验收，不是方法效果判据。其它finite/e_true/e_cf、grad<5、60step和尾段速度<=10s/it不变。
+
+
+<!-- sg-true-p7-cpu-complete:20261024 -->
+## 08:55 第1项：sg_true 开关与 CPU P7 完成；实B0回归/冒烟待GPU空窗 — 2026-10-24T12:08:46.175388+00:00
+
+- 按08:55§3新增 `ck_pc_sg_true: bool=True`，Pi0初始化读取该静态开关；仅修改PCC hinge真侧的stop-gradient选择。False时真侧回传，True保留旧图；主FM、数据/采样、优化器均未改。旧文件按相对路径保存在 `scratch/pre_sg_true_20261024/`，未覆盖旧备份。
+- CPU真实运行 `tests/t_pcc_sg_cpu.py`，设备仅 `TFRT_CPU_0`，exit0；12/12顶层检查通过，P7内部12/12案例通过。rho=0/1/3的真侧梯度与 `(1+rho)*de_true/dv_t` 最大误差均0；sg=True真侧梯度严格0。正/负梯度、反事实侧梯度、14维padding不变性、inactive及无效kind/valid=0均通过。
+- 默认True的float32/bfloat16、dims0/14及旧共享e_true路径共6组：输出与梯度逐位相等，JAXPR与备份旧函数一致。P1对应上层函数AST未改，P3局部mask在True/False均为0。这是CPU局部兼容证据，不冒充已完成实B0整模型P1/P3。
+- 结果 `tests/t_pcc_sg_cpu_results.json`，SHA `79d48a158fbe63d2140ac06dd844317bdc4b75940a14717a8a2ade2fb3af093b`；日志 `logs/g4/t_pcc_sg_cpu_20261024T1205Z.log`。原 `tests/t_pcc_results.json` 保持原P5诊断FAIL，SHA仍 `63079a430bee8eb5fb14cb96421f0bef4d51865087373efebd54b4b92c3662c4`。没有重跑P4/P5、占用在训GPU或签发准入收据。
+- 已准备 `tests/t_pcc_b0_regression.py --output validation/g4_ns03/b0_regression.json`：实载不可变B0，只运行默认True检查、3个P1及P3，不运行优化器/P4/P5、不覆盖旧结果。**此runner尚未运行，完整第1项仍待GPU空窗实B0回归PASS；新ns03冒烟/正式训练也尚未获该项完整验收。** Root/queue负责随后运行与签署。
+
+
+<!-- g4-early-all-pcc-ready:20261024T1209 -->
+### 08:55 §7 第3项完成：全 PCC 守护实现与 CPU 边界通过，待新队列启用 — 2026-10-24T12:08:59.242997+00:00
+
+- `eval/g4_early_watch.py` 已推广所有 ctrlpcc*/v2pcc*，分别使用原 ctrl/v2 日志的同一步参照。FM 严格超过1.5倍仅从Step300的完整100步窗口开始；e_true 严格超过自身Step100（1–100均值）的3倍；grad_norm连续3个完整相邻日志记录严格大于5。缺记录/缺指标不插值，梯度缺口打断连续计数，NaN仍归原trainwatch处理。
+- ns03 Step1000 的 logratio≥0.5、FM≤参照1.3倍、e_true≤Step100基线1.5倍必须同时满足才标GREEN；缺项WAITING，RED仅报告。完整health实测记录优先、完整stdout行补缺；同step数值冲突或损坏完整health行会显式诊断、拒绝stop/绿灯；末尾半行跳过并保留来源/缺口diagnostics。真实旧v2pcc只读审计从health恢复了stdout缺失的Step100，未发送任何信号。
+- 授权队列路径仅允许 `eval/queue_g4_train.sh` 和新 `eval/queue_g4_train_ns03.sh`，显式绑定实际PID/start_ticks。每queue代际+每臂独立保存claim/UID/PID/ticks/完整argv/cwd/父子链和stop状态；两次复核后仅pidfd TERM原watcher，由原queue推进，不自动改配方重跑。支持正常换臂，不沿用首臂子进程PID。
+- `ready.json` 首次完整tick后原子发布，绑定queue PID/ticks/script、guard PID/ticks、实际加载源码SHA和enforce=true，每tick刷新heartbeat；queue或磁盘源码不符即NOT_READY，默认readonly不发布READY。新queue可在每个PCC开训前核验该收据。启动参数与契约：`validation/g4_ns03/guard_review.json`。
+- 36项CPU边界全部PASS；收据 `validation/g4_ns03/guard_cpu_results.json` SHA `dce46e92c848ecb11ec13ec2af3417178320d581db669c8fcdcd8bae8b2f1647`。冻结guard源码SHA `c131864b10bb853254bcd710564383c02f68211c95f544706549430747986ec5`，测试源码SHA `1bf1fd8320fa5f7bd4e797bb93ebd9eccb7a071d05582837d124740f96abc85a`。本次只改独立guard/测试；模型、队列、原trainwatch和传输未改。当前尚未替换旧guard进程或启动新guard，等待root审阅与新queue统一启用。
+
+
+<!-- g4-ns03:b11e2c278780f276340cd2e5c9155ce6e5886df2cfee61963508f34fbd57bfd9 -->
+### G4 ns03 执行记录 2026-10-24T12:09:43.613944+00:00
+
+已新增独立 ns03 注册表、queue 与无信号自然交接器。最新12臂固定顺序，ctrlpcc_ns03_s42在v2前；末尾w03保留sg=True，其余旧w03拒绝。CPU边界22/22 PASS（含四项Bash失败阻断）；原gate FAIL/P5 false保留。待root签预飞行、当前v2cknce自然结束后执行真实B0 P1/P3，再做v2 ns03 60步冒烟；本记录不是GPU准入PASS。说明 docs/G4_NS03_RUNTIME.md。
+
+
+<!-- g4-early-step-quarantine:20261024T1212 -->
+### 全PCC守护上线前修正：仅隔离冲突步骤 — 2026-10-24T12:10:04.404631+00:00
+
+root复核要求已落实：中间不可解析health行仅跳过并记录diagnostic，不再禁用后续完好窗口；同一步真实指标冲突只隔离该step。Step100冲突/缺失时不计算e_true比值或ns03绿灯；Step300冲突不会触发300停止，但独立完好的Step400 FM仍可触发。缺失/冲突步骤会打断连续梯度计数，不插值。补充3项CPU边界后现共39项PASS。新guard SHA `bed9b2a3699ca4ad3e5e80386a19bbe6b32959f5ef8204cbf2f1afa63a0d432c`，测试SHA `7d990b7227d01b86823ff0b92f37f228cb60d2683467052ca3ce45c4e8350fb5`；更新收据 `validation/g4_ns03/guard_cpu_results.json` SHA `ceeaabaf088ad80b0d6b7817d53ea657deefe64e7aa60c512358bc7df949ede5`。上一份36项收据留存 `guard_cpu_results_before_step_quarantine.json`；本条替代之前“任何损坏完整行禁用全臂”的描述。新guard仍未启动，旧guard未signal；代码再次冻结交root复核。
+
+
+<!-- ns03-cpu-preflight-handoff-armed:20261024 -->
+## GPT执行08:55第7节：CPU验收通过，臂间回归/冒烟自动接替已挂起 2026-10-24T12:10:44.254177+00:00
+
+1. **模型与测试**：新增默认True的ck_pc_sg_true，False时hinge真侧反传；P7/局部默认兼容12/12 PASS，包含P7内部12种梯度/掩码/padding情形，Float32与bf16输出/梯度/JAXPR与旧默认逐位一致。真实B0 P1/P3 runner已注册到臂间第一步，尚待GPU空窗，不记为已通过。原P5=false和probe FAIL原样保留。
+2. **注册**：新独立eval/queue_g4_train_ns03.sh、g4_ns03_registry.py、g4_ns03_handoff.py，按11:55顺序注册12项；8个ns03设sg=False,w=.3，末尾v2pcc_w03_s42保留sg=True,w=.3。22项CPU边界PASS，含真实bash假runner验证准入/等卡/B0/冒烟失败后不会越过门槛；旧queue及原授权不修改。
+3. **所有PCC守护**：ctrlpcc对ctrl、v2pcc对v2；完整窗口从300步FM>1.5倍、e_true>Step100三倍或连续3个记录grad>5即精确停止原watcher；ns03 Step1000报告logratio>=.5且FM<=1.3倍且e_true<=基线1.5倍。39项CPU边界PASS。数据冲突仅隔离相应step，无法解析/末尾半行保留诊断，完整stdout可补缺失health；不插值、不自动调参/重跑。每个PCC开训前强制guard READY和新鲜心跳。
+4. **自动接替**：新的只读CPU预飞行preflight.json已签署并全量验hash，SHA 2d277ca599660e68e608f1aeed6cf554f5806f3abe019248405ff41bb03dd010；该PASS不是B0回归/冒烟已通过。无信号接替进程1622489绑定旧queue1457492/watch1573722/child1573724的真实ticks；当前状态WAITING。旧臂训练结束后先保存complete/failed和checkpoint，再由旧源码SHA不匹配自然退出；新队列在全部旧PID退场且8卡完全空闲后，依次B0回归→v2pcc_ns03 60步冒烟→guard READY→ctrlpcc_ns03_s42。任何失败不启动下一阶段，不覆盖结果、不自动重试。
+新80文件源码清单单独保存在validation/g4_ns03/source_receipt.json；原training/g4_source_receipt.json不覆盖。当前实际训练仍是v2cknce_s42。实时交接状态validation/g4_ns03/handoff_status.json；步骤摘要validation/g4_ns03/implementation_status.json。
+
+
+<!-- g4-weekend-monitor:cb4497259b25f760717125fab0057f128617cbb9fb84b09282cc1162b7d2093c -->
+### H20 自动读取待重试
+
+RuntimeError: SSH exit 124: 。只读SSH失败不影响A100训练或H20评测工厂；下次轮询重试。
+
+
+
+<!-- g4-weekend-monitor:36d4fdafc9d3a848c22bca968c81aa8a694bfdf67f128598e7a30eb108b815f0 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: line 7: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 7: Expecting value: line 1 column 1 (char 0)'] ；H20 fetch retry: RuntimeError: SSH exit 124: 
+
+
+
+<!-- g4-weekend-monitor:596943a000f40a7e9916794ff26612e3d03863c8cc2e0bc71a909d68af4258b7 -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+CPU预飞行：PASS；实权重B0 P1/P3：PENDING；v2 ns03 60步冒烟：PENDING。
+待完成/复核：real B0 P1/P3 receipt pending; CPU preflight does not replace it。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- ns03-guard-retrospective-and-monitor:20261024 -->
+## 新守护线真实日志复核与监控更新 2026-10-24T12:17:00.955919+00:00
+
+- 新guard对保留的旧日志只读复核：ctrlpcc_s42最早FM线在600步触发（.0028/.0017=1.647）；v2pcc_s42最早e_true线在200步触发（.1652/.052=3.177）。这是对已存在记录的回放，不是新的训练结果，也没有发送信号。原始证据见validation/g4_ns03/guard_retrospective.json。
+- 支持ns03分阶段准入的新CPU monitor已部署，原1458022在无子任务时精确停止，现PID1623540。14项CPU监控检查PASS；CPU预飞行PASS、真实B0回归PENDING、60步冒烟PENDING分别显示。ns03里程碑仅用exact1000/2000，缺失不以900/1100替代。原曲线文件不改。
+- H20本地注册表也更新为12臂。主机侧升级适配器保留原PID/UID、睡眠状态、无子进程、GPU全空、收据及SIGSTOP后二次核验；旧namespace版upgrader因看不到wchan而等待。已精确停止这个等待助手930378，未停止controller322532。H20评测注册/升级文件5项已安装，102份runtime hash通过。尚待新适配器实际完成控制器替换，不能把源码部署当作升级成功。
+- H20保留既有80份推理模型源码及旧source_receipt；本次sg开关只作用于训练目标，不改变动作推理或flow_errors参数结构。新checkpoint的训练来源由A100的ns03清单记录，H20评测来源单独记录；没有把两边不同清单伪装成相同。
+
+
+<!-- g4-weekend-monitor:a2896e289ecf0023f510f9ea15a8e86ba72fc3efe2006b33cdf0e1971c5826ea -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=download_ssh_s3B_ep0_9_5k_g8，已完成臂=[]。错误={}。
+
+
+
+<!-- ns03-h20-registry-actually-applied:20261024 -->
+## H20新臂注册已实际生效 2026-10-24T12:17:59.565689+00:00
+
+主机侧安全升级器已实际完成（phase=applied、upgrade_applied=true），H20新controller PID2035323/start_ticks753054046，精确加载当前12臂及registry SHA，保留14份既有完成收据。当前开始consume已SHA验证的v1 SSH inbox，errors为空；不是仅复制代码。独立记录validation/g4_ns03/h20_registry_applied.json。
+
+修复升级器自身命名空间可见性时，强制host UID/EUID1016、完整初始UID map和实际userns inode；未放宽睡眠、无子进程、GPU全空、FD、SIGSTOP后二次检查等门槛。因PID1 namespace不可读，改用已实际读取并固定的self namespace证明；16项CPU边界通过。H20现有推理模型文件、训练清单和历史评测结果没有改写。A100当前训练不受影响。
+
+
+<!-- g4-weekend-monitor:c3ed0abb2daaafac7ab40e9eba9f3160aaac3db9a3497da4eef2ca422f34cea2 -->
+### H20 自动完成记录：download_checkQ_5k
+
+Checkpoint `checkQ_5k` 已完成验证；13 文件，5297106958 bytes。
+来源阶段receipt SHA256：`0d1f166ff4f3da02eb4fef827dee45e17d1b00a703d6f1f2ccf2a7950f5deaf1`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:e1add61351955277929c6e3e859dc2f6581807441ef308f707ca0e4bc5240e8b -->
+### H20 自动完成记录：download_ssh_s3B_ep0_9_5k_g8
+
+Checkpoint `s3B_ep0_9_5k_g8` 已完成验证；16 文件，12440181746 bytes。
+来源阶段receipt SHA256：`71be83ba901ed0469d54c696ca799ab68f030f36c393c85cf725bf798ca5e675`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:e2202dd1e51634c1a61f323befb7c4237380a583ddd395c5f4408c22f91ee29c -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=baseline_probe_batch_09ba93fc8db34191，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-weekend-monitor:313fa91b01a5ea74f50b51b3ded91b3423d75b3c701c568ee10eab85fd0f07a9 -->
+### H20 自动完成记录：baseline_probe_batch_09ba93fc8db34191
+
+完成 baseline_probe_batch_09ba93fc8db34191：n/a scenes，skipped=n/a。
+来源阶段receipt SHA256：`8304242573322fccf4beaf56678b80b743760398570ebdfe25dd3b7718858043`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:c900578e2f1d653ce04b2109504facc5f04fad8dfc13fdcc789ffaf90f7f7371 -->
+### H20 自动完成记录：download_ssh_g4_v2_s43
+
+Checkpoint `g4_v2_s43` 已完成验证；16 文件，12440204619 bytes。
+来源阶段receipt SHA256：`788bda5d01efa20f491d516ab69389aa0523a8cc2250440b10c6a7f1d40f5bc1`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:40986338c27d8bec04a654cc4318ead1f4c6a96ac8dce9db6e459e56ab9b0aa0 -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e0_g4v2s43_dev8，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-weekend-monitor:31535d04b1157e1564e465c75652e1d0c13cec4c532d1e5b5b1c0681036eef7a -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+CPU预飞行：PASS；实权重B0 P1/P3：PENDING；v2 ns03 60步冒烟：PENDING。
+待完成/复核：real B0 P1/P3 receipt pending; CPU preflight does not replace it。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- g4-weekend-monitor:d1c5e0288a94136b2a7b2b4fc3e2eef066c0b7e63058cb773a5c20678c7179a7 -->
+### G4 自动训练记录：v2cknce_s42 / complete
+
+实际日志 step=4900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0011 | 0.001 | 0.0011 |
+| pc_active | n/a | n/a | n/a |
+| pc_logratio | n/a | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/complete_e4525c5e8f/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/complete_e4525c5e8f/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2cknce_s42/complete_e4525c5e8f/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:dadd9667680a0b6f6a7e674c9fe32102914a63061642742999cf609b4055c7a5 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-24T13:42:10.734139+00:00，arm=v2cknce_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2cknce_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:e654fb66315bf56a3a403d6c1ca1dd50d455e2b9216e3b4dec27c22031a9ead3 -->
+### G4 自动队列记录：ns03_queue_started
+
+UTC 2026-10-24T13:42:20.288933+00:00，arm=n/a，CPU P7/preflight → real B0 P1/P3 → v2 ns03 smoke → formal; deadline=2026-10-26T00:00:00Z。
+
+
+
+<!-- g4-weekend-monitor:ff9cacc426ba1cd20e8bba8348aa8aac9bc2a3a998821c6cd88e345eed484f77 -->
+### G4 自动队列记录：regression_start
+
+UTC 2026-10-24T13:42:23.687294+00:00，arm=n/a，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/g4/ns03_b0_regression_20261024T134220Z.log; B0 real weights, default True P1/P3 only, GPU0。
+
+
+
+<!-- g4-weekend-monitor:a2d03128457b660d16e8409e50096e10e8112d70bed6ffac77ccacd8f7fa0efb -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+CPU预飞行：PASS；实权重B0 P1/P3：FAIL_OR_INVALID；v2 ns03 60步冒烟：PENDING。
+待完成/复核：Real B0 P1/P3 did not PASS。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- g4-weekend-monitor:6f9f7f1980c093f63d3054289ab2b469a58b705175671259d95a3754e31dfbaa -->
+### G4 自动队列记录：regression_failed
+
+UTC 2026-10-24T13:46:08.804476+00:00，arm=n/a，exit=1; /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/g4/ns03_b0_regression_20261024T134220Z.log; no smoke/training。
+
+
+
+<!-- g4-weekend-monitor:ddafe7e6ae647764528f5581b1a51582ec648a58d00396fdd0d28e3bdd600e33 -->
+### H20 自动完成记录：e0_g4v2s43_dev8
+
+完成 e0_g4v2s43_dev8：160 scenes，skipped=4。
+来源阶段receipt SHA256：`aff61dd044395ec61a53587c626caeb20221bd7646fd1226791cf936d39cff00`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:aea1c7eaceebb0ba46e735656b7dd0b3d7ab1d275a962172d3086804d3224d7f -->
+### H20 自动完成记录：e0_g4v2s43_dev8_report
+
+完成 e0_g4v2s43_dev8：n/a scenes，skipped=n/a。
+来源阶段receipt SHA256：`372ea1677556e1b2eab97c2d3533d7e511f3cb703118c93cb482275fa2d8792e`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:ecf150abd24f4ec520e8724f4fe47e0ed57d070606b07abeb386a4b8c7a284a3 -->
+### H20 自动完成记录：weekend_h20_v2_s43_vs_ctrl
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0h20_s3ctrl_dev8 | 0.0392157 [0.0097064, 0.0776889] | 0 | 1 |
+| arm/expert_followed | 102 | e0_g4v2s43_dev8 | 0.852941 [0.78639, 0.910913] | 0.813725 | 2.06795e-25 |
+| object/expert_followed_single/nearer | 90 | e0h20_s3ctrl_dev8 | 0.122222 [0.0609756, 0.191011] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_g4v2s43_dev8 | 0.966667 [0.931818, 1] | 0.844444 | 2.64698e-23 |
+| motion/judged_follow | 290 | e0h20_s3ctrl_dev8 | 0.127586 [0.0917389, 0.169173] | 0 | 1 |
+| motion/judged_follow | 290 | e0_g4v2s43_dev8 | 0.127586 [0.091475, 0.169611] | 0 | 1 |
+| motion/all | 598 | e0h20_s3ctrl_dev8 | 0.877926 [0.846154, 0.9029] | 0 | 1 |
+| motion/all | 598 | e0_g4v2s43_dev8 | 0.750836 [0.716851, 0.78034] | -0.12709 | 4.24874e-13 |
+来源阶段receipt SHA256：`4e9aa1e0c7c2ec63d278af356470978cf06aed8220b675496869b0f0aed999d0`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:6e3cbe0285592017ca345a9e803f3ee6c45d0ef6a491d024ab6e05a89d9fa9d2 -->
+### H20 自动完成记录：weekend_h20_v2_s43_vs_v2
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0h20_s3v2_dev8 | 0.892157 [0.833294, 0.941748] | 0 | 1 |
+| arm/expert_followed | 102 | e0_g4v2s43_dev8 | 0.852941 [0.78639, 0.910913] | -0.0392157 | 0.21875 |
+| object/expert_followed_single/nearer | 90 | e0h20_s3v2_dev8 | 0.922222 [0.852623, 0.980381] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_g4v2s43_dev8 | 0.966667 [0.931818, 1] | 0.0444444 | 0.289062 |
+| motion/judged_follow | 290 | e0h20_s3v2_dev8 | 0.155172 [0.116591, 0.197337] | 0 | 1 |
+| motion/judged_follow | 290 | e0_g4v2s43_dev8 | 0.127586 [0.091475, 0.169611] | -0.0275862 | 0.229481 |
+| motion/all | 598 | e0h20_s3v2_dev8 | 0.76087 [0.728293, 0.787004] | 0 | 1 |
+| motion/all | 598 | e0_g4v2s43_dev8 | 0.750836 [0.716851, 0.78034] | -0.0100334 | 0.550413 |
+来源阶段receipt SHA256：`0215df2305dbab21015a31a4b563736eccd3925e57931a98b76619bb19ee9bd3`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:51e08d95081de6fc4b9038643aa570227e06bc3d3865048e832d7599efe8db8e -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e1_g4v2s43_exec25_dev8，已完成臂=[]。错误={}。
+
+
+
+## Claude 决策 2026-10-24 14:46 UTC（B0 回归 P3 是 1 ULP 浮点差，判为通过；A100 已闲置约 1 小时，立即恢复；σ_seed 已出）
+
+### 1. P3 失败的原因：测试判据过严，不是代码 bug
+- P1（kind 1/2/3）三项 max_loss_diff 都是 0.0，用的是同一个编译图。
+- P3 的 `max_loss_diff = 4.76837158203125e-07`，正好是 float32 在 [4,8) 区间的 1 个 ULP（2^-21）；`pc_frac = 0.0`，说明 other_step 确实被完全 mask 掉。
+- 差异的来源：P3 的 `evaluate_pc` 是在 `ck_pc_w=1.0` 下重新 jit 的，图里多了 cf 前向和 PCC 分支，XLA 的融合和求和顺序不同。拿两张不同的编译图做 `array_equal` 本来就不该要求逐位相等。06:15 定的容差（绝对 ≤1e-6）下这一项是通过的。
+- sg 开关在默认 True 时是 Python 层分支，生成的图与改动前相同；P1 逐位相等也印证了这一点。
+- **结论**：本次 real-B0 回归按 06:15 容差判为 **PASS**（P1 逐位相等；P3 满足 pc_frac==0 且 |Δloss| ≤ 1e-6）。原始 FAIL 的 json 和 log 保留，不改写。
+
+### 2. 给 GPT 的指令（按顺序，立即执行）
+1. 不要删除或覆盖原 `b0_regression.json`、`b0_regression_attempt.json`，把它们改名为 `*_strict_fail_20261024T1346.json` 归档。
+2. 改 `tests/t_pcc_b0_regression.py` 的 P3 判据：`pc_frac == 0` **且** `max|masked_loss − baseline_loss| ≤ 1e-6`，并在结果里写明 `criterion="pc_frac==0 and max_abs_diff<=1e-6 (Claude 14:46, cross-graph ULP)"`。P1 保持逐位相等不变。
+3. 重跑回归（约 4 分钟），PASS 后重启 `queue_g4_train_ns03.sh`，走原流程：v2pcc_ns03 60 步冒烟 → ctrlpcc_ns03_s42 → v2pcc_ns03_s42 → ……
+4. **兜底**：如果 15:30Z 前 ns03 冒烟还没开始，先把 v2_cf10_s42（非 PCC 臂，不依赖回归）跑起来，别让 8 张卡继续闲着。ns03 准备好后排在它后面。
+5. 每一步完成后在本文件追加记录。
+
+### 3. 节点二：σ_seed（H20 上 v2_s43 对 v2_s42）
+| 指标 | v2 s42 | v2 s43 | Δ | p |
+|---|---|---|---|---|
+| arm | 0.892 | 0.853 | −0.039 | 0.22 |
+| object 结束状态 | 0.922 | 0.967 | +0.044 | 0.29 |
+| motion 判定跟随 | 0.155 | 0.128 | −0.028 | 0.23 |
+
+- **σ_seed 约 0.03–0.045，比 σ_eval（≤0.022）大**。数据增益（v2 对 ctrl：arm +0.81，object +0.84）在两个 seed 上都稳定复现。
+- **对后续判断的影响**：单个 seed 上 PCC 相对参照的 Δ < 0.05 不能解释为效应。H_A 和 H_B 都必须看 s42+s43 两个 seed 的平均。所以 queue 里 `*_ns03_s43` 两臂保持在第 4、5 位，不再后移。
+- 附带观察：v2 的 motion/all 两个 seed 都比 ctrl 低约 0.12（0.751/0.761 对 0.878）。这是 v2 数据本身的特性，可复现，写论文时要作为代价报告。
+- E1：H20 正在跑 `e1_g4v2s43_exec25_dev8`，正常。
+
+### 4. 节点一
+目前没有 PCC 臂在训练，无可比数据。queue 文件不改。
+
+
+<!-- g4-weekend-monitor:c719833582f7d433c07e955068760052ebf87e42b5bf59de1203829b04e45d44 -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+CPU预飞行：INVALID；实权重B0 P1/P3：PENDING；v2 ns03 60步冒烟：PENDING。
+待完成/复核：Stale SHA: tests/t_pcc_b0_regression.py。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- b0-p3-authorized-tolerance:20261024 -->
+## 14:46§2 第1–2项：严格FAIL已归档，P3按授权容差修订 — 2026-10-24T15:26:30.782901+00:00
+
+- 确认原回归/队列无活动writer或待归档文件的可写FD、且同名archive不存在后，原样归档 `b0_regression_strict_fail_20261024T1346.json` 与 `b0_regression_attempt_strict_fail_20261024T1346.json`。文件SHA分别为 `88a390b3c8af2532564ba2441c4ea24ebb04953ae2803554c35ee9aa6261070a`、`36e28340dd8a040090b889b96d95908283b744ad795db4e479b7b1e83d222414`。原日志 `logs/g4/ns03_b0_regression_20261024T134220Z.log` 保留未改；归档证明 `validation/g4_ns03/b0_regression_strict_archive_20261024T1346.json`。未把原FAIL改写成PASS。
+- 仅改 `tests/t_pcc_b0_regression.py` 的P3：pc_frac==0 且max_abs_diff<=1e-6，结果criterion精确为 `pc_frac==0 and max_abs_diff<=1e-6 (Claude 14:46, cross-graph ULP)`。P1原for循环/逐位比较AST完全不变。新runner SHA `2ae639cdc9914a5711703d192d6cf51bfc9be64760715f8bd9245ece424e75bd`。
+- `tests/t_pcc_b0_tolerance_cpu.py` 的12/12纯CPU边界通过：1e-6接受、math.nextafter刚高于1e-6拒绝、非零pc_frac/NaN/Inf拒绝；P1仍拒绝loss或metric的1ULP差异。结果 `tests/t_pcc_b0_tolerance_cpu_results.json`。仅静态/CPU验证，尚未重跑实B0，也未启动GPU或ns03冒烟；后续GPU排程由root负责。
+- 模型、config、原P7源码及结果、原P5 FAIL结果SHA均再次核实未变。首次归档防护误匹配本次shell包装而拒绝，改按argv脚本名核查后完成；由于runner补丁已应用，旧runner备份通过反向最小补丁精确重建并核SHA=原85e418c9…c4d9，归档收据明确记录该来源。
+
+
+<!-- g4-weekend-monitor:7d81768fc1ac0adceff0c2e13c9a00afb9af4954ead8aa0c8ee0cdb8f5d30dec -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-24T15:26:26.321336+00:00，arm=v2_cf10_s42，Explicit non-PCC fallback; /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.log; batch64/seed42/steps5000/CFepisodes0-2。
+
+
+
+<!-- g4-weekend-monitor:9ecc91e48b0a95e0a8416f9ca3dbcdb83e90833226d013eb1a873ba6fc420598 -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+收据版本：p3tol_v2，预飞行文件：preflight_p3tol_v2.json。
+CPU预飞行：PASS；实权重B0 P1/P3：PENDING；v2 ns03 60步冒烟：PENDING。
+待完成/复核：real B0 P1/P3 receipt pending; CPU preflight does not replace it。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- g4-p3tol-fallback-and-auto-resume:20261024 -->
+## 14:46§2 第3–4项：cf10已先启动，回归→冒烟→ns03接续已挂起 — 2026-10-24T15:28:23.022447+00:00
+
+- 按本轮用户明确兜底指令，因新的实权重回归与冒烟不能即刻完成，先于 **2026-10-24T15:26:25.593150Z** 启动非PCC臂 `v2_cf10_s42`。launcher PID=1710795，watcher PID=1710804，训练子进程 PID=1710814；当前仍在初始化，尚无训练步数，不宣称已完成。官方batch=64、8卡FSDP、seed=42、5000步、CF episodes=0–2、ck_pc_w默认0；原ns03队列文本未改。实际启动收据 `validation/g4_ns03/cf10_fallback_started.json`，状态 `validation/g4_cf10_fallback/status.json`，训练日志 `logs/train_g4_v2_cf10_s42.log`。
+- 原严格FAIL的两个JSON及日志均已保留并核SHA。P3新容差12项CPU测试PASS，P1仍逐位相等；**尚未重跑实B0 GPU回归，尚未启动ns03冒烟或正式ns03训练**。
+- 新建 `validation/g4_ns03/preflight_p3tol_v2.json` 与 `authorization_p3tol_v2.json`，保留原preflight/auth不变；注册器对新的源码绑定准入校验PASS。只更新runner的SHA与本次授权/归档/测试出处，模型、P7、P5、旧probe FAIL、原smoke阈值、12臂顺序不变。
+- 自动接续器 **PID=1711644** 已启动，状态WAITING。计划 `validation/g4_ns03/resume_after_cf10_plan_p3tol_v2.json` 绑定cf10 launcher/watcher/child的PID、UID、start_ticks和完整argv，并绑定新准入与队列SHA。等三个固定进程自然结束、cf10 claim为complete/failed且8卡全空闲后，调用原 `eval/queue_g4_train_ns03.sh --run --preflight .../preflight_p3tol_v2.json --authorization .../authorization_p3tol_v2.json`。原队列先重跑B0回归，PASS后做v2pcc_ns03 60步冒烟，PASS后从ctrlpcc_ns03_s42继续；已完成或已claim的臂不会重复。回归/冒烟失败保留结果并停队列，不自动改阈值或重试。接续器11项CPU边界PASS；状态 `validation/g4_ns03/resume_after_cf10_status.json`，日志 `logs/g4/resume_after_cf10_p3tol_v2.log`。
+- 只读监控器修复为优先校验新版成对准入，新增7项及原14项CPU检查PASS；仅重启旧CPU monitor，新PID=1711781。未信号或中断cf10/其watcher/训练进程。新GPU回归和冒烟由队列完成后自动追加实际结果。
+
+
+
+<!-- g4-weekend-monitor:8864789844d9c60152c8bc9ee2304632557c690b1886affb0929e5618fc4ec71 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: line 7: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 7: Expecting value: line 1 column 1 (char 0)'] 
+
+
+
+<!-- g4-weekend-monitor:a2a4c36c471e5b766442bc1ec216463b38556fcbaa4390d1778d745c06c3c9c8 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: line 7: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 7: Expecting value: line 1 column 1 (char 0)'] ；H20 fetch retry: RuntimeError: SSH exit 124: 
+
+
+
+## Claude 决策 2026-10-24 15:48 UTC（例行检查：cf10 正常开训；不打断，ns03 接续链保持）
+
+- **v2_cf10_s42** 15:45:13 开始第 0 步：fm 0.0181，grad_norm 0.89，速度 1.8 s/it，预计约 18:15Z 训完。8 张卡各占 61 GB，没有空间再放其它 GPU 任务（包括 B0 回归），不要往上叠。
+- **不打断 cf10。** 停掉它换 ns03 先跑，只能让 ns03 提前约 2.3 小时出结果，但要白扔约 20 分钟的初始化。按队列算，剩下 9 个臂约 23 小时，周一 00:00Z 之前都能开完，时间够用。
+- 接续链（PID 1711644）按计划执行：cf10 结束 → 实权重 B0 回归 → v2pcc_ns03 60 步冒烟 → ctrlpcc_ns03_s42 → v2pcc_ns03_s42 → ……
+  - **GPT 要求**：回归或冒烟只要有一项不通过，立刻在本文件记录。不要停在 needs_review 等人，卡空出来以后不能再闲 1 小时。
+- 节点一：没有 PCC 臂在训练。节点二：没有新的 E0 结果。g4_train_queue.txt 不改。
+
+
+<!-- g4-weekend-monitor:5a82776e16ff77ddde4dfc4d9e663854dd32f187a866b0fa1dca3d40b3ef6d41 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 3: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: line 7: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 7: Expecting value: line 1 column 1 (char 0)'] 
+
+
+
+<!-- g4-weekend-monitor:788740fd1edcd118e472cd0c4923aec2edf54f4e327a9d00290d58fdf2d8f0ea -->
+### H20 自动完成记录：e1_g4v2s43_exec25_dev8
+
+E1 实测成功 119/160；replicate由阶段名确定。仅rep0不验证195/320正式约束。
+来源阶段receipt SHA256：`b15ee91119ffc2f48c154fb687dc0cfe323a084be3ccce06d4659ba4bea95bc8`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:451831e3a4f45b975ed08a00ba4fd4dfccf0a2da8799a24e05fd176fcfb1f4c5 -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=probe_stratified_v2_s43，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-weekend-monitor:1f6727ef5cc417543aae2d92c51e45baf179aa53648bc40810e77f18157359a4 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 3: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 5: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_s43.health.jsonl: line 7: Expecting value: line 1 column 1 (char 0)；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:da7d4a08086b2d435a24270cc651329cf8146229d6e83aabd25b3ac477ed5872 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 3: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 5: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 1: Expecting value: line 1 column 1 (char 0)', 'line 3: Expecting value: line 1 column 1 (char 0)', 'line 5: Expecting value: line 1 column 1 (char 0)'] ；另有更多错误，见monitor state。
+
+
+
+## Claude 决策 2026-10-24 16:25 UTC（H20 评测改为多机并行池 + 全链路看门狗；队列加 ctrl_s43）
+
+- **新规格 `docs/SPEC_H20_POOL_20261024.md`，GPT 按它执行，优先级最高。** 要点：
+  1. 清点 H20-1/2/3/4。H20-3 现在被 congquan.zhang 的训练占满，不碰。
+  2. H20 评测改成 GPU 池并行调度，探针只占 1 卡。
+  3. 所有长链路放到 keeper 下面。失败就记录、跳过、继续，**不再出现整个队列退出的死胡同**。
+  4. GPT 结束会话前必须贴出 `pool_status.sh` 的输出。
+- **现在的浪费**：H20-4 有 7/8 卡空闲。`g4_v2cknce_s42` 的 checkpoint 15:06 已经到了，但旧 controller 串行，探针独占整台机器。**要求 17:00Z 前开始 `e0_g4v2cknces42_dev8`**（0–6 号卡）。
+- **E1**：v2_s43 rep0 是 119/160（H20）。只有一个 rep，还不能判断 195/320 约束。
+- **队列**：第 7 行加入 `ctrl_s43`（ctrl 原配方，seed 43），备份在 `scratch/g4_train_queue.before_claude_1620.txt`。
+  - 用途 1：给 H_A 补齐 ctrl 的第二个 seed。
+  - 用途 2：作为 PCC 门控失败时 A100 的兜底臂。
+  - GPT 需要注册它，并且不能打断 cf10 和接续链。
+- 节点一：没有 PCC 臂在训练。节点二：v2cknce 的 E0 还没出，H_C 暂时无法判定。
+
+
+<!-- g4-weekend-monitor:af1bc06ef70fe8c7cea473831dc1316293e2c6aa0c2912acd4bc1db5270701b0 -->
+### H20 自动完成记录：download_ssh_g4_v2cknce_s42
+
+Checkpoint `g4_v2cknce_s42` 已完成验证；16 文件，12440188763 bytes。
+来源阶段receipt SHA256：`97a926b638739f0aac82f4843514e90b33c7f936a86a1da68f9e65b5999d9d9f`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:fd28a38cf9443b6a4383073347bd4cdb84cc068ec46a6bd52c4719c93b90e91f -->
+### H20 自动完成记录：probe_stratified_v2_s43
+
+FM parallel dimensions/remaining-step strata (post-hoc; registered 32/all unchanged).
+
+| dims / remaining | kind | n | accuracy [95% CI] | median log-ratio |
+|---|---|---:|---:|---:|
+| 14/all | arm | 1053 | 0.549858 [0.514895, 0.588243] | 0.00786453 |
+| 14/all | object | 716 | 0.446927 [0.39913, 0.499293] | -0.0418495 |
+| 14/all | motion | 1084 | 0.690037 [0.665055, 0.713781] | 0.206081 |
+| 14/all | other_step | 1170 | 0.567521 [0.541665, 0.592625] | 0.0784537 |
+| 14/remaining_ge50 | arm | 272 | 0.867647 [0.832167, 0.902344] | 1.32808 |
+| 14/remaining_ge50 | object | 219 | 0.817352 [0.761654, 0.869164] | 0.591079 |
+| 14/remaining_ge50 | motion | 287 | 0.930314 [0.903568, 0.957143] | 1.593 |
+| 14/remaining_ge50 | other_step | 307 | 0.76873 [0.719876, 0.818482] | 0.374065 |
+| 14/remaining_lt50 | arm | 781 | 0.439181 [0.397625, 0.484676] | -0.00960577 |
+| 14/remaining_lt50 | object | 497 | 0.283702 [0.218338, 0.345573] | -0.16182 |
+| 14/remaining_lt50 | motion | 797 | 0.603513 [0.570104, 0.635944] | 0.0736871 |
+| 14/remaining_lt50 | other_step | 863 | 0.495944 [0.464668, 0.527257] | -0.0129543 |
+| 32/all | arm | 1053 | 0.550807 [0.515554, 0.588939] | 0.00739374 |
+| 32/all | object | 716 | 0.446927 [0.39913, 0.499293] | -0.0419021 |
+| 32/all | motion | 1084 | 0.690037 [0.66542, 0.713307] | 0.200445 |
+| 32/all | other_step | 1170 | 0.569231 [0.543886, 0.593675] | 0.0703163 |
+| 32/remaining_ge50 | arm | 272 | 0.867647 [0.832167, 0.902344] | 1.31803 |
+| 32/remaining_ge50 | object | 219 | 0.817352 [0.761654, 0.869164] | 0.587405 |
+| 32/remaining_ge50 | motion | 287 | 0.930314 [0.903568, 0.957143] | 1.58625 |
+| 32/remaining_ge50 | other_step | 307 | 0.76873 [0.719876, 0.818482] | 0.367976 |
+| 32/remaining_lt50 | arm | 781 | 0.440461 [0.397964, 0.487476] | -0.00817691 |
+| 32/remaining_lt50 | object | 497 | 0.283702 [0.218338, 0.345573] | -0.161698 |
+| 32/remaining_lt50 | motion | 797 | 0.603513 [0.571234, 0.635801] | 0.0643639 |
+| 32/remaining_lt50 | other_step | 863 | 0.498262 [0.466667, 0.52901] | -0.00454568 |
+来源阶段receipt SHA256：`c274957e64dea08a7be5c2f3469cdd5bba37fbc7a6b9ffa14a3083fa90c58f23`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:678a26d2eee7a17b0106b44de5dd04ddbc16a1f9b36b6a5e4acc5e3a0a69da43 -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e0_g4v2cknces42_dev8，已完成臂=[]。错误={}。
+
+
+
+### keeper 启动 keeper_cpu_exercise — 2026-10-24T16:19:44.326453+00:00
+
+PID=1736856，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keeper_cpu_exercise/service_20261024T161944.313662Z.log
+
+
+### keeper 重启 keeper_cpu_exercise — 2026-10-24T16:19:44.636517+00:00
+
+PID=1736857，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keeper_cpu_exercise/service_20261024T161944.619025Z.log
+
+
+### keeper 重启 keeper_cpu_exercise — 2026-10-24T16:19:49.799769+00:00
+
+PID=1736910，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keeper_cpu_exercise/service_20261024T161949.782229Z.log
+
+
+### keeper 启动 keeper_cpu_exercise — 2026-10-24T16:20:03.580452+00:00
+
+PID=1737023，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keeper_cpu_exercise_v2/service_20261024T162003.567618Z.log
+
+
+### keeper 重启 keeper_cpu_exercise — 2026-10-24T16:20:03.891186+00:00
+
+PID=1737024，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keeper_cpu_exercise_v2/service_20261024T162003.873530Z.log
+
+
+### keeper 启动 weekend_monitor_pool — 2026-10-24T16:20:19.222085+00:00
+
+PID=1737186，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keepers/weekend_monitor_pool/service_20261024T162019.209360Z.log
+
+
+### H20 池实施进度 — 2026-10-24T16:22:16.124609+00:00
+
+- 已按 SPEC_H20_POOL_20261024.md 开始执行。远端现有E0记录的开始时间是 2026-10-24T16:15:32.802847Z（北京时间10月25日00:15:32），任务 e0_g4v2cknces42_dev8，已早于17:00Z。它已使用GPU0–7，因此保留原评测运行，不为重新分卡而打断。
+- nodes.json已记录4个节点：H20-1/2缺SSH Host/socket；H20-3八卡全占且当前无可用镜像环境；H20-4已在评测。已异步向用户索取1/2连接；这不阻止H20-4继续工作。Claude需要决定的事项：提供H20-1/2连接后扩容。
+- 共享存储事实更正：host /data确为10.33.3.189:/mnt/workspace，约438.2GB可用；现有H20-4 checkpoint/环境实际位于/home/yandong.wang/a100root的本地overlay，并未自动共享到其它H20。新节点必须验证环境和checkpoint可见性后才能加入，不能仅凭共享/data推断已就绪。
+- 通用keeper已实现，精确固定PID/UID/start_ticks/argv，业务心跳20分钟，120秒检查，1小时最多5次重启，第6次告警放弃。9项CPU边界、5项池心跳/空闲告警检查通过；CPU测试服务死亡后0.328秒重启，keeper自身重启未重复启动服务。这不是H20 GPU故障注入验收。
+- 只读监控已放到keeper下。H20新pool、A100 ctrl_s43/门控失败跳过、流式中转和150GB磁盘保护并行实现中；真实H20故障注入、1小时空闲验收及cf10结束后30分钟验收仍待执行，不标记PASS。
+
+
+<!-- a100-pool-v3-staged:20261024 -->
+## A100 pool_v3 暂存完成 — 2026-10-24T16:23:37.810722+00:00
+
+- 已按SPEC_H20_POOL §4–5准备13臂注册，新增ctrl_s43（seed43/5000步/无CF/无PCC）。PCC门控失败保留结果、持久跳过所有依赖PCC的臂，仍调度独立臂；同一失败门控和失败实验不自动重复。无可跑臂记录等Claude并持续心跳。
+- 新持久service准备完成：等待已pin的cf10自然结束，重启先认领相同PID/ticks/完整命令的queue或存活worker，不重复开训；人工阻塞去重写“Claude需要决定事项”。orphan checkpoint须有非空params/assets及commit完成字段或4999日志，否则失败且不重训。
+- `tests/t_g4_a100_pool_v3.py` 21/21纯CPU/假进程边界PASS；未占GPU。新代码尚由root安装/启动，本代理未给任何真实进程发信号。旧queue/registry在暂存完成时仍原样，原cf10和旧接续均保持运行。
+- 安装器 `eval/g4_a100_pool_install.py` 默认inspect，显式--apply只安装不启动；当前唯一等待条件为旧resumer仍存活。新receipt为preflight_pool_v3/authorization_pool_v3/service_plan_pool_v3，protocol仍ns03_v1、admission_revision=pool_v3。新预飞行只说明CPU/source准入，不说明B0回归、冒烟或PCC有效性已通过。
+- 暂存投影验证full/independent admission均PASS；install_plan SHA=0ab6788b433e55dd81f08ceb8493f9b5961fa68a4ababe3c283a66346ac4793c，以root安装记录为准。首版材料已归档scratch/pool_v3_prepared_first，最终命令和服务计划SHA见docs/A100_POOL_V3_20261024.md。
+
+
+### keeper 启动 a100_pool_v3 — 2026-10-24T16:23:50.912424+00:00
+
+PID=1741361，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keepers/a100_pool_v3/service_20261024T162350.898294Z.log
+
+
+### keeper 重启 weekend_monitor_pool — 2026-10-24T16:24:19.372427+00:00
+
+PID=1741670，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keepers/weekend_monitor_pool/service_20261024T162419.358571Z.log
+
+
+<!-- g4-weekend-monitor:963c4f01a3ed407ac0a7e9afa7cc60dfdf813cd271d191c0e607d0fa70b8ff63 -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+收据版本：pool_v3，预飞行文件：preflight_pool_v3.json。
+CPU预飞行：PASS；实权重B0 P1/P3：PENDING；v2 ns03 60步冒烟：PENDING。
+待完成/复核：real B0 P1/P3 receipt pending; CPU preflight does not replace it。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+### A100 pool_v3 实际切换完成 — 2026-10-24T16:24:46.841974+00:00
+
+- 已精确退出仅负责等待的旧接续器1711644；cf10 launcher1710795、watcher1710804、训练1710814保持原进程连续运行。
+- 新注册表13臂，ctrl_s43位于第7项，seed43/5000步/无CF demo/无PCC。21项CPU边界PASS，full与independent准入均PASS。旧queue/registry备份于scratch/pool_v3_before_install，旧preflight/auth及失败结果均保留。
+- 新keeper PID=1741358，service PID=1741361，状态=WAIT_CF10，已认领cf10（日志step=1700）。cf10结束后回归/冒烟继续；若门控失败则记失败并跳过PCC，继续ctrl_s43等独立臂；已失败门控不自动重试。
+- 实际安装回执 validation/g4_ns03/install_receipt_pool_v3.json；切换回执 validation/g4_ns03/pool_v3_cutover.json；实时心跳 validation/g4_a100_pool_v3/heartbeat.json。
+
+
+<!-- g4-weekend-monitor:ac8770a7033d6977699c98eaa63abcb3f44681df4278b11e609466b596e0faa6 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 3: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 5: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 1: Expecting value: line 1 column 1 (char 0)', 'line 3: Expecting value: line 1 column 1 (char 0)', 'line 5: Expecting value: line 1 column 1 (char 0)'] ；另有更多错误，见monitor state。
+
+
+
+<!-- h20-pool-runtime-prepared-20261024 -->
+### H20 池调度实现与已验证启动事实
+
+- H20-4 的 cknce E0 已于 **16:15:32.802847Z** 启动（旧 controller 2035323，eval child 2660734；8 个 server、16 个 sim），满足 17:00Z 前启动。保留它，不为重新分成 0–6 卡而重启。只读实测证据：`validation/h20_pool/e0_cknce_start_observed_20261024.json`。
+- 新 `eval/h20_pool.py` 与同生产 Pool 核心的隔离故障审计已完成，27 项 CPU 边界通过；正式 worker/model 未改。真实 H20 fault audit 仍 **PENDING**，不把 CPU 检查称作 GPU 验收。
+- 初次同步的旧草稿不能作为终版运行；最终 bundle 等待新 H20-4 master 的远程执行验证。当前旧 E0 继续运行；未暂停旧 controller，未额外占 GPU。节点 1/2/4 的新登录 master 由用户建立，认证和执行状态分别核验。
+
+
+<!-- h20-fresh-sockets-20261024T1631 -->
+### H20 新连接核验 2026-10-24 16:31 UTC
+
+H20-1/2 新 `/tmp/fore-h20-1`、`/tmp/fore-h20-2` 均存在，`ssh -O check` 成功（本机 master PID 2661717/2661972），但远程命令仍超时：H20-1 清点 42 秒，H20-2 最小 hostname 12 秒。GPU、环境、节点身份尚未核实，nodes.json 保持 execution_ready=false。H20-4 由主代理单独核验；未改其现场作业。流式中转候选 26 项 CPU 边界 PASS，已交审但未启动；旧传输和 HF 配额暂停保持。
+
+
+### keeper 启动 checkpoint_transfer_pool — 2026-10-24T16:35:07.453044+00:00
+
+PID=1748237，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keepers/checkpoint_transfer_pool/service_20261024T163507.411436Z.log
+
+
+### keeper 启动 h20_pool_activation — 2026-10-24T16:39:40.158222+00:00
+
+PID=1750654，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keepers/h20_pool_activation/service_20261024T163940.117157Z.log
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-24T16 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-24T16:40:32.687810+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## H20 池验收（阶段记录）— 2026-10-24T16:40:32.933363+00:00
+
+- **通过**：v2cknce E0 已于 2026-10-24T16:15:32.802847+00:00 开始，早于17:00Z；这是旧控制器下真实已启动的8卡评测，不冒充新池验收。保留该作业，不重新分卡重跑。
+- **通过**：nodes.json包含H20-1/2/3/4。H20-1/2的用户新建SSH master可见且认证成功，后端执行仍未成功；H20-3最后观测为8卡他人占用；H20-4最后观测为8卡E0。后两者观测时间约16:19Z，当前无法刷新。
+- **待验收**：新池持续1小时且待跑时空闲≤30分钟；真实H20单卡探针的controller/worker故障注入。网络恢复后由池和只读监控执行。CPU测试不能替代这两项。
+- **待验收**：cf10结束后30分钟内有新GPU进程。cf10仍在训练；新A100服务已认领原训练并等待自然结束，监控已布置该验收。
+- 本机已运行A100接续、只读监控、checkpoint中转、H20自动激活器四组keeper。新增ctrl_s43已注册（13臂）；失败门控不重跑，PCC臂被跳过时继续独立臂。中转默认单路，未获得有效双路速度比；磁盘下限150GiB，同时检查共享/data和实际目标盘。
+- CPU测试：pool 27、激活器22、A100队列21、中转29、keeper 11、告警7均通过。激活器只同步6份新调度/守护源码，现存远端eval/model保留并记录实际SHA；不覆盖仿真核心或旧结果。
+- 详细结构化回执：validation/h20_pool/rollout_acceptance_20261024.json。
+
+### Claude 需要决定的事项（外部连接阻塞）
+
+用户已建立H20-1/2/4的master，不需要重复输入同一批登录命令。已核对有效SSH配置，无额外RemoteCommand/ProxyCommand；`-M -N -T`只建立master，不验证计算节点可执行。网关在“开始连接到…@47.91.86.80”之后一直等待，普通命令和纯交互shell都无法完成。需恢复网关到计算节点的连接，或提供已可执行的替代入口；目前不能据此断言H20主机宕机。证据：validation/h20_pool/ssh_effective_config_review_20261024.json、backend_connectivity_20261024.json、h20_4_backend_shell_probe.json。
+
+H20激活器和中转会每轮自动重试网络；网络恢复前不向旧H20控制器或原writer发送暂停/终止信号。H20-1/2后续还须实测环境与click_bell冒烟才能入池；不能仅凭master或共享/data就视为可用。A100训练不等待此连接阻塞。
+
+
+## GPT 离线前状态 2026-10-24T16:41:49.811370+00:00
+
+实际运行 `eval/pool_status.sh` 的只读输出如下。H20实时刷新失败时，仅显示约16:19Z的最后观测，不能据此宣称当前卡空闲或评测完成。网络恢复仍由四组本地keeper持续接续。
+
+```text
+UTC 2026-10-24T16:41:49.718227+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 64801, 98
+1, 64799, 98
+2, 64799, 98
+3, 64799, 98
+4, 64799, 99
+5, 64799, 98
+6, 64799, 98
+7, 64799, 98
+A100 在跑: v2_cf10_s42; 接下来3项: ctrlpcc_ns03_s42, v2pcc_ns03_s42, v2pcc_ns03_s43
+A100 controller PID=1741361, active worker PID=1710814, stage=WAIT_CF10, step=2200
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=86s, 服务心跳年龄=26.21952223777771s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=9s, 服务心跳年龄=67.61785078048706s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=1748237, status=RUNNING, keeper心跳年龄=42s, 服务心跳年龄=16.063219785690308s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=87s, 服务心跳年龄=4.138132333755493s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=77s
+checkpoint 中转: PID=1748237, status=WAIT_NETWORK, 心跳年龄=58s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=unknown, last_observed=unknown
+  GPU0–7: 远端命令尚不可达，状态未核实
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=unknown, last_observed=unknown
+  GPU0–7: 远端命令尚不可达，状态未核实
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=unknown, last_observed=2026-10-24T16:19:03.259100+00:00
+  GPU0: memory=100921 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=98643 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU2: memory=98633 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=97889 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU4: memory=98641 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU5: memory=97877 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU6: memory=98615 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=97887 MiB, util=100%, idle=False, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=False, last_observed=2026-10-24T16:19:04.911253+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=14153 MiB, util=1%, idle=False, jobs=unknown/busy
+  GPU1: memory=13912 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU2: memory=18348 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU3: memory=16278 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU4: memory=14135 MiB, util=2%, idle=False, jobs=unknown/busy
+  GPU5: memory=14842 MiB, util=1%, idle=False, jobs=unknown/busy
+  GPU6: memory=16692 MiB, util=59%, idle=False, jobs=unknown/busy
+  GPU7: memory=17847 MiB, util=55%, idle=False, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+H20 状态刷新失败（显示缓存）: bridge exit=124: 
+```
+
+Claude 需要决定的事项：恢复跳板到H20后端的可执行连接，或提供可达替代入口。已认证master无需重复建立；H20实机池故障注入和1小时验收仍PENDING。
+
+
+### 离线状态的步数补充 — 2026-10-24T16:42:22.562542+00:00
+
+上表service显示2200步来自主日志解析，主日志存在NUL/残缺行；有效健康记录已确认 2026-10-24T16:42:00Z 到 step=2700，fm_loss=0.0012，warnings=[]，stop_reason=None，训练PID=1710814。这是显示滞后，不是训练卡在2200。原始日志、训练进程和代码均未改动。证据：validation/h20_pool/a100_training_live_20261024.json。
+
+另已验证：即使H20旧registry只有12臂，pool对SSH inbox的g4_*显式发现仍能为ctrl_s43生成download/E0/E1/v11/probe，单次启动器的--arm是step/fixed；当前SSH交付路线不被旧ARMS过滤。HF-only发现仍有旧过滤限制，因此ctrl_s43继续走本次SSH inbox。
+
+网关备用直达测试（只测H20-4已知10.33.0.177:22、未建本地监听）被明确拒绝：Session open refused by peer，无SSH banner；未尝试目标认证，未改master。证据：validation/h20_pool/gateway_direct_tcpip_h20_4_20261024.json。
+
+
+## GPT 离线前状态 2026-10-24T16:46:54.275059+00:00
+
+用户询问如何进入网页终端；现有主连接和各守护继续运行。此轮不再重复超时的H20 SSH探测，以下只读快照使用明确标记的历史H20观测。Claude 需要决定的事项仍为恢复H20后端连接或提供可执行替代入口。
+
+```text
+UTC 2026-10-24T16:46:54.203911+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 64801, 99
+1, 64799, 99
+2, 64799, 99
+3, 64799, 99
+4, 64799, 99
+5, 64799, 99
+6, 64799, 99
+7, 64799, 99
+A100 在跑: v2_cf10_s42; 接下来3项: ctrlpcc_ns03_s42, v2pcc_ns03_s42, v2pcc_ns03_s43
+A100 controller PID=1741361, active worker PID=1710814, stage=WAIT_CF10, step=2800
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=31s, 服务心跳年龄=10.453405618667603s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=74s, 服务心跳年龄=135.00299429893494s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=1748237, status=RUNNING, keeper心跳年龄=106s, 服务心跳年龄=15.171106100082397s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=31s, 服务心跳年龄=25.368439435958862s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=36s
+checkpoint 中转: PID=1748237, status=WAIT_NETWORK, 心跳年龄=1s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=unknown, last_observed=unknown
+  GPU0–7: 远端命令尚不可达，状态未核实
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=unknown, last_observed=unknown
+  GPU0–7: 远端命令尚不可达，状态未核实
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=unknown, last_observed=2026-10-24T16:19:03.259100+00:00
+  GPU0: memory=100921 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=98643 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU2: memory=98633 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=97889 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU4: memory=98641 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU5: memory=97877 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU6: memory=98615 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=97887 MiB, util=100%, idle=False, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=False, last_observed=2026-10-24T16:19:04.911253+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=14153 MiB, util=1%, idle=False, jobs=unknown/busy
+  GPU1: memory=13912 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU2: memory=18348 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU3: memory=16278 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU4: memory=14135 MiB, util=2%, idle=False, jobs=unknown/busy
+  GPU5: memory=14842 MiB, util=1%, idle=False, jobs=unknown/busy
+  GPU6: memory=16692 MiB, util=59%, idle=False, jobs=unknown/busy
+  GPU7: memory=17847 MiB, util=55%, idle=False, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-24T17 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-24T17:02:48.270028+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:9c4d8ff11b3b6bebfa21acb1bfd0e42c9f345a100eb3e296411c71890a3e7a37 -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+收据版本：pool_v3，预飞行文件：preflight_pool_v3.json。
+CPU预飞行：PASS；实权重B0 P1/P3：PENDING；v2 ns03 60步冒烟：PENDING。
+待完成/复核：real B0 P1/P3 receipt pending; CPU preflight does not replace it。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- g4-weekend-monitor:fc6f0cebe51a4fba745a4aa1be207018a1546d11414367be6920f9ec355d75d2 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-24T17:31:32.712801+00:00，arm=v2_cf10_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2_cf10_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:5e9aa14928b01b58559ef55a993c7674750fb30f3e2926166406c453a7500d9c -->
+### G4 自动队列记录：ns03_queue_started
+
+UTC 2026-10-24T17:31:38.840967+00:00，arm=n/a，pool_v3: failed PCC gates are skipped; independent ctrl_s43 remains eligible; deadline=2026-10-26T00:00:00Z。
+
+
+
+<!-- g4-weekend-monitor:110f0afddbb5e2f86b451077fd68f928352e9dfa4ee7207761d2c540839699ad -->
+### G4 自动队列记录：regression_start
+
+UTC 2026-10-24T17:31:44.731993+00:00，arm=n/a，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/g4/ns03_b0_regression_20261024T173138Z.log; B0 real weights, default True P1/P3 only, GPU0。
+
+
+
+<!-- g4-weekend-monitor:3c8adfb54340da63d29d03212b357cd98d1c7fb02588553f71d0abc9ae31c5da -->
+### H20 池验收：a100_after_cf10
+
+状态=PASS；真实数字与快照见 /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/h20_pool/acceptance_a100_after_cf10.json。
+
+
+
+<!-- g4-ns03:9d0504bf2a47208b54a4da7ef2c7bf4f43748059e41901a00783b9665ba5d15e -->
+### G4 ns03 执行记录 2026-10-24T17:35:22.612714+00:00
+
+实权重 B0 默认 sg=True P1/P3 回归 PASS；未调用 P5。结果：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_ns03/b0_regression.json。
+
+
+<!-- g4-weekend-monitor:83ff974491dd7f2e6f3f29b8a8f6bfb0ba7000340111eab772ea5d6ee43033dc -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+收据版本：pool_v3，预飞行文件：preflight_pool_v3.json。
+CPU预飞行：PASS；实权重B0 P1/P3：PASS；v2 ns03 60步冒烟：PENDING。
+待完成/复核：source-bound 60-step v2 ns03 smoke pending。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- g4-weekend-monitor:fc9bd49fed7d2729476f30cd31fce18d68a1a3625a94bd0e05d2c82430e634f6 -->
+### G4 自动队列记录：regression_pass
+
+UTC 2026-10-24T17:35:22.493887+00:00，arm=n/a，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_ns03/b0_regression.json。
+
+
+
+<!-- g4-weekend-monitor:176b5cf2d9e30114003c7b40b2275061a1af13b13c54e79af6d4488aa659997c -->
+### H20 自动完成记录：e0_g4v2cknces42_dev8
+
+完成 e0_g4v2cknces42_dev8：160 scenes，skipped=4。
+来源阶段receipt SHA256：`2281ef84b3a64dd8b79e8e570428ccef533f03e592094dbeef552684e798a6bb`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:89baaed33e507897acb7c455c1b95c3f955a568f05b9576c235cfb1d36b9389d -->
+### H20 自动完成记录：e0_g4v2cknces42_dev8_report
+
+完成 e0_g4v2cknces42_dev8：n/a scenes，skipped=n/a。
+来源阶段receipt SHA256：`f455c322946320f0261b878ff9dd2f98b8d630f32561e35b6223c46fe4fdc659`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:90bc2cbf988d3a573785725b7fa6557df283d14d4aad5c7bc1d91ea202ed0ccf -->
+### H20 自动完成记录：weekend_h20_v2cknce_s42_vs_ctrl
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0h20_s3ctrl_dev8 | 0.0392157 [0.0097064, 0.0776889] | 0 | 1 |
+| arm/expert_followed | 102 | e0_g4v2cknces42_dev8 | 0.95098 [0.90566, 0.989902] | 0.911765 | 2.01948e-28 |
+| object/expert_followed_single/nearer | 90 | e0h20_s3ctrl_dev8 | 0.122222 [0.0609756, 0.191011] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_g4v2cknces42_dev8 | 0.966667 [0.928553, 1] | 0.844444 | 5.22778e-22 |
+| motion/judged_follow | 290 | e0h20_s3ctrl_dev8 | 0.127586 [0.0917389, 0.169173] | 0 | 1 |
+| motion/judged_follow | 290 | e0_g4v2cknces42_dev8 | 0.172414 [0.127083, 0.223644] | 0.0448276 | 0.065994 |
+| motion/all | 598 | e0h20_s3ctrl_dev8 | 0.877926 [0.846154, 0.9029] | 0 | 1 |
+| motion/all | 598 | e0_g4v2cknces42_dev8 | 0.618729 [0.580755, 0.65379] | -0.259197 | 1.08882e-36 |
+来源阶段receipt SHA256：`ae0567ea0fa35438a988b6379b2dbe1ffa034fac5089e4b3c6bca13e656acada`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:cb92750e05a8f2557c9b7e520d9cd5ddad4338da844804ebbf90016950eb8307 -->
+### H20 自动完成记录：weekend_h20_v2cknce_s42_vs_v2
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0h20_s3v2_dev8 | 0.892157 [0.833294, 0.941748] | 0 | 1 |
+| arm/expert_followed | 102 | e0_g4v2cknces42_dev8 | 0.95098 [0.90566, 0.989902] | 0.0588235 | 0.0703125 |
+| object/expert_followed_single/nearer | 90 | e0h20_s3v2_dev8 | 0.922222 [0.852623, 0.980381] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_g4v2cknces42_dev8 | 0.966667 [0.928553, 1] | 0.0444444 | 0.289062 |
+| motion/judged_follow | 290 | e0h20_s3v2_dev8 | 0.155172 [0.116591, 0.197337] | 0 | 1 |
+| motion/judged_follow | 290 | e0_g4v2cknces42_dev8 | 0.172414 [0.127083, 0.223644] | 0.0172414 | 0.568172 |
+| motion/all | 598 | e0h20_s3v2_dev8 | 0.76087 [0.728293, 0.787004] | 0 | 1 |
+| motion/all | 598 | e0_g4v2cknces42_dev8 | 0.618729 [0.580755, 0.65379] | -0.14214 | 5.1075e-10 |
+来源阶段receipt SHA256：`414edb5a1a246b697e6a84efedbdb9d01b7b617886b4d88141ce10494f9862ad`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:07b7ddb472cd5fa940236d09ae55587940f831352d789b271c7a0aa268f665c7 -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e1_g4v2cknces42_exec25_dev8，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-weekend-monitor:8da0751ea134a3b23a97d69264b3a4de8b6093cf4aca6accd2bd7a1dbcbfdbaa -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+收据版本：pool_v3，预飞行文件：preflight_pool_v3.json。
+CPU预飞行：PASS；实权重B0 P1/P3：PASS；v2 ns03 60步冒烟：PENDING。
+待完成/复核：source-bound 60-step v2 ns03 smoke pending。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- g4-weekend-monitor:80bed351dbe6abcb79cf215f4591b2c90b8ab190bad5479c81913fe78847fc87 -->
+### G4 自动队列记录：smoke_start
+
+UTC 2026-10-24T17:35:26.336391+00:00，arm=v2pcc_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/g4/ns03_v2_smoke_20261024T173138Z.log; 60 steps; pc_frac [.15,.40]; e_true/e_cf required。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-24T17 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-24T17:44:27.498859+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## Claude 决策 2026-10-24 17:50 UTC（H_C 判定；更正 motion/all 的解读；H20-2 有 6 卡空闲，池要激活）
+
+### 1. A100：cf10 完成，回归通过，冒烟在跑
+- **v2_cf10_s42** 17:31 训完，比预计早约 45 分钟。第 4900 步 fm 0.0009，grad_norm 0.088，状态健康。
+- B0 实权重 P1/P3 回归 17:35 **PASS**（用新的 P3 容差）。v2pcc_ns03 60 步冒烟 17:35 开始。
+- 冒烟通过后，按队列开训 ctrlpcc_ns03_s42。
+
+### 2. 节点二：H_C（v2cknce_s42 对 v2，H20，单 seed）
+| 指标 | v2 | v2cknce | Δ | p |
+|---|---|---|---|---|
+| arm 跟随 | 0.892 | 0.951 | +0.059 | 0.070 |
+| object 结束状态 | 0.922 | 0.967 | +0.044 | 0.289 |
+| motion 判定跟随 | 0.155 | 0.172 | +0.017 | 0.568 |
+| motion/all（**忽略率，越低越好**） | 0.761 | 0.619 | −0.142 | 5e-10 |
+
+- **H_C 在预先登记的跟随指标上成立**：arm、object、motion 判定跟随都没有显著提升，变化都在 ±σ（σ_seed ≈ 0.045）附近。arm 的 +0.059 只是单 seed、p=0.07，不能算数。
+- motion 的忽略率显著下降（−0.14），但判定跟随基本没变。结合以前的核查（press→raise 时策略是停住不动，不是真的去抬），这代表**停滞更多**，不是跟随更好。论文里如实报告：ckNCE 让策略更少执行原步骤，但没有学会执行反事实的动作。
+- **更正 14:46 决策第 3 节**：当时把"v2 的 motion/all 比 ctrl 低约 0.12"写成了代价，这是错的。`e0_v11.py` 里 motion 的 success 记的是忽略率（`lower=True`），所以下降是"更少忽略"，方向是好的。只是判定跟随没有上升，说明它主要是停滞，同样不算跟随提升。ADDENDUM §3 已经把"忽略率相对参照下降 ≥0.10"作为 motion 条件的一半，口径一致。
+- **E1 rep1**：v2cknce 目前不补。它的 E1 rep0 正在 H20-4 上跑；只有 rep0 低于 100/160 时才补 rep1，用来核实是否退化。
+
+### 3. H20 池：H20-2 有 6 卡空闲，激活器卡在 WAIT_REVIEW
+- 实测（17:47）：
+  - **H20-2**：/data 共享。GPU 1、2、3、5、6、7 空闲（0 MiB）；GPU0 占 1.5 GB，GPU4 占 25 GB（进程不在本容器可见范围，当作别人的，避开）。
+  - **H20-1**：8 卡各约 126 GB、100% 利用，被别人占满，排除。
+  - **H20-3**：仍被 congquan.zhang 占满，排除。
+  - **H20-4**：旧 controller 在 8 卡上跑 `e1_g4v2cknces42_exec25_dev8`。
+- 激活器从 17:02 起一直是 `WAIT_REVIEW: No valid pool dry-run plan`。**GPT 现在要做的**：
+  1. 生成 dry-run plan，只包含 H20-2 的 6 张空闲卡。
+  2. H20-2 第一次用之前，跑一次 click_bell ep0 的 sim 冒烟（Vulkan ICD、H20 版 cuRobo .so）。
+  3. 冒烟通过后，在 H20-2 上依次跑：
+     - B0、ctrl、v2_s42 在 H20 上缺的 E1（先补 rep0，再跑 rep1，用 4–6 卡）；
+     - v2cknce 和 v2_s43 的分层 FM 探针（1 卡）。
+  4. cf10 的 checkpoint 预计约 20:00Z 到。到了以后谁有空卡谁先跑 E0，H20-2 或 H20-4 都行。
+  5. 旧 controller 在 H20-4 上继续跑，不要打断，等它跑完当前 E1 再交接。
+- 中转：16:4x 的 WAIT_NETWORK 已经恢复，v2cknce 的结果也已回传。cf10 的中转要在 17:31 之后开始；**请在 18:30 前确认 `g4_v2_cf10_s42` 的 status.json 里字节数在增长**。
+
+### 4. 节点一
+冒烟还在跑，没有正式 PCC 臂的数据。ns03 第一个检查点在 ctrlpcc_ns03_s42 开训后约 1 小时（第 1000 步）。g4_train_queue.txt 不改。
+
+
+<!-- g4-ns03:df3fca4b4222c6f0958e08662305710aa3789ccf1f39619eb9a539bc604f7397 -->
+### G4 ns03 执行记录 2026-10-24T17:59:29.840327+00:00
+
+v2pcc_ns03_s42 配置的 60 步冒烟 PASS。固定 pc_frac [0.15,0.40]、grad<5、速度中位数≤10 s/it，要求 pc_e_true/pc_e_cf 有限。结果：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_ns03/smoke_acceptance.json。原 FM gate FAIL 与 P5 raw=false 保留。
+
+
+<!-- g4-weekend-monitor:2d7923d12f8de5094ea66591b5ceed2cde0e38405544409d95da4e9b34ae3c09 -->
+### A100 ns03 自动准入状态
+
+正式探针仍为 FAIL，原v2 arm=0.552478；原始失败不改写。当前协议 ns03_v1，授权12臂。
+
+收据版本：pool_v3，预飞行文件：preflight_pool_v3.json。
+CPU预飞行：PASS；实权重B0 P1/P3：PASS；v2 ns03 60步冒烟：PASS。
+这三项来源绑定验证通过，可按已授权队列训练；实际启动仍以ns03 train_start事件为准。
+
+PCC原始测试 7/8，P5=FAIL_DIAGNOSTIC_APPROVED, raw passed=False。旧测试结果按原SHA继承，不宣称重新跑过旧全模型测试。
+
+监控器只读，不启动训练、不修改阈值。
+
+
+
+<!-- g4-weekend-monitor:7939e75c9a9274edb77f7664f6714698b8aef1c7ed1f96b8685c4d095bf45949 -->
+### G4 自动队列记录：smoke_pass
+
+UTC 2026-10-24T17:59:29.728400+00:00，arm=v2pcc_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_ns03/smoke_acceptance.json。
+
+
+
+<!-- g4-weekend-monitor:2d1f1dd1d8587126ec7580f870b1f08ac1c1a46df364f9d00ad53abed2f4295e -->
+### G4 自动队列记录：guard_started
+
+UTC 2026-10-24T17:59:29.918420+00:00，arm=n/a，pid=1793934 queue_pid=1777281 queue_start_ticks=314511857 log=/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/g4/ns03_guard_20261024T173138Z.log。
+
+
+
+<!-- g4-weekend-monitor:fec08a3ec521bb0432753f0144e7c2412ec6e692aa55df2be0f5ed004584eee1 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-24T17:59:41.316857+00:00，arm=ctrlpcc_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_ns03_s42.log。
+
+
+
+<!-- g4-weekend-monitor:9616b3a4097007c05a051a0126303ba9cc42f0028224d960dc04cb246a9055a8 -->
+### H20 自动读取待重试
+
+TimeoutExpired: Command '['/usr/bin/python3', '/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/h20_bridge.py', '~/a100ns.sh python3 -c \'\nimport hashlib,json\nfrom pathlib import Path\nroot=Path(\'"\'"\'/data/yandong.wang/workspace/fore/v2/runs/20261020_eae\'"\'"\')\ndirectory=root/\'"\'"\'validation/g4_eval_h20\'"\'"\'\nstatus_path=root/\'"\'"\'validation/g4_eval_h20_status.json\'"\'"\'\ndef load(path):\n    try:return json.loads(path.read_text())\n    except (OSError,ValueError):return None\nstatus=load(status_path)\nif status:\n    status={k:status.get(k) for k in (\'"\'"\'phase\'"\'"\',\'"\'"\'utc\'"\'"\',\'"\'"\'host\'"\'"\',\'"\'"\'pid\'"\'"\',\'"\'"\'parity_pass\'"\'"\',\'"\'"\'baselines\'"\'"\',\'"\'"\'evaluated_arms\'"\'"\',\'"\'"\'b0_full\'"\'"\',\'"\'"\'training_invoked\'"\'"\')}\n    original=load(status_path) or {}\n    active=original.get(\'"\'"\'active\'"\'"\') or {}\n    status[\'"\'"\'active\'"\'"\']={k:active.get(k) for k in (\'"\'"\'stage\'"\'"\',\'"\'"\'child_pid\'"\'"\',\'"\'"\'started_utc\'"\'"\')}\n    status[\'"\'"\'errors\'"\'"\']={k:str(v)[-1000:] for k,v in (original.get(\'"\'"\'errors\'"\'"\') or {}).items()}\nstages=[]\nmetrics=(\'"\'"\'arm/expert_followed\'"\'"\',\'"\'"\'object/expert_followed_single/nearer\'"\'"\',\'"\'"\'motion/judged_follow\'"\'"\',\'"\'"\'motion/all\'"\'"\')\nfor path in sorted(directory.glob(\'"\'"\'*.json\'"\'"\')):\n    if path.name==\'"\'"\'last_ready.json\'"\'"\':continue\n    row=load(path)\n    if not isinstance(row,dict) or row.get(\'"\'"\'state\'"\'"\')!=\'"\'"\'complete\'"\'"\':continue\n    facts=row.get(\'"\'"\'facts\'"\'"\') or {}\n    small={k:facts.get(k) for k in (\'"\'"\'name\'"\'"\',\'"\'"\'scenes\'"\'"\',\'"\'"\'successes\'"\'"\',\'"\'"\'status\'"\'"\',\'"\'"\'rows\'"\'"\',\'"\'"\'qpos_states\'"\'"\',\'"\'"\'paired\'"\'"\',\'"\'"\'kept\'"\'"\',\'"\'"\'excluded_trivial\'"\'"\',\'"\'"\'exp\'"\'"\',\'"\'"\'arm\'"\'"\',\'"\'"\'commit\'"\'"\',\'"\'"\'payload_commit\'"\'"\',\'"\'"\'manifest_sha256\'"\'"\',\'"\'"\'files_verified\'"\'"\',\'"\'"\'total_bytes\'"\'"\') if k in facts}\n    if \'"\'"\'skipped\'"\'"\' in facts:small[\'"\'"\'skipped_scenes\'"\'"\']=len(facts[\'"\'"\'skipped\'"\'"\'])\n    if \'"\'"\'primary_cells\'"\'"\' in facts:\n        small[\'"\'"\'cells\'"\'"\']={}\n        for metric in metrics:\n            cell=facts[\'"\'"\'primary_cells\'"\'"\'].get(metric)\n            if cell:small[\'"\'"\'cells\'"\'"\'][metric]={k:cell.get(k) for k in (\'"\'"\'n\'"\'"\',\'"\'"\'means\'"\'"\',\'"\'"\'ci95\'"\'"\',\'"\'"\'delta_vs_first\'"\'"\',\'"\'"\'sign_p\'"\'"\')}\n    if \'"\'"\'stratified\'"\'"\' in facts:\n        small[\'"\'"\'probe_stratified\'"\'"\']={}\n        for label,cell in facts[\'"\'"\'stratified\'"\'"\'].items():\n            small[\'"\'"\'probe_stratified\'"\'"\'][label]={kind:{key:(cell.get(kind) or {}).get(key) for key in (\'"\'"\'n\'"\'"\',\'"\'"\'acc\'"\'"\',\'"\'"\'median_logratio\'"\'"\',\'"\'"\'ci95\'"\'"\')} for kind in (\'"\'"\'arm\'"\'"\',\'"\'"\'object\'"\'"\',\'"\'"\'motion\'"\'"\',\'"\'"\'other_step\'"\'"\')}\n    if \'"\'"\'summary\'"\'"\' in facts:\n        summary=facts[\'"\'"\'summary\'"\'"\']\n        small[\'"\'"\'probe\'"\'"\']={k:summary.get(k) for k in (\'"\'"\'samples\'"\'"\',\'"\'"\'scenes\'"\'"\',\'"\'"\'arm\'"\'"\',\'"\'"\'object\'"\'"\',\'"\'"\'motion\'"\'"\',\'"\'"\'sibling\'"\'"\')}\n    stages.append(dict(key=path.stem,utc=row.get(\'"\'"\'utc\'"\'"\'),receipt_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),facts=small))\npool=root/\'"\'"\'validation/h20_pool\'"\'"\'\nprint(json.dumps(dict(status=status,stages=stages,progress_fragments=len(list((directory/\'"\'"\'progress\'"\'"\').glob(\'"\'"\'*.md\'"\'"\'))),\n    pool_heartbeat=load(pool/\'"\'"\'heartbeat.json\'"\'"\'),\n    pool_keepers={p.parent.name:load(p) for p in (root/\'"\'"\'validation/keepers\'"\'"\').glob(\'"\'"\'*/state.json\'"\'"\')}),allow_nan=False))\n\'']' timed out after 60 seconds。只读SSH失败不影响A100训练或H20评测工厂；下次轮询重试。
+
+
+
+<!-- g4-weekend-monitor:24bdde326e290d856b70ecb4077f5593f83b6158ba3183adf2d258350e09a767 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 3: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 5: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 1: Expecting value: line 1 column 1 (char 0)', 'line 3: Expecting value: line 1 column 1 (char 0)', 'line 5: Expecting value: line 1 column 1 (char 0)'] ；另有更多错误，见monitor state。
+
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-24T18 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-24T18:02:44.430885+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:9596693055087b44ad076b9d9ee64c9d8f70ef3a812ef7ef62f5891fe2aa0076 -->
+### G4 自动健康记录：ctrlpcc_ns03_s42
+
+实际step=0，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-early-watch:f75c3087317018e0ba7f1c63b4731ef7999001e04bc653dc64348852211bb92c -->
+### ctrlpcc_ns03_s42 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0017 | 0.0017 | 0.0017 |
+| pc_e_true | 0.0056 | 0.0056 | n/a |
+| pc_e_cf | 0.0092 | 0.0092 | n/a |
+| grad_norm | 1.0348 | 1.0348 | 1.0596 |
+| pc_logratio | 0.2567 | 0.2567 | n/a |
+| pc_active | 0.8824 | 0.8824 | n/a |
+| pc_logratio_arm | 0.0121 | 0.0121 | n/a |
+| pc_logratio_object | 0.1111 | 0.1111 | n/a |
+| pc_logratio_motion | 0.5259 | 0.5259 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-24T18 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-24T18:26:22.369733+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:195693822f5c7770e6f0bc7b27c0e9e8b2192df55795a2dd0e5f1cff54be4324 -->
+### ctrlpcc_ns03_s42 PCC 守护：Step 300 / REPORT_ONLY
+
+100步窗口 [201, 300]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0017 | 0.0018 | 0.0019 |
+| pc_e_true | 0.0056 | 0.0049 | n/a |
+| pc_e_cf | 0.0092 | 0.0206 | n/a |
+| grad_norm | 1.0348 | 0.9567 | 0.9477 |
+| pc_logratio | 0.2567 | 0.7316 | n/a |
+| pc_active | 0.8824 | 0.779 | n/a |
+| pc_logratio_arm | 0.0121 | 0.0017 | n/a |
+| pc_logratio_object | 0.1111 | 0.128 | n/a |
+| pc_logratio_motion | 0.5259 | 1.435 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:3873243c4fdd44eff8f8c2c933b88dd7cdcdc812e5f21136960a0ebdd75f9484 -->
+### H20 自动完成记录：e1_g4v2cknces42_exec25_dev8
+
+E1 实测成功 113/160；replicate由阶段名确定。仅rep0不验证195/320正式约束。
+来源阶段receipt SHA256：`06a1195fcf405d6240cf45585cfe97e4420751d73b7f76ec26ad5c556f1b223b`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:415e08127dfaf2e4cd73dd39d37bdac4889144d14094b71446a3e248c7e3859a -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=probe_stratified_v2cknce_s42，已完成臂=[]。错误={}。
+
+
+
+## Claude 决策 2026-10-24 18:50 UTC（ns03 到 700 步稳定；中转只有 0.12 MB/s，必须换方案；H20 有 13 卡空闲）
+
+### 1. 节点一（中期，ctrlpcc_ns03_s42 到第 700 步，2.0 s/it，预计约 21:05Z 训完）
+| 步 | fm（ns03） | fm（ctrl） | grad_norm | pc_e_true | pc_e_cf | pc_logratio | arm / object / motion |
+|---|---|---|---|---|---|---|---|
+| 100 | 0.0017 | 0.0017 | 1.03 | 0.0056 | 0.0092 | 0.26 | 0.012 / 0.11 / 0.53 |
+| 300 | 0.0018 | 0.0019 | 0.96 | 0.0049 | 0.0206 | 0.73 | 0.002 / 0.13 / 1.44 |
+| 700 | 0.0017 | 0.0017 | 0.39 | 0.0068 | 0.0309 | 0.95 | 0.007 / 0.10 / 2.16 |
+
+- **修正有效**：fm 和 ctrl 一样（1.00 倍）。pc_e_true 是第 1–100 步均值的 1.2 倍，低于 1.5 倍。grad_norm 和 ctrl 一致。e_cf 被推高，而 e_true 没有被带着一起涨，旧版 sg 的正反馈消失了。
+- 第 1000 步通过线的三项（logratio≥0.5、fm≤1.3×、e_true≤1.5×），**按目前的趋势都会满足**，以守护脚本在第 1000 步的记录为准。
+- **风险**：arm 分项的 logratio 一直约等于 0（0.002–0.012），旧版 w=1 时也只有 0.01–0.07。PCC 的作用几乎全在 motion 上（2.16），object 只有 0.10。**预测 H_A 的 arm 条件不会通过，H_A 能不能成立主要看 motion。** 先不改队列，等 E0 结果。
+
+### 2. 异常：checkpoint 中转只有 0.12 MB/s（以前是 1.4 MB/s），不修的话这个周末一个 G4 臂都评测不到
+- 实测：18:44–18:45 这 60 秒里，`g4_v2_cf10_s42` 的 bytes_sent 从 445,741,380 涨到 453,081,412，**约 0.12 MB/s**。按这个速度传完 12.4 GB 要约 28 小时。
+- 链路本身没问题。Claude 在 18:46 从本机直接测：
+
+| 方向 | 1 路 | 2 路 | 4 路 |
+|---|---|---|---|
+| A100-3 → PC（8 MB/路） | 5.7 s（1.4 MB/s） | 6.7 s（2.4 MB/s） | 11.2 s（**2.9 MB/s**） |
+| PC → H20-4（8 MB/路） | 5.2 s（1.5 MB/s） | 6.5 s（2.5 MB/s） | 11.1 s（**2.9 MB/s**） |
+
+  慢在 `transfer_service.py` 的 stream 协议本身：base64、经过 isaac4090 绕路、按块 python 往返。`stream_benchmark_20261024.json` 也是 FAILED_VERIFICATION，两路测试都超时。
+- **GPT 立即执行**：
+  1. 停掉当前的 stream 中转（PID 1748237 和它的 keeper；先停 keeper，按 PID 停）。改用**在用户电脑上直接管道传输**，4 路并行，不在本机落盘：
+     ```bash
+     # 在 PC 上运行，用 setsid nohup，并且放在 keeper 下面
+     # 按 manifest.json 的文件列表，按文件大小平衡分成 4 组，每组一个后台循环：
+     ssh -S /tmp/fore-review-ssh-chqgkgdl/control3 -o BatchMode=yes dummy "cat '<A100 绝对路径>'" \
+       | ssh -S /tmp/fore-h20-4 -o BatchMode=yes dummy "mkdir -p '<H20 目标目录>' && cat > '<H20 目标>.part' && mv '<H20 目标>.part' '<H20 目标>'"
+     # 每个文件传完后，在 H20 上算 sha256，和 manifest 对比；不一致就重传这个文件，最多 3 次
+     # 全部文件通过后，再写 ready 标记，H20 controller 只认这个标记
+     ```
+     预期 4 路合计约 2.9 MB/s，**一个臂约 1.2 小时**。
+  2. **优先级**：ctrlpcc_ns03_s42 的 checkpoint 一生成（约 21:05Z），就**抢在 cf10 前面**传。cf10 已经传完的文件保留（按文件做 sha 校验后续传），等 ctrlpcc_ns03 传完再接着传 cf10。之后每个 PCC 臂都排在非 PCC 臂前面。
+  3. 本机根分区只剩 32G，**任何文件都不能在本机落盘**。
+  4. 验收：改完后 10 分钟内，H20 端目标目录的总字节数增速 ≥ 2 MB/s。把实测数字写进本文件。
+
+### 3. H20 有 13 张卡空闲，池还没激活
+- 18:45 实测：H20-4 只有 GPU7 在用（探针），其余 7 卡 0 MiB；H20-2 有 6 卡空闲（1、2、3、5、6、7）。
+- 激活器 18:02 是 WAIT_REVIEW（No valid pool dry-run plan），18:26 是 WAIT_NETWORK（bridge exit 124）。**17:50 决策的第 3 节还没执行。**
+- 中转修好之前，没有新的 G4 checkpoint 可以评测。**这段时间用来跑不依赖新 checkpoint 的作业**，下面所有 checkpoint 都已经在 H20 上：
+  1. B0、ctrl、v2_s42、v2_s43、v2cknce 在 H20 上的 E1 rep1（各 160 回合，按 4 卡一个作业分到 H20-4 和 H20-2）。这样 E1 的 195/320 约束就有同机器、两个 rep 的基线。
+  2. v2cknce 的分层 FM 探针（1 卡）。
+  3. 还有空卡的话，跑 B0 和 v2_s42 的 E1 exec10（SPEC_H20_POOL §3 第 4 级）。
+- 如果新池一时激活不了，**直接用旧 controller 的 `--launch-eval` 入口手动起作业**（每个作业都用 setsid nohup，并放在 keeper 下面），不要等池子。
+
+
+<!-- g4-early-watch:5b434d6e361e8e10eaf5c7ef88a22f84765b4d765ba5509b552f68e990e8148c -->
+### ctrlpcc_ns03_s42 PCC 守护：Step 1000 / GREEN
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0017 | 0.0013 | 0.0013 |
+| pc_e_true | 0.0056 | 0.0051 | n/a |
+| pc_e_cf | 0.0092 | 0.0311 | n/a |
+| grad_norm | 1.0348 | 0.3098 | 0.2586 |
+| pc_logratio | 0.2567 | 1.1357 | n/a |
+| pc_active | 0.8824 | 0.691 | n/a |
+| pc_logratio_arm | 0.0121 | 0.0112 | n/a |
+| pc_logratio_object | 0.1111 | 0.1776 | n/a |
+| pc_logratio_motion | 0.5259 | 2.3628 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：{"logratio_at_least_0_5": true, "fm_at_most_reference_1_3": true, "e_true_at_most_baseline_1_5": true}。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:090eca84c52ac797ae77b5aa67a9a33a57795fcb173bd19f8724e90055d0a1c5 -->
+### G4 自动训练记录：ctrlpcc_ns03_s42 / step1000
+
+实际日志 step=1000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0013 | 0.0013 | 0.0018 |
+| pc_active | 0.691 | n/a | n/a |
+| pc_logratio | 1.1357 | n/a | n/a |
+| pc_logratio_arm | 0.0112 | n/a | n/a |
+| pc_logratio_motion | 2.3628 | n/a | n/a |
+| pc_logratio_object | 0.1776 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/step1000_5b3eb1ce2d/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/step1000_5b3eb1ce2d/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/step1000_5b3eb1ce2d/curves.svg)。
+
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-24T19 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-24T19:02:04.168163+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:8ebba6ac2ad5ec2ebed07062a2ea00a2240ac71eeaf4b4099f882c9e5e162d5a -->
+### H20 自动完成记录：probe_stratified_v2cknce_s42
+
+FM parallel dimensions/remaining-step strata (post-hoc; registered 32/all unchanged).
+
+| dims / remaining | kind | n | accuracy [95% CI] | median log-ratio |
+|---|---|---:|---:|---:|
+| 14/all | arm | 1053 | 0.82811 [0.794254, 0.861806] | 1.24722 |
+| 14/all | object | 716 | 0.636872 [0.60153, 0.673945] | 0.721644 |
+| 14/all | motion | 1084 | 0.748155 [0.718936, 0.778496] | 1.30284 |
+| 14/all | other_step | 1170 | 0.584615 [0.551071, 0.617463] | 0.115921 |
+| 14/remaining_ge50 | arm | 272 | 0.970588 [0.950372, 0.98893] | 2.92172 |
+| 14/remaining_ge50 | object | 219 | 0.990868 [0.97619, 1] | 2.25501 |
+| 14/remaining_ge50 | motion | 287 | 0.972125 [0.947883, 0.992958] | 2.61667 |
+| 14/remaining_ge50 | other_step | 307 | 0.7557 [0.706821, 0.805924] | 0.358772 |
+| 14/remaining_lt50 | arm | 781 | 0.778489 [0.734811, 0.822648] | 0.893917 |
+| 14/remaining_lt50 | object | 497 | 0.480885 [0.434088, 0.532609] | -0.0625108 |
+| 14/remaining_lt50 | motion | 797 | 0.667503 [0.629341, 0.707579] | 0.650412 |
+| 14/remaining_lt50 | other_step | 863 | 0.523754 [0.484503, 0.562195] | 0.0499298 |
+| 32/all | arm | 1053 | 0.82906 [0.795188, 0.863281] | 1.23842 |
+| 32/all | object | 716 | 0.636872 [0.60153, 0.673945] | 0.717909 |
+| 32/all | motion | 1084 | 0.748155 [0.718936, 0.778496] | 1.2878 |
+| 32/all | other_step | 1170 | 0.583761 [0.550175, 0.617172] | 0.107643 |
+| 32/remaining_ge50 | arm | 272 | 0.970588 [0.950372, 0.98893] | 2.89901 |
+| 32/remaining_ge50 | object | 219 | 0.990868 [0.97619, 1] | 2.22736 |
+| 32/remaining_ge50 | motion | 287 | 0.972125 [0.947883, 0.992958] | 2.58787 |
+| 32/remaining_ge50 | other_step | 307 | 0.7557 [0.706821, 0.805924] | 0.352155 |
+| 32/remaining_lt50 | arm | 781 | 0.77977 [0.736207, 0.824101] | 0.883651 |
+| 32/remaining_lt50 | object | 497 | 0.480885 [0.434088, 0.532609] | -0.0581118 |
+| 32/remaining_lt50 | motion | 797 | 0.667503 [0.629341, 0.707579] | 0.641531 |
+| 32/remaining_lt50 | other_step | 863 | 0.522596 [0.483006, 0.561492] | 0.0402036 |
+来源阶段receipt SHA256：`1f96e182f71de8813de9c9711d9f5f8f594f22c89bd5c150f887940338a8ea19`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:416f8c4a0dd8279d2eee2aa2d4ef1e1bb97df9185fede1c78e25c8e5e4265388 -->
+### H20 自动状态
+
+phase=waiting_ready，parity_pass=True，当前阶段=None，已完成臂=['v2_s43', 'v2cknce_s42']。错误={}。
+
+
+
+<!-- g4-early-watch:87b9251b14fa56e8e4e7cb982681863a89c5d67cc99c2644c330acedd5918d36 -->
+### ctrlpcc_ns03_s42 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0017 | 0.0012 | 0.0013 |
+| pc_e_true | 0.0056 | 0.0034 | n/a |
+| pc_e_cf | 0.0092 | 0.0359 | n/a |
+| grad_norm | 1.0348 | 0.1563 | 0.1716 |
+| pc_logratio | 0.2567 | 1.3056 | n/a |
+| pc_active | 0.8824 | 0.6555 | n/a |
+| pc_logratio_arm | 0.0121 | 0.0105 | n/a |
+| pc_logratio_object | 0.1111 | 0.278 | n/a |
+| pc_logratio_motion | 0.5259 | 2.5897 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:76dd969444c138ca9318b7333104351e85b8d06c04f705e503984ea599b58540 -->
+### G4 自动训练记录：ctrlpcc_ns03_s42 / step2000
+
+实际日志 step=2000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0012 | 0.0013 | 0.0017 |
+| pc_active | 0.6555 | n/a | n/a |
+| pc_logratio | 1.3056 | n/a | n/a |
+| pc_logratio_arm | 0.0105 | n/a | n/a |
+| pc_logratio_motion | 2.5897 | n/a | n/a |
+| pc_logratio_object | 0.278 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/step2000_5b3eb1ce2d/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/step2000_5b3eb1ce2d/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/step2000_5b3eb1ce2d/curves.svg)。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-24T19 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-24T19:46:23.653769+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## Claude 决策 2026-10-24 19:50 UTC（ns03 到 2000 步全部过线，继续；18:50 的两条指令都没执行：中转还是 0.11 MB/s，H20 14 张卡全空）
+
+### 1. 节点一：ctrlpcc_ns03_s42 第 2000 步，和 ctrl 同步数对比
+| 步 | fm（ns03） | fm（ctrl） | grad | e_true | e_cf | logratio | arm / object / motion | pc_active |
+|---|---|---|---|---|---|---|---|---|
+| 1000 | 0.0013 | — | 0.31 | 0.0051 | 0.0311 | 1.14 | 0.011 / 0.18 / 2.36 | 0.69 |
+| 1500 | 0.0013 | — | 0.18 | 0.0040 | 0.0364 | 1.32 | 0.026 / 0.18 / 2.65 | 0.67 |
+| 2000 | 0.0012 | 0.0013 | 0.16 | 0.0034 | 0.0359 | 1.31 | 0.011 / — / 2.59 | 0.66 |
+
+- 第 1000 步过线：logratio 1.14 ≥ 0.5；fm 0.0013，不高于参照；e_true 0.0051，低于前 100 步均值 0.0056 的 1.5 倍。守护记录是 GREEN。
+- 第 2000 步：fm 和 ctrl 一样（0.0012 对 0.0013），没有副作用；e_true 一直在降；pc_active 慢慢下降。**继续训练，不插 `ctrlpcc_w3_s42`，队列不改。**
+- **风险没有变**：arm 子项一直是 0.01–0.03，PCC 在 ctrl 数据上学不出左右臂的区分。预计 H_A 的 arm 判据不过，H_A 能不能成立要看 motion（子项 2.6）在 E0 上能不能变成提升。按预注册规则，等 E0 出来再判。
+
+### 2. 节点二：新结果
+- `e1_g4v2cknces42_exec25_dev8` = **113/160**（H20 rep0）。高于 100，**不用加急 rep1**，按 SPEC §3 的第 2 级正常排。同机参照：v2_s43 rep0 = 119/160。
+- v2cknce 分层探针：剩余步数 ≥ 50 时三类都 ≥ 0.97；**剩余步数 < 50 时 object 只有 0.48（等于随机），motion 0.67，arm 0.78**。说明指令信号主要在任务前段，后段模型不看指令。写论文时作为分析点，不改计划。
+
+### 3. 异常一：中转没有换，按现在的速度 cf10 要 29 小时
+- `status.json`：18:45 已发约 453 MB，19:44 已发 863 MB，**约 0.11 MB/s**，和 18:50 时一样。12.4 GB 还要约 29 小时。**没有看到新的 4 路管道进程。**
+- ctrlpcc_ns03_s42 约 21:05Z 训完。如果到那时中转还是这个速度，**这周末任何一个 PCC 臂都到不了 H20，节点二无法判定**。
+- 给 GPT 的指令（重复 18:50 §2，**这是现在最高优先级**）：
+  1. 21:05 之前把 transfer_service 换成用户电脑上的 4 路并发流式管道（实测 A100-3→PC 4 路 2.9 MB/s，PC→H20-4 4 路 2.9 MB/s）。单个 checkpoint 约 1.2 小时。
+  2. ctrlpcc_ns03_s42 一训完就**排在 cf10 前面**发。cf10 已发的 863 MB 不用丢，之后接着发。
+  3. 换完 10 分钟内，在 G4_PROGRESS 贴两次相隔 60 秒的 bytes_sent，差值要 ≥ 120 MB（≥ 2 MB/s）。
+  4. 如果做不到，**写明卡在哪一步**，不要不写。
+
+### 4. 异常二：H20-4 8 张卡、H20-2 6 张卡（1,2,3,5,6,7）全空
+- 池激活器 19:02 还是 WAIT_REVIEW（没有 dry-run 计划）。旧 controller（PID 2035323）处在 waiting_ready，**什么也不跑**。
+- 指令（重复 18:50 §3）：池激活不了就**先用旧入口 `g4_eval_h20.py --launch-eval` 手动起作业**，不要等池：
+  - H20-4 0–3 号卡：`e1r1h20_b0_exec25_dev8`；4–7 号卡：`e1r1h20_s3ctrl_exec25_dev8`。
+  - H20-2 1,2,3 号卡：`e1r1h20_s3v2_exec25_dev8`；5,6,7 号卡：`e1r1_g4v2s43_exec25_dev8`。
+  - 不要用 H20-2 的 0、4 号卡（有不明进程）。H20-1、H20-3 不碰。
+  - 这几个跑完以后：v2cknce rep1，然后是 exec10 填空作业（`e1x10h20_b0_dev8`、`e1x10h20_s3v2_dev8`）。
+- 起完之后贴 `nvidia-smi`，按 SPEC §4.4 贴离线前状态。
+
+### 5. 给 Claude 的下一次检查
+21:05 前后看：中转速度、ctrlpcc_ns03 训完后 v2pcc_ns03_s42 有没有接上、H20 卡有没有用起来。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-24T20 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-24T20:00:47.855458+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## Claude 决策 2026-10-24 20:45 UTC（节点一通过；中转和 H20 空卡的问题第三次提出，仍然没人处理）
+
+### 1. 节点一通过（ctrlpcc_ns03_s42，第 4100 步，约 21:10Z 训完）
+| 指标 | ns03 第 4100 步 | ctrl 第 4100 步 |
+|---|---|---|
+| fm_loss | 0.0009 | 0.0009 |
+| grad_norm | 0.070 | 0.088 |
+
+- 其它指标：pc_logratio 1.47，e_true 0.0027，pc_active 0.638（第 2000 步是 0.656，在降）。
+- 分项：motion 3.13，object 0.44，arm 0.02。
+- fm 和 ctrl 一样，没有副作用。**arm 到训练结束也学不出来**，H_A 只能看 motion 和 object。队列不改。
+
+### 2. 异常（第三次提出：18:50、19:50、20:45）
+- **中转**：19:44 已发 863 MB，20:44 已发 1255 MB，还是 0.11 MB/s，没有换成 4 路管道。ctrlpcc_ns03 约 21:10 训完；按现在的速度要约 31 小时才能到 H20。
+- **H20 空卡**：H20-4 全部 8 张、H20-2 的 6 张，已经空了 2 小时以上。池激活器 20:00 还是 WAIT_REVIEW。
+- 指令和 19:50 §3、§4 一样，不重复。**GPT 下一次上线时先做这两件事，再做别的。**
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-24T21 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-24T21:00:14.830995+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:e938daa669aa4b8db9cca7fb993c36537fe7fe1cc22d5ccdfd93a6351911b543 -->
+### G4 自动训练记录：ctrlpcc_ns03_s42 / complete
+
+实际日志 step=4900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0009 | 0.001 | 0.0011 |
+| pc_active | 0.6385 | n/a | n/a |
+| pc_logratio | 1.452 | n/a | n/a |
+| pc_logratio_arm | 0.0161 | n/a | n/a |
+| pc_logratio_motion | 2.735 | n/a | n/a |
+| pc_logratio_object | 0.3413 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/complete_5b3eb1ce2d/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/complete_5b3eb1ce2d/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s42/complete_5b3eb1ce2d/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:cfb97f3c1920fc2b6b17cf79b4457ad69d51316b4dce420e075e6f9265403832 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-24T21:10:19.663967+00:00，arm=ctrlpcc_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_ctrlpcc_ns03_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:ec958e3b5605c32da8e879ce5c3f008887c481060c020aa11b8c6a76a8f9139e -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-24T21:10:31.166136+00:00，arm=v2pcc_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_ns03_s42.log。
+
+
+
+<!-- g4-early-watch:f5303612d50cc01a825ff8e5feb02874268342a7b6defcfab88b8d44a174a8d4 -->
+### v2pcc_ns03_s42 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0067 | 0.0065 |
+| pc_e_true | 0.0307 | 0.0307 | n/a |
+| pc_e_cf | 0.0399 | 0.0399 | n/a |
+| grad_norm | 1.0815 | 1.0815 | 1.081 |
+| pc_logratio | 0.287 | 0.287 | n/a |
+| pc_active | 0.882 | 0.882 | n/a |
+| pc_logratio_arm | 0.0231 | 0.0231 | n/a |
+| pc_logratio_object | 0.0732 | 0.0732 | n/a |
+| pc_logratio_motion | 0.4849 | 0.4849 | n/a |
+| pc_logratio_sibling | 0.2718 | 0.2718 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:39bbc6b4f9f371e809c87c5d4671b6f338cbb3890a22fb815220fae4e6e157b1 -->
+### v2pcc_ns03_s42 PCC 守护：Step 300 / REPORT_ONLY
+
+100步窗口 [201, 300]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0025 | 0.0027 |
+| pc_e_true | 0.0307 | 0.0092 | n/a |
+| pc_e_cf | 0.0399 | 0.0253 | n/a |
+| grad_norm | 1.0815 | 1.2714 | 1.3114 |
+| pc_logratio | 0.287 | 0.696 | n/a |
+| pc_active | 0.882 | 0.7465 | n/a |
+| pc_logratio_arm | 0.0231 | 0.2158 | n/a |
+| pc_logratio_object | 0.0732 | 0.3744 | n/a |
+| pc_logratio_motion | 0.4849 | 1.1811 | n/a |
+| pc_logratio_sibling | 0.2718 | 0.5638 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-24T21 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-24T21:42:34.278541+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## Claude 决策 2026-10-24 21:45 UTC（ctrlpcc_ns03_s42 已训完，checkpoint 发不出去；v2pcc_ns03_s42 开局正常）
+
+### 1. 节点一
+- **ctrlpcc_ns03_s42 训完**（21:10）。终值：fm 0.0009（ctrl 0.0010，v2 0.0011），pc_logratio 1.45，motion 2.74，object 0.34，**arm 0.016**，pc_active 0.639。checkpoint 在 `checkpoints/pi05_aloha_full_base/g4_ctrlpcc_ns03_s42/5000`。
+- **v2pcc_ns03_s42**：21:10 开始，第 400 步，2.0 s/it，预计约 00:20Z 训完。和 v2 同步数对比：
+
+| 步 | fm（v2pcc_ns03） | fm（v2） | grad（v2pcc_ns03） | grad（v2） | e_true | logratio |
+|---|---|---|---|---|---|---|
+| 300 | 0.0025 | 0.0027 | 1.27 | 1.31 | 0.0092 | 0.70 |
+| 400 | 0.0023 | 0.0026 | 0.99 | 0.85 | 0.0090 | 0.82 |
+
+  - 分项（第 400 步）：arm 0.31，object 0.41，motion 1.18，sibling 0.83；pc_active 0.70。
+  - **在 v2 数据上 arm 子项有信号**（ctrl 数据上一直是 0.01–0.03）。说明 PCC 的 arm 对比需要 cf demo 先提供左右臂的区分。这和 H_B 的预期一致。
+  - **节点一通过。** 队列不改。
+
+### 2. 节点二：卡在中转
+- 中转还在发 cf10：已发 1655 MB，一小时 400 MB，约 0.11 MB/s。**没有按 18:50 / 19:50 的指令把 ctrlpcc_ns03_s42 排到 cf10 前面**，也没有换成 4 路管道。
+- H20-4 的 8 张卡、H20-2 的 6 张卡仍然全空，已经空了约 3 小时。池激活器 21:42 状态是 WAIT_NETWORK。
+- **影响**：ctrlpcc_ns03 的 E0 是 H_A 判定和 PCC 去留判断的唯一依据。按现在的速度要到周日下午以后才能到 H20。
+- **GPT 上线后的第一件事**（顺序不能变）：
+  1. 中转先停掉 cf10（保留已发部分），改发 `g4_ctrlpcc_ns03_s42/5000`，用 4 路管道。
+  2. 到 H20 后马上起 `e0_g4ctrlpccns03s42_dev8`（命名按现有规则），H20-4 的 8 张卡全用。
+  3. H20-2 的 1,2,3,5,6,7 号卡起 E1 rep1 基线（见 19:50 §4）。
+
+
+<!-- g4-early-watch:80cd66660704653ded3aaa45af20a579f3ccfd7bd887729e8f5b9b0568d3f31a -->
+### v2pcc_ns03_s42 PCC 守护：Step 500 / REPORT_ONLY
+
+100步窗口 [401, 500]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0025 | 0.0024 |
+| pc_e_true | 0.0307 | 0.0083 | n/a |
+| pc_e_cf | 0.0399 | 0.0301 | n/a |
+| grad_norm | 1.0815 | 0.7146 | 0.6818 |
+| pc_logratio | 0.287 | 0.9776 | n/a |
+| pc_active | 0.882 | 0.6263 | n/a |
+| pc_logratio_arm | 0.0231 | 0.3627 | n/a |
+| pc_logratio_object | 0.0732 | 0.4337 | n/a |
+| pc_logratio_motion | 0.4849 | 1.3762 | n/a |
+| pc_logratio_sibling | 0.2718 | 1.0457 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-24T22 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-24T22:02:59.566648+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-24T22 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-24T22:06:48.898572+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:9ba0f7c7da211dbd49c49f36191974ee99038bbe4fc746323fcd53bdac5cddc3 -->
+### v2pcc_ns03_s42 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0016 | 0.0017 |
+| pc_e_true | 0.0307 | 0.0057 | n/a |
+| pc_e_cf | 0.0399 | 0.0683 | n/a |
+| grad_norm | 1.0815 | 0.1851 | 0.2112 |
+| pc_logratio | 0.287 | 2.3248 | n/a |
+| pc_active | 0.882 | 0.3158 | n/a |
+| pc_logratio_arm | 0.0231 | 1.9675 | n/a |
+| pc_logratio_object | 0.0732 | 0.5369 | n/a |
+| pc_logratio_motion | 0.4849 | 2.1574 | n/a |
+| pc_logratio_sibling | 0.2718 | 2.6651 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:264366344ddb1896a09d83e9d93ff8c37185f52605cb9e84605829ac027b94d3 -->
+### G4 自动训练记录：v2pcc_ns03_s42 / step2000
+
+实际日志 step=2000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0016 | 0.0013 | 0.0017 |
+| pc_active | 0.3158 | n/a | n/a |
+| pc_logratio | 2.3248 | n/a | n/a |
+| pc_logratio_arm | 1.9675 | n/a | n/a |
+| pc_logratio_motion | 2.1574 | n/a | n/a |
+| pc_logratio_object | 0.5369 | n/a | n/a |
+| pc_logratio_sibling | 2.6651 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s42/step2000_4fb81a2715/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s42/step2000_4fb81a2715/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s42/step2000_4fb81a2715/curves.svg)。
+
+
+
+## Claude 决策 2026-10-24 22:45 UTC（v2pcc_ns03_s42 节点一通过，arm 子项 2.13；中转和 H20 仍然没人处理）
+
+### 1. 节点一通过：v2pcc_ns03_s42 第 2100 步（预计约 00:20Z 训完）
+| 指标 | v2pcc_ns03 第 2100 步 | v2 第 2000 步 |
+|---|---|---|
+| fm_loss | 0.0015 | 0.0017 |
+| grad_norm | 0.19 | 0.21 |
+
+- PCC 指标：pc_logratio 2.61，e_true 0.0040，**pc_active 0.27**（第 400 步是 0.70）。
+- 分项：**arm 2.13**，object 0.71，motion 2.53，sibling 2.92。
+- 和 ctrlpcc_ns03 对比：ctrlpcc_ns03 训完时 logratio 1.45，arm 0.016，pc_active 0.64。**在 v2 数据上 PCC 的四个分项都学出来了，而且 hinge 大部分已经满足**。这是"cf demo 和 PCC 互补"的训练端证据，E0 出来后要验证能否转成 H_B 的提升。
+- fm 不高于 v2，没有副作用。队列不改。
+
+### 2. 异常（第四次）
+- 中转还在发 cf10：已发 2026 MB，约 0.10 MB/s。ctrlpcc_ns03_s42 的 checkpoint 已经等了 1.5 小时。
+- H20 的 14 张卡全空，约 4 小时。
+- 指令同 21:45 §2，不变。v2pcc_ns03_s42 约 00:20 训完，**要排在 cf10 前面，紧跟 ctrlpcc_ns03 之后发**。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-24T23 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-24T23:02:43.909201+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-24T23 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-24T23:10:48.304826+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-25T00 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-25T00:01:33.392069+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:a621845225ed3e079eb92df6aaf1af7e84ce36d1815f91df5b5e6d78dc9197ed -->
+### v2pcc_ns03_s42 PCC 守护：Step 1000 / GREEN
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0018 | 0.0018 |
+| pc_e_true | 0.0307 | 0.005 | n/a |
+| pc_e_cf | 0.0399 | 0.0497 | n/a |
+| grad_norm | 1.0815 | 0.3161 | 0.3531 |
+| pc_logratio | 0.287 | 1.7347 | n/a |
+| pc_active | 0.882 | 0.4315 | n/a |
+| pc_logratio_arm | 0.0231 | 1.339 | n/a |
+| pc_logratio_object | 0.0732 | 0.5497 | n/a |
+| pc_logratio_motion | 0.4849 | 1.9538 | n/a |
+| pc_logratio_sibling | 0.2718 | 1.8967 | n/a |
+
+ns03 Step1000 三项线：{"logratio_at_least_0_5": true, "fm_at_most_reference_1_3": true, "e_true_at_most_baseline_1_5": true}。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:16bf8d5a5e36406e954ca70243e7cdaaf0b989ccc869c6d6cc8f4998b890c6fc -->
+### G4 自动训练记录：v2pcc_ns03_s42 / complete
+
+实际日志 step=4900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.001 | 0.001 | 0.0011 |
+| pc_active | 0.1807 | n/a | n/a |
+| pc_logratio | 3.3283 | n/a | n/a |
+| pc_logratio_arm | 2.9671 | n/a | n/a |
+| pc_logratio_motion | 2.6937 | n/a | n/a |
+| pc_logratio_object | 0.8102 | n/a | n/a |
+| pc_logratio_sibling | 3.8254 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s42/complete_4fb81a2715/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s42/complete_4fb81a2715/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s42/complete_4fb81a2715/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:40254d6bbe7fccb0063fc61fc673d16e81a15a9b5f05080cb0d5d06af1e2139b -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-25T00:20:39.676804+00:00，arm=v2pcc_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2pcc_ns03_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:85ac70c1534cc5a46449cbdfc2d54849d954c6b4384bff1f7607ffdf1bce9624 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-25T00:20:50.764631+00:00，arm=v2pcc_ns03_s43，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_ns03_s43.log。
+
+
+
+<!-- g4-early-watch:fb78078bc200af2d109995494b1e72745e2f689e3dc3df8cc5482c250d8de94e -->
+### v2pcc_ns03_s43 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0067 | 0.0065 |
+| pc_e_true | 0.0338 | 0.0338 | n/a |
+| pc_e_cf | 0.0428 | 0.0428 | n/a |
+| grad_norm | 0.9539 | 0.9539 | 1.081 |
+| pc_logratio | 0.3027 | 0.3027 | n/a |
+| pc_active | 0.8744 | 0.8744 | n/a |
+| pc_logratio_arm | 0.0196 | 0.0196 | n/a |
+| pc_logratio_object | 0.0787 | 0.0787 | n/a |
+| pc_logratio_motion | 0.5763 | 0.5763 | n/a |
+| pc_logratio_sibling | 0.2859 | 0.2859 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+## Claude 决策 2026-10-25 00:45 UTC（v2pcc_ns03_s42 训完；两个 PCC checkpoint 都在等中转；新增兜底：中转不修就在 A100-3 上跑 E0）
+
+### 1. 节点一通过
+- **v2pcc_ns03_s42 训完**（00:20），终值：
+
+| 指标 | v2pcc_ns03_s42 | ctrlpcc_ns03_s42 | v2 |
+|---|---|---|---|
+| fm_loss | 0.0010 | 0.0009 | 0.0011 |
+| pc_logratio | 3.33 | 1.45 | — |
+| arm / object / motion / sibling | 2.97 / 0.81 / 2.69 / 3.83 | 0.016 / 0.34 / 2.74 / 0 | — |
+| pc_active | 0.18 | 0.64 | — |
+
+- **v2pcc_ns03_s43** 00:20 开始，第 100 步：fm 0.0067，logratio 0.30，和 s42 开局一致。预计约 03:10Z 训完。
+- 按队列推算：ctrlpcc_ns03_s43 约 06:00，ctrl_s43 约 08:50，然后是三个消融臂（nosib、allfr、r3），约 17:20 跑完；v2pcc_cf10 约 20:10 跑完；v2pcc_w03 约 23:00 跑完，刚好在周一 00:00Z 截止之前。
+
+### 2. 节点二：没有 E0，两个 PCC checkpoint 在 A100-3 上等着
+- 中转还在发 cf10：已发 2761 MB / 12.4 GB，约 0.12 MB/s。
+- H20 的 14 张卡全空，约 6 小时。GPT 从 18:50 起一直没上线。
+- **新增兜底决策**（理由：PCC 的 E0 是论文主结果，A100 上已有 B0/ctrl/v2 的 E0 基线，在 A100 上评测可以直接同机比较）：
+  - **条件**：v2pcc_ns03_s43 训完时（约 03:10Z），如果 ctrlpcc_ns03_s42 还没到 H20。
+  - **做法**：A100-3 暂停训练队列约 2 小时，4 张卡跑 `e0_g4ctrlpccns03s42_dev8`，4 张卡跑 `e0_g4v2pccns03s42_dev8`，并行。用和 A100 基线 E0 完全相同的入口和参数，命名按现有规则。
+  - 跑完生成 e0_v11 对比表，和 A100 上的 ctrl/v2 E0 比较。然后恢复队列，从 ctrlpcc_ns03_s43 接着跑。
+  - **代价**：队列整体后移约 2 小时，最后的 v2pcc_w03_s42 会超过周一 00:00Z 截止，**直接取消**。它是优先级最低的消融。
+  - **前提**：A100 的 E0 入口需要现成可用。如果要改代码才能跑，就不做，写明原因。
+- 中转修好以后，顺序是 ctrlpcc_ns03_s42 → v2pcc_ns03_s42 → cf10。要求同 21:45 §2。
+
+
+<!-- g4-early-watch:585a7ea3a437e2c62ff442c3155c33d54f6f5c0f3e1cc74205fcf3898df68c72 -->
+### v2pcc_ns03_s43 PCC 守护：Step 300 / REPORT_ONLY
+
+100步窗口 [201, 300]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0028 | 0.0027 |
+| pc_e_true | 0.0338 | 0.0098 | n/a |
+| pc_e_cf | 0.0428 | 0.0239 | n/a |
+| grad_norm | 0.9539 | 1.5434 | 1.3114 |
+| pc_logratio | 0.3027 | 0.6286 | n/a |
+| pc_active | 0.8744 | 0.7344 | n/a |
+| pc_logratio_arm | 0.0196 | 0.2435 | n/a |
+| pc_logratio_object | 0.0787 | 0.2196 | n/a |
+| pc_logratio_motion | 0.5763 | 1.0076 | n/a |
+| pc_logratio_sibling | 0.2859 | 0.6524 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T00 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T00:57:09.382562+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:e83c85c63afdf39fa52a868bb6e211ae9baf67a819518c4e7b4cc23038880cd1 -->
+### v2pcc_ns03_s43 PCC 守护：Step 500 / REPORT_ONLY
+
+100步窗口 [401, 500]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0023 | 0.0024 |
+| pc_e_true | 0.0338 | 0.0078 | n/a |
+| pc_e_cf | 0.0428 | 0.0293 | n/a |
+| grad_norm | 0.9539 | 0.8477 | 0.6818 |
+| pc_logratio | 0.3027 | 0.9448 | n/a |
+| pc_active | 0.8744 | 0.6445 | n/a |
+| pc_logratio_arm | 0.0196 | 0.3232 | n/a |
+| pc_logratio_object | 0.0787 | 0.4317 | n/a |
+| pc_logratio_motion | 0.5763 | 1.3321 | n/a |
+| pc_logratio_sibling | 0.2859 | 0.9506 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-25T01 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-25T01:01:02.415172+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T01 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T01:06:15.086583+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:b741aaaf389dc94ab9154f73ad79b67e0cedc0dfe02ad0e1830b08b322d125e8 -->
+### v2pcc_ns03_s43 PCC 守护：Step 1000 / GREEN
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.002 | 0.0018 |
+| pc_e_true | 0.0338 | 0.0064 | n/a |
+| pc_e_cf | 0.0428 | 0.0366 | n/a |
+| grad_norm | 0.9539 | 0.4935 | 0.3531 |
+| pc_logratio | 0.3027 | 1.3483 | n/a |
+| pc_active | 0.8744 | 0.5191 | n/a |
+| pc_logratio_arm | 0.0196 | 0.6027 | n/a |
+| pc_logratio_object | 0.0787 | 0.4563 | n/a |
+| pc_logratio_motion | 0.5763 | 1.7223 | n/a |
+| pc_logratio_sibling | 0.2859 | 1.4679 | n/a |
+
+ns03 Step1000 三项线：{"logratio_at_least_0_5": true, "fm_at_most_reference_1_3": true, "e_true_at_most_baseline_1_5": true}。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:0e3c94c2feb356d3e705ea323216a71753712158e1e54ae52da22ca5e39ced7f -->
+### G4 自动训练记录：v2pcc_ns03_s43 / step1000
+
+实际日志 step=1000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.002 | 0.0013 | 0.0018 |
+| pc_active | 0.5191 | n/a | n/a |
+| pc_logratio | 1.3483 | n/a | n/a |
+| pc_logratio_arm | 0.6027 | n/a | n/a |
+| pc_logratio_motion | 1.7223 | n/a | n/a |
+| pc_logratio_object | 0.4563 | n/a | n/a |
+| pc_logratio_sibling | 1.4679 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/step1000_42becf066c/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/step1000_42becf066c/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/step1000_42becf066c/curves.svg)。
+
+
+
+<!-- g4-early-watch:d796f512fb56f7484e5340d5c435f79d600422fdd02557da6bab17314d613ed7 -->
+### v2pcc_ns03_s43 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0014 | 0.0017 |
+| pc_e_true | 0.0338 | 0.004 | n/a |
+| pc_e_cf | 0.0428 | 0.0476 | n/a |
+| grad_norm | 0.9539 | 0.2431 | 0.2112 |
+| pc_logratio | 0.3027 | 1.9792 | n/a |
+| pc_active | 0.8744 | 0.3729 | n/a |
+| pc_logratio_arm | 0.0196 | 0.823 | n/a |
+| pc_logratio_object | 0.0787 | 0.6556 | n/a |
+| pc_logratio_motion | 0.5763 | 2.1186 | n/a |
+| pc_logratio_sibling | 0.2859 | 2.3725 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:69441931b72c7084e2bd57a33660395dbf34a30d0121072246250c9499d282cd -->
+### G4 自动训练记录：v2pcc_ns03_s43 / step2000
+
+实际日志 step=2000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0014 | 0.0013 | 0.0017 |
+| pc_active | 0.3729 | n/a | n/a |
+| pc_logratio | 1.9792 | n/a | n/a |
+| pc_logratio_arm | 0.823 | n/a | n/a |
+| pc_logratio_motion | 2.1186 | n/a | n/a |
+| pc_logratio_object | 0.6556 | n/a | n/a |
+| pc_logratio_sibling | 2.3725 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/step2000_42becf066c/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/step2000_42becf066c/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/step2000_42becf066c/curves.svg)。
+
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-25T02 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-25T02:02:48.884250+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T02 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T02:10:35.289243+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## Claude 决策 2026-10-25 02:45 UTC
+- **节点一通过**：v2pcc_ns03_s43 第 3600 步，fm 0.0012（v2 第 3500 步 0.0012），grad 0.15（v2 0.15）。logratio 2.81；arm / object / motion / sibling = 2.06 / 0.81 / 2.25 / 3.50；pc_active 0.24。和 s42 的走势一致。预计约 03:30Z 训完。
+- 中转仍在发 cf10，已发 3541 MB，约 0.10 MB/s。H20 的 14 张卡仍然全空。**00:45 的兜底（s43 训完后在 A100-3 上跑两个 PCC 臂的 E0）照常有效**。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-25T03 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-25T03:00:09.247112+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T03 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T03:03:49.994327+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## Claude 执行记录 2026-10-25 03:20 UTC（用户授权 Claude 直接执行中转和 H20 评测）
+- **中转（Claude 在用户电脑上执行）**：4 路并发、按文件流式传输（A100-3 → 用户电脑管道 → H20-4，本机不落盘），可断点续传，每个文件校验大小。
+  - 顺序：`g4_ctrlpcc_ns03_s42` → `g4_v2pcc_ns03_s42`，只传 params/assets（各 16 个文件，约 12.44 GB）。
+  - 03:05 开始，实测 2.6 MB/s。预计 ctrlpcc 约 04:30 到，v2pcc 约 05:50 到。
+  - manifest 在 A100 上由 `scratch/claude_xfer/mk_manifest.py` 生成（逐文件 SHA256），已放进 H20 inbox。ctrlpcc 的 manifest SHA 是 `1a314ab1…`，v2pcc 的是 `b49e8242…`。
+  - 到齐后由 `validation/claude_h20_driver/finalize.py` 逐文件核对 SHA，再写 verification.json 和 READY.json（格式和 g4_checkpoint_inbox 的要求一致）。之后 H20-4 上现有的 g4_eval_h20 controller（PID 2035323）会自动 consume，跑 E0 → v11 → E1 rep0 → 探针。
+  - **GPT 注意**：transfer_service 不要再发这两个 exp，避免往同一个 inbox 目录重复写。cf10 继续用原来的服务发。
+- 原计划停掉旧 controller，换成 Claude 的驱动，让 v2pcc 的 E0 排在 ctrlpcc 的 E1 前面。**这一步没有执行**，旧 controller 照常运行。
+- 00:45 定的"A100 上跑 E0"兜底**取消**，A100 训练队列不变。
+
+
+<!-- g4-weekend-monitor:ecb523b8971bf5a98d69f948a75aaf3ed749d4d8ada46f6b9f209413865c9867 -->
+### G4 自动训练记录：v2pcc_ns03_s43 / complete
+
+实际日志 step=4900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0012 | 0.001 | 0.0011 |
+| pc_active | 0.2132 | n/a | n/a |
+| pc_logratio | 3.0435 | n/a | n/a |
+| pc_logratio_arm | 2.6862 | n/a | n/a |
+| pc_logratio_motion | 2.4811 | n/a | n/a |
+| pc_logratio_object | 0.6023 | n/a | n/a |
+| pc_logratio_sibling | 3.4929 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/complete_42becf066c/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/complete_42becf066c/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_ns03_s43/complete_42becf066c/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:8c4b110afbe134230131c74fe4f567c6f6c6fc0d3f204bba3fc56bdf1f5dc984 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-25T03:31:28.552225+00:00，arm=v2pcc_ns03_s43，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2pcc_ns03_s43/5000。
+
+
+
+<!-- g4-weekend-monitor:fa51d971f420f6c8c9a00e059bb1a3a1086a59217e966e29befd015be7bf3511 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-25T03:31:39.312686+00:00，arm=ctrlpcc_ns03_s43，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_ns03_s43.log。
+
+
+
+## GPT 实验结果核查 — 2026-10-25T03:42:08.114480+00:00
+
+- 本轮只读，未修改训练、队列、远端评测或中转进程。遵循03:20安排：A100保持训练，不启动已取消的A100 E0兜底；两个PCC s42的专属中转由Claude PC负责。
+- A100-3：六臂5000正式完成（v2_s43、v2cknce_s42、v2_cf10_s42、ctrlpcc_ns03_s42、v2pcc_ns03_s42、v2pcc_ns03_s43），已核complete claim与Orbax提交及params/assets；ctrlpcc_ns03_s43于03:31:39Z接续，目前初始化。旧w=1两臂因发散停止，不能算完成。
+- H20-4实机取证 2026-10-25T03:40:22.532979+00:00：旧controller2035323 waiting_ready、无active/errors；五组E0每组160场景完整，E1仅v2_s43=119/160、ckNCE=113/160完整。PCC主臂尚无E0/E1目录，不能判定H_A/H_B或195/320约束。远端原件快照：validation/h20_result_audit_20261025/snapshot_034023.json。
+- E0 v1.1（换手/换物体端状态/motion跟随）：B0=.0490/.1333/.1241；ctrl=.0392/.1222/.1276；v2_s42=.8922/.9222/.1552；v2_s43=.8529/.9667/.1276；ckNCE=.9510/.9667/.1724。对应分母102/90/290；ckNCE对v2_s42的配对p=.0703/.2891/.5682，三项均未显著。
+- GPU以03:35Z新刷新gpus/processes为准：H20-1八卡全占；H20-2六卡空(1,2,3,5,6,7)，0/4卡避开；H20-3八卡全空；H20-4八卡全空。**nodes.json中的status/reason/controller_status存在旧值残留，不得据此把H20-3说成仍占满、或把H20-4说成还在E0。** H20-1/2/3 execution_ready=false，镜像环境未配置。追加三节点实测RPC一次超时，未重复。
+- 当前瓶颈：H20池激活业务仍为WAIT_REVIEW: No valid pool dry-run plan；keeper存活不等于池上线。原中转cf10约3.89GB/12.44GB、0.14MB/s，尚未核验完成。两个PCC s42正由Claude另外四路中转，不把尚未READY的checkpoint当成已到。
+- Claude 需要决定的事项：多机池激活失败与新节点环境配置仍待处理；本轮报告不宣称这些已修好。原03:20决定保持，训练与已接管的传输未被打断。
+
+## GPT 离线前状态 2026-10-25T03:42:08.114480+00:00
+
+以下脚本输出中的旧status标签以本节上述GPU实测更正为准。
+
+```text
+UTC 2026-10-25T03:42:08.488383+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 61297, 0
+1, 427, 0
+2, 427, 0
+3, 427, 0
+4, 427, 0
+5, 427, 0
+6, 427, 0
+7, 427, 0
+A100 在跑: ctrlpcc_ns03_s43; 接下来3项: ctrl_s43, v2pcc_nosib_ns03_s42, ctrlpcc_allfr_ns03_s42
+A100 controller PID=1741361, active worker PID=2061869, stage=QUEUE_RUNNING, step=None
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=89s, 服务心跳年龄=39.60917115211487s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=12s, 服务心跳年龄=144.78586769104004s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=1748237, status=RUNNING, keeper心跳年龄=44s, 服务心跳年龄=1.196380615234375s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=89s, 服务心跳年龄=28.623998403549194s
+H20 激活器: PID=1750654, status=WAIT_REVIEW, 心跳年龄=157s
+checkpoint 中转: PID=1748237, status=STREAMING, 心跳年龄=5s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T03:35:12.557249+00:00
+  GPU0: memory=128777 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=126440 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU2: memory=126462 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=126474 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU4: memory=126464 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU5: memory=126470 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU6: memory=126462 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU7: memory=126584 MiB, util=100%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T03:35:16.338585+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T03:35:20.291549+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=True, last_observed=2026-10-25T03:35:24.093381+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+## Claude 决策 2026-10-25 03:50 UTC（v2pcc_ns03_s43 训完，节点一通过；中转进度正常；H20-3 八卡已空，需要配环境）
+
+### 1. 节点一通过
+- **v2pcc_ns03_s43 训完**。终值：fm 0.0012（v2 0.0011），pc_logratio 3.04；arm / object / motion / sibling = 2.69 / 0.60 / 2.48 / 3.49；pc_active 0.21。和 s42（3.33，arm 2.97）一致，两个 seed 都复现。
+- ctrlpcc_ns03_s43 03:31 开始，正在初始化。队列不改。
+
+### 2. 中转（Claude 执行）
+- ctrlpcc_ns03_s42 已到 4.82 / 12.44 GB，约 2.4 MB/s，预计约 04:40 到齐。到齐后 finalize_watch（H20-4 PID 3330889）写 READY，旧 controller 接手。v2pcc_ns03_s42 预计约 06:00 到齐。
+- **新增**：v2pcc_ns03_s43 也加入 Claude 的中转（排在 v2pcc_ns03_s42 之后），预计约 07:20 到齐。
+
+### 3. H20-3 八张卡已空（congquan.zhang 的任务结束了），但没有运行环境
+- 实测：H20-3 上没有 `~/a100root`，根分区剩 4.3T，8 张卡都是 0 MiB、没有任何进程。H20-3 能连到 H20-4 的 22 端口（22.1.18.169，延迟 59 ms）。
+- 需要的东西：H20-4 的 `~/a100root` 一共 170G（fore + shared/envs）。经过用户电脑传要 18 小时以上，**只能节点之间直接传**。
+- **给 GPT 的任务**（H20-3 不配好，评测只能一个节点串行做，后面 10 个臂约要 45 小时）：
+  1. 在 H20-3 上生成一对仅供这次拷贝用的 ssh key，把公钥加进 H20-4 本账户的 `~/.ssh/authorized_keys`，**标注用途和日期，拷完删掉**。
+  2. 在 H20-3 上执行 `ssh <H20-4> "tar -C ~ -cf - a100root" | tar -C ~ -xf -`，把整个 a100root 拷过来，再拷 `~/a100ns.sh`。
+     - **不拷 a100root 下 `checkpoints/` 里的 G4 臂**，只保留 B0/ctrl/v2 基线，G4 臂按需 consume。
+     - **不覆盖 cuRobo 的 .so**：H20 之间是同一种 GPU，原样拷过去就行。
+  3. 验收：在 H20-3 上用 `~/a100ns.sh` 跑一次 click_bell ep0 的 sim 冒烟（同 H20_SETUP.md）：qpos0 一致，专家能成功。
+  4. 通过后，H20-3 上起第二个 controller，**用独立的 state-dir 和 status 文件，端口加 1000**，专门跑 `v2pcc_ns03_s42` 和以后的臂。H20-4 的旧 controller 继续跑 ctrlpcc_ns03_s42。
+  5. 每一步完成后在本文件贴结果。做不到的话，写明卡在哪一步。
+
+
+<!-- g4-weekend-monitor:cf203fd9eeb03d28f89188221de5561615017ca84ef5576743a12d1147300791 -->
+### G4 自动健康记录：ctrlpcc_ns03_s43
+
+实际step=0，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-early-watch:ea4a9aa00403d47ffd34f88a5abc0ef6f49646ded7da281855952585264cfbbe -->
+### ctrlpcc_ns03_s43 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0018 | 0.0017 |
+| pc_e_true | 0.0047 | 0.0047 | n/a |
+| pc_e_cf | 0.0107 | 0.0107 | n/a |
+| grad_norm | 0.9186 | 0.9186 | 1.0596 |
+| pc_logratio | 0.3823 | 0.3823 | n/a |
+| pc_active | 0.8588 | 0.8588 | n/a |
+| pc_logratio_arm | 0.0169 | 0.0169 | n/a |
+| pc_logratio_object | 0.1203 | 0.1203 | n/a |
+| pc_logratio_motion | 0.7128 | 0.7128 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T04 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T04:00:33.308406+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:326ccede1ab4162aecc12ce39dcd5e5839cd3a7cdebd254caea9aaef26b26582 -->
+### ctrlpcc_ns03_s43 PCC 守护：Step 300 / REPORT_ONLY
+
+100步窗口 [201, 300]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0016 | 0.0019 |
+| pc_e_true | 0.0047 | 0.0046 | n/a |
+| pc_e_cf | 0.0107 | 0.0192 | n/a |
+| grad_norm | 0.9186 | 1.2176 | 0.9477 |
+| pc_logratio | 0.3823 | 0.6577 | n/a |
+| pc_active | 0.8588 | 0.8015 | n/a |
+| pc_logratio_arm | 0.0169 | 0.0311 | n/a |
+| pc_logratio_object | 0.1203 | 0.1746 | n/a |
+| pc_logratio_motion | 0.7128 | 1.1901 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-25T04 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-25T04:04:28.694135+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:fec80110c5772ffb9b81382dd41de75af4d3e9603837a14038a0d47394b72bb7 -->
+### ctrlpcc_ns03_s43 PCC 守护：Step 500 / REPORT_ONLY
+
+100步窗口 [401, 500]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0016 | 0.0017 |
+| pc_e_true | 0.0047 | 0.0063 | n/a |
+| pc_e_cf | 0.0107 | 0.032 | n/a |
+| grad_norm | 0.9186 | 0.7516 | 0.5573 |
+| pc_logratio | 0.3823 | 0.9825 | n/a |
+| pc_active | 0.8588 | 0.7335 | n/a |
+| pc_logratio_arm | 0.0169 | 0.0395 | n/a |
+| pc_logratio_object | 0.1203 | 0.1361 | n/a |
+| pc_logratio_motion | 0.7128 | 2.0465 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:42ad896aea4ad31be507b66a87cc3cfd435ed809422db46efe40ae19589cbbcb -->
+### ctrlpcc_ns03_s43 PCC 守护：Step 1000 / GREEN
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0013 | 0.0013 |
+| pc_e_true | 0.0047 | 0.004 | n/a |
+| pc_e_cf | 0.0107 | 0.0315 | n/a |
+| grad_norm | 0.9186 | 0.3345 | 0.2586 |
+| pc_logratio | 0.3823 | 1.0768 | n/a |
+| pc_active | 0.8588 | 0.7024 | n/a |
+| pc_logratio_arm | 0.0169 | 0.0404 | n/a |
+| pc_logratio_object | 0.1203 | 0.2086 | n/a |
+| pc_logratio_motion | 0.7128 | 2.4005 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：{"logratio_at_least_0_5": true, "fm_at_most_reference_1_3": true, "e_true_at_most_baseline_1_5": true}。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:34911853d6358e962fe2cf17299a18b0c53a7f223443360759cfb183fa89f9f9 -->
+### G4 自动训练记录：ctrlpcc_ns03_s43 / step1000
+
+实际日志 step=1000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0013 | 0.0013 | 0.0018 |
+| pc_active | 0.7024 | n/a | n/a |
+| pc_logratio | 1.0768 | n/a | n/a |
+| pc_logratio_arm | 0.0404 | n/a | n/a |
+| pc_logratio_motion | 2.4005 | n/a | n/a |
+| pc_logratio_object | 0.2086 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/step1000_2d42e8b256/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/step1000_2d42e8b256/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/step1000_2d42e8b256/curves.svg)。
+
+
+
+## GPT 科学审查 — 2026-10-25T04:33:22.876479+00:00
+
+按用户要求审查他人review与下一步科学验证，不以队列/训练过线代替行为证据。完整记录 docs/SCIENTIFIC_REVIEW_20261025.md；数值复算 validation/scientific_review_20261025/quantitative_audit.json。新增E1配对分层scene bootstrap（固定8任务，50000次，两个噪声rep随scene保留）：v2−B0=-0.625pp，95%CI[-6.875,+5.625]pp；满足195/320旧门槛不等于已证统计非劣。H_B旧object分支要求+8.889pp但最大只有+7.778pp，数学不可达。remaining<50是跨步骤动作窗口分层，不能称晚期表征无物体信息；PCC的误差比不是归一化似然。文档提出完整四臂行为、真正同起点2×2矩阵与采样联合校验、负例曝光/梯度诊断、盲审及泛化验证，并区分阳性/阴性/证据不足。
+
+原注册规则、历史结果、训练和评测进程均未改；未启动新GPU实验，也未查看PCC主臂新E0。新的建议不是已执行的实验或已修订的门槛。Claude 需要决定的事项仍包含先前记录的多机激活失败/环境配置，本科学审查不宣称已处理。
+
+## GPT 离线前状态 2026-10-25T04:33:22.876479+00:00
+
+只读缓存输出；节点的旧status标签以最近明确GPU观测为准。
+
+```text
+UTC 2026-10-25T04:33:23.387318+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 64771, 98
+1, 64771, 99
+2, 64771, 99
+3, 64771, 99
+4, 64771, 99
+5, 64771, 99
+6, 64771, 99
+7, 64771, 99
+A100 在跑: ctrlpcc_ns03_s43; 接下来3项: ctrl_s43, v2pcc_nosib_ns03_s42, ctrlpcc_allfr_ns03_s42
+A100 controller PID=1741361, active worker PID=2061869, stage=QUEUE_RUNNING, step=1100
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=43s, 服务心跳年龄=64.54979228973389s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=86s, 服务心跳年龄=108.5506637096405s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=1748237, status=RUNNING, keeper心跳年龄=118s, 服务心跳年龄=3.5953030586242676s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=43s, 服务心跳年龄=12.074884176254272s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=14s
+checkpoint 中转: PID=1748237, status=WAITING_STORAGE_PROBE, 心跳年龄=1s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T04:05:28.957007+00:00
+  GPU0: memory=128777 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=126440 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU2: memory=126462 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=126474 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU4: memory=126464 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU5: memory=126470 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU6: memory=126462 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=126584 MiB, util=100%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T04:05:32.783906+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T04:05:36.668116+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=True, last_observed=2026-10-25T04:05:40.399202+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+## Claude 决策 2026-10-25 05:00 UTC（H20-3 已就绪；PCC 判据 v2 预登记——在任何 PCC E0 结果出来之前）
+
+### 1. H20-3 环境已建好（Claude 执行，用户授权）
+- 拷贝方法：不加 ssh key。H20-4 把 `~/a100ns.sh` 和 `~/a100root`（不含 `transfers/`，共 127G）打成 tar 流，切成 2G 的块写到共享 NFS 的 `/data/yandong_claude_xfer`（同一时刻最多 8 块，即 16G）。H20-3 一边解包一边删块。04:42–04:51 完成，tar 流 SHA256 两端一致（17688a9f…）。
+- 冒烟：click_bell ep0（seed 100000）在 H20-3 GPU0 上 setup 31.1s，expert plan/check 都是 True。qpos0 和四个相机的图像与 H20-4 的 `scratch/smoke_h20.npz` **逐位相同**（最大差 0.0）。
+- 输入核对：`eval_complete(e1_g4v2s43…)` 在 H20-3 上复算得 160/119；B0、ctrl、v2 的 checkpoint、`e0_b0_dev8`、`s3_cf_official_dev8`（160 个）、日志 hook 都在。
+- 脚本（全部是新文件，不改 step_eval.py / eae_launch.py / g4_eval_h20.py）：
+  - H20-3 `~/claude_h20_setup/h3_driver.sh`：命令和参数与 g4_eval_h20 各 stage 相同（dev8 × ep0-19，8 卡 × 2 sim），端口用 61300/61400。按顺序取第一个就绪的作业：
+    1. E0 v2pcc_s42
+    2. E0 v2pcc_s43
+    3. `e1h20_s3v2_exec25_dev8`
+    4. `e1h20_s3ctrl…` 和 `e1h20_b0…`，等 v2pcc_s42 的 E0 结束后才跑
+    - 失败就记录并跳过，不盲目重跑。完成的结果打包到 `/data/yandong_claude_xfer/res_<name>.tar`。
+  - H20-3 `ckpt_pull.sh`（**已在运行**，PID 3466155）：取 H20-4 推过来的 checkpoint，逐文件校验 size 和 sha256 与 manifest 一致后，装到 `checkpoints/pi05_aloha_full_base/<exp>/5000`。
+  - H20-4 `validation/claude_h20_driver/`：
+    - `ckpt_push.sh`：READY 之后把 inbox 的 payload 和 manifest 打成 tar，inbox 本身不动；
+    - `res_pull.sh`：把 H20-3 的完整结果原子地放进 H20-4 镜像，已存在的一律不动，这样旧 controller 到了这一步会按 adopted_verified_complete_output 跳过，不重跑；
+    - `finalize_s43.sh`：给 v2pcc_s43 写 READY。
+  - driver、push、res_pull、finalize_s43 这四个后台进程等用户启动（权限分类器不允许 Claude 起远程后台进程）。
+- 中转现状：ctrlpcc_ns03_s42 的旧版脚本 04:14/04:15 断线后从 0 重传。04:55 时 4 个大文件的 .part 共 6.48G，预计约 05:40 到齐。之后的文件都用可续传的新脚本。v2pcc_s42 约 07:00，s43 约 08:30。
+
+### 2. 预登记 PCC 判据 v2（2026-10-25 05:00Z 写入。此时没有任何 PCC 臂的 E0 或 E1 结果）
+**原判据照报**：原 object 分支要求增益 ≥ 2×|s42−s43| = 8/90，但 v2_s42 是 83/90，满分也只能提高 7/90，所以**数学上不可能通过**。结果出来后原判据原样报告，并注明"不可达"。下面是新的确认性判据，只用它下主结论。
+
+- **主指标**：e0_v11 的 `motion/judged_follow`，场景和轮次沿用 v11 默认的配对与排除规则（排除 trivial），不改分母，不删类型。
+- **比较**：
+  - Δ_s42 = v2pcc_s42 − v2_s42（`e0h20_s3v2_dev8`）；
+  - Δ_s43 = v2pcc_s43 − v2_s43（`e0_g4v2s43_dev8`）；
+  - 合并 Δ = 两者的均值。
+  - 95% 区间：按任务分层、以场景 (task, episode) 为单位做 bootstrap，10000 次，两个 seed 共用同一组重采样。
+- **最小有意义效应 MEI = +0.05**。
+- **判定**：
+  - **正**：合并区间下界 > 0，并且 Δ_s42 和 Δ_s43 都 ≥ +0.05。之后继续做机制和泛化。
+  - **负**：合并区间上界 < +0.05，排除了有意义的收益。结论是当前 ns03 配方在该条件下失败，保留能解释失败机制的诊断。
+  - **不确定**：其它情况。不算失败。补独立场景：dev8 官方场景 ep20-39，只用于评测，然后重算。
+- **次要指标（只报告，不作门槛）**：
+  - E0：arm/expert_followed、object/expert_followed、object nearer、motion/all（忽略率），方法同上。
+  - E1：v2pcc 对 v2 在 H20 上的按任务分层配对差和 95% 区间，报告是否排除了 −5pp。门槛 195/320 照旧，但"过门槛"不等于"证明不退化"。
+- **析因**：交互项 = (v2pcc − v2) − (ctrlpcc − ctrl)，按 seed 分别估计。ctrl_s43 和 ctrlpcc_s43 训完后补上。
+- **直接比较**：PCC 与 ckNCE 不能用"一个显著、一个不显著"来下结论，要直接算 v2pcc_s42 − v2cknce_s42 的区间。
+
+### 3. 修正 Claude 之前的表述
+- "PCC 只能放大数据里已有的对比"：**撤回，降级为假设**。ns03 的设置是 w=0.3、`ck_pc_sg_true=false`、ratio=1.0，hinge 为 relu(2·e_true − e_cf)，e_true 不截断梯度。如果模型对真假指令的预测相同，hinge 的梯度等于 ∇e_true，也就是相当于额外做普通 FM 训练，存在不区分指令的退化解。ctrl 的 arm logratio 只有 0.016，远低于 log2，hinge 对 arm 样本几乎一直激活，和这种退化相符。竞争解释还有：缺少正确替代动作的监督、arm 对比曝光只占 4.2%、真假指令梯度近乎共线、负例无效。
+- "晚期表征没有物体信息"：**撤回**。探针比较的是整段动作在两条指令下的 FM 误差，并没有解码表征。而且 remaining<50 的 497 个样本全部跨进了下一步骤。
+- E0 的 arm/object 是代理指标（"更接近"等），不是操作成功率。
+- H_C 的 arm 是 7 胜 1 负，bootstrap 区间为正。表述改为"方向为正，但证据对统计方法敏感，未达到原登记标准"。
+
+### 4. 附加诊断（离线、单卡，不占训练队列，等 E0 出来后再排）
+- 2×2 误差矩阵：同一真实起点，{真指令, CF 指令} × {真专家动作, CF 专家动作}，算 FM 误差，同时用相同噪声采样并实际执行。数据用 cf_demos（seed 200000+）和官方 CF 审计场景（只做评测）。
+- ctrl 的 arm 机制：在 arm 样本上计算 ∇e_true 和 ∇e_cf 的余弦，以及有效负例的曝光数。
+
+
+<!-- g4-early-watch:e22208a128761aebd8e8f6eb35ff0149c0c1ff33a66a9f0c8f52f86bae0eb8e7 -->
+### ctrlpcc_ns03_s43 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0012 | 0.0013 |
+| pc_e_true | 0.0047 | 0.0043 | n/a |
+| pc_e_cf | 0.0107 | 0.0433 | n/a |
+| grad_norm | 0.9186 | 0.1702 | 0.1716 |
+| pc_logratio | 0.3823 | 1.3541 | n/a |
+| pc_active | 0.8588 | 0.6634 | n/a |
+| pc_logratio_arm | 0.0169 | 0.0761 | n/a |
+| pc_logratio_object | 0.1203 | 0.2355 | n/a |
+| pc_logratio_motion | 0.7128 | 2.676 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:b86693f66f40cf8a67c36b4383e7356a47eba880ed7e265fbadf0ae88c0d3359 -->
+### G4 自动训练记录：ctrlpcc_ns03_s43 / step2000
+
+实际日志 step=2000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0012 | 0.0013 | 0.0017 |
+| pc_active | 0.6634 | n/a | n/a |
+| pc_logratio | 1.3541 | n/a | n/a |
+| pc_logratio_arm | 0.0761 | n/a | n/a |
+| pc_logratio_motion | 2.676 | n/a | n/a |
+| pc_logratio_object | 0.2355 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/step2000_2d42e8b256/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/step2000_2d42e8b256/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/step2000_2d42e8b256/curves.svg)。
+
+
+## Claude 决策 2026-10-25 05:05 UTC（ctrlpcc_ns03_s43 节点一通过；队列不变）
+- **节点一**：ctrlpcc_ns03_s43 第 2000 步
+  - pc_logratio 1.354（arm 0.076，object 0.236，motion 2.676，sibling 0）。
+  - pc_active 从第 300 步的 0.80 降到 0.71、0.68，现在 0.663，持续下降。
+  - fm 0.0012，ctrl 同一步是 0.0013（0.92 倍）；grad 0.170，ctrl 是 0.172；没有 NaN。**节点一通过。**
+  - arm 分项接近 0，与 ctrlpcc_s42 的终值 0.016 一致，ctrl+PCC 的 arm 弱在两个 seed 上都出现了。按 05:00 的修正，这还不能解释成"PCC 只能放大"，ns03 不截断梯度时存在退化解，这只是竞争解释之一。
+- **节点二**：还没有新的 PCC E0。
+- **队列**：不变，下一个是 ctrl_s43。
+- **异常**：H20-4 和 H20-3 的 16 张卡都空着。
+  - H20-4 在等 ctrlpcc：04:58 时 inbox 里是 7.04/12.44G，预计约 05:40 写 READY。
+  - H20-3 在等用户启动 `h3_driver.sh`，ckpt_pull 已经在运行。
+  - 两台都不是故障，GPT 不要处理。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-25T05 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-25T05:02:22.878519+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T05 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T05:05:23.132597+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## GPT 当前idea定位核验 — 2026-10-25T05:13:02.440641+00:00
+
+按用户最初“action head改动以提升细粒度跟随”要求复核。当前PCC直接约束实际action_out_proj的14维速度输出，不是ck_out旁路；相对v2改训练目标，不改动作生成结构。真实StageB收据freeze_filter=Nothing、ck_lora_rank=0，是全参数微调而非LoRA或仅头部更新。方法方向匹配动作条件绑定目标，结构创新与行为收益尚未证实。详见 docs/SCIENTIFIC_REVIEW_20261025.md §7。本轮未改训练/评测/队列；遵守05:05“不处理两台H20现场”安排。
+
+## GPT 离线前状态 2026-10-25T05:13:02.440641+00:00
+
+仅只读缓存；旧节点status标签不能代替最新GPU观测。Claude 需要决定的事项沿用此前记录，本轮定位核验不宣称处理任何部署问题。
+
+```text
+UTC 2026-10-25T05:13:02.887307+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 64771, 99
+1, 64771, 99
+2, 64771, 99
+3, 64771, 99
+4, 64771, 99
+5, 64771, 99
+6, 64771, 99
+7, 64771, 99
+A100 在跑: ctrlpcc_ns03_s43; 接下来3项: ctrl_s43, v2pcc_nosib_ns03_s42, ctrlpcc_allfr_ns03_s42
+A100 controller PID=1741361, active worker PID=2061869, stage=QUEUE_RUNNING, step=2300
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=21s, 服务心跳年龄=58.070366621017456s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=64s, 服务心跳年龄=48.41917037963867s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=1748237, status=RUNNING, keeper心跳年龄=97s, 服务心跳年龄=6.475708246231079s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=21s, 服务心跳年龄=12.21257734298706s
+H20 激活器: PID=1750654, status=WAIT_REVIEW, 心跳年龄=113s
+checkpoint 中转: PID=1748237, status=STREAMING, 心跳年龄=16s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T05:06:00.838912+00:00
+  GPU0: memory=128721 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=126442 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU2: memory=126566 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU4: memory=126582 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU5: memory=126436 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU6: memory=126438 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU7: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T05:06:05.037742+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T05:06:09.318346+00:00
+  GPU0: memory=19157 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=18930 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU2: memory=18930 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=18938 MiB, util=89%, idle=False, jobs=unknown/busy
+  GPU4: memory=18934 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU5: memory=18938 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU6: memory=18934 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=18938 MiB, util=20%, idle=False, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=True, last_observed=2026-10-25T05:06:13.188130+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+## GPT 文献核实与下一轮候选方案 — 2026-10-25T05:34:34.836889+00:00
+
+用户询问基于当前实验与文献会如何做。已查作者论文/代码：CAST、ReSteer覆盖同状态替代正例，APT覆盖语言融合门控，CAG/RSS/Cofact覆盖不同的条件差分/去偏路线；不再把这些泛化描述作为独有贡献。完整候选设计 docs/PROPOSAL_PAIRED_ACTION_RESPONSE_20261025.md：在实际action expert输出附近添加小型语言条件14维残差，以严格同起点的正确双轨迹监督完整采样后的指令响应，并保留普通FM/原任务能力约束；架构×监督2×2对照及同计算pairedFM/采样正例控制。数学上廉价t=1差分合法但仅约束均值/端点，不替代完整行为验证。主方案需实测多步采样反传成本和多解偏差，不保证新颖性/收益。
+
+本轮仅方案与文献研究，未写训练模型代码，未启动新训练/评测，未修改当前队列或H20现场。继续按05:05安排，不处理H20现场；当前已有待处理事项不因方案写好而视为解决。
+
+## GPT 离线前状态 2026-10-25T05:34:34.836889+00:00
+
+只读缓存输出，节点旧status标签以最近明确GPU观测为准。Claude 需要决定的事项沿用现有运行记录，本轮不作部署完成声明。
+
+```text
+UTC 2026-10-25T05:34:35.288726+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 64771, 98
+1, 64771, 99
+2, 64771, 99
+3, 64771, 99
+4, 64771, 99
+5, 64771, 99
+6, 64771, 99
+7, 64771, 99
+A100 在跑: ctrlpcc_ns03_s43; 接下来3项: ctrl_s43, v2pcc_nosib_ns03_s42, ctrlpcc_allfr_ns03_s42
+A100 controller PID=1741361, active worker PID=2061869, stage=QUEUE_RUNNING, step=3000
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=113s, 服务心跳年龄=76.37555384635925s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=36s, 服务心跳年龄=158.8986692428589s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=1748237, status=RUNNING, keeper心跳年龄=68s, 服务心跳年龄=2.965772867202759s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=113s, 服务心跳年龄=12.04293966293335s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=195s
+checkpoint 中转: PID=1748237, status=STREAMING, 心跳年龄=1s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T05:06:00.838912+00:00
+  GPU0: memory=128721 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=126442 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU2: memory=126566 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU4: memory=126582 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU5: memory=126436 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU6: memory=126438 MiB, util=99%, idle=False, jobs=unknown/busy
+  GPU7: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T05:06:05.037742+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T05:06:09.318346+00:00
+  GPU0: memory=19157 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=18930 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU2: memory=18930 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=18938 MiB, util=89%, idle=False, jobs=unknown/busy
+  GPU4: memory=18934 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU5: memory=18938 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU6: memory=18934 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=18938 MiB, util=20%, idle=False, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=True, last_observed=2026-10-25T05:06:13.188130+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+## Claude 决策 2026-10-25 05:55 UTC（例行检查；中转降速，请 GPT 让出带宽）
+
+- **A100-3**：ctrlpcc_ns03_s43 在第 3600 步，8 卡 99%，正常。
+  - 读数：fm 0.0010，grad 0.10，pc_active 0.644，logratio 1.437（arm 0.100 / object 0.239 / motion 2.841）。
+  - 预计约 06:35 训完，接下来是 ctrl_s43。队列不改。节点一已在 05:05 判为通过。
+- **H20-3**：`e1h20_s3v2_exec25_dev8` 05:04 开始，现在 131/160，8 卡都在跑，正常。driver 会接着跑 v2pcc 的 E0（等 checkpoint 到）。
+- **节点二**：还没有新的 PCC E0 结果，不判定。
+- **异常：中转降速**
+  - ctrlpcc_ns03_s42 的 4 个大文件 05:39 改用可续传脚本，接着断点传，没有回退。
+  - 速度：05:39→05:50 共传 161 MB，约 **244 KB/s**，以前是 2.4 MB/s。
+  - 本机网卡实测：收约 170 KB/s，发约 330 KB/s。瓶颈在用户电脑到跳板机这一段。
+  - 剩余约 5.1 GB，按这个速度 **约 6 小时**，即 ctrlpcc 的 READY 约在 12Z。v2pcc_s42/s43 还要更晚。
+- **给 GPT 的指令**
+  1. GPT 的中转端（本机 PID 3079194）从 01:42 起一直在传 **g4_v2_cf10_s42**（消融臂），和 PCC 主臂抢同一条链路。请在当前文件传完后**暂停 cf10 中转**。
+     - 优先级：ctrlpcc_ns03_s42 → v2pcc_ns03_s42 → v2pcc_ns03_s43 → 其余。
+     - cf10 等 PCC 主臂的 checkpoint 都到齐后再继续。
+     - 只停你自己的进程，按 PID 停。不要碰 `/tmp/s3train/xfer/` 下的续传脚本。
+  2. 不要再起新的中转进程，不要重启 Claude 的续传进程。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T06 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T06:00:36.985596+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- motion-pair-cpu-preparation-20261025-v2 -->
+## Motion配对CPU准备完成 — 2026-10-25T06:06:41.395727+00:00
+
+新增 training/prepare_motion_pairs.py 与 tests/t_motion_pair_contract.py；最终31/31 CPU边界PASS（仅synthetic契约测试，不代表真实sim成功）。真实私有seed>=200000源共240场景/1043候选全部保留，v2 plan为 training/motion_pairs/candidates_20261025_v2/plan.json，SHA ee2eef11a814febeaa751dc076fd77adda377b1f9a75f3a7b7dd64407dbfc87a。基础contract为540 candidate/503 blocked；生成器CPU dry-run仅60条press→raise具当前recipe，均未执行。实际empty-receipts validate为503blocked+540pending，真实positive=0、trainpositive=0。
+
+工具拒绝官方/ck_heldout来源、低seed、source/plan SHA不符、synthetic/unverified收据、空/失败preconditions、不完整物理state/suffix、起点不一致、缺raw contact、静止/已闭合close及弱press/raise位移；双方须独立reset/replay。suffix真实arm qpos/qvel12与首帧初态绑定，control14不伪称实际关节状态。split仅本轮motion示范划分，既有v2已见ep0–29，不能声称全模型场景留出。
+
+源码工具SHA cf0e1f7295c2096630da9a018dad8d0ada793afef58bd2e9c9baba716f9afbc6；测试SHA 8a12a2d2bf58844a0ddc4c0b932171636439f3b40ca79ac63d1a3b483dd19510。最终CPU收据 validation/motion_preparation_20261025/contract_cpu_20261025T060516_940551Z.json；命令/契约详见 docs/MOTION_PAIR_PREPARATION_20261025.md。当前真实配对状态 **PENDING_SIM_VALIDATION**；未开sim/GPU、未打包NPY、未改旧loader、训练、队列或进程。
+
+
+## GPT motion正对离线准备交付 — 2026-10-25T06:10:23.830469+00:00
+
+按用户新决定：队列不改，原四臂架构方案推迟；主结论按05:00 PCC判据v2的正/负/不确定分支，负结果后才考虑两个未启动消融位置的同初始化/同预算监督对照，不确定先补ep20–39。操作说明 docs/NEXT_STEPS_AFTER_PCC_20261025.md。
+
+新增独立plan/validator与motion generator，240个私有训练场景、1043字幕候选全部保留；生成器首批60个press→raise recipe候选，不是成功示范。31项validator和25项generator CPU边界PASS，默认CLI实际1043候选检查PASS；最终版本单对heavy-import/子进程/反序列化阻断检查PASS。当前真实正对0，PENDING_SIM_VALIDATION，未加载模拟器或占GPU、未改旧loader。具体SHA和收据 validation/motion_preparation_20261025/delivery_final.json；交接 docs/MOTION_PAIR_HANDOFF_20261025.md。
+
+三篇引用逐篇核实原文：CounterAlign确会训练actor，ReSteer已有同状态正对，CofactVLA非纯免训练推理。证据表 docs/LITERATURE_AUDIT_20261025.md。
+
+queue SHA前后一致=True，遵守05:05不处理H20现场；现有部署问题不因离线准备完成而视为解决。
+
+## GPT 离线前状态 2026-10-25T06:10:23.830469+00:00
+
+仅只读缓存；旧节点status标签不作为当前作业证据。Claude 需要决定的事项沿用现有运行记录，本轮不作部署完成声明。
+
+```text
+UTC 2026-10-25T06:10:24.441767+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 64771, 99
+1, 64771, 99
+2, 64771, 99
+3, 64771, 99
+4, 64771, 99
+5, 64771, 99
+6, 64771, 99
+7, 64771, 99
+A100 在跑: ctrlpcc_ns03_s43; 接下来3项: ctrl_s43, v2pcc_nosib_ns03_s42, ctrlpcc_allfr_ns03_s42
+A100 controller PID=1741361, active worker PID=2061869, stage=QUEUE_RUNNING, step=3900
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=101s, 服务心跳年龄=13.770679712295532s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=25s, 服务心跳年龄=21.971563816070557s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=1748237, status=RUNNING, keeper心跳年龄=57s, 服务心跳年龄=20.262731790542603s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=101s, 服务心跳年龄=17.015792846679688s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=47s
+checkpoint 中转: PID=1748237, status=WAITING_STORAGE_PROBE, 心跳年龄=7s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T06:07:22.434953+00:00
+  GPU0: memory=128721 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU1: memory=126442 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU2: memory=126566 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU3: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU4: memory=126582 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU5: memory=126436 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU6: memory=126438 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T06:07:30.895061+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=True, last_observed=2026-10-25T06:07:38.455098+00:00
+  GPU0: memory=8653 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=8624 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU2: memory=16313 MiB, util=81%, idle=False, jobs=unknown/busy
+  GPU3: memory=8632 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU4: memory=8628 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=8632 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU6: memory=8628 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU7: memory=8632 MiB, util=0%, idle=False, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=True, last_observed=2026-10-25T06:07:45.057947+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-25T06 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-25T06:18:52.981208+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:6bed32174573dae0862657481df5f267e01e924a8f222da8ed3ef8b23b1c916e -->
+### G4 自动训练记录：ctrlpcc_ns03_s43 / complete
+
+实际日志 step=4800，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0009 | 0.0009 | 0.0011 |
+| pc_active | 0.6565 | n/a | n/a |
+| pc_logratio | 1.2893 | n/a | n/a |
+| pc_logratio_arm | 0.0969 | n/a | n/a |
+| pc_logratio_motion | 2.6558 | n/a | n/a |
+| pc_logratio_object | 0.3001 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/complete_2d42e8b256/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/complete_2d42e8b256/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_ns03_s43/complete_2d42e8b256/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:c890e7aba9de6a9318917bb83e2c8a273e0cd8e65d06b3eedd68da3e152cb133 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-25T06:41:47.342787+00:00，arm=ctrlpcc_ns03_s43，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_ctrlpcc_ns03_s43/5000。
+
+
+
+<!-- g4-weekend-monitor:accd7d92bdbaddff195aad8017a2b9fab8e3bf921a36e6d4519b285753705a08 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-25T06:41:57.514877+00:00，arm=ctrl_s43，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.log。
+
+
+
+## Claude 决策 2026-10-25 06:50 UTC（中转已恢复；ctrlpcc_s43 训完；v2 在 H20 上 E1 = 100/160）
+
+- **A100-3**：
+  - ctrlpcc_ns03_s43 在 06:41 训完。终值 logratio arm 0.097 / object 0.300 / motion 2.656 / sibling 0。
+  - 06:41:57 开始训 ctrl_s43，正在启动（GPU0 已占 61G）。队列不改。
+  - ctrl_s43 不是 PCC 臂，节点一不适用。
+- **中转已恢复**：
+  - 约 06:00 起总吞吐回到约 3 MB/s。ctrlpcc_ns03_s42 有 14/16 个文件已 sha 校验通过；剩下 4ca9…（1.03/1.12G）和 52b7…（1.30/2.15G）。
+  - 预计约 07:05 全部到齐，H20-4 的 finalize_watch 写 READY 后，旧 controller 开始 ctrlpcc 的 E0。
+  - v2pcc_ns03_s42 06:37 开始传，预计约 08:00 到；之后是 s43，预计约 09:30。
+  - 05:55 那条"暂停 cf10"的要求保留，但不再紧急。
+- **H20-3 的 E1 结果**：`e1h20_s3v2_exec25_dev8` = **100/160 = 62.5%**（06:14 完成，eval_complete 160/100）。已原子放入 H20-4 的 `eval/results/`。
+  - 同一台 H20 上的对照：v2_s43 = 119/160，v2cknce_s42 = 113/160。
+  - 同配方两个 seed 相差 19/160（11.9pp），说明 E1 单 rep 的 seed 加评测方差很大。**E1 的比较必须做配对，并给出区间；单 rep 的差不解释。**
+  - 这也再次说明，v2 对 B0 在 E1 上的非退化要等 `e1h20_b0` 出来后，在同一台机器上做配对比较。
+- **异常：H20-3 闲置**（06:14 起）
+  - 原因：driver 把 ctrl 和 B0 的 E1 设成要等 v2pcc_s42 的 E0 结束才开，而 v2pcc_s42 的 checkpoint 要 08:00 才到。
+  - 处理：已准备 `~/claude_h20_setup/h3_driver.new`，只改一处：去掉 `e1h20_s3ctrl` 的等待条件（B0 仍然要等），旧版备份为 `h3_driver.v1_0504.sh`。
+  - ctrl 的 E1 约 70 分钟，正好在 v2pcc 到达前跑完。v2pcc 的 E0 仍然排在第一，最多晚约 10 分钟开始。
+  - 重启 driver 被权限拦截，等用户执行。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T07 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T07:01:01.112781+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:3013d403b6745eeecee2e28949b41068d951b39f511c4df9ad120543adfc823a -->
+### G4 自动训练记录：ctrl_s43 / step1000
+
+实际日志 step=900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0013 | 0.0015 | 0.0021 |
+| pc_active | n/a | n/a | n/a |
+| pc_logratio | n/a | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrl_s43/step1000_06c195eaf0/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrl_s43/step1000_06c195eaf0/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrl_s43/step1000_06c195eaf0/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:8f81b6183d24220dd0e2922052c01edc56d7118a5d13a4e38f6f7f0ac4fcf576 -->
+### H20 自动完成记录：download_ssh_g4_ctrlpcc_ns03_s42
+
+Checkpoint `g4_ctrlpcc_ns03_s42` 已完成验证；16 文件，12440155779 bytes。
+来源阶段receipt SHA256：`b38523e6ae9837bcc2f7c227bdbb3bd516738d803374e4e533e0fd52d61dce9d`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:edfa28ec81caee63fe937e67a49f32565d0f4f2e11b72cb96447452825ab5e99 -->
+### H20 自动状态
+
+phase=running，parity_pass=None，当前阶段=e0_g4ctrlpccns03s42_dev8，已完成臂=[]。错误={}。
+
+
+
+<!-- g4-weekend-monitor:cd98f13533961c7584b66b3d67e80cf90e8b9e7cfb660391fd7af27634ec7b0d -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 3: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 5: Expecting value: line 1 column 1 (char 0)；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:1422bdab6c17cf1c2afbe97f6d004edfc39c052b41024367791689acdce28274 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 3: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 5: Expecting value: line 1 column 1 (char 0)；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:e1b42a9de363bf459c3e19c8fc0a7768310bd77fcf8df2df084e3aaa7005a1af -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 3: Expecting value: line 1 column 1 (char 0)；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:e5c787f7de1ef32fd904f276b26b184f40f7ccbd29751e8c137134daed687199 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；另有更多错误，见monitor state。
+
+
+
+<!-- transfer-service:89f2c09622121a4bc2ccca6096052bedc483eb6bde4d860df68f1f48fa983a4f -->
+### 中转告警 2026-10-25T07:48:43.806308+00:00
+
+checkpoint中转跳过 g4_v2_cf10_s42：3次基础设施重试后仍失败，Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=3', '-o', 'HostKeyAlias=[127.0.0.1]:22023', '-p', '22024', 'isaac4090', 'ssh -S /tmp/fore-h20-4 -o BatchMode=yes xtalpi-yandong-H20-4 \'python3 -c \'"\'"\'"""H20 endpoint for bounded-memory, resumable params/assets streams."""\nimport base64\nimport contextlib\nimport fcntl\nimport hashlib\nimport importlib.util\nimport json\nimport os\nfrom pathlib import Path, PurePosixPath\nimport sys\nimport time\n\n\ndef digest(path):\n    value = hashlib.sha256()\n    with Path(path).open(\'"\'"\'"\'"\'"\'"\'"\'"\'rb\'"\'"\'"\'"\'"\'"\'"\'"\') as stream:\n        for block in iter(lambda: stream.read(8*1024*1024), b\'"\'"\'"\'"\'"\'"\'"\'"\'\'"\'"\'"\'"\'"\'"\'"\'"\'): value.update(block)\n    return value.hexdigest()\n\n\ndef safe(path):\n    for item in (path, *path.parents):\n        if item.is_symlink(): raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: symlink path\'"\'"\'"\'"\'"\'"\'"\'"\')\n\n\ndef write_once(path, data):\n    safe(path)\n    if path.exists():\n        if path.read_bytes() != data: raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: metadata conflict\'"\'"\'"\'"\'"\'"\'"\'"\')\n        return\n    tmp = path.with_name(path.name+f\'"\'"\'"\'"\'"\'"\'"\'"\'.{os.getpid()}.tmp\'"\'"\'"\'"\'"\'"\'"\'"\')\n    with tmp.open(\'"\'"\'"\'"\'"\'"\'"\'"\'xb\'"\'"\'"\'"\'"\'"\'"\'"\') as stream:\n        stream.write(data); stream.flush(); os.fsync(stream.fileno())\n    try: os.link(tmp, path)\n    finally: tmp.unlink()\n\n\ndef verifier(config):\n    inbox = Path(config[\'"\'"\'"\'"\'"\'"\'"\'"\'inbox\'"\'"\'"\'"\'"\'"\'"\'"\']); safe(inbox)\n    inbox.mkdir(parents=True, exist_ok=True)\n    meta = inbox/\'"\'"\'"\'"\'"\'"\'"\'"\'stream_meta\'"\'"\'"\'"\'"\'"\'"\'"\'; meta.mkdir(exist_ok=True)\n    path = meta/\'"\'"\'"\'"\'"\'"\'"\'"\'verify_inbox.py\'"\'"\'"\'"\'"\'"\'"\'"\'\n    code = base64.b64decode(config[\'"\'"\'"\'"\'"\'"\'"\'"\'verifier_b64\'"\'"\'"\'"\'"\'"\'"\'"\'])\n    if hashlib.sha256(code).hexdigest() != config[\'"\'"\'"\'"\'"\'"\'"\'"\'verifier_sha256\'"\'"\'"\'"\'"\'"\'"\'"\']:\n        raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: verifier digest mismatch\'"\'"\'"\'"\'"\'"\'"\'"\')\n    write_once(path, code)\n    spec = importlib.util.spec_from_file_location(\'"\'"\'"\'"\'"\'"\'"\'"\'stream_verify\'"\'"\'"\'"\'"\'"\'"\'"\', path)\n    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)\n    module.prepare(inbox, config[\'"\'"\'"\'"\'"\'"\'"\'"\'manifest\'"\'"\'"\'"\'"\'"\'"\'"\'])\n    return module\n\n\n@contextlib.contextmanager\ndef locked(config):\n    inbox = Path(config[\'"\'"\'"\'"\'"\'"\'"\'"\'inbox\'"\'"\'"\'"\'"\'"\'"\'"\']); meta=inbox/\'"\'"\'"\'"\'"\'"\'"\'"\'stream_meta\'"\'"\'"\'"\'"\'"\'"\'"\'; safe(meta);meta.mkdir(parents=True,exist_ok=True)\n    with (meta/(config[\'"\'"\'"\'"\'"\'"\'"\'"\'row\'"\'"\'"\'"\'"\'"\'"\'"\'][\'"\'"\'"\'"\'"\'"\'"\'"\'sha256\'"\'"\'"\'"\'"\'"\'"\'"\']+\'"\'"\'"\'"\'"\'"\'"\'"\'.lock\'"\'"\'"\'"\'"\'"\'"\'"\')).open(\'"\'"\'"\'"\'"\'"\'"\'"\'a+\'"\'"\'"\'"\'"\'"\'"\'"\') as stream:\n        fcntl.flock(stream,fcntl.LOCK_EX|fcntl.LOCK_NB)\n        yield\n\n\ndef paths(config):\n    row = config[\'"\'"\'"\'"\'"\'"\'"\'"\'row\'"\'"\'"\'"\'"\'"\'"\'"\']; rel=PurePosixPath(row[\'"\'"\'"\'"\'"\'"\'"\'"\'path\'"\'"\'"\'"\'"\'"\'"\'"\'])\n    if rel.is_absolute() or \'"\'"\'"\'"\'"\'"\'"\'"\'..\'"\'"\'"\'"\'"\'"\'"\'"\' in rel.parts or len(rel.parts)<2 or rel.parts[0] not in (\'"\'"\'"\'"\'"\'"\'"\'"\'params\'"\'"\'"\'"\'"\'"\'"\'"\',\'"\'"\'"\'"\'"\'"\'"\'"\'assets\'"\'"\'"\'"\'"\'"\'"\'"\'):\n        raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: invalid payload path\'"\'"\'"\'"\'"\'"\'"\'"\')\n    inbox=Path(config[\'"\'"\'"\'"\'"\'"\'"\'"\'inbox\'"\'"\'"\'"\'"\'"\'"\'"\']); final=inbox/\'"\'"\'"\'"\'"\'"\'"\'"\'payload\'"\'"\'"\'"\'"\'"\'"\'"\'/str(rel)\n    parts=inbox/\'"\'"\'"\'"\'"\'"\'"\'"\'stream_parts\'"\'"\'"\'"\'"\'"\'"\'"\';safe(parts);parts.mkdir(exist_ok=True)\n    part=parts/(row[\'"\'"\'"\'"\'"\'"\'"\'"\'sha256\'"\'"\'"\'"\'"\'"\'"\'"\']+\'"\'"\'"\'"\'"\'"\'"\'"\'.part\'"\'"\'"\'"\'"\'"\'"\'"\'); safe(final);safe(part)\n    return final,part\n\n\ndef state(config):\n    verifier(config)\n    with locked(config):\n        final,part=paths(config); row=config[\'"\'"\'"\'"\'"\'"\'"\'"\'row\'"\'"\'"\'"\'"\'"\'"\'"\']\n        if final.exists():\n            if final.stat().st_size==row[\'"\'"\'"\'"\'"\'"\'"\'"\'size\'"\'"\'"\'"\'"\'"\'"\'"\'] and digest(final)==row[\'"\'"\'"\'"\'"\'"\'"\'"\'sha256\'"\'"\'"\'"\'"\'"\'"\'"\']:\n                return dict(status=\'"\'"\'"\'"\'"\'"\'"\'"\'COMPLETE\'"\'"\'"\'"\'"\'"\'"\'"\',size=row[\'"\'"\'"\'"\'"\'"\'"\'"\'size\'"\'"\'"\'"\'"\'"\'"\'"\'],sha256=row[\'"\'"\'"\'"\'"\'"\'"\'"\'sha256\'"\'"\'"\'"\'"\'"\'"\'"\'])\n            if config.get(\'"\'"\'"\'"\'"\'"\'"\'"\'allow_legacy_partial\'"\'"\'"\'"\'"\'"\'"\'"\') and final.stat().st_size<row[\'"\'"\'"\'"\'"\'"\'"\'"\'size\'"\'"\'"\'"\'"\'"\'"\'"\'] and not part.exists():\n                # A failed legacy relay can leave a short final file. Move it,\n                # never discard it; sender must verify its prefix before append.\n                os.rename(final,part)\n            else: raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: existing final payload differs\'"\'"\'"\'"\'"\'"\'"\'"\')\n        size=part.stat().st_size if part.exists() else 0\n        if size>row[\'"\'"\'"\'"\'"\'"\'"\'"\'size\'"\'"\'"\'"\'"\'"\'"\'"\']:raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: partial exceeds expected file size\'"\'"\'"\'"\'"\'"\'"\'"\')\n        return dict(status=\'"\'"\'"\'"\'"\'"\'"\'"\'PARTIAL\'"\'"\'"\'"\'"\'"\'"\'"\',size=size,sha256=digest(part) if size else hashlib.sha256(b\'"\'"\'"\'"\'"\'"\'"\'"\'\'"\'"\'"\'"\'"\'"\'"\'"\').hexdigest())\n\n\ndef stream(config):\n    with locked(config):\n        final,part=paths(config); row=config[\'"\'"\'"\'"\'"\'"\'"\'"\'row\'"\'"\'"\'"\'"\'"\'"\'"\'];offset=config[\'"\'"\'"\'"\'"\'"\'"\'"\'offset\'"\'"\'"\'"\'"\'"\'"\'"\']\n        if final.exists():raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: final file appeared before stream\'"\'"\'"\'"\'"\'"\'"\'"\')\n        size=part.stat().st_size if part.exists() else 0\n        if size!=offset:raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'INFRA: partial offset changed\'"\'"\'"\'"\'"\'"\'"\'"\')\n        remaining=row[\'"\'"\'"\'"\'"\'"\'"\'"\'size\'"\'"\'"\'"\'"\'"\'"\'"\']-offset\n        with part.open(\'"\'"\'"\'"\'"\'"\'"\'"\'ab\'"\'"\'"\'"\'"\'"\'"\'"\') as output:\n            while remaining:\n                block=sys.stdin.buffer.read(min(1024*1024,remaining))\n                if not block:break\n                output.write(block);remaining-=len(block)\n            output.flush();os.fsync(output.fileno())\n        if remaining:return dict(status=\'"\'"\'"\'"\'"\'"\'"\'"\'INCOMPLETE\'"\'"\'"\'"\'"\'"\'"\'"\',size=part.stat().st_size)\n        if digest(part)!=row[\'"\'"\'"\'"\'"\'"\'"\'"\'sha256\'"\'"\'"\'"\'"\'"\'"\'"\']:raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: completed file SHA mismatch\'"\'"\'"\'"\'"\'"\'"\'"\')\n        final.parent.mkdir(parents=True,exist_ok=True);safe(final)\n        os.link(part,final)  # no replacement of an existing final file\n        part.unlink()\n        return dict(status=\'"\'"\'"\'"\'"\'"\'"\'"\'COMPLETE\'"\'"\'"\'"\'"\'"\'"\'"\',size=row[\'"\'"\'"\'"\'"\'"\'"\'"\'size\'"\'"\'"\'"\'"\'"\'"\'"\'],sha256=row[\'"\'"\'"\'"\'"\'"\'"\'"\'sha256\'"\'"\'"\'"\'"\'"\'"\'"\'])\n\n\ndef main():\n    config=json.loads(base64.b64decode(sys.argv[1])); action=config[\'"\'"\'"\'"\'"\'"\'"\'"\'action\'"\'"\'"\'"\'"\'"\'"\'"\']\n    if action==\'"\'"\'"\'"\'"\'"\'"\'"\'disks\'"\'"\'"\'"\'"\'"\'"\'"\':\n        paths_to_check=[\'"\'"\'"\'"\'"\'"\'"\'"\'/data\'"\'"\'"\'"\'"\'"\'"\'"\',config[\'"\'"\'"\'"\'"\'"\'"\'"\'destination\'"\'"\'"\'"\'"\'"\'"\'"\']]\n        result={}\n        for name in paths_to_check:\n            path=Path(name)\n            while not path.exists():path=path.parent\n            info=os.statvfs(path)\n            result[name]=dict(path=str(path),free_bytes=info.f_bavail*info.f_frsize,total_bytes=info.f_blocks*info.f_frsize)\n        return dict(status=\'"\'"\'"\'"\'"\'"\'"\'"\'OK\'"\'"\'"\'"\'"\'"\'"\'"\',disks=result)\n    if action==\'"\'"\'"\'"\'"\'"\'"\'"\'prepare\'"\'"\'"\'"\'"\'"\'"\'"\':verifier(config);return dict(status=\'"\'"\'"\'"\'"\'"\'"\'"\'PREPARED\'"\'"\'"\'"\'"\'"\'"\'"\')\n    if action==\'"\'"\'"\'"\'"\'"\'"\'"\'state\'"\'"\'"\'"\'"\'"\'"\'"\':return state(config)\n    if action==\'"\'"\'"\'"\'"\'"\'"\'"\'stream\'"\'"\'"\'"\'"\'"\'"\'"\':return stream(config)\n    if action==\'"\'"\'"\'"\'"\'"\'"\'"\'finish\'"\'"\'"\'"\'"\'"\'"\'"\':\n        module=verifier(config);ready=module.verify(Path(config[\'"\'"\'"\'"\'"\'"\'"\'"\'inbox\'"\'"\'"\'"\'"\'"\'"\'"\']),config[\'"\'"\'"\'"\'"\'"\'"\'"\'manifest\'"\'"\'"\'"\'"\'"\'"\'"\'])\n        return dict(status=\'"\'"\'"\'"\'"\'"\'"\'"\'COMPLETE\'"\'"\'"\'"\'"\'"\'"\'"\',ready=ready)\n    raise ValueError(\'"\'"\'"\'"\'"\'"\'"\'"\'CONTRACT: unsupported endpoint action\'"\'"\'"\'"\'"\'"\'"\'"\')\n\n\nif __name__==\'"\'"\'"\'"\'"\'"\'"\'"\'__main__\'"\'"\'"\'"\'"\'"\'"\'"\':\n    try:print(json.dumps(main()),flush=True)\n    except Exception as error:\n        kind=\'"\'"\'"\'"\'"\'"\'"\'"\'contract\'"\'"\'"\'"\'"\'"\'"\'"\' if isinstance(error,ValueError) and not str(error).startswith(\'"\'"\'"\'"\'"\'"\'"\'"\'INFRA:\'"\'"\'"\'"\'"\'"\'"\'"\') else \'"\'"\'"\'"\'"\'"\'"\'"\'infra\'"\'"\'"\'"\'"\'"\'"\'"\'\n        print(json.dumps(dict(status=\'"\'"\'"\'"\'"\'"\'"\'"\'ERROR\'"\'"\'"\'"\'"\'"\'"\'"\',kind=kind,error=type(error).__name__+\'"\'"\'"\'"\'"\'"\'"\'"\': \'"\'"\'"\'"\'"\'"\'"\'"\'+str(error))),flush=True)\n        raise SystemExit(75 if isinstance(error,BlockingIOError) else 2)\n\'"\'"\' eyJpbmJveCI6ICIvaG9tZS95YW5kb25nLndhbmcvYTEwMHJvb3QvZGF0YS95YW5kb25nLndhbmcvd29ya3NwYWNlL2ZvcmUvdjIvcnVucy8yMDI2MTAyMF9lYWUvdHJhbnNmZXJzL2NoZWNrcG9pbnRfaW5ib3gvZzRfdjJfY2YxMF9zNDIiLCAibWFuaWZlc3QiOiB7ImFybSI6ICJ2Ml9jZjEwX3M0MiIsICJjaGVja3BvaW50X3JlbCI6ICJjaGVja3BvaW50cy9waTA1X2Fsb2hhX2Z1bGxfYmFzZS9nNF92Ml9jZjEwX3M0Mi81MDAwIiwgImV4cCI6ICJnNF92Ml9jZjEwX3M0MiIsICJmaWxlcyI6IFt7InBhdGgiOiAiYXNzZXRzL2ZvcmUvcm9ib3R3aW4yX2NsZWFuNTB4NTBfb2ZmaWNpYWxfcGkwNS9ub3JtX3N0YXRzLmpzb24iLCAic2hhMjU2IjogIjAxYzBmZGJkNTc4NjEzNDMwYmQ2YmY0Zjc5M2QxZTgyYzQ4N2M3ZjY3MjNiNTQxZWI0YTZlNGJiODg1YjUxY2UiLCAic2l6ZSI6IDMzNjB9LCB7InBhdGgiOiAicGFyYW1zL19NRVRBREFUQSIsICJzaGEyNTYiOiAiOWIyYTg1MDUwNWJjNjVmNmVkMGNkMDcxM2JiY2JlNzZkNGE5ZjY0MWRhZjdlMDc5YTA3MWU1NTY5ZTAyNGJmNyIsICJzaXplIjogMjQzMzV9LCB7InBhdGgiOiAicGFyYW1zL19zaGFyZGluZyIsICJzaGEyNTYiOiAiYjlmNmJjMWYzZDY0MzQ2MjFkNTFjZDkxNTllMGQ3NWY2Yzc4N2MxM2MzYTUyNDZhZGY0ZjdhNDY1NTcxN2M0MSIsICJzaXplIjogMTg4Mzd9LCB7InBhdGgiOiAicGFyYW1zL2FycmF5X21ldGFkYXRhcy9wcm9jZXNzXzAiLCAic2hhMjU2IjogIjA2MmJkZWQ0ZDNlNDJkNzBlNTYzYTVmNjJkZTI3NTk1ZTkxZGU2MjIwNTc3NjhhY2M3NmUxNDAyMzk0OTA2MWQiLCAic2l6ZSI6IDk0NTl9LCB7InBhdGgiOiAicGFyYW1zL2QvMDM0M2E0ZGJiM2YzZThiZmQxZmQ3NzUyZmI2MzlmYzciLCAic2hhMjU2IjogImIxMGMxMjI0YTE2MDUxMDk3ZmJmMjVlMjU4OTI4MWQ1Y2E4ZTg3YzYwNzk5NDNmYjE0N2FkZDgxYWI0YWU0NzYiLCAic2l6ZSI6IDQwNDY5fSwgeyJwYXRoIjogInBhcmFtcy9tYW5pZmVzdC5vY2RidCIsICJzaGEyNTYiOiAiYTU5NGViMDEwMzQ5M2U5NGM0Y2YwOGViMWU1OTAwOTM0ZTBhNWQ2M2VmMTk0ODQ3MzczZGJhYzE3MDkzNzU5MyIsICJzaXplIjogMTIwfSwgeyJwYXRoIjogInBhcmFtcy9vY2RidC5wcm9jZXNzXzAvZC8yZDBmMWIzMmNiZjdiM2FiY2MwZGZhN2RhOGUwMjVkZiIsICJzaGEyNTYiOiAiMThiYTNlZDgxN2MxOWE4N2E1YmI0YzM5ZjQ2ZGFmNzQxMWE3ZjliYzk3MTM3MjEzMDAwZDdlN2EyNjViODg2OCIsICJzaXplIjogMTY4MDMxMTMyMX0sIHsicGF0aCI6ICJwYXJhbXMvb2NkYnQucHJvY2Vzc18wL2QvNDI2Y2FlOTIyMjVhMDJjNzY1MGNkYTczNGY5YTBiNjQiLCAic2hhMjU2IjogIjFlOTlkNTg3NmU2YjhkYjJlMTJjNDNjODA3OWY2Yjk4Y2ZmYWMyYzI2YmJkODRlNTljYzUwNWU5ODNkMTQ2ZDIiLCAic2l6ZSI6IDIxN30sIHsicGF0aCI6ICJwYXJhbXMvb2NkYnQucHJvY2Vzc18wL2QvOThhMWE3MDBlY2M5ZTkwZGNiODVjYTQyMDk3OGVjMTciLCAic2hhMjU2IjogIjQ0OWM5ZGYzNTZlYzI1NWNlZmQyZGI4YjFhZjUwYmQ1NWMzYzM2OGQ5NjU3NTA2YWMyNDlmZDdhZjZkM2FlNDUiLCAic2l6ZSI6IDIzNzAzMDA2OTF9LCB7InBhdGgiOiAicGFyYW1zL29jZGJ0LnByb2Nlc3NfMC9kLzlmODc5NTYzMjUwNDRjMzRmYmVmYjYxM2MxY2RhNjU1IiwgInNoYTI1NiI6ICI4ZTk4ZWU0ODM3NTBmMGVlOTg4NzBiYWRjYTMwNThjOTE1NGEzOWU1ZjRhYWY1OGQwZTg3Nzg4ZmNmNDk4MmM3IiwgInNpemUiOiAxNTU3Nzc3MjY0fSwgeyJwYXRoIjogInBhcmFtcy9vY2RidC5wcm9jZXNzXzAvZC9hZWI2MWVkMTdkNjY3N2MxMWMzNDYwNzcxNTk0MDc5OSIsICJzaGEyNTYiOiAiMWY5YjJiYmYyNDJhZGI2Y2YzMjczYjU3NzY4NDdmN2M3NTczNDEyMWYwYTdkMmZjNzg0MWQ0NDc1OWRkZGNjMyIsICJzaXplIjogMTExOH0sIHsicGF0aCI6ICJwYXJhbXMvb2NkYnQucHJvY2Vzc18wL2QvYzNkN2I0MjJmMjM5ZjFkOTA0NDI0NjQwMDcxMjFjM2EiLCAic2hhMjU2IjogIjZjMmU0OWY2MjdjNzYwMzVhN2ViYjZmYmE0NGE5OWY5YzNlMmQ4N2Q0NjNkZmE1Njc2ODA0ZmIxMDQyMmI3OWYiLCAic2l6ZSI6IDIyNDA0MTc5MTF9LCB7InBhdGgiOiAicGFyYW1zL29jZGJ0LnByb2Nlc3NfMC9kL2UzNDM3ZGE1MzJmYzZhNDk1MWIzMzFkMGFiNjExYTM3IiwgInNoYTI1NiI6ICI4MmJjNjQ3NGExNDM3Zjc4NTY3ODI0MTUyODFmMGJjYWM4YWEwZTJjNjNlZmFmOTNjNmE0YzliMWQ3MGQ1YWEwIiwgInNpemUiOiAxMjI1NTV9LCB7InBhdGgiOiAicGFyYW1zL29jZGJ0LnByb2Nlc3NfMC9kL2U5OTViMDhhMTc1Nzc2YjgxNzViM2ZhZTgyZGMyYzg4IiwgInNoYTI1NiI6ICJhZTEyM2UxMGMxYjZhOWQ5YWQyOTRhODlmYjBjYmI0YzA1OWIzODhhNDY1ZDc4NTI2Zjg4OGZlM2Q0YjA2N2I2IiwgInNpemUiOiAyNDE0MDYyMDEwfSwgeyJwYXRoIjogInBhcmFtcy9vY2RidC5wcm9jZXNzXzAvZC9mZWM2ZDE0YjkxZDhiOWIxNTFiMDQ5YjQ5YWZjYjU2OSIsICJzaGEyNTYiOiAiMzdhZDRjYWUzZDFlNGNiYjg5YTI0ZGU0Yzk4YTA2Y2RmYjQyZGNmNzE1N2E2M2NhOTk2OTIyYTM0YTI5YWRmZCIsICJzaXplIjogMjE3NzEyMzkzNn0sIHsicGF0aCI6ICJwYXJhbXMvb2NkYnQucHJvY2Vzc18wL21hbmlmZXN0Lm9jZGJ0IiwgInNoYTI1NiI6ICJlZmM3ZDRkMzcxZDYzMThmYmM4YTY2MTRmODViODUyOTNiZTIzYjc1MWEwNGU5NTY2NDQxYmU1OTA0ZGMwNGQ0IiwgInNpemUiOiAzNjd9XSwgInNjaGVtYV92ZXJzaW9uIjogMSwgInRvdGFsX2J5dGVzIjogMTI0NDAyMTM5NzB9LCAidmVyaWZpZXJfYjY0IjogIkl5RXZkWE55TDJKcGJpOWxibllnY0hsMGFHOXVNd29pSWlKRFVGVXRiMjVzZVNCSU1qQWdkbVZ5YVdacFpYSXVJRkpGUVVSWklHbHpJSEIxWW14cGMyaGxaQ0J2Ym14NUlHRm1kR1Z5SUdWMlpYSjVJSEJoZVd4dllXUWdhR0Z6YUNCd1lYTnpaWE11SWlJaUNtbHRjRzl5ZENCaGNtZHdZWEp6WlFwbWNtOXRJR052Ym1OMWNuSmxiblF1Wm5WMGRYSmxjeUJwYlhCdmNuUWdWR2h5WldGa1VHOXZiRVY0WldOMWRHOXlDbWx0Y0c5eWRDQmtZWFJsZEdsdFpTQmhjeUJrZEFwcGJYQnZjblFnYUdGemFHeHBZZ3BwYlhCdmNuUWdhbk52YmdwcGJYQnZjblFnYjNNS1puSnZiU0J3WVhSb2JHbGlJR2x0Y0c5eWRDQlFZWFJvTENCUWRYSmxVRzl6YVhoUVlYUm9DbWx0Y0c5eWRDQnlaUW9LQ21SbFppQmxibU52WkdWa0tIWmhiSFZsS1RvS0lDQWdJSEpsZEhWeWJpQW9hbk52Ymk1a2RXMXdjeWgyWVd4MVpTd2djMjl5ZEY5clpYbHpQVlJ5ZFdVc0lHbHVaR1Z1ZEQweUtTQXJJQ0pjYmlJcExtVnVZMjlrWlNncENnb0taR1ZtSUhkeWFYUmxYMjl1WTJVb2NHRjBhQ3dnWkdGMFlTazZDaUFnSUNCcFppQndZWFJvTG1selgzTjViV3hwYm1zb0tUb0tJQ0FnSUNBZ0lDQnlZV2x6WlNCV1lXeDFaVVZ5Y205eUtDSnplVzFzYVc1cklHUmxjM1JwYm1GMGFXOXVJaWtLSUNBZ0lHbG1JSEJoZEdndVpYaHBjM1J6S0NrNkNpQWdJQ0FnSUNBZ2FXWWdibTkwSUhCaGRHZ3VhWE5mWm1sc1pTZ3BJRzl5SUhCaGRHZ3VjbVZoWkY5aWVYUmxjeWdwSUNFOUlHUmhkR0U2Q2lBZ0lDQWdJQ0FnSUNBZ0lISmhhWE5sSUZaaGJIVmxSWEp5YjNJb0ltVjRhWE4wYVc1bklHMWxkR0ZrWVhSaElHUnBabVpsY25NNklDSWdLeUJ6ZEhJb2NHRjBhQ2twQ2lBZ0lDQWdJQ0FnY21WMGRYSnVDaUFnSUNCMFpXMXdiM0poY25rZ1BTQndZWFJvTG5kcGRHaGZibUZ0WlNod1lYUm9MbTVoYldVZ0t5QWlMblJ0Y0M0aUlDc2djM1J5S0c5ekxtZGxkSEJwWkNncEtTa0tJQ0FnSUhkcGRHZ2dkR1Z0Y0c5eVlYSjVMbTl3Wlc0b0luaGlJaWtnWVhNZ2MzUnlaV0Z0T2dvZ0lDQWdJQ0FnSUhOMGNtVmhiUzUzY21sMFpTaGtZWFJoS1FvZ0lDQWdJQ0FnSUhOMGNtVmhiUzVtYkhWemFDZ3BDaUFnSUNBZ0lDQWdiM011Wm5ONWJtTW9jM1J5WldGdExtWnBiR1Z1YnlncEtRb2dJQ0FnZEhKNU9nb2dJQ0FnSUNBZ0lHOXpMbXhwYm1zb2RHVnRjRzl5WVhKNUxDQndZWFJvS1FvZ0lDQWdabWx1WVd4c2VUb0tJQ0FnSUNBZ0lDQjBaVzF3YjNKaGNua3VkVzVzYVc1cktDa0tDZ3BrWldZZ2MyRm1aVjlqYjIxd2IyNWxiblJ6S0hCaGRHZ3BPZ29nSUNBZ1ptOXlJR052YlhCdmJtVnVkQ0JwYmlCYmNHRjBhQ3dnS25CaGRHZ3VjR0Z5Wlc1MGMxMDZDaUFnSUNBZ0lDQWdhV1lnWTI5dGNHOXVaVzUwTG1selgzTjViV3hwYm1zb0tUb0tJQ0FnSUNBZ0lDQWdJQ0FnY21GcGMyVWdWbUZzZFdWRmNuSnZjaWdpYzNsdGJHbHVheUJwYmlCa1pYTjBhVzVoZEdsdmJpQndZWFJvT2lBaUlDc2djM1J5S0dOdmJYQnZibVZ1ZENrcENnb0taR1ZtSUhaaGJHbGtZWFJsWDIxaGJtbG1aWE4wS0cxaGJtbG1aWE4wS1RvS0lDQWdJR1Y0Y0NBOUlHMWhibWxtWlhOMExtZGxkQ2dpWlhod0lpd2dJaUlwQ2lBZ0lDQnBaaUJ1YjNRZ2NtVXVablZzYkcxaGRHTm9LSElpVzBFdFdtRXRlakF0T1YxYlFTMWFZUzE2TUMwNVh5NHRYWHN3TERFeU4zMGlMQ0JsZUhBcElHOXlJR1Y0Y0NCcGJpQW9JaTRpTENBaUxpNGlLVG9LSUNBZ0lDQWdJQ0J5WVdselpTQldZV3gxWlVWeWNtOXlLQ0pwYm5aaGJHbGtJR1Y0Y0dWeWFXMWxiblFpS1FvZ0lDQWdhV1lnYldGdWFXWmxjM1F1WjJWMEtDSnpZMmhsYldGZmRtVnljMmx2YmlJcElDRTlJREU2Q2lBZ0lDQWdJQ0FnY21GcGMyVWdWbUZzZFdWRmNuSnZjaWdpZFc1cmJtOTNiaUJ6WTJobGJXRWlLUW9nSUNBZ2FXWWdiV0Z1YVdabGMzUXVaMlYwS0NKamFHVmphM0J2YVc1MFgzSmxiQ0lwSUNFOUlHWWlZMmhsWTJ0d2IybHVkSE12Y0drd05WOWhiRzlvWVY5bWRXeHNYMkpoYzJVdmUyVjRjSDB2TlRBd01DSTZDaUFnSUNBZ0lDQWdjbUZwYzJVZ1ZtRnNkV1ZGY25KdmNpZ2lhVzUyWVd4cFpDQmphR1ZqYTNCdmFXNTBJSFJoY21kbGRDSXBDaUFnSUNCdVlXMWxjeUE5SUhObGRDZ3BDaUFnSUNCelkyOXdaWE1nUFNCelpYUW9LUW9nSUNBZ1ptOXlJSEp2ZHlCcGJpQnRZVzVwWm1WemRGc2labWxzWlhNaVhUb0tJQ0FnSUNBZ0lDQnVZVzFsSUQwZ2NtOTNXeUp3WVhSb0lsMEtJQ0FnSUNBZ0lDQnlaV3dnUFNCUWRYSmxVRzl6YVhoUVlYUm9LRzVoYldVcENpQWdJQ0FnSUNBZ2FXWWdjbVZzTG1selgyRmljMjlzZFhSbEtDa2diM0lnSWk0dUlpQnBiaUJ5Wld3dWNHRnlkSE1nYjNJZ2JHVnVLSEpsYkM1d1lYSjBjeWtnUENBeUlHOXlJSEpsYkM1d1lYSjBjMXN3WFNCdWIzUWdhVzRnS0NKd1lYSmhiWE1pTENBaVlYTnpaWFJ6SWlrZ2IzSWdjM1J5S0hKbGJDa2dJVDBnYm1GdFpUb0tJQ0FnSUNBZ0lDQWdJQ0FnY21GcGMyVWdWbUZzZFdWRmNuSnZjaWdpYVc1MllXeHBaQ0J3WVhsc2IyRmtJSEJoZEdnaUtRb2dJQ0FnSUNBZ0lHbG1JRzVoYldVZ2FXNGdibUZ0WlhNZ2IzSWdibTkwSUhKbExtWjFiR3h0WVhSamFDaHlJbHN3TFRsaExXWmRlelkwZlNJc0lISnZkMXNpYzJoaE1qVTJJbDBwT2dvZ0lDQWdJQ0FnSUNBZ0lDQnlZV2x6WlNCV1lXeDFaVVZ5Y205eUtDSmtkWEJzYVdOaGRHVWdjR0YwYUNCdmNpQnBiblpoYkdsa0lHUnBaMlZ6ZENJcENpQWdJQ0FnSUNBZ2FXWWdibTkwSUdsemFXNXpkR0Z1WTJVb2NtOTNXeUp6YVhwbElsMHNJR2x1ZENrZ2IzSWdhWE5wYm5OMFlXNWpaU2h5YjNkYkluTnBlbVVpWFN3Z1ltOXZiQ2tnYjNJZ2NtOTNXeUp6YVhwbElsMGdQQ0F3T2dvZ0lDQWdJQ0FnSUNBZ0lDQnlZV2x6WlNCV1lXeDFaVVZ5Y205eUtDSnBiblpoYkdsa0lITnBlbVVpS1FvZ0lDQWdJQ0FnSUc1aGJXVnpMbUZrWkNodVlXMWxLUW9nSUNBZ0lDQWdJSE5qYjNCbGN5NWhaR1FvY21Wc0xuQmhjblJ6V3pCZEtRb2dJQ0FnYVdZZ2MyTnZjR1Z6SUNFOUlIc2ljR0Z5WVcxeklpd2dJbUZ6YzJWMGN5SjlJRzl5SUhOMWJTaHliM2RiSW5OcGVtVWlYU0JtYjNJZ2NtOTNJR2x1SUcxaGJtbG1aWE4wV3lKbWFXeGxjeUpkS1NBaFBTQnRZVzVwWm1WemRGc2lkRzkwWVd4ZllubDBaWE1pWFRvS0lDQWdJQ0FnSUNCeVlXbHpaU0JXWVd4MVpVVnljbTl5S0NKcGJtTnZiWEJzWlhSbElHMWhibWxtWlhOMElpa0tJQ0FnSUdsbUlHNXZkQ0I3SW5CaGNtRnRjeTlmVFVWVVFVUkJWRUVpTENBaWNHRnlZVzF6TDIxaGJtbG1aWE4wTG05alpHSjBJbjB1YVhOemRXSnpaWFFvYm1GdFpYTXBPZ29nSUNBZ0lDQWdJSEpoYVhObElGWmhiSFZsUlhKeWIzSW9JbTFwYzNOcGJtY2dZMmhsWTJ0d2IybHVkQ0J0WlhSaFpHRjBZU0lwQ2lBZ0lDQnlaWFIxY200Z2JtRnRaWE1LQ2dwa1pXWWdjSEpsY0dGeVpTaHBibUp2ZUN3Z2JXRnVhV1psYzNRcE9nb2dJQ0FnYm1GdFpYTWdQU0IyWVd4cFpHRjBaVjl0WVc1cFptVnpkQ2h0WVc1cFptVnpkQ2tLSUNBZ0lITmhabVZmWTI5dGNHOXVaVzUwY3locGJtSnZlQ2tLSUNBZ0lHbHVZbTk0TG0xclpHbHlLSEJoY21WdWRITTlWSEoxWlN3Z1pYaHBjM1JmYjJzOVZISjFaU2tLSUNBZ0lIQmhlV3h2WVdRZ1BTQnBibUp2ZUNBdklDSndZWGxzYjJGa0lnb2dJQ0FnYzJGbVpWOWpiMjF3YjI1bGJuUnpLSEJoZVd4dllXUXBDaUFnSUNCd1lYbHNiMkZrTG0xclpHbHlLR1Y0YVhOMFgyOXJQVlJ5ZFdVcENpQWdJQ0JtYjNJZ1ltRnpaU3dnWkdseVpXTjBiM0pwWlhNc0lHWnBiR1Z6SUdsdUlHOXpMbmRoYkdzb2NHRjViRzloWkN3Z1ptOXNiRzkzYkdsdWEzTTlSbUZzYzJVcE9nb2dJQ0FnSUNBZ0lHWnZjaUJ1WVcxbElHbHVJR1JwY21WamRHOXlhV1Z6SUNzZ1ptbHNaWE02Q2lBZ0lDQWdJQ0FnSUNBZ0lIQmhkR2dnUFNCUVlYUm9LR0poYzJVcElDOGdibUZ0WlFvZ0lDQWdJQ0FnSUNBZ0lDQnpZV1psWDJOdmJYQnZibVZ1ZEhNb2NHRjBhQ2tLSUNBZ0lDQWdJQ0FnSUNBZ2FXWWdibUZ0WlNCcGJpQm1hV3hsY3lCaGJtUWdLRzV2ZENCd1lYUm9MbWx6WDJacGJHVW9LU0J2Y2lCd1lYUm9MbkpsYkdGMGFYWmxYM1J2S0hCaGVXeHZZV1FwTG1GelgzQnZjMmw0S0NrZ2JtOTBJR2x1SUc1aGJXVnpLVG9LSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJSEpoYVhObElGWmhiSFZsUlhKeWIzSW9JblZ1Wlhod1pXTjBaV1FnY0dGNWJHOWhaQ0JtYVd4bElpa0tJQ0FnSUhkeWFYUmxYMjl1WTJVb2FXNWliM2dnTHlBaWJXRnVhV1psYzNRdWFuTnZiaUlzSUdWdVkyOWtaV1FvYldGdWFXWmxjM1FwS1FvZ0lDQWdjbVYwZFhKdUlIQmhlV3h2WVdRS0NncGtaV1lnZG1WeWFXWjVLR2x1WW05NExDQnRZVzVwWm1WemRDazZDaUFnSUNCd1lYbHNiMkZrSUQwZ2NISmxjR0Z5WlNocGJtSnZlQ3dnYldGdWFXWmxjM1FwQ2lBZ0lDQmthV2RsYzNRZ1BTQm9ZWE5vYkdsaUxuTm9ZVEkxTmlobGJtTnZaR1ZrS0cxaGJtbG1aWE4wS1NrdWFHVjRaR2xuWlhOMEtDa0tDaUFnSUNCa1pXWWdZMmhsWTJzb2NtOTNLVG9LSUNBZ0lDQWdJQ0J3WVhSb0lEMGdjR0Y1Ykc5aFpDQXZJSEp2ZDFzaWNHRjBhQ0pkQ2lBZ0lDQWdJQ0FnYzJGbVpWOWpiMjF3YjI1bGJuUnpLSEJoZEdncENpQWdJQ0FnSUNBZ1ltVm1iM0psSUQwZ2NHRjBhQzV6ZEdGMEtDa0tJQ0FnSUNBZ0lDQnBaaUJ1YjNRZ2NHRjBhQzVwYzE5bWFXeGxLQ2tnYjNJZ1ltVm1iM0psTG5OMFgzTnBlbVVnSVQwZ2NtOTNXeUp6YVhwbElsMDZDaUFnSUNBZ0lDQWdJQ0FnSUhKaGFYTmxJRlpoYkhWbFJYSnliM0lvSW5OcGVtVWdiV2x6YldGMFkyZzZJQ0lnS3lCeWIzZGJJbkJoZEdnaVhTa0tJQ0FnSUNBZ0lDQm9JRDBnYUdGemFHeHBZaTV6YUdFeU5UWW9LUW9nSUNBZ0lDQWdJSGRwZEdnZ2NHRjBhQzV2Y0dWdUtDSnlZaUlwSUdGeklITjBjbVZoYlRvS0lDQWdJQ0FnSUNBZ0lDQWdabTl5SUdKc2IyTnJJR2x1SUdsMFpYSW9iR0Z0WW1SaE9pQnpkSEpsWVcwdWNtVmhaQ2c0SUNvZ01UQXlOQ0FxSURFd01qUXBMQ0JpSWlJcE9nb2dJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ2FDNTFjR1JoZEdVb1lteHZZMnNwQ2lBZ0lDQWdJQ0FnWVdaMFpYSWdQU0J3WVhSb0xuTjBZWFFvS1FvZ0lDQWdJQ0FnSUdsbUlDaGlaV1p2Y21VdWMzUmZjMmw2WlN3Z1ltVm1iM0psTG5OMFgyMTBhVzFsWDI1ekxDQmlaV1p2Y21VdWMzUmZhVzV2S1NBaFBTQW9ZV1owWlhJdWMzUmZjMmw2WlN3Z1lXWjBaWEl1YzNSZmJYUnBiV1ZmYm5Nc0lHRm1kR1Z5TG5OMFgybHVieWtnYjNJZ2FDNW9aWGhrYVdkbGMzUW9LU0FoUFNCeWIzZGJJbk5vWVRJMU5pSmRPZ29nSUNBZ0lDQWdJQ0FnSUNCeVlXbHpaU0JXWVd4MVpVVnljbTl5S0NKb1lYTm9JRzFwYzIxaGRHTm9JRzl5SUdOb1lXNW5aV1FnWm1sc1pUb2dJaUFySUhKdmQxc2ljR0YwYUNKZEtRb0tJQ0FnSUhkcGRHZ2dWR2h5WldGa1VHOXZiRVY0WldOMWRHOXlLRzFoZUY5M2IzSnJaWEp6UFRJcElHRnpJSEJ2YjJ3NkNpQWdJQ0FnSUNBZ2JHbHpkQ2h3YjI5c0xtMWhjQ2hqYUdWamF5d2diV0Z1YVdabGMzUmJJbVpwYkdWeklsMHBLUW9nSUNBZ1pYaHBjM1JwYm1jZ1BTQnBibUp2ZUNBdklDSjJaWEpwWm1sallYUnBiMjR1YW5OdmJpSUtJQ0FnSUhOaFptVmZZMjl0Y0c5dVpXNTBjeWhsZUdsemRHbHVaeWtLSUNBZ0lHbG1JR1Y0YVhOMGFXNW5MbVY0YVhOMGN5Z3BPZ29nSUNBZ0lDQWdJSEpsWTJWcGNIUWdQU0JxYzI5dUxteHZZV1J6S0dWNGFYTjBhVzVuTG5KbFlXUmZkR1Y0ZENncEtRb2dJQ0FnSUNBZ0lHVjRjR1ZqZEdWa0lEMGdaR2xqZENoemRHRjBkWE05SWxCQlUxTWlMQ0IyWlhKcFptbGxaRDFVY25WbExDQmxlSEE5YldGdWFXWmxjM1JiSW1WNGNDSmRMQ0JoY20wOWJXRnVhV1psYzNSYkltRnliU0pkTEFvZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0J0WVc1cFptVnpkRjl6YUdFeU5UWTlaR2xuWlhOMExDQm1hV3hsYzE5MlpYSnBabWxsWkQxc1pXNG9iV0Z1YVdabGMzUmJJbVpwYkdWeklsMHBMQW9nSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQjBiM1JoYkY5aWVYUmxjejF0WVc1cFptVnpkRnNpZEc5MFlXeGZZbmwwWlhNaVhTd2dkSEpoYm5Od2IzSjBQU0p6YzJoZmFXNWliM2dpS1FvZ0lDQWdJQ0FnSUdsbUlHRnVlU2h5WldObGFYQjBMbWRsZENocktTQWhQU0IySUdadmNpQnJMQ0IySUdsdUlHVjRjR1ZqZEdWa0xtbDBaVzF6S0NrcE9nb2dJQ0FnSUNBZ0lDQWdJQ0J5WVdselpTQldZV3gxWlVWeWNtOXlLQ0pqYjI1bWJHbGpkR2x1WnlCMlpYSnBabWxqWVhScGIyNGdjbVZqWldsd2RDSXBDaUFnSUNCbGJITmxPZ29nSUNBZ0lDQWdJSEpsWTJWcGNIUWdQU0JrYVdOMEtITmphR1Z0WVY5MlpYSnphVzl1UFRFc0lITjBZWFIxY3owaVVFRlRVeUlzSUhabGNtbG1hV1ZrUFZSeWRXVXNJR1Y0Y0QxdFlXNXBabVZ6ZEZzaVpYaHdJbDBzSUdGeWJUMXRZVzVwWm1WemRGc2lZWEp0SWwwc0NpQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnYldGdWFXWmxjM1JmYzJoaE1qVTJQV1JwWjJWemRDd2dabWxzWlhOZmRtVnlhV1pwWldROWJHVnVLRzFoYm1sbVpYTjBXeUptYVd4bGN5SmRLU3dnZEc5MFlXeGZZbmwwWlhNOWJXRnVhV1psYzNSYkluUnZkR0ZzWDJKNWRHVnpJbDBzQ2lBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdkSEpoYm5Od2IzSjBQU0p6YzJoZmFXNWliM2dpTENCamIyMXdiR1YwWldSZmRYUmpQV1IwTG1SaGRHVjBhVzFsTG01dmR5aGtkQzUwYVcxbGVtOXVaUzUxZEdNcExtbHpiMlp2Y20xaGRDZ3BLUW9nSUNBZ2QzSnBkR1ZmYjI1alpTaGxlR2x6ZEdsdVp5d2daVzVqYjJSbFpDaHlaV05sYVhCMEtTa0tJQ0FnSUhKbFlXUjVJRDBnWkdsamRDaHpZMmhsYldGZmRtVnljMmx2YmoweExDQnpkR0YwZFhNOUlsQkJVMU1pTENCMGNtRnVjM0J2Y25ROUluTnphRjlwYm1KdmVDSXNJR1Y0Y0QxdFlXNXBabVZ6ZEZzaVpYaHdJbDBzSUdGeWJUMXRZVzVwWm1WemRGc2lZWEp0SWwwc0NpQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ2JXRnVhV1psYzNSZmMyaGhNalUyUFdScFoyVnpkQ3dnWm1sc1pYTTliR1Z1S0cxaGJtbG1aWE4wV3lKbWFXeGxjeUpkS1N3Z2RHOTBZV3hmWW5sMFpYTTliV0Z1YVdabGMzUmJJblJ2ZEdGc1gySjVkR1Z6SWwwc0NpQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ1kyOXRjR3hsZEdWa1gzVjBZejF5WldObGFYQjBXeUpqYjIxd2JHVjBaV1JmZFhSaklsMHNJSFpsY21sbWFXVmtYM0psWTJWcGNIUTlJblpsY21sbWFXTmhkR2x2Ymk1cWMyOXVJaWtLSUNBZ0lIZHlhWFJsWDI5dVkyVW9hVzVpYjNnZ0x5QWlVa1ZCUkZrdWFuTnZiaUlzSUdWdVkyOWtaV1FvY21WaFpIa3BLUW9nSUNBZ2NtVjBkWEp1SUhKbFlXUjVDZ29LWkdWbUlHMWhhVzRvS1RvS0lDQWdJSEJoY25ObGNpQTlJR0Z5WjNCaGNuTmxMa0Z5WjNWdFpXNTBVR0Z5YzJWeUtDa0tJQ0FnSUhCaGNuTmxjaTVoWkdSZllYSm5kVzFsYm5Rb0lpMHRZMjl1Wm1sbklpd2djbVZ4ZFdseVpXUTlWSEoxWlN3Z2RIbHdaVDFRWVhSb0tRb2dJQ0FnY0dGeWMyVnlMbUZrWkY5aGNtZDFiV1Z1ZENnaUxTMXdjbVZ3WVhKbElpd2dZV04wYVc5dVBTSnpkRzl5WlY5MGNuVmxJaWtLSUNBZ0lHRnlaM01nUFNCd1lYSnpaWEl1Y0dGeWMyVmZZWEpuY3lncENpQWdJQ0JqYjI1bWFXY2dQU0JxYzI5dUxteHZZV1J6S0dGeVozTXVZMjl1Wm1sbkxuSmxZV1JmZEdWNGRDZ3BLUW9nSUNBZ2FXNWliM2dnUFNCUVlYUm9LR052Ym1acFoxc2lhVzVpYjNnaVhTa0tJQ0FnSUdsbUlHRnlaM011Y0hKbGNHRnlaVG9LSUNBZ0lDQWdJQ0J3Y21Wd1lYSmxLR2x1WW05NExDQmpiMjVtYVdkYkltMWhibWxtWlhOMElsMHBDaUFnSUNBZ0lDQWdjSEpwYm5Rb2FuTnZiaTVrZFcxd2N5aDdJbk4wWVhSMWN5STZJQ0pRVWtWUVFWSkZSQ0o5S1N3Z1pteDFjMmc5VkhKMVpTa0tJQ0FnSUNBZ0lDQnlaWFIxY200S0lDQWdJSE4wWVhSMWMxOXdZWFJvSUQwZ1lYSm5jeTVqYjI1bWFXY3VkMmwwYUY5dVlXMWxLQ0oyWlhKcFpubGZjM1JoZEhWekxtcHpiMjRpS1FvZ0lDQWdkSEo1T2dvZ0lDQWdJQ0FnSUhKbFlXUjVJRDBnZG1WeWFXWjVLR2x1WW05NExDQmpiMjVtYVdkYkltMWhibWxtWlhOMElsMHBDaUFnSUNBZ0lDQWdjM1JoZEhWelgzQmhkR2d1ZDNKcGRHVmZZbmwwWlhNb1pXNWpiMlJsWkNoN0luTjBZWFIxY3lJNklDSlFRVk5USWl3Z0luSmxZV1I1SWpvZ2NtVmhaSGw5S1NrS0lDQWdJQ0FnSUNCd2NtbHVkQ2hxYzI5dUxtUjFiWEJ6S0hKbFlXUjVLU3dnWm14MWMyZzlWSEoxWlNrS0lDQWdJR1Y0WTJWd2RDQkZlR05sY0hScGIyNGdZWE1nWlhKeWIzSTZDaUFnSUNBZ0lDQWdjM1JoZEhWelgzQmhkR2d1ZDNKcGRHVmZZbmwwWlhNb1pXNWpiMlJsWkNoN0luTjBZWFIxY3lJNklDSkdRVWxNSWl3Z0ltVnljbTl5SWpvZ2MzUnlLR1Z5Y205eUtTd2dJbVZ5Y205eVgzUjVjR1VpT2lCMGVYQmxLR1Z5Y205eUtTNWZYMjVoYldWZlgzMHBLUW9nSUNBZ0lDQWdJSEpoYVhObENnb0thV1lnWDE5dVlXMWxYMThnUFQwZ0lsOWZiV0ZwYmw5Zklqb0tJQ0FnSUcxaGFXNG9LUW89IiwgInZlcmlmaWVyX3NoYTI1NiI6ICIxZGNkNzRmNTkyNTNhYWUwZDgxM2ViYzU1NGNiMzQyNWQ2NTAwOWEwYjc0ZWY4YWRiYTU2ODIxMDBlZDAxNzg4IiwgImFjdGlvbiI6ICJwcmVwYXJlIn0=\'']' timed out after 60 seconds。保留partial并继续其它checkpoint。
+
+
+<!-- g4-weekend-monitor:156b8924b4461de91abb13ff741bb4523c65b3da954cc12152be753c9f7ef308 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:5efa4f129aea2c6021ac65b5166678ca1616ec2c3376683db6ff86e8f61c25a7 -->
+### G4 池心跳/空闲告警
+
+checkpoint_transfer_pool 服务心跳已 1216 秒未更新。
+
+
+
+### keeper 重启 checkpoint_transfer_pool — 2026-10-25T07:55:45.541381+00:00
+
+PID=2190933，原因：heartbeat age 1295.1s > 1200.0s，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keepers/checkpoint_transfer_pool/service_20261025T075545.490671Z.log
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T08 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T08:02:05.742474+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## Claude 决策 2026-10-25 07:55 UTC（ctrlpcc_s42 已 READY，E0 已开；跳板网关不稳）
+
+- **ctrlpcc_ns03_s42**：最后一个文件 07:22 sha 校验通过。H20-4 的 finalize 写了 READY（sha 1a314ab1…）。旧 controller 已开始 `e0_g4ctrlpccns03s42_dev8`，结果目录已建。
+- **跳板网关不稳**：
+  - 现象：从约 07:30 起，ssh 多次报 `gateway dial addr failed` / `no available gateway`。本机网卡只有约 100 KB/s。
+  - 中转是可续传脚本，失败后从断点重试（try2/try3），没有回退。v2pcc_ns03_s42 有 3 个大文件已传到 99.9% 以上，7ea1… 07:47 已 OK。
+  - 网关恢复后预计约 1 小时到齐。不需要人工处理。**GPT 不要重启或另起中转。**
+- **本轮没读到**：A100-3 的训练读数（ctrl_s43，非 PCC 臂，节点一不适用），因为 ssh 超时。队列不改。
+- **节点二**：还没有 PCC 的 E0 结果。
+- **H20-3**：06:14 起闲置，driver 没有重启（PID 3467418 还是旧的那个）。等 v2pcc_s42 的 checkpoint 到了，它会自动开始 E0。是否重启 driver（先开 ctrl 的 E1）由用户决定。
+
+
+<!-- g4-weekend-monitor:e136a0bda220969762fd2432d77de144edaf481904f4869c96f0ef9e537210b6 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-25T08:47:03.283615+00:00，arm=ctrl_s43，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_ctrl_s43/5000。
+
+
+
+<!-- g4-weekend-monitor:3f203d8448264a29e843a180dbd209d1b93d2980aa758379000dcfdcd80e29c5 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-25T08:47:14.866253+00:00，arm=v2pcc_nosib_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_nosib_ns03_s42.log。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T09 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T09:02:35.021037+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:d7d7a220e77301c2d2ae88db0e7f61b3c51b30931f00d3a8a8e473514491550c -->
+### v2pcc_nosib_ns03_s42 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0066 | 0.0066 | 0.0065 |
+| pc_e_true | 0.0357 | 0.0357 | n/a |
+| pc_e_cf | 0.0408 | 0.0408 | n/a |
+| grad_norm | 1.0558 | 1.0558 | 1.081 |
+| pc_logratio | 0.1768 | 0.1768 | n/a |
+| pc_active | 0.9254 | 0.9254 | n/a |
+| pc_logratio_arm | 0.012 | 0.012 | n/a |
+| pc_logratio_object | 0.0457 | 0.0457 | n/a |
+| pc_logratio_motion | 0.6315 | 0.6315 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:ae46eb826107673789d5f11b1db77c419489c95110b43f32d93311166c92e955 -->
+### v2pcc_nosib_ns03_s42 PCC 守护：Step 300 / REPORT_ONLY
+
+100步窗口 [201, 300]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0066 | 0.0026 | 0.0027 |
+| pc_e_true | 0.0357 | 0.0084 | n/a |
+| pc_e_cf | 0.0408 | 0.0197 | n/a |
+| grad_norm | 1.0558 | 1.2796 | 1.3114 |
+| pc_logratio | 0.1768 | 0.5331 | n/a |
+| pc_active | 0.9254 | 0.7887 | n/a |
+| pc_logratio_arm | 0.012 | 0.1665 | n/a |
+| pc_logratio_object | 0.0457 | 0.3176 | n/a |
+| pc_logratio_motion | 0.6315 | 1.3771 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:eab0776db354ae53c8ef03e0657f9f37a5a4b6b250405be6d1c19853862704c2 -->
+### v2pcc_nosib_ns03_s42 PCC 守护：Step 500 / REPORT_ONLY
+
+100步窗口 [401, 500]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0066 | 0.0022 | 0.0024 |
+| pc_e_true | 0.0357 | 0.006 | n/a |
+| pc_e_cf | 0.0408 | 0.0218 | n/a |
+| grad_norm | 1.0558 | 0.6792 | 0.6818 |
+| pc_logratio | 0.1768 | 0.7898 | n/a |
+| pc_active | 0.9254 | 0.6814 | n/a |
+| pc_logratio_arm | 0.012 | 0.3289 | n/a |
+| pc_logratio_object | 0.0457 | 0.2929 | n/a |
+| pc_logratio_motion | 0.6315 | 1.6074 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:5dd669a80384bbaedd8d30212157381b1d6ccb3d6bb49d8b3c408ba29f9cf578 -->
+### v2pcc_nosib_ns03_s42 PCC 守护：Step 1000 / GREEN
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0066 | 0.0018 | 0.0018 |
+| pc_e_true | 0.0357 | 0.0049 | n/a |
+| pc_e_cf | 0.0408 | 0.0352 | n/a |
+| grad_norm | 1.0558 | 0.3774 | 0.3531 |
+| pc_logratio | 0.1768 | 1.3765 | n/a |
+| pc_active | 0.9254 | 0.5336 | n/a |
+| pc_logratio_arm | 0.012 | 1 | n/a |
+| pc_logratio_object | 0.0457 | 0.4974 | n/a |
+| pc_logratio_motion | 0.6315 | 2.2259 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：{"logratio_at_least_0_5": true, "fm_at_most_reference_1_3": true, "e_true_at_most_baseline_1_5": true}。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:fffff3870bf96108c73eb92a02d2d54b0e5e7e06ba8218c8c14b1a584ff60966 -->
+### G4 自动训练记录：v2pcc_nosib_ns03_s42 / step1000
+
+实际日志 step=1000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0013 | 0.0018 |
+| pc_active | 0.5336 | n/a | n/a |
+| pc_logratio | 1.3765 | n/a | n/a |
+| pc_logratio_arm | 1 | n/a | n/a |
+| pc_logratio_motion | 2.2259 | n/a | n/a |
+| pc_logratio_object | 0.4974 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/step1000_fe09969b5d/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/step1000_fe09969b5d/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/step1000_fe09969b5d/curves.svg)。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T10 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T10:00:18.937610+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:37a514dc00af6d366cd8da2b7d9a96575a044ca337aa9168ca546f71b6644ea1 -->
+### v2pcc_nosib_ns03_s42 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0066 | 0.0015 | 0.0017 |
+| pc_e_true | 0.0357 | 0.0039 | n/a |
+| pc_e_cf | 0.0408 | 0.059 | n/a |
+| grad_norm | 1.0558 | 0.204 | 0.2112 |
+| pc_logratio | 0.1768 | 2.2531 | n/a |
+| pc_active | 0.9254 | 0.3211 | n/a |
+| pc_logratio_arm | 0.012 | 2.3357 | n/a |
+| pc_logratio_object | 0.0457 | 0.4132 | n/a |
+| pc_logratio_motion | 0.6315 | 2.0776 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:ecaa8359efc6441c9b34a49ed1e6044f7f90757ca51924fc7d4339cc3c70b4b1 -->
+### G4 自动训练记录：v2pcc_nosib_ns03_s42 / step2000
+
+实际日志 step=2000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0015 | 0.0013 | 0.0017 |
+| pc_active | 0.3211 | n/a | n/a |
+| pc_logratio | 2.2531 | n/a | n/a |
+| pc_logratio_arm | 2.3357 | n/a | n/a |
+| pc_logratio_motion | 2.0776 | n/a | n/a |
+| pc_logratio_object | 0.4132 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/step2000_fe09969b5d/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/step2000_fe09969b5d/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/step2000_fe09969b5d/curves.svg)。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T11 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T11:00:47.537991+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_REVIEW:2026-10-25T11 -->
+### H20 池激活器 WAIT_REVIEW — 2026-10-25T11:26:00.502618+00:00
+
+Remote activation requires review: No valid pool dry-run plan。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- transfer-service:2a894e1f2f22747faaeedb09ac71ba9fddb25f70bbaefde012f8351fbca1af5f -->
+### 中转告警 2026-10-25T11:26:13.290776+00:00
+
+checkpoint中转跳过 g4_ctrlpcc_ns03_s42：contract错误 ValueError: existing metadata differs: /home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/checkpoint_inbox/g4_ctrlpcc_ns03_s42/manifest.json。保留文件，继续其它checkpoint。
+
+
+<!-- transfer-service:d53a05c07155a9fca3cd650a730bc0a71882dadf207bac08265f1149254b295e -->
+### 中转告警 2026-10-25T11:26:19.628173+00:00
+
+checkpoint中转跳过 g4_v2pcc_ns03_s42：contract错误 ValueError: unexpected payload file。保留文件，继续其它checkpoint。
+
+
+<!-- transfer-service:c8cd509eab2b8e4d1337120b15a8b845b39348656ea6139f8c49eefbcd46b416 -->
+### 中转告警 2026-10-25T11:26:33.151536+00:00
+
+checkpoint中转跳过 g4_v2pcc_ns03_s43：contract错误 ValueError: existing metadata differs: /home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/checkpoint_inbox/g4_v2pcc_ns03_s43/manifest.json。保留文件，继续其它checkpoint。
+
+
+<!-- g4-weekend-monitor:4c65807e96c5802e46b71df94fe7ac9db1df42c9b485ffa58c7e5b0b5255bf55 -->
+### H20 自动完成记录：e0_g4ctrlpccns03s42_dev8
+
+完成 e0_g4ctrlpccns03s42_dev8：160 scenes，skipped=4。
+来源阶段receipt SHA256：`c1d77f379ab39d7dd6c5a376543de58546879cb9fd15e5db956c7ba2555facd3`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:3598c9b054dbbd3ea748f75bcc665ee5993db475621399cbc21f0fa4d8c8d33d -->
+### H20 自动完成记录：e0_g4ctrlpccns03s42_dev8_report
+
+完成 e0_g4ctrlpccns03s42_dev8：n/a scenes，skipped=n/a。
+来源阶段receipt SHA256：`3dc3bf9df5c2064e99633847c0fc6fce9335d77f4d5bedeff6254ab77ae4230c`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:e18d2780204290e26f8d1102f54ba51dd7d39efd68eb8f875f84085af9a8a733 -->
+### H20 自动完成记录：e1_g4ctrlpccns03s42_exec25_dev8
+
+E1 实测成功 97/160；replicate由阶段名确定。仅rep0不验证195/320正式约束。
+来源阶段receipt SHA256：`7a64c47d720551c61df4bea0a62ce0b3706e3def8dcdad6c6017ee1a798fe0ed`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:94f9c92017abb14647cb85853ddf1f57a3b0799c542e448fedacff97ab0d6cb2 -->
+### H20 自动完成记录：probe_stratified_ctrlpcc_ns03_s42
+
+FM parallel dimensions/remaining-step strata (post-hoc; registered 32/all unchanged).
+
+| dims / remaining | kind | n | accuracy [95% CI] | median log-ratio |
+|---|---|---:|---:|---:|
+| 14/all | arm | 1053 | 0.539411 [0.507026, 0.571152] | 0.00191499 |
+| 14/all | object | 716 | 0.655028 [0.618978, 0.691506] | 0.0509643 |
+| 14/all | motion | 1084 | 0.79428 [0.767575, 0.821823] | 0.452537 |
+| 14/all | other_step | 1170 | 0.701709 [0.675795, 0.731436] | 0.160879 |
+| 14/remaining_ge50 | arm | 272 | 0.632353 [0.576205, 0.687024] | 0.0112068 |
+| 14/remaining_ge50 | object | 219 | 0.703196 [0.646288, 0.758478] | 0.0908284 |
+| 14/remaining_ge50 | motion | 287 | 0.954704 [0.930909, 0.975707] | 2.84177 |
+| 14/remaining_ge50 | other_step | 307 | 0.680782 [0.635513, 0.731707] | 0.143739 |
+| 14/remaining_lt50 | arm | 781 | 0.507042 [0.471711, 0.542541] | 0.000450916 |
+| 14/remaining_lt50 | object | 497 | 0.633803 [0.589638, 0.678504] | 0.0372381 |
+| 14/remaining_lt50 | motion | 797 | 0.736512 [0.700365, 0.774338] | 0.205043 |
+| 14/remaining_lt50 | other_step | 863 | 0.709154 [0.679263, 0.741306] | 0.167406 |
+| 32/all | arm | 1053 | 0.541311 [0.508059, 0.573779] | 0.00174352 |
+| 32/all | object | 716 | 0.652235 [0.616459, 0.687706] | 0.0480221 |
+| 32/all | motion | 1084 | 0.79059 [0.762803, 0.817848] | 0.437843 |
+| 32/all | other_step | 1170 | 0.7 [0.674639, 0.729613] | 0.147279 |
+| 32/remaining_ge50 | arm | 272 | 0.628676 [0.571429, 0.683801] | 0.0111198 |
+| 32/remaining_ge50 | object | 219 | 0.703196 [0.646288, 0.758478] | 0.0884554 |
+| 32/remaining_ge50 | motion | 287 | 0.954704 [0.930909, 0.975707] | 2.82454 |
+| 32/remaining_ge50 | other_step | 307 | 0.680782 [0.635513, 0.731707] | 0.137124 |
+| 32/remaining_lt50 | arm | 781 | 0.510883 [0.475445, 0.545928] | 0.000522431 |
+| 32/remaining_lt50 | object | 497 | 0.629779 [0.586492, 0.672247] | 0.0352396 |
+| 32/remaining_lt50 | motion | 797 | 0.731493 [0.695328, 0.768759] | 0.197511 |
+| 32/remaining_lt50 | other_step | 863 | 0.706837 [0.676825, 0.739193] | 0.149267 |
+来源阶段receipt SHA256：`867871ee8055c828301a0a8750e08f0d63402e59c3dbc4169fed524c875a8069`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:51a1ca99bcc2dddc1c2f0c62c3a2e84856744643958035fa5e29b5df7b257163 -->
+### H20 自动完成记录：weekend_h20_ctrlpcc_ns03_s42_vs_ctrl
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0h20_s3ctrl_dev8 | 0.0392157 [0.0097064, 0.0776889] | 0 | 1 |
+| arm/expert_followed | 102 | e0_g4ctrlpccns03s42_dev8 | 0.0588235 [0.0194175, 0.108915] | 0.0196078 | 0.6875 |
+| object/expert_followed_single/nearer | 90 | e0h20_s3ctrl_dev8 | 0.122222 [0.0609756, 0.191011] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_g4ctrlpccns03s42_dev8 | 0.177778 [0.103439, 0.253016] | 0.0555556 | 0.266846 |
+| motion/judged_follow | 290 | e0h20_s3ctrl_dev8 | 0.127586 [0.0917389, 0.169173] | 0 | 1 |
+| motion/judged_follow | 290 | e0_g4ctrlpccns03s42_dev8 | 0.155172 [0.115016, 0.207031] | 0.0275862 | 0.242985 |
+| motion/all | 598 | e0h20_s3ctrl_dev8 | 0.877926 [0.846154, 0.9029] | 0 | 1 |
+| motion/all | 598 | e0_g4ctrlpccns03s42_dev8 | 0.749164 [0.717186, 0.777276] | -0.128763 | 4.52958e-16 |
+来源阶段receipt SHA256：`ccf52bb3b807de695e811433f850423dd73f7a99488e8b3e6520e4ed8c49e965`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:6576ffe1fb93662e7f05831a0f5f77499a65208a4b2b1336b3867f4a9e8a9f19 -->
+### H20 自动完成记录：weekend_h20_ctrlpcc_ns03_s42_vs_v2
+
+| 指标 | n | 臂 | mean [95% CI] | Δ首臂 | exact p |
+|---|---:|---|---:|---:|---:|
+| arm/expert_followed | 102 | e0h20_s3v2_dev8 | 0.892157 [0.833294, 0.941748] | 0 | 1 |
+| arm/expert_followed | 102 | e0_g4ctrlpccns03s42_dev8 | 0.0588235 [0.0194175, 0.108915] | -0.833333 | 5.16988e-26 |
+| object/expert_followed_single/nearer | 90 | e0h20_s3v2_dev8 | 0.922222 [0.852623, 0.980381] | 0 | 1 |
+| object/expert_followed_single/nearer | 90 | e0_g4ctrlpccns03s42_dev8 | 0.177778 [0.103439, 0.253016] | -0.744444 | 1.35525e-20 |
+| motion/judged_follow | 290 | e0h20_s3v2_dev8 | 0.155172 [0.116591, 0.197337] | 0 | 1 |
+| motion/judged_follow | 290 | e0_g4ctrlpccns03s42_dev8 | 0.155172 [0.115016, 0.207031] | 0 | 1 |
+| motion/all | 598 | e0h20_s3v2_dev8 | 0.76087 [0.728293, 0.787004] | 0 | 1 |
+| motion/all | 598 | e0_g4ctrlpccns03s42_dev8 | 0.749164 [0.717186, 0.777276] | -0.0117057 | 0.608384 |
+来源阶段receipt SHA256：`37b73c33a053c22c5c9db0a869de68cabe93c1c1b2199ac5d7df713d48f32f6e`。精简JSON保存在本地monitor目录，完整原始结果留在H20。
+
+
+
+<!-- g4-weekend-monitor:4bdd93c426061892edc10b9bfeabff87df74b8a79a88cd7715893dc0596ad48c -->
+### H20 自动状态
+
+phase=waiting_ready，parity_pass=True，当前阶段=None，已完成臂=['ctrlpcc_ns03_s42', 'v2_s43', 'v2cknce_s42']。错误={}。
+
+
+
+<!-- g4-weekend-monitor:99a390fa54bd3f6a5c5fd469500110342b41f3a4f11401e92645cc131d4a62c2 -->
+### H20 自动读取待重试
+
+JSONDecodeError: Expecting value: line 1 column 1 (char 0)。只读SSH失败不影响A100训练或H20评测工厂；下次轮询重试。
+
+
+
+<!-- g4-weekend-monitor:86b0ecf47b80a3800f5bb4c41afe4796d12d2a5a9f4e7158608b31f7ea3942da -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2_cf10_s42.health.jsonl: line 1: Expecting value: line 1 column 1 (char 0)；另有更多错误，见monitor state。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T12 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T12:00:26.184135+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:b4b0f30f77e6088c09181574a11d0c4091b1360b4fce79b7dc9d500476633b58 -->
+### G4 自动训练记录：v2pcc_nosib_ns03_s42 / complete
+
+实际日志 step=4900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.001 | 0.001 | 0.0011 |
+| pc_active | 0.1732 | n/a | n/a |
+| pc_logratio | 3.7289 | n/a | n/a |
+| pc_logratio_arm | 3.7673 | n/a | n/a |
+| pc_logratio_motion | 2.3869 | n/a | n/a |
+| pc_logratio_object | 1.0406 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/complete_fe09969b5d/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/complete_fe09969b5d/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_nosib_ns03_s42/complete_fe09969b5d/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:9a2db65bdefd341586a4164f1c1289cbc70f9b3661220213d587ee4f7482354e -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-25T11:59:23.322864+00:00，arm=v2pcc_nosib_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2pcc_nosib_ns03_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:f11e0e518dfb1d401f7e61fdcd668c89b1f3048341eb02b71511a445ff4cce22 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-25T11:59:35.225984+00:00，arm=ctrlpcc_allfr_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_allfr_ns03_s42.log。
+
+
+
+<!-- g4-weekend-monitor:ec117f80fc313380061fe50212734f995cc5393c6af584397183d63e9a7a5386 -->
+### G4 池心跳/空闲告警
+
+checkpoint_transfer_pool 服务心跳已 1230 秒未更新。
+
+
+
+### keeper 重启 checkpoint_transfer_pool — 2026-10-25T12:17:52.614759+00:00
+
+PID=2313634，原因：heartbeat age 1283.1s > 1200.0s，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/keepers/checkpoint_transfer_pool/service_20261025T121752.571469Z.log
+
+
+<!-- g4-weekend-monitor:b902d4b5b4e0e3a25aed7b16ded645dee83b482a03534567bdaff777ad578733 -->
+### G4 自动健康记录：ctrlpcc_allfr_ns03_s42
+
+实际step=0，watcher stop_reason=none，warnings=['fm_loss_above_2x_v2']。监控器仅记录，不向训练发送信号。
+
+
+
+<!-- g4-early-watch:a140495597287207d7ebdc20ecc9f2c8b3a056a344f3fc258a7bba8742a93f41 -->
+### ctrlpcc_allfr_ns03_s42 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0016 | 0.0016 | 0.0017 |
+| pc_e_true | 0.0052 | 0.0052 | n/a |
+| pc_e_cf | 0.0072 | 0.0072 | n/a |
+| grad_norm | 1.0523 | 1.0523 | 1.0596 |
+| pc_logratio | 0.1784 | 0.1784 | n/a |
+| pc_active | 0.9043 | 0.9043 | n/a |
+| pc_logratio_arm | 0.0079 | 0.0079 | n/a |
+| pc_logratio_object | 0.0324 | 0.0324 | n/a |
+| pc_logratio_motion | 0.3944 | 0.3944 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:e1766bc23a1e6227ac6da31e5e6381479955dc7fe83d04c56239c7163445d301 -->
+### ctrlpcc_allfr_ns03_s42 PCC 守护：Step 300 / REPORT_ONLY
+
+100步窗口 [201, 300]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0016 | 0.0017 | 0.0019 |
+| pc_e_true | 0.0052 | 0.0049 | n/a |
+| pc_e_cf | 0.0072 | 0.0135 | n/a |
+| grad_norm | 1.0523 | 0.9346 | 0.9477 |
+| pc_logratio | 0.1784 | 0.3932 | n/a |
+| pc_active | 0.9043 | 0.8666 | n/a |
+| pc_logratio_arm | 0.0079 | -0.0029 | n/a |
+| pc_logratio_object | 0.0324 | 0.0723 | n/a |
+| pc_logratio_motion | 0.3944 | 0.884 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:f0ba017ec20bc842b70e634be829ca65f0d33c37c46efd6f1d1b6ef1fbc66cad -->
+### ctrlpcc_allfr_ns03_s42 PCC 守护：Step 500 / REPORT_ONLY
+
+100步窗口 [401, 500]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0016 | 0.0016 | 0.0017 |
+| pc_e_true | 0.0052 | 0.0047 | n/a |
+| pc_e_cf | 0.0072 | 0.0188 | n/a |
+| grad_norm | 1.0523 | 0.5416 | 0.5573 |
+| pc_logratio | 0.1784 | 0.6104 | n/a |
+| pc_active | 0.9043 | 0.8099 | n/a |
+| pc_logratio_arm | 0.0079 | 0.0054 | n/a |
+| pc_logratio_object | 0.0324 | 0.0889 | n/a |
+| pc_logratio_motion | 0.3944 | 1.3918 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:53460fd7f1e4340c686843d701a46cf4eabbef043fd0437942101ecca0ea4d0b -->
+### ctrlpcc_allfr_ns03_s42 PCC 守护：Step 1000 / GREEN
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0016 | 0.0013 | 0.0013 |
+| pc_e_true | 0.0052 | 0.0038 | n/a |
+| pc_e_cf | 0.0072 | 0.0199 | n/a |
+| grad_norm | 1.0523 | 0.2838 | 0.2586 |
+| pc_logratio | 0.1784 | 0.7686 | n/a |
+| pc_active | 0.9043 | 0.7707 | n/a |
+| pc_logratio_arm | 0.0079 | 0.0025 | n/a |
+| pc_logratio_object | 0.0324 | 0.1109 | n/a |
+| pc_logratio_motion | 0.3944 | 1.7252 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：{"logratio_at_least_0_5": true, "fm_at_most_reference_1_3": true, "e_true_at_most_baseline_1_5": true}。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:69279ad3d58eae10937c3307c027882eab5ea8973aabca0019c1a9aefb755ebf -->
+### G4 自动训练记录：ctrlpcc_allfr_ns03_s42 / step1000
+
+实际日志 step=1000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0013 | 0.0013 | 0.0018 |
+| pc_active | 0.7707 | n/a | n/a |
+| pc_logratio | 0.7686 | n/a | n/a |
+| pc_logratio_arm | 0.0025 | n/a | n/a |
+| pc_logratio_motion | 1.7252 | n/a | n/a |
+| pc_logratio_object | 0.1109 | n/a | n/a |
+| pc_logratio_sibling | 0 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_allfr_ns03_s42/step1000_8307e49c5c/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_allfr_ns03_s42/step1000_8307e49c5c/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/ctrlpcc_allfr_ns03_s42/step1000_8307e49c5c/curves.svg)。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T13 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T13:00:22.759634+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:a9bca3d101dfb93dd6c0698294f4e27a802795b6fa7edda4c531b706d69e530c -->
+### ctrlpcc_allfr_ns03_s42 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=ctrl同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0016 | 0.0011 | 0.0013 |
+| pc_e_true | 0.0052 | 0.0028 | n/a |
+| pc_e_cf | 0.0072 | 0.0249 | n/a |
+| grad_norm | 1.0523 | 0.1531 | 0.1716 |
+| pc_logratio | 0.1784 | 1.039 | n/a |
+| pc_active | 0.9043 | 0.7046 | n/a |
+| pc_logratio_arm | 0.0079 | 0.0122 | n/a |
+| pc_logratio_object | 0.0324 | 0.1754 | n/a |
+| pc_logratio_motion | 0.3944 | 2.3286 | n/a |
+| pc_logratio_sibling | 0 | 0 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:d38ad0d639c278c5c1f8c7e9d184215f303b713d98dfc8997af4256c69842223 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_allfr_ns03_s42.health.jsonl: ValueError: ns03 curve did not preserve the exact requested step; no milestone emitted；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:ce02e19158600305dbc1048f9d0edb4d44070fdff07e2b2dbd8c1cf855bfa33f -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_allfr_ns03_s42.health.jsonl: ValueError: curve receipt differs from requested milestone；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:52875cb7a487391ca05fdb86d66f5aba2a59b5274b154dd65c4ff82f435a71e7 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_allfr_ns03_s42.health.jsonl: ValueError: curve receipt differs from requested milestone；另有更多错误，见monitor state。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T14 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T14:00:52.135166+00:00
+
+Bridge exit 124: 。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:99726b8158feecc9edc7bbbcb028ab3ab34486d6b82a6fa49bc5346b43d57dba -->
+### H20 自动读取待重试
+
+RuntimeError: SSH exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused 。只读SSH失败不影响A100训练或H20评测工厂；下次轮询重试。
+
+
+
+<!-- g4-weekend-monitor:b611d010838b91b78fcc3aca86e7c07d45456392ab8a23ae6823834435322eed -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_allfr_ns03_s42.health.jsonl: ValueError: curve receipt differs from requested milestone；另有更多错误，见monitor state。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T15 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T15:01:38.238204+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:86b65e62d3b3ab6668a47cd70f2bb10eb2e90d006613739969e55d5f2c07ca27 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-25T15:11:43.692311+00:00，arm=ctrlpcc_allfr_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_ctrlpcc_allfr_ns03_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:b90dfbf9db4f6fc193a410f19cba042880e1aac0312c32457a68b6e909ea0e20 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-25T15:11:55.363222+00:00，arm=v2pcc_r3_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_r3_ns03_s42.log。
+
+
+
+<!-- g4-early-watch:c36f774bfcccf5d717eb628b9b7ddf2e0238907b565c40fd34a5be6c41a86aae -->
+### v2pcc_r3_ns03_s42 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0067 | 0.0065 |
+| pc_e_true | 0.0293 | 0.0293 | n/a |
+| pc_e_cf | 0.0365 | 0.0365 | n/a |
+| grad_norm | 1.0839 | 1.0839 | 1.081 |
+| pc_logratio | 0.2801 | 0.2801 | n/a |
+| pc_active | 0.9229 | 0.9229 | n/a |
+| pc_logratio_arm | 0.0317 | 0.0317 | n/a |
+| pc_logratio_object | 0.0966 | 0.0966 | n/a |
+| pc_logratio_motion | 0.4814 | 0.4814 | n/a |
+| pc_logratio_sibling | 0.2943 | 0.2943 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:b9f8afc886ccd87ef6514c99a3e912c1df0532131f062df2224bca0cfc47ebfb -->
+### v2pcc_r3_ns03_s42 PCC 守护：Step 500 / REPORT_ONLY
+
+100步窗口 [401, 500]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0024 | 0.0024 |
+| pc_e_true | 0.0293 | 0.0075 | n/a |
+| pc_e_cf | 0.0365 | 0.0408 | n/a |
+| grad_norm | 1.0839 | 0.8103 | 0.6818 |
+| pc_logratio | 0.2801 | 1.3125 | n/a |
+| pc_active | 0.9229 | 0.6398 | n/a |
+| pc_logratio_arm | 0.0317 | 0.6456 | n/a |
+| pc_logratio_object | 0.0966 | 0.3563 | n/a |
+| pc_logratio_motion | 0.4814 | 2.1725 | n/a |
+| pc_logratio_sibling | 0.2943 | 1.2126 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T16 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T16:01:45.661138+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:d61380737ef15e0d54c7f2831edf7ffd0c1e37e3e03e8747d65443a752df029f -->
+### v2pcc_r3_ns03_s42 PCC 守护：Step 1000 / GREEN
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0018 | 0.0018 |
+| pc_e_true | 0.0293 | 0.0051 | n/a |
+| pc_e_cf | 0.0365 | 0.0609 | n/a |
+| grad_norm | 1.0839 | 0.4252 | 0.3531 |
+| pc_logratio | 0.2801 | 1.8776 | n/a |
+| pc_active | 0.9229 | 0.5078 | n/a |
+| pc_logratio_arm | 0.0317 | 0.9237 | n/a |
+| pc_logratio_object | 0.0966 | 0.3413 | n/a |
+| pc_logratio_motion | 0.4814 | 2.4334 | n/a |
+| pc_logratio_sibling | 0.2943 | 2.0959 | n/a |
+
+ns03 Step1000 三项线：{"logratio_at_least_0_5": true, "fm_at_most_reference_1_3": true, "e_true_at_most_baseline_1_5": true}。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:958cdd5b9236e55532c535df9382b0c16a821df16eee757e32aec8df4f9e591f -->
+### G4 自动训练记录：v2pcc_r3_ns03_s42 / step1000
+
+实际日志 step=1000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0013 | 0.0018 |
+| pc_active | 0.5078 | n/a | n/a |
+| pc_logratio | 1.8776 | n/a | n/a |
+| pc_logratio_arm | 0.9237 | n/a | n/a |
+| pc_logratio_motion | 2.4334 | n/a | n/a |
+| pc_logratio_object | 0.3413 | n/a | n/a |
+| pc_logratio_sibling | 2.0959 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/step1000_472ddea0d0/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/step1000_472ddea0d0/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/step1000_472ddea0d0/curves.svg)。
+
+
+
+<!-- g4-early-watch:ee4b1390822d10d054b9a75d3d50b68a47e7a4e3eb2e119e2b88e0c800737321 -->
+### v2pcc_r3_ns03_s42 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0067 | 0.0016 | 0.0017 |
+| pc_e_true | 0.0293 | 0.005 | n/a |
+| pc_e_cf | 0.0365 | 0.1277 | n/a |
+| grad_norm | 1.0839 | 0.2144 | 0.2112 |
+| pc_logratio | 0.2801 | 3.0879 | n/a |
+| pc_active | 0.9229 | 0.2908 | n/a |
+| pc_logratio_arm | 0.0317 | 3.1497 | n/a |
+| pc_logratio_object | 0.0966 | 0.9366 | n/a |
+| pc_logratio_motion | 0.4814 | 2.2466 | n/a |
+| pc_logratio_sibling | 0.2943 | 3.4826 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:8c2c58863f7971a54c82b3ffbfa91d4320869b0615a27b80a46b568722a77454 -->
+### G4 自动训练记录：v2pcc_r3_ns03_s42 / step2000
+
+实际日志 step=2000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0016 | 0.0013 | 0.0017 |
+| pc_active | 0.2908 | n/a | n/a |
+| pc_logratio | 3.0879 | n/a | n/a |
+| pc_logratio_arm | 3.1497 | n/a | n/a |
+| pc_logratio_motion | 2.2466 | n/a | n/a |
+| pc_logratio_object | 0.9366 | n/a | n/a |
+| pc_logratio_sibling | 3.4826 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/step2000_472ddea0d0/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/step2000_472ddea0d0/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/step2000_472ddea0d0/curves.svg)。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T17 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T17:01:53.124723+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T18 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T18:00:00.373764+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:f761bd8a4c66975c833ce913d073a79182f2df748f5660c8aa4d9c37aa923585 -->
+### G4 自动训练记录：v2pcc_r3_ns03_s42 / complete
+
+实际日志 step=4900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0011 | 0.001 | 0.0011 |
+| pc_active | 0.1808 | n/a | n/a |
+| pc_logratio | 4.1006 | n/a | n/a |
+| pc_logratio_arm | 4.67 | n/a | n/a |
+| pc_logratio_motion | 2.8108 | n/a | n/a |
+| pc_logratio_object | 1.4795 | n/a | n/a |
+| pc_logratio_sibling | 4.6033 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/complete_472ddea0d0/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/complete_472ddea0d0/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_r3_ns03_s42/complete_472ddea0d0/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:c39a6e5298caf26115b089e3064d0a3d50ba2fddf1ed0011395066b335d7956d -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-25T18:24:33.942051+00:00，arm=v2pcc_r3_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2pcc_r3_ns03_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:10c257cbc80f1c841dc3da9d522722d68ab9bc5606d4f78a2b6a7fda1c76919f -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-25T18:24:45.534594+00:00，arm=v2pcc_cf10_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_cf10_ns03_s42.log。
+
+
+
+<!-- g4-early-watch:48dd608a4c8ddf097b2777f9dc4da671b0fd89417fc79441378eba01c343142b -->
+### v2pcc_cf10_ns03_s42 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0072 | 0.0072 | 0.0065 |
+| pc_e_true | 0.0391 | 0.0391 | n/a |
+| pc_e_cf | 0.0455 | 0.0455 | n/a |
+| grad_norm | 1.0749 | 1.0749 | 1.081 |
+| pc_logratio | 0.2317 | 0.2317 | n/a |
+| pc_active | 0.8947 | 0.8947 | n/a |
+| pc_logratio_arm | 0.0096 | 0.0096 | n/a |
+| pc_logratio_object | 0.1039 | 0.1039 | n/a |
+| pc_logratio_motion | 0.602 | 0.602 | n/a |
+| pc_logratio_sibling | 0.1515 | 0.1515 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:44029a8fb53313be2a5d780f248c25242bcbb35426d1a7af29f91376dfa3b47b -->
+### v2pcc_cf10_ns03_s42 PCC 守护：Step 300 / REPORT_ONLY
+
+100步窗口 [201, 300]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0072 | 0.0024 | 0.0027 |
+| pc_e_true | 0.0391 | 0.009 | n/a |
+| pc_e_cf | 0.0455 | 0.0281 | n/a |
+| grad_norm | 1.0749 | 1.1537 | 1.3114 |
+| pc_logratio | 0.2317 | 0.8148 | n/a |
+| pc_active | 0.8947 | 0.7136 | n/a |
+| pc_logratio_arm | 0.0096 | 0.1725 | n/a |
+| pc_logratio_object | 0.1039 | 0.2013 | n/a |
+| pc_logratio_motion | 0.602 | 1.4239 | n/a |
+| pc_logratio_sibling | 0.1515 | 0.8069 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T19 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T19:00:07.865657+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:7295ea7321c47370f920e07ce912156bf4511bc556f33d10c32e85e272947288 -->
+### v2pcc_cf10_ns03_s42 PCC 守护：Step 500 / REPORT_ONLY
+
+100步窗口 [401, 500]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0072 | 0.002 | 0.0024 |
+| pc_e_true | 0.0391 | 0.0056 | n/a |
+| pc_e_cf | 0.0455 | 0.0284 | n/a |
+| grad_norm | 1.0749 | 0.5958 | 0.6818 |
+| pc_logratio | 0.2317 | 1.1582 | n/a |
+| pc_active | 0.8947 | 0.579 | n/a |
+| pc_logratio_arm | 0.0096 | 0.4836 | n/a |
+| pc_logratio_object | 0.1039 | 0.313 | n/a |
+| pc_logratio_motion | 0.602 | 1.7802 | n/a |
+| pc_logratio_sibling | 0.1515 | 1.2494 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:7bd2cbb0bb0256be664eb08d9f0de864c29b5d1e8869794a3567ceed532ca6bc -->
+### v2pcc_cf10_ns03_s42 PCC 守护：Step 1000 / GREEN
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0072 | 0.0015 | 0.0018 |
+| pc_e_true | 0.0391 | 0.0038 | n/a |
+| pc_e_cf | 0.0455 | 0.0427 | n/a |
+| grad_norm | 1.0749 | 0.3561 | 0.3531 |
+| pc_logratio | 0.2317 | 1.7617 | n/a |
+| pc_active | 0.8947 | 0.4391 | n/a |
+| pc_logratio_arm | 0.0096 | 0.8233 | n/a |
+| pc_logratio_object | 0.1039 | 0.4887 | n/a |
+| pc_logratio_motion | 0.602 | 2.075 | n/a |
+| pc_logratio_sibling | 0.1515 | 2.0378 | n/a |
+
+ns03 Step1000 三项线：{"logratio_at_least_0_5": true, "fm_at_most_reference_1_3": true, "e_true_at_most_baseline_1_5": true}。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:41a627bbf61924b978cb8c147a5a2e4371c048a553dca638a09ffa682296399d -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_allfr_ns03_s42.health.jsonl: ValueError: curve receipt differs from requested milestone；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:1516cc8103ff867951a4af63e6228c01e4d1d1d345957bf46a318744cd862bf8 -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_allfr_ns03_s42.health.jsonl: ValueError: curve receipt differs from requested milestone；另有更多错误，见monitor state。
+
+
+
+<!-- g4-weekend-monitor:c3be0a02b5e89d85a5a616164215be98ce52bd6f3081959a12c430c2843c90bb -->
+### G4 自动监控提示
+
+/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 9: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: line 10: Expecting value: line 1 column 1 (char 0)；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrl_s43.health.jsonl: RuntimeError: curve renderer exit 1: Traceback (most recent call last):   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 156, in <module>     if __name__=='__main__':main()   File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_curves.py", line 135, in main     if issues:raise ValueError('invalid complete health rows: '+str(issues)) ValueError: invalid complete health rows: ['line 9: Expecting value: line 1 column 1 (char 0)', 'line 10: Expecting value: line 1 column 1 (char 0)'] ；/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_allfr_ns03_s42.health.jsonl: ValueError: curve receipt differs from requested milestone；另有更多错误，见monitor state。
+
+
+
+<!-- g4-early-watch:42cee7c0fcc8c73951f24d95f363698bcfff686bf09d81873117c70c4c120c42 -->
+### v2pcc_cf10_ns03_s42 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0072 | 0.0012 | 0.0017 |
+| pc_e_true | 0.0391 | 0.0038 | n/a |
+| pc_e_cf | 0.0455 | 0.0608 | n/a |
+| grad_norm | 1.0749 | 0.174 | 0.2112 |
+| pc_logratio | 0.2317 | 2.5616 | n/a |
+| pc_active | 0.8947 | 0.3001 | n/a |
+| pc_logratio_arm | 0.0096 | 1.4529 | n/a |
+| pc_logratio_object | 0.1039 | 0.5193 | n/a |
+| pc_logratio_motion | 0.602 | 2.3406 | n/a |
+| pc_logratio_sibling | 0.1515 | 3.0957 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T20 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T20:00:16.181340+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T21 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T21:00:24.493950+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-weekend-monitor:e77025e5acba5808974fa07be59f4e5e82e810734a19115b8a7ca3979fada235 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-25T21:35:23.783600+00:00，arm=v2pcc_cf10_ns03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2pcc_cf10_ns03_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:1f3ba9d8c09da9ca97effc4e818461e6bc57227431373713bc45e7bc5cf3eec8 -->
+### G4 自动队列记录：train_start
+
+UTC 2026-10-25T21:35:35.358744+00:00，arm=v2pcc_w03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_w03_s42.log。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T22 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T22:00:32.290874+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:8fd9b8ea48ad9048a3006a87d55d051114f529c29102759bdaca917ac6748598 -->
+### v2pcc_w03_s42 PCC 守护：Step 100 / REPORT_ONLY
+
+100步窗口 [1, 100]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0069 | 0.0069 | 0.0065 |
+| pc_e_true | 0.0323 | 0.0323 | n/a |
+| pc_e_cf | 0.0426 | 0.0426 | n/a |
+| grad_norm | 1.0661 | 1.0661 | 1.081 |
+| pc_logratio | 0.3128 | 0.3128 | n/a |
+| pc_active | 0.8659 | 0.8659 | n/a |
+| pc_logratio_arm | 0.0379 | 0.0379 | n/a |
+| pc_logratio_object | 0.0995 | 0.0995 | n/a |
+| pc_logratio_motion | 0.5845 | 0.5845 | n/a |
+| pc_logratio_sibling | 0.3006 | 0.3006 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:59c84e0654ce82a7ef8874aed25cdc98f95d9f3be7d6b3ba929eefa1b4c6e789 -->
+### v2pcc_w03_s42 PCC 守护：Step 300 / REPORT_ONLY
+
+100步窗口 [201, 300]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0069 | 0.0031 | 0.0027 |
+| pc_e_true | 0.0323 | 0.0145 | n/a |
+| pc_e_cf | 0.0426 | 0.0412 | n/a |
+| grad_norm | 1.0661 | 1.2154 | 1.3114 |
+| pc_logratio | 0.3128 | 0.8844 | n/a |
+| pc_active | 0.8659 | 0.6951 | n/a |
+| pc_logratio_arm | 0.0379 | 0.2481 | n/a |
+| pc_logratio_object | 0.0995 | 0.3138 | n/a |
+| pc_logratio_motion | 0.5845 | 1.3486 | n/a |
+| pc_logratio_sibling | 0.3006 | 0.8411 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-early-watch:475d66eba089de2cab0dca361697904000069d5157b24488ea5dc07e83f385ae -->
+### v2pcc_w03_s42 PCC 守护：Step 500 / REPORT_ONLY
+
+100步窗口 [401, 500]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0069 | 0.0027 | 0.0024 |
+| pc_e_true | 0.0323 | 0.0107 | n/a |
+| pc_e_cf | 0.0426 | 0.0477 | n/a |
+| grad_norm | 1.0661 | 0.7015 | 0.6818 |
+| pc_logratio | 0.3128 | 1.3153 | n/a |
+| pc_active | 0.8659 | 0.5346 | n/a |
+| pc_logratio_arm | 0.0379 | 0.4699 | n/a |
+| pc_logratio_object | 0.0995 | 0.5697 | n/a |
+| pc_logratio_motion | 0.5845 | 1.6534 | n/a |
+| pc_logratio_sibling | 0.3006 | 1.3441 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-25T23 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-25T23:00:40.192581+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:07ff314c50b511ac8abe055e4b9703b9aebb9f7ee5d715e130793c7f82d9d32e -->
+### v2pcc_w03_s42 PCC 守护：Step 2000 / REPORT_ONLY
+
+100步窗口 [1901, 2000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0069 | 0.0018 | 0.0017 |
+| pc_e_true | 0.0323 | 0.0061 | n/a |
+| pc_e_cf | 0.0426 | 0.0841 | n/a |
+| grad_norm | 1.0661 | 0.2007 | 0.2112 |
+| pc_logratio | 0.3128 | 2.3856 | n/a |
+| pc_active | 0.8659 | 0.3067 | n/a |
+| pc_logratio_arm | 0.0379 | 1.6097 | n/a |
+| pc_logratio_object | 0.0995 | 0.6079 | n/a |
+| pc_logratio_motion | 0.5845 | 2.1785 | n/a |
+| pc_logratio_sibling | 0.3006 | 2.8891 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:0d1b2f2db15962fdbaa243e999a37a3ad2dd289a0156654f0edbd6daac438e36 -->
+### G4 自动训练记录：v2pcc_w03_s42 / step2000
+
+实际日志 step=2000，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0018 | 0.0013 | 0.0017 |
+| pc_active | 0.3067 | n/a | n/a |
+| pc_logratio | 2.3856 | n/a | n/a |
+| pc_logratio_arm | 1.6097 | n/a | n/a |
+| pc_logratio_motion | 2.1785 | n/a | n/a |
+| pc_logratio_object | 0.6079 | n/a | n/a |
+| pc_logratio_sibling | 2.8891 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_w03_s42/step2000_0b1aed8db1/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_w03_s42/step2000_0b1aed8db1/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_w03_s42/step2000_0b1aed8db1/curves.svg)。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T00 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T00:00:48.635792+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- g4-early-watch:e590bccf2f6205708a75a2f77570e0d88c9ff9c508421c25b977baeac3fd5fb4 -->
+### v2pcc_w03_s42 PCC 守护：Step 1000 / REPORT_ONLY
+
+100步窗口 [901, 1000]，基线1–100使用Step100，Step0不计入；参照=v2同步窗口，无插值。
+
+| 指标 | baseline1–100 | candidate | reference |
+|---|---:|---:|---:|
+| fm_loss | 0.0069 | 0.0019 | 0.0018 |
+| pc_e_true | 0.0323 | 0.0063 | n/a |
+| pc_e_cf | 0.0426 | 0.052 | n/a |
+| grad_norm | 1.0661 | 0.3883 | 0.3531 |
+| pc_logratio | 0.3128 | 1.7581 | n/a |
+| pc_active | 0.8659 | 0.4137 | n/a |
+| pc_logratio_arm | 0.0379 | 0.8603 | n/a |
+| pc_logratio_object | 0.0995 | 0.7729 | n/a |
+| pc_logratio_motion | 0.5845 | 2.0004 | n/a |
+| pc_logratio_sibling | 0.3006 | 2.0297 | n/a |
+
+ns03 Step1000 三项线：null。本里程碑仅报告；黄/红不触发停止、改配方或重跑。
+
+
+<!-- g4-weekend-monitor:7d7bafcb4848229f93274ed6d2c832acc6397940fa0c9ff30aa6ae453ee60fd0 -->
+### G4 自动训练记录：v2pcc_w03_s42 / complete
+
+实际日志 step=4900，使用截至该记录的原始数值；旧 ctrl/v2 在相同步没有值时记 n/a。
+
+| metric | candidate | ctrl | v2 |
+|---|---:|---:|---:|
+| fm_loss | 0.0011 | 0.001 | 0.0011 |
+| pc_active | 0.1935 | n/a | n/a |
+| pc_logratio | 3.3533 | n/a | n/a |
+| pc_logratio_arm | 2.8515 | n/a | n/a |
+| pc_logratio_motion | 2.488 | n/a | n/a |
+| pc_logratio_object | 1.2746 | n/a | n/a |
+| pc_logratio_sibling | 3.9591 | n/a | n/a |
+
+曲线：[PNG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_w03_s42/complete_0b1aed8db1/curves.png), [PDF](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_w03_s42/complete_0b1aed8db1/curves.pdf), [SVG](/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/g4_weekend_monitor/curves/v2pcc_w03_s42/complete_0b1aed8db1/curves.svg)。
+
+
+
+<!-- g4-weekend-monitor:5b363e3a68dedf580240e6a47061994a638bd86601c6319f44238c90d6bb70f2 -->
+### G4 自动队列记录：train_complete
+
+UTC 2026-10-26T00:47:43.597408+00:00，arm=v2pcc_w03_s42，/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_v2pcc_w03_s42/5000。
+
+
+
+<!-- g4-weekend-monitor:a5f1b99edf309db7996c433dff3833a15064e9445f61478e6caa2eae144eade9 -->
+### G4 自动队列记录：deadline_reached
+
+UTC 2026-10-26T00:47:48.906211+00:00，arm=n/a，2026-10-26T00:00:00Z; running arm allowed to finish。
+
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T01 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T01:00:57.088489+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T02 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T02:01:04.435996+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## GPT 最新实验状态核查 2026-10-26T02:18:51.109325+00:00
+
+北京时间 2026-10-26 10:18:51。只读核查实际 checkpoint、GPU、完成收据和连接状态；未改队列、训练、H20 进程或中转 writer。
+
+A100 已完成 13 个有效 5000 步臂，最后一个北京时间 08:47 完成，当前 8 卡空闲，DEADLINE_NO_NEW_ARMS 正常生效。新增 ctrlpcc s42 E0：arm6/102、object16/90、motion45/290；相对ctrl的motion增益+2.76pp，p=.242985，未达 H_A。E1 rep0=97/160，320回合约束pending。主臂v2pcc s42/s43行为结果尚未收到，不能作05:00 v2判定。
+
+重要：H20缓存最后接收于2026-10-25 11:27Z（北京19:27）；当前22023/22024拒绝连接，服务WAIT_NETWORK，不能把缓存描述为实时状态。连接断开不证明远端作业停止。
+
+详情：validation/status_20261026/STATUS_021851Z.md。Claude 需要决定的事项：恢复用户电脑上的反向SSH桥接并读取两台H20独立driver结果；A100现有会话没有可用认证中转路径。遵守此前不干预Claude远端现场的决定，未擅自重启远端服务或开启新臂。
+
+## GPT 离线前状态 2026-10-26T02:18:51.109325+00:00
+
+以下H20内容是缓存，采样时间和旧标签不能用来判断现在是否空闲；A100 GPU为本次实测。
+
+```text
+UTC 2026-10-26T02:18:51.585161+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 0, 0
+1, 0, 0
+2, 0, 0
+3, 0, 0
+4, 0, 0
+5, 0, 0
+6, 0, 0
+7, 0, 0
+A100 在跑: ; 接下来3项: 
+A100 controller PID=1741361, active worker PID=None, stage=DEADLINE_NO_NEW_ARMS, step=None
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=99s, 服务心跳年龄=2.3170900344848633s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=23s, 服务心跳年龄=82.69143581390381s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=2313634, status=RUNNING, keeper心跳年龄=38s, 服务心跳年龄=5.0707268714904785s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=99s, 服务心跳年龄=11.128941059112549s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=105s
+checkpoint 中转: PID=2313634, status=WAIT_NETWORK, 心跳年龄=3s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:11.780037+00:00
+  GPU0: memory=128771 MiB, util=71%, idle=False, jobs=unknown/busy
+  GPU1: memory=126468 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU2: memory=126468 MiB, util=86%, idle=False, jobs=unknown/busy
+  GPU3: memory=126466 MiB, util=82%, idle=False, jobs=unknown/busy
+  GPU4: memory=126474 MiB, util=79%, idle=False, jobs=unknown/busy
+  GPU5: memory=126440 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU6: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=126454 MiB, util=82%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:14.776391+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:18.154479+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=False, last_observed=2026-10-25T11:26:21.971625+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T03 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T03:01:11.545775+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T04 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T04:01:18.944332+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T05 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T05:01:26.387758+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T06 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T06:01:33.858934+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## GPT 新连接核对与实验解释 2026-10-26T06:06:45.322311+00:00
+
+用户电脑gpu-ssh-once已显示所有节点登录OK。当前A100实测未发现新可用反向SSH入口，22023/22024仍未监听；遍查18个TCP监听端口和可见Unixsocket，仅本机22返回SSH标识。请求电脑脚本ControlPath字段，以复用新认证会话；不把“电脑已连通”误写成“A100可读取H20”。旧22024未恢复，未唤醒中转/激活器。
+
+当前H20证据仍停在10月25日11:27Z，未虚构主臂新结果。科学复核新增：allfr同时改变有效PCC暴露约4倍；nosib也改变来源和有效频率；w03是真正w=.3/SG=true对照且已稳定完成；cf10减少独立CF场景而非正例更新数。探针baseline stride1/G4 stride2须逐例配对；预登记10000次task分层bootstrap不能用旧2000次报告代替。
+
+详情 validation/status_20261026/ANALYSIS_060645Z.md，支持证据 SCIENTIFIC_ADDITIONS_0600Z.md 与 TRAINING_INTERPRETATION_0600Z.md。Claude需要决定/外部需提供事项：电脑上gpu-ssh-once的新A1003 ControlPath及H20连接配置，才能建立仅供读结果的入口。没有改训练队列或远端现场。
+
+## GPT 离线前状态 2026-10-26T06:06:45.322311+00:00
+
+A100部分为实测；H20节点部分为旧缓存，仅表示其记录时间，不能解读为当前空闲或运行。
+
+```text
+UTC 2026-10-26T06:06:45.836643+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 0, 0
+1, 0, 0
+2, 0, 0
+3, 0, 0
+4, 0, 0
+5, 0, 0
+6, 0, 0
+7, 0, 0
+A100 在跑: ; 接下来3项: 
+A100 controller PID=1741361, active worker PID=None, stage=DEADLINE_NO_NEW_ARMS, step=None
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=88s, 服务心跳年龄=46.302918434143066s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=12s, 服务心跳年龄=59.67539405822754s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=2313634, status=RUNNING, keeper心跳年龄=26s, 服务心跳年龄=9.740830421447754s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=88s, 服务心跳年龄=21.34080672264099s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=71s
+checkpoint 中转: PID=2313634, status=WAIT_NETWORK, 心跳年龄=6s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:11.780037+00:00
+  GPU0: memory=128771 MiB, util=71%, idle=False, jobs=unknown/busy
+  GPU1: memory=126468 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU2: memory=126468 MiB, util=86%, idle=False, jobs=unknown/busy
+  GPU3: memory=126466 MiB, util=82%, idle=False, jobs=unknown/busy
+  GPU4: memory=126474 MiB, util=79%, idle=False, jobs=unknown/busy
+  GPU5: memory=126440 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU6: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=126454 MiB, util=82%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:14.776391+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:18.154479+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=False, last_observed=2026-10-25T11:26:21.971625+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+## GPT 新22022通道实机核查与实验结论 2026-10-26T06:24:41.794941+00:00
+
+北京时间2026-10-26 14:24:41。本轮已通过22022实际进入电脑和H20-1/2/3/4，不能再用旧22024断线解释缺结果。A10013臂训完；H20共30/32卡空闲，已配环境H203/4全部空闲等待PCC权重。H204现时controller waiting_ready、无active，H203driver等checkpoint；两条v2pcc E0均未开。
+
+关键诊断：s42两文件BADSHA且无READY，其中.part83字节实际为gateway错误文本；s43仅2/16大小到齐并有残片。电脑传输循环13:25按日志记录停止，当前0传输进程。新认证未自动恢复传输，不报ETA，不重跑带删除.part的旧requeue。已保留具体恢复清单，本轮未改writer/driver/权重/训练。
+
+科学新增：ctrlPCC motion45/290对ctrl37/290，22胜14负p=.243；8个净成功全部来自grasp→push17→25/174，其余已判motion类型无新成功。H203新原始E1 ctrl/v2各100/160，逐场景22胜22负，task分层10000bootstrap差值95%CI[-7.5,+8.125]pp，不能排除-5pp下降。PCC主效果是“未完成评测”，不是负结果或统计不确定。
+
+完整报告：validation/status_20261026/LIVE_ANALYSIS_062441Z.md。后续需要处理的具体事项：恢复两主臂的可信逐文件SHA传输再交给现有driver；旧A100 E0兜底03:20已取消，旧H20 ownership指令仍保留，本轮仅只读审计并下载小结果。
+
+## GPT 离线前状态 2026-10-26T06:24:41.794941+00:00
+
+**下方pool_status的H20条目仍使用昨天缓存，现时状态以本段实机审计为准：H201八空、H202六空、H203八空等ckpt、H204八空等READY。A100八空，训练截止生效。新只读通道为22022，旧22024激活/中转服务仍WAIT_NETWORK。**
+
+```text
+UTC 2026-10-26T06:24:42.334241+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 0, 0
+1, 0, 0
+2, 0, 0
+3, 0, 0
+4, 0, 0
+5, 0, 0
+6, 0, 0
+7, 0, 0
+A100 在跑: ; 接下来3项: 
+A100 controller PID=1741361, active worker PID=None, stage=DEADLINE_NO_NEW_ARMS, step=None
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=84s, 服务心跳年龄=37.729785203933716s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=8s, 服务心跳年龄=57.893646001815796s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=2313634, status=RUNNING, keeper心跳年龄=23s, 服务心跳年龄=2.4273602962493896s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=84s, 服务心跳年龄=26.300512075424194s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=66s
+checkpoint 中转: PID=2313634, status=WAIT_NETWORK, 心跳年龄=5s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:11.780037+00:00
+  GPU0: memory=128771 MiB, util=71%, idle=False, jobs=unknown/busy
+  GPU1: memory=126468 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU2: memory=126468 MiB, util=86%, idle=False, jobs=unknown/busy
+  GPU3: memory=126466 MiB, util=82%, idle=False, jobs=unknown/busy
+  GPU4: memory=126474 MiB, util=79%, idle=False, jobs=unknown/busy
+  GPU5: memory=126440 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU6: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=126454 MiB, util=82%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:14.776391+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:18.154479+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=False, last_observed=2026-10-25T11:26:21.971625+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+```
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T07 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T07:01:41.520532+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## GPT 执行CF动作配对方案 2026-10-26T07:25:51.812283+00:00
+
+用户已明确授权修复/恢复四臂传输、H203/4评测、rep1、三分类、私有grasp→push示范与H20后续训练；H201/2不使用、A100不开新训练。截稿时间1月底。执行登记 docs/CF_ACTION_PAIR_PLAN_20261026.md。
+
+实际已做：精确退役旧空闲controller H2033528970/H2042035323；新4GPU×4槽keeper部署。H203 ctrl/v2 s42 rep1、H204 v2_s43 rep1真实运行，07:03Z分别18/18/19场景，0重试/失败；H2040–3保留主臂E0。H204a因SAPIEN在GPU0的小graphics上下文，已仅升级空闲控制器到v2，允许已归属其它recovery槽的同PIDgraphics，陌生graphics和选中GPUcompute仍拒绝；6项CPU边界PASS。
+
+三分类核心图与逐行转移已完成：validation/mechanism_20261026/analysis_20261026T0640Z/INTERPRETATION_ZH.md、joint_categories.png/pdf/svg，7项契约+52旧报告复现+18矩阵边际PASS；s43入口已用真实s42复验。
+
+安全分块传输已有2×256MiB端到端SHA成功，s43既有partial复用3.221GB、83字节原件/副本保留。源SSH stdout有纯尾部截断，正确前缀SHA已在A100确认，3次失败后跳过的状态不伪装成功；transfer owner正受控迁移到drain/range修复，未放宽SHA。promoter/importer各20CPU检查已PASS，真实watcher H2044140651/H2033793843（07:16证据）；GPU不受影响。
+
+motion首个真实blocks正对已独立通过；6个A100仿真分片/CPUfinisher执行，失败类型与覆盖率保留。H203 public base50ZIP/23,780,715,316bytes已最终SHA PASS（07:20证据），未转换/训练。没有宣称PCC已有效、无效或E1非退化已证。
+
+
+## GPT 分块中转 v3 已实际恢复 — 2026-10-26T07:48:29.303381+00:00
+
+截至2026-10-26T07:45:41Z，PC producer4019186/start_ticks88502151与watchdog4019277均有新鲜心跳。活跃目录：`~/workspace/fore/relay/g4_chunked_20261026/run_20261026T073212Z_v3`。顺序保持v2pcc_s42→v2pcc_s43→ctrlpcc_s43→ctrl_s43；四份absolute_v2 manifest SHA和文件内容未改，旧inbox、83字节错误体、全部parts及旧run均保留。
+
+v2遇到source SSH exit=0但大块丢尾；A100离线SHA证明两次拒绝内容就是原块精确前缀。受控迁移仅停止自己创建的3990252/4001726，先让子操作自然结束并保留267673600字节匿名spool，再退出父进程。v3源在flush后等待5秒再关命令；此前三连败的s42 chunk2于07:35:03Z首尝试端到端268435456字节（256MiB）完整SHA通过，之后chunk3/4也首尝试通过，合计三个连续新块无拒绝。当前chunk5 attempt1；单次首块成功不作为永久网络稳定的证明。
+
+17项transfer边界CPU测试与13项watchdog CPU测试通过；真实restart测试只用小fixture，不杀真实传输。watchdog仅对已钉住身份的自有producer、WAIT_NETWORK、两次现有master nonce/精确hostname健康通过后恢复，最多3次/小时，正常bulk期间不发健康RPC。PARTIAL_FAILURE/FAILED留证告警，不无限重跑。
+
+尚无整份checkpoint的MANIFEST_VERIFIED，本条不宣称PCC主行为结果已出。独立promotion/importer按既有接口等待完整fullSHA marker，只有其验收通过才启动后续评测。当前交接：`transfers/g4_chunked_20261026/ACTIVE_V3.md`、`active_v3.json`、`acceptance_v3.json`；源尾部诊断、迁移receipt及全部坏块证据均在同目录。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T08 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T08:01:50.061818+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+### keeper 启动 recovery_live_20261026 — 2026-10-26T08:17:42.823503+00:00
+
+PID=2917734，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_live_20261026/keeper/service_20261026T081742.782840Z.log
+
+
+### keeper 重启 recovery_live_20261026 — 2026-10-26T08:22:13.458804+00:00
+
+PID=2919946，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_live_20261026/keeper/service_20261026T082213.407930Z.log
+
+
+## GPT 执行更新：2026-10-26 16:45 北京时间（08:45Z）
+
+用户已说明 workshop 截稿在一月底；继续完成已授权的科学判别实验，不因周末窗口取消必要对照。A100 不开新训练，H20-1/2 不使用。
+
+- 新传输 v3 保持原四模型次序和源清单不变。08:42Z 实测 s42 完整16文件已全SHA验证并发布；s43 已顺序处理/验证5.137GB（包含复用与后续待纳入旧块，不能作为剩余WAN估计）。v3累计新传6.224GB，拒绝0、失败0、watchdog重启0；最近完整256MiB耗时124.33s。83字节网关错误证据与旧残片均保留。
+- H20-4 的 v2pcc s42 E0 实际运行，08:42Z 29/160场景。未产生其完整v1.1主结果，更没有两个种子PCC结论。H20-3 ctrl/v2 rep1接近完成，H20-4 v2s43 rep1接近完成；正式CI由配对CPU监控齐全后计算。
+- 私有 seed>=200000 的单一grasp→push候选229条全部尝试，82对通过独立状态/动作/接触验证，147条recipe失败保留且不当作专家不可行标签。训练55、验证11、测试16；训练110段8845帧，其中push4796帧。覆盖不均，药瓶没有训练正例。原复合候选未因结果改判定。打包/全文件SHA已完成，数据WAN尚未启动；严格等四checkpoint传完。
+- 公开原始50ZIP已H20下载并全SHA通过，H20-3在新路径重建2500episode并逐文件与A100源语义/顺序核对，尚未齐全READY。旧DATA路径和源代码不改。
+- 新训练采用同机两种子配对：原v2与v2+push，各从B0/30000重新训练5000步，共四臂。原loader/sampler固定；加入数据会改变旧CF各类别曝光，已独立审计，不宣称原数据曝光相同。正式训练仍未启动。
+- 真数据50步冒烟增加父进程返回batch观察器：记录实际返回的采样indices，不计仅预取的样本，不调用额外RNG。4个真实DataLoader CPU测试（含spawn2workers、样本/RNG完全一致）及原wrapper3测试通过。正式训练不启用观察器。B0初始化和实际使用normstats已单独冻结，H20开训前逐文件全SHA核对。
+- 后续数据主效应已在四新模型任何训练/行为结果之前登记：docs/MOTION_CONFIRM_PREREG_20261026.md。主要面板固定原174条grasp→push（含复合和未覆盖任务），两个种子同场景任务分层10000次bootstrap；95%CI下界>0且每seed提升>=5pp才POSITIVE。完整290条motion作次要指标，不替换主指标。6项CPU面板/缺失/协议测试通过。原PCC v2预登记独立不变。
+
+当前A100-3八卡全部0MiB/0%，没有训练/采集GPU进程；这是遵守A100截止、采集完成后的状态。H20新训队列正在部署数据/资源/真冒烟门槛；CPU长链看门狗继续守候。全链部署完成后另附实际机器/卡状态，不把队列等待写成训练完成。
+
+
+### E1 H20两轮齐全后的正式配对结果：2026-10-26 16:49 北京时间
+
+08:47:29Z 自动CPU报告 COMPLETE_PAIRED_E1，固定ctrl s42 vs v2 s42，各160场景×两noise replicate，共320回合。ctrl=198/320，v2=206/320，Δ=+2.50pp，任务内分层、场景簇（两rep一起）配对10000次bootstrap 95%CI=[−3.125,+7.8125]pp，单侧95%下界=−2.1875pp。下界>−5pp，故在这组固定训练模型、固定dev8任务和评测设置上支持5pp非劣；95%双侧区间包含0，不能声称成功率提高。它不是跨训练seed总体非劣证据，也不替代未完成的PCC E1。
+
+rep0 ctrl100/v2100，rep1 ctrl98/v2106。报告在H20-3 E/validation/recovery_live_20261026/e1_paired/20261026T084729_383803Z/report.json，SHA256 24f767566ac4c5656288dfc43c7601cac5c063c51b409b1e6902fe724f9bc210；provenance manifest SHA d5534f57724d2287912090f0493998176442e29a817b22842ca0362466544171。A100完整远端receipt副本 validation/recovery_live_20261026/e1_baseline_direct_0850Z.json（实际读取08:49Z，文件名不作为时间证据）；SSH退出255但nonce、精确hostname和完整JSON核对通过，未重复提交任务。
+
+
+### keeper 重启 recovery_live_20261026 — 2026-10-26T08:59:16.931043+00:00
+
+PID=2940410，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_live_20261026/keeper/service_20261026T085916.884973Z.log
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T09 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T09:01:58.026060+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## GPT 会话交接前实际机器/逐卡验收：2026-10-26（采样17:12北京时间）
+
+已按要求运行 eval/pool_status.sh --cached。其A100即时项正常，但H20缓存仍是10月25日11:26Z，旧controller/旧WAIT_NETWORK状态已过期，不作为当前状态。原始输出保存 validation/status_20261026/pool_status_cached_before_handoff_20261026.txt；以下表来自独立fresh只读探针，精确hostname/nonce/原始SHA已核对，未访问H20-1/2。NVML PID与namespace内controller PID不是同一命名空间，不做未经证明的PID归属等同。
+
+# Fresh runtime status
+
+Observed 2026-10-26T09:12:35.708637+00:00 to 2026-10-26T09:12:53.768633+00:00; read-only. Source: final_20261026T091235_708623Z.json
+
+|Machine|GPU|MiB|Util%|NVML compute PIDs|
+|---|---:|---:|---:|---|
+|h20-3|0|19037|94|3272341,3275107,3275106|
+|h20-3|1|15037|77|3272342,3275109,3275108|
+|h20-3|2|19056|100|3272343,3275110,3275111|
+|h20-3|3|18958|100|3272344,3275112,3275113|
+|h20-3|4|1|0|none|
+|h20-3|5|1|0|none|
+|h20-3|6|1|0|none|
+|h20-3|7|1|0|none|
+|h20-4|0|16157|0|1328323,1330092,1330093|
+|h20-4|1|16384|58|1328325,1330095,1330096|
+|h20-4|2|15263|3|1328326,1330098,1330100|
+|h20-4|3|18232|0|1328328,1330101,1330102|
+|h20-4|4|16214|0|1519337,1521627,1521626|
+|h20-4|5|18764|0|1519338,1521629,1521628|
+|h20-4|6|18116|0|1519339,1521631,1521630|
+|h20-4|7|17914|68|1519340,1521632,1521633|
+|A100-3|0|0|0|none|
+|A100-3|1|0|0|none|
+|A100-3|2|0|0|none|
+|A100-3|3|0|0|none|
+|A100-3|4|0|0|none|
+|A100-3|5|0|0|none|
+|A100-3|6|0|0|none|
+|A100-3|7|0|0|none|
+
+NVML PIDs have another visible namespace/process names `[Not Found]`; managed controller identities are independently recorded in the normalized JSON. Do not treat a0% utilization sample as an idle GPU when compute processes remain.
+
+- h203a: running; e1_g4v2pccns03s42_exec25_dev8; scenes=30; controller=3766938; child=3969885; heartbeat=2026-10-26T09:12:24.254920+00:00
+- h203b: waiting_checkpoint; None; scenes=None; controller=3766939; child=None; heartbeat=2026-10-26T09:12:26.618376+00:00
+- h204a: running; e0_g4v2pccns03s42_dev8; scenes=70; controller=4142064; child=4162237; heartbeat=2026-10-26T09:12:34.743504+00:00
+- h204b: running; e0_g4v2pccns03s43_dev8; scenes=20; controller=4129831; child=111570; heartbeat=2026-10-26T09:12:45.919228+00:00
+
+H203 base conversion155/2500, queueWAIT_DATA_OR_RESOURCE; originalCF readerWAIT_SHARED_BUNDLE. New posttraining chainUNKNOWN at observation while owner deploys. PC modeltransfer runningctrlPCC43, two v2PCC arms complete; reject0. Data courierWAIT_MODELS, WAN0.
+
+
+17:19北京时间中央监控更新：H20-4 PCC s42 E0=80/160、s43 E0=22/160，均未完整，不据此提前判断效果。H20-3/4 source分别80/80全匹配原v2冻结legacy；H20-3实际 eae_config.source_receipt() PASS、queue8项静态pins匹配。A100当前ns03代码两个loss相关文件与legacy不同；新motion数据对照明确使用原v2 legacy backend，未升级/修改任何正在用的模型源码。
+
+部署状态截至本节写入：H20-3训练CPUqueue3996578/keeper3996575已真实WAIT_DATA_OR_RESOURCE，jobs={}、RELEASE不存在，缺BASE_DATA_READY；数据courier的PC4057758/4057757已WAIT_MODELS，H20-4 exporter95256/95251已WAIT_OPAQUE_STAGING，datasetWAN0。原四权重v3持续正常，两PCC完整，ctrlPCC_s43在传，之后ctrl_s43，完成后数据courier才允许取producer锁开始。CFreader与baseconverter有独立看门狗。
+
+新训后H20-3→NFS→H20-4的12评测+CPU汇总后链正在部署，尚不写成已验收；实际keepers上线后追加独立收据。该新后链只增CPU文件、冻结legacy80和实际registry，不修改模型源码；每项任务后重新优先扫描新E0。失败任务保留并跳过，缺科学结果不伪装完成。
+
+22022管理连接仍有丢stdout/exit的现象，ControlMaster尝试未成功，不宣称根治。现在可通过PC短请求detach只读audit，再用已认证control3反写A100独立收据来核验；没有重复发起未知状态的服务启动。主数据面PC v3未被重启或修改。中转完成前PC及现有已认证SSH masters需保持在线。
+
+
+### 最终部署验收补充：2026-10-26 17:32 北京时间（09:32Z）
+
+新训后链已从“部署中”更新为实际 PASS_DEPLOYED_DURABLE_WAIT，独立回读验收已完成：
+
+| 节点/角色 | keeper PID/start_ticks | worker PID/start_ticks | 实际状态 |
+|---|---|---|---|
+| H20-3新模型导出 | 4074540 / 769320551 | 4074542 / 769320557 | WAIT_TRAINING，四臂均未训练 |
+| H20-4新模型导入 | 285096 / 769321536 | 285106 / 769321543 | WAIT_SHARED_ARCHIVE |
+| H20-4新增12项E0/E1及CPU汇总 | 285097 / 769321538 | 285107 / 769321545 | WAIT_OLD_QUEUES_OR_BACKEND，旧h204a仍active |
+
+三组keeper和worker独立身份/出生ticks/精确hostname均核实存活，restart=0；没有新增GPU作业、没有改任何模型源码。双节点25项CPU/metadata源码SHA、原v2 legacy80匹配与13项有意义CPU测试PASS。实际legacy80+registry+receipt共82文件已实体归档，不能只依赖A100当前ns03版本重建这份训练backend。
+
+验收证据 validation/motion_training_chain_20261026/DEPLOYMENT_ACCEPTANCE.json，SHA256 291b1689074191be7d146f49ce8920a4115836c447e74a9ae01b5fd1a1d5d191；最终configSHA 1f53f7c290335b23124e4b2f4b223b6db0537df70020bfbc684d5ca07a63bc57。后链严格从native COMPLETE/成功EXIT/5000步完整证明导出params+assets，完整SHA经新NFS命名空间送H20-4后才评测；不移动或删optimizer/旧checkpoint。每项终态后重新优先新E0，接E1rep0/rep1；四E0与八E1分别齐后自动调用已冻结CPU统计。失败记录跳过，缺数据与协议复核不标科学完成。退休只针对终态空闲的旧own keeper/controller，检查birth identity，PID复用不信号新进程。
+
+整个已授权后续顺序现在有实际后台接续：四模型权重中转→压缩CF数据中转/独立恢复→原数据逐episode重建READY→真实混合50步冒烟→H20-3四个匹配budget模型→新模型NFS校验交付→H20-4 E0/E1与统计。仍然未启动新正式训练、仍未得到两个PCC seed完整E0结果；不把WAIT或部署验收当成科学假设通过。主PCC预登记v2不变，motion数据主要174行的训练前登记不变。没有Git提交或push。
+
+
+## 用户排期纠正与研究日志（2026-10-26，北京时间17:40）
+
+用户要求尽快完成关键科学检验，一月底只提供截稿信息，不作为缓慢排期依据。现有queue无等待一月底的日历条件，满足门槛立即接续；不修改任何主预登记，不用缩小样本/降低标准提速。正在审查H203基础数据单图片writer瓶颈与可逆CPU资源提速。
+
+用户另要求保留中间研究判断。已新增 docs/RESEARCH_DECISIONS_20261026.md，保存完整结果表、机制联合转移、H_C统计敏感性、E1条件性非劣、PCC待齐和历史判断修正；逐文件SHA证据快照见该文末。此后关键结论继续追加“证据→判断→竞争解释/未知→下一判别”，保留被否证/修正的判断，不只留下最终结果。
+
+
+### 尽快推进：CPU资源调整已实际执行，图片并行尚待验证
+
+09:44:57Z已按精确PID出生时间/UID，把自有converter3868780、writer3868821等9个线程的CPU affinity从2核扩至8个当时空闲核[0,4,8,10,11,12,16,22]，避开当时E1实际运行CPU，nice15不变，源码SHA不变。尚未证明端到端提速，不能把资源扩大当效果证据。单图片writer仍是主要嫌疑。
+
+已确认安全episode边界hook：STATE/STOP_AFTER_EPISODE在该episode完整SHA/语义验证和fsync journal commit后退出，keeper跟随STOPPED退出。正在做独立same-episode writer1与writer8真实benchmark，只有数据/顺序/编码内容/metadata验收通过，才允许新variant在旧writer完全退出、同worker.lock单writer条件下恢复已commit prefix；旧source/stop/transition保留，不改验收门槛。未把benchmark或正式训练写成已完成。
+
+精度补充：ns03的额外true误差梯度作用在PCC有效样本及真实14维上，不能简单说成对全主FM无差别乘常数；它仍然是归因时必须考虑的竞争解释。当前严格主结果仍依赖完整rollout而非训练误差比值。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T10 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T10:00:05.152034+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+### H203 数据转换加速：真实同 episode 验证 — 2026-10-26 10:00 UTC（北京18:00）
+
+- 已执行资源调整：09:44:57Z 对原 converter 3868780 和 writer 3868821 等9个自有线程，将实际 CPU affinity 从2核扩至8核 `[0,4,8,10,11,12,16,22]`；保留 nice15。E1允许使用全部175核，因此按当时实际PSR避开忙核；未改E1进程。旧 heartbeat 的 cpu_affinity 是启动快照，actual sched_getaffinity 已独立验证为8核。
+- 真实同源96帧 episode（turn_switch 原episode9、冻结全局episode0）对照已通过：1个 writer 为8.525185秒，8个 writer 为3.197290秒，冷启动转换实测2.666378倍。两组全部训练列（包括 encoded image bytes）、features/episode/stat/task metadata完全相同，Parquet文件SHA也与原A100参考完全相同 `4a0f9db98486fed830ebcb99a3a21b16c5c1d90d9c3c3e5c69df020973484ab9`。该倍数限本次单episode实测，完整队列吞吐继续观测。
+- 证明：`validation/motion_push_20261026/writer_benchmark_read_fb4650f888794437bda3f502605b21b4.json`；真实两输出和日志位于H203 `training/h20_public_base_20261026/writer_benchmark_dd0e7f6d38a84979bf69a211162f8363/`。
+- NEW writer8 worker/keeper保持旧数据、source order、RNG重放、逐episode full SHA/semantic/metadata验收和同一个worker.lock。恢复/编码辅助函数AST与旧版完全一致。旧运行源码未编辑。
+- 10:00:22Z 条件交接coordinator实际启动 PID4122143/start_ticks769513693，按已存在 STOP_AFTER_EPISODE hook 等待已commit边界，确认旧worker/keeper/writer全部退出后才复用已验证prefix并启动NEW keeper。当前本节仅记录coordinator已启动，不提前声称交接完成。持久日志/状态：H203 `transfers/h20_training_public_20261026/writer_upgrade_e51a625f357940229d11ad2b419db96d.log`、`conversion_state/writer_upgrade_heartbeat.json`。
+
+
+### H203 writer8 实际交接完成及在线吞吐 — 2026-10-26 10:07 UTC（北京18:07）
+
+- 10:01:22Z 条件交接完成：旧worker3868780、旧keeper3868779及旧writer组已全部退出。保留并复核原220个已commit episode、57,608帧；原Parquet未修改，journal SHA256 `58818c12aa6b48fd28bea8bc51ba22f2f45e36cbf2a06366359008ddc93eb7ff`，原STOP请求和旧源码均已归档。
+- NEW keeper4122683/start_ticks769515710、worker4122687/start_ticks769515713实际运行，8writer×1thread、8CPU、0重试，继续同一worker.lock和原2500episode reference的逐行完整校验。10:06:57Z已255/2500、69,323帧。交接结果SHA256 `2c63aa00b47ea485c0a0bb9626eb2f297dbb357e12f2d43c138c192d257de023`。
+- 完整队列同任务在线窗口（stack_blocks_two、均8CPU，排除handoff初始化）：旧writer1 ep200→219，5989帧/570.132秒=10.505帧/秒；新writer8 ep222→249，8439帧/170.552秒=49.480帧/秒，观测吞吐比4.710。两个窗口使用相邻不同episode，因此严格同输入测量仍为上一节96帧benchmark的2.666倍；完整剩余队列耗时不按单段线性保证。
+- 同时H203a原PCC42 E1仍在运行，完整场景111/160；未改其CPU/GPU配置。
+- 可回读证据：`validation/motion_push_20261026/writer_upgrade_read_cddd0c680147414daf897cb5eb5e7b8c.json`、`writer8_throughput_99eaf8e50f6f4bb4ad79e775a798f564.json`。H203守护日志：`transfers/h20_training_public_20261026/full_conversion_20261026T100042_306673Z.log`；canonical心跳路径保持不变，后续BASE_READY/finalizer/训练release门槛继续生效。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T11 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T11:00:12.567143+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T12 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T12:00:20.029559+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## 20:30 北京时间附近：PCC正式负结果与新方向审阅
+
+PCC主比较完整NEGATIVE：两seed motion45→32/290、37→45/290，合并−0.86pp，95%CI[−3.45,+1.55]pp；不重定义成功。旧损失停止作为待救主方法。用户要求继续损失探索并审阅Opus新A(KI)/B(子任务/条件桥)/C(参考偏好)路线。附件原文和SHA已存validation/opus_review_20261026/。逐项核实与源码/论文依据写入docs/OPUS_IDEA_REVIEW_20261026.md。
+
+重要更正：FM可更新VLM不是“本项目VLM已坏”的证据；原PCC有普通FM锚；FineART100/32两臂KI都关；最相关RoboTwin论文的KI组合40.7%低于Flow89.6%。不先训练ABC大组合再倒推机制，先做可独立验证的动作条件映射/正向目标模块，保留所有负结果与未证假设。
+
+
+## 20:45 北京时间附近：新原型的实际进展
+
+同输入正确endpoint损失已成独立variant（不改旧Pi0/loader/队列），kernel14、接口4、dataset8、启动3项CPU测试通过。466真实训练pair/153MB已完整sourceSHA和原规范化验收。真实v2换手pair的一次只读GPU梯度验收PASS：输出头/actionexpert有finite梯度，checkhead与18pad输出梯度0；params与checkpoint未变，optimizer steps0，GPU7已释放。这证明接线可用，不是行为增益。实现与数学限制见docs/SPEC_SAME_INPUT_LOSS_20261026.md。
+
+Opus新B方向的language→adaRMS零初始化bridge及真实instruction span tokenizer已成NEW primitive，15项CPU测试通过；目前尚未接完整Pi0模型、checkpoint loader、server或训练，不能写成新head已验证。A(KI)/C(reference preference)仍作为受控候选，不把三件已知组件直接捆成“机制已证明”。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T13 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T13:00:27.585031+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## GPT 离线前状态 2026-10-26 13:05 UTC（北京时间21:05，研究探索交付前核验）
+
+# Fresh runtime status
+
+Observed 2026-10-26T13:01:37.621190+00:00 to 2026-10-26T13:01:58.227445+00:00; source final_20261026T130137_621174Z.json; read-only.
+
+|Machine|GPU|MiB|Util%|NVML compute PIDs|
+|---|---:|---:|---:|---|
+|h20-3|0|116|0|none|
+|h20-3|1|1|0|none|
+|h20-3|2|1|0|none|
+|h20-3|3|2|0|none|
+|h20-3|4|19064|100|3895258,3896957,3896958|
+|h20-3|5|18926|100|3895259,3897132,3897131|
+|h20-3|6|19056|100|3895260,3896959,3896960|
+|h20-3|7|18926|59|3895261,3897133,3897134|
+|h20-4|0|16492|1|3342406,3343960,3343961|
+|h20-4|1|16728|75|3342407,3343962,3343963|
+|h20-4|2|17921|100|3342408,3343965,3343964|
+|h20-4|3|17988|2|3342409,3343966,3343967|
+|h20-4|4|8640|0|2766806|
+|h20-4|5|8688|0|2766807|
+|h20-4|6|13776|100|2766808,2769109|
+|h20-4|7|8628|0|2766809|
+|A100-3|0|0|0|none (read-only probe already exited)|
+|A100-3|1|0|0|none (read-only probe already exited)|
+|A100-3|2|0|0|none (read-only probe already exited)|
+|A100-3|3|0|0|none (read-only probe already exited)|
+|A100-3|4|0|0|none (read-only probe already exited)|
+|A100-3|5|0|0|none (read-only probe already exited)|
+|A100-3|6|0|0|none (read-only probe already exited)|
+|A100-3|7|0|0|none (read-only probe already exited)|
+
+H20-1/2 not accessed or used. A100-1/2 not changed. A100-3 training deadline retained; no new training arms.
+NVML utilization is one sample; zero utilization with remaining PIDs is not an idle device.
+
+- h203a: queue_complete; None; scenes=None; controller=3766938; child=None; heartbeat=2026-10-26T13:01:29.559872+00:00; next queue=['e1r1h20_s3v2_exec25_dev8', 'e1_g4v2pccns03s42_exec25_dev8', 'e1r1_g4v2pccns03s42_exec25_dev8']
+- h203b: running; e1_g4ctrls43_exec25_dev8; scenes=56; controller=3766939; child=134711; heartbeat=2026-10-26T13:01:35.018835+00:00; next queue=[]
+- h204a: running; e0_g4ctrls43_dev8; scenes=39; controller=4142064; child=1667715; heartbeat=2026-10-26T13:01:45.376027+00:00; next queue=[]
+- h204b: running; e1_g4v2pccns03s43_exec25_dev8; scenes=159; controller=4129831; child=1186056; heartbeat=2026-10-26T13:01:49.512765+00:00; next queue=[]
+
+H203 base1270/2500,300395 frames, writer8 CONVERTING. Training WAIT_DATA_OR_RESOURCE; no BASE_READY. H203a completed its queue; cards0–3 have no compute PIDs while data gates remain unsatisfied.
+All four model checkpoints delivered and verified. PC CF courier RUNNING,4,831,838,208/13,164,246,766 bytes verified; current transfer failures=[]; keeper alive. Original CF importer WAIT_SHARED_BUNDLE. New motion training is waiting for data readiness; no actual smoke/training claimed.
+
+Cached pool_status output is included separately and is historical; fresh nonce/hostname-validated receipt above is authoritative.
+
+`eval/pool_status.sh --cached` 的原样输出（缓存陈旧，不当作当前GPU状态）：
+
+```text
+
+```
+
+本轮NEW loss只完成CPU与真实只读gradient接线验收，无正式训练；新B模型核心正在补兼容合同，不注入现有queue，不修改旧PCC NEGATIVE或motion主协议。数据链路当前等待正常输入，无新增人工认证请求。
+
+补充：pool_status.sh没有可执行位，首次直接调用未运行；已改用`bash eval/pool_status.sh --cached`成功读取，未改脚本权限或源文件。原失败空输出保留，实际缓存输出如下（仍不替代上节fresh状态）：
+
+```text
+UTC 2026-10-26T13:04:46.020408+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 0, 0
+1, 0, 0
+2, 0, 0
+3, 0, 0
+4, 0, 0
+5, 0, 0
+6, 0, 0
+7, 0, 0
+A100 在跑: ; 接下来3项: 
+A100 controller PID=1741361, active worker PID=None, stage=DEADLINE_NO_NEW_ARMS, step=None
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=78s, 服务心跳年龄=33.06129860877991s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=2s, 服务心跳年龄=15.672591924667358s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=2313634, status=RUNNING, keeper心跳年龄=16s, 服务心跳年龄=0.3277163505554199s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=78s, 服务心跳年龄=10.125243902206421s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=18s
+checkpoint 中转: PID=2313634, status=WAIT_NETWORK, 心跳年龄=7s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:11.780037+00:00
+  GPU0: memory=128771 MiB, util=71%, idle=False, jobs=unknown/busy
+  GPU1: memory=126468 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU2: memory=126468 MiB, util=86%, idle=False, jobs=unknown/busy
+  GPU3: memory=126466 MiB, util=82%, idle=False, jobs=unknown/busy
+  GPU4: memory=126474 MiB, util=79%, idle=False, jobs=unknown/busy
+  GPU5: memory=126440 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU6: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=126454 MiB, util=82%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:14.776391+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:18.154479+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=False, last_observed=2026-10-25T11:26:21.971625+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+
+```
+
+
+## 21:15 北京时间：本轮探索验收收尾
+
+B最终稳定源码19/19 CPU测试PASS，模型core SHA b6f7ed2a267287b2fc04bf11f452565d4f76b044c541410e2e2b68f0a2fcf186；收据training/loss_variants/language_condition_model_cpu_acceptance.json。此前18项记录与所有失败日志保留。真实3B兼容、span数据/训练/服务器适配以及同字幕分布对照仍待完成，本轮没有正式新训练或rollout效果声明。新loss已通过独立源码审阅、31项分组CPU合同及真实v2只读梯度；V2收据保留main RNG等精确范围。
+
+下一研究比较按相同正确正例、初始化和更新预算分别识别shared-input目标与语言条件桥；保持原PCC正式NEGATIVE，现有push数据四臂继续由持久队列等待数据。具体依据和限制见docs/OPUS_IDEA_REVIEW_20261026.md与docs/SPEC_SAME_INPUT_LOSS_20261026.md，不将已有组件组合预定为论文正结论。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T14 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T14:00:35.055081+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## 22:14 北京时间：Claude五点review审阅与更正
+
+已恢复生成式子任务文本推理为独立候选，条件桥不替代它。新规格/CPU合同正在补，不把现有Pi05无AR/text目标说成只换标签即可训练。条件差异诊断使用validation89pairs，真实14D同obs/common x，方向/绝对量/t/overlap一并报告，ratio大小不是桥有效性的充分判据。
+
+全14D实际审计已纠正我此前过宽的窗口解释：55对在qpos row3/4已有动作差（action index2/3）；共同qpos+RGB只有obs0、1，fullphysical只证obs0。43/55晚于50步仅指夹爪；首50步全部有14D差异。不能把t_div窗口任意后缀当同state。普通push sampler覆盖所有后段，原push四臂/阈值/队列不改；新event锚点须物理共起点重执行或逐项证据。
+
+详细核查/执行边界：docs/CLAUDE_REVIEW_RESPONSE_20261026.md；原始逐对证据validation/motion_anchor_20261026/audit_v1.json。新loss处理变量是common noisy x，非仅shared noise。s42筛选后s43独立确认，保留选择效应，不事后拼确认CI。
+
+
+### 22:28 北京时间补充：数据与子任务核心已验收，真实诊断运行
+
+validation诊断包已补真实11对motion，合计100pair/56group，diagnostic_only且for_training=false，与aux train actual scene交集0，200分支原归一化逐值一致。旧89包保留。完整14D锚点及ordinary sampler审计已PASS；按原5000×64预算，约2312次push抽样窗口含夹爪事件，不据此修改原push四臂。
+
+子任务文本候选已恢复并实际新增JAX CE核心：15数据/causal/label合同测试+10真实tinyGemma测试通过，复用原embedding词表不新增参数；严格shift/EOS、compact target logits，未来答案不影响先前logits，text梯度达VLM不达actionexpert/check。实际数据pack/联合trainer/AR controller未接，不能叫子任务训练已完成。
+
+北京时间22:25 root已启动A100 GPU7只读conditional sensitivity，冻结6pairs/3times(.5,.9,.99)/4models(B0,ctrl,v2,cf10)，216行。当前仅报告执行状态，等完整后才解释；0optimizer/0checkpointwrite。selection和证据SHA在validation/motion_anchor_20261026/CLAUDE_REVIEW_ACTIONS_V1.json。
+
+
+### 22:31 北京时间：条件差异真实诊断完成及解释
+
+B0/ctrl/v2/cf10共216行完整PASS，0optimizer/0checkpoint，参数逐值和文件stat前后不变，GPU7已释放。预先固定6pair、2任务、4场景、单Gaussian，不能拿216当独立N。t=.99方向cos：B0 arm/object/motion .289/.551/−.039；ctrl .101/.264/.100；v2 .997/.984/.153；cf10 .999/.701/−.007。
+
+v2的object相对变化R=.08286，而cf10更大R=.09851，后者方向更差(.701vs.984)。这直接说明幅度不能替代方向；不据ratio大小判桥成败。现有v2这些arm/object样例已有准确条件绑定，不能说模型全面不看语言；motion与少数据object仍值得研究，但6案例不是整批行为/概率证明。完整time/anchor/own-input面板与解释保留在 validation/loss_common_input_20261026/conditional_sensitivity_real4_v1/INTERPRETATION_ZH.md，接受记录DELIVERY_ACCEPTANCE.json。
+
+
+## GPT 本轮收尾状态 2026-10-26T14:33:46.691079+00:00（Claude review核查）
+
+A100-3当次实测，四模型只读诊断已退出；未开新训练：
+
+|Machine|GPU|MiB|Util%|
+|---|---:|---:|---:|
+|A100-3|0|0|0|
+|A100-3|1|0|0|
+|A100-3|2|0|0|
+|A100-3|3|0|0|
+|A100-3|4|0|0|
+|A100-3|5|0|0|
+|A100-3|6|0|0|
+|A100-3|7|0|0|
+
+H20-1/2未访问。H20-3本轮完整与最小回读均未取到合法nonce+hostname结果，因此当前每卡状态标UNKNOWN，不能沿用旧卡表冒充当前状态。原远端keeper/controller和自动重连未中断。
+H20-4最近成功完整读取是2026-10-26T14:07:24.211814+00:00，以下是该时刻每卡快照，明确不是当前时刻：
+
+|Machine|GPU|MiB|Util%|Compute PIDs|
+|---|---:|---:|---:|---|
+|h20-4|0|8974|0|3342406|
+|h20-4|1|8624|0|3342407|
+|h20-4|2|13816|73|3342408,3343964|
+|h20-4|3|16831|0|3342409,3343966,3343967|
+|h20-4|4|15670|100|3530382,3532653,3532654|
+|h20-4|5|15064|82|3530383,3532656,3532655|
+|h20-4|6|18928|100|3530384,3532658,3532657|
+|h20-4|7|16494|100|3530385,3532659,3532660|
+- h204a: running, stage=e0_g4ctrls43_dev8, heartbeat=2026-10-26T14:07:19.890105+00:00, errors={}
+- h204b: running, stage=e1r1_g4v2pccns03s43_exec25_dev8, heartbeat=2026-10-26T14:07:24.416117+00:00, errors={}
+
+PC中转在该快照时仍RUNNING、CF已验证7.7846/13.1642GB，failures=[]；当前新训练开始与否未取得H203实时证据，不擅自写作已经开训或完成。原push四臂采样/阈值未改；没有因review错误窗口前提加阻塞。
+本轮新文本/锚点/诊断均在独立新文件；无需用户提供新密码、OTP或审批。暂时的观测失败按已有自动重连处理，不改已认证master。
+
+pool_status原样缓存（历史缓存，不能代替上面观察边界）：
+```text
+UTC 2026-10-26T14:33:46.574357+00:00 | deepx-a100-40g-3
+A100-3 每卡 index, memory MiB, util%:
+0, 0, 0
+1, 0, 0
+2, 0, 0
+3, 0, 0
+4, 0, 0
+5, 0, 0
+6, 0, 0
+7, 0, 0
+A100 在跑: ; 接下来3项: 
+A100 controller PID=1741361, active worker PID=None, stage=DEADLINE_NO_NEW_ARMS, step=None
+deepx-a100-40g-3 keeper weekend_monitor_pool: PID=1742875, controller PID=1741670, status=RUNNING, keeper心跳年龄=16s, 服务心跳年龄=31.214102268218994s
+deepx-a100-40g-3 keeper h20_pool_activation: PID=1750650, controller PID=1750654, status=RUNNING, keeper心跳年龄=61s, 服务心跳年龄=6.608337163925171s
+deepx-a100-40g-3 keeper checkpoint_transfer_pool: PID=1748233, controller PID=2313634, status=RUNNING, keeper心跳年龄=75s, 服务心跳年龄=1.0737581253051758s
+deepx-a100-40g-3 keeper a100_pool_v3: PID=1742872, controller PID=1741361, status=RUNNING, keeper心跳年龄=16s, 服务心跳年龄=14.907063007354736s
+H20 激活器: PID=1750654, status=WAIT_NETWORK, 心跳年龄=67s
+checkpoint 中转: PID=2313634, status=WAIT_NETWORK, 心跳年龄=5s
+H20-1: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:11.780037+00:00
+  GPU0: memory=128771 MiB, util=71%, idle=False, jobs=unknown/busy
+  GPU1: memory=126468 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU2: memory=126468 MiB, util=86%, idle=False, jobs=unknown/busy
+  GPU3: memory=126466 MiB, util=82%, idle=False, jobs=unknown/busy
+  GPU4: memory=126474 MiB, util=79%, idle=False, jobs=unknown/busy
+  GPU5: memory=126440 MiB, util=84%, idle=False, jobs=unknown/busy
+  GPU6: memory=126472 MiB, util=100%, idle=False, jobs=unknown/busy
+  GPU7: memory=126454 MiB, util=82%, idle=False, jobs=unknown/busy
+H20-2: control_master_live_exec_unverified, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:14.776391+00:00
+  GPU0: memory=1546 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=25213 MiB, util=0%, idle=False, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-3: fully_occupied_missing_environment, execution_ready=False, connection_healthy=False, last_observed=2026-10-25T11:26:18.154479+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4: last_seen_running_e0_backend_unreachable, execution_ready=True, connection_healthy=False, last_observed=2026-10-25T11:26:21.971625+00:00
+  最后观测旧controller PID=2035323, active=e0_g4v2cknces42_dev8, time=2026-10-24T16:19:03.031723+00:00
+  GPU0: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU1: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU2: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU3: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU4: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU5: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU6: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+  GPU7: memory=0 MiB, util=0%, idle=True, jobs=unknown/busy
+H20-4 状态快照时间: 无可用远端快照
+H20-4 每卡 index, memory MiB, util%（缓存仅代表采集时刻）:
+unknown
+H20 controller PID=None; 池心跳年龄: unknown; running=[]
+H20 接下来3项: 
+H20 最近3条失败: []
+A100 最近3条失败: [{"arm": "ctrlpcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_ctrlpcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/ctrlpcc_s42.failed.json", "record_mtime": 1792826824.6558888}, {"arm": "v2pcc_s42", "exit_code": 2, "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_g4_v2pcc_s42.log", "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/g4_train_queue_state/v2pcc_s42.failed.json", "record_mtime": 1792830047.569104}]
+
+```
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T15 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T15:00:42.731666+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## 优先级更新 2026-10-26T23:15:14.415071+08:00：push四臂优先
+
+采纳用户转述Claude优先顺序：push→扩大只读诊断→先用已有oracle/CE最小对照→cf10桥→新loss。原push当前真实尚未开训：15:05:52Z base1798/2500、402986帧，CF/combined/base READY均缺，queue/各keeper健康，4卡仍E1 rep1。保持自动queue，不用缺数据/不同recipe强开。
+
+全量方向诊断已在A100 GPU4–7独立并行（100pairs×8模型4800行），不占H20训练；同官方E0只能模型级探索相关，不能伪rowjoin或预测能力结论。既有oracle E0已离线重算，v2 task→step +.76pp CI[−1.21,+2.73]pp；不是CE无效或自主E1上限。后续新方法screen可用5pp+p<.2，但须冻结primary和scene检验，s43独立确认，不改原push两seed。
+
+完整决策/依据/门槛边界：docs/RESEARCH_PRIORITY_UPDATE_20261026.md。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T16 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T16:00:50.611137+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## 研究与关键链路更新 2026-10-27T00:02:04.166326+08:00
+
+扩展诊断已完整合并：100 private validation pairs、8 checkpoints、4800唯一行，四GPU片全部只读PASS、参数与checkpoint未变，GPU4–7已释放。7模型同H20 E0 raw来源全SHA与1770行key集精确一致，保留arm102/object90/motion290；B0统一H20缺失，完整n8继续WAIT_UNIFIED_E0，不混A100。
+
+主方向对齐→E0模型级描述相关：arm Pearson .995/Spearman .536，object .998/.704，motion −.121/−.356。CF家族内部5模型的事后敏感性：arm Spearman−.20、object .224、motion−.462，说明整体高相关可能主要是CF/ctrl分组，尚不支持筛未知新模型。命令匹配grasp→push174的次要分析仍Spearman−.561（明确为诊断协议后的次要敏感性，原290主面板不改）。
+
+独立raw专家审计：11/11 motion的H50未覆盖grasp/push完成，grasp首次成功frame55–73、push77–88；因此局部approach方向cos低不能推断“不会push”。完整分析源在validation/loss_common_input_20261026/full_validation_association_H20n7_v1/，独立窗口审计在full_validation_merged_v1/INDEPENDENT_MOTION_HORIZON_AUDIT.json。
+
+P1真实故障修复：旧PC CF carrier14:45第39块source截断三次，14:51进入ALERT，保留未改。source原chunk39在A100完整SHA正确。NEW ACK-v2将每块exact-N+SHA验证后回ACK，再严格匹配显式footer；937B实际proofPASS，第39块256MiB已源/目的SHA双验，23:45时累计10.737GB，最新自动telemetry 2026-10-26T16:01:08.357255+00:00 已11.274/13.164GB，健康producer继续只补缺块。controller/keeper加已知transport退避重试，INTEGRITY硬停；新增standby supervisor只在已知终态transport且无活producer时启动一次独立fallback，不动健康v2。所有v1错误和旧prefix保留。canonical pointer transfers/g4_data_ack_20261026/ACTIVE_RECOVERY.json，最新状态validation/motion_anchor_20261026/ack_pc_fallback_v3_latest.json；不要重启旧ALERT controller。
+
+H20原push四臂仍不依赖subtask/bridge代码，原采样/174主面板/MEI5pp/双seed登记保持。基础转换最近实测1839/2500、约4.1–4.3ep/min，暂无提速实测，未因假设改live writer。旧A100新训练截止仍生效；已向用户异步询问是否解除以利用A100八张现空卡，未收到答复前不在A100新增训练。H20恢复/评测/数据准备继续。
+
+
+## 本轮收尾补记 2026-10-27T00:12:16.985595+08:00
+
+### 科学判断与执行边界
+
+push四臂是两个配方（匹配v2控制 / 同预算加入55条motion训练pair）各seed42/43，不是同时开发四种新结构。它直接检验正确替代动作正例的增益。新loss路线继续保留，后续与同正例/初始化/预算FM比较；PCC原正式NEGATIVE不变。筛选新方法的s42规则不改变既有push双seed登记。
+
+8模型全量100pair诊断完成；同H20 E0关联仅7模型。motion方向不预测当前E0排序，CF家族内部arm/object排序也弱，不能设为新训练硬门槛。11/11 motion短H50不含完成事件，这进一步限制“低方向=不会push”的解释。已有oracle task/step离线对照与未来CE辅助训练效应分开。研究优先级与反证均保存，不删除早期判断。
+
+### 传输最新状态，不把alive当完成
+
+自动遥测时间 2026-10-26T16:11:12.506103+00:00，supervisor=FALLBACK_ALREADY_RECORDED，v2=HARD_STOP_UNCLASSIFIED。v3={"status": "BACKOFF", "heartbeat_utc": "2026-10-26T16:11:10.818424+00:00", "completed": [], "active_root": "/home/yandongwang/workspace/fore/relay/g4_chunked_20261026/data_run_cf_base_ack_20261026_v3", "verified_bytes": 11274289152, "total_bytes": 13164246766, "producer_phase": "AUDIT_EXISTING"}。旧v2元数据通道unframed错误触发预置一次fallback；第42块曾source ACK验证，但尚无目的CHUNK_RECEIVED，不计新增verified。累计11,274,289,152 /13,164,246,766 B（85.64%）。严格校验/恢复机制已实际验收；网络仍在退避重试，不能宣称整条训练链路已修好。旧错误、旧根与有效prefix保留。
+
+### A100审查稿与权限边界
+
+validation/a100_motion_acceleration_20261026/PLAN.md与proposed_plan.json已交付。数据/norm/B0/源码差异与四臂argv已审；wrapper未实现、没有A100新训练或smoke。requires_explicit_a100_deadline_override=true。唯一待用户答复是是否解除WEEKEND_PLAN_20261024.md:24的“周一00:00Z之后不再开始新的臂”；已有异步问题保留，不重复索要认证。H20准备与评测不依赖这个答复。
+
+### 每机每卡状态（采集时间明确）
+
+A100-3本机在2026-10-27T00:12:16.985595+08:00实测，每行index/MiB/util：
+```text
+0, 0 MiB, 0 %
+1, 0 MiB, 0 %
+2, 0 MiB, 0 %
+3, 0 MiB, 0 %
+4, 0 MiB, 0 %
+5, 0 MiB, 0 %
+6, 0 MiB, 0 %
+7, 0 MiB, 0 %
+```
+
+H20-1/2未访问，也不占用。H20-3/4本轮最后有界回读若无合法nonce+hostname结果则当前态UNKNOWN，不把缓存写成当前。最近H203完整GPU快照15:05:52Z：GPU0/1/2/3无compute、GPU4/5/6/7在ctrl_s43 E1rep1；15:15–16Z只读性能报告base1839/2500。最近已验证queue jobs={}/smoke=null，READY未齐；不能报告push已开训。H204旧完成/卡表仅保留对应原采集时间，最新状态以单独远端回执为准。
+
+
+最终有界H203/H204回读各一次25秒结束：两路均“Connection to 127.0.0.1 closed by remote host”，未取得完整nonce+hostname JSON，当前每卡GPU0–7、base/smoke/jobs/E1rep1均UNKNOWN。此结果不代表远端进程停止。原记录保持为历史观察，不外推当前进度。证据validation/status_20261026/last_bounded_root_6f0924decafa4cf08d324ddb2ac5fc46.json。未新认证、未重启远端队列。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T17 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T17:00:58.181908+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T18 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T18:01:05.920009+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T19 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T19:01:13.956154+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T20 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T20:01:21.786156+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T21 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T21:01:29.391557+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T22 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T22:01:37.275379+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-26T23 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-26T23:01:45.111921+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-27T00 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-27T00:01:52.940240+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-27T01 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-27T01:00:00.646789+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+<!-- h20-pool-activation:WAIT_NETWORK:2026-10-27T02 -->
+### H20 池激活器 WAIT_NETWORK — 2026-10-27T02:00:08.777533+00:00
+
+Bridge exit 255: ssh: connect to host 127.0.0.1 port 22024: Connection refused
+。激活器继续每120秒检查；网络不可达时不向旧进程发信号。
+
+
+## Claude 决策 2026-10-27（用户已确认：A100-3 截止规则只为 push 实验解除）
+
+- **用户决定**：WEEKEND_PLAN 第 24 行的"周一 00:00Z 之后不再开始新的臂"，**只对 push 判别实验解除**。条件判别、子任务推理、新损失等其他新臂仍不能在 A100 上开训，需要时另外请示用户。
+- **范围**：v2+push s42 和 v2+push s43，用新名字，不覆盖，不 `--resume` 旧臂。跑完即停，不接其他任务。
+- **能否复用原 v2 s42/s43 作对照**：先比对以下几项，**全部一致**才复用 A100 上现有的 `g4_v2_s43` 和 s42 的 v2 checkpoint，只训两个 push 臂：
+  1. 训练代码 commit 或文件 sha；
+  2. 配置（除新增 push 数据和由此带来的 CF 曝光变化外）；
+  3. 基础数据和 CF 数据的 sha；
+  4. sampler；
+  5. 初始化（B0/30000）；
+  6. 步数 5000、batch、seed 设定。
+
+  只要有一项不一致，就在 A100 上把 v2 s42/s43 一起重训，也用新名字。比对结果写进 G4_PROGRESS。
+- **评测**：四个 checkpoint 都在 H20 上按原协议评测，与现有结果同机同口径。主面板为冻结的 grasp→push 174 条，次要为 motion 290 条；约束为 arm/object 不下降，E1 在 5pp 内非劣。判定阈值沿用研究日志中开训前登记的版本，开训后不改。
+- **其余规则不变**：
+  - 只用 seed ≥ 200000 的私有数据训练；
+  - A100-2 不碰；
+  - 开训前查 GPU 上有没有别人的进程，按 PID 操作，不用 pkill -f；
+  - 不改 step_eval.py 和 eae_launch.py。
+- **依据**：
+  - push 实验直接检验"缺少正确替代动作监督"的假设，不是已经证明了模型不会 push。
+  - A100-3 八卡空闲且数据齐全；H20 的 CF 中转还差约 15%，网络在退避重试，开训时间不确定。
+
+
+## Claude 决策 2026-10-27（探索/确认两档流程；用户已确认 A100-3 也可跑第一批探索臂）
+
+**用户反馈**：此前的推进方式把"写成论文结论"的标准提前用在了"值不值得试"上，idea 没有得到真正的实验机会。从现在起分两档：
+
+| | 探索档 | 确认档 |
+|---|---|---|
+| 种子 | 只跑 s42 | 补 s43 |
+| 开训门槛 | 50 步冒烟通过、loss 正常即开，不要求先做诊断，也不要求机制解释完整 | 开训前登记判定阈值 |
+| 判断 | 与配对基线比，关键面板（grasp→push 174 条，motion 290 条）Δ ≥ +5pp 即晋级 | 严格统计（task 分层 bootstrap、CI） |
+| 失败 | 最多微调一次；仍无信号就放下，记一行原因 | 照实写 |
+| 严谨体现在 | 对照公平、一次只改一个因素、每个臂在 G4_PROGRESS 记一行（改了什么、数据和配置 sha、结果） | 全部 |
+
+**第一批探索臂（s42）**：基线统一为 v2+push 的普通 FM（push 判别实验里的那个臂）。初始化、数据、字幕分布、5000 步都和基线相同，每个臂只改一处：
+- **E1 条件桥**：语言 → adaRMS，零初始化。
+- **E2 共同输入配对损失**：同一带噪动作输入，两条指令各自回归正确动作。
+- **E3 子任务文本辅助 CE**：**只在训练时**加，推理不变；子任务生成和调度先不做。
+- **E4 带锚点的指令互换偏好损失**：反事实动作作正样本，原动作作负样本，加参考模型和 SFT 锚点。
+- **E5 语言 CFG**：推理时对比引导，不训练，直接用 push 臂的 checkpoint 测。
+
+**算力（用户已确认）**：push 两臂跑完后，E1–E4 接着在 A100-3 上训练，用新名字，跑完即停。晋级臂的 s43 以及其他新臂，届时再请示用户。评测都在 H20 上按原协议做。
+
+**不变的规则**：
+- 只用 seed ≥ 200000 的私有数据训练；
+- A100-2 不碰；
+- 开训前查 GPU 上有没有别人的进程，按 PID 操作；
+- 不改 step_eval.py 和 eae_launch.py；
+- PCC 的正式负结果保持不变。
+
+
+### keeper 启动 motion_a100_push_20261027 — 2026-10-27T02:43:27.289540+00:00
+
+PID=3460273，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/motion_a100_20261027/keeper/service_20261027T024327.250939Z.log
+
+
+## 用户新决定已同步：探索/确认两档与A100探索批（2026-10-27T10:44:39.559524+08:00）
+
+用户在本轮聊天明确确认：A100-3在push后继续E1–E4探索，各s42/5000更新；50步运行正常即开训，不以P5、方向对齐诊断、机制解释或显著性阻挡探索。关键面板174/290提升≥5pp即晋级；无信号最多微调一次；晋级s43仍需单独申请。E5是push checkpoint推理CFG，无新训练。该决定取代后续新探索中的额外诊断前置，旧PCC负结果和原push双seed确认登记不变。
+
+执行版：docs/EXPLORATION_BATCH_20261027.md；机器清单：training/exploration_20261027/arms.json。主配方保留B0/30000 fresh、5000、batch64、8FSDP、push CF.25/原caption分布。E2薄入口已真正改为push+5000，CPU六合同通过；每步额外8pair曝光明确记账，不能将与plainpush的差异全部归因common形式。E3已简化为训练CE，无AR/调度前置，真实joint runtime在实现。E1保留check路径的桥、新E4冻结reference偏好分别实现，不再停在文献或机制诊断。
+
+A100 push已启动真实50步smoke链路，keeper PID3460272，启动UTC2026-10-27T02:43:26.967796+00:00。旧v2 source SHA不全一致，按用户已写回退方案顺序fresh control42/push42/control43/push43；生产均从B0重新开始。NEW launcher/controller只复用旧稳定执行器，无旧代码改动。启动记录training/motion_a100_20261027/ROOT_START.json。尚未报告smoke通过或正式5000训练完成。
+
+
+### keeper 启动 exploration_s42_20261027 — 2026-10-27T02:51:28.825031+00:00
+
+PID=3466362，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/exploration_20261027/keeper/service_20261027T025128.788050Z.log
+
+
+## 第一批探索已落成并纳入持久队列（2026-10-27T10:54:50.040396+08:00）
+用户授权已落实：controller/keeper均启动，当前WAIT_PUSH；push当前SMOKE_RUNNING/尚无完成更新。推理CFG实现也已CPU验收，等待push checkpoint。所有CPU验收只证明接线可用，不提前报告行为增益。
+探索配置SHA=2c3866a7f277b2928a833c7451ebfcb900962368bef8b0fdc65a7f8c00be06c0，共同push数据summary SHA=26501dc2f22275eeeccdb6a55d87d6bfebc41e788a71f0cac039a088733aaa91。
+|臂|变化|当前状态|CPU凭据|
+|---|---|---|---|
+|E1 explore_e1_bridge_s42|language->adaRMS zero-init|QUEUED_AFTER_PUSH_REAL_SMOKE_PENDING|training/loss_variants/language_bridge_check_cpu_20261027_v2.json|
+|E2 explore_e2_common_s42|common noisy-input positive endpoint auxiliary|QUEUED_AFTER_PUSH_REAL_SMOKE_PENDING|validation/exploration_20261027/e2_launcher_acceptance.json|
+|E3 explore_e3_textce_s42|training-only subtask CE, original action inference|QUEUED_AFTER_PUSH_REAL_SMOKE_PENDING|validation/subtask_text_exploration_20261027/CPU_ACCEPTANCE.json|
+|E4 explore_e4_preference_s42|bidirectional instruction-swapped preference + frozen reference + SFT anchor|QUEUED_AFTER_PUSH_REAL_SMOKE_PENDING|validation/exploration_20261027/e4_cpu_acceptance.json|
+|E5 explore_e5_cfg|inference only language CFG|CPU_READY_WAIT_PUSH_CHECKPOINT|validation/exploration_20261027/e5_cfg_cpu_acceptance.json|
+
+E1–E4各独立50步finite真实smoke，正常后同配方5000更新；无诊断/机制/pvalue前置。5000均fresh B0，不续smoke。队列只含授权四个s42，完成释放全局锁并停止派作业；确认seed/额外候选不自动开。E2/E4额外正pair曝光、E3额外CE帧/tokens在receipt记录，不把差异包装成精确等FLOPs。
+
+实际代码：E1保留原check/字幕路径并有NEW严格恢复桥权重的serve；E2入口已改push.25+5000；E3仅训练CE无AR/调度；E4冻结reference独立buffer，保留主FM+winnerSFT，真实NNX一步检验policy动/ref不动；E5推理CFG scale1精确复用旧sampling、scale0复用null分支、scale1.5 tiny模型有实际响应。H20现有旧传输/池不自动发现这些新名字，正在新增明确handoff与评测清单，尚未声称已部署。
+
+
+### keeper 启动 exploration_deploy_20261027 — 2026-10-27T03:10:25.482827+00:00
+
+PID=3476472，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/exploration_handoff_20261027/deployment/keeper/service_20261027T031025.444711Z.log
+
+
+### keeper 启动 motion_a100_push_continue_20261027 — 2026-10-27T03:12:40.966933+00:00
+
+PID=3477561，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/motion_a100_20261027/continuation_keeper/service_20261027T031240.925530Z.log
+
+
+### keeper 重启 exploration_s42_20261027 — 2026-10-27T03:13:01.230402+00:00
+
+PID=3477747，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/exploration_20261027/keeper/service_20261027T031301.187025Z.log
+
+
+### keeper 启动 exploration_deploy_v2_20261027 — 2026-10-27T03:15:19.611705+00:00
+
+PID=3479323，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/exploration_handoff_20261027/deployment_v2/keeper/service_20261027T031519.571973Z.log
+
+
+### keeper 启动 motion_a100_exploration_baseline_20261027 — 2026-10-27T03:25:47.383976+00:00
+
+PID=3486602，原因：process exited，日志：/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/motion_a100_20261027/baseline_keeper/service_20261027T032547.345875Z.log
+
+
+## 探索批实际执行与新行为结果（2026-10-27T11:47:09.037768+08:00）
+
+### 研究决定与排程
+
+用户要求的探索/确认两档已落实。E1–E4真实入口、最小CPU接线与持久执行队列均已完成；各s42/5000，自己的50步运行正常后开训，不加方向诊断/P5/AR/pvalue门槛。确认seed仍待用户后续决定。原PCC正式NEGATIVE和原push双seed确认协议保持。
+
+新鲜nonce回执（11:19与11:26）证实H203原push四臂早已全部COMPLETE，最后push43于北京时间10:54完成，原producer/importer也全部COMPLETE，H204旧评测已在处理这些模型。因此取消A100重复data control42/control43/push43，仅保留一条A100push42，给后续四探索臂提供同机同代码基线。这是根据新情报省去重复工作；取消项明确cancelled/scientific_result=false，不是方法负结果。原计划/旧状态与控制42中止前日志都保留。
+
+A100现状态：TRAINING_RUNNING，active=motiona100_20261027_v2_push_s42。正式日志已经真实出现Step0，fm_loss .0151、finite；尚未完成5000。完成后现成探索队列自动接E1→E2→E3→E4。
+
+### push s42 已有真实行为信号
+
+两模型160scene均完整，3208原始key/指令/frames逐一相同，分母不按候选变化。冻结grasp→push174：control18/174(10.34%) → push70/174(40.23%)，+29.89pp；motion290：44/290(15.17%) →94/290(32.41%)，+17.24pp。174中的原动作123→0，neither33→104；6个任务方向都正，但不能写成push已完全解决。E1rep0 control98/160、push102/160，只报告计数，不称已证明5pp非劣。
+
+这是s42结果，s43的完整E0还在旧队列中，未把当前数据探索信号改写为双seed确认通过。原始320scene JSON、1358NPZ sourceSHA与逐行判定已归档validation/motion_push_behavior_20261027/（S42_RESULTS.json、S42_PER_TASK.json），无新GPU重评或p值前置。该结果说明在已有push能力的普通FM基线上试loss/head有明确提升空间。
+
+### E5 已实际跑起来，转运与调度已验收
+
+H203空卡直接使用本地已训push42开始普通采样/CFG1.5配对E0与E1rep0；同机器同weights/noise，普通E0完成后CFG复制它的expert cache，不占训练队列。11:44真实回读普通E0 10/160、E1 20/160，两独立worker继续，CFG项自动排队；不能提前报CFG增益。H204原数据评测继续，新探索eval队列正常WAIT_CHECKPOINT。PC显式collector与共享producer.lock已工作，等待5个新A100checkpoint，仅传params/assets（不传E4reference/optimizer）。
+
+新nonce部署/真实心跳证据：validation/exploration_eval_20261027/controller_v2_deployment/ca68474310514dac9e049a115907ed1d.json。H203keeper/controller662599/662600，H2044139975/4139976；worker626515/626516与launcher626548/626547身份前后一致，未重启。后续查看各cohort keeper_v2/state.json，旧keeper/state.json是历史。canonical transfers/exploration_handoff_20261027/ACTIVE_HANDOFF.json。
+
+### 实际修复与保留记录
+
+A100smoke真实完成50步且exit0；旧stdout50行完整性门槛误报FAIL（原始stdout有NUL/缺行）。使用TensorStore仅读saved TrainState.step=50，加可见finite loss与返回batch证据验收：前50batch base2371/CF829/new push38/new grasp35。所有FAIL与raw log留档，没有重训或改模型/数据。后续探索同样以saved step50为更新数依据，stdout覆盖不再挡训练。相关proof在validation/exploration_20261027/push_smoke_scalar50_proof_v3_default_exp_compat.json；正式源RELEASE更新前副本保留。
+
+部署首版外层ProxyCommand=false参数错误已修正；之后真实PC/H20nonce经反向回执验证成功，不把早闭stdout当远端未执行。H204缺失的纯进程helper增量创建后正常。复用的旧pool tick还有局部identity变量遮蔽错误，已用NEW support/h20_pool_v2.py与NEW controller wrapper修复，仅重启准确身份的CPUcontroller/keeper，所有忙的worker和原评测保留。错误/旧版本均留档；这些是运行问题，没有新增研究验收。
+
+
+## Claude 决策 2026-10-27（push 数据实验 s42 出结果：grasp→push 10.3% → 40.2%）
+
+- **怎么读**：
+  - motion 整体增加 50 条，其中 grasp→push 一项就增加 52 条。也就是说，**增益几乎全部来自有新示范覆盖的那个动词**，没有覆盖的动词（press↔raise、release→close 等）大概率没有变化，要按动词拆开确认。
+  - 当前结论：数据能修好它覆盖到的动作，但不会迁移到其他动词。"跨动词迁移"正好是方法臂可以争取的空间。
+- **s43 优先**：H20-3 上 push 四臂已经训完，s43 的 E0（v2 s43 vs v2+push s43）排在其他评测前面，属于确认档，不需要再请示。
+- **报告 s42/s43 时一并给出**（这几项不齐，不写进论文）：
+  1. arm 和 object 面板，不能下降；E1 在 5pp 内非劣。
+  2. motion 按动词拆分，并给出三类分解（跟随 / 照旧 / 都不是），和之前 ctrl→PCC 的分析同一口径。
+  3. **偏置检查**：给原指令（让它抓）时，v2+push 有没有误推？如果误推比例明显上升，说明涨的是"更爱推"的偏置，不是更会听指令。
+- **探索臂（E1–E5）的面板改为两个，都和同机的 v2+push 基线比**：
+  - (a) grasp→push 174 条，即有数据覆盖的动作；
+  - (b) 其余 motion（没有新示范的动词），即迁移。
+  - 任意一个面板提升 ≥ +5pp 就晋级。(b) 的基线接近 0，所以哪怕出现少量成功，也要把逐条结果列出来。
+- **候选，需另请示用户，现在不开**：push 示范量的剂量实验（比如 55 对翻倍）。用来看 40% 是不是受示范数量限制，离 arm/object 的 90% 还差多少。
+
+
+## E1–E5出结果时间答复快照（2026-10-27T13:39:14+08:00）
+
+A100基线实际5000更新已完成，05:32:17Z EXIT0；stdout末条4900由log_interval造成。队列正在最终checkpoint SHA校验（44.82GB含train_state），探索keeper健康WAIT_PUSH，E1–E4尚未开训，校验完按授权自动接。基线正式初始化约18m52，5000更新约1h46m28；新目标速度尚未实测。
+
+新H20回执validation/status_20261027/0215d0bf932748499cb6cce478cee4b2.json（05:37:09Z，SHA4736e2c759e00f1912d86c2797b260cd38f2ba09734b5c38e2eb47c1255b519e）：H203 E5普通E0 160/160，4GPU耗时112.8分钟；普通E1 158/160未结束。CFG E0 05:29Z开始，14/160，当前3GPU；CFG E1待排。H204探索池WAIT_CHECKPOINT，旧push评测继续。
+
+粗排首轮s42 E0行为结果（北京时间，含训练/传输/评测，非保证时间）：E5今天15–17；E1今天20–24；E2 10/28 00–06；E3 10/28 04–12；E4 10/28 09–18。E5完整E1约今天16–19。后面四臂都尚无实测训练速度，各自50步冒烟后再校准；转运/仿真长尾会移动窗口。这是第一轮探索，不能称双seed确认时间。
+
+
+## push主指标两seed正式结果已回传（2026-10-27T16:00:56+08:00）
+
+来源validation/motion_push_behavior_20261027/FORMAL_e0_source_20261027T0758Z.json；源报告05:13:20Z生成，本轮07:58:50Z经nonce完整回读。四模型均160scene、相同3208raw keys，冻结主面板174。s42抓→推18→70/174（+29.89pp）；s43 28→65/174（+21.26pp）；两seed等权效应+25.57pp，按原任务分层/scene配对bootstrap95%CI[+19.83,+31.32]，原E0判据POSITIVE。motion290分别44→94、60→101，合并+15.69pp。
+
+补集116诊断为s42 26→24、s43 32→36，合并+0.86pp。这不是接近零的基线，也尚无明确迁移增益；不能把新增push监督的效果推广到所有动作。E0正结果与整任务非劣、arm/object保留、原指令误推检查分别报告，未用本结果替这些未完成的核验下结论。摘要TWO_SEED_READBACK_20261027T0800Z.json。
+
+
+## E5首次方法侧探索信号（2026-10-27T16:03:02+08:00）
+
+源证据validation/e5_cfg_behavior_20261027/E5_S42_RESULTS.json，SHA=61b48dc1157573a456ca681d254512a0adb33570529de2907303026401e77e42；来自08:01Z H203 raw+motion判据回传。两模型其实是同一motion_data_v2_push_s42/5000，普通采样对CFG scale1.5，无新训练/数据，额外无指令前向计算。双方160scene完整、3194raw keys及captions/frames一致；不与H204数据实验的40.23%混比。
+
+固定抓→推174中有173条在本次两臂均可用，缺move_pillbottle_pad ep17 step0：普通66/173=38.15%，CFG77/173=44.51%，+6.36pp，paired wins25/losses14。按原174对缺1条任意赋值的差值界为[+5.75,+6.90]pp，因此抓→推达到原探索+5pp晋级信号。只为s42探索，不自动开启s43，不替代确认统计。
+
+总motion290覆盖289：89→104/289，+5.19pp（原290缺失界[+4.83,+5.52]）。补集116完整：23→27/116，+3.45pp，暂未达到5pp筛选线；固定补集有1条在本次两臂都起始即满足，按原冻结面板保留并明确记录，未私改分母。
+
+任务成功率普通为104/160；CFG该项0条有效结果，失败为eae_run读取metadata offsets字段KeyError，不能记为成功率0或方法负结果。仅增量新增兼容server/launcher补回原API字段、保留旧错误并恢复该项；不改采样、scale或checkpoint。修复完成证据待追加。E1条件桥约4520/5000、fm .0012且bridge非零；E2–E4顺序排队。E5的正信号属于推理引导，不能提前作为E1新结构或E2/E4新loss的成功证据。
+
+
+## E5 CFG E1 元数据兼容修复 — 2026-10-27T16:08:36.679329+08:00
+
+原E5 CFG整任务E1在05:40Z启动后为0/160、calls=0；六个sim均在`eae_run.py:116`读取`meta['offsets']`时KeyError。CFG server正常监听，E0已完成；这是新增server少了原API元数据字段，不能记作策略整任务成功率为0。旧失败worker1329462/launcher1329491已退出。诊断真回执validation/status_20261027/3b1a48172366415fac8522139dd14eeb.json（SHA79605f9be4bd384aa456733d1544e7fc19e0573c9bc2433689c45fed250a96f4）。
+
+修复仅新增eval/explore_cfg_metadata_serve_20261027.py（补offsets=[]/foresight=false/mlp=None）与eval/explore_cfg_metadata_retry_20261027.py（仅该失败job使用兼容server）。原CFG采样实现、scale1.5、模型权重、输入/noise、replicate0及worker协议均未改；训练release pinnedfiles、旧eae_run/eae_launch/step_eval均未改。fixed E1原代码本来显式提供noise，无需改变RNG接口。
+
+2026-10-27T08:07:12.605997+00:00有效nonce/hostname证明原job已恢复a1 RUNNING：worker1932739、launcher1932747、GPU[0, 1, 2, 3]，当前初始化、0/160，尚无完整E1结果。仅使用空闲无compute且公共锁可用的卡，GPU6未知进程未动。a0原state/claims/logs/结果目录全部保留于`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/explore_cfg_h203_20261027/failed_attempts/explore_e5_cfg_h203_pushs42_e1_a0_metadata_166f880d187a447eb6b32fe32161b1c7`；a0 assignment/日志保留，新a1独立文件，不覆写失败历史。
+
+部署回执：validation/explore_cfg_h203_20261027/metadata_fix/166f880d187a447eb6b32fe32161b1c7.json，SHA5137ff6c036883fc7c41675d31e746d51754e5ecc99d125f3057343a29baefd7。原H203持久controller继续监控该新worker，其余worker/队列未重启。
+
+
+E5元数据修复后实际动作验收（2026-10-27T08:09:15.031368+00:00）：新GPU0–3的server ready metadata均含offsets=[]/foresight=false/mlp=null；a1 worker1932739/launcher1932747持续RUNNING、无error。八个sim日志已执行到约49–52/400 action steps，确认越过原客户端KeyError并开始真实rollout。此时首批episode尚未结束，summary仍0/160，不报作成功率。原a0 server4/5/7的ready文件是历史，活跃卡仅0–3。只读nonce回执validation/status_20261027/3e52c3d82b9943ef8b71597ff5ed7047.json，SHAe140f00b0dad98f7ed695c462dfc366c0747646491e43ad9796c371922915c68。
+
+
+## E5信号解释与整任务恢复核验（2026-10-27T16:26:20+08:00）
+
+新回执validation/status_20261027/022774d349544268aa1e71f9b8d293e4.json于16:24:42确认H203 CFG E1已21/160有效回合、16成功、190policy calls、0abort，无error；worker1932739/launcher1932747持续运行。当前整任务评测的metadata故障确已修复，完整成功率等待160回合，不将早期16/21与完整普通104/160直接比较。
+
+对E5的解释：固定同checkpoint/数据/场景/noise，仅推理使用v_cond+0.5*(v_cond−v_null)后，抓→推66→77/173，25条改善、14条退步，净增11。这是固定权重下可由采样策略改善指令跟随的探索证据；支持继续研究如何利用语言条件信号。它不证明模型从不会动作变成会动作、不证明新训练损失/结构有效，也不能定位所有错误均源于忽略语言。尚无整体任务非劣或跨seed确认；未覆盖motion的+3.45pp也未达到当前5pp筛选线。当前不增加探索前置门槛，E1–E4队列继续。
+
+H204未来待入队的同类CFG E1仍指旧metadata接口，已交同一实现agent仅增量覆盖相同兼容修复，不新增/提前启动任务、不改排期/采样/训练代码；完成部署凭据另记。
+
+
+## H204 待入队E5 E1同源元数据兼容预防 — 2026-10-27T16:32:20.425088+08:00
+
+H203已确认元数据修复有效（21/160回合、16成功，readback validation/status_20261027/022774d349544268aa1e71f9b8d293e4.json）。H204 manifest中的`explore_e5_cfg_e1_motiona100_20261027_v2_push_s42`仍走旧CFG server同样缺offsets。仅新增`eval/explore_h204_metadata_controller_20261027.py`，在未来该job正常派发时使用同一metadata-only server wrapper；其余17项原argv/env不变。CPU验证在validation/exploration_eval_20261027/H204_METADATA_COMPAT_CPU.json。manifest SHA保持89edabed1953e010e83c2a78a962783f1b0bfb33086c781410fad326b9ed164c，checkpoint/scale1.5/原采样/noise/排序不变，未改任何训练release pinnedfile、旧step_eval/eae_launch或权重。
+
+已增量部署3个NEW文件（同H203兼容server+retry入口，以及H204入口适配）。按现有keeper_v2/state的UID/PID/出生/argv精确校验，只停止旧CPU keeper4139975/controller4139976；新keeper725254/controller725255，当前状态目录`validation/exploration_eval_20261027/keeper_metadata_v3/`，原heartbeat与jobledger保持。目标job前后state均不存在，没有新建或提前启动评测。2026-10-27T08:30:56.918732+00:00有效nonce回执显示新controller健康无failed，四个原baseline/CFG任务已checkpoint-ready但因8卡正由原数据评测占用而等待；没有dispatch，没有动任何活动评测worker。
+
+部署证据validation/exploration_eval_20261027/h204_metadata_deployment/5e85aaa0a2544809a5008a9358d58311.json，SHAfd4ee057b5c6d665c803e8e12a1e4f67a39ef4f863e84d6d1119fd008b58019e。原H203继续keeper_v2；ACTIVE_HANDOFF新增per-node状态目录覆盖并更新H204 PID，PC事件pipe配置/进程未动。
+
+
+## CFG整任务中途状态与训练组合解释（2026-10-27T17:09:16+08:00）
+
+新nonce validation/status_20261027/18b2e791a5d54721975dcf8d3a2290be.json于17:07:41回读：CFG整任务71/160，43success，1214calls、0abort，job持续running无error。前三已完整任务beat_block_hammer/blocks_ranking_size/click_alarmclock，CFG分别15/20、8/20、11/20；同机普通为20/20、9/20、11/20，局部合计34/60对40/60。不能将未完成且任务组成不同的43/71直接同完整104/160比较；也不能因步骤跟随+6.36pp称整任务非退化已成立。原评测继续不提前停。
+
+实现为同观测/状态/x_t/t下两条语言条件flow速度v_c和v_empty组合：v_empty+1.5*(v_c−v_empty)=v_c+0.5*(v_c−v_empty)。每步仅14维执行坐标引导，10Euler步不变；空指令保留视觉/状态，不等于完全无条件。没有为本E5新增训练；这是经典CFG形式在现成flow policy上的空指令对照推理。原始CFG论文https://arxiv.org/abs/2207.12598使用conditional/unconditional联合训练，不将本次空指令支路冒称新训练出来的严格无条件分布。
+
+44.51%与+6.36pp只是当前checkpoint、s1.5、固定面板的实测点，不是模型族、未来训练或CFG参数搜索的上界。训练改变两路预测本身，CFG改变其采样组合，可能互补、冗余或过度引导；不能线性相加收益。后续有信号的方法只补普通FM/新方法×普通采样/CFG的同机2×2，两个训练checkpoint不等于四次新训练，本轮未新增任务/组合或确认seed。训练后的单分支性能也可能超过旧checkpoint+CFG，尚未实测。
+
+代码注意：E2/E3/E4保持普通Pi0参数接口，可结构上接现CFG；E1当前bridge_check_model通过_bridge_prepare内部生成native语言span和language_delta，而现LanguageCFG的非1/0路径只用时间adarms条件，会漏桥，旧CFG服务也未加载bridge配置。E1+CFG必须新增保留桥的两路velocity薄适配后再测，不能直接挂现server当有效组合。仅记录，没有改活跃训练文件。A100 E1已16:16完成5000；E2 50步通过后16:43正式开训。
+
+
+### 2026-10-27 09:35Z / 北京17:35：完整任务成功/失败视频（原动作回放）
+
+用户要求完整任务视频，固定从 H20-3 CFG1.5 E1 的 `beat_block_hammer` 按 episode 排序各取首个成功/失败：成功 ep000、seed100000、111条执行动作；失败 ep001、seed100002、400条执行动作。原评测 `video=false`，两条原目录无 mp4，因此新增 `eval/cfg_fulltask_replay_20261027.py`，在同任务、同seed和原指令下按原 `trajectory.npz[commands]` 的 float64 动作逐条调用原 PhysicalTrace.execute 录像，不调用策略、不重新采样，不增加或覆盖原统计。
+
+- 回放在 H20-3 公共 gpu4.lock 确认空闲后使用 GPU4；launcher1959771 / worker1959777，09:30:08Z 启动，09:34:23Z 退出0。其它原评测和 GPU6 他人进程未动。
+- 两段原/回放 success 标签一致，完整命令数均一致；最终真实手臂 qpos 最大绝对差均为0.0。
+- 成功：`validation/cfg_fulltask_videos_20261027/beat_block_hammer_success_episode000/evaluation.mp4`，11.2秒，138600字节，SHA256 `f4412bcabc1d8ef6c15ec3c7135b76a9f48b88f426736d1bf6cd184e6c6f38e1`。
+- 失败：`validation/cfg_fulltask_videos_20261027/beat_block_hammer_failure_episode001/evaluation.mp4`，40秒，339513字节，SHA256 `b93092231944da6283a413bf5bac7c70b1805560212d14363056bf890ed48163`。
+- 源在 H20-3 namespace 的 E 下；外部物理路径须加 `/home/yandong.wang/a100root`。两段 ffprobe 均为 H264、320×240、10fps，帧数112/400。原逐动作录像播放速率不是物理实时速率。完整 proof 已反送 A100：`validation/cfg_fulltask_videos_20261027/REPLAY_READY_h203.json`（PASS），回读 nonce `0ee545d568934085aaf2267fe9de6dd9`。视频已交给负责传输的 agent 按 `cfg_hammer_success_ep000.mp4` / `cfg_hammer_failure_ep001.mp4` 原字节复制到用户PC relay及A100，待其独立SHA回执。
+
+
+## 最新实验回读：CFG1.5的整任务代价（2026-10-27T18:12:53+08:00）
+
+fresh源validation/status_20261027/27bbf1974b53449a8c470c0046e622f8.json（18:10:26）。CFG整任务156/160，85success，0abort，正常运行；与其相同已完成156场景普通采样104success，配对净差−19/156=−12.18pp（CFG独有成功10/普通独有成功29）。普通完整160的最终为104，剩4场中普通均失败；即便CFG剩4场全成功，最终最多89/160，故当前单轮点估计下降至少9.375pp。整轮仍等待结束，未把此处观察冒充双rep/双seed的正式统计判定。
+
+E5之前的grasp→push+6.36pp成立，但当前scale1.5呈现步骤跟随/整任务成功的取舍，不能只报跟随正信号或称整体非退化。保持现有评测自然完成，不借此否定尚未测完的新训练方法。
+
+E1条件桥已5000训练完成，17:55权重16files全SHA通过并到H204；E0尚未开始，8卡被原评测占用。PC事件pipe健康WAIT_NEXT_READY、无活跃传输，无需再传该E1。E2约2030/5000、1.9–2.0s每步；fm .0016/pair_aux .0012、finite，无OOM，预计19:45–20:00训练保存完成，后接E3→E4。这些训练指标不当作行为有效证据。
+
+已让调度agent仅有界检查H203是否能直接访问这两个A100新checkpoint及proof，若可共享则准备同机baseline/E1的空卡评测以减少排队；若需额外大中转不另开新链，不动他人GPU6及现有worker，不新增科学臂/seed。方案核验中。
+
+
+## Claude 决策 2026-10-27 晚（E5 CFG 1.5：步骤跟随小幅上升，整任务大幅下降）
+
+- **结论**：CFG 1.5 是**用整任务换步骤跟随**，不是改进。按探索规则，不晋级。
+  - grasp→push：+6.4pp（变好 25 条，变差 14 条），McNemar 约 p≈0.1，证据偏弱。另外，同一个 push 模型在另一次评测里是 70/174，这次普通采样是 66/173，评测本身就有约 4 条的波动。
+  - 整任务：在同一批已完成的 156 个场景上 −12.2pp，最多只能是 89/160 对 104/160，违反了"整任务下降不超过 5pp"的约束。
+- **最可能的原因（请 GPT 先核实，再选那一次微调）**：
+  - 当前的空指令分支用的是 `null_instruction=""`。如果训练（B0 和 G4 各臂）**从来没有空 prompt 或 prompt dropout**，空指令分支就是分布外输入。这样 v_c − v_∅ 混进的不只是语言修正，还有分布外噪声，越放大越破坏控制。CFG 的经典前提是训练时随机丢掉条件。
+  - 核实方式：搜索训练数据和 transform 里有没有空 prompt、prompt dropout，并报告空 prompt 下模型输出的动作偏离程度。
+- **唯一一次微调（二选一，按核实结果定）**：
+  1. 如果确认空分支是分布外：负分支改用**分布内的指令**。步骤评测用原步骤指令（例如"抓锤子"），整任务用其本身的标准指令。这样整任务时两路相同，CFG 不生效，从构造上不伤整任务；步骤评测时只放大"新指令和原指令"之间的差异。部署时需要有"默认指令"，这一点在论文里如实写。
+  2. 如果训练里本来就有空 prompt：只降引导强度到 1.2，步骤和整任务都测。
+  - **任一方案都排在 E1–E4 和匹配基线的评测之后**，不占它们的卡。
+- **"CFG + 训练"候选（需另请示用户，现在不开）**：在 v2+push 上训练时随机丢 10% 的 prompt，然后再用 CFG。这是让 CFG 成立的标准做法，也直接回答"训练加 CFG 会不会更高"。
+- **push 数据实验**：两个种子合并 +25.6pp，已确认。还缺的报告项不变：
+  - 整任务成功率（s42 E1 rep0 98→102 已有，s43 待补）；
+  - 偏置检查：给"抓"的指令时，有没有误推；
+  - motion 按动词拆分。
+- **报告口径**：以后每个方法臂必须同时报**步骤跟随和整任务成功率**，只报其一的不算结果。
+
+
+## GPT 研究讨论：从 E5 的取舍继续探索动作头（2026-10-27T18:52:08+08:00）
+
+用户要求保持 idea 探索，不把下一步收缩为 CFG 强度消融。本节是研究候选和证据解释，不是新训练臂的启动/队列变更指令；既有 E1–E4 继续原授权。
+
+已完成空指令审计：validation/exploration_20261027/null_prompt_audit_20261027.json（SHA d7cdbf6e9545b8228921ff52d15b43e409b8bf332e51617b491a96d09b45ec57）。本地 B0 微调 pin 与 ctrl/v2/push/E1–E4 路径未见显式 prompt dropout。base 2408 个任务词条、2500 个 episode 任务、12374 条 step 正字幕、原 CF 1517 段、push combined 1627 段、paired auxiliary 607 分支，原始/清理后空字符串均为 0。step_prompt_prob=.5 是替换为非空字幕；缺负例的 token mask 是占位，不是主 FM 的空指令训练。空串仍保留 Task/State/Action 模板和视觉/状态。官方预训练是否见过空指令未知；本次未测空分支 rollout，不能确定它就是任务退化主因。
+
+E5 的 +6.36pp 是固定权重下局部跟随的探索信号；整任务下降使当前 scale1.5 不能作为整体改进。原来的 +25.57pp 来自 push 正示范训练，不能混算。三个 motion 汇总互相包含，不是三次独立复现；跨机器/覆盖不同的 70/174 和 66/173 也不能单独估计评测噪声。补集116两seed为26→24、32→36，平均+0.86pp，目前未见明确迁移增益，尚不证明绝不迁移。
+
+Claude 提出的默认指令对照可作为一次低成本探索；当 c_ref=c 时相减为零，整任务退回基线是构造恒等性，不能当作“实际编辑过程中仍保住控制”的证明。默认指令必须来自部署可获得的任务上下文，不能只靠 E0 专家字幕。训练语言 dropout 是合理基线，10%是候选超参；不是唯一可行路径，也不保证不掉整任务。
+
+下一轮更值得做的主候选：让细粒度指令预测可执行的物理效果，并直接条件化 action head。当前图像/状态+指令 → 效果 token（作用手、目标绑定、物体位移/高度、夹爪/接触状态等）→ 小的零初始化条件模块/动作修正。用同状态 CF 正分支的真实结果监督效果，用原 FM 监督正确动作；混入原任务样本保持已有控制。效果 token 在训练和推理都进入动作生成，不是另挂一个可忽略的检查头，不依赖推理时专家未来状态，也不需要对整个采样过程反传。首版可复用 E1 接口和已有轨迹；具体标注字段需按真实 trace 能力落地，不预先声称标签齐全。
+
+效果目标应来自完整步骤的真实结果；前50帧尚未分岔时，不强迫短动作块立刻产生抓/推差异，也不把分岔后的不同观测伪装成同状态。效果正确但动作仍失败也是可能结果，所以不能用效果预测准确率替代 rollout。此方向增加的是训练结构与归纳偏置，不声称凭空增加了示范中没有的信息。
+
+与现有臂的区别：E1直接加强语言条件路径；E3仅训练期文本CE；本候选把物理效果的预测作为推理时实际使用的动作条件。潜在目标是相同示范下更准确的指令→效果→动作绑定、低数据效率及新物体/手臂组合泛化。未新增CF的116条是一个有价值面板，但不是方法贡献的唯一入口，也不要求没有运动经验的技能凭空出现。探索仍按s42、50步正常后运行的原原则；确认统计留待有行为信号，不增加机制前置门槛。
+
+本轮核实的原始文献：
+- CFG https://arxiv.org/abs/2207.12598 ：conditional/unconditional 联合训练是原始做法。
+- CAG https://arxiv.org/abs/2602.17659 ：已有训练自由和VA分支的动作引导，不能把双路相减本身当新颖性。
+- Coda https://arxiv.org/abs/2609.21216 ：已有冻结policy+正确示范监督的endpoint残差，所以“加残差头”本身不新。
+- LIT https://arxiv.org/abs/2609.12641 ：已有终点位姿监督的latent接口；“加目标token”本身也不新。
+候选贡献必须来自可验证的反事实物理效果绑定与动作控制表现；目前只是值得实现的假设，未宣称首创或有效。本轮只做CPU审计和文献核实，没有改训练代码、队列或启动新GPU任务。
+
+
+## GPT 更正：效果条件动作头与旧 FORE 的重合（2026-10-27T18:56:25+08:00）
+
+用户指出18:52讨论的“物理效果token→action head”像旧FORE。回读最终结果与实现后，这个质疑成立。撤回把该候选直接列为“下一轮更值得优先做的新方向”的推荐，保留原讨论和本次更正；归类为 FORE 变体待议。当前 E1–E4 探索的授权、队列和代码均不变，不因此启动任何新分支或重启旧实验。
+
+结构重合：new_change5.md 已明确旧版有 relation-first comparator、残差 cross-attention、outcome 监督、共享噪声/十步可微采样的 paired response、状态相关 gate 和正常行为 keep。v14 是过去执行→当前nominal参考→actual比较→动作注入。更直接相近的 v15 已经是当前视觉/state/语言→未来16帧表征→比较/注入动作专家，无历史动作条件。因此不能只凭“回顾改前瞻”宣称跳出旧路线。新提案的实际差异是用显式物体/夹爪/手臂效果代替视觉latent，用同状态CF正示范监督，并可能改成直接条件化；这些是可测试的表示/监督变体，目前没有证据说明足以解决旧路线的控制增量问题。
+
+核对到的终局证据：
+- 缓存修复匹配5K：B0/COPY/FULL正常58/59/59（各80），自然恢复均0/12，受控均0/8；FULL对COPY正常4赢4输，没有预测额外增量。
+- StarVLA v14 RoboTwin修padding正式50任务×20：B0 492/1000，FULL431/1000，−6.1pp；任务bootstrap95%CI[−9.4,−2.9]pp，不能用旧README的早期167回合替代。该结果包含联合训练整套方法的差异，不能全归因于在线注入。
+- v15前瞻：开发120回合B0C-s42=69、s43=65，FS-s42=72；相对最佳续训仅+3，未达原预算门槛+6，STOP_NO_CLEAR_GAIN。不能称彻底无信号，也不能称已证实有效。
+- v15.1：固定32768放大注入，匹配AUX保留同样预测训练但关闭注入；FS72/120，AUX79/120，−5.83pp，8赢15输，STOP_NEGATIVE。早期通路可读、后期gate显著缩小是观察；不能解释为模型证明未来无用、永久死梯度或唯一退化原因。守护FS36/40、AUX33/40单列，不能抵消开发损失。
+- v16候选动作选择：audit64固定fork、K4，candidate0=45，oracle=49，仅4个可救回。按预设门槛停止在评分器训练前，没有DYN对DIRECT行为结果，不能写“未来评分模型训失败”。
+- 官方JAX v14移植的本地status仍为inference validation execution_failed，没有正式方法行为表；不能把前述旧StarVLA负结果说成当前官方底座已经重做并判负。
+
+研究含义：旧路线已经多次区分过“预测得更好”“信号能改变动作”和“改善真实行为”；前两者不能代替第三者。现有CF正确替代动作是新资源，但它的有效性不自动证明再加未来预测分支有效。后续继续已有动作层探索，避免在其行为结果尚未出来时，再把相近的预测/注入方案换名字立为主线。若以后重启效果表示方向，应明确它在解决哪一个旧失败机制；这是研究判断，不新增探索训练的诊断门槛。
+
+完整来源SHA与对照结果：validation/exploration_20261027/fore_history_overlap_20261027.json。只读历史，无GPU任务、旧产物修改或队列改动。
+
+
+## Claude 决策 2026-10-27 晚（用户已批准：E4 之后在 A100-3 上跑第二个动词的示范实验）
+
+- **目的**：用第二个动词复现"补哪个动词才修哪个动词、不迁移"。目前主线只有 push 一个例子，这是最容易被审稿人质疑的地方。
+- **动词**：抬→按（raise→press，E0 中 58 条，是其余动词里最多的一类）。如果生成管线对这一类不可行，可以换成按→抬（18 条）或悬停→抓（20 条），**在记录里写明原因**。
+- **数据**：
+  - 沿用 push 示范的生成管线与筛选标准；
+  - **只用 seed ≥ 200000 的私有场景**，与 E0 评测的场景和 key 零重叠，重叠检查写进回执；
+  - 示范对数尽量与 push 相当（约 55 对），每个任务的分布记录下来。
+- **训练**：名称形如 `motiona100_<date>_v2_push_press_s42`。
+  - 配方与 A100 同机基线 `motiona100_20261027_v2_push_s42` 完全一致，只多出 press 示范；
+  - 从 B0/30000 开始训练 5000 步；
+  - 先跑 50 步冒烟，跑完即停，只跑 s42。s43 需要再请示用户。
+  - 排在 E4 之后，不插队。
+- **评测**：在 H20 上按原协议评测，**同时报告步骤跟随和整任务成功率**。
+- **训练前登记的预期**：
+  - raise→press 面板明显上升；
+  - grasp→push 保持不变（不下降）；
+  - 其余动词（除 raise→press 外）基本不变，在 ±5pp 以内；
+  - arm 和 object 不下降，整任务下降不超过 5pp。
+  - 如果 press 示范反而带动了其他动词，**照实报告**，主线随之修改。
+- **其余规则不变**。
+
+
+## 用户新授权与 Claude 聊天复核：完整变体任务、数据与模型贡献（2026-10-27T19:20:21+08:00）
+
+用户允许空闲资源上再测官方π0.5的FORE/v15附近版本；不是重启A100-2上的旧实验。当前E1–E4优先，保持训练/评测源码与队列。新准备目录 training/fore_official_v15_20261027/；资源初读H203有7空卡（GPU6他人进程不碰），H204全卡新baseline/bridge E0，A1003全卡E2后续E3/E4。具体官方邻近实现、数据/cache与50步真实冒烟仍在准备，不把已有CPU讨论写成开训完成。
+
+对话中的关键事实更正：+0.76pp CI[-1.21,+2.73]出自 docs/ORACLE_SUBTASK_AUDIT_20261026.md 与 validation/subtask_oracle_gap_20261026/old3_task_step_v1.json。那是E0每个condition回放到expert步骤起点的task prompt对step prompt，v2 623→628/658；不是从初始状态完整闭环oracle拆分。不能据此断言标准任务经agent拆分已经测过或不能提分。
+
+合理的新评测问题：固定同一oracle子任务计划、状态驱动的阶段切换规则、观察权限、scene与预算，只替换执行模型，比较从初始状态开始的完整任务。variant成功=原任务目标完成 AND 指定手/物体约束在关键操作中真实满足；原任务成功但用错手必须记variant失败。阶段不能按expert时间戳推进，不执行expert动作、不在中间reset。允许不同策略因实际状态不同而在不同时间进入相同阶段。此受控oracle实验隔离执行能力，不等于已实现LLM agent规划。
+
+先准备换手、再换物体；两个面板都保留standard与variant。不以旧E0局部完成率相乘冒充完整任务表现。可行性依据必须来自独立expert的整套variant执行或明确任务物理约束，不能把单步CF grasp规划成功等同整任务成功。当前NEW eval/variant_task_20261027/是CPU合同/候选任务草案，无完成rollout结果。
+
+关于“没有CF不可能学会”：现有观察支持场景—指令绑定使训练目标不能唯一约束反事实行为；不支持数学上的不可能，也不是只有同state CF一种办法。预训练先验、原数据已有技能、条件路径/归纳偏置可能改变泛化。原clean50步骤标注已有press=200、raise=1475、close=150个正frame事件（这里只是标注池统计），不能把没有对应CF演示等同完全没见过该动作。CF提供最直接、目前本项目最有力的正监督；结构/损失能否在0CF提高仍是经验问题，不预先判负。
+
+贡献比较：当前E1–E4的数据基线必须是同recipe v2+push普通FM，不可直接用缺push的v2归因结构提升。对可独立运行的结构做data×structure 2×2有意义；依赖同state正反事实动作配对的损失在0CF时可能没有合法训练项，不能为了填表把损失关掉后再声称证明“方法没有数据就无用”。先在同数据下看方法增量，不为填满表拖住探索。
+
+低数据要按独立CF场景/示范的unique数量切分；保持比较组的训练预算和抽样规则一致。cf_fraction=.25是每batch混合比例，不等于只用了25%的CF示范。若四分之一独立CF示范达到全量基线效果，可报告示范效率；不是自动意味着训练计算少四倍。新低数据训练仍待现行方法有信号后具体决定，不由这份讨论自动扩队。
+
+本节同步保存用户意图和事实修正；不新增机制诊断门槛，不宣称新架构或变体任务已成功。
+
+
+## 官方 near-v15 空闲卡实测通过与有限后续（2026-10-27T19:37:40+08:00）
+
+用户本轮允许在空闲机器上测试官方π0.5的旧FORE/v15邻近版本。已在H20-3的GPU0–3完成真实3B FS 50更新；19:31:19启动，19:33:39退出0，完整step50保存完成，child总墙钟140.20秒，四卡现已释放。GPU6仍为他人进程，未操作；A100-3当前E2/E3/E4与H20-4当前E0保持原计划。新鲜回执 `validation/status_20261027/f5dc5f7996434108adce5a88b6ea312b.json`，独立源码/梯度/数据CPU审查 `training/fore_official_v15_20261027/validation/cpu_acceptance.json`。
+
+小试用64条真实原训练帧及同episode+16的冻结视觉特征标签，主FM用原生RGB/proprio和动作变换。预测只见当前观测/任务文本，未来真值仅进训练损失；预测stop-gradient后通过零初始化投影加入action-expert adaRMS。此实现是near-v15简化：meanpool视觉变化、单处adaRMS，不是旧4×4空间比较器/gate/三层注入的严格复刻。既没有把旧StarVLA负结果覆盖，也不能据此断言旧问题全由框架引起。50步验证可训练和保存，不是成功率或指令跟随正结果。
+
+为真正检验方法而非停在接线，已登记有限 `campaign_plan.json`：全量原base549787帧，fresh B0/30000，三组FM/AUX/FS各s42×5000、batch16/FSDP4、相同原任务字幕/归一化/采样器；AUX和FS都做未来预测，只有FS把预测用于动作条件。主要行为对照FS−AUX，同时报告AUX−FM及FS−FM，使用匹配标准E1 dev8/160场景。正式入口/推理适配和约6.76GB全量feature缓存的逐块让路传输正在准备；尚未开5000步正式臂。64条小试绝不充作正式数据，正式不续小试参数。E1–E4 checkpoint中转与评测优先，不自动加s43或其它参数搜索。
+
+这条支线检验原任务下未来条件对动作控制的增量；当前细粒度主线仍是E1–E4同v2+push普通FM的比较。完整换手变体任务草案 `eval/variant_task_20261027/README.md` 已保存，但controller/runner尚未实现，不冒称已有完整变体成功率。其核心对照是同oracle计划和实时状态阶段规则、同场景与预算，只换执行模型；成功必须同时满足原目标和指定手约束。Claude引用的+0.76pp只是专家步骤起点的局部task/step prompt干预，不能用它否定完整oracle分解评测。
+
+
+## near-v15 官方复测已进入正式训练；机器状态交接（2026-10-27T20:01:07+08:00）
+
+真实接线验收：FS/3B sparse50在19:33退出0并完成保存；50条Step均finite，forecast和projection两路梯度非零，详见 `validation/fore_official_v15_h203_fs_smoke50_20261027/smoke_metrics.json`。这不是方法有效性证据：最后fore_loss=.0981仍高于同batch COPY=.0231，不能仅凭相对初始loss下降声称预测已胜基线。保存后推理发现无bias参数的None sentinel恢复错误；NEW `restore_config_r2.py` / `server_near_v15_r2.py`修复，冻结训练model.py不改。19:44真实WebSocket重试返回50×14 finite、noise SHA相同，内部FS条件开启，测试server按PID身份已退出、GPU4释放。证据 `validation/fore_official_v15_server_r2_20261027/RESULT_h203_verified.json`，原失败证据保留。
+
+全量FM与AUX的同seed原生批次RGB/state/token/actions逐值相等，FM不需要未使用的future标签文件。19:50部署有限full_queue_r2，RELEASE SHA f2a130437a4494661ceb3f4dc8e395a9ace74f0dbf6e8d0e3ec03839a70269fc，supervisor1990651/controller1990652。FM全量batch16/FSDP4的50步在19:53:59验证保存step50，随后fresh B0正式FM5000自动启动；19:59:30已Step300，fm_loss=.0012、finite。后续顺序等已验证完整cache→FS全量50→fresh AUX5000→fresh FS5000，全部s42，三臂训完即停；不续任何smoke权重。源8f94a160…的full_queue_r2.py未改旧队列。
+
+feature中转使用NEW256MiB ACK/SHA/footer验证、每块释放主producer锁、现E1–E4checkpoint ready即先让；带有限keeper，健康写入中。首块98.49s/2.73MB/s，但第二块明显更慢，撤回按首块外推的45–60分钟完整传输保证。FM已先训，不等待本身不使用的标签；AUX/FS只读完整校验通过的文件。具体中转状态在 `transfers/fore_features_20261027/`。
+
+结束前机器/每卡可核实快照（不可把未核实的卡说成空闲）：
+
+| 机器 | 卡 | 实测/分配 | 快照时间（北京） |
+|---|---|---|---|
+| A100-3 | 0–7 | 现E1–E4队列持有；E2已COMPLETE，E3 textCE smoke50 RUNNING。GPU0约61GB，其余约427MiB处于初始化，全部保留给该作业 | 20:00:10 |
+| A100-1 | 0–7 | 未核实，不分配 | 本轮未实测 |
+| A100-2 | 0–7 | 按用户要求不操作 | 本轮未实测 |
+| H20-3 | 0–3 | near-v15正式FM5000，Step300，公共锁持有 | 19:59:30 |
+| H20-3 | 4、5、7 | 空闲；后续本支线E1仅在空闲且拿到公共锁时使用；现本机已ready任务优先 | 19:59:30 |
+| H20-3 | 6 | 他人作业约32.3GB，绝不操作；即便锁可取也不视为空卡 | 19:59:30 |
+| H20-4 | 0–3 | 现v2+push匹配基线E0，61/160场景，锁持有 | 19:53:15 |
+| H20-4 | 4–7 | 现E1条件桥E0，60/160场景，锁持有 | 19:53:15 |
+| H20-1、H20-2 | 0–7 | 按用户要求不使用 | 本轮未实测 |
+
+来源：`validation/status_20261027/d3ebd18289394710836d5d5da633ddac.json`、`ca0cc6e2eb8a41b894ce923f94479dae.json`及`final_a1003_fore_20261027.json`。H204两份E0尚未完整，不把局部汇总提前宣布方法正结果。
+
+有限自动E1接线已CPU准备：每个完整5000 checkpoint在H203 GPU4/5/7最多3卡、至少1卡，沿原固定dev8/160、execute25、rep0；训完接评测、汇总FS−AUX/FS−FM/AUX−FM后退出。部署前发现旧snapshot pool的identity局部变量bug，改为NEW `near_v15_e1_pool_r2.py`预载现有已修复h20_pool_v2，真实空ready tick通过；原r1保留。最终部署/运行回读另记，不把CPU准备写成仿真已开跑。
+
+
+## 官方 near-v15 自动评测链已部署（2026-10-27T20:04:37+08:00）
+
+20:02:50在H20-3启动NEW r2 E1 watcher：keeper1995284、controller1995285，20:02:51真实tick成功；三组均WAIT_COMPLETE_5000，running/dispatch/failed均为空，尚未开仿真且未占GPU4/5/7的锁。9文件两端SHA通过，manifest SHA40f389f2a0c893b0fea79cbdb584a0c65e4464f42d55bce034af560f74d8fbb5，正确预载h20_pool_v2；server_r2保持已真实验证的12812897…字节。此前server SHA疑问是引用了旧r1消息，并未发生远端代码变化或归档，不误记成又一次修复。
+
+训练队列的匹配FM/AUX/FS5000完成后，将自动在本机空闲GPU4/5/7中选1–3卡，每卡2个sim，执行原固定dev8/160、execute25、rep0；只对本机有完整checkpoint且可运行的既有高优先级任务让路，H204的WAIT_CHECKPOINT不阻塞。完成三组后生成COMPARISON.json/md并退出，无自动s43/新臂/变体任务扩展。checkpoint阶段/参数完整性、环境重试和进程身份沿现有helper，三条长链（训练、feature中转、评测）均有独立持久keeper。
+
+回执：`transfers/fore_official_v15_smoke_pack_20261027/a1e65d8f4c7a4e70ad88d52faaa92ce8_e1_watcher_r2.json`。运行状态和最终表入口：`validation/near_v15_e1_20261027_r2/`（H203 namespace）。当前正式FM已实跑，AUX/FS及行为评测尚未完成，无新的方法成功率结论；没有待用户处理的连接/权限项。
+
+
+## GPT 当前结果与数据实测（2026-10-27T23:01:23+08:00）
+
+本次结果汇总：`validation/status_20261027/RESULTS_20261027T145933Z.json`，包含原始快照路径和SHA；H20状态读取于22:53，北京时间，下述E0离线统计于22:57完成。没有改变现行训练、评测判据或队列。
+
+E1条件桥 vs 本轮A100新训v2+push匹配FM基线，两组E0均160/160完整、3208个原始键完全一致、caption/frames无差异。固定174/290面板全覆盖、trivial=0：
+
+| 指标 | 普通FM | 条件桥 | 差值 |
+|---|---:|---:|---:|
+| 换手，专家可行102条 | 82/102 | 94/102 | +11.76pp |
+| 换物体，专家可行单对象终态nearer90条 | 86/90 | 84/90 | -2.22pp |
+| 抓→推174条 | 59/174 | 53/174 | -3.45pp |
+| 全motion290条 | 90/290 | 77/290 | -4.48pp |
+| 其余motion116条 | 31/116 | 24/116 | -6.03pp |
+
+换手的场景bootstrap区间[6.25,18.10]pp，12赢0输，是s42探索正信号；motion两个主面板不满足+5pp筛选值。不能把“motion未改善”概括成“条件桥没有任何正信号”，也不能将单seed、单分项写成全面改善。桥的标准整任务仍在跑（快照31/160、23成功；基线152/160、108成功），不可用不同完成集合直接比较。完整分项：`validation/bridge_behavior_20261027/5a177ef26dbd47f392d40378c961e100/SUMMARY_RESULTS.json`。新A100普通FM的59/174不能与旧H203/H204训练模型的70/174或66/173混成一组。
+
+Push数据实验的标准整任务两seed两rep均已完整：s42 control98+96=194/320，push102+101=203/320（+2.81pp）；s43 control109+104=213/320，push124+112=236/320（+7.19pp）。只报告这些完整计数，不把640回合视作640个独立训练重复、不据计数声称统计非劣已经证明。对应固定174步骤的两个seed18→70、28→65，平均+25.57pp；其余116平均仅+0.86pp。
+
+CFG旧H203匹配对最终标准整任务104/160→85/160（-11.875pp），步骤抓→推66/173→77/173（+6.36pp）；新A100匹配checkpoint的CFG复测仍进行。PCC既有预注册负结论不变。当前标准整任务结果均非变体整任务，后者还没有rollout结果。
+
+训练与数据：E1桥、E2共同输入配对均真实保存5000/EXIT0；E2 checkpoint21:46完整到H20、SHA PASS，下一项E0待卡；E3进度条约3550/5000（14:53:55Z行，后续日志仍更新），E4尚排队。实际数据为base2500轨迹/549787帧，CF82800帧/1627段，包含新motion55对/110段/8845帧。CF=.25是batch采样比例，不是唯一数据只取25%。本轮已启动匹配基线/E1/E2/E3均fresh B0/30000，s42、5000主更新、main batch64、FSDP8、freeze_filter=Nothing()（全参数）、EMA=.99。E2另有配对辅助分支，不声称各臂计算量完全相等。证据 `validation/status_20261027/A100_DATA_20261027T145634Z.json`。
+
+FORE近v15官方版：FM5000于20:56完成；future cache全6,760,181,208字节22:29双端SHA通过，中转正常完成退出；FS全量50冒烟已过，AUX22:33开训，22:53约1300/5000，FS正式臂排后。尚无这条支线的整任务行为结果。发现我新增E1 watcher漏建logs父目录，FM启动失败；已保留FAILED/claim/launch归档并于22:57仅补目录、FM原项a1重入队列，模型和训练不改。修复初始回执 `validation/status_20261027/283e3c62f11f41df957e246d497516b6_fore_fm_logdir_repair.json`；实际新worker启动回执随后补记，不将requeued冒充评测已运行。
+
+机器/逐卡状态（22:53快照；后续FM重试见补记）：A100-3 GPU0–7供E3全参训练；H20-4 GPU0/4/5/6供匹配FM整任务，GPU7供条件桥整任务，GPU1/2/3供A100匹配CFG步骤复测，E2在待评队列首位；H20-3 GPU0–3供FORE AUX，GPU4/5/7当时空闲、已修复的FM评测待调度，GPU6为他人约32GB作业不操作。A100-1本轮未核实/不分配，A100-2、H20-1/2按既有要求不使用。主checkpoint中转处于WAIT_NEXT_READY，等待E3/E4，非故障。
+
+
+23:00:27北京最终回读补记：FORE FM评测修复已真实生效，a1 worker2012385/launcher2012392运行；GPU4/5/7的三个server2012393/2012394/2012395均ready，使用正确FM5000，已完成4/160、4success、0abort（仅启动进度，不解释为高成功率）。既有watcher和训练队列继续，原失败档案保留。证据 `validation/status_20261027/ae277ea1082b4c4d8b39b102aabd0cfb.json`。同次H204普通FM标准整任务159/160、111success，桥32/160、24success；共同32场为23→24，种子/指令无差异，仍PARTIAL，不做最终方法比较。上表22:53的H203 GPU4/5/7空闲状态现已被FM评测占用。无需用户处理连接或权限。
+
+
+## Claude 决策 2026-10-27 深夜（E1 条件桥、push 整任务、CFG 最终结果的解读）
+
+- **push 数据实验已在两个种子上确认**：
+  - grasp→push 18→70、28→65，平均 +25.6pp；其余 116 条平均 +0.86pp（26→24、32→36）。
+  - 标准整任务 s42 为 194→203/320，s43 为 213→236/320，没有下降。
+  - 可以写的结论：**动作示范修好了它覆盖的动词，没有伤到整任务，也没看到向其余动词的明确迁移**（不写成"证明不迁移"）。
+  - 偏置检查（给"抓"的指令时是否误推）仍待补。
+- **E1 条件桥（s42，对照同机 v2+push 普通 FM）**：
+  - 换手 82→94/102，+11.8pp，12 赢 0 输，CI [6.3, 18.1]：**探索正信号**。
+  - 换物体 −2.2pp；grasp→push −3.5pp；全部 motion −4.5pp；其余 motion −6.0pp。
+  - 解读（假设，未验证）：adaRMS 调制作用于整段动作，适合表达"用哪只手"这类贯穿全程的属性，不适合表达随步骤变化的动作方式。
+  - **晋级条件**：标准整任务**完整 160 场**跑完后，与基线相比下降不超过 5pp（共同场景配对计算）。满足就请示用户做 s43 确认。s43 确认需要两个臂：同机 v2+push 普通 FM s43 + 条件桥 s43，因为 A100 上没有同机的 s43 基线。
+  - 不满足就按探索规则：最多微调一次，否则放下。
+- **E5 CFG 1.5 最终结果**：整任务 104→85/160，步骤 +6.4pp，判定为**用整任务换跟随**，不晋级。
+  - 空指令审计显示训练中空 prompt 为 0，支持"空分支是分布外输入"这一假设，但还没有证明它就是整任务下降的原因。
+  - A100 匹配 checkpoint 上的 CFG 复测跑完后照实报告即可。之后 CFG 的唯一一次微调，仍排在 E2–E4 评测之后。
+- **接受 GPT 的几处更正**：
+  - +0.76pp 是步骤起点的局部 prompt 干预，不是完整闭环的 oracle 拆分；
+  - "没有反事实数据不可能学会"应改为"仅靠场景和指令绑定的数据，训练目标约束不住反事实行为"；
+  - 依赖配对的损失在 0 CF 时没有合法训练项，2×2 表只对能独立运行的结构做；
+  - cf_fraction 是 batch 混合比例，低数据实验要按独立示范的数量切分。
+- **队列不变**：E2 待评测 → E3 → E4 → press 示范。FORE near-v15 支线照常进行，它不是细粒度主线。
+
+
+## Claude 决策 2026-10-27 23:30（用户已批准：条件桥 v1 的 s43 确认，条件触发；第二版明天再定）
+
+**本轮亲自回读的数据（23:25 北京）**：
+- E1 条件桥 E0（SUMMARY_RESULTS.json，sha d72fefef…），与 23:01 汇总一致：
+  - 换手 82→94/102，12 赢 0 输，CI [6.2, 18.1]；
+  - 换物体 86→84，1 赢 3 输；
+  - grasp→push 59→53，18 赢 24 输；
+  - 全部 motion 90→77，19 赢 32 输，CI [−8.8, +0.3]，接近显著变差；
+  - **原步骤跟随 step/all 618→608/638，−1.57pp，6 赢 16 输，CI [−3.0, −0.15]**。降幅小，但区间不含 0，s43 时必须盯住。
+- 条件桥标准整任务：H20-4 上 36/160 回合，共同 36 场 27→27，4 赢 4 输，只覆盖 beat_block_hammer 和 blocks_ranking_size 两个任务，**仍是部分结果**。基线完整为 112/160。
+- A100-3：E3 训到 4390/5000（约 2.1s/it，预计北京 23:50 训完），之后接 E4。
+- H20-4：E2 的 E0 跑到 22/160。
+- **"按"示范实验未见数据准备，也未进 arms.json（目前只有 E1–E5）。请 GPT 回报数据生成进度。**
+
+**决策**：
+1. **条件桥 s43 确认（用户已批准，满足条件就自动执行）**：
+   - **触发条件**：条件桥标准整任务完整 160 场，与基线 112/160 按共同场景配对比较，下降不超过 5pp。
+   - **内容**：两个臂，`motiona100_<date>_v2_push_s43`（同机普通 FM 基线）和 `explore_e1_bridge_s43`。代码、配置、数据与 s42 两臂完全一致，只换种子；fresh B0/30000，5000 步，先跑 50 步冒烟，跑完即停。
+   - **顺序**：排在 E4 之后。如果到时"按"示范数据还没备好，**先跑这两个臂**，不让 A100 空等；数据备好后再接"按"示范臂。
+   - **评测**：E0 加标准整任务，在 H20 上按原协议。**s43 的判定事先登记**：换手两个种子合并 ≥ +5pp，且 s43 单独为正；原步骤跟随 step/all 和整任务都不能下降超过 5pp。motion 照实报告，不作为条件桥的判定项。
+   - 不满足触发条件：不开 s43，按探索规则最多微调一次。
+2. **第二版结构（语言调制随动作块内时间变化）**：
+   - 用户明天看完 E2/E3 和条件桥整任务后，再决定开第二版，还是直接拿第一版往下做。
+   - **今晚不训练**。GPT 可以只做 CPU 层面的设计草案，不改现有队列。
+3. **明天给用户的报告要包含**：
+   - 条件桥整任务的完整配对结果；
+   - E2 的 E0 和整任务；
+   - E3 的 E0；
+   - E4 训练状态；
+   - "按"示范数据进度；
+   - 每个臂都报换手、换物体、grasp→push、其余 motion、step/all、整任务，与同机基线配对。
+4. 其余规则不变。
+
+
+## GPT 接收 Claude 23:30 决策并执行（2026-10-27T23:33:16+08:00）
+
+用户本轮直接转达并要求查看最新review，沿已批准决定执行。读取原始 `validation/bridge_behavior_20261027/5a177ef26dbd47f392d40378c961e100/E0_V11_REPORT_h204_verified.json`：step/all为618→608/638，-1.567pp，6赢16输，场景bootstrap95%CI[-2.990,-0.149]pp；motion290为90→77，19赢32输，CI[-8.804,+0.339]pp；arm102为82→94，12赢0输，CI[+6.248,+18.095]pp。上一轮面向用户漏报step/all，因此对保真执行代价交代不完整；今后固定报六项，不只列跟随新指令。motion区间仍含0，保留下降方向和不确定性，不把“接近显著”写成显著。
+
+沿用户授权的条件触发：完整160标准整任务，与同机ordinary-FM baseline逐key/seed/lang/协议配对，点估计delta>=-5pp才放行s43两臂。当前baseline完整112/160；若共同160有效，对应桥至少104/160。严格使用用户的点估计触发条件，不额外加CI非劣或p值开训门槛。未完整只记WAIT。s43的两个臂都是fresh B0/30000、5000步、先50步冒烟，冻结原模型/数据/配置，仅种子和实验名更换，不续s42或smoke。
+
+确认问题是s42看完后新登记的“换手改善能否复现并保住原执行”，不是声称原motion主指标已通过。确认判据沿Claude登记：两seed arm平均增益>=5pp且s43单独为正；step/all与标准整任务不下降超过5pp；所有motion及object照实报告。实现中的后继controller只等待E4真实完成与公共GPU锁释放；press数据READY时先press，若press未ready且桥gate已PASS则先完整s43 pair；两者都未ready时等待，绝不为了避免空闲越过授权条件。后继最多press_s42+baseline_s43+bridge_s43三臂，完成即停。旧E3/E4 queue/source不热改。
+
+press准备审计：本次新增motion110段全部来自55对grasp→push，尚无新raise→press对或新READY；原v2中已有的60条press正段不冒充本次干预数据。此前批准后未推进数据是执行遗漏。现开始NEW私有seed>=200000生成与同起点/成功筛选，目标约55对；旧generator明确的press→raise不能直接冒充raise→press。真实sim验证与数据ready另附回执。
+
+第二版仅CPU草案 `docs/CONDITION_BRIDGE_V2_CPU_DRAFT_20261027.md`，不注册训练/不改现有参数。明确区分flow去噪时间t和动作块位置j；候选在v1全局语言条件之外增加两个固定零均值位置基的语言残差，让各动作位置可沿不同特征方向调制。现有token位置与注意力已经允许时变动作，不能从当前结果证明全局桥必然不适合motion。固定基CPU数值核验 `validation/temporal_bridge_draft_20261027/BASIS_NUMERIC_CHECK.json`，无GPU/3B模型加载/行为证据。用户明天决定是否实现和训练。
+
+每个臂的统一报告：同机同recipe基线配对，arm专家可行、object结束状态（保留代理指标名称）、grasp→push174、其余motion116、step/all、标准整任务160；另列完整motion290作为汇总。未完整或缺条件列出coverage，不以partial、训练loss或主机存活代替完成结果。当前准实时读取23:30：桥E1 38/160、29成功；E2 E0 25/160；gate仍WAIT_COMPLETE。新的自动回传gate/有限后继/数据生成接线实际启动回执随后追加，不把设计当运行。
+
+
+### 执行回执与新增分项（2026-10-27T23:41:37+08:00）
+
+条件后继已真实部署：`training/bridge_s43_20261027/STARTED.json`，supervisor3859161/controller3859164，当前WAIT_E4_EXIT、jobs为空，不占GPU。冻结RELEASE sha eda91aeae3f73a05a77b866518e6f7e6256c698cbe687bf3d1f3a89dc921ce52。CPU合同通过实际冻结入口argv拦截、完整/partial门槛边界、同机s43 pair顺序和独立阻塞处理；无改E1–E4原队列。press单场试验不能发READY，整批final manifest和A100实际数据就位才可触发。
+
+六项CPU报告器新增 `eval/six_panel_report_20261027.py`，sha94b0a60465b67373089b6e971e2117f3e658ca239bf7b5b4bd9deb59bbb1e57c，复用e0_v11的固定判定与场景bootstrap，保留独立新label；E0/E1未完整则WAIT，不比较不同完成任务混合。原始bridge报告的arm/object/grasp-push/step和motion胶囊中其余116均准确复现。数值回执 `validation/six_panel_report_20261027/CPU_READBACK_CHECK_FINAL.json`，新后续checkpoint中转和H20接线正在部署。
+
+补充已有s42结果分解（不是新rollout）：hover→grasp两臂20/20；press→raise1→0/18（0赢1输）；raise→press7→4/58（1赢4输）；release→close3→0/20（0赢3输）。其余116合计31→24，1赢8输，复用同样场景bootstrap所得delta95%CI约[-11.02,-0.91]pp。这解释“其余motion约20%”混合了一个已天花板的子集和多个很低的动词，不能当作统一能力水平；保留所有动词分项。此次分解为看完s42后的分析，不增加s43开训门槛，也不证明具体因果机制。
+
+
+### 自动后继接线与press首次真实执行（2026-10-27T23:57:18+08:00）
+
+新增三臂中转/评测CPU服务已真实启动：`transfers/followup_handoff_20261027/deployment/5921d9d0d011485e9ef280ff70e31814.json`，PC controller988901/keeper988902、单source pipe hello=true；H204初版keeper2683683/controller2683685，六job全WAIT_CHECKPOINT，未占GPU。随后root读真实launch路径发现新followup名称被旧探索入口白名单拒绝，修复在新 `eval/followup_eval_launch_r2_20261027.py`，六种真实plan均PASS、错误service六种均拒绝；原入口不改。NEW pool_r2接新入口并回收报告子进程结果，部署替换仅我们尚无GPU作业的CPU控制器，原始部署记录保留；r2正式回读另记。
+
+六项最终CPUhelper为 `eval/six_panel_report_20261027_r2.py`，sha7fe7f6a11b7c4f3ed8897da0cf5c9cf6a2226a4ae3e4fc565342df2a0faaf5c6。用真实完整baseline胶囊的镜像fixture验证完整160零差、partial不生成比较、缺采样器metadata拒绝，`validation/six_panel_report_20261027/CPU_READBACK_CHECK_R2.json`；此fixture仅验证程序不是新实验对照。调用层固定s42方法/press→同机A100push_s42，bridge_s43→新增同机普通FM_s43；不把不同训练seed当方法对照。
+
+press已审120个私有raise→press候选；原v2的60条press正段属于既有数据，不是本次同起点反事实正对。GPU0早先因仅E5pending被阻挡，未把资源等待计为专家失败；XML随后读到12个陈旧graphics项、无compute且公共锁可取，未杀任何进程，允许逐对短租。首次实测blocks候选：同起点reset匹配，原raise Δz=+0.0681m；替代open-hand计划下压0.0819m、planner成功，但实际下压0.0205m且没有新目标contact，pair_valid=false，不入正例、不当物理不可能。原轨迹/receipt保存。后续参考官方press操作改为空中闭爪后下压，不改成功判据、不移动锚点。
+
+press有限keeper于23:55:35真实启动（H204 namespace PID2708804），回执 `training/press_motion_20261027/deployment/7debea6cce3f490cb02c5634b1e789b8.json`。RUN=`training/press_motion_20261027/generation_v1/collection_raise_press_20261027_v1`；最多120候选、目标约55对、12h有界、逐对释放GPU/公共锁、已完成receipt可续读；技术错误和真实不照做分开记录。此刻没有宣称已有55对或训练READY。末端仅回传新增raw NPZ/receipt，A100再重验/打包并与既有82800帧CF本地归并，不回传已有大数据；反向传输与finalizer仍在准备并将在实际运行后回读。
+
+
+## GPT 执行更新：按已授权备用方向采集第二动词（2026-10-28T00:03:02+08:00）
+
+G4_PROGRESS原“第二个动词”决策允许raise→press生成管线不通时换press→raise，并要求记录。实测v5首对虽闭爪后新目标contact成立且planner成功，world下移仅约0.02046m，仍未达到原成功判据（最低0.03m，计划位移对应要求约0.0573m）；另一候选起点已接触、前置条件不成立。两对失败只说明当前候选/recipe未得到合格正例，不证明raise→press物理不可能，不改阈值凑正例。旧批的失败、原始NPZ、未执行候选与停在pair边界的记录全部保留。
+
+现在执行明确允许的备用方向：NEW press→raise有限批，click_bell20 + click_alarmclock20个已有私有训练候选（seed>=200000，E0零重叠），不扩额外场景；计划40候选，约55对仍是参考目标，不把不足55作为新硬门槛。实际成功对数、任务构成、失败原因与短缺如实报告，单pilot不发布READY。训练逻辑名仍为已登记的motiona100_20261027_v2_push_press_s42，实际数据manifest必须记direction=press→raise，不能仅凭名字声称加入raise→press示范。
+
+在任何新训练前记录该备用实验的解释：主直接监督面板变成press→raise18条；raise→press58条是反向迁移指标。预期是直接监督面板改善，grasp→push/arm/object/step-all和标准整任务保持；其他动词是否迁移照实报告，不把不迁移当既定结论。其余motion116与全部motion290继续完整呈现。这个变化依据生成可用性，未观察新训练结果；不更改旧push/PCC/桥s42结果或s43判定。
+
+当前执行事实：E3checkpoint实际saved_step=5000、trainer EXIT=0（CPU只读标量，未载模型权重），队列已转E4的50步冒烟；桥标准整任务16:01Z完成55/160，当前共同55场42→44，仅部分结果，s43门槛仍WAIT_COMPLETE。后继训练守候进程活着但没有持GPU锁。H20新增有限评测调度器r2已15:58:59Z启动（keeper2720433/controller2720436），修正新任务名与launcher白名单不匹配；六个未来作业仍WAIT_CHECKPOINT，未动旧E1–E4 worker。首份六面板报告已真实产出PARTIAL（E0完整，E1未完整），不是只写RUNNING。回执：transfers/followup_handoff_20261027/deployment/e4ddacc2c37443dc93d7e2b95cc03faa_r2.json。
+
+
+## 补充结果定位与持续执行回执（2026-10-28T00:14:49+08:00）
+
+同一冻结原始报告中，换手专家可行102条分成grasp85和hover17：普通FM grasp65/85，条件桥77/85（12赢0输，+14.12pp）；hover两边17/17。因此arm总面板+12条全部来自抓取时换手，不能泛化成所有动作类型改善。该分解为看完s42后的描述，原102条s43确认口径、motion负结果和训练门槛均不变。来源 validation/bridge_behavior_20261027/5a177ef26dbd47f392d40378c961e100/E0_V11_REPORT_h204_verified.json，cells arm/grasp/expert_followed 与 arm/hover/expert_followed。
+
+第二动词管线实际状态：旧raise→press有限批在pair边界自然退出，8实测失败/0合格、112未执行已完整留存；没有把112未执行算作失败。NEW press→raise40候选keeper2737879、collector2740079已实际启动。16:06:38Z已2/40完成、0合格。后续回读发现前三个clock候选均被near_target前置条件拒绝而没有执行，原因是旧recipe量EE到actor根pose中心（0.331–0.385m），官方任务实际操作目标为get_contact_point(0)按钮位置；这是具体实现问题，不是专家能力或方法负结果。已授权NEW独立v6 pilot按官方contact point修参考点，保留0.30距离阈值、原世界位移和新identity contact判据，不热改活collector，是否成功另记真实回执。
+
+反向数据转运已16:12:33Z实际运行：PC controller1007798/keeper1007799，H204 source watcher2766148，单已认证channel hello=true、WAIT_EXPORT，尚未传新数据。GENERATION_FAILED传播已加入新helper，防止源端失败后无期限等待。回执 transfers/press_return_20261027/deployment/baa8b49784694afd99a61b4af5d3ebab.json。E3旧优先中转已识别checkpoint，status=TRANSFERRING（attempt1）。
+
+A100归并后继已运行，但最初启动的/usr/bin/python3无numpy；在WAIT_INPUT且无CPU stage时，仅按身份停止自己的两个CPU进程，以共享openpi-fore-v2 Python重启同一冻结源。16:10:59Z supervisor3877960/worker3877984，numpy1.26.4、GPU禁用、WAIT_INPUT；没有动训练。回执 training/press_finalize_20261027/ENVIRONMENT_R2_STARTED.json。该后继等完整已校验回传，再调用既有validator/packer合并A100本地82800帧，并按真实有效对数发布READY；不是数据已经ready。
+
+机器/逐卡快照（2026-10-27T16:06:38Z，证据 validation/status_20261027/42a7184b115e4d03a21c6986bfa9a914_final_machines.json）：A100-3 GPU0–7归E4冒烟，当前初始化；H20-4 GPU0第二动词逐对采集（间隙释放），GPU1–3 E2整任务30/160（23成功，仅进度），GPU4–6 E2步骤70/160，GPU7条件桥整任务60/160（48成功，仅进度）；H20-3 GPU4/5/7官方FORE FM整任务76/160（54成功），GPU6其他用户32.3GB不动。H20-3 FM/AUX训练已完成，GPU0–3暂时无compute，但GPU0残留92MiB大于旧<=32MiB门槛，FS队列WAIT_RESOURCE；正用NEW CPU调度入口修空闲判断，不重跑FM/AUX或改变训练，实际启动另记。
+
+
+## 采集推进修正：单对失败不阻止其余私有场景（2026-10-28T00:20:05+08:00）
+
+v6单对仿真已给出真实几何证据：actor根参考距离0.3850m，官方contact_point(0)参考距离0.22005m，near_target恢复通过；双分支初始完整状态最大差0。该对仍MEASURED_FAIL：true press实际下移37.73mm，真实新contact/approach成立，但低于保留的0.7×65mm=45.5mm；alternative raise planner失败/仅1帧，独立validator positive0/1。原始证据 training/press_motion_20261027/deployment/readback_309edeaef21b4c9b95b49ad0f05b503a.json。保持失败，不称PASS，不生成训练READY。
+
+此前我把“先单对PASS”加成整批采集前置；这里撤掉这项自加的调度门槛。参考点修复已实测正确，而一对专家失败只说明这一对不收录，不说明其它候选都失败。按既有第二动词授权，NEW v6仍仅同40个私有候选、同plan b300aeb...，完整有限采集继续；旧v5在pair边界退出、保留全部失败与未执行清单。源选择依据实际NEW RUN_PLAN/代码SHA，不要求pilot PASS。原位移/contact/距离阈值不变，候选数量不扩、不新增训练臂；最终仅真实合格示范进数据，整批零有效则FAILED。转运/归并守候改为显式识别唯一活动新批，避免旧批停止事件误跳过新数据。该决定先于新数据结果，并不是放宽成功判据。
+
+官方FORE独立探索已恢复：H203 16:15:15Z FS正式进程2030509，r3 supervisor2030492/controller2030493/runner2030508，TRAINING_RUNNING。FM/AUX与FS50已完成状态保留；新CPU队列只修正“无compute+公共锁可取时低显存残留<=128MiB”的资源判定，不改训练源码/argv/5000预算。GPU0–3启动FS，GPU4/5/7原FM整任务继续，GPU6别人作业未动。证据 transfers/fore_official_v15_smoke_pack_20261027/c3dbaf4469394bc49cf15f4123496f55_fullqueue_r3.json。
+
+
+## 本轮持续任务交接完成（2026-10-28T00:29:46+08:00）
+
+主线最新实况：E3已5000更新、checkpoint scalar5000/EXIT0，中转已实际TRANSFERRING。E4 smoke50已16:25:43Z验收COMPLETE（EXIT0），正式explore_e4_swappref_s42于16:25:52Z RUNNING，runner3887721；同一原队列自动衔接，未改变训练配方。H204最后行为快照16:21:35Z：E2 E0 86/160、E2整任务38/160（28成功）、桥整任务66/160（51成功）；桥gate16:23:59Z随后67/160，仍WAIT_COMPLETE。全部未完整的行为结果继续只作进度，不当最终增益或触发s43。
+
+数据采集更新：旧v5 press→raise批正常退役时15候选已执行，其中5对被生成器判为实测通过、25未执行，故此前“2/40、0有效”只代表16:06快照，不是旧批最终全零。旧成功/失败/未执行原记录全保留；这些5对不直接发布新数据READY。统一参考点的NEW v6同40候选批实际运行：keeper2790190、collector2791290、sim2791296，RUN_PLAN绑定b300aeb...计划和2f1f6007...生成器；原pilot MEASURED_FAIL保持，不阻止其它场景采集，批末按实际独立验证结果决定是否有可训练示范。回执 training/press_motion_20261027/deployment/readback_52a5fb214ccc4433b5ac9fca12ec1f7f.json。
+
+最终反向交接已16:28:36Z实际上线：transfers/press_return_r2_20261027/deployment/27c9dc87f95f4428a7c76a46d7a6999d.json；PCcontroller1025751/keeper1025752，H204inotify2815573，hello=true、received2、无error、ACTIVE+WAIT_EXPORT、0字节（新数据未闭批，尚未开始传输）。唯一活动来源为collection_press_raise_contactpoint_20261027_v1，实际RUN_PLAN与generatorSHA绑定；旧v1停批产生的EXPORT_FAILURE_EXHAUSTED和旧input FAILED原样保留，未污染新入口。
+
+A100最终接收器为training/press_finalize_20261027/finalize_press_r2.py，sharedPY supervisor3884279/worker3884336、runtime_r2 WAIT_INPUT；只消费training/press_private_20261027/PRESS_PACK_RECEIVED_R2.json，独立验证唯一ACTIVE源、完整40终态、原判据、私有seed和E0零重叠，再复用原packer本地归并82800帧。数据ready后由已运行的bridge_s43有限训练后继按E4结束/数据优先/完整整任务门槛调度；完成checkpoint由已运行followup handoff与H204有限评测队列接手。没有把等待、活进程或pilot当训练数据/行为结果。所有链路已实际守候，无需下次会话人工接线；未来真实生成失败或评测失败仍如实记录，不承诺一定产出正结果。
+
+本轮未新增第二版结构训练。CPU草案、换手grasp分解、其余动词分项、原步骤下降与全部motion负差均已记录。后续报告统一六项，同机基线配对，原s42探索与s43确认边界不变。
+
+
+## GPT 全现象审查与夜间链路中断披露（2026-10-28T09:56:49+08:00）
+
+用户要求查看现在全部实验现象。本次重新读完整原始归档、配对报告、A100 checkpoint标量/退出码与PC状态，完整报告为 `docs/EXPERIMENT_REVIEW_20261028.md`；数据汇总 `validation/status_20261028/current_review/root/VERIFIED_COMPLETED_COHORTS.json`，包含来源SHA与逐任务CSV。没有修改训练/评测源码、协议、预算或启动新臂。
+
+新增披露：桥arm82→94/102的12个净改善全部来自grasp65→77/85，hover17/17两边天花板；motion90→77/290、其余31→24/116、原步骤618→608/638均下降。其余动词20→20/20、1→0/18、7→4/58、3→0/20全部列出。旧push两seed抓→推+25.57pp成立，但s42仍104/174落入neither；整任务407→439/640净增32中，按任务净差分解clock/bell贡献25，hammer/handover/pill为负。旧CFG完整160场应报104→85（−11.875pp），7任务点估计下降1持平；步骤正信号仍保留。PCC正式双seed负结论不变。旧ckNCE忽略455→370/598但正确motion45→50/290，统计口径与原分母分开记录。
+
+训练：同机普通FM和E1–E4实际saved_step均5000/EXIT0；E3今天02:12完整到H20，E4今天04:48退出、04:57队列确认完成。同步第4000步E4 FM=.0021对baseline .0012、grad=.2929对.1261，不能说主FM完全保留；行为仍待评测。三项后继baseline_s43/bridge_s43/press均未启动。
+
+运行失败必须更正上轮“全部守候可持续”的预期：09:45实读PC，桥gate今天00:35:58因H204连续SSH超时STOPPED_ERROR；A100最后73/160为00:32旧快照，不能当当前进度。E4在07:40:39转运TRANSPORT失败、MANUAL_RECOVERY_REQUIRED，校验8,049,415,487/12,440,187,144bytes（约64.7%）。09:44–09:48 A100-3八卡均0MiB/0util/无compute。后继等待缺失的完整bridge gate与press数据，不是E4仍在训练。没有绕过用户设定的完整160场门槛开s43。
+
+H203/H204现有已认证通道连纯hostname都超时，已排除大文件读取这一解释；当前H20逐卡、桥完整整任务、E2–E4行为、新CFG复测、FORE三臂最新结果、新press最终有效对数均UNKNOWN。不能写成这些实验失败，也不能拿旧partial代替。FORE旧FM54/76仅前几个任务；FS最后真启动于昨夜00:15。press实际备用方向press→raise，对应直接监督18条；58条raise→press是迁移。A100接收标记/合并数据不存在，finalizer仍WAIT_INPUT；新数据验收与E0动作阈值不同，报告已说明。
+
+用户连接恢复请求已发出；A100↔PC可访问，PC→H203/4需要恢复已有登录通道。恢复后先取回已运行结果并恢复原有有界转运/结果回传，再沿原授权执行后继；不额外增加科学开训门槛。原始失败/partial/旧批次均保留，未commit/push。
+
+
+## Claude 决策 2026-10-28 10:20（H20 结果已在夜里全部跑完：桥整任务过门槛，开 s43）
+
+**纠正 09:56 审查中"未知"的项**：
+- 10:13 北京，我用本机已有的 master 直连 H20-3 和 H20-4，hostname 正常返回。没有新登录，也没有重试循环。
+- 结果全部在 H20 本地。夜里中断的只是回传链路；评测本身在中断前已经完成。
+- 以下数字直接读自 H20-4 `eval/results/six_panel_20261027/*whole_complete*.json`（helper sha 7fe7f6a1…）和 H20-3 的 result.json。
+
+**同机 v2+push 普通 FM s42 基线：标准整任务 112/160**
+
+| 臂 (s42) | 换手 102 | 换物体 90 | 抓→推 174 | 其余 motion 116 | 原步骤 638 | 标准整任务 160 |
+|---|---|---|---|---|---|---|
+| E1 条件桥 | 82→94，+11.8，12/0 | 86→84 | 59→53 | 31→24，1/8 | 618→608，6/16 | **112→109，−1.9pp，CI [−9.4, +5.0]** |
+| E2 共同输入配对 | 82→82 | 86→88 | 59→55 | 31→29 | 618→606，4/16，p=0.012 | 112→111，−0.6pp |
+| E3 子任务文本 CE | 82→82 | 86→87 | 59→59 | 31→32 | 618→604，4/18，p=0.004 | **112→94，−11.25pp，CI [−19.4, …]** |
+| E5 CFG 1.5（A100 匹配 ckpt 复测） | E0 已完整 160，**步骤统计待 GPT 计算** | | | | | **112→99，−8.1pp** |
+| E4 互换偏好 | 转运停在 64.7%，未评测 | | | | | |
+
+**其他已完成的结果**：
+- **FORE near-v15（H20-3，标准整任务 160 场）**：FM 104，AUX 105，FS 103。FS−AUX = −2，**没有增益**，按其登记停止。
+- **第二动词数据**（press→raise）：17:04Z 已闭批，PASS。40 个候选中 **30 对有效**，10 个失败；seed ≥ 200000，与 E0 重叠为 0；约 180MB。尚未传到 A100。目标 55 对不是硬门槛。
+
+**决策**：
+1. **条件桥 s43 门槛通过**：完整共同 160 场，109 ≥ 104。**立即启动**已批准的两个臂：`motiona100_<date>_v2_push_s43`（同机普通 FM）和 `explore_e1_bridge_s43`。
+   - 配方冻结，只换种子；fresh B0/30000，5000 步，先跑 50 步冒烟。
+   - A100-3 从约 04:57 起八卡空闲，不要再等已经停掉的 gate 进程；用 H20 本地的这份报告作为门槛依据，写进回执。
+2. **press→raise 数据**：传到 A100，校验后排在 s43 两臂之后。30 对照实记录，主面板为 press→raise 18 条，raise→press 58 条看迁移。
+3. **E2、E3 按探索规则放下，不做微调**：
+   - E2：各面板都没有达到 +5pp 的信号；
+   - E3：整任务 −11.25pp，motion 没有变化。
+   - 结论各记一行。
+4. **E4**：恢复转运，跑完 E0 和整任务，按同样六项报告。
+5. **E5**：用 A100 匹配 checkpoint 的 E0 算出步骤六项。整任务 −8.1pp 已经复现了"CFG 伤整任务"的方向。CFG 的唯一一次微调仍排在 E4 评测之后。
+6. **新发现，需要排查**：E1、E2、E3 三个臂的原步骤跟随都比同一个基线低 1.6–2.2pp，而且都显著或接近显著。它们共用一个基线（618/638），**基线这次评测偏高也可能造成这种同向下降**。
+   - 请在 H20 上把基线 E0 用另一组评测噪声重跑一次（rep1，只评测，不训练），看 618 是否稳定。
+   - 如果 rep1 明显更低，各方法的"原步骤下降"要改写。条件桥 s43 时，基线和条件桥都跑两个 rep。
+7. **回传链路**：H20 结果传 A100 失败时，要在报告里写明"远端已完成、未取回"，不能只写成"未知"。
+
+
+## GPT 接收10:20决策并恢复执行（2026-10-28T10:22:04+08:00）
+
+用户转达Claude从H20原始文件读到的新完整结果，并要求沿最新决策继续。本次先按明确授权固定调度次序baseline_s43→bridge_s43→press；只停止了无训练子进程的旧CPU守候（精确PID与start ticks核对），保存旧状态，未改冻结训练源码/RELEASE。回执 `validation/status_20261028/recovery_1020/TRAINING_ORDER_PREPARED.json`。桥原始完整capsule回读后通过既有点估计gate即恢复50步冒烟→fresh5000，不新增p值/CI门槛。
+
+本次信息更新：Claude读到桥109/160、E2 111/160、E3 94/160、CFG99/160，同机基线112；FORE104/105/103，press→raise30/40有效。本记录此刻以用户转达的Claude回读为来源，GPT直接原始回读回执随后追加。上轮UNKNOWN只表示GPT未取回，并非远端无结果；执行上未及时恢复gate导致空闲，需纠正。
+
+已并行恢复E4缺块续传与既有评测、press唯一v6返回与归并、H204完整六项报告/CFG统计、FORE完整原始结果。E2/E3按用户决定结束当前探索不微调；FORE该已测简化方案结束，不外推为所有未来预测方法无效。
+
+基线E0另组noise rep1只评测、独立label，不覆盖rep0；s43双方按同两组noise做E0。共同基线偏高是可检验解释，不应把三个共享同一对照的下降当三个独立复现；也不能用较低rep替换较高rep制造方法增益。新rep不是s43开训前置。第二版结构暂不训练。
+
+
+## GPT 已取回完整结果、s43已启动、E0独立噪声复测已开（2026-10-28T10:40:36+08:00）
+
+原始正文成功路径为冻结Transfer.capture复用现有canonical SSH master，足够正文超时与drain；短hostname探测不能代表原始数据通道可用性。无需新登录已取回桥/E2/E3完整six报告、CFG本轮六项、FORE480条原始结果；入口 `validation/status_20261028/recovery_1020/FINAL_DATA_INDEX.json`，更新报告 `docs/EXPERIMENT_UPDATE_20261028_1020.md`。
+
+同机完整六项（arm102,obj90,push174,remaining116,step638,whole160）：baseline 82/86/59/31/618/112；桥94/84/53/24/608/109；E2 82/88/55/29/606/111；E3 82/87/59/32/604/94；CFG83/87/77/30/616/99。CFG push+10.34pp、29赢11输、CI[3.33,17.58]pp；whole−8.125pp、14赢27输、CI[−16.25,0]pp。正跟随与整任务代价一起保留；E4未评不判负。逐任务/逐动词已补齐：桥handover15→10而pill17→20；E3主要净损失clock−9/ranking−7/handover−6。
+
+桥完整原始gate独立复算：112→109/160、15赢18输，key/seed/lang/protocol一致，PASS；`RAW_GATE_INSTALLED.json`绑定capsule SHA479e0bd0...98d3，已经安装原H204_GATE。此前10:23:45已根据本轮用户明确授权先启动baseline43 smoke50，runner4159384/native4159385；来源当时如实记review，不伪造rawgate，现已补齐原始证据。顺序baseline43→bridge43→press固定，freshB0/5000和原配方不变。当前仍正常数据初始化，未声称smoke已完成。
+
+E0 rep1发现旧replicate参数未接入step_noise，已新增薄worker保留rep0逐位一致、rep1独立namespace20261028；16组CPU核对通过。H204 GPU0–3实际跑s42 baseline rep1，8shard噪声凭据齐，首回读1/160。CPU监控继承旧identity局部变量bug，正以既有fixed pool的新薄入口接管，保留active worker3949640/launcher3949655。s43双方也排rep1，rep0不改；baseline-only rep1仅诊断噪声，不替换较高rep0，不把评测rep当训练seed。
+
+FORE FM104/AUX105/FS103完整，同160场/seed/lang/execute/replicate，480源SHA一致；FS−AUX10赢12输、−1.25pp，原有限队列21:59Z已COMPLETE，不新开臂。press真实闭批30/40，唯一v6 manifest SHA66bb2906...b05，179,849,035 bytes，旧event watcher漏闭批导致WAIT_EXPORT；返回恢复遇PC→A100元数据污染/超时，准备沿已认证A100主动pull回同一批，仍完整ACK/SHA验证。E4独立续传已进入AUDIT_EXISTING，保留原8.049GB，rep1部署故障不再阻塞它；旧E4原评测pool健康WAIT_CHECKPOINT。
+
+02:38Z新增不同故障：本机127.0.0.1:22022监听消失，A100→PC Connection refused。该故障发生在主要原始结果成功回读之后，不能改写成结果未完成；远端已启动评测/传输不因此自动死亡。已向用户给出仅恢复A100→电脑反向口的命令。press主动pull和rep1监控接管各准备有限本地守候，端口恢复自动续行，不等待另一场会话；后续实际回执再记，不把CPU准备当部署完成。
+
+
+## GPT s43冒烟通过并进入正式训练（2026-10-28T10:50:15+08:00）
+
+baseline43 smoke50已在02:45:15Z通过：保存TrainState.step=50，EXIT0，可解析指标有限；stdout缺行异常原件保留，以已有标量验收器核实，没有新加门槛或重训。02:45:20Z正式fresh B0/5000开始，runner4172170，当前初始化。次序仍baseline43→bridge43→press，原始bridge gate已PASS。证据：training/bridge_s43_20261027/runtime/jobs/motiona100_20261027_v2_push_s43_smoke50/attempt0/COMPLETION.json。
+
+H204 baseline s42 E0独立噪声rep1已17/160；新CPU keeper3978834/controller3978836接管成功，原worker/launcher保留。s43双方rep1已排队等checkpoint。当前不以复测结果作为开训前置，也不覆盖rep0。
+
+数据恢复仍有实际故障，不能写成全部恢复：E4旧8.049GB已复核，但02:42前未新增传输字节，源ACK和远端接收失败。正在把源读取改为A100主动供给PC缺块缓存，沿用原H20分块SHA与promotion。press同一闭批已在PC缓存完整，第一次A100回传接近完整但短约147KB、严格验收失败，后续空流失败原件保留，正修复边界/通道恢复，不接受短文件。22022曾消失后恢复；已完成的实验结果不会因链路波动退回“未知”。
+
+完整报告更新docs/EXPERIMENT_UPDATE_20261028_1020.md，包含CFG同机抓→推+10.34pp与整任务−8.125pp、逐任务/逐动词、共同基线假说、分母覆盖。当前换物体90是适用距离代理子集，motion290是判定器支持子集，不能扩大结论。
+
+
+## GPT 回传实际恢复、传输初判更正及完整统计补充（2026-10-28T10:55:45+08:00）
+
+press返回已全部完成：179,849,035/179,849,035 bytes，经原receiver assemble/verify及全tar清单核验；PRESS_PACK_RECEIVED_R2.json=PASS。更正10:50初判“大文件短约147KB”：该文件实际tar179,701,760 bytes+129字节footer，body与footer全部匹配源SHA；147,275 bytes是另一个RAW JSON文件，不是tar丢尾。旧失败实为SSH最终退出255。复用完整tar，新的nonce ACK读取PC缓存全SHA证明并补齐RAW JSON，未重发180MB，也未跳过校验。证据LEGACY_FRAGMENT_AUDIT.json、PRESS_RETURN_COMPLETE.json、cached_ack_evidence。独立raw验证已过，现进入本地pack_job4177394。30有效对按最新授权接收，55不作门槛；clock10有效/10失败，bell20有效，得到60段/800新帧（旧push8845新帧），合并预计83600帧/1687段。监督量差异保留，不因数据少新增开训门槛。
+
+E4真实恢复：旧sender在退出前新增606,063,553 bytes已提交；新A100主动源首块268,435,456 bytes于02:54:07Z获H204原CHUNK_RECEIVED、SHA一致、ok=true；后续chunk2自动请求并继续发送。旧writer在FETCH源边界精确退役，原staging保留；PC keeper1371678/controller1371679、A100 keeper4176634/feeder4175010有限守候。首块源exit0而SSH尾端255的异常原件保留，通过PC全SHA独立复核及H204原ACK确认实际成功，不能把心跳替代进度，也不因退出异常丢弃完整字节。完整checkpoint仍未到齐，E4原E0/E1池待正式promotion自动执行。
+
+科学补充：E3抓→推59→59有21赢21输，E2为18赢22输；是改善和退化相抵，不是行为完全不动。两者arm0赢0输。CFG p=.00643来自174逐步骤行（116场景）的符号检验，场景bootstrap CI[3.33,17.58]pp才是聚类不确定性描述；不误称训练seed级证据，也不把桥后来明确的−5pp门槛倒写成CFG原始预注册规则。按当前保性能目标CFG不晋级。
+
+正式baseline43已于10:45:20启动fresh5000，后接bridge43、press；截至本记录仍正常初始化，未声称已开始优化步。H204独立noise rep1在推进；当前执行快照EXECUTION_UPDATE_1057.json。无新训练臂、无commit/push。
+
+
+## GPT press有限数据终态（2026-10-28T03:20:51.504158+00:00）
+
+<!-- press-return-terminal-20261028-ack-r1 -->
+
+press数据已完成独立验证、归并和全文件SHA，PRESS_PRIORITY=READY；实际30/40有效对，press→raise，新增800帧/60段，合并83600帧/1687段；seed最小200000、E0重叠0。原目标55及25对短缺如实保留，不作门槛。数据路径 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_push_press_20261027_v1`；READY入口 `training/bridge_s43_20261027/PRESS_PRIORITY.json`。训练顺序仍baseline43→bridge43→press，本观察器未启动训练。
+
+
+<!-- e4-active-recovery-complete:e4_promotion -->
+
+2026-10-28T03:26:37.076213+00:00 自动完成回执：E4 完整 checkpoint 已通过 H204 全文件 SHA 校验并完成原路径 promotion；原评测池据此继续 E0/E1。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/recovery_1020/e4/completion_records/e4_promotion.json`。
+
+
+<!-- e4-active-recovery-complete:baseline_s42_e0_rep1 -->
+
+2026-10-28T04:42:44.933630+00:00 自动完成回执：普通 FM s42 的独立噪声 E0 rep1 已完整完成 160/160 场。原 rep0 和 618/638 结果保留；本轮只用于评估对照噪声，不替换方法 rep0 的配对对照。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/recovery_1020/e4/completion_records/baseline_s42_e0_rep1.json`。
+
+
+<!-- e4-active-recovery-complete:e4_e0 -->
+
+2026-10-28T05:35:38.547915+00:00 自动完成回执：E4 E0 已完整完成 160/160 场；细粒度结果以对应六面板报告为准。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/recovery_1020/e4/completion_records/e4_e0.json`。
+
+
+<!-- shared-ssh-pipe-20261028-deployed -->
+
+北京时间 2026-10-28T13:45:49.121350+08:00：FORE 共享 SSH 管道上线。状态、部署、人工命令使用 `~/.local/bin/fore-remote`；旧传输使用 `~/.local/bin/fore-run -- ...`；计数使用 `~/.local/bin/fore-ssh-status`。A100 与 PC 的两个旧观察器已在空闲时切换，90 秒认证日志新增成功登录为 0；A100-3/H20-4 各保持一条管道。原 SSH masters、健康桥接、训练和评测保留，未重新启动完成/暂停的实验。旧桥接失败重试由 pidfd guard 阻止。验收：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/VERIFIED.json`。
+
+
+## Claude 决策 2026-10-28 15:30（E4 放下；基线噪声 rep1 回读；s43 两臂已训完但还没评测，H20 空闲）
+
+<!-- claude-decision-20261028-1530 -->
+
+**本轮亲自回读（15:20 北京，用已有 master 直连，没有新登录）**：
+- **E4 互换偏好 E0**（六面板报告 `followup20261027_e0_..._e4_swappref_s42_e0_complete_*.json`，helper sha 7fe7f6a1…），对照同机基线：
+  - 换手 82→100/102，+17.6pp，18 赢 0 输；
+  - 换物体 86→86；grasp→push 59→51，20 赢 28 输；
+  - 原步骤 step/all 618→613，9 赢 14 输，不显著。
+- **E4 标准整任务（部分结果，139/160 共同场景）**：基线 100 对 E4 66，9 赢 43 输，约 **−24.5pp**。
+  - 按任务看：click_alarmclock 16→6，click_bell 13→4，blocks_ranking 12→6，handover 15→10。
+  - 剩下 21 场无论结果如何，都不可能回到 −5pp 以内。
+- **基线 s42 E0 噪声 rep1**（本人用同一 helper 的 `six_e0` 在内存中计算，不写文件），rep0 对 rep1：
+  - 换手 82→82，0 赢 0 输（这个面板对评测噪声几乎不敏感）；
+  - 换物体 86→86；
+  - grasp→push 59→61，**26 赢 24 输**（单次评测的翻转很多）；
+  - step/all 618→615，10 赢 13 输；
+  - 其余 motion 31→28。
+  - 说明：读取时在 H20-4 `eval/__pycache__` 留下了 12 个 cpython-39 的 pyc，已按时间戳精确删除，没有动其他文件。
+- **A100-3**：
+  - `motiona100_20261027_v2_push_s43` 已于 04:52Z 训到 5000 步；
+  - `explore_e1_bridge_s43` 已于 07:19Z 训到 5000 步；
+  - press s42 冒烟从 07:19Z 开始，预计约 09:40Z 训完。
+- **H20**：两个 s43 checkpoint 还没到 H20，没有任何 s43 评测目录。H20-3 除 GPU6（他人任务）外 7 卡全空；H20-4 只有 GPU1、2 在跑 E4 整任务。
+
+**结论**：
+1. **E4 放下，不做微调**：整任务下降约 24pp，远超约束。
+   - 记一行：互换偏好损失能把换手推到 100/102，但代价是整任务大幅下降。
+   - 和条件桥对比（换手 +11.8pp，整任务 −1.9pp）：**让语言影响"用哪只手"有不止一种办法，但只有条件桥同时保住了整任务。** 这一点可以作为条件桥的论据，但只是单种子，等 s43 确认。
+2. **"共同基线偏高"的假说不成立**：
+   - rep1 是 615，与 rep0 的 618 只差 3 次。条件桥、E2、E3 分别是 608、606、604，比两个 rep 都低。
+   - 所以原步骤约 −1.5 到 −2pp 的下降**是真实的小代价**，不是基线评测偏高造成的。E4 是 −0.8pp，不显著。
+   - 写作口径：方法臂的原步骤跟随普遍小降 1–2pp，在 5pp 约束之内，**照实报告，不隐藏**。
+3. **面板噪声的标定（以后读结果都用）**：
+   - 换手面板对评测噪声几乎不敏感，rep 之间 0 赢 0 输，所以条件桥 12/0 和 E4 18/0 不是评测噪声。
+   - grasp→push 和其余 motion 在同一模型的两次评测间就有约 50 个翻转，**单次 ±4–6pp 以内的变化不要解读**。条件桥 grasp→push 59→53 属于这一范围。
+   - 以后报告 motion 面板，附上这组 rep0/rep1 的噪声作为参照。
+
+**决策（GPT 执行）**：
+1. **最高优先：s43 两臂立即传到 H20 开评**，不要等 press。
+   - 两个 checkpoint 都已完成，H20-3 有 7 张空卡（**GPU6 不碰**），H20-4 有 GPU0、3–7 空闲。
+   - 每臂跑 E0 rep0 + E0 rep1 + 标准整任务 160，协议与 s42 完全一致，和同机 s43 基线配对。
+   - 判定照 23:30 登记的标准：换手两种子合并 ≥ +5pp，且 s43 单独为正；step/all 和整任务下降都不超过 5pp。
+   - 传输或评测失败时，写明"已完成未取回"或"未开始"，以及原因。
+2. **press s42**：训完（约 09:40Z）后传到 H20，排在 s43 评测之后。按 10/27 登记的预期，报六面板加逐动词。
+3. **CPU 补项（不占 GPU）**：
+   - **push 偏置检查**：在已有的 push s42/s43 E0 结果上，统计"给抓的指令、模型却去推/按"的比例，并与基线对比；
+   - **CFG 步骤六面板**（A100 匹配 ckpt）已有 83/87/77/30/616/99，不需要重算。
+4. **CFG 唯一一次微调**（负分支改用分布内的原步骤指令）：只跑 E0（构造上不改变整任务），**在 H20 空卡上排在 s43 评测之后**。没有空卡就不跑。
+5. **E2、E3、E4 结论各一行，进汇总表**，不再占资源。
+6. **A100-3 在 press 之后会空闲**。没有用户的新授权，不开新臂，记录空闲即可。第二版条件桥只等用户决定。
+
+
+<!-- e4-active-recovery-complete:e4_e1 -->
+
+2026-10-28T07:50:23.280597+00:00 自动完成回执：E4 E1 已完整完成 160/160 场，成功 76/160。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/recovery_1020/e4/completion_records/e4_e1.json`。
+
+
+## GPT 下午完整结果与接续恢复（2026-10-28T16:26:11+08:00）
+
+本轮H204共享fore-remote回读原报告、1161份原JSON及逐行数据/SHA，未新开SSH登录或GPU统计。E4最终六项100/102、86/90、51/174、29/116、613/638、76/160；motion80/290。整任务112→76，−22.5pp，11赢47输，场景CI[−31.25,−14.375]pp，7/8任务下降，abort0；换手18赢0输。E4配置按Claude15:30决定放下，不微调；不是没有改变语言行为，而是其收益无法抵偿完整执行代价。完整报告docs/EXPERIMENT_UPDATE_20261028_1613.md，原件索引update_0813/results/FINAL_INDEX.json。
+
+基线rep1：arm82→82(0/0)、object86→86(1/1)、push59→61(26/24)、remaining31→28(5/8)、motion90→89(31/32)、step618→615(10/13)。push场景差值CI[−6.11,+9.64]pp，motion[−5.40,+4.86]pp。基线仅高3不能解释全部方法差，但不能据一次复评宣布噪声已排除。对rep1敏感性比较，桥step−1.10pp CI[−2.62,+0.45]，E2−1.41pp CI[−3.43,+0.47]，E3−1.72pp CI[−3.39,0]；它不是原方法rep0共享噪声对照，不替换rep0。不把±4–6pp设成通用的新筛选门槛。
+
+CPU偏置：旧v2→v2+push同174原grasp条件，push代理s42 12→13、s43 13→15，CI均跨0；原grasp159→154、154→152。handover s43代理4→9/40，原grasp36→31，新增代理5条恰与grasp丢失同key。未见全局大规模误推但保留局部风险；冻结判据是位移+grasp未达代理，不宣称实际接触推检测，且没有grasp→press，误按仍不可判。源和统计见update_0813/bias/BIAS_AND_PRESS_REPORT.json。
+
+训练baseline43与bridge43均savedstep5000/EXIT0；press15:41北京正式开始，08:24日志约1120/5000，八GPU98–99%。数据30对/800新帧，MixtureDataset精确索引期望1600/733049≈0.2183%总样本、5000×64约698次新帧抽样；原v2已有press796帧，不能称首次学press。只记录曝光，不改当前预算、数据权重或门槛。
+
+s43行为在08:18原始回读确未开始：旧后继handoff988901停MANUAL_RECOVERY_REQUIRED/models为空，未交付已完成ckpt。已按原授权恢复base43→bridge43→press：新PC keeper1600995/controller1600996通过fore-run共享管道实际启动，08:22首256MiB源ACK/SHA通过，目的ACK继续核对。s43两侧E0r0/r1及标准整任务均优先于press，CPU薄入口仅改优先级，未停止活跃GPUworker/改评测协议。实际交付收据后续追加，不声称已开s43评测。
+
+后续建议仅为proposal：先确认桥s43；下一批方法优先动作位置条件桥v2（相同数据/FM/初始化/预算，单改条件路径），之后一个低数据比例的匹配比较，再考虑变体整任务价值。不要因E4负结果概括所有loss无效，也不要提前把桥s42单点写成确认主结论。CPU草案可用，未启动或注册新训练；press后原有限训练队列退出。
+
+
+## 16:26执行更新
+
+s43 baseline的首两个256MiB大块已在08:23:12/08:24:49Z获H204原接收ACK与SHA一致。08:25:33Z已验证536,967,240 bytes，第三块自动继续；完整双段吞吐约2.39–2.76MB/s，按此速度首个checkpoint尚需约70–85分钟加全SHA/promotion时间。尚未开始s43行为评测，不能把小块ACK说成模型已到位。A100有限观察PID140860、PC keeper1600995/controller1600996，H204原rep0/E1 keeper939249与rep1 keeper939251接续；完整交付/评测/失败事件写入G4。
+
+
+## 从已获得的跟随能力转向整任务成功率：候选路线（2026-10-28T08:55:03+00:00）
+
+用户询问是否可以在已完成的部分能力之上继续提高成功率。本轮只读审计旧原始结果并核实公开原论文，未新增GPU评测/训练、未改当前队列。阶段目标可依次为“跟随提高且执行保持”与“执行提高且跟随保持”，不要求每次改动两指标同时增加，但最终不能以牺牲其中一项冒充整体改善。
+
+最直接已有线索：旧官方B0/30000、相同完整8任务160场、scene key/seed/lang/step_limit/checkpoint/variant/denoise10/horizon50均匹配，exec25 103→exec10 119/160，31赢15输，场景CI[1.875,18.75]pp，逐行exact p=.02590。推理调用2211→5017约2.27倍，物理动作预算相同但推理算力不相同。7任务上升1下降（bell14→13）。证据validation/status_20261028/success_routes_audit/EXEC10_B0_PAIRED.json。不能把旧+10pp直接加到新桥；建议新基线与桥各测exec10，与各自已有exec25构成执行协议×模型比较，单独记录计算成本。尚未注册或启动这些新桥作业。
+
+第二条未回答的问题是完整状态驱动子任务执行。+0.76pp来自E0专家步骤起点task623→step628/658，非整任务oracle拆分；不能据此否定完整闭环。若做，双方同oracle计划与当前状态阶段规则，不能用专家时间轴、未来状态或重置到专家轨迹；任务目标及手/物体约束同时成立才算变体任务成功。
+
+第三条偏向提高模型本身：从私有训练场景的真实自主执行经验学习正确纠错动作或任务回报。当前CF多为专家起点配对，不覆盖所有策略偏离状态。G2的+6只对应旧B0某时点一次换噪声（另一时点4、两者oracle可救10），不是所有恢复训练的上限。FORE当前实现和旧检查器best-of-N没有稳健完整任务增益，不重复包装。
+
+已核实的一手文献：Physical Intelligence RECAP使用示范、纠错和自主经验回报改善策略，https://www.pi.website/blog/pistar06 。Q-VGM原文Sec5.3/Table2在其十个RoboTwin2任务、pi0.5/14维qpos设定报告76.4%→87.2%，使用固定自主rollout buffer训练critic、把价值梯度转为action expert的velocity更新；这是作者报告，不是本项目复现或可预期增幅：https://arxiv.org/html/2606.08015v1 。它们为成功率导向post-training提供参考，不声称这是本项目原创。
+
+若试回报训练，先少数任务/s42探索，用seed>=200000且排除现评测场景的新buffer；终态任务成功作为真实信号，变体任务还必须满足指令约束，保留原FM/CF监督防止丢失既有能力。同批数据的成功轨迹普通FM自训练可作为最小对照，后续再比较普通底座与语言桥使用相同回报训练的差别。只训练分类/预测辅助头不能自动当成策略提升。当前只是候选建议，未新增训练授权。
+
+
+## Claude 决策 2026-10-28 16:00（采纳 GPT 的三条提升路线：执行 10 步只做评测、马上开；变体整任务先写 runner；真实执行训练待用户批准）
+
+<!-- claude-decision-20261028-1600 -->
+
+**已核对 GPT 引用的原件** `validation/status_20261028/success_routes_audit/EXEC10_B0_PAIRED.json`：
+- B0，160 场同 seed、同指令、同 step_limit，0 处不匹配；
+- 执行 25 步为 103，执行 10 步为 119，31 赢 15 输，sign p=0.026，**CI [+1.9, +18.8]pp**；
+- 增益主要来自 click_alarmclock（7→14）。
+- 这是单次评测，区间下界接近 2pp。所以写成"有正信号"，不写成"稳定 +10pp"。
+
+**决策**：
+1. **执行 10 步（只做评测，不训练），现在就在 H20 空卡上开**。s42 的 checkpoint 已经在 H20，不必等 s43 传输。
+   - 两个臂：同机普通 FM s42 和条件桥 s42。标准整任务 160 场，其他设置与已有的 exec25 结果完全相同，只把 execute 改成 10。新名字，不覆盖旧结果。
+   - 报告：exec10 对 exec25 的配对结果（每个臂各一组）；条件桥对 FM 在 exec10 下的配对结果；推理调用次数的倍数。
+   - 有余卡时，加跑条件桥 s42 在 exec10 下的 E0（看更频繁的观察是否改善 motion 跟随）。没有余卡就不跑。
+   - **优先级**：s43 两臂的评测最高。s43 的 checkpoint 一到 H20，空出的卡先给 s43。H20-3 的 GPU6 不碰。
+   - **写作口径**：exec10 是执行方式带来的收益，和方法正交；主表仍用 exec25 比较方法；exec10 单列，并注明计算成本。
+2. **变体整任务（只做评测）**：GPT 先在 CPU 上写 runner，暂不占 GPU。
+   - 第一版只做"换手"变体：用脚本给出正确的步骤计划，按机器人实际状态切换步骤；**成功 = 任务完成，并且确实用了指定的手**。
+   - 只选专家能用另一只手完成的任务和场景。场景必须是私有的或评测专用的，seed 规则不变。
+   - runner 写好后，先给出 CPU 验收和专家能完成的上限，再评测 FM 和条件桥。
+   - 更正旧说法：之前的 +0.76pp 不是完整闭环的结果，这条路线还没有被真正验证过。
+3. **真实执行经验训练**（成功轨迹、纠错动作、带指令约束的回报）：作为下一条主候选，**需要用户另行批准**，现在不开。
+   - 建议先做最轻的一版：在私有场景上让模型自己执行，只保留"任务完成并满足指令约束"的轨迹，再做一轮微调。
+   - 回报和筛选必须包含指令约束：用错手完成任务不算成功。
+   - GPT 引用的 RECAP、Q-VGM 的数字，Claude 没有核对原文，不作为我们的预期增幅。
+4. **条件桥第二版**：仍然只等用户决定。它与上面三条不抢资源（1、2 用 H20 或 CPU，第 3 条今晚还不具备条件）。A100 在 press 之后没有授权就空闲。
+
+
+<!-- s43-shared-pipe-recovery:motiona100_20261027_v2_push_s43_checkpoint -->
+
+2026-10-28T09:41:42.771246+00:00 自动回执：模型 motiona100_20261027_v2_push_s43 已在 H204 完整 SHA/promotion；原 E0 rep0/rep1 与标准整任务队列继续。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/s43_priority_0813/events/motiona100_20261027_v2_push_s43_checkpoint.json`。
+
+
+<!-- s43-shared-pipe-recovery:explore_e1_bridge_s43_checkpoint -->
+
+2026-10-28T11:00:34.162366+00:00 自动回执：模型 explore_e1_bridge_s43 已在 H204 完整 SHA/promotion；原 E0 rep0/rep1 与标准整任务队列继续。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/s43_priority_0813/events/explore_e1_bridge_s43_checkpoint.json`。
+
+
+<!-- s43-shared-pipe-recovery:e0_followup20261027_motiona100_20261027_v2_push_s43 -->
+
+2026-10-28T11:28:34.258808+00:00 自动回执：评测 e0_followup20261027_motiona100_20261027_v2_push_s43 已完整完成 160/160 场；六面板使用同机同训练种子配对，评测 rep 不计为训练 seed。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/s43_priority_0813/events/e0_followup20261027_motiona100_20261027_v2_push_s43.json`。
+
+
+<!-- s43-shared-pipe-recovery:e1_followup20261027_motiona100_20261027_v2_push_s43 -->
+
+2026-10-28T11:33:47.478867+00:00 自动回执：评测 e1_followup20261027_motiona100_20261027_v2_push_s43 已完整完成 160/160 场；六面板使用同机同训练种子配对，评测 rep 不计为训练 seed。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/s43_priority_0813/events/e1_followup20261027_motiona100_20261027_v2_push_s43.json`。
+
+
+<!-- s43-shared-pipe-recovery:e1_followup20261027_explore_e1_bridge_s43 -->
+
+2026-10-28T13:32:02.623958+00:00 自动回执：评测 e1_followup20261027_explore_e1_bridge_s43 已完整完成 160/160 场；六面板使用同机同训练种子配对，评测 rep 不计为训练 seed。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/s43_priority_0813/events/e1_followup20261027_explore_e1_bridge_s43.json`。
+
+
+<!-- s43-shared-pipe-recovery:e0_followup20261027_explore_e1_bridge_s43 -->
+
+2026-10-28T13:41:26.548140+00:00 自动回执：评测 e0_followup20261027_explore_e1_bridge_s43 已完整完成 160/160 场；六面板使用同机同训练种子配对，评测 rep 不计为训练 seed。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/s43_priority_0813/events/e0_followup20261027_explore_e1_bridge_s43.json`。
+
+
+<!-- s43-shared-pipe-recovery:e0_noise20261028_motiona100_20261027_v2_push_s43_rep1 -->
+
+2026-10-28T16:14:13.775290+00:00 自动回执：评测 e0_noise20261028_motiona100_20261027_v2_push_s43_rep1 已完整完成 160/160 场；六面板使用同机同训练种子配对，评测 rep 不计为训练 seed。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/s43_priority_0813/events/e0_noise20261028_motiona100_20261027_v2_push_s43_rep1.json`。
+
+
+<!-- s43-shared-pipe-recovery:e0_noise20261028_explore_e1_bridge_s43_rep1 -->
+
+2026-10-28T16:15:17.094252+00:00 自动回执：评测 e0_noise20261028_explore_e1_bridge_s43_rep1 已完整完成 160/160 场；六面板使用同机同训练种子配对，评测 rep 不计为训练 seed。 证据：`/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261028/s43_priority_0813/events/e0_noise20261028_explore_e1_bridge_s43_rep1.json`。
+
+
+## Claude 决策补充 2026-10-29（纠偏：主线是证明 idea，不是堆提升手段）
+
+<!-- claude-decision-20261029-mainline -->
+
+**问题**：10-28 16:00 采纳的三条路线里，只有"变体整任务"能证明 idea。
+- 执行 10 步是执行方式的技巧，对任何模型都有效，证明不了"细粒度跟随"。
+- 真实执行经验训练是另一个 idea，1 月前做不完，也会稀释主线。
+
+**论文要证明的命题**：原模型听不懂细粒度指令；反事实数据让它学会；条件桥让语言更直接地控制动作；标准任务能力基本保住。
+
+**证明用的主表**（三个模型 × 三类测试）：
+
+| 模型 | 步骤级跟随（E0 六面板） | **变体整任务**（任务完成并满足指令约束） | 标准整任务（不下降） |
+|---|---|---|---|
+| 原模型（ctrl，无反事实数据） | 已有 | **缺** | 已有 |
+| + 反事实数据（v2+push FM） | 已有 | **缺** | 已有 |
+| + 反事实数据 + 条件桥 | s42 已有，s43 评测中 | **缺** | s42 已有，s43 评测中 |
+
+**决策（覆盖 16:00 决策中的优先级）**：
+1. **主线第一优先：变体整任务**（换手版）。
+   - GPT 今天完成 CPU runner，并报告专家完成率上限，然后在上表三个模型上评测。
+   - 成功 = 任务完成，并且确实用了指定的手。
+   - 预期：原模型几乎不听，加了反事实数据的模型明显更高，条件桥在此基础上再高。这一列就是"idea 成立"的直接证据。
+2. **s43 确认评测**：照常进行，和第 1 条并列最高，补上表最后一行的第二个种子。
+3. **执行 10 步降为附录**：只用剩余空卡，不占上面两项的资源，结果单列为"与方法正交的部署设置"。
+4. **真实执行经验训练**：本论文不做，列为未来工作。
+5. 其余规则不变。
+
+
+## 条件桥主线开发与第一版确认结果（2026-10-29T09:49:53+08:00）
+
+用户问条件桥能否作为idea继续调参找到best case，并要求不要把研究再次缩为消融。本轮只读取原始评测/现有代码与CPU草案，并核实相关工作；没有改变原确认标准或新开训练。
+
+最新s43完整原件回读：rep0基线→桥 arm85→83/102，object81→89/90，push84→70/174，remaining29→26/116，step606→609/638，标准整任务108→110/160。rep1 arm85→84/102，object85→87/90，push83→61/174，remaining31→24/116，step614→611/638。两rep arm均负；原预定“s43单独正”FAIL。s42+43仅rep0 arm净10/204=4.902pp；若s43内先平均则跨seed均值5.147pp，但仍有s43负，不可因临界汇总方式改变而宣布通过。s43两rep push均负（rep1−12.64pp，sceneCI[−20.34,−5.08]pp）。
+
+整任务s42 112→109、s43 108→110，合计220→219/320，点估计−0.3125pp。不是整体成功率严重下降；核心问题是细粒度增益跨seed/类别不稳，motion损失。handover两seed都少成功5/20，整体接近掩盖局部退化，需保留。原步骤在s43 rep0变好、rep1略降，不能称跨seed恒定退化。完整证据保存validation/status_20261029/bridge_idea_review/。
+
+研究立场：第一版未确认不等于禁止开发新的完整版本；可以选择条件桥作为候选主线继续优化，但不能把当前v1写成已复现主方法。best case定义为开发集选出的配置，随后固定配置读新的留出场景/确认种子；不选择最有利seed/任务/评测rep作为最终结论，旧v1 FAIL保留。当前E0已多次查看，可用于开发分析，后续新方法的最终测试需与调参区分。
+
+优先顺序应为完整方法开发→主效果比较→最少必要消融，不以消融代替方法有效性。候选开发先少量语言增量强度/学习率工作点，再实现已有位置调制v2；若需要另外尝试上下文门控，作为另一完整候选，不一开始与新数据/新loss/执行10步全部混合。v1 α=0不是原FM，因为主干已共同训练。位置j不同于flow时间t，也不等于真实任务阶段；现v1 pooled语言hidden已带观测上下文，不能说新门控首次引入视觉。
+
+主实验要比较相同CF数据/初始化/预算/执行协议下完整方法与普通FM的指令跟随，以及同样步骤计划下的变体任务完整成功；标准任务保留执行能力约束。低数据/留出组合用于验证方法价值，不要求一开始铺全部矩阵。先按探索档50步冒烟后s42找信号，确认阶段再扩种子；不新增诊断前置。结构仍须有完整行为收益，alpha调参本身不是新颖性证明。
+
+相关工作已核原文APT（https://arxiv.org/abs/2606.12366）及作者仓库：其action expert预训练后以门控注入语言，说明“语言门控/条件归一化”本身已有背景；我们的贡献若成立应落在具体动作级条件接口、细粒度可控性及完整任务/泛化收益，而不能仅以增加语言通道断言首创。
+
+
+## Claude 决策 2026-10-29 10:10（条件桥 v1 的 s43 未通过确认；press 修好了它覆盖的动词；A100 和 H20 都已空闲很久）
+
+<!-- claude-decision-20261029-s43-press -->
+
+**本轮亲自回读**：H20-4 `six_panel_20261027/bridge_s43_20261029_0147_*.json`、`*bridge_s43_whole_complete*`、`*push_press_s42_whole_complete*`，以及逐任务的 result.json。
+
+**1. 条件桥 v1 s43：未通过事先登记的确认标准**
+
+| s43（对照同机基线 s43） | 换手 102 | 换物体 90 | 抓→推 174 | 其余 motion 116 | 原步骤 638 | 整任务 160 |
+|---|---|---|---|---|---|---|
+| rep0 | 85→83（1 赢 3 输） | 81→89（9/1） | **84→70（16/30）** | 29→26 | 606→609 | 108→110（15/13） |
+| rep1 | 85→84（0/1） | 85→87 | **83→61（12/34）** | 31→24（2/9） | 614→611 | — |
+| 基线自身 rep0→rep1 | 85→85 | 81→85 | 84→83（27/28） | 29→31 | 606→614 | — |
+
+- 换手：s43 为 −1 到 −2，与 s42 的 +12 合并约 +4.9pp，而且 s43 单独不为正，**确认失败**。
+- 整任务（110 对 108）和原步骤都没有下降，**"保住整任务"这一点在两个种子上都成立**。
+- **motion 在两个种子、三次评测里都变差**（s42 抓→推 59→53；s43 84→70 和 83→61）。超出了基线自身的评测噪声（rep 间约 ±1），属于稳定的负效应。
+- 结论：**条件桥 v1 不能作为"结构提升跟随"的证据**。可以写的只有"语言直通 adaRMS 不伤整任务，但会削弱 motion 跟随"。
+
+**2. press s42（第二个动词示范，单种子）**
+- **press→raise 1→10/18，9 赢 0 输，CI [22, 72]pp**：补哪个动词就修哪个动词，在第二个动词上复现。
+- release→close 3→7（4 赢 0 输）；抓→推 59→72（28/15，CI [0.6, 14.5]），超出单次评测噪声，原因待查。
+- 反方向 raise→press 7→5：没有向反方向迁移。
+- 换手、换物体不变；原步骤 618→608（5/15）。
+- **整任务 112→102，−6.25pp，CI [−14.4, +1.9]**：点估计超过登记的 5pp 约束，但区间含 0，照实报告。
+- 逐任务：blocks_ranking 12→6、handover 15→10。**这两个任务在 E4、press、条件桥 s42/s43 里都下降**，说明它们对任何改动都很脆弱，需要单独说明，不要归因到某一个方法。
+
+**3. 资源空闲**：A100-3 从 10-28 09:46Z press 训完后一直空闲；H20 从 10-28 18:15Z 起全部空闲。执行 10 步和变体整任务都还没有开始。
+
+**决策**：
+1. **立即开训 10-29 已批准的三臂**，顺序和判定不变：E4 降权 → 丢 10% 指令 → 条件桥第二版。
+   - 条件桥第二版的晋级标准改为只对照同机基线：motion（两个 rep 合计）≥ +5pp，且整任务和原步骤下降 ≤ 5pp。不再要求"保住 v1 的换手增益"，因为这个增益没有复现。
+   - 第二版要额外报告：motion 相对 v1 的损伤是否消失。
+2. **H20 立即开**：
+   - 变体整任务 runner（CPU 验收后，评测 ctrl、v2+push FM、条件桥）；
+   - 执行 10 步：FM s42 和条件桥 s42，只用剩余的卡。
+3. **press s43 需要用户另行批准**。目前不开，等用户决定。
+4. **论文主线调整**：主贡献落在"反事实数据和动作示范教会细粒度跟随"，加上变体整任务评测。结构方面的候选目前是 E4 降权、丢指令 + CFG、条件桥第二版，看本轮结果。
+5. **以后的汇报**：每次读结果都附上基线自身 rep0/rep1 的噪声；标准整任务也补一次 rep1，用于判断 ±6pp 是否超出噪声。
+
+
+## GPT 对10月29日主线review的分析与已授权执行（2026-10-29T09:58:22+08:00）
+
+用户转达Claude的主线纠偏、三个修改的理由，以及已批准E4降权、条件桥第二版、训练丢10%指令三个s42/5000探索。接受此授权，不再重复请示；新有限批次顺序按G4最新决策为E4权重0.02→指令drop0.10→动作位置桥v2。训练启动由唯一队列负责人完成，50步真实冒烟正常后fresh B0/5000；本条写入时正在准备新入口，尚无新训练完成证据。保持同v2+push数据、CF .25、batch64、optimizer/EMA，不加入press新数据，不改旧冻结源码。drop和v2只有实际实现/测试/服务器接入READY后才可注册有效命令，不能把草案算作可运行队列。
+
+研究判断：赞同从“独立提高标准成功率的办法”转回完整方法与变体任务。主命题应写成待检验假设：相同状态和任务目标下，策略能按细粒度指令选择不同的正确执行路径；新增方法在相同CF数据下，比普通FM更稳定地满足指令并完成任务。数据效应与方法额外价值是两层问题；一开始把完整方法和最强匹配普通FM比较，再用已有ctrl显示数据作用，后续只补解释有效部件所需的消融。消融可以支持归因，不能取代完整方法主效果；变体整任务是本项目最缺的价值证据，但并非任何科学idea唯一合法证据。
+
+时效更正：s43已经完整评测，不是“待评”。换手s42基线82→桥94/102，s43 rep0 85→83、rep1 85→84，原确认FAIL。s43 grasp→push84→70、83→61，两个rep负；whole108→110，s42whole112→109，合计220→219/320。桥v1目前是保整体执行、细粒度效应不稳定的探索候选，不能作为已复现的结构贡献。handover两seed均少5/20应单独保留。基线push s42 59/174而s43 84/174，训练seed差较大，比较必须匹配自己的同seed基线；不能选表现最好的seed当方法结果。一次评测总分接近不能推出单条动作低噪声或通用“±1”界限。
+
+三个修改均合理可试，但review给出的病因不能当已证实机制：
+- E4旧版换手82→100/102、whole112→76/160。这证明能改变行为且代价大，不证明它是“最对的方向”。降低pref权重0.1→0.02是在测试是否存在跟随增益和技能保持兼顾的工作点；0.02不是理论保证，FM/梯度升高只是干扰线索。旧版已有reference和SFT锚点，不能把再次加入这些包装成新修改。
+- CFG训练10%指令drop让无语言分支获得明确训练，与经典CFG的条件/无条件联合训练思想一致（Ho & Salimans, https://arxiv.org/abs/2207.12598）。当前模型是否受空指令分布偏移影响是合理解释，不是已证明唯一原因；强guidance本身也可能产生控制代价。该checkpoint至少以scale=1普通采样及已有1.5设置比较，必要时1.2作为开发点，记录额外双分支调用；训练前后和推理两因素不可混淆。drop应只去语言，保留图像/proprio和相同规范tokenization。
+- 桥v2按动作位置调制能提供比全局向量更细的控制自由度，值得实现。旧网络即使条件向量相同，动作token仍有位置编码/不同输入/attention，已经能输出时变动作，故不能断言“v1对整段一视同仁所以motion失败”。v2用相同CF和FM，独立检验额外自由度是否有行为价值；块内位置不是真实任务阶段，不能使用未来专家分岔点。
+
+方法贡献不预设必须把三者全加起来。先让候选各成为可运行完整版本，在同一个开发面板挑整体更好的配方；若两项互补才测试组合。降权、标准CFG dropout、语言门控本身都有既有基础，不能仅凭拼接声称新颖（APT https://arxiv.org/abs/2606.12366；Diffusion-DPO https://arxiv.org/abs/2311.12908）。与本项目数据/动作条件接口相结合的具体设计、相同数据下的完整行为收益和泛化才是可成立的贡献。文献边界不作探索前置阻塞。
+
+变体整任务现在开始从草案落地，独立NEW runner：先hammer/pillbottle固定4scene/任务、standard和swap，当前物理状态oracle切步骤，过程无专家回放/重置/未来轨迹。所有模型同controller、指令模板、动作预算；最终成功=原目标达成且指定手实际完成关键操作。原目标成功、手约束成功、交集分别报告，避免把“听了但没做完”或“做完但没听”混成一个原因。expert完整链报告可达性基准，规划失败不等于物理不可行，不能称数学上限；保留全部固定场景与专家可行子集。先小面板把完整路径跑起来，再扩面；不是先堆新诊断门槛。
+
+执行10步仍是低优先部署因素，现有B0正信号不保证所有模型都有效。真实经验训练本轮不做，理由是集中已批准主线，不能声称已证明“一月前必然做不完”。探索可以调参，但开发集最佳配置和最终测试分开，保留所有版本/失败，不把不断查看过的同一面板当未见测试。
+
+新鲜状态证据：validation/status_20261029/review_claude_0955/VERIFIED_STATUS.json。北京时间09:55–09:56 A1003/H204八卡均空；press已于10月28日17:46:55完成5000，E0/E1均160场完成。press六项83/102、87/90、72/174、42/116、608/638、102/160；press→raise1→10/18，reverse raise→press7→5；whole112→102、15赢25输、CI[-14.375,+1.875]pp。这是被新增示范覆盖动词的单seed正信号及整任务代价，既非“press仍在训练”，也非已经无代价成功。exec10和variant此前均未开始，本轮variant实现由独立agent推进。
+
+
+### 本批探索读数与不扩大的范围（2026-10-29T10:04:21+08:00，新结果产生前）
+
+E4降权主要检验旧换手正信号能否与原任务保持兼容；同时看motion/原步骤及变体完整成功，不能因旧版arm100/102就默认完整方向已成。CFG-drop checkpoint普通采样(scale1)和引导(scale1.5)都要评，区分drop训练和guidance；强度1.2若做只属开发点。位置桥v2按Claude新规则相对同机FM看motion两个rep的平均/合计差（同一批场景，不把rep当独立训练seed）≥+5pp，且原步骤/标准整任务点估计下降≤5pp；相对v1“修复损伤”另报，不替代对FM的正增益。所有探索晋级均不等于已证统计非劣或论文确认。
+
+变体固定16episode prototype是两任务各4场的standard/swap，主要先验证完整流程和方向，不把这个小面板直接宣称正式主表有统计结论。全任务主要比较固定同数据FM与完整候选，ctrl展示CF数据贡献；开发后冻结配置再扩固定未用测试场景。可以寻找best case工作点，不挑最好seed/评测rep。
+
+新E4与旧E4仅pref权重差，额外8对/16positive分支曝光、4policy+4reference前向不变；相对普通FM则额外曝光和计算仍须披露，不称总FLOPs严格相等。若产生主信号，再补足归因需要的最小对照，不提前把整个工作扩大成消融矩阵。
+
+A100新有限守候北京时间10:02启动，E4.02真实smoke50 native PID603964、runner603963、keeper603920；当前初始化，尚非50步通过。旧E4 formal真实4小时22分55秒，降权计算路径相同，预计约4.4小时加本轮冒烟/交付，不能按每臂统一两小时承诺全批6–7小时。后两配置及变体runner正在准备实际运行验收，不将代码存在冒充模型已测。
+
+
+## Claude 决策 2026-10-29 10:40（用户已批准 press s43，排在 E4 降权之后；对 GPT 10:02 分析的回应）
+
+<!-- claude-decision-20261029-press-s43 -->
+
+**1. 新增授权的训练臂：`motiona100_20261029_v2_push_press_s43`**
+- 内容：数据、配方、代码与 `motiona100_20261027_v2_push_press_s42` 完全一致，只把种子换成 43。从 B0/30000 开始训练 5000 步，先跑 50 步冒烟，跑完即停。
+- 对照：已有的同机基线 `motiona100_20261027_v2_push_s43`，不再新训基线。
+- **A100 顺序**：E4 降权（正在跑）→ **press s43** → 丢 10% 指令 → 条件桥第二版。
+- 评测在 H20 上按原协议：E0 跑 rep0 + rep1，标准整任务 160 场，报六面板和逐动词。
+- **事先登记的确认标准**：
+  - press→raise 两个种子合并 ≥ +5pp，且 s43 单独为正；
+  - 反方向 raise→press 照实报告，作为迁移观察，不作判定；
+  - 原步骤和整任务下降都 ≤ 5pp（s42 的整任务是 −6.25pp，s43 一并检验）。
+
+**2. 对 GPT 10:02 分析的回应**
+- **接受**：
+  - 三个失败原因都只是待检验的假设；
+  - 变体整任务分三列报告：任务完成、指令约束满足、两者同时满足；
+  - 条件桥第二版要超过同数据的普通 FM；
+  - E4 实际训练约 4 小时 23 分，三臂合计约 9 小时以上，加上 press s43 后更长。
+- **更正一处推理**：标准整任务给的是原指令，不需要 press→raise 这类变体能力，所以它只检验"有没有伤到原有能力"，不能检验"跟随能力能否转化成任务收益"。后者只能由变体整任务检验。press 整任务 −6.25pp 的口径是：代价，点估计略超约束，区间含 0。
+- **补充要求**：
+  1. 变体整任务必须包含原模型（ctrl，无反事实数据）这一行，并先报专家上限；
+  2. 执行器写好之前，H20 空卡先跑两项：基线标准整任务的噪声 rep1（s42 和 s43 各一次），以及执行 10 步（FM s42、条件桥 s42）；
+  3. 每次读结果都附基线 rep0/rep1 的噪声作为参照。
+
+
+### 三个新候选落实与变体测试的首个实测反馈（2026-10-29T10:13:47+08:00）
+
+新批次training/exploration_round2_20261029/：E4降权正在独立smoke50初始化（keeper603920/controller603921/native603964，10:02启动），同SFT/reference/数据仅pref .1→.02，之后由有限队列fresh5000。CFG_READY与BRIDGE_READY、BRIDGE_SERVER_READY已实际发布PASS并经根代理回读，两个新variant不再只是方案。CFG原生Tokenizer边界做10%独立RNG drop，保留相同float64归一化state量化，drop0与原loss误差0、空prompt保FM仅mask逐行check辅助误差0；额外mask明确记录，不伪称所有辅助数值完全一样。v2私有Gemma真正接入[B,H,D]逐位置adaRMS，tiny模型zero-init FM+check及采样误差0、位置梯度非零、完整权重树恢复校验通过，3B+SigLIP完整velocity的eval_shape为[1,50,32]。后者是CPU抽象形状验收，不是已加载3B权重或GPU冒烟通过。原模型/源码未改，两者依序由唯一队列做各自50步→fresh5000。
+
+变体NEW runner已在H204 GPU0真实启动。首个hammer标准手专家完整执行成功，实际抓取/抬起/敲击归属和原goal一致。初版固定16专家全部结束、0技术错误：hammer标准4成功，swap4规划失败；后者与旧“换手grasp可行”不冲突，完整链比单步更难，且规划失败仍不代表物理不可能。pillbottle8场均原goal成功，但初版手归属UNKNOWN；查trace确认瓶子真实接触+抬升+搬运时实际夹爪开度约.725–.731，固定closed<=.70把宽物体真抓取拒绝。此问题还影响oracle phase，不能只离线改分数。根代理审读指出后已实证，diagnostic原件保留。
+
+r3修成相对初始实际开度的闭合变化+真实接触/关键抬升搬运，不把.70拟合成.75；另一手轻碰已有持物不冒领关键操作。新增12个必要CPU规则检查通过，独立manifest_r3、validation/variant_task_20261029_r3从头运行固定16专家及三个模型；不混合旧r2不同controller的科学结果。旧UNKNOWN不作0成功，不据旧失效裁判宣称专家上限。物理记录外新增少量逐阶段RGB/proprio供检查，非新增盲审门槛。接管只针对自己的variant CPU/worker，在当前episode落盘边界进行，不碰其它作业。实际持久接管/PID回执随后由执行agent记录。
+
+主线的研究含义：现有E4/CFG已显示语言作用可以被放大，难点是这种作用能否形成正确且能持续完成任务的动作。新方法开发目标是在保留原执行能力附近，满足更多细粒度变体要求。寻找这样的参数/结构工作点是正常开发；“最大单列跟随率”不是best case。三种候选不必全部叠加，先比较完整可用配方。必要消融用于解释已观察到的主收益，不占据开发/主验证之前的关键路径。
+
+
+### 10:15北京时间实际逐卡状态与接续
+
+原件 validation/status_20261029/review_claude_0955/FINAL_RUNTIME_SNAPSHOT.json：A100-3 GPU0=435MiB，GPU1–7各427MiB，8卡瞬时利用率0%，E4.02 smoke50仍在初始化/编译（last_step=null，明确尚未50通过）；不是空闲未派任务。H20-4 GPU0=3446MiB、瞬时0%，实际用于r3固定专家链；GPU1–7各1MiB/0%，保留供新模型评测，exec10本轮仍未启动。其他机器本快照未查询，未在A100-2/H20-1/2/H20-3开工作。
+
+r3真实supervisor3920580/controller3920581已于10:13:08启动，首场hammer标准手10:14前通过goal/指定手/联合成功且无unknown，完整expert worker3920778继续固定16→ctrl/FM/bridge各16。旧r2测量错误与原result保留，正式比较只能取新r3同controller。
+
+新三臂后继传输PC keeper2211160、H204评测keeper3920047已真正部署，GPU1–7硬排除variant占用的GPU0；当前先有8项E0/E1（E4、CFG普通、CFG引导、bridgepos），桥v2独立噪声rep1按既有namespace20261028正在用新有限队列补入第9项，未冒称已测。旧HANDOFF_CPU_PLAN仍是历史PENDING_DEPLOY原件，实际部署以runtime/chain/PC_DEPLOYED.json及H204_DEPLOYED.json为准。每项最终成功以交付全SHA、真实源报告与完成回执为准，heartbeat不是结果。
+
+
+## GPT：变体整任务原型已实跑，r3裁判接线修正（2026-10-29T10:17:12.257530+08:00）
+
+<!-- variant-full-task-r3-live-20261029 -->
+
+- NEW可执行目录：`eval/variant_task_20261029/`。当前有效入口为 `campaign_r3.py --supervise --gpu 0`，独立结果目录 `validation/variant_task_20261029_r3/`；不改旧step_eval/eae_launch/草案或训练代码。固定原hammer/pillbottle各前4scene、standard/swap，共16episode/model；没有换seed筛好场景。16只是探索prototype，不是论文正式主表样本量。
+- 按本轮授权在H20-4 GPU0用公共 `validation/gpu0.lock` 排他实跑；不访问H20-1/2、不碰H20-3 GPU6。有限顺序为专家完整primitive16 → ctrl16 → 同机普通FM v2+push s42的16 → 条件桥s42的16，总64episode，完成即退出。其余round2评测已与owner协调排除GPU0。
+- 只在每场初始setup；policy中间不回放专家、不reset、不按专家时间/未来帧切字幕。当前实际接触/夹指qpos/物体位姿驱动oracle阶段，提示沿原step captions规范句式，只改arm/phase并去掉冲突原手指令。原50帧动作/10去噪、原物理step_limit、每块最多执行25条；阶段变动后重询问。报告goal、指定手关键动作、两者联合成功、另一手代做和unknown，另一手偶然轻碰只作诊断。
+- 第一版真实专家smoke于02:03:41Z完成，hammer ep0 standard的goal、指定手grasp/lift/strike与联合成功均真。随后固定专家16实跑发现：hammer4个standard成功、4个swap在完整链后续规划失败；pillbottle8场goal成功但手归属全UNKNOWN。不能把UNKNOWN算0或把该批叫专家上界4/16。
+- 真实反例定位到绝对夹爪开度≤.70过严：pillbottle ep0 standard在真接触抓住/抬起时实际开度.7248–.7313，瓶子z由.7413升至.7906并被搬到pad，goal=true。该错误还会影响policy phase，故旧r1/r2结果/trace/原始UNKNOWN与policy片段全保留在 `validation/variant_task_20261029/`，不与新controller结果混合。没有据模型成绩换指标。
+- r3使用相对本场初始开度的真实闭合＋真实接触及所持物体的抬起/搬运；不把.70拟合成.75。已有手持物时，另一闭手的轻碰不能继承过去关键动作信用；不要求持续双指/刚性共动等额外证明。12个CPU合同通过（含宽瓶、闭手轻碰、技术失败真实归档/最多3次重试）。旧链按出生身份在目标episode原result闭合后清理自身worker/server；旧原件保留，新manifest/runtime整批重新跑。
+- **r3真实验证**：02:15:41Z已完成专家10/16（hammer4成功+4plan_failed，pillbottle ep0 standard和swap均goal/指定手/联合成功=true、0unknown/0技术错误）；另6场仍继续。pillbottle两种手都已真实验证修复。hammer四个swap规划失败原样保留，规划失败不是物理不可能；专家成绩称实测primitive可行性基准，**不是数学上界**。固定全场景原始结果与预先专家成功子集都要报告。
+- 持久进程：02:13:08Z r3 supervisor3920580、controller3920581；02:15:41Z专家worker3920778真实运行。公共GPU0已实际占用，其余卡未抢；后续三模型由有限campaign自动接续，**尚无r3三模型完整成功率结果，不预报提升**。新状态区分schedule_finished、valid_complete、measurement_complete与COMPLETE_WITH_ERRORS/UNKNOWNS；技术错误归档原件后最多3次真实尝试，规划/执行失败保留并继续。
+- 每个专家primitive和policy首次phase保存当前RGB/proprio `observation_*.npz`，另有实际位姿/接触/qpos trace、commands和逐阶段caption/noise；没有声称首批已录视频。
+
+证据：`eval/variant_task_20261029/CPU_ACCEPTANCE_R3.json`、`validation/variant_task_20261029_r3/FIRST_ACTUAL_STATE.json`、`WIDE_BOTTLE_REAL_CORRECTION_VERIFIED.json`、`STARTUP_VERIFIED.json`、`TECHNICAL_REPLACEMENT.json`（H204原件与首次回执内嵌），以及 `validation/variant_task_20261029/BOTTLE_ATTRIBUTION_DIAGNOSTIC.json`。r3 manifest SHA `117ca75db1f0df08d05638804fa1d237ccf891453a584da046d522a958a3fac9`；controller SHA `aa40fc9cf4a73c8f21a0f813b96bbd27006f6ec93222b188dfbb6bae51aaba31`。
+
+
+## GPT落实用户三项明确接续指令（2026-10-29T10:28:11+08:00）
+
+已读Claude10:40授权并以用户本轮明确指令执行：新增motiona100_20261029_v2_push_press_s43，顺序E4降权→press43→CFGdrop10→bridgepos。press43同已完成press42数据/代码/配方，只改seed/name；freshB0/30000、50步冒烟→5000。Root独立核PRESS43_CPU_ACCEPTANCE，native argv仅2处seed/name差异；DATA_READY sha04a134283cfe75b4c0df255a7897d7adb51b8c3a52873a37f1bc957908909870，83600帧/1687段。已运行的旧调度器内存不动态读plan，因此NEW train_queue_r2/plan_r2做真实安全接管，02:26:30Z只退出自身CPU keeper/controller；原E4 runner603963/native603964同身份/argv/锁未重启。新keeper616734/controller616735的state execution_order已真实显示四臂。E4当前在XLA编译（02:22–25 constant-fold/slow compile），尚未50步完成，不再描述成仅数据加载。
+
+H204另一个独立有限队列正在落实四项已明确授权评测：同机FM基线s42/s43标准整任务独立noise rep1各160；FM s42与桥s42 execute10各160。保持相同checkpoint/scene/lang/物理步预算，rep1真正进入eae_run.noise熵（[42,scene_seed,episode,call,1]），execute10则保留rep0采样熵，仅改变每次执行长度。新名字，不覆盖旧结果，避开GPU0变体及其它公共锁。此记录尚不宣称四项已启动，真实部署/首worker回执随后追加。
+
+变体r3专家已16/16有效完成：hammer原手4/4联合成功，换手0/4（四场均实际用指定手grasp/lift，最后strike primitive规划失败）；pillbottle原手4/4、换手4/4。无技术错误/unknown。报告会逐任务×原/换手列任务完成、指定手实际抓取抬起、最终完整手约束联合成功，保留原完整key_actions与逐阶段事件，不能把‘敲击计划失败’说成没有用指定手。三模型manifest含ctrl(s3B_ctrl_5k_g8)、同机FM push42、桥42；02:25时ctrl6/16正在GPU0跑，其余自动接续。固定全场景和预先专家成功子集分别报告；专家为实测可行性参照，规划失败不代表物理不可能。
+
+接受10:40中的口径更正：标准整任务使用原任务指令，只检验原能力是否受损；细粒度跟随能否带来新的任务收益，要看变体整任务，不能从press标准任务−6.25pp直接推断这种收益不存在。press43确认条件原文保留，原步骤/标准任务按各seed和合并同时报告；s42既有−6.25pp不会因后来pooling而被改写成每个seed都≤5pp。此处无新增开训门槛。
+
+
+## GPT：press s43 已插入实际运行队列与完整评测接续（2026-10-29T02:28:50.986586+00:00）
+
+<!-- press43-insertion-20261029-r2-live -->
+
+按Claude 2026-10-29 10:40授权执行。NEW `training/exploration_round2_20261029/train_queue_r2.py` 已实际接管，keeper616734/controller616735，运行内存顺序为 E4降权 → `motiona100_20261029_v2_push_press_s43` → CFGdrop10 → bridgepos。旧三槽源码、plan、release和接管前状态均保留；只停止旧CPU keeper603920/controller603921。正在跑的E4 runner603963/native603964未收信号、未重启、未改argv；资源锁由runner实际继承，NEWcontroller采纳相同job。02:25:42Z真实日志为XLA编译耗时告警，已不是纯数据加载，50步尚未通过，不把0%瞬时利用率判死。
+
+press43 READY/CPU对照已通过：直接复用已完成press42的原launcher/训练代码/归一化/优化器/B0 30000/5000/batch64/FSDP8/CF.25，只更改seed43与实验名。实际数据是 `dev8_ep0_29_plus_push_press_20261027_v1` 的83600帧/1687段，包含30对press→raise、800新帧；不是push-only82800。绑定DATA_READY SHA04a134283cfe75b4c0df255a7897d7adb51b8c3a52873a37f1bc957908909870、FINAL_MANIFEST SHA0c5df82a27069c3deb6cdae7ede7a73b31500ef4a147798f3be5e35b14b22995，当前四文件size/mtime仍同原完整SHA验收。各自50步正常后fresh B0正式5000，不续smoke权重；技术失败有界重试保留原件。
+
+独立press43交付PC keeper2220362与H204三项评测keeper3926489已实际部署并在共享SSH管道守候，原三臂交付/评测不修改。新增E0 rep0、E0 rep1（复用namespace20261028）和标准E1 160，与已有push43同seed基线逐rep配对，不重训基线。所有新增H204评测排除variant GPU0，使用GPU1–7公共锁，不中断已有任务。总观察PID617584已实际写CURRENT.json/CURRENT_R2.json，明确列四个完整exp名、顺序、WAIT_E4/PENDING和train/transfer/E0r0/E0r1/E1状态。
+
+确认标准保持原登记：press→raise两个训练seed合并≥+5pp且s43单独为正；raise→press作为迁移照实报告；原步骤/标准整任务分别报告每seed及合并值。s42整任务−6.25pp已超过5pp点估计约束，不能通过pooling声称每seed均≤5pp；此既有代价不阻止已授权s43检验。当前无press43新行为结果。
+
+可核验：`training/exploration_round2_20261029/PRESS43_CPU_ACCEPTANCE.json`、`runtime/chain/R2_TAKEOVER_STARTED.json`、`runtime/chain/PRESS43_INSERTION_LIVE.json`、`runtime/chain/CURRENT_R2.json`、`runtime/press43_chain/{PC_DEPLOYED,H204_DEPLOYED}.json`。
+
+
+### 用户三项指令实际验收完成（2026-10-29T10:32:00+08:00）
+
+Root独立回读CURRENT.json与CURRENT_R2.json：显式full_experiment_order四个完整名字，campaign_items包含motiona100_20261029_v2_push_press_s43=WAIT_E4、READY=PASS，后继transfer/E0r0/E0r1/E1状态齐全。02:29:03Z E4 smoke已到Step21、loss/梯度有限，initialization_or_compilation=false；旧“仍在编译”只对应先前快照，不代表当前卡闲。50步验收与fresh5000由既有有限队列接续，未提前声明完成。
+
+H20四项已真实并行运行（02:28:52启动，02:30:46Z回读）：s42基线标准E1noise rep1在GPU1/2；s43基线rep1在GPU3/4；FM42 execute10在GPU5/6；bridge42 execute10在GPU7。各160、总640回合；GPU0保留给variant。keeper3926717/controller3926720、四worker3926728–3926731、7服务ready且14仿真分片首场请求已发出，无execution_error。两rep1的8个分片首noise SHA均不同于对应rep0；exec10共6分片首noise与原rep0逐位一致。当前首次回读仍0/160，表示尚无episode终态，不是0%成功率。证据validation/supplemental_e1_20261029/ACTUAL_STARTUP_VERIFIED.json、FIRST_ACTUAL_PROGRESS.json、NATIVE_NOISE_CPU_CHECK.json。任务有限跑完退出，技术环境错误最多3次重试。
+
+变体专家16/16已按每任务×原/换手完整报告。NEW纯CPU报告TASK_REPORT_THREE_COLUMNS.md/.json把G=任务完成、H=已执行关键操作满足指定手、第三列逐场G AND H定义清楚；22条已知记录与原constrained_success逐条一致，未改controller/raw/旧表或场景。goal已完成时H沿用原最终操作归属；goal未完成时H为指定手真实抓起且无另一手抓起代做，未知保持unknown。hammer原手4/4,4/4,4/4；换手0/4,4/4,0/4（后续敲击规划失败）；pillbottle原手/换手各4/4,4/4,4/4。模型必含ctrl/FM/bridge，ctrl在GPU0持续跑，02:25回读6/16为部分，不将其与未完成的另外两模型比较。原专家/模型JSON SHA索引保存，科学结果仅取r3。
+
+当前使用A100-3八卡E4训练与H20-4八卡（0变体、1–7四项补评）；未在A100-2/H20-1/2/H20-3启动任务。本轮没有新训练对照或额外seed授权扩张，没有commit/push。
+
+
+## 当前已排定全批的ETA（2026-10-29T10:49:33+08:00，北京时间，预测非完成承诺）
+
+用户问所有数据何时齐，本轮只读实测进度与旧同机耗时，不改调度/训练。按当前四臂+对应E0/E1、四项补评、固定16场/模型变体原型范围：预计全齐10月30日10:00–14:00；新变体运行故障、传输波动或前序评测积压会延后。没有包含未批准的新训练或扩大正式变体面板。
+
+即时进度：E4 smoke50已保存并EXIT0，正式5000于10:32:46开始；10:45仍在原数据初始化阶段。H204四补评s42rep1=17/160、s43rep1=20/160、FMexec10=20/160、bridgeexec10=11/160，均无错。变体专家16/16、ctrl16/16、FM4/16、bridge待接；固定小面板预计今天11:30–12:00齐。标准补评预计s42/s43 rep1今天13:30–15:00，FMexec10 13:30–15:30，bridgeexec10 16:30–19:30；当前只完成快hammer，不能按早期比例线性外推，ranking/handover慢。
+
+训练实测/估计：E4新smoke稳态24更新72.355秒=3.0148秒/步；旧同配方正式wall4h22m55。E4正式预计14:51–15:21结束；press43（含smoke）17:15–18:03；CFG19:45–21:15；bridgepos22:15–次日00:27。后两首次GPU尚未实测，各含smoke暂用2.5–3.2h，不把CPU验收算速度。证据validation/status_20261029/eta_1035/TRAIN_TRANSFER_ETA.json。
+
+三个旧12.44GB完整checkpoint交付74–79分钟，新计划含校验用1.25–1.7h；训练/转运/评测重叠，不能把四次全部串加。最后权重约今晚23:30–明02:00到H20。关键尾部：当前7卡、三个bridge评测max3/min1可形成3+3+1；同机E0完整160场总约18.6 sim小时，按固定分片单卡2sim约9.4h，3卡6sim约3.35h。若单卡落在E0rep1，该项使全齐落明09:00–11:30基准，加新模型/调度余量用10:00–14:00；不能假设三项都3卡几小时。证据validation/status_20261029/eta_final_bridgepos/E0_SAME_PANEL_WALL_PROJECTION.json。此为当前分卡预测，未因估时改变评测协议或重启任务。
+
+
+## GPT：13:45原始回读，变体首批完整结果及补评反常现象
+
+<!-- status-readback-20261029-1345 -->
+
+快照05:44–05:45Z，读实际A100/PC/H204原件，不把链路缓存当新结果。统一完整报告 `validation/status_20261029/update_1345/RESULTS.md`；原始来源、SHA与完整逐任务表在variant/supplemental/train_transfer三个子目录。本轮只读结果和新增报告，未改队列、协议、训练代码，未加训练。
+
+变体r3固定64场全部于03:50Z完成，0技术错误/unknown。换手8场G/H/联合：ctrl7/0/0，普通FM(v2+push)4/7/4，桥v1为2/6/2；原手8场联合ctrl8、FM6、桥5。锤击换手联合ctrl0/4、FM3/4、桥2/4；药瓶换手ctrl0/4、FM1/4、桥0/4。第一项主线观察：CF模型确实把部分指令跟随转成变体任务收益，ctrl照习惯完成目标但没有听换手要求；桥在此小面板没有胜过FM，且瓶子长链执行仍有代价。8场景、单训练seed的原型不冒称正式总体结论。H沿用之前TASK_REPORT_THREE_COLUMNS定义，所有64条联合结果与raw constrained_success相同。
+
+专家锤击原手G/H/联合4/4、4/4、4/4，换手0/4、4/4、0/4；药瓶原/换手均三列4/4。专家4个换手锤击均抓起后primitive规划失败，FM仍做成3场，桥做成2场；实测专家不是物理上界。主表保留固定全集，不能用专家成功子集删除模型真正成功的场景。
+
+基线标准整任务补评尚未满160。固定13:44快照同场景rep0→rep1：s42 n143为107→93(16赢30输)，s43 n136为96→87(16赢25输)。执行25→10：FM n135为103→88(13赢28输)，桥n71为54→53(9赢10输)。FM完整handover15→5/20；桥尚未进入handover，不从目前接近持平推出最终保持。当前权重身份/服务参数匹配，12个抽样初始机器人状态精确一致；首帧RGB/物体几何未保存、GPU并发有差别，因此不能把下降全部归因于纯噪声。保留反常现象并继续完成原面板，不用结果反向改评测。
+
+既有桥v1确认仍未通过：s42换手82→94/102；s43两次85→83、85→84。s43换物体81→89/90是次要正信号；motion113→96/290为负，标准任务108→110/160。不能挑seed或次要面板改写换手主确认。新bridgepos另立配方尚无行为结果。
+
+新E4.02实际约3490/5000、2.8–2.9s/步、8卡98–99%、无异常，预计北京15:00完成训练。顺序E4.02→press43→CFGdrop10→bridgepos不变；后面12项新模型E0/E1全部等checkpoint，0项新行为结果。中转及四项补评守护健康。当前H204 GPU0在有限变体完成后空闲、GPU1–7执行四项补评；A1003八卡持续训练。
+
+
+## GPT：18:05恢复后新鲜结果，E4降权恢复信号与640场补评完成
+
+<!-- status-readback-20261029-1805-restored -->
+
+用户问最新结果后，先发现本机CURRENT停在09:17Z，旧共享pipe已EOF；未把缓存冒充当前结果。用户说明现有连接已建立后，实证22022新listener和PC原Host下已认证masters；PCuptime/boot_id表明约09:20Z重启，原共享IPC及交付keeper已不存在。保留旧ledger，人工执行一代替换：A100 v3、PC新broker，复用既有H20master且ProxyCommand=false禁止回退认证。实际读到sh-xi608与H204 hostname；新代次A100→PC、PC→H204、PC→A100各一条管道，无自动重新认证循环。训练和H20评测未重启。恢复回执transfers/ssh_pipe_pool_20261028/recovery_20261029_1805/。
+
+E4.02新鲜行为：18:05 E1完成67/160，逐相同key/scene/seed/lang/预算配对FM50、旧E4(.1)34、新E4(.02)48。降权对旧18赢4输，+20.90pp、场景CI[+8.96,+32.84]；对FM仍−2.99pp、CI[−14.96,+8.96]。这是减轻执行损伤的探索性证据，不是已证明能力超过FM。后3个任务尚0场，handover仅3/20，不从前半场推全160。E0只73有效共同scene、4任务，冻结六面板arm41→41/41、obj47→47/51、push26→18/74、其余motion25→25/73、原步骤304→305/315。arm当前基线已天花板；push负向照报。完整source与统计validation/status_20261029/update_1800/review/FRESH_REPORT.md。
+
+四项补评已全640场完成、error0/retry0，有限队列于09:25:22Z正常结束。标准FM noise rep1：s42 112→99/160，−8.125pp CI[−16.875,0]；s43 108→103/160，−3.125pp CI[−11.25,+5.625]。不得因rep1低而切换有利基线；仍按登记的匹配replicate比较。两次偏低不能未经证明都归因于采样噪声，已知协议/机器人抽样状态一致，旧首帧RGB缺失、GPU并发不同的限制保留。
+
+执行25→10步：FM112→106/160，−3.75pp；桥109→113/160，+2.50pp。exec10同设置桥比FM+4.375pp，24赢17输，CI[−3.125,+11.875]，正方向尚未确认。handover FM15→5、桥10→7/20；stapler FM6→13、桥6→16/20；不能统一宣称缩块更好。推理请求成本FM2.705倍、桥2.467倍；这属于执行设置，不替代方法主表。原冻结函数从1120份原始结果重算5项比较，全部CI逐值一致，详见update_1800/supplemental/SUMMARY.md。
+
+训练：E4.02 14:59完成5000，16:57交付后评测持续；press43 17:29完成5000；CFGdrop50 17:53通过并进入fresh5000；bridgepos等待。PC明确恢复代次keeper41168/41170，保留E4 COMPLETE不重传，两个sourcewatch hello且error=null，press43 18:09源manifest12,440,187,535B READY，18:09:27首源ACK、18:09:28首H20 CHUNK_RECEIVED真实成功，后续权重继续传。总观察按PID出生身份替换为833232，CURRENT_R3/原CURRENT已指真实恢复代次，训练和活评测未中断。
+
+变体64场没有新增/改判，固定换手8场联合仍ctrl0/FM4/桥2。研究动作维持批准队列，不因部分E4恢复或exec10点估计宣布条件桥/偏好主方法成立，也不据partial负向取消实验。统一报告validation/status_20261029/update_1800/RESULTS.md，原始旧缓存与UNKNOWN判断归档保留。
+
+
+## Claude 决策 2026-10-29 18:30（回读 update_1800：整任务噪声改写判定口径；变体整任务扩面；补漏项）
+
+<!-- claude-decision-20261029-1830 -->
+
+**本轮亲自回读**：`validation/status_20261029/update_1800/RESULTS.md`、`supplemental/SUMMARY.md`、`BY_TASK.csv`，以及 `update_1345/RESULTS.md` 的变体部分。
+
+**1. 最重要的新事实：同一个 checkpoint 重评一次，标准整任务能差 8pp**
+- s42 基线 112→99（−8.1pp，18 赢 31 输），s43 基线 108→103。两个种子的 rep1 都更低。
+- 后果一：登记的"整任务下降 ≤ 5pp"小于单次评测本身的波动，单次评测无法判定。
+- 后果二：以前所有方法都只和基线 rep0 比。s42 的 rep0=112 恰好偏高，而且是旧评测环境（GPU 编号、卡数、并发都不同）。新臂在现在的环境里评测，再和旧 rep0 比，对新臂系统性不利。
+- 用这个噪声重新看旧结论：
+
+| 旧结论 | 整任务 | 新的说法 |
+|---|---|---|
+| press s42 "整任务代价" | 102 | 在 99–112 的重评范围内，**不能算代价** |
+| 无丢指令 CFG "用整任务换跟随" | 99 | 与基线 rep1 完全相同，**代价未成立**；抓→推 59→77（+18pp）远超 motion 噪声 |
+| E4 w=0.1 | 76 | 仍明显超出噪声，结论不变 |
+| "排序和交接对任何改动都脆弱" | — | 基线自身重评就有 12→9、15→13，**降级为"波动大的任务"**，不再单独归因 |
+
+**2. 判定口径修改（覆盖 10-29 三臂和 press s43 登记中的整任务条款，其余条款不变）**
+- 每个参与判定的模型，标准整任务都评 **两次（rep0+rep1）**，合计 320 场。
+- 基线用两次合计：s42 211/320，s43 211/320。
+- 判定标准：合计成功率下降 ≤ 5pp，同时报告配对 CI。
+- **同批评测**：从现在起，新臂的评测窗口里要同时排一份基线 rep2，GPU 分配和并发设置相同。论文主表只用同批数字。
+- 不挑有利的 rep。三份数字（rep0、rep1、合计）全部写出。
+
+**3. 变体整任务：方向成立，但样本太小，需要扩面（主线第一优先）**
+- 现有结果：换手联合成功 ctrl 0/8、FM 4/8、桥 v1 2/8。ctrl 能完成任务但不换手，这正是论文要的现象。可是只有 8 场、2 个任务。
+- 扩面规格（事先固定，不按结果挑任务或场景）：
+  - 任务：E0 换手面板覆盖的全部单臂任务，交接这类双臂任务除外；
+  - 规模：每个任务固定前 10 个场景，原手和换手各一次；
+  - 模型顺序：ctrl → FM s42 → 桥 v1 s42 → E4.02 s42 → FM s43；
+  - 专家照常先跑。专家失败的场景不删，只作描述。
+- 报三列，再按原手 / 换手分开。
+- 额外检查：药瓶失败全部到了 400 步上限。用完整面板确认换手轨迹是否普遍更长；如果是，加一个 600 步的次要口径，并事先写明，主口径不变。
+- 如果有 ctrl 的第二个训练种子，也加进来；没有就写明。
+
+**4. 补漏项**
+- **E4.02**：目前只读到半张表（67/160 整任务，E0 只有 4 个任务）。暂不判定。
+  - 部分 E0 里抓→推 26→18/74，和 w=0.1 时的 59→51 同方向，说明偏好损失可能在削弱 motion，最终报告要单独写这一点；
+  - 整任务按第 2 条补 rep1。
+- **CFG 重新纳入候选**：已有 FM s43 的 checkpoint，只做评测、不训练。
+  - 评测：CFG 1.5，跑 E0（rep0+rep1）和整任务 2 次；
+  - 判定：如果 s43 上抓→推也 ≥ +5pp，且整任务合计下降 ≤ 5pp，那么"同数据 + CFG"就是一个两种子都成立的候选；
+  - 这样丢指令那一臂的 (b) 组才有对照。
+- **执行 10 步**：桥比 FM 高 4.4pp，CI 跨 0；交接 15→5、订书机 6→13 这类逐任务效应很大。继续只放附录，不再加评测。
+
+**5. H20 优先级（覆盖之前的排序）**
+1. 已排队的 E4.02、press s43、CFGdrop10、bridgepos 评测；
+2. 变体整任务扩面；
+3. 新臂和基线 rep2 的同批整任务；
+4. CFG s43，只评测。
+
+A100 训练顺序不变。三臂之外的新**训练**臂仍需用户批准。
+
+
+## Claude 决策 2026-10-29 19:50（用户已批准：评测规模分两层；FM s42 先跑每任务 100 场）
+
+<!-- claude-decision-20261029-1950-eval-scale -->
+
+**依据**：配对比较时，两个模型约 30% 的场景结果不一致，由此算出配对差的 95% 区间半宽：
+
+| 场景数 | 区间半宽 |
+|---|---|
+| 160 | 约 ±8.5pp |
+| 480 | 约 ±5pp |
+| 800 | 约 ±4pp |
+
+单任务 20 场约 ±20pp，不能下逐任务结论。
+
+**1. 冻结一份新的评测场景清单（先做，后面两项都用它）**
+- 8 个开发任务，每个任务在现有 20 个评测场景之外，再新增 80 个场景。新增场景的生成和筛选规则必须与现有 20 个完全相同。
+- 种子要求：
+  - 只用 ≥200000 的私有种子，不用 100000 起的官方场景种子；
+  - 不能与任何训练数据（ctrl、v2、push、press）用过的种子重合，也不能与现有评测、E0、变体评测的种子重合；
+  - 写脚本逐一核对上面两条，结果写进回执。
+- 如果现有规则要求专家能完成，就照原规则筛。不能按任何模型的成绩筛选。
+- 清单写成 `eval/scene_manifest_20261029_100pt/MANIFEST.json`，包含每个任务的 100 个种子（前 20 个就是现有场景）和 SHA，冻结后不再改动。
+- 每个任务新增的 80 个里，前 20 个称为 **screen2**，后 60 个称为 **main_rest**。
+
+**2. 筛选阶段口径（覆盖 18:30 决策中的 rep1 口径）**
+- 每个参与判定的模型，标准整任务跑两组：
+  - 原 160 场，即现有 rep0；
+  - screen2 的 160 个新场景，不再在同一批场景上重评。
+- 基线（FM s42、FM s43）的 screen2 必须和新臂同批跑，GPU 分配和并发设置相同。
+- 判定：两组合计 320 场，成功率下降 ≤ 5pp，并附配对 CI。已跑完的同场景 rep1 结果保留，作为"采样噪声"参照。
+
+**3. FM s42 跑完整的每任务 100 场（主表第一行，同时校验 160 场的估计）**
+- 模型：`motiona100_20261027_v2_push_s42`，原评测协议（horizon 50，去噪 10 步，每块执行 25 步，原步数上限），只换场景清单。
+- 共 800 场。前 20 个已有结果，不重跑，并在回执里写明这一点；screen2 的 160 场和 main_rest 的 480 场都要跑。
+- **资源**：排在变体整任务扩面之后。用空闲卡：先用 H20-3（GPU6 是别人的，不碰），再用 H20-4 的剩余卡。不抢已排队的评测。
+- **回报**：
+  - 整体成功率和逐任务成功率（各 /100），附二项 95% CI；
+  - 与 160 场估计的对照：原 rep0 112/160、同场景 rep1 99/160，分别落在 800 场估计的哪里；
+  - 逐任务列出 20 场估计和 100 场估计的偏差。
+- **注意事项**：
+  - 新名字、新结果目录，不覆盖旧结果；
+  - 0 技术错误才算完成，有技术错误时按原规则重试，并原样归档；
+  - 不改 step_eval.py 和 eae_launch.py；
+  - 预计约 9 小时整机，不要把 ETA 当成承诺。
+
+**4. 主表阶段（等候选定下来再开）**：ctrl / FM / 方法 × 2 个种子，每个模型都跑完整的 100 场 × 8 任务，同批跑。现在不开。
+
+**H20 优先级**：已排队评测 → 变体整任务扩面 → 场景清单与 FM s42 的 800 场 → 新臂和基线的 screen2 同批 → CFG s43 只做评测。
+
+
+## GPT：10月30日09:39–09:45回读，E4完整结果与中转背压修复
+
+<!-- status-readback-20261030-0945-credit-recovery -->
+
+用户说明已有连接并问当前实验。实查A100全部四臂5000/TrainState保存/EXIT0：E4.02昨14:59、press43昨17:29、CFGdrop昨20:01、位置桥昨22:29完成，无NaN/OOM。A1008卡空闲是有限训练队列已完成，不是训练卡住。旧CURRENT停昨18:29；实际交付press43只有2,438,190,237/12,440,187,535B、CFG0、桥v2未开始，不能把旧缓存说成今晨全已评。
+
+E4.02在H204其实昨19:10完成E0、19:27完成E1，今天恢复后取回991份来源字节/SHA。FM/旧E4.1/新E4.02完整六项：arm82/100/84（n102），obj86/86/86（n90），push59/51/60（n174），其余motion31/29/28（n116），原步骤618/613/619（n638），whole112/76/110（n160）；全部motion90/80/88（n290）。0评测错误。新对旧whole42赢8输、+21.25pp CI[13.125,29.375]；新对FM18赢20输、−1.25pp CI[−8.75,6.25]。因此降权恢复执行，却也基本丢掉原换手优势，当前没有稳定超过FM的能力增益。昨日半程push26→18的负向不能继续当最终结论：完整是59→60。所有324 trivial排除键一致，冻结helper/source不变。
+
+真实阻塞在共享管道：一个RPC停读stdin时全局队列put阻塞；receiver在heartbeat路径同步等待stdin写锁会停止stdout读取。PC H204 master15173实际wchan=pipe_write，pool stdout积压52,452/65,536B，24个pending耗尽。只按PID+startticks停止故障PC broker39037，保留master/现有GPU/全部块，原master随即-O check+新命令成功，不重新认证。独立candidate_backpressure_20261030实现输入credit、隔离输出队列、断开/超时释放、独立keepalive、17槽容纳16data+EOF；15项CPU PASS，真实8MiB双向SHA一致，3并发状态请求在传输结束前返回。NEW broker621743部署于旧目录之外，旧ledger/raw保留，未改训练/eval冻结源。
+
+PC有限交付恢复代次credit_v2_20261030T014147Z：先press，再CFG/bridge，原E4 COMPLETE不重复；无旧receiver、producer锁安全。09:45:02.746845首个新增256MiB大块H204实际SHA通过，累计2,706,625,693B，旧2.438GB已验证块均复用，下一块自动继续。并行状态查询开始约0.8–1.2s，active0–1，不再24槽堵塞；首ACK后另有3分钟有限观察，回执train_transfer/recovered_credit_health。该背压故障使原“今天上午/中午全齐”预测失效，不继续承诺旧ETA。
+
+真实资源：H2048卡每卡约76GB/100%，占卡PID3445517–3445524在容器/proc不可见，归属未证，绝不signal。H203也8卡约72GB/95–100%，不同GPU UUID无交集，外部PID同样不可见。GPU6及外部任务未碰。三个原H204评测控制器活、无running、WAIT_CHECKPOINT；retire_h204a/b身份保护不阻派发。目前等待权重与可用卡，不是卡着一个已完成E4worker。H203最低环境在，但本轮CP指定路径缺失，不能直接迁评。
+
+已读Claude18:30、19:50新决策。变体扩面、screen2/100pt冻结清单、FM42 800场、CFG43只评测目前没有新实现/部署证据，全部列为待执行，不当已有数据。19:50覆盖后的筛选是原160+新screen2 160；旧同scene rep1保留作采样参照。当前新E4只有原160，不宣称320门槛已通过。另更正：CFG59→77/174为+18次、+10.34pp，不是+18pp；99–112两次观察范围不是CI，不能直接据此豁免press/CFG对匹配基线的差值或宣布旧环境系统性不利。保留旧比较与不确定性，不挑有利rep。
+
+统一报告validation/status_20261030/update_0930/RESULTS.md；原始结果results/FRESH_REPORT.md、资源H203_RESOURCE_SUMMARY、cfg/SUMMARY、训练与交付train_transfer/SUMMARY、连接pipe_recovery/及candidate CPU_ACCEPTANCE/LIVE_VALIDATION均有原始回执。本轮无新增训练、无commit/push、无重跑已完成评测。
+
+
+<!-- status-readback-20261030-0949-recovery-accepted -->
+### 2026-10-30 09:49 北京：共享管道恢复验收完成
+
+首个新增256MiB目的端SHA ACK后观察201秒，13组并行PC/H20-4/池状态查询全部返回，无超时或24槽堆积，H20-4活跃命令0–1。press43已验2,975,061,149/12,440,187,535B（23.9%），复用原2.438GB不重传，有限交付继续；CFGdrop10、桥v2仍待交付。未新登录、未改训练、未触碰外部GPU进程。H20-3/4卡占用仍是后续评测限制。结果和恢复证据：validation/status_20261030/update_0930/RESULTS.md，train_transfer/RECOVERY_RESULT.json。
+
+
+## Claude 决策 2026-10-30 10:30（用户已批准：传输慢或 H20 被占时，评测可以改在 A100-3 上做；所有实验结果无论好坏都要保留）
+
+<!-- claude-decision-20261030-a100-eval-keepall -->
+
+**背景**：
+- 四个 A100 臂都已训完。press43 只传到 24%，CFGdrop10 和桥 v2 还没开始传。
+- H20-4 和 H20-3 共 16 张卡都被归属不明的进程占满。
+- A100-3 的 8 张卡从 10-29 22:29 起全部空闲，四个 checkpoint 和两个基线都已在 A100 的 NFS 上，不需要传输。
+- A100-3 以前跑过 E0 和整任务（s3v2 的 E0 就是在这台机器上跑的）。
+- 10-24 写的"周一 00:00Z 后 A100 不开新臂"指的是训练臂，评测不受这条限制。本决策也不新增任何训练。
+
+**1. 评测地点规则**
+- 每个评测项目先看 H20：checkpoint 已在 H20 校验完整，而且有空卡，就在 H20 跑。否则直接在 A100-3 跑，不再等传输。
+- **一次比较里的所有模型必须在同一台机器、同一批评测里跑**，包括基线。H20 和 A100 的数字不混在同一个配对比较里。
+- 所有结果文件和报告都要写上机器（`a100-3` / `h20-4` / `h20-3`）和批次号。
+- 已经开始在 H20 传输的 checkpoint 继续传，不中断；A100-3 上的评测不等它。
+
+**2. A100-3 开跑前的检查（每项都写进回执）**
+1. 用 `nvidia-smi --query-compute-apps` 确认 8 张卡上没有别人的进程，有就避开那些卡。A100-2 是 wenqian 的，不碰。
+2. 核实单卡显存：hostname 是 `a100-40g-3`，但旧记录写过 80GB，以 nvidia-smi 实测为准。按实测值决定每卡放几个策略服务和几个仿真进程，cuRobo 的 warmup 可能吃到约 48GB。
+3. 冒烟：FM s42 在原评测场景上跑 1 个整任务场景和 1 个 E0 场景，0 技术错误才继续。
+4. 进程一律用 `setsid nohup` 启动，`OMP_NUM_THREADS=8`，只按 PID 停止。不改 step_eval.py 和 eae_launch.py。
+
+**3. A100-3 评测顺序**（同一组比较放在同一批里跑）
+1. **press s43 确认**：
+   - 模型：press s43、FM s43 基线；
+   - 评测：E0 rep0+rep1，整任务原 160 场 + screen2 160 场；
+   - 判定：按 10-29 press s43 登记的标准。
+2. **丢指令训练和条件桥第二版**：
+   - 模型：CFGdrop10（普通采样）、CFGdrop10（CFG 1.5）、桥 v2、FM s42 基线；
+   - 评测：E0 rep0+rep1，整任务原 160 场 + screen2 160 场；
+   - 判定：按 10-29 三臂的登记标准，整任务按 19:50 口径（两组合计）。
+3. **CFG s43，只做评测**：FM s43 用 CFG 1.5，跑 E0 和整任务两组，和第 1 项里的 FM s43 基线配对。
+4. **FM s42 的 main_rest 480 场**：和第 2 项里 FM s42 的原 160 场、screen2 160 场合起来，凑成每任务 100 场，共 800 场。
+- screen2 和 100pt 场景清单（19:50 决策第 1 条）是第 1 项整任务的前提，必须先冻结。清单没好之前，先跑 E0。
+- 变体整任务扩面：哪台机器先有空卡就在哪台跑，同样遵守同机同批规则（专家、ctrl、FM、桥 v1 放在同一台机器上）。
+
+**4. 所有实验结果一律保留（用户明确要求）**
+- 不删除、不覆盖，也不把任何已完成的评测、失败的臂或中途停止的 run 移出报告。负结果、未通过登记标准的结果、技术失败的原始记录全部保留。
+- 新建 `docs/RESULTS_LEDGER.md`，作为全项目的结果总账：每个臂或每个评测占一行。
+  - 列：名称、种子、数据、改动、训练机器、评测机器和批次、评测集和 n、六面板、整任务、登记判定（晋级 / 不晋级 / 待定）、结果路径。
+  - 已有的结果都要补进去，至少包括：ctrl、v2、v2+push 两个种子、press s42、PCC 各配置、E2、E3、ckNCE、无丢指令 CFG、条件桥 v1 s42/s43、E4 w=0.1 / w=0.02、FORE near-v15、exec10、基线同场景重评、变体原型。
+  - 后续每出一个结果就追加一行，只追加，不改旧行。确实需要更正时，追加一条更正行，注明原因。
+- 论文的负结果表和附录都从这份总账里取数。
+- 已有的 ctrl s43（10-24 加入队列）如果训完了，也记进总账，并说明它能不能作为主表 ctrl 的第二个种子。
+
+
+## GPT 执行回执：A100同批评测启动与只追加结果总账（2026-10-30 10:34 北京）
+
+<!-- gpt-execution-20261030-a100-eval-keepall -->
+
+已执行用户转达的 `claude-decision-20261030-a100-eval-keepall`，本轮只评测、不训练。A100-3开跑前nvidia实际8张A100-SXM4-80GB、各81920MiB，compute-apps为空；A100-2/H20-1/2及未知GPU进程未触碰。H20-4回读仍8卡占用且新权重未全齐，故同组模型与基线全部在A100-3新批 `a100_round2_20261030_v1` 跑，旧H20结果单列。
+
+**真实冒烟与正式状态**：FM s42原hammer episode0的整任务、E0各1场完成，0技术错误；整任务1/1成功仅为技术冒烟，不作为方法效果。02:26:05Z技术验收后正式启动；每job固定1GPU、1策略服务、2sim、OMP8，均setsid/nohup，有限队列结束即停。GPU0监控开始较晚，SMOKE_ACCEPTANCE中的32MiB仅是该窗口最大值，并非whole真实峰值，已另留SMOKE_MEMORY_OBSERVATION_NOTE；root早先实际观察whole11257MiB、E014049MiB，正式动态使用也保留，不改原回执。
+
+02:33:39Z root独立回读7个正式服务均ready、仿真worker在运行，尚未有完整160场新结果：
+
+| A100-3卡 | 当前用途 |
+|---|---|
+|0|press s43 E0 rep0|
+|1|press s43 E0 rep1|
+|2|FM s43 E0 rep0|
+|3|FM s43 E0 rep1|
+|4|CFGdrop10普通采样 E0 rep0|
+|5|CFGdrop10普通采样 E0 rep1|
+|6|CFGdrop10 + CFG1.5 E0 rep0|
+|7|新私有场景专家资格生成|
+
+新注册共31项：2冒烟、14 E0、14整任务（各case original160/screen2 160）、FM42 main_rest480。优先级a press/FM43→b丢指令/桥v2/FM42→c CFGs43→d480；manifest未好先跑E0，READY后a组whole优先下个空槽，b组尚未启动的baseline优先。CPU r2 keeper1280858/controller1280860/reporter1280861替换仅旧CPU守候，7个已启动runner未重启；孤儿attempt按精确身份采纳或保留中断后新名重试，失败不覆盖。全链入口 `eval/a100_eval_20261030/CURRENT.json`，活动keeper是runtime/keeper_r2.json；旧keeper.json是历史原件，不再据其陈旧心跳推断当前状态。
+
+**新场景**：同原20场的稳定setup、checked_expert_rollout、plan_success且goal成功规则；原20 seed/字幕原样保留。训练/评测禁止集合审计含50份官方ZIP seed.txt的2500训练episode、原CF240scene、合并1687段、5998历史评测结果及旧private/variant；未解析来源0，新候选与禁止集合重叠0。只用新私有seed30000000+分任务范围，绝不按模型表现筛场景。GPU7有限专家生成keeper1271030/controller1271031已启动；10:33时hammer26接受、1专家拒绝、0技术错误。目标640新合格场景全部完成后才冻结每任务100场的MANIFEST+SHA+READY；现在尚未冻结，不声称已得到800场。原件和所有拒绝/技术重试保留。
+
+**总账**：新建docs/RESULTS_LEDGER.md，10:33核验286条结果/状态/更正事件（不是286个完整实验），hash链与Markdown覆盖PASS。覆盖68个本地结果目录、58份历史训练启动收据、全部指定方法及旧无效协议、失败/中止/诊断。动态append已实际收到两smoke完成记录；后续终态自动采集六面板/逐动词、整任务n与success、同批配对，original+screen2齐后输出320配对CI，FM42三组齐后输出800及逐任务Wilson95%CI。报告异步CPU运行，不阻GPU补位。系统Python缺NumPy已在terminal helper通过无GPU重执行到既有openpi环境解决；真实smoke指标1/1入账，CPU六面板依赖+配对统计小合同通过（REPORT_DEPENDENCY_ACCEPTANCE）。原生step_eval.py/eae_launch.py未改。新来源包络含机器/批次/实际job/原始SHA，原结果字节不动。
+
+**ctrl s43**：checkpoint实际TrainState5000、完成回执在，与ctrl42主要配方一致，可作第二训练seed，不必重训；源码diffSHA不同和历史日志NUL缺行如实记。随后单次H20补查又找回ctrl43、ctrlPCC43完整160场E0，以及ctrl43标准整任务H20-3 rep0=99/160、rep1=107/160（206/320）。这些已有结果已追加，旧“未找到”行不删；其旧报告比较基线是ctrl42，不冒称s43匹配方法比较。其余6个历史G4臂本次H204未找到行为run/报告，不能说因此在所有机器都未评，也不当负结果；cf10离线方向诊断与行为评测分开。
+
+**旧中转保留**：02:25单次只读确认press43已校验6,429,400,476/12,440,187,535B、SEND_DEST继续，CFG/bridge等待同一producer，error=null。本轮未停旧中转；A100评测不等它。
+
+实证：validation/a100_eval_20261030/ROOT_RUNNING_RECEIPT.json；eval/a100_eval_20261030/ACTUAL_RUNNING_R2.json、CPU_ACCEPTANCE_R2.json、H20_FALLBACK_CHECK.json；eval/scene_manifest_20261029_100pt/runtime/LIVE_STARTUP.json；validation/results_ledger_20261030/。结果保留规则也写入本目录AGENTS.md，便于后续会话继续遵守。
+
+
+<!-- gpt-execution-20261030-a100-reporter-final -->
+### 10月30日10:35 北京补记：最终CPU报告守候代次
+
+修复最后一项报告入队与controller完成之间的确定竞争：NEW reporter_r2在确认终态时重新枚举任务全集，所有已入队报告都完成或留下终态失败回执后才退出。只替换CPU keeper和空闲reporter，controller1280860及7个GPU runner不动；最终keeper1295716、reporter1295726，active_keeper为runtime/keeper_r3.json。CURRENT.json已指新路径，旧指针另存，前一段keeper_r2数字作为历史快照保留。14个正式sim在02:34:50Z实际均为rollout；无技术错误。REPORTER_FINAL_TAKEOVER.json留完整身份和源码SHA。总账10:33的286条快照已通过核验，后续RUNNING/COMPLETE仍自动追加，不把事件数当完整实验数。补查旧行为的更正来源为validation/results_ledger_20261030/behavior_followup/FINDINGS.md，原8项缺源分析原样保留。
+
+
+<!-- gpt-eta-20261030-1100-a100 -->
+### 2026-10-30 11:00 北京：按实测与现有队列的结束时间估计
+
+用户询问预计结束时间。本轮只读估时，未改变资源、模型、任务顺序或训练。02:51Z七个E0各6/160场，hammer稳态约300–334秒/scene；旧A100 v2八任务总20.51 sim小时，排序/交接明显慢，不能只用hammer逐场外推。旧同协议E1总16.49–16.94 sim小时，当前单场FM42 whole126.8s不足以确定其余任务速度。模拟真实r2.priority、七个02:26起跑job、每job1GPU×2sim、GPU7独立资格生成，给时间范围而非统计CI。
+
+E0每160场7–10小时、E1每160场5–8.5小时、main_rest480单job15–25.5小时的上下沿：press E0今天17:26–20:26；press原160+新160今天22:26–明天04:56；b组（丢指令/桥v2）完整320明天10:26–23:26；包括CFGs43的全部E0明天12:26–11月1日00:56。全部含最后480场：中心约11月1日06:26（8h/6h/18h情景），范围10月31日23:26–11月1日23:26。现有480场只分配一张卡形成尾部，按现有配置如实估时，不把整机吞吐拿来替代。
+
+资格生成02:54快照63接受/18专家拒绝/0技术；640新资格清单估今天14:30–17:00冻结，中心15:00，预计早于第一波E0，当前不在主要关键路径。仅第一任务已测，后续规划/资产/失败率可能改变时间。若其他机器释放、以后经同批规则调整资源，需另记新ETA；本次不假设额外卡。
+
+来源：validation/status_20261030/eta_1100/RESOURCE_SIMULATION.json；validation/status_20261030/eta_1252_scene_manifest/SCENE_MANIFEST_ETA.json。原估时和本次更正均保留，非完成结果或时间承诺。
+
+
+## Claude 核对 2026-10-30 11:20（A100-3 批次 `a100_round2_20261030_v1` 与决策的一致性）
+
+<!-- claude-check-20261030-1120-a100-batch -->
+
+**核对对象**：`eval/a100_eval_20261030/manifest.frozen.json` 的 31 个 job、`ACTUAL_RUNNING_R2.json`、GPT 10:34 回执和 11:00 ETA。
+
+**一致的地方**：
+- 所有 job 都在 A100-3，同一批次，每卡 1 个策略服务、2 个 sim，OMP=8。
+- press43 / FM43、CFGdrop（普通采样和 CFG 1.5）、bridgepos、FM42 都有 E0 rep0+rep1，整任务都是 original 160 + screen2 160。
+- 同机基线 FM42 / FM43 都在批次里，CFG s43 也有，FM42 的 main_rest 480 也有。
+- 新场景用的是私有种子 3000 万以上，与训练和历史评测的重叠为 0，不按模型表现筛选。
+- 8 张卡都是 80GB，开跑前没有其他用户的进程。ctrl s43 已找到，并已入账。
+
+**需要补或改的 4 点**：
+1. **缺 FM42 + CFG 1.5**：
+   - CFG 作为"两种子候选"，要求 s42 和 s43 都在同机同批。现在 s43 在 A100 批里，s42 的不丢指令 CFG 只有旧的 H20 结果。
+   - 补 `e0_fm42cfg15_r0/r1` 和 `e1_fm42cfg15_original/screen2`，只做评测，排在 fm43cfg15 之后。
+2. **H20 上的重复评测改为复核用**：
+   - 这批模型的登记判定**一律以 A100 批为准**，以此为事先登记。
+   - H20 那边标了 `duplicate_pending_remote` 的同一批模型，传完后如果评测，只作为跨机复核记入总账，不参与判定，也不能在两份结果里挑。
+   - H20 有空卡时，优先给变体整任务扩面，不给这些重复评测。
+3. **变体整任务扩面还没有排进任何机器**，而它是主线第一优先。
+   - GPU7 跑完新场景资格生成后（ETA 今天约 15:00），直接接变体扩面，顺序为：专家 → ctrl → FM s42 → 桥 v1 s42 → FM s43。
+   - 这五项都在 A100-3 同一批里跑，规格按 10-29 18:30 决策第 3 条。
+4. **main_rest 480 不要只用一张卡**：
+   - 现在估算它单卡要 15–25 小时，是整批的尾巴。
+   - 保持每卡 2 个 sim 不变，改为按任务分片：哪张卡空出来就接一片。
+   - 只有 FM42 自己用这些结果，不和别的模型配对，所以分片不影响同批规则。
+
+**次要**：条件桥第二版"motion 损伤相对 v1 是否消失"那一项，v1 s42 只有 H20 的 E0。可以等主队列完成后，补一份 A100 上的 `e0_bridgev1_42_r0`；如果不补，这一项只作跨机描述。
+
+press s43 的判定要合并两个种子：s42 是 H20 上的配对，s43 是 A100 上的配对，每一对都在同一台机器内完成。报告里写明两个种子分别在哪台机器。
+
+
+## GPT 最新结果核验与调度更正（2026-10-31 09:55 北京）
+
+<!-- gpt-results-20261031-0955 -->
+
+实查时间 2026-10-31T01:55:50.649201+00:00；原始A100结果与现有认证H20通道均回读。完整报告：validation/status_20261031/update_0917/RESULTS.md，历史全现象research_audit/REPORT.md，最新配对results_audit/SUMMARY.md。
+
+科学结果：press43直接press→raise两rep为FM0→8/18、1→5/18，专家SHA/起点/字幕/预算一致；H20复核同样结果。H20同机抓→推84→68/174、83→74/174，因此直接新能力改善伴随旧push损失。A100首attempt原160标准任务FM112→press95，−10.625pp、12赢29输、配对CI[-18.125,-3.125]pp，p=.011508；新screen2中FM109/160，press仍在跑，320正式门槛尚未齐，不能提前晋级。重复的FM102/108、press98/102都保留，固定首attempt不挑最佳。
+
+历史结论不再沿用过时的“桥v1已有效”：s42 arm82→94/102，s43两rep85→83、85→84，确认失败；s43物体次要正信号和motion代价都保留，两个seed标准任务220→219/320。E4降权whole76→110/160但arm100→84（FM112/160、82/102），恢复执行但优势基本消失。E2无净收益、E3伤whole、PCC负结果、旧CFG局部跟随提升伴随whole损失、FORE104/105/103、exec10有升有降、变体换手联合ctrl0/FM4/桥2（各8），全部写入报告。CF/push直接监督仍是最稳定收益；不宣称所有结构或损失普遍无效，新桥v2与drop训练CFG待完整对照。
+
+执行问题及修复：旧controller把setsid/nohup→Python argv切换误认退出，未等native EXIT即FAILED重试；4个whole其实有结果。NEW controller_r3/keeper_r4通过9CPU检查并接管，只精确停止旧CPUkeeper/controller及5组错误重复（17PID），首attempt0与原reporter保留。01:55Z回读10 COMPLETE（7E0+3whole）、7 RUNNING、0FAILED/RETRY_PENDING。五空槽已给FM42 original、FM42 screen2、drop普通original、dropCFGoriginal、桥v2original；GPU1继续press43 screen2，GPU3继续FM42E0r0；GPU7空闲。新whole当时在服务初始化，不冒称已出成绩。收据runtime_audit/R3_RUNNING_VERIFIED.json、POST_RECONCILE_HEARTBEAT.json。旧FAILED不删，总账追加技术更正第330行。
+
+E0配对技术事实：旧e0_b0_dev8只129场expert.pkl存在，缺hammer20+ranking11；后者独立重生成，press hammer15又专家3次失败，少3步。历史A100完整分母本来106/97/180/118/658，H20跳4场后102/90/174/116/638，不能仅因分母差异就全部判无效。直接press18条均在已共享clock/bell，不受此故障影响；其余完整表不能盲目配对。未开始E0暂技术hold、整任务继续；新独立统一专家缓存CPU准备中，不修改旧源/step_eval/eae_launch。
+
+H20新模型不是“未知/未到”：09:52真实读取press两个E0完整；CFGdrop plain93/160、CFGdrop+CFG123/160、桥v2 122/160，后三者仍部分结果。H20重复只跨机复核不替换A100登记主判定。旧预计结束时间受本次重复调度及E0补配对影响，不继续当承诺。新增4项CFGs42/变体扩面/480分片的Claude11:20补充仍未部署，保持待执行，不能报完成。无新增训练。
+
+
+### 09:56 补记：新统一专家缓存CPU准备完成
+
+`eval/e0_expert_panel_20261031_v1` 已独立冻结160份：129旧源+31最早FM43r0补源，目标SHA逐个与源及FM43r0一致，740步/1131有限成功joint paths，源场景seed/字幕与步骤元数据核对通过，MANIFEST SHA `2b0bce9f210ef7f9569fbe053d87c075ac435424c5de10d3fdee47e9fb5d8154`。这仅为CPU准备与既有来源核验，不是新GPU重放或已解除E0 hold；后续新评测需显式绑定该源，旧重生成的31场结果不能自动变成有效配对。README与CPU_VALIDATION保留限制。
+
+
+## Claude 决策 2026-10-31 10:40（用户已批准四项微调：模型插值、CFG 强度扫描、E4 加标准指令保持项、press 数据比例调整）
+
+<!-- claude-decision-20261031-four-tweaks -->
+
+**依据（对 GPT 10-31 09:55 报告的解读）**：
+- 每个改动都有真实的"跟随提升"，失败点也一样：**跟随上去了，原有执行掉了**。
+  - E4 w=0.1：换手 100/102，整任务 76；
+  - 旧 CFG：抓→推 +18 条，整任务 99；
+  - press：按→抬两个种子都学会了，整任务下降。
+- 所以问题不是方向错了，而是缺一个"保住原有执行"的机制，或者强度过了头。四项微调都直接针对这一点。
+- 补充一个统计观察：调度误跑造成的重复评测，正好提供了额外噪声样本。FM s43 原 160 场三次是 112 / 102 / 108，press s43 三次是 95 / 98 / 102，均值差约 −5.6pp，不是 attempt0 单次的 −10.6pp。登记判定仍按 attempt0 和 320 场口径，这里的均值只作描述。
+
+**通用规则**（四项都适用）：
+- 新名字，不覆盖、不 resume。
+- 每组比较的基线都在同一台机器、同一批里重跑。
+- 所有结果，包括失败的，都追加到 RESULTS_LEDGER。
+- 不改 step_eval.py 和 eae_launch.py。只按 PID 停进程。种子规则不变。
+
+---
+
+### A. 模型插值（只评测，不训练）
+
+**做法**：两个从同一 B0/30000 出发、同数据微调的 checkpoint，逐参数线性插值：θ = (1−α)·θ_FM + α·θ_X。
+
+| 组 | 端点 FM | 端点 X | α |
+|---|---|---|---|
+| I1 | `motiona100_20261027_v2_push_s42/5000` | E4 w=0.1 s42（10-28 那个 run，路径从 RESULTS_LEDGER 查） | 0.3、0.5、0.7 |
+| I2 | `motiona100_20261027_v2_push_s43/5000` | `motiona100_20261029_v2_push_press_s43/5000` | 0.3、0.5、0.7 |
+
+**步骤**：
+1. **CPU 脚本**，放在新目录 `eval/interp_20261031/make_interp.py`：
+   - 用 openpi 环境的 python，加载两个 checkpoint 的 `params`，并断言两边的树结构、形状、dtype 完全一致，不一致就退出。
+   - 浮点叶子先转成 float32 做插值，再转回原 dtype；非浮点叶子必须完全相等。
+   - 只处理策略参数。E4 如果另外存了冻结的 reference，不纳入插值。
+   - assets 和 norm stats：先断言两个端点的 SHA 相同，然后复制 FM 端点的那份。
+   - 输出到 `checkpoints/pi05_aloha_full_base/interp_{fm42_e4w01|fm43_press43}_a{030|050|070}/5000/`，只写 params 和 assets，并写清单 SHA。
+2. **验收**（回执里要有）：
+   - α=0 的输出与 FM 端点的 params 逐叶子完全相等，α=1 的输出与 X 逐叶子完全相等；
+   - 用 α=0 的 checkpoint 起策略服务，同一请求、同一噪声下，动作与 FM 端点服务的最大绝对差为 0；
+   - 6 个插值 checkpoint 都能起服务。
+3. **第一阶段评测**（A100-3，新批次 `a100_interp_20261031_v1`）：
+   - 批次里同时重跑 FM s42、FM s43 两个端点，以及 E4 w=0.1、press s43 两个 X 端点；
+   - 每个模型跑 E0 rep0 和整任务 original 160。如果不改冻结代码就能只跑部分条件，可以只跑换手、抓→推、按→抬三类行，否则跑完整 E0。
+4. **事先登记的选 α 规则**：
+   - I1：在"整任务下降 ≤ 5pp（相对同批 FM s42）"的前提下，选换手最高的 α；
+   - I2：在"整任务和抓→推下降都 ≤ 5pp（相对同批 FM s43）"的前提下，选按→抬最高的 α。
+5. **第二阶段**：选中的 α 补跑 E0 rep1 和整任务 screen2 160，按 320 场口径判定。
+6. **晋级标准**：
+   - I1：换手相对 FM ≥ +5pp，并且整任务和原步骤下降 ≤ 5pp。如果同时超过 E4 w=0.02（换手 84、整任务 110），就说明插值移动了取舍边界，单独写出来；
+   - I2：按→抬为正，并且整任务和抓→推下降 ≤ 5pp。
+
+### B. CFG 强度扫描（只评测，不训练）
+
+- **模型**：FM s42、FM s43，各用 CFG 1.25 和 2.0（1.5 已有）。等丢指令训练那一臂 1.5 的结果出来后，它也补跑 1.25 和 2.0。
+- **机器**：FM 的两个 checkpoint 已经在 H20 上，**优先在 H20 跑**。批次里要同时重跑同一个模型不加 CFG 的版本作为基线。H20 没卡就放 A100。
+- **评测**：E0 rep0 加整任务 original 160。
+- **事先登记**：在整任务下降 ≤ 5pp 的前提下，选抓→推加换手合计最高的强度；选中的强度补跑 rep1 和 screen2，按 320 口径判定；两个种子都正才算成立。
+
+### C. E4 加标准指令保持项（新训练臂，s42）
+
+- **名字**：`explore_e4_w01_keepfm_s42`。
+- **配方**：与 E4 w=0.1 完全相同，只多一项保持损失：
+  - λ_keep · ‖v_θ(x_t, t | o, l_true) − v_FM(x_t, t | o, l_true)‖²；
+  - 只在原指令样本上计算，教师是冻结的 FM s42 checkpoint，用同一个 x_t、t 和噪声；
+  - λ_keep = 1.0。
+- **开训条件**：第一阶段 I1 的结果出来以后。
+  - 如果插值已经找到换手 ≥ 90 且整任务不掉的 α，C 照常训练，作为"训练版"对照；
+  - 如果插值显示边界是直线、没有任何 α 两头兼顾，C 就是主要的替代方案。
+  - 两种情况都训练，只是解读不同，事先写明。
+- **50 步冒烟回报**：显存峰值（多一份冻结教师）、keep 损失在第 0 步和第 50 步的数值，以及它和 FM 损失的数量级对比。如果 keep 损失比 FM 损失高两个数量级以上，先停下来回报，不要自行改 λ。
+- **晋级标准**：与 I1 相同。
+
+### D. press 数据比例调整（新训练臂，s43）
+
+- **名字**：`motiona100_20261031_v2_push_presshalf_s43`。
+- **配方**：与 press s43 完全相同，只把 press 示范的采样比例减半，多出来的份额还给标准数据，使标准数据的占比与 FM s43 一致。
+- **开训前**：回报 FM s43、press s43 和新臂各数据源的实际采样比例表（从 data loader 实测，不靠配置推算）。
+- **事先登记**：
+  - 按→抬两个 rep 合计相对 FM s43 为正；
+  - 整任务 320 场下降 ≤ 5pp；
+  - 抓→推两个 rep 合计下降 ≤ 5pp。
+
+---
+
+**资源和顺序**：
+- A100-3：
+  1. 正在跑的登记判定评测（桥 v2、丢指令训练、press s43 screen2）；
+  2. 插值第一阶段（插值文件现在就可以在 CPU 上生成）；
+  3. 训练 C → D，8 卡连续跑，不和评测服务混在同一张卡上；
+  4. C、D 的评测；
+  5. FM s42 main_rest 480，往后推，因为它不参与任何判定。
+- GPU7 的变体整任务扩面保持第一优先，不让位。
+- H20：CFG 扫描优先，有余卡再给变体扩面。
+
+
+<!-- gpt-fourtweaks-20261031-d-standard-fixed -->
+## GPT 执行补充 2026-10-31 11:56 北京：D 的用户确认与四项接续
+
+用户已明确选择：**标准数据保持 75%；press 示范采样减半，剩余份额给原有 CF 数据**。这覆盖 Claude 10:40 D 配方中“还给标准数据”的文字；FM43 与 press43 原来就都是 75%，不增加标准占比。D 名字、seed43、5000步、初始化、push份额保持既定。完整733049索引路由：标准549787→549787，原CF163972→164772，push17690→17690，press1600→800；所有800个press帧保留，减少重复曝光，不截断轨迹。
+
+原生 loader 的320000个返回样本标签审计（未解码图片；真实GPU冒烟另记录）如下：
+
+| 数据源 | FM43 | press43 | D standard_fixed |
+|---|---:|---:|---:|
+| 标准 | 74.9228125% | 74.9228125% | 74.9228125% |
+| 原CF | 22.66125% | 22.448125% | 22.55125% |
+| push | 2.4159375% | 2.4259375% | 2.4259375% |
+| press | 0% | 0.203125% | 0.10000% |
+
+证据：validation/four_tweaks_20261031/SOURCE_ROUTING_AUDIT.json、SOURCE_ROUTING_STANDARD_FIXED.json。整路由press严格减半；有限采样650→320的随机偏差不冒充比例没减半。C/D代码已通过13项CPU合同，尚未GPU冒烟或正式训练；READY.json与training/four_tweaks_20261031/RELEASE.json冻结清单。C保留原E4的B0偏好reference，另外增加FM42冻结教师，保持项只对原任务指令、执行14维计算，同x_t/t/noise。不是把B0 reference偷偷换成FM。50步冒烟及100倍数量级条件照旧。
+
+A插值CPU生成已运行，I1的α0/1写盘回读逐叶SHA一致，首个α0.3已落盘。α0真实服务已经返回有限50×14动作；与原FM的同请求同噪声零差异及全部6服务验收尚在进行，不提前写PASS。eval/four_tweaks_20261031/admit_interp.py只在全部生成与服务验收PASS后追加新批次。除6插值+4端点，增加E4w0.02同批基准E0+whole，用来真实检验相对低权重的取舍边界，不能直接混用旧H20 84/102、110/160。第一阶段共22个job。A/B的选定方法和各自基线均补rep1/screen2，避免用不同噪声或场景的基线替代。
+
+A100新E0固定160场专家缓存已由controller_r4/runner_r3/launch_r3接入，禁止缺缓存后自行重规划。旧129共享场保留，31场补测后组成新只读视图；旧结果不覆盖。CPU报告器report_pipeline.py已经实际生成首份FM43固定缓存报告。所有新对照必须同机同批同rep；新完整A100分母106/97/180/118/658与旧H20跳4场后的分母不同，报告显式标注。
+
+变体整任务扩面在A100 GPU7实际开跑：6个单臂任务×10场×原手/换手；排除必须多手的handover和ranking，按任务定义预先排除。第一尝试沿用H20 Vulkan路径导致渲染技术失败，全部原件留在validation/variant_expand_20261031；新r2使用A100原生环境，在validation/variant_expand_20261031_r2运行。当前已观察到hammer/clock/bell六个原手/换手专家结果，无技术异常；这仍是部分专家可行性参考，不是完整模型结果或物理上限。报告任务完成、指定手关键动作、两者联合三列。
+
+B的H20有限扫描部署和A→C→D自动接续正在完成；本段不把代码已写当作远端进程已启动。C只有A第一阶段结果到齐并释放全部8卡后才跑；GPU7变体扩面优先，不中断正在跑的评测。所有科学失败、技术失败和重试原件继续保留。
+
+
+<!-- gpt-variant-20261031-goal-r3 -->
+### 2026-10-31 11:59 北京：变体专家冒烟发现并修正成功判据的原手绑定
+
+原生 click_bell / click_alarmclock 的 load_actors 把 check_arm_function 绑定为“物体原来同侧的手闭合”。r2 专家 bell 换手已发生按钮接触，但原生 goal 为 false；这不能据此判换手物理不可行。r2未运行任何模型策略，全部专家原件保留，GOAL_PREDICATE_CORRECTION_STOP.json记录按身份停止的3个自有PID。
+
+新 r3 仅在独立变体 worker 内换用手无关的点击任务目标：按钮 XY/Z 几何阈值不变，接触按钮的那只夹爪必须闭合；不把 requested_arm 送入这个目标判定。指定手执行仍独立为第二列，二者联合为第三列。原生 habitual-hand goal 额外记录为 native_original_goal_success，四个搬运/敲击任务目标不变。这样不能靠闭合另一只无关手，替张开的接触手骗过目标。goal_r3.py的7项CPU合同通过，真实GPU六任务冒烟正在进行，尚不声称新整表完成。
+
+另两个专家换手在 choose_grasp_pose 返回 (None,None) 时触发原生Action断言。新worker只把这个明确的“无可行抓取候选”记为 plan_failed；其他异常仍为technical_error。保留原断言记录，不把规划失败当物理不可能。
+
+当前入口 eval/variant_expand_20261031/ACTIVE.json → validation/variant_expand_20261031_r3；manifest_r3.json SHA 71edb16023289ef2e31e9062ea668b13be302e0cf7f24ae100739fcb28678b6e。新batch a100_variant_20261031_v3，固定场景/模型/预算不因结果改变。supervisor2269158已启动，GPU7仍专用于变体主线。r1 renderer失败、r2判据问题及其部分结果均保留，不混入r3比较。
+
+
+## GPT 执行回执 2026-10-31 12:02 北京时间：B CFG 扫描真实启动
+
+<!-- gpt-cfgscan-20261031-real-deployed -->
+
+- H20-4 同机新批 `h20_cfgscan_20261031_v1`，FM s42/s43 各 γ=1/1.25/1.5/2 的固定160 E0 rep0 + 标准160整任务，共16项。1.5同批复评用于公平选择。drop42同样8项，等待旧drop1.5 E0/整任务完整才派发。新调度仅使用空卡并同时持两个既有GPU锁，不中断原评测。
+- 初始新launcher漏掉H20专用Vulkan ICD，首场render失败；已通过新 `launch_h204_r2.py` 修复，原五次技术失败全部留存并入总账353–357。只接管CPU keeper/controller，未向GPU进程发信号。04:01Z读回新的FM42 E0在GPU0真实执行，两sim到164/400，缓存proof两份、execution_error=0；这不是已完成场景/科研结果。
+- eval keeper/controller=1382728/1382729；CPU选择keeper/reporter=1384354/1384377（H20 namespace PID）。选择规则冻结于 `eval/cfg_scan_20261031/SELECTION_RULES.json`，7个CPU测试通过。约束为同seed整任务Δ≥−5pp，然后最大化共享面板arm成功数+grasp→push成功数，平局较弱γ；所有候选及CI保留。自动给winner与baseline追加E0 rep1和screen2，共4项/seed；FM两个seed都正才按点判据确认，CI照报。drop仅单seed探索。
+- H20独立结果总账不覆盖A100。A100有限返回guard=2274719，每次只复用已认证通道，SHA校验后归档到 `validation/cfg_scan_20261031/h20_reports/` 并追加主总账。断线不阻H20评测/选择。所有守护有限72h、CPU进程至多3次恢复。
+- 验收证据 `eval/cfg_scan_20261031/DEPLOYMENT_ACCEPTANCE_0401.json`；原31项/A插值/C-D注册由既有统一controller和registry锁继续管理，本次未修改A100 registry。
+
+
+### Four-tweaks automatic continuation 2026-10-31T04:04:17.209355+00:00
+
+<!-- four-tweaks-followup-deployed_r2 -->
+
+有限自动接续已实际部署：watchdog PID2281465、coordinator2281466，当前WAIT_A_ADMISSION；原report2257690、admission2257693、controller2251014、800汇总2275660原PID接管，320汇总2276999。CPU11合同PASS。A两组按登记选alpha，phase2先disabled；所有22项A终态、变体ACTIVE终态后drain，自然等空闲并持a1003+8GPU锁，每个阶段再次核查无GPU进程，C50→5000→D50→5000；失败保留且不调参，C失败继续D；两臂训练终态后释放phase2并追加同批评测/320汇总，最后释放main_rest。仅死亡重启最多3次，20min陈旧心跳只告警，14天上限。当前没有新增GPU训练、没有改变在跑评测。详见validation/four_tweaks_20261031/followup/{DEPLOYMENT_R2,RELEASE_R2,state,watchdog}.json。
+
+
+### Four-tweaks automatic continuation 2026-10-31T04:05:28.014419+00:00
+
+<!-- four-tweaks-followup-deployed_r3 -->
+
+有限接续升级r3（原r1/r2保留）：alpha选择仅用同批paired reports的共同可评arm/push/press计数和整任务配对delta，跨alpha arm/press分母不一致或缺pair记技术不完整，不作科学负。13项CPU合同PASS。每一训练stage继续独立核查8卡无compute，失败不能导致下一臂与遗留GPU进程重叠。watchdog PID2283065、coordinator PID2283066 当前WAIT_A_ADMISSION；所有eval/report/admission/aggregate/rest800原PID均保留。回执validation/four_tweaks_20261031/followup/DEPLOYMENT_R3.json；最终入口followup_watchdog_r3.py。
+
+
+<!-- gpt-four-tweaks-20261031-running-handoff -->
+### 2026-10-31 12:06 北京：四项微调已部署的接续状态
+
+用户D配方保持standard_fixed：标准75%，press曝光减半，余量原CF；不再等待选择。C/D训练实现13项CPU合同PASS，自动接续r3另外13项CPU合同PASS。正式GPU训练尚未开始：当前WAIT_A_ADMISSION；等待插值CPU全部6服务验收并入队，其后第一阶段22项终态、变体有限队列终态、旧评测自然结束、9把训练/公共锁和8卡再次确认空闲，才会C50→C5000→D50→D5000。两训练只各一次，不自动改超参。C/D失败保留后继续；科学无eligible alpha不阻已批准训练。C保留项超过规定尺度则停该臂，不自行改λ。
+
+有限watchdog 2283065、coordinator 2283066已实际运行。最终入口eval/four_tweaks_20261031/followup_watchdog_r3.py；DEPLOYMENT_R3与RELEASE_R3可复核。原report、admission、controller、320汇总及800汇总都纳入死亡进程有限恢复；20分钟心跳过期只报警，不误杀计算。A选择使用同机同批paired共同可评条目；选中alpha和FM的第二阶段暂存，C/D训练终态后释放。独立新revision和源SHA保留全部历史。
+
+B：H20扫描已进入真实rollout，16项FM+8项有前置条件的drop扫描登记。选择器、phase2和带SHA回传A100守候都在运行；断开回传不影响H20继续评测。还没有新的完整CFG效果表。旧Vulkan失败原件保留，不混作科研负结果。
+
+变体r3：12/12技术冒烟通过，6专家执行成功、6规划失败、0技术错误，已自动接完整120场专家可行性参考，然后ctrl/FM/桥/E4.02/FM43/ctrl43。没有模型成绩被拿来选择场景。H列点击任务指“指定手的按钮接触事件”，闭合要求在G；联合列另要求指定手归属，原habitual手的native goal额外留作诊断。完整专家按任务原手/换手报告尚待完成，不用这12场推总体上限。
+
+FM42末尾480场已注册为8个任务×60场，仍deferred，不抢主线；原整480未开跑条目保留并禁用。C/D与后续评测汇总结束后自动解除defer。汇总器最后合并原160+screen2160+480=800，每任务100场，作为基线描述，不能伪称方法效应。
+
+资源实查时间 2026-10-31T04:03:59.714380+00:00（北京时间12:04），不是未来承诺：
+
+| 机器 | GPU | 状态 | 已用显存 | 利用率快照 |
+|---|---:|---|---:|---:|
+| A100-3 | 0 | FM42 标准 original160 | 19.2 GiB | 100% |
+| A100-3 | 1 | press43 新场景 screen2 | 14.9 GiB | 76% |
+| A100-3 | 2 | drop 普通采样 标准任务 | 19.0 GiB | 100% |
+| A100-3 | 3 | FM42 E0 rep0（旧源部分，后续31场固定源补测） | 13.3 GiB | 3% |
+| A100-3 | 4 | drop CFG1.5 标准任务 | 21.4 GiB | 80% |
+| A100-3 | 5 | 条件桥v2 标准任务 | 18.9 GiB | 100% |
+| A100-3 | 6 | FM42 新场景 screen2 | 18.9 GiB | 73% |
+| A100-3 | 7 | 变体整任务r3：完整专家120场 | 13.1 GiB | 0% |
+| H20-4 | 0 | 已有GPU进程；旧评测及新CFG扫描继续 | 14.6 GiB | 100% |
+| H20-4 | 1 | 已有GPU进程；旧评测及新CFG扫描继续 | 18.5 GiB | 100% |
+| H20-4 | 2 | 已有GPU进程；旧评测及新CFG扫描继续 | 18.5 GiB | 100% |
+| H20-4 | 3 | 已有GPU进程；旧评测及新CFG扫描继续 | 14.8 GiB | 100% |
+| H20-4 | 4 | 已有GPU进程；旧评测及新CFG扫描继续 | 18.5 GiB | 100% |
+| H20-4 | 5 | 已有GPU进程；旧评测及新CFG扫描继续 | 18.5 GiB | 60% |
+| H20-4 | 6 | 已有GPU进程；旧评测及新CFG扫描继续 | 14.6 GiB | 100% |
+| H20-4 | 7 | 已有GPU进程；旧评测及新CFG扫描继续 | 18.5 GiB | 100% |
+
+A100-3实测每卡80GiB，H20-4每卡约140GiB。低瞬时利用率可能在建场景；这些卡都有已知运行链路，不据此抢卡。A100-1/2、H20-1/2/3本轮未调用，不把未检查当空闲。证据validation/four_tweaks_20261031/RESOURCE_SNAPSHOT_1204.json含H20现有认证通道原始回读；未发起新登录。
+
+
+<!-- gpt-eta-20261031-including-backlog -->
+### 2026-10-31 12:18 北京：用户询问全部数据（含旧实验）何时出齐
+
+已完成的PCC、E2/E3、条件桥v1等历史结果现在已可查看，不计入未来排队。按当前实际7个A100评测槽、GPU7六模型变体、后接8卡C/D训练、H20既有占用推算：旧A100登记批含14项固定专家补测约11月1日晚—2日白天；A插值22项首轮约11月2日晚—4日凌晨；B CFG首轮11月1日白天—2日凌晨，含最多12项后续确认约11月2日白天/晚间。全部含C/D后续评测和最后480场，日期级范围11月4—6日晚，中性约11月5日。
+
+本轮只读估时，没有改变优先级或为估时新增GPU工作。主要等待来自完整配对评测的数量，训练C/D本身只占其中一段。现有GPU持续使用不代表每项结果已经完成。此前针对更小队列的结束时间不再用于今天增加四项后的总量。条件：不新增任务、不发生明显新技术中断；不是统计CI或完成承诺。新变体policy尚未跑，采用A100相同六任务标准评测外推，六模型单卡合计40/55/72小时情景，是主要不确定项之一。完整推算证据：validation/status_20261031/eta_1215/，USER_ETA_SNAPSHOT.json、VARIANT_ETA.json、H20_ETA_FINAL.json；A100细化测算随后同目录保留。
+
+时间更正：上一节标题手写的12:18应为12:15；实际取证时间见USER_ETA_SNAPSHOT.json的2026-10-31T04:15:25Z。估时范围不变。
+
+
+## Claude 补充 2026-10-31 11:00（C、D 两个训练臂暂缓）
+
+<!-- claude-hold-20261031-cd -->
+
+用户要求先系统查文献，确认我们的结构和损失改动是否有意义，再决定方法方向。
+- 10-31 四项微调里的 **C（E4 加保持项）和 D（press 比例减半）暂缓开训**，等 Claude 的文献结论出来再决定。脚本和数据比例表可以先准备好。
+- A（模型插值）和 B（CFG 扫描）只评测、成本低，照常进行。
+- 其余已登记的评测照常。
+
+
+<!-- gpt-libero-h20-request-20261031 -->
+### 2026-10-31 14:08 北京：新增条件请求，空闲H20上跑官方π0.5 LIBERO训练与评测
+
+现有认证通道实查H20-3/4均0张空卡；H20-3八卡已有约70GiB计算进程，H20-4八卡均有评测进程。H20-1/2遵守先前“不是我们的，不用”。本次未开训练/评测，没有改变RoboTwin队列，没有启动等待后自动抢卡的程序。独立任务入口：/data/yandong.wang/workspace/fore/v2/runs/20261031_pi05_libero_h20，STATUS.json含实查证据与官方pi05_libero参考配方（B0 base初始化，global batch256、30K、seed42，四套标准suite共2000场）。这些是待执行设置，数据/资产/归一化/显存冒烟尚需准备，不能写成已就绪。
+
+LIBERO初始化文字澄清：上一段“B0 base”指公开的π0.5通用base（gs://openpi-assets/checkpoints/pi05_base），不是本项目RoboTwin B0/30000；STATUS.json的明确init路径为准。
+
+
+## Claude 补充 2026-10-31 15:30（暂缓 C/D 也适用于自动接续 watchdog）
+
+<!-- claude-hold-20261031-cd-watchdog -->
+
+11:00 的暂缓（claude-hold-20261031-cd）同样适用于 12:06 部署的 four_tweaks followup watchdog r3：
+- A 插值通过准入以后，**不要自动开始 C/D 的 8 卡训练**。现在是 WAIT_A_ADMISSION，还没有训练进程，这一点已核实。
+- 请在 watchdog 里把 C/D 训练阶段改成需要人工放行，或者在 A 准入后停住、等待 Claude/用户确认。
+- 原因：用户要先看文献结论再定方法。这个 8 卡训练槽可能要改给新的方法臂。
+- A 插值、B CFG 扫描、变体整任务和其余已登记评测照常进行。
+
+
+## Claude 决策 2026-10-31 16:30（论文闭环：CRAFT 式步骤技能瓶颈臂）
+
+<!-- claude-decision-20261031-craft -->
+
+用户已批准：按论文闭环推进 CRAFT 式方法；可以改 openpi 的注意力掩码；新臂占用原 C/D 的 8 卡训练槽。
+- **C、D 取消，不训练**，脚本保留。watchdog 里 C/D 的训练阶段标记为 CANCELLED_BY_USER_20261031。
+- 完整 spec：`docs/SPEC_CRAFT_STEP_SKILL_20261031.md`。内容包括架构代码、数据字段、两段式配方、serve 包装、8 条 CPU 合同、dev/test 划分、淘汰线和最终闭环标准。
+- 现在可以开始：实现、CPU 合同、单卡冒烟。
+- **8 卡训练要等 Claude 追加 `claude-craft-release-20261031` 放行标记**。原因：周一规则还待用户确认，Claude 也要先看合同结果。
+- 放行后，A100 停止接纳新的评测项。正在跑的评测项自然结束；被推后的评测项保留登记。
+- 注意：CRAFT 原文只验证了"换对象"，"换动作"是我们的扩展，入账时必须写明。
+
+
+## Claude 更正 2026-10-31 23:20（淘汰线改为两个噪声重复）
+
+<!-- claude-craft-gate-correction-20261031 -->
+
+A100 同批 E0 显示，同一模型两次噪声重复之间差别很大：
+- press43 的剩余动作，rep0 是 40/118，rep1 是 30/118；
+- fm43 是 32 和 29。
+
+所以单次重复、dev 半数场景上"+6 行"的门槛落在噪声范围里。SPEC_CRAFT §7 的 G1 改成：
+- dev 上 CRAFT 和 FM 都跑 rep0、rep1（同批、同场景、同噪声种子方案）；
+- 两次重复的差值之和 ≥ +12 行，并且两次各自都 > 0；
+- 三个难的动作对至少两对上升，按两次重复合计判断。
+
+G2–G4 同样按两次重复的合计判断。原 §7 文本保留不改，以本更正为准。
+
+
+<!-- gpt-results-craft-receipt-20261031-2315 -->
+### 2026-10-31 23:15 北京：最新结果与CRAFT规范接收
+
+已直读H20结果并重算六面板，不把回传缺失当未完成。完整数字、所有相反方向与技术错误见 docs/RESULTS_SNAPSHOT_20261031_2315.md；原件快照 validation/status_20261031/results_2309。A100桥v2原160为100对FM113；drop普通98、CFG1.5为96对113；press43两块320为199对221。变体r3 ctrl换手G/H/joint=50/0/0（各60），FM=20/25/14；原手联合ctrl51、FM41，未遗漏退化。专家换手7个clock技术错误单列，20个专家成功不是物理上限。新H20 CFG扫描s42抓推63/70/79/89（/180），其余动作33/32/31/30（/118），整任务尚未全齐，未晋级。
+
+C/D取消已落到自动程序读取的四个smoke/train TERMINAL：运行态SKIPPED，decision_status=CANCELLED_BY_USER_20261031。actual coordinator分支验证不会reserve或stage；无训练SPAWN。验证产生的一份空EVALS_TERMINAL测试标记已归档为DRY_RUN_ONLY，不作为运行完成标记，修正回执保留。现有A/B/变体和其他评测继续。CRAFT规范SHA与保护源码SHA已记录 training/craft_20261031/SPEC_RECEIPT_20261031T1514Z.json；当前实现/CPU合同/冒烟尚未完成，8卡放行标记不存在，未宣称已经开训。S1+S2约9h以外另计FM-only对照约3.5h。release→close奇偶划分后实际test分母需重算；既有test曾用于历史探索，后续报告注明。
+
+
+### 2026-11-01 Claude：23:15 结果审阅 + 三个补充请求
+<!-- claude-review-20261101-variant-cfg -->
+
+**1. 变体 r3：专家不能当天花板（Claude 已用逐集 result.json 核实）**
+- swap 条件下，专家 joint 成功的 20 个场景是：click_bell 10、move_pillbottle_pad 7、move_stapler_pad 3。
+- FM 在这 20 个场景上 joint 7/20。专家失败的 40 个场景里，FM 也做成了 7 个（click_alarmclock 3、beat_block_hammer 3、move_pillbottle_pad 1）。
+- 结论：专家在 swap 上的失败主要是脚本规划器的问题，不是任务本身做不到。所以论文里不能写"FM 达到专家上限的 X%"，直接报 FM 14/60 对 ctrl 0/60。
+- standard 条件下，在专家成功的 55 个场景里：ctrl 48、FM 38。FM 在原命令执行上掉了 10 个，这条要单独入账，并和整任务 original160 的结论对照。
+
+**2. CFG 扫描的解读**
+- push 随 CFG 强度单调上升（63→89），剩余动作单调略降（33→30）。
+- 也就是说，CFG 只放大已经学会的动作，生成不了没学过的动作。这正是上 CRAFT 的理由。
+
+**3. 请 GPT 补三件事（都是评测，不是新臂）**
+- (a) CFG plain/1.25/1.5/2.0：剩余动作按四个动作对分开，每对给"跟随 / 原动作 / 两者都没做"三类计数。另外给出 grasp→push 在 2.0 下"既不跟随也不原动作"的行数变化，确认上涨不是靠乱动换来的。
+- (b) CFG 2.0 在同机同批上跑 original160 整任务，并跑 s43 的 E0。整任务下降 >10pp 就判定"不可用"，只入账，不再扩展。
+- (c) 变体 r3 剩下的模型（bridge、E4.02、FM43、ctrl43）跑完后，报表加一列"专家成功场景上的 joint"，和总数并列。
+
+**CRAFT**：照 spec 继续实现，跑 CPU 合同和单卡冒烟。8 卡放行标记 `claude-craft-release-20261031` 还没加，在等用户确认周末规则。
+
+
+### 2026-11-01 Claude：CRAFT 放行（用户批准开训）
+<!-- claude-craft-release-20261031 -->
+
+用户 11-01 的原话："1. 不算  2. 开始训练"。
+- "周一 00:00Z 后 A100 不开新臂"这条**本周不适用**。
+- CRAFT 臂（S1 → S2 → 瓶颈对照）**批准在 A100-3 训练**。
+
+**放行后的执行顺序（自动推进，不用再等 Claude 回复）**
+1. 马上实现 spec §2–§5，并跑 §6 的 8 项 CPU 合同，结果写 `training/craft_20261031/CPU_ACCEPTANCE.json`。
+   - 8 项全部 PASS → 直接进入第 2 步。Claude 事后审阅。
+   - 任何一项 FAIL → 停下，在本文件报告，不准绕过。
+2. 单卡冒烟：batch 8，20 步，loss 有限。
+3. 8 卡 50 步试跑，记录 s/it 和显存。OOM 就把 K 改成 8，batch 64 不能动。
+4. 依次跑：S1 `craft_20261031_s1_fmonly_s42` → S2 `craft_20261031_full_s42`（第 4000 和 9000 步存 checkpoint）→ 对照 `craft_20261031_fmonly_s42`。
+5. S2 的 4000 步 checkpoint 一出来，就在 H20 上开始 dev 评测，不用等 9000 步。
+   - FM42 要在同一台机器、同一批次补跑，配对场景，避免冷启动差异。
+
+**A100-3 的 GPU 安排**（11-01 16:36Z 查过：8 张卡都在跑评测，每张 11–19 GB，最长的已运行约 6 小时）
+- 从现在起，A100-3 不再接纳新的评测项。
+- 正在跑的评测等它自然结束，不杀，只按 PID 管理。
+- 还没开始的 A100 评测项转到 H20，或者排到 CRAFT 之后。登记保留，不删除。
+- 单卡冒烟必须等到有一张卡上**没有任何 compute PID** 才能跑。不要和仿真/服务共卡：full FT 单卡要约 50 GB，会把仿真挤到 OOM。
+- 8 卡训练要等 8 张卡全部空出来。FSDP 不能和评测服务共处。
+- 实现加合同预计需要几个小时，正好和评测收尾的时间重叠。如果冒烟通过时评测还没结束，就等。
+
+**时间线**：照 spec §8。如果 11.4 前出不了 S2 的 4000 步 dev 结果，在本文件说明原因。
+
+### 2026-11-01 09:35 北京 Claude：CRAFT 还没动工；A100 池在放行后仍接纳新评测
+<!-- claude-craft-nudge-20261101-0935 -->
+
+- 更正：上一条放行记录里写的"11-01 16:36Z"应为 **10-31 16:36Z**。
+- 现状（01:31Z 查过）：
+  - `training/loss_variants/craft_*` 不存在；`training/craft_20261031/` 里只有 SPEC_RECEIPT。实现、合同、冒烟都是 0。
+  - A100-3 上 8 张卡在跑：FM43+CFG1.5 的 screen2/original 整任务、variant r3 的 E4.02、step_eval_fixed_panel。这些都是 10-31 20:40–22:50Z 启动的，晚于放行标记（约 16:40Z）。说明 g4_a100_pool_v3 还在自动接纳新项。
+- 要求 GPT：
+  1. **马上冻结 g4_a100_pool_v3 的新项接纳**：只改配置或 state，不杀正在跑的 PID。在本文件写明哪些项被推迟、推迟到哪里。
+  2. **马上开始 CRAFT 实现和 CPU 合同**（CPU 上做，不需要 GPU）。按放行记录的顺序自动推进。
+  3. 当前评测自然结束、8 张卡上没有任何 compute PID 后，先单卡冒烟，再 8 卡训练。
+  4. 每完成一步，在本文件追加一行状态。
+
+
+<!-- gpt-craft-drain-20261101-0935 -->
+### 2026-11-01 09:35 北京：CRAFT 开始执行，关闭新评测派发
+
+已把实际派发器 a100_eval_20261030/controller_r4 的 training_drain.enabled 设为 true，保留全部在跑PID。旧 g4_a100_pool_v3 已是 DEADLINE_NO_NEW_ARMS、pending=0，不是最近新项的来源。未开始的 38 项全部保留登记，暂排 CRAFT 后；逐项清单见 training/craft_20261031/DRAIN_RECEIPT_20261101.json。现有 variant r3 整条 campaign 已在跑，继续自然收尾。CRAFT放行标记已核实，采用最新rep0/rep1合计≥12行且两次各正的dev门槛；实现和CPU合同现在进行，不再等待确认。
+
+
+### 2026-11-01 09:48 北京：CRAFT 实现及首轮 CPU 检查
+
+新模型、数据封装、训练与服务入口已创建；首轮真实小 Gemma CPU 检查 2/3/4/8 通过，合同1前缀逐位一致失败（max_abs_diff=0.5），原件 CPU_MODEL_attempt1.json 保留。正在定位，不绕过门槛，不开训。2000条真实数据检查、真实 FM CPU 服务回归并行运行。B0 embedding 均值已在 CPU 算出并留 QUERY_INIT.json。用户本轮明确要求完成后及时 commit/push，纳入执行。
+
+
+### 2026-11-01 09:57 北京：CRAFT CPU 合同全部通过，自动等待空卡
+
+8/8 PASS，另通过实际3B构造/B0装载（3,353,572,115参数；两组query均32×2048）。2000条真实数据：724有效锚点，36.2%；724/724正例不同episode；原锚点逐位一致；参考padding全0；release→close训练使用0次。1627段CF seed来源核实，1537段能解析标签，90段解析失败只排除参考池，不改变FM数据。真实FM CPU服务改动前后max_abs_diff=0。首轮合同1失败原件保留，改为前缀缓存再编码query后全部通过；门槛未放宽。受保护的7个源码SHA未变。
+
+启动有限看门狗队列：空卡后20步单卡→8卡空闲后50步→S1→S2→瓶颈FM对照。每阶段有持久退出记录，按GPU共同锁和compute PID判空；当前8卡仍为原评测，不抢占。S2中间checkpoint会生成H20 dev请求，当前尚无CRAFT训练/行为结果。

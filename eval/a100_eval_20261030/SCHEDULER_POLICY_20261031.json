@@ -1,0 +1,12 @@
+{
+  "defer_main_rest": true,
+  "reason": "CRAFT release and user nudge: no new A100 evaluations; preserve running jobs",
+  "reserved_gpu7": "variant expansion and root-managed acceptance; scheduler allocates GPUs0-6 only",
+  "training_drain": {
+    "enabled": true,
+    "training_started": false,
+    "owner": "craft_20261031",
+    "updated_utc": "2026-11-01T01:35:23.336943+00:00",
+    "scope": "CRAFT first; all pending evaluation entries remain registered for after CRAFT"
+  }
+}

@@ -1,4 +1,5 @@
 import dataclasses
+import functools
 import logging
 
 import einops
@@ -16,6 +17,22 @@ import openpi.models.siglip as _siglip
 from openpi.shared import array_typing as at
 
 logger = logging.getLogger("openpi")
+
+# ck_labels[..., 5]: counterfactual caption kind (0: none); sibling is the expert-followed same-start
+# segment whose action chunk is ck_other_actions. Close sibling chunks are excluded from PCC.
+CF_KIND_CODES = {
+    "arm": 1, "object": 2, "motion": 3, "other_step": 4, "sibling": 5,
+    "cf_negative": 6, "sibling_close": 7, "other": 8, "late": 9,
+}
+
+
+def _mean_flow_error(prediction, target, dims=None):
+    """Per-sample error; a requested prefix excludes padded action coordinates."""
+    if dims is not None:
+        if not 1 <= dims <= target.shape[-1]:
+            raise ValueError("dims must select a nonempty prefix of the action dimensions")
+        prediction, target = prediction[..., :dims], target[..., :dims]
+    return jnp.mean(jnp.square(prediction - target), axis=(-1, -2))
 
 
 def make_attn_mask(input_mask, mask_ar):
@@ -134,6 +151,9 @@ class Pi0(_model.BaseModel):
             self.fs_out = nnx.Linear(config.fs_head_hidden or action_expert_config.width, config.fs_dim, rngs=rngs)
         # Step check tokens: read-only queries after the clean action chunk -> [instruction score, progress, done].
         self.ck_queries = config.ck_queries
+        self.ck_pc_w = 0.0
+        self.ck_pc_action_dims = config.ck_pc_action_dims
+        self.ck_pc_sg_true = config.ck_pc_sg_true
         if self.ck_queries:
             if not config.pi05:
                 raise ValueError("Step check tokens are implemented for pi05 only.")
@@ -142,6 +162,9 @@ class Pi0(_model.BaseModel):
             self.ck_done_w = config.ck_done_w
             self.ck_negatives = tuple(config.ck_negatives)
             self.ck_counterfactual_prompt = config.ck_counterfactual_prompt
+            self.ck_pc_w = config.ck_pc_w
+            self.ck_pc_ratio = config.ck_pc_ratio
+            self.ck_pc_codes = tuple(CF_KIND_CODES[k] for k in config.ck_pc_kinds)
             # chunk perturbations share the foresight settings (Pi0._fs_negatives)
             self.fs_neg_min_change = config.fs_neg_min_change
             self.fs_gripper_dims = tuple(config.fs_gripper_dims)
@@ -303,6 +326,12 @@ class Pi0(_model.BaseModel):
                 rng, observation, actions, prefix_kv, prefix_tokens, prefix_mask, prefix_ar_mask
             )
             aux, metrics = aux + ck_aux, metrics | ck_metrics
+            if self.ck_pc_w and observation.ck_cf_tokenized_prompt is not None:
+                pc, pc_metrics = self._pc_loss(
+                    observation, prefix_tokens, prefix_mask, prefix_ar_mask, suffix_tokens,
+                    suffix_mask, suffix_ar_mask, adarms_cond, u_t, fm_loss, v_t=v_t,
+                )
+                aux, metrics = aux + self.ck_pc_w * pc, metrics | pc_metrics
         return fm_loss + aux[:, None], metrics
 
     def _fs_loss(self, rng, observation, actions, prefix_kv, prefix_mask):
@@ -354,7 +383,7 @@ class Pi0(_model.BaseModel):
         image embeddings). Progress (sigmoid regression) and step-ends-within-chunk (logistic) only for samples whose
         prompt is a step caption.
         """
-        step, progress, done, cf_valid, other_valid = jnp.moveaxis(observation.ck_labels.astype(jnp.float32), -1, 0)
+        step, progress, done, cf_valid, other_valid = jnp.moveaxis(observation.ck_labels[..., :5].astype(jnp.float32), -1, 0)
         candidates, valid = [actions[None]], [jnp.ones((1, actions.shape[0]), dtype=bool)]
         if self.ck_negatives:
             negatives, negative_valid = self._fs_negatives(jax.random.fold_in(rng, 11), actions, self.ck_negatives)
@@ -408,6 +437,57 @@ class Pi0(_model.BaseModel):
         if scores.shape[0] > num_candidates:
             metrics["ck_cf_acc"] = rate(scores[0] > scores[-1], cf_valid > 0)
         return aux, metrics
+
+    def _pc_loss(self, observation, prefix_tokens, prefix_mask, prefix_ar_mask, suffix_tokens,
+                 suffix_mask, suffix_ar_mask, adarms_cond, u_t, fm_loss, *, v_t=None):
+        """Per-sample PCC hinge, reusing the main forward's noisy suffix, time and flow target."""
+        language = observation.tokenized_prompt.shape[1]
+        cf_tokens = jnp.concatenate(
+            [prefix_tokens[:, :-language], self.PaliGemma.llm(observation.ck_cf_tokenized_prompt, method="embed")],
+            axis=1,
+        )
+        cf_mask = jnp.concatenate([prefix_mask[:, :-language], observation.ck_cf_tokenized_prompt_mask], axis=1)
+        input_mask = jnp.concatenate([cf_mask, suffix_mask], axis=1)
+        ar_mask = jnp.concatenate([prefix_ar_mask, suffix_ar_mask], axis=0)
+        (_, cf_suffix_out), _ = self.PaliGemma.llm(
+            [cf_tokens, suffix_tokens], mask=make_attn_mask(input_mask, ar_mask),
+            positions=jnp.cumsum(input_mask, axis=1) - 1, adarms_cond=[None, adarms_cond],
+        )
+        v_cf = self.action_out_proj(cf_suffix_out[:, -self.action_horizon :])
+        # Default 0 retains the original nested reduction and shared FM graph exactly.
+        # A real-coordinate prefix must instead recompute its true error from the main velocity.
+        e_true = None if self.ck_pc_action_dims else jnp.mean(fm_loss, axis=-1)
+        return self._pc_from_velocities(observation.ck_labels, v_t, v_cf, u_t, e_true=e_true)
+
+    def _pc_from_velocities(self, labels, v_t, v_cf, u_t, *, e_true=None):
+        """Production PCC reduction, shared with the real-coordinate invariance test."""
+        dims = self.ck_pc_action_dims or None
+        e_cf = _mean_flow_error(v_cf, u_t, dims)
+        if e_true is None:
+            e_true = _mean_flow_error(v_t, u_t, dims)
+        labels = labels.astype(jnp.float32)
+        kind = labels[:, 5].astype(jnp.int32)
+        valid = labels[:, 3] > 0
+        valid = valid & functools.reduce(jnp.logical_or, [kind == c for c in self.ck_pc_codes], jnp.zeros_like(valid))
+        hinge = jax.nn.relu(
+            (1.0 + self.ck_pc_ratio) * (jax.lax.stop_gradient(e_true) if self.ck_pc_sg_true else e_true) - e_cf
+        )
+        pc = jnp.where(valid, hinge, 0.0)
+        log_ratio = jnp.log(jnp.maximum(e_cf, 1e-12)) - jnp.log(jnp.maximum(e_true, 1e-12))
+        count = jnp.maximum(jnp.sum(valid), 1)
+        metrics = {
+            "pc_loss": jnp.sum(pc) / count,
+            "pc_frac": jnp.mean(valid),
+            "pc_active": jnp.sum(valid & (hinge > 0)) / count,
+            "pc_logratio": jnp.sum(jnp.where(valid, log_ratio, 0.0)) / count,
+            # Diagnostics expose P2's same-prompt consistency without a second implementation of the loss.
+            "pc_e_true": jnp.sum(jnp.where(valid, e_true, 0.0)) / count,
+            "pc_e_cf": jnp.sum(jnp.where(valid, e_cf, 0.0)) / count,
+        }
+        for name in ("arm", "object", "motion", "sibling"):
+            mask = valid & (kind == CF_KIND_CODES[name])
+            metrics[f"pc_logratio_{name}"] = jnp.sum(jnp.where(mask, log_ratio, 0.0)) / jnp.maximum(jnp.sum(mask), 1)
+        return pc, metrics
 
     def _fs_negatives(
         self, rng: at.KeyArrayLike, actions: _model.Actions, kinds: tuple[str, ...] | None = None
@@ -565,6 +645,22 @@ class Pi0(_model.BaseModel):
         positions = jnp.cumsum(prefix_mask, axis=1) - 1
         _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
         return self._fs_predict(kv_cache, prefix_mask, actions)
+
+    def flow_errors(self, observation, actions, noise, time, dims=None):
+        """Analysis-only mean squared flow errors for caller-supplied noise/time; no image augmentation."""
+        observation = _model.preprocess_observation(None, observation, train=False)
+        t = time[:, None, None]
+        x_t, u_t = t * noise + (1 - t) * actions, noise - actions
+        prefix_tokens, prefix_mask, prefix_ar_mask = self.embed_prefix(observation)
+        suffix_tokens, suffix_mask, suffix_ar_mask, adarms_cond = self.embed_suffix(observation, x_t, time)
+        input_mask = jnp.concatenate([prefix_mask, suffix_mask], axis=1)
+        ar_mask = jnp.concatenate([prefix_ar_mask, suffix_ar_mask], axis=0)
+        (_, suffix_out), _ = self.PaliGemma.llm(
+            [prefix_tokens, suffix_tokens], mask=make_attn_mask(input_mask, ar_mask),
+            positions=jnp.cumsum(input_mask, axis=1) - 1, adarms_cond=[None, adarms_cond],
+        )
+        v_t = self.action_out_proj(suffix_out[:, -self.action_horizon :])
+        return _mean_flow_error(v_t, u_t, dims)
 
     def check_chunks(
         self, observation: _model.Observation, actions: at.Float[at.Array, "b n ah ad"]

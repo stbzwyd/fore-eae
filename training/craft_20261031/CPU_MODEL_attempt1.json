@@ -1,0 +1,40 @@
+{
+  "status": "FAIL",
+  "evidence": {
+    "1_prefix_max_abs_diff": 0.5,
+    "2_state": {
+      "instruction_diff": 0.0,
+      "state_diff": 1.296875
+    },
+    "3_bottleneck_diff": 0.0,
+    "4_gradients": {
+      "craft_skill": {
+        "skill": 0.6679782271385193,
+        "state": 0.0,
+        "action": 0.7952643632888794
+      },
+      "cf": {
+        "skill": 0.6017053723335266,
+        "state": 0.0,
+        "action": 0.0
+      },
+      "fm_loss": {
+        "skill": 0.20403887331485748,
+        "state": 0.23945435881614685,
+        "action": 6.426200866699219
+      }
+    },
+    "8_sample": {
+      "shape": [
+        1,
+        3,
+        4
+      ],
+      "deterministic_diff": 0.0,
+      "check_api_diff": 0.0
+    }
+  },
+  "tests": 5,
+  "failures": 1,
+  "errors": 0
+}

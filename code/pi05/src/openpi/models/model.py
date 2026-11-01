@@ -111,11 +111,12 @@ class Observation(Generic[ArrayT]):
     fs_valid: at.Float[ArrayT, "*b k"] | None = None
 
     # Step check labels (training only): counterfactual-instruction prompt, the action chunk of another step of the
-    # same demo, and [step-caption prompt, progress, step ends within chunk, counterfactual valid, other chunk valid].
+    # same demo, and [step-caption prompt, progress, step ends within chunk, counterfactual valid, other chunk valid,
+    # counterfactual kind code (see pi0.CF_KIND_CODES)].
     ck_cf_tokenized_prompt: at.Int[ArrayT, "*b l"] | None = None
     ck_cf_tokenized_prompt_mask: at.Bool[ArrayT, "*b l"] | None = None
     ck_other_actions: at.Float[ArrayT, "*b ah ad"] | None = None
-    ck_labels: at.Float[ArrayT, "*b 5"] | None = None
+    ck_labels: at.Float[ArrayT, "*b 6"] | None = None
 
     @classmethod
     def from_dict(cls, data: at.PyTree[ArrayT]) -> "Observation[ArrayT]":

@@ -1,0 +1,48 @@
+"""Thin A100 batch adapter over the unchanged mature EAE launcher."""
+import argparse,fcntl,hashlib,json,os,socket,subprocess,sys,time
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];EVAL=ROOT/'eval';sys.path.insert(0,str(EVAL))
+SERVERS={'plain':EVAL/'eae_serve.py','cfg':EVAL/'explore_cfg_metadata_serve_20261027.py','bridgepos':ROOT/'training/exploration_round2_20261029/bridge_position_serve.py'}
+def ticks(pid):
+ try:return int(Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()[19])
+ except OSError:return None
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpus',required=True);p.add_argument('--sims-per-gpu',type=int,default=1);a=p.parse_args();job=json.loads(a.job.read_text());gpus=[int(x) for x in a.gpus.split(',')];locks=[];owned={}
+ if socket.gethostname()!='deepx-a100-40g-3' or not set(gpus)<=set(range(7)):raise ValueError('A100-3 GPUs0–6 only; GPU7 reserved for private scene experts')
+ for gpu in gpus:
+  lock=ROOT/'validation/recovery_20261026'/('gpu'+str(gpu)+'.lock');lock.parent.mkdir(exist_ok=True,parents=True);f=lock.open('a');fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)
+ raw=subprocess.check_output(['nvidia-smi','--query-gpu=index,uuid,memory.total,memory.used','--format=csv,noheader,nounits'],text=True,timeout=20);rows={int(x.split(',')[0]):[v.strip() for v in x.split(',')] for x in raw.splitlines()};selected={rows[i][1] for i in gpus};apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,gpu_uuid','--format=csv,noheader,nounits'],text=True,timeout=20)
+ if any(x.split(',')[-1].strip() in selected for x in apps.splitlines() if x.strip()):raise ValueError('Selected GPU already has compute process; no signal')
+ if any(int(rows[i][2])<70000 or int(rows[i][3])>256 for i in gpus):raise ValueError('Expected real80GB idle cards; no oversubscription')
+ for path in ['_CHECKPOINT_METADATA','params/_METADATA']:
+  if not (Path(job['checkpoint'])/path).is_file():raise ValueError('Missing completed source checkpoint metadata')
+ out=Path(job['out']);out.mkdir(exist_ok=True,parents=True);receipt=out/'BATCH_LAUNCH.json';meta=dict(batch_id=job['batch_id'],machine='a100-3',hostname=socket.gethostname(),job=job,gpus=gpus,sims_per_gpu=a.sims_per_gpu,selected_gpu_rows={i:rows[i] for i in gpus},compute_apps_before=apps,OMP_NUM_THREADS='8',job_sha256=hashlib.sha256(a.job.read_bytes()).hexdigest(),worker_unchanged=True,noise_replicate=job['replicate'],started_epoch=time.time(),pid=os.getpid(),start_ticks=ticks(os.getpid()))
+ with receipt.open('x') as f:json.dump(meta,f,indent=2)
+ import eae_launch
+ clean=eae_launch.clean_environment
+ eae_launch.clean_environment=lambda:dict(clean(),OMP_NUM_THREADS='8')
+ class Proxy:
+  def __getattr__(self,name):return getattr(subprocess,name)
+  def Popen(self,argv,*args,**kw):
+   argv=list(argv)
+   if str(EVAL/'eae_serve.py') in argv:
+    argv[argv.index(str(EVAL/'eae_serve.py'))]=str(SERVERS[job['service']])
+    if job['service']=='cfg':argv+=['--guidance-scale',str(job['guidance_scale'])]
+   if job['kind']=='e0' and job['replicate']==1:argv=[str(EVAL/'step_eval_noise_rep_20261028.py') if str(x)==str(EVAL/'step_eval.py') else x for x in argv]
+   kw['pass_fds']=tuple(f.fileno() for f in locks);child=subprocess.Popen(argv,*args,**kw);owned[child.pid]=ticks(child.pid);return child
+ class OsProxy:
+  def __getattr__(self,name):return getattr(os,name)
+  def killpg(self,pid,sig):
+   # Mature cleanup supplies each directly owned child PID. Signal only that
+   # exact born process, never an unknown process group or a name pattern.
+   if pid not in owned or owned[pid] is None or ticks(pid)!=owned[pid]:return
+   try:os.kill(pid,sig)
+   except ProcessLookupError:pass
+ eae_launch.subprocess=Proxy();eae_launch.os=OsProxy()
+ args=['--name',job['name'],'--checkpoint',job['checkpoint'],'--variant','check','--arm','step' if job['kind']=='e0' else 'fixed','--execute','25','--tasks',','.join(job['tasks']),'--episodes',','.join(map(str,job['episodes'])),'--gpus',a.gpus,'--sims-per-gpu',str(a.sims_per_gpu),'--replicate',str(job['replicate']),'--port-base',str(job['port_base']),'--max-retries',str(job.get('max_retries',3))]
+ if job['kind']=='e0':args+=['--expert-source',str(EVAL/'results/e0_b0_dev8')]
+ sys.argv=[str(EVAL/'eae_launch.py'),*args]
+ try:return eae_launch.main()
+ finally:
+  for f in locks:f.close()
+if __name__=='__main__':main()

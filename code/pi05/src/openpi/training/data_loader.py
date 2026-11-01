@@ -18,6 +18,9 @@ import openpi.transforms as _transforms
 
 T_co = TypeVar("T_co", covariant=True)
 
+# Keep these codes aligned with models.pi0.CF_KIND_CODES without importing pi0 here.
+_CF_KIND_CODES = {"arm": 1, "object": 2, "motion": 3, "other_step": 4, "late": 9}
+
 
 class Dataset(Protocol[T_co]):
     """Interface for a dataset with random access."""
@@ -115,7 +118,8 @@ class StepCheckDataset(TransformedDataset[T_co]):
         episodes: a frame at least one horizon away), with its arm joints shifted to start from the current state
         (deltas are taken w.r.t. the current state; grippers stay absolute). It goes through the same transforms
         as the true chunk by stacking the two along time.
-    Labels: [step prompt, progress, done, counterfactual valid, other chunk valid]. Draws use fresh OS entropy.
+    Labels: [step prompt, progress, done, counterfactual valid, other chunk valid, counterfactual kind].
+    Draws use fresh OS entropy.
     """
 
     def __init__(self, dataset: Dataset, transforms: Sequence[_transforms.DataTransformFn], model_config,
@@ -126,6 +130,8 @@ class StepCheckDataset(TransformedDataset[T_co]):
         self._prob = model_config.ck_step_prompt_prob
         self._done_within = model_config.ck_done_within
         self._gripper = list(model_config.fs_gripper_dims)
+        self._cf_kinds = tuple(model_config.ck_cf_kinds)
+        self._pc_min_remaining = model_config.ck_pc_min_remaining
         self._steps_dir, self._lowdim = steps_dir, lowdim
         self._state = None
 
@@ -178,7 +184,7 @@ class StepCheckDataset(TransformedDataset[T_co]):
         rng = np.random.default_rng()
         item = dict(self._dataset[index])
         true = np.asarray(item["action"], dtype=np.float32)
-        labels = np.zeros(5, dtype=np.float32)
+        labels = np.zeros(6, dtype=np.float32)
         counterfactual = other = None
         cf = item.pop("cf_check", None)
         if cf is not None:
@@ -186,6 +192,7 @@ class StepCheckDataset(TransformedDataset[T_co]):
             labels[:3] = 1.0, cf["progress"], cf["done"]
             counterfactual, other = cf["negative"], cf["other"]
             labels[3], labels[4] = counterfactual is not None, other is not None
+            labels[5] = cf.get("kind", 6 if counterfactual is not None else 0)
         else:
             frame = int(item["index"])
             step = int(self._step_of[frame])
@@ -194,10 +201,15 @@ class StepCheckDataset(TransformedDataset[T_co]):
                 item["prompt"] = s["caption"]
                 labels[:3] = 1.0, (frame - s["lo"]) / (s["hi"] - s["lo"]), float(s["hi"] - frame <= self._done_within)
                 if s["pools"]:
-                    kinds = sorted(s["pools"])
-                    pool = s["pools"][kinds[rng.integers(len(kinds))]]
-                    counterfactual = pool[rng.integers(len(pool))]
-                    labels[3] = 1.0
+                    kinds = sorted(k for k in s["pools"] if not self._cf_kinds or k in self._cf_kinds)
+                    if kinds:
+                        kind = kinds[rng.integers(len(kinds))]
+                        pool = s["pools"][kind]
+                        counterfactual = pool[rng.integers(len(pool))]
+                        labels[3], labels[5] = 1.0, _CF_KIND_CODES.get(kind, 8)
+                        if self._pc_min_remaining and s["hi"] - frame < self._pc_min_remaining:
+                            # Preserve the check-head negative; only the PCC kind becomes ineligible.
+                            labels[5] = _CF_KIND_CODES["late"]
             j = self._other_frame(rng, frame, step)
             if j is not None:
                 other = self._action[np.minimum(np.arange(j, j + len(true)), self._ep_end[frame] - 1)].copy()
@@ -237,18 +249,40 @@ class CfDemoDataset(Dataset):
 
     CAMERAS = ("cam_high", "cam_left_wrist", "cam_right_wrist")
 
-    def __init__(self, path: str, action_horizon: int, done_within: int, gripper_dims):
+    def __init__(self, path: str, action_horizon: int, done_within: int, gripper_dims,
+                 sibling_negative: bool = False, sibling_min_diff: float = 0.01):
         import json
 
         self._path, self._horizon, self._done_within = path, action_horizon, done_within
         self._gripper = list(gripper_dims)
+        self._sibling_negative = sibling_negative
+        self._sibling_min_diff = sibling_min_diff
         self._segments = json.loads(open(os.path.join(path, "segments.json")).read())
         self._state = np.load(os.path.join(path, "state.npy"))
+        episodes = os.environ.get("EAE_CF_EPISODES")
+        self._episode_range = None
+        if episodes is not None:
+            import re
+
+            matched = re.fullmatch(r"(\d+)-(\d+)", episodes)
+            if matched is None or int(matched[1]) > int(matched[2]):
+                raise ValueError(f"EAE_CF_EPISODES must be lo-hi with 0 <= lo <= hi: {episodes!r}")
+            lo, hi = self._episode_range = (int(matched[1]), int(matched[2]))
+            self._segments = [s for s in self._segments if lo <= s["episode"] <= hi]
+            if not self._segments:
+                raise ValueError(f"EAE_CF_EPISODES={episodes} selected no CF segments")
+            self._frames = np.concatenate([np.arange(s["lo"], s["hi"], dtype=np.int64) for s in self._segments])
+        else:
+            # Identity mapping preserves the original unfiltered frame indices.
+            self._frames = np.arange(len(self._state), dtype=np.int64)
         self._seg_of = np.zeros(len(self._state), dtype=np.int64)
         self._groups = {}
         for i, s in enumerate(self._segments):
             self._seg_of[s["lo"] : s["hi"]] = i
             self._groups.setdefault(s["group"], []).append(i)
+        for group, ids in self._groups.items():
+            if len({self._segments[i]["episode"] for i in ids}) != 1:
+                raise ValueError(f"CF sibling group spans multiple episodes: {group}")
         self._images = None
 
     def _chunk(self, s, t):
@@ -259,7 +293,7 @@ class CfDemoDataset(Dataset):
             # opened lazily so every spawned worker maps the file itself
             self._images = np.load(os.path.join(self._path, "images.npy"), mmap_mode="r")
         rng = np.random.default_rng()
-        frame = index.__index__()
+        frame = int(self._frames[index.__index__()])
         s = self._segments[self._seg_of[frame]]
         t = frame - s["lo"]
         item = {f"observation.images.{name}": np.ascontiguousarray(self._images[frame, c].transpose(2, 0, 1))
@@ -267,6 +301,7 @@ class CfDemoDataset(Dataset):
         item.update({"observation.state": self._state[frame].copy(), "action": self._chunk(s, t), "prompt": s["caption"]})
         negative = s["negatives"][rng.integers(len(s["negatives"]))] if s["negatives"] else None
         other = None
+        kind = 6 if negative is not None else 0
         siblings = [i for i in self._groups[s["group"]] if self._segments[i] is not s]
         if siblings:
             o = self._segments[siblings[rng.integers(len(siblings))]]
@@ -275,12 +310,20 @@ class CfDemoDataset(Dataset):
             joints = np.ones(other.shape[-1], dtype=bool)
             joints[self._gripper] = False
             other[:, joints] += self._state[frame, joints] - self._state[o["lo"] + u, joints]
+            if self._sibling_negative:
+                own = self._chunk(s, t)
+                diff = float(np.abs(other[:, joints] - own[:, joints]).mean())
+                negative = o["caption"]
+                kind = 5 if diff > self._sibling_min_diff and o["caption"] != s["caption"] else 7
+                if kind == 7:
+                    # Equivalent actions/captions must not be contradictory check-head negatives.
+                    negative = None
         item["cf_check"] = dict(progress=t / (s["hi"] - s["lo"]), done=float(s["hi"] - frame <= self._done_within),
-                                negative=negative, other=other)
+                                negative=negative, other=other, kind=kind)
         return item
 
     def __len__(self) -> int:
-        return len(self._state)
+        return len(self._frames)
 
 
 class MixtureDataset(Dataset):
@@ -389,7 +432,9 @@ def create_torch_dataset(
 
     cf_demos = os.environ.get("EAE_CF_DEMOS")
     if cf_demos:
-        extra = CfDemoDataset(cf_demos, action_horizon, model_config.ck_done_within, model_config.fs_gripper_dims)
+        extra = CfDemoDataset(cf_demos, action_horizon, model_config.ck_done_within, model_config.fs_gripper_dims,
+                              sibling_negative=model_config.ck_sibling_negative,
+                              sibling_min_diff=model_config.ck_sibling_min_diff)
         dataset = MixtureDataset(dataset, extra, float(os.environ["EAE_CF_FRACTION"]))
 
     return dataset

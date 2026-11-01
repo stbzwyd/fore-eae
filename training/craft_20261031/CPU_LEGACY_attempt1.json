@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "contract": 7,
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+  "shape": [
+    50,
+    14
+  ],
+  "max_abs_diff": 0.0,
+  "action_sha256": "b58245659aca62aceac4323877aefff564768a8ccfb3ab789c82bed25cbfee3e",
+  "pytree_signatures": {
+    "plain": [
+      "PyTreeDef((CustomNode(Observation[()], [{'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, {'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, *, *, *, None, None, None, None, None, None, None, None]), *))",
+      "PyTreeDef(CustomNode(Observation[()], [{'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, {'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, *, *, *, None, None, None, None, None, None, None, None]))"
+    ],
+    "check": [
+      "PyTreeDef((CustomNode(Observation[()], [{'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, {'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, *, *, *, None, None, None, None, *, *, *, *]), *))",
+      "PyTreeDef(CustomNode(Observation[()], [{'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, {'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, *, *, *, None, None, None, None, *, *, *, *]))"
+    ],
+    "bridge": [
+      "PyTreeDef((CustomNode(Observation[()], [{'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, {'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, *, *, *, None, None, None, None, *, *, *, *]), *))",
+      "PyTreeDef(CustomNode(Observation[()], [{'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, {'base_0_rgb': *, 'left_wrist_0_rgb': *, 'right_wrist_0_rgb': *}, *, *, *, None, None, None, None, *, *, *, *]))"
+    ]
+  }
+}

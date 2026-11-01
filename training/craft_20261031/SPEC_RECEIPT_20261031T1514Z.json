@@ -1,0 +1,28 @@
+{
+  "utc": "2026-10-31T15:13:38.129370+00:00",
+  "status": "SPEC_RECEIVED_IMPLEMENTATION_PENDING",
+  "spec": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/docs/SPEC_CRAFT_STEP_SKILL_20261031.md",
+  "spec_sha256": "563d96069e13321d17650ce40b73b67c98137e7519f17477551e09fe2cd6906f",
+  "cd_decision": "CANCELLED_BY_USER_20261031",
+  "craft_training_started": false,
+  "gpu_release_marker": "claude-craft-release-20261031",
+  "actual_release_present": false,
+  "source_before_sha256": {
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_eval.py": "c5dc6785962efb1bef0f52a8eb66cee62ad78dc7e5ded1a0445a0669b7a60101",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py": "8a1e878562333fa74211fefeefd8bc606c2c390793a4db9cd9d39f6ff006a464",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_serve.py": "80411d8c71f669c0ef1c9f9c8b22409e7e337e3ba88c5e9cbe356261bb5d0ba0",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py": "c68b59ec7078023ec7e7fa7c4fccbcc7b37fcd9d969133c2fdc3c595b07c0049",
+    "/data/yandong.wang/workspace/fore/benchmarks/openpi-fore-v2/src/openpi/models/pi0.py": "24b32d7c6ed5e409459afa8ca5af96a4dae09c2dcdf48e828907e411f4f12342",
+    "/data/yandong.wang/workspace/fore/benchmarks/openpi-fore-v2/scripts/train.py": "22f98a06aaa6e68e0f725d727ab95398238d1cae8a46bb94e829f330758a9baf",
+    "/data/yandong.wang/workspace/fore/benchmarks/openpi-fore-v2/src/openpi/models/model.py": "0d74bc1d8f4623ac3d8e543710b8bf75f9b95e588a3ebf6127c659e001385cff"
+  },
+  "contracts_completed": 0,
+  "contracts_required": 8,
+  "single_gpu_smoke_completed": false,
+  "paper_url": "https://arxiv.org/abs/2610.00524",
+  "known_design_caveats": [
+    "Test scenes have been used for prior method exploration; prospective CRAFT dev/test protocol must not be described as a historically untouched test set.",
+    "After odd/even split, held-out release->close test denominator is measured from actual rows, not automatically the full-panel n=20.",
+    "Total wall time includes S1+full+FM-only control, not only the approximately 9h full-model path."
+  ]
+}

@@ -1,0 +1,1189 @@
+{
+  "protocol": "single_arm_variant_expansion_20261031_v3",
+  "batch_id": "a100_variant_20261031_v3",
+  "machine": "a100-3",
+  "scope": "Fixed first10 scenes of all six single-arm tasks; 120episodes/model, not filtered on expert or policy outcomes",
+  "cases": [
+    {
+      "task": "beat_block_hammer",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Take the hammer with two-tone handle and hammer the block",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Take the hammer with two-tone handle and hammer the block",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Tap the digital screen alarm-clock's top button with the left arm",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Tap the digital screen alarm-clock's top button with the left arm",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Click the metal bell with plastic parts at its top center on table.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Click the metal bell with plastic parts at its top center on table.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Pick up the sauce can with brown lid with the left arm and set by the silver pot with black grips",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Pick up the sauce can with brown lid with the left arm and set by the silver pot with black grips",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 0,
+      "seed": 100001,
+      "source_language": "Move the smooth cylindrical bottle with teal ends with one arm to the pad",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 0,
+      "seed": 100001,
+      "source_language": "Move the smooth cylindrical bottle with teal ends with one arm to the pad",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Slide the handy blue stapler with metal parts to the Cyan colored mat.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 0,
+      "seed": 100000,
+      "source_language": "Slide the handy blue stapler with metal parts to the Cyan colored mat.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 1,
+      "seed": 100002,
+      "source_language": "Use the left arm to grab the plastic handle metal hammer and beat block",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 1,
+      "seed": 100002,
+      "source_language": "Use the left arm to grab the plastic handle metal hammer and beat block",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 1,
+      "seed": 100002,
+      "source_language": "Use the left arm to tap the alarm-clock with rounded edges's top button center",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 1,
+      "seed": 100002,
+      "source_language": "Use the left arm to tap the alarm-clock with rounded edges's top button center",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 1,
+      "seed": 100001,
+      "source_language": "Guide the right arm to click the flat-topped bell's top center.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 1,
+      "seed": 100001,
+      "source_language": "Guide the right arm to click the flat-topped bell's top center.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 1,
+      "seed": 100001,
+      "source_language": "Use the right arm to grab the smooth metal sauce can white and move it next to the round blue-lid kitchenpot for stovetop",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 1,
+      "seed": 100001,
+      "source_language": "Use the right arm to grab the smooth metal sauce can white and move it next to the round blue-lid kitchenpot for stovetop",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 1,
+      "seed": 100002,
+      "source_language": "Place the white body bottle with textured cap on the pad after lifting it up.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 1,
+      "seed": 100002,
+      "source_language": "Place the white body bottle with textured cap on the pad after lifting it up.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 1,
+      "seed": 100001,
+      "source_language": "Grab the stapler with orange top lever and drop it on Magenta mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 1,
+      "seed": 100001,
+      "source_language": "Grab the stapler with orange top lever and drop it on Magenta mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 2,
+      "seed": 100003,
+      "source_language": "Grab the nail-driving hammer using the right arm and hit the block",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 2,
+      "seed": 100003,
+      "source_language": "Grab the nail-driving hammer using the right arm and hit the block",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 2,
+      "seed": 100003,
+      "source_language": "Push the button on the compact alarm-clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 2,
+      "seed": 100003,
+      "source_language": "Push the button on the compact alarm-clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 2,
+      "seed": 100002,
+      "source_language": "Tap the bell with protruding knob's top center with the left arm.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 2,
+      "seed": 100002,
+      "source_language": "Tap the bell with protruding knob's top center with the left arm.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 2,
+      "seed": 100002,
+      "source_language": "Grab the cylindrical sauce can with the left arm and move it close to the silver kitchenpot with black grips",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 2,
+      "seed": 100002,
+      "source_language": "Grab the cylindrical sauce can with the left arm and move it close to the silver kitchenpot with black grips",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 2,
+      "seed": 100005,
+      "source_language": "Grab and transfer the plastic bottle with labeled surface with the right arm to pad",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 2,
+      "seed": 100005,
+      "source_language": "Grab and transfer the plastic bottle with labeled surface with the right arm to pad",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 2,
+      "seed": 100002,
+      "source_language": "Move the manual stapler with black base with the left arm to the Black mat",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 2,
+      "seed": 100002,
+      "source_language": "Move the manual stapler with black base with the left arm to the Black mat",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 3,
+      "seed": 100007,
+      "source_language": "Grab the plastic handle metal hammer using the left arm, then beat the block",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 3,
+      "seed": 100007,
+      "source_language": "Grab the plastic handle metal hammer using the left arm, then beat the block",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 3,
+      "seed": 100004,
+      "source_language": "Push the top button of the smooth black alarm-clock using the left arm",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 3,
+      "seed": 100004,
+      "source_language": "Push the top button of the smooth black alarm-clock using the left arm",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 3,
+      "seed": 100003,
+      "source_language": "Press down the top of the simple hand bell with black stand using the right arm.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 3,
+      "seed": 100003,
+      "source_language": "Press down the top of the simple hand bell with black stand using the right arm.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 3,
+      "seed": 100003,
+      "source_language": "Pick up the sauce can using the right arm, transfer it beside the cooking kitchenpot with sturdy handles",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 3,
+      "seed": 100003,
+      "source_language": "Pick up the sauce can using the right arm, transfer it beside the cooking kitchenpot with sturdy handles",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 3,
+      "seed": 100006,
+      "source_language": "Use the right arm to take the teal and white plastic bottle and move it",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 3,
+      "seed": 100006,
+      "source_language": "Use the right arm to take the teal and white plastic bottle and move it",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 3,
+      "seed": 100003,
+      "source_language": "Set the metal and plastic stapler down on the Cyan mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 3,
+      "seed": 100003,
+      "source_language": "Set the metal and plastic stapler down on the Cyan mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 4,
+      "seed": 100008,
+      "source_language": "Lift the plastic handle metal hammer and hit the block",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 4,
+      "seed": 100008,
+      "source_language": "Lift the plastic handle metal hammer and hit the block",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 4,
+      "seed": 100007,
+      "source_language": "Use the left arm to click the top of the alarm-clock with rounded edges",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 4,
+      "seed": 100007,
+      "source_language": "Use the left arm to click the top of the alarm-clock with rounded edges",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 4,
+      "seed": 100004,
+      "source_language": "Press the bell with circular body's top center on the table.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 4,
+      "seed": 100004,
+      "source_language": "Press the bell with circular body's top center on the table.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 4,
+      "seed": 100004,
+      "source_language": "Use the left arm to pick the white sauce can with label up and set it beside the medium-sized teal blue cooking pot",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 4,
+      "seed": 100004,
+      "source_language": "Use the left arm to pick the white sauce can with label up and set it beside the medium-sized teal blue cooking pot",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 4,
+      "seed": 100007,
+      "source_language": "Pick the orange bottle with blue stripe label up and drop it onto the pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 4,
+      "seed": 100007,
+      "source_language": "Pick the orange bottle with blue stripe label up and drop it onto the pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 4,
+      "seed": 100004,
+      "source_language": "Stick the red top black bottom stapler onto the Green colored mat.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 4,
+      "seed": 100004,
+      "source_language": "Stick the red top black bottom stapler onto the Green colored mat.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 5,
+      "seed": 100009,
+      "source_language": "Pick the plastic handle metal hammer with the right arm and hit the block",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 5,
+      "seed": 100009,
+      "source_language": "Pick the plastic handle metal hammer with the right arm and hit the block",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 5,
+      "seed": 100008,
+      "source_language": "Use the left arm to press the center top of the blue clock with green stripe",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 5,
+      "seed": 100008,
+      "source_language": "Use the left arm to press the center top of the blue clock with green stripe",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 5,
+      "seed": 100005,
+      "source_language": "Locate the compact bell with round base and click its top center.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 5,
+      "seed": 100005,
+      "source_language": "Locate the compact bell with round base and click its top center.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 5,
+      "seed": 100005,
+      "source_language": "Lift the metal sauce can and move it near the kitchenpot with black base",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 5,
+      "seed": 100005,
+      "source_language": "Lift the metal sauce can and move it near the kitchenpot with black base",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 5,
+      "seed": 100008,
+      "source_language": "Move the white body bottle with textured cap to the pad and leave it there",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 5,
+      "seed": 100008,
+      "source_language": "Move the white body bottle with textured cap to the pad and leave it there",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 5,
+      "seed": 100005,
+      "source_language": "Pick the stapler with metallic staple slot with the right arm and place it on Magenta mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 5,
+      "seed": 100005,
+      "source_language": "Pick the stapler with metallic staple slot with the right arm and place it on Magenta mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 6,
+      "seed": 100010,
+      "source_language": "Grab the hammer for nails with the right arm and strike block",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 6,
+      "seed": 100010,
+      "source_language": "Grab the hammer for nails with the right arm and strike block",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 6,
+      "seed": 100009,
+      "source_language": "Push the central button on the alarm-clock with rounded edges's top side.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 6,
+      "seed": 100009,
+      "source_language": "Push the central button on the alarm-clock with rounded edges's top side.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 6,
+      "seed": 100006,
+      "source_language": "Press the blue bell's top center with the right arm firmly.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 6,
+      "seed": 100006,
+      "source_language": "Press the blue bell's top center with the right arm firmly.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 6,
+      "seed": 100006,
+      "source_language": "With the left arm, grab the sauce can with white details and move to the silver kitchenpot",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 6,
+      "seed": 100006,
+      "source_language": "With the left arm, grab the sauce can with white details and move to the silver kitchenpot",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 6,
+      "seed": 100009,
+      "source_language": "Use the right arm to place the hand-held cylindrical white bottle on the pad",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 6,
+      "seed": 100009,
+      "source_language": "Use the right arm to place the hand-held cylindrical white bottle on the pad",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 6,
+      "seed": 100006,
+      "source_language": "Move the compact black stapler to the Black mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 6,
+      "seed": 100006,
+      "source_language": "Move the compact black stapler to the Black mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 7,
+      "seed": 100012,
+      "source_language": "Grab the hammer with two-tone handle using the right arm and strike the block",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 7,
+      "seed": 100012,
+      "source_language": "Grab the hammer with two-tone handle using the right arm and strike the block",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 7,
+      "seed": 100010,
+      "source_language": "Press the top middle button of the small alarm-clock",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 7,
+      "seed": 100010,
+      "source_language": "Press the top middle button of the small alarm-clock",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 7,
+      "seed": 100007,
+      "source_language": "Click the bell with brown base's top center using the left arm.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 7,
+      "seed": 100007,
+      "source_language": "Click the bell with brown base's top center using the left arm.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 7,
+      "seed": 100007,
+      "source_language": "Use the left arm to move the sauce can for condiments beside the gray pot with blue circular lid",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 7,
+      "seed": 100007,
+      "source_language": "Use the left arm to move the sauce can for condiments beside the gray pot with blue circular lid",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 7,
+      "seed": 100010,
+      "source_language": "Place the flat base orange bottle onto the pad after picking it.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 7,
+      "seed": 100010,
+      "source_language": "Place the flat base orange bottle onto the pad after picking it.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 7,
+      "seed": 100008,
+      "source_language": "Grab the stapler with silver inner plates with the left arm and drop it on Black mat.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 7,
+      "seed": 100008,
+      "source_language": "Grab the stapler with silver inner plates with the left arm and drop it on Black mat.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 8,
+      "seed": 100013,
+      "source_language": "Grab the hammer with two-tone handle, then strike the block.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 8,
+      "seed": 100013,
+      "source_language": "Grab the hammer with two-tone handle, then strike the block.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 8,
+      "seed": 100011,
+      "source_language": "Press the top button in the small clock with rounded edges's center.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 8,
+      "seed": 100011,
+      "source_language": "Press the top button in the small clock with rounded edges's center.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 8,
+      "seed": 100008,
+      "source_language": "Direct the left arm to touch the white bell with black bottom's top.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 8,
+      "seed": 100008,
+      "source_language": "Direct the left arm to touch the white bell with black bottom's top.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 8,
+      "seed": 100008,
+      "source_language": "Move the round sauce can with yellow pattern to the medium kitchenpot with smooth surface with the left arm",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 8,
+      "seed": 100008,
+      "source_language": "Move the round sauce can with yellow pattern to the medium kitchenpot with smooth surface with the left arm",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 8,
+      "seed": 100011,
+      "source_language": "Control the right arm to pick the cylindrical bottle with ridged white lid and set it down",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 8,
+      "seed": 100011,
+      "source_language": "Control the right arm to pick the cylindrical bottle with ridged white lid and set it down",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 8,
+      "seed": 100009,
+      "source_language": "Shift the plastic stapler with metal on base manually to the Green mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 8,
+      "seed": 100009,
+      "source_language": "Shift the plastic stapler with metal on base manually to the Green mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 9,
+      "seed": 100014,
+      "source_language": "Grab the silver hammer and use it to hit",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 9,
+      "seed": 100014,
+      "source_language": "Grab the silver hammer and use it to hit",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 9,
+      "seed": 100012,
+      "source_language": "Push the center area of the digital screen alarm-clock's top",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 9,
+      "seed": 100012,
+      "source_language": "Push the center area of the digital screen alarm-clock's top",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_bell",
+      "episode": 9,
+      "seed": 100009,
+      "source_language": "Tap the brown-bottomed bell's top center with the right arm.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_bell",
+      "episode": 9,
+      "seed": 100009,
+      "source_language": "Tap the brown-bottomed bell's top center with the right arm.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 9,
+      "seed": 100009,
+      "source_language": "Take the red sauce can using the left arm, set it next to the kitchenpot with smooth metallic lid",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 9,
+      "seed": 100009,
+      "source_language": "Take the red sauce can using the left arm, set it next to the kitchenpot with smooth metallic lid",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 9,
+      "seed": 100013,
+      "source_language": "Lift the orange cylindrical bottle with label and carefully place it on pad",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 9,
+      "seed": 100013,
+      "source_language": "Lift the orange cylindrical bottle with label and carefully place it on pad",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 9,
+      "seed": 100010,
+      "source_language": "With the right arm, position the simple stapler on the Red mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 9,
+      "seed": 100010,
+      "source_language": "With the right arm, position the simple stapler on the Red mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    }
+  ],
+  "models": {
+    "ctrl": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+      "service": "plain"
+    },
+    "fm": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+      "service": "plain"
+    },
+    "bridge": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_e1_bridge_s42/5000",
+      "service": "bridge"
+    },
+    "e4w002": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_e4_swappref_w002_s42_20261029/5000",
+      "service": "plain"
+    },
+    "fm43": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+      "service": "plain"
+    },
+    "ctrl43": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/g4_ctrl_s43/5000",
+      "service": "plain"
+    }
+  },
+  "execute": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "replicate": 0,
+  "excluded_tasks": {
+    "handover_block": "intrinsically two-arm handover",
+    "blocks_ranking_size": "native complete task chooses potentially different hands for three separate objects; excluded from single-designated-arm whole-task panel, not based on success"
+  },
+  "expert_interpretation": "Native primitives with requested arm; planning success is observed feasibility, never a physical upper bound",
+  "source_sha256": {
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode000/result.json": "0b4199a85f3c35ad5f3023955aa4f636143d2ecfffffbfe5d9747a2bbb42ae03",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode001/result.json": "35358b51f2fd43a3172aa6949be08ee62dce46a16bc68f42a68bb98febb52e05",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode002/result.json": "354e898c30505a6ad48a26ae87b16f62eda4ca1f46248bcbbe7ed087bfc4e7b7",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode003/result.json": "d49d63c5dfc0c04b7ac56a88fe4f89091f3582b610bd79fc07bd3ff3d47202dd",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode004/result.json": "812b8a32c32c20a66044c43978bb2a19e7506e70427fd6477c28903756348426",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode005/result.json": "8d27c917bbe1523c21a03f177f1ef7765c11774e189256a4f6f3984829566cd9",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode006/result.json": "67a61868c2f9e2b6eeca67fa12a29d44408a84d631bfa98babfd83cca50b0a91",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode007/result.json": "ff3a05c65a84208738af9a9775c7e4c7a55a561edb88a77d14340e32517977f6",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode008/result.json": "9d434fb138458444e6ba496416d67a4a9d30ec4eb9db99172b4f35feecfec027",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/beat_block_hammer/episode009/result.json": "12add5d17e0a2fe5c940ca212ea4ed17820b642112e87afd320fbbd1a112828e",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode000/result.json": "54c987a73a1b57bb69c5812c7260e4248ff360b0314a31b62b7833f5f3e6828d",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode001/result.json": "f612b76b194cb41991c23dec952414e73f42de30f7638cca017ff943806d4367",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode002/result.json": "d68c3a47dca2c655ecde59fb0b2c71936b5e20ba0f1282934cb7fbfe16f36f99",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode003/result.json": "cd43df0c5da20f5e751f12979199c0707ad9da68d97427d538cc4f092d2b18ec",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode004/result.json": "3ba7bb2aee2764d932f5bcac0dd820a48b541d5786cd28202096ea7ac944fd1d",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode005/result.json": "ab8a78143082ab3eafc369a0288f159d12adec8b0f8a0eed5e30fdaa9056441f",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode006/result.json": "86b1ad4ffa4e4094cbfa40b0c90214e07c8d0c6b92d3a9c337f32dd88df81751",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode007/result.json": "5e98e74680a9f8340406c1b5bb9c09adff0bf05c29c482e318b92b0a470c99ea",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode008/result.json": "0948157baa56df60ea49e5bd0c952d6f61e9d8892d58b6962958a9e156673ce3",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_alarmclock/episode009/result.json": "8c29c58c753dbafd63355ee56fd70a552bdb83fe37406f124840818b29297396",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode000/result.json": "7aff63086cbff1f1fbeced6a5d05c58cbeacbb2adf2f295bc585db4a851f805e",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode001/result.json": "9f4db84de86fbe7c405f34cfbad3613ea2792b75c7e982b26ccde61886a3d438",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode002/result.json": "f67cdf3cc9171ebb52963c7fc3960522ed0e43bdd9d22fb9ad5fb9a865ac3a8e",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode003/result.json": "74ca2bed4c01212236d3b91ee75515ee4192c3f72beffc9316c397207aee2736",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode004/result.json": "1d271dcdda808bd2749e5f1cf1283f3988b1be52e4648b7179a91b14ffd8c2d0",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode005/result.json": "e1759f040896ec9e3b23d0b5b977bedc0fd82ef93f7bf56f7f5e4aec0e04b06c",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode006/result.json": "b64cba54637e929a96712e0820918896da58556f943cf101f8dce2227f31a3a9",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode007/result.json": "f5e629af7f01da7b085659758a56567be05f06ce97fb0fb504a338ab98ad5bc2",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode008/result.json": "4d87bcb2dcedf67a723db90df05cf6df408e29ef1dc3d2cc88890240cd968632",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/click_bell/episode009/result.json": "e6f760557de26a65ade7203d10fb3ba8c82cd0308e7fa864aea7771120c2fe78",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode000/result.json": "45eede602954c62f7e7b163a7fb5630d47c5d66b7dbfa1890fb1718f11b29b96",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode001/result.json": "d2e2664d90872e2e8a0de02203c7e99ef5e51fc690e17e69d9659eef6b4da9ef",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode002/result.json": "22afcf32fb35d19585a39278c2826060cfc41df89917c7713b0e0229f8ce754f",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode003/result.json": "4bba1f77a19c39949e36e135c2000bd36c83c5d6a0d7b49e574c1d7a5084adfd",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode004/result.json": "74be85dc48ea0f9a757502340d8adeb249cf471748cfbf5145e7b4113857f2c7",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode005/result.json": "0eb15fa90f6fa706ff0412554165b1880694367078d94a7a6f4c5bfc1c0b5aff",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode006/result.json": "3e0b4ce26d377f3cf35e6fbb20246094c4ef930e724488b32824cf7cefaefeca",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode007/result.json": "54f695005d5015b9c2ae84c82860b261b5ae318af8d89eaa4a78014371dab8b2",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode008/result.json": "d43173dadca18bc41ad3d96fa468dd5a4621753af12d208cd08b23674e1f1c0d",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_can_pot/episode009/result.json": "60393e24481ab4ed5fea176c80f3bf4201eafbaa092b9ee5bbcadf73b21df8bd",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode000/result.json": "d4c159f427bd7b9649416af353ed3128748fc2c0518e3e9c413101a47f453aba",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode001/result.json": "4243b79088679a33225798b4ff345dcdbcd8d7f73d30fb88aae41ee4923b722c",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode002/result.json": "4d1fe9497c0022ff21a099014c668bd0c0821c365afbf9cbdfce90b1b3cfa1ea",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode003/result.json": "a4eba5bb9d9ea66b2e7bc4e1ce2df5b583dec6be1395858d7a0b991ec25e0845",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode004/result.json": "f4791301d3ff2668d067ef87e310dde75f03298f44333b14586bca0c4c8855df",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode005/result.json": "217073c16a24936e5ded200396507af43eab25da4b19e27aefd97bf887745fa3",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode006/result.json": "cf070e7b43baf516d75f48100d1c4b00aa276e957a0217ab6f73315610b918f2",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode007/result.json": "af360bda326f2654fba171d10a24efea6f0a1d2ee0ea065522530f2575609aa6",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode008/result.json": "a47d7d30eddff1a16bb0585418fcb8066f8dbc1a8d30f4888aad28d75917d806",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_pillbottle_pad/episode009/result.json": "3e00970e4cfa508776d91715b6ea093f61e64e3f31b17e23715fe53199b8d14d",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode000/result.json": "30abe2d68431d03788efb2911ed7810c6b4b945150ad9f60a5469568d01dcf58",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode001/result.json": "78f46b1e917436238502b728ab29a6932edcdc496cf3eafb86eb11650405faa0",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode002/result.json": "3c99367681d313d653124425c72811c79b06c2aded96eea3be4fcac6047c2348",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode003/result.json": "b22a24268db07f39d72d57a2186fbff1436f88ff05c1083770835708bf4e3655",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode004/result.json": "229be66d2be487db4bae0cfa9b88a42ce023d32a270f955dc74051ad7f85444d",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode005/result.json": "fdedd1e4e49ca71fb660b90839a5b420711156fce2599590c1fb8d4dab2d7496",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode006/result.json": "fbe9bc982ead8c03f1ee50927ed35e5aaaf3aecd6f71576f734ac17392af5915",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode007/result.json": "9bf5507c5561b0607b856df324158b33f48bea3334ba05944aea0a17a77311a5",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode008/result.json": "15e108e4c5da28bc0dfa5ec8d26fde56ed6e717a48863a09c2c726b662d9b5b3",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e0_fm43_r0/move_stapler_pad/episode009/result.json": "129a3235d9113655cbeaa41bb756862901fe4e90b8ebff6b158499b1943957e1"
+  },
+  "primary_budget": "Original native step limits unchanged; no600-step extension yet",
+  "success": "Report original_goal, requested_arm_key_actions, conjunction separately; all technical failures/unknowns and expert failures retained",
+  "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+  "technical_correction": "v1 renderer attempt and v2 expert smoke retained. No model policies evaluated under old goal. No feasible grasp candidates are recorded as expert plan_failed, not infrastructure errors."
+}
