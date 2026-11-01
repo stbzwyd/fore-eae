@@ -1,0 +1,197 @@
+{
+  "utc": "2026-11-01T02:17:11.926965+00:00",
+  "beijing": "2026-11-01T10:17:11.926965+08:00",
+  "a100_train": {
+    "phase": "WAIT_SINGLE_GPU",
+    "utc": "2026-11-01T02:16:52.988174+00:00",
+    "owner": {
+      "pid": 2814092,
+      "start_ticks": 378024974
+    },
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "19604"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "9707"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "16075"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "16514"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "19762"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "14273"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "10684"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "14011"
+      ]
+    },
+    "compute_apps": "2036180, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n2046777, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n2046780, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n2164822, GPU-38657441-775e-5c15-393d-3ad035227f36\n2177506, GPU-38657441-775e-5c15-393d-3ad035227f36\n2177507, GPU-38657441-775e-5c15-393d-3ad035227f36\n2202951, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n2210467, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n2210468, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n2250224, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n2259096, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n2259097, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n1996874, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n2007597, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n2007596, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n1979237, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n1990800, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n1990799, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n1885546, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n1897361, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n1897362, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n1790268, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n1802305, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "a100_supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-01T02:16:53.204871+00:00",
+    "owner": {
+      "pid": 2814077,
+      "start_ticks": 378024948
+    },
+    "child": {
+      "pid": 2814092,
+      "start_ticks": 378024974
+    },
+    "attempt": 0
+  },
+  "transfer": {
+    "status": "WAIT_CHECKPOINT",
+    "completed": [],
+    "failed": [],
+    "utc": "2026-11-01T02:17:05.946278+00:00"
+  },
+  "transfer_supervisor": {
+    "status": "RUNNING",
+    "pid": 2861242,
+    "child_pid": 2861245,
+    "attempt": 0,
+    "utc": "2026-11-01T02:17:06.172701+00:00"
+  },
+  "h20": {
+    "status": "PASS",
+    "utc": "2026-11-01T02:15:40.422326+00:00",
+    "test": "terminate idle CRAFT controller, keep keeper and existing workloads",
+    "old_pid": 197867,
+    "new_pid": 248987,
+    "keeper_pid": 197866,
+    "restart_seconds": 10.01,
+    "state": {
+      "jobs": {},
+      "pid": 248987,
+      "heartbeat_utc": "2026-11-01T02:15:40.296151+00:00",
+      "machine": "h20-4",
+      "batch_id": "h20_craft_dev_20261101",
+      "registered_jobs": 0,
+      "idle_since": {},
+      "resources": {
+        "utc": "2026-11-01T02:15:40.296120+00:00",
+        "rows": {
+          "0": [
+            "0",
+            "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+            "13153"
+          ],
+          "1": [
+            "1",
+            "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+            "14748"
+          ],
+          "2": [
+            "2",
+            "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+            "18930"
+          ],
+          "3": [
+            "3",
+            "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+            "18944"
+          ],
+          "4": [
+            "4",
+            "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+            "18934"
+          ],
+          "5": [
+            "5",
+            "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+            "11650"
+          ],
+          "6": [
+            "6",
+            "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+            "13412"
+          ],
+          "7": [
+            "7",
+            "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+            "18928"
+          ]
+        },
+        "compute_apps": "3871472, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n3874089, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n3874090, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n2247122, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n2248619, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n2248618, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n2578194, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n2579718, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n2579719, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n3784281, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n3785644, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n3785643, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n2473198, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n2474929, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n2474928, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n2145706, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n2147290, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n2147289, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n2093401, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n2095097, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n2095096, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n2354604, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n2356187, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n2356188, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n",
+        "free_after_priority_grace": []
+      },
+      "phase": "WAIT_NEXT_CHECKPOINT"
+    },
+    "keeper": {
+      "status": "RUNNING",
+      "pid": 197866,
+      "controller": {
+        "pid": 248987,
+        "ticks": 818562885,
+        "uid": 0,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/controller_r2.py",
+          "--run"
+        ],
+        "state": "R",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/controller_r2.py"
+      },
+      "restarts": 1,
+      "utc": "2026-11-01T02:15:39.991924+00:00"
+    },
+    "import_acceptance": {
+      "status": "PASS",
+      "records": [
+        {
+          "model": "Pi0Config",
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/openpi_snapshot/src/openpi/training/config.py"
+        },
+        {
+          "model": "CraftPi0Config",
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/openpi_snapshot/src/openpi/training/config.py"
+        }
+      ]
+    },
+    "gpu": "0, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 143771 MiB, 13217 MiB, 0 %\n1, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 143771 MiB, 14748 MiB, 100 %\n2, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 143771 MiB, 18930 MiB, 100 %\n3, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0, 143771 MiB, 18944 MiB, 100 %\n4, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a, 143771 MiB, 18934 MiB, 100 %\n5, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 143771 MiB, 11650 MiB, 6 %\n6, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 143771 MiB, 13412 MiB, 56 %\n7, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c, 143771 MiB, 18928 MiB, 41 %\n"
+  },
+  "source": {
+    "status": "PASS",
+    "files": 69,
+    "mismatch": [],
+    "local_files": 69,
+    "cpu_protected_sources": 14,
+    "python_compile": "PASS"
+  }
+}

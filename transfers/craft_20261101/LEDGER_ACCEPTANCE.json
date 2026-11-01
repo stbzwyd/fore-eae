@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "craft_h20_handoff_contract_20261101",
+  "name": "CRAFT中转与dev队列技术验收",
+  "status": "TECHNICAL_PASS",
+  "seed": 42,
+  "data_change": "不新增训练数据；分块校验+独立同源服务+dev派发",
+  "train_machine_batch": "A100-3 / craft_20261031（尚未GPU训练）",
+  "eval_machine": "A100-3+H20-4",
+  "eval_batch": "h20_craft_dev_20261101",
+  "eval_set_n": "CPU技术检查；H20空调度器故障恢复1次；行为0",
+  "whole": "坏数据拒收；69文件SHA一致；10.01秒自动恢复",
+  "verdict": "仅技术通过，GPU冒烟和行为待测；test不派发",
+  "observed_utc": "2026-11-01T02:17:11.926965+00:00",
+  "sources": [
+    "transfers/craft_20261101/CPU_ACCEPTANCE.json",
+    "transfers/craft_20261101/H20_ACCEPTANCE_20261101.json",
+    "transfers/craft_20261101/SOURCE_ACCEPTANCE_20261101.json"
+  ]
+}

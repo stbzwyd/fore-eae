@@ -66,3 +66,24 @@ S2保存4000、9000步，事件写入 `runtime/eval_requests/`。事件本身不
 dev选定checkpoint后再开放test，不能用test选择checkpoint。
 
 本轮测试日志和检查报告进入版本控制；大型checkpoint、训练数据和仿真结果仍在实验存储。
+
+## H20 自动接续
+
+`transfers/craft_20261101/handoff.py` 监听以上三个 checkpoint 事件，复用现有 SSH
+通道，按 256 MiB 分块传到 H20-4。每块和最终文件均核对 SHA256；输入含网关错误
+或长度不符时拒绝写入权重并保留原件。校验通过才登记评测，重试不会重复登记。
+共享盘剩余空间须保留 150 GiB；不会自行发起密码或 OTP 登录。
+
+`eval/craft_h20_20261101/` 是独立的 dev 调度器。每个 checkpoint 跑 E0 奇数场景
+的 rep0/rep1，以及 E1 screen2；首个 checkpoint 同时登记本批 FM42 基线。
+三个 checkpoint 全部到齐，共 12 个作业。test 和变体 r4 仍须 dev 选定后才能开放。
+
+H20 原有 OpenPI 与 A100 源码不同，本批 FM 和 CRAFT 均使用同一份 A100 源码快照
+`eval/craft_h20_20261101/openpi_snapshot/`。两种配置在 H20 导入通过；旧评测
+进程和共享源码未改。单卡服务/实际 rollout 是否通过仍由后续作业回执确认。
+
+三个看门狗分别管理训练、中转、H20 dev 评测，保留有限重试和持久状态。H20
+调度器实际终止恢复检查通过：只终止无作业的本调度器，10.01 秒后自动恢复。
+验收见 `transfers/craft_20261101/{CPU_ACCEPTANCE,H20_ACCEPTANCE_20261101,
+SOURCE_ACCEPTANCE_20261101}.json`；实时状态分别位于训练 `runtime/CURRENT.json`、
+中转 `STATE.json` 和 H20 调度器 `runtime/state.json`。科研判定不由看门狗代替。
