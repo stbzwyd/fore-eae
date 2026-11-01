@@ -1,0 +1,33 @@
+{
+  "status": "FAILED",
+  "started_utc": "2026-11-01T02:51:08.298904+00:00",
+  "owner": {
+    "pid": 2988250,
+    "start_ticks": 378348823
+  },
+  "command": [
+    "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+    "-u",
+    "-B",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/launch.py",
+    "--mode",
+    "train",
+    "--stage",
+    "full",
+    "--smoke",
+    "20"
+  ],
+  "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/runtime/jobs/smoke20/train_1793501468286570357.log",
+  "gpus": [
+    1
+  ],
+  "exit_code": 1,
+  "finite_logged_metrics": true,
+  "total_wall_s": 1414.793927537743,
+  "peak_gpu_used_mb": {
+    "1": 61344
+  },
+  "logged_s_per_it": [],
+  "finished_utc": "2026-11-01T03:14:43.092637+00:00",
+  "oom": false
+}

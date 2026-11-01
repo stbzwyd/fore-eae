@@ -1,0 +1,1573 @@
+{
+  "status": "TRACED",
+  "batch": 8,
+  "aux_samples": 8,
+  "equations": 30417,
+  "largest_buffers": [
+    {
+      "path": "gradient/6810:stop_gradient",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9249:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9251:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9258:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9578:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9586:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9603:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9610:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9621:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9628:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9935:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9943:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9960:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9967:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9978:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/9985:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10298:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10306:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10323:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10330:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10341:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10348:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10661:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10669:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10684:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10691:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10702:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/10709:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11019:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11027:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11043:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11050:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11061:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11068:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11305:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11312:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11323:scan",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/11330:add_any",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "dtype": "float32",
+      "bytes": 4831838208
+    },
+    {
+      "path": "gradient/6811:stop_gradient",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9249:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9251:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9259:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9578:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9587:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9603:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9611:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9621:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9629:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9935:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9944:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9960:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9968:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9978:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/9986:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10298:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10307:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10323:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10331:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10341:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10349:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10661:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10670:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10684:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10692:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10702:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/10710:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11019:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11028:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11043:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11051:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11061:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11069:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11305:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11313:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11323:scan",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/11331:add_any",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2415919104
+    },
+    {
+      "path": "gradient/6800:stop_gradient",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/9272:broadcast_in_dim",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/9273:scatter-add",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/9642:broadcast_in_dim",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/9643:scatter-add",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/9644:add_any",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/9999:broadcast_in_dim",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/10000:scatter-add",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/10001:add_any",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/10362:broadcast_in_dim",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/10363:scatter-add",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/10364:add_any",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/10723:broadcast_in_dim",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/10724:scatter-add",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/10725:add_any",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/11082:broadcast_in_dim",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/11083:scatter-add",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/11084:add_any",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/11344:broadcast_in_dim",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/11345:scatter-add",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/11346:add_any",
+      "shape": [
+        257152,
+        2048
+      ],
+      "dtype": "float32",
+      "bytes": 2106589184
+    },
+    {
+      "path": "gradient/6812:stop_gradient",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9249:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9251:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9260:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9578:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9588:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9603:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9612:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9621:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9630:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9935:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9945:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9960:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9969:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9978:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/9987:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10298:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10308:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10323:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10332:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10341:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10350:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10661:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10671:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10684:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10693:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10702:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/10711:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11019:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11029:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11043:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11052:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11061:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11070:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11305:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11314:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11323:scan",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/11332:add_any",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "dtype": "float32",
+      "bytes": 603979776
+    },
+    {
+      "path": "gradient/983:scan",
+      "shape": [
+        18,
+        8,
+        968,
+        2048
+      ],
+      "dtype": "bfloat16",
+      "bytes": 570949632
+    },
+    {
+      "path": "gradient/1931:scan",
+      "shape": [
+        18,
+        8,
+        968,
+        2048
+      ],
+      "dtype": "bfloat16",
+      "bytes": 570949632
+    },
+    {
+      "path": "gradient/3389:scan",
+      "shape": [
+        18,
+        8,
+        968,
+        2048
+      ],
+      "dtype": "bfloat16",
+      "bytes": 570949632
+    },
+    {
+      "path": "gradient/4341:scan",
+      "shape": [
+        18,
+        8,
+        968,
+        2048
+      ],
+      "dtype": "bfloat16",
+      "bytes": 570949632
+    },
+    {
+      "path": "gradient/5293:scan",
+      "shape": [
+        18,
+        8,
+        968,
+        2048
+      ],
+      "dtype": "bfloat16",
+      "bytes": 570949632
+    },
+    {
+      "path": "gradient/6245:scan",
+      "shape": [
+        18,
+        8,
+        968,
+        2048
+      ],
+      "dtype": "bfloat16",
+      "bytes": 570949632
+    },
+    {
+      "path": "gradient/7806:scan",
+      "shape": [
+        18,
+        8,
+        968,
+        2048
+      ],
+      "dtype": "bfloat16",
+      "bytes": 570949632
+    },
+    {
+      "path": "gradient/8938:scan",
+      "shape": [
+        18,
+        8,
+        968,
+        2048
+      ],
+      "dtype": "bfloat16",
+      "bytes": 570949632
+    },
+    {
+      "path": "gradient/6784:stop_gradient",
+      "shape": [
+        27,
+        1152,
+        4304
+      ],
+      "dtype": "float32",
+      "bytes": 535486464
+    },
+    {
+      "path": "gradient/6786:stop_gradient",
+      "shape": [
+        27,
+        4304,
+        1152
+      ],
+      "dtype": "float32",
+      "bytes": 535486464
+    },
+    {
+      "path": "gradient/9314:scan",
+      "shape": [
+        27,
+        1152,
+        4304
+      ],
+      "dtype": "float32",
+      "bytes": 535486464
+    },
+    {
+      "path": "gradient/9314:scan",
+      "shape": [
+        27,
+        4304,
+        1152
+      ],
+      "dtype": "float32",
+      "bytes": 535486464
+    },
+    {
+      "path": "gradient/9367:scan",
+      "shape": [
+        27,
+        1152,
+        4304
+      ],
+      "dtype": "float32",
+      "bytes": 535486464
+    },
+    {
+      "path": "gradient/9367:scan",
+      "shape": [
+        27,
+        4304,
+        1152
+      ],
+      "dtype": "float32",
+      "bytes": 535486464
+    },
+    {
+      "path": "gradient/9373:add_any",
+      "shape": [
+        27,
+        1152,
+        4304
+      ],
+      "dtype": "float32",
+      "bytes": 535486464
+    }
+  ],
+  "large_buffers": 1804,
+  "note": "Jaxpr shapes are diagnostic; not a GPU peak-memory estimate or a passed smoke test."
+}

@@ -7564,3 +7564,37 @@ H20看门狗实测通过：仅终止空队列的CRAFT controller 197867，10.01�
 CRAFT独立批次的FM42 dev E0 rep0/rep1、E1 screen2已在H20 GPU1/2/3启动，均attempt0。GPU0仍保留旧FM E0重复；GPU4–7空闲待CRAFT。此为已批准CRAFT的同机同批对照，不是恢复CFG扩展。后续checkpoint中转会识别已登记基线，不重复派发。A100当前GPU0/3/4保留三项整任务、GPU7变体r3、GPU1为CRAFT单卡冒烟初始化，GPU2/5/6为空。单卡尚无步数/通过结论；8卡训练未启动。
 
 A100停止状态回写首次30秒观察未等到新心跳，原因是控制器等待NFS；后续核验新PID2990792、4项STOPPED状态保留、队列4项disabled，未重复重启。H20已核验7项STOPPED、无重派发，报告/自动phase2入队程序已关闭。证据validation/cfg_stop_20261101/A100_POST_STOP_ACCEPTANCE.json及H20_AFTER.json。
+
+
+### 2026-11-01 11:14 北京：CRAFT 自动执行
+
+smoke20 FAILED，exit=1。完整日志和失败原件均保留。
+
+
+### 2026-11-01 11:14 北京：CRAFT 自动执行
+
+CRAFT 执行未完成，错误已保留：
+```
+Traceback (most recent call last):
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/craft_queue.py", line 213, in <module>
+    try:run()
+        ^^^^^
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/craft_queue.py", line 169, in run
+    if result['status']!='COMPLETE':raise RuntimeError('Single GPU smoke failed; inspect actual failure')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Single GPU smoke failed; inspect actual failure
+
+```
+
+
+### 2026-11-01 14:41 北京：实时状态与CRAFT单卡OOM核实
+
+CRAFT已于11:14单卡batch8冒烟OOM停止，0/20步，无正式训练。完整日志为RESOURCE_EXHAUSTED，单次申请224686291592 bytes≈209.25GiB；原TERMINAL的oom=false是误标，原件保留并以validation/status_20261101_1434/CRAFT_OOM_AUDIT.json更正。原supervisor已退出，其RUNNING文件是旧快照，已归档并更新STOPPED_ON_FAILURE。未降低batch、未绕过单卡门槛。当前启动CPU完整3B batch8计算图内存诊断，无GPU占用；方法成败尚无行为依据。
+
+H20 CRAFT基线E0两次均80/80完成，E1为57/160；旧FM E0复测108/160。A100保留三项整任务约142/160、152/160、128/160；variant r3四个模型完成，FM43约81/120，ctrl43未开始。中转心跳正常WAIT_CHECKPOINT，因为没有CRAFT产物，并非回传故障。A100空GPU1/2/5/6；H20-4空GPU1/2/4/5/6/7；H20-3实查8卡无compute PID。LIBERO还没训/评，预定路径缺公开base参数、数据、仿真源码，STATUS已更新不再错误沿用“无空卡”。本次证据validation/status_20261101_1434/。
+
+
+<!-- gpt-craft-memory-trace-complete-20261101-0641 -->
+### GPT：CRAFT CPU 内存形状诊断完成，尚未恢复训练
+
+完整 3B、batch=8 的损失和梯度形状诊断已结束（30417 条方程），记录见 `training/craft_20261031/recovery_20261101/MEMORY_SHAPES.json`。发现多分支扫描反向中存在单个 4.5 GiB 的权重梯度张量；这是定位线索，不是已经证实的根因或修复验收。没有更改损失、batch 或跳过单卡验收；目前没有 CRAFT 训练进程。最新运行快照与全部变体三列结果见 `docs/STATUS_20261101_1434.md`。

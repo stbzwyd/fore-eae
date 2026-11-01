@@ -1,0 +1,63 @@
+{
+  "status": "NOT_STARTED_PREPARATION_REQUIRED_IDLE_H20_AVAILABLE",
+  "utc": "2026-11-01T06:41:27.371405+00:00",
+  "free_gpus": {
+    "h20-3": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "h20-4": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "conditional_user_request": "Use available H20 cards for pi05 LIBERO training and evaluation",
+  "resource_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261101_1434/H20_3_ASSETS.json",
+  "excluded_nodes": {
+    "h20-1": "Prior user instruction: not ours; no use",
+    "h20-2": "Prior user instruction: not ours; no use"
+  },
+  "training_started": false,
+  "evaluation_started": false,
+  "automatic_gpu_launcher_installed": false,
+  "reference_recipe": {
+    "implementation": "official openpi JAX pi05_libero",
+    "repo_commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
+    "init": "gs://openpi-assets/checkpoints/pi05_base/params",
+    "dataset": "physical-intelligence/libero",
+    "train_steps": 30000,
+    "global_batch": 256,
+    "train_seed": 42,
+    "eval_suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ],
+    "trials_per_task": 50,
+    "total_eval_episodes": 2000,
+    "note": "Read from existing official config; not a claim of ready data, measured memory, or a launched training."
+  },
+  "preparation_remaining": [
+    "Locate/download and verify correct LeRobot LIBERO dataset and base params",
+    "Prepare separate LIBERO simulation source/assets/config in H20",
+    "Compute norm stats from training data",
+    "50-step smoke and one-scene rollout on truly idle reserved GPUs before full run"
+  ],
+  "local_source_sha256": {
+    "/data/yandong.wang/workspace/fore/benchmarks/openpi-fore-v2/src/openpi/training/config.py": "c34231f888dba5dc981d808765b3d98775ab845b04313bf53fcecd567c520b0d",
+    "/data/yandong.wang/workspace/fore/benchmarks/openpi-fore-v2/examples/libero/main.py": "d53748c95804ada559e3ca867305b8f755d8651c4c7f4e2723ef80aea55a3943",
+    "/data/yandong.wang/workspace/fore/benchmarks/openpi-fore-v2/examples/libero/README.md": "a2caaf5459c4b01837b73aa93a6f69e8cdf10385b39c34eba36afa85f83fafe9"
+  },
+  "note": "H20-3 now idle; inspected expected paths lack base params, LIBERO dataset and simulator source. Python environments present but end-to-end readiness not established."
+}

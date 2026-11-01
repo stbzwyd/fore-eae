@@ -1,0 +1,176 @@
+{
+  "utc": "2026-11-01T06:34:20.475714+00:00",
+  "eval/craft_h20_20261101": {
+    "phase": "EVALUATING",
+    "heartbeat": "2026-11-01T06:34:19.028043+00:00",
+    "jobs": [
+      {
+        "name": "craftdev_20261101_fm42_e0_r0",
+        "status": "COMPLETE",
+        "gpu": 1,
+        "summary": {
+          "name": "craftdev_20261101_fm42_e0_r0",
+          "complete": true,
+          "episodes": 80,
+          "expected": 80,
+          "successes": 1306,
+          "conditions": {
+            "task": {
+              "rollouts": 370,
+              "successes": 355
+            },
+            "step": {
+              "rollouts": 370,
+              "successes": 362
+            },
+            "arm": {
+              "rollouts": 344,
+              "successes": 253
+            },
+            "object": {
+              "rollouts": 219,
+              "successes": 139
+            },
+            "motion": {
+              "rollouts": 351,
+              "successes": 197
+            }
+          },
+          "time": 1793513071.9906845
+        },
+        "error": null
+      },
+      {
+        "name": "craftdev_20261101_fm42_e0_r1",
+        "status": "COMPLETE",
+        "gpu": 2,
+        "summary": {
+          "name": "craftdev_20261101_fm42_e0_r1",
+          "complete": true,
+          "episodes": 80,
+          "expected": 80,
+          "successes": 1302,
+          "conditions": {
+            "task": {
+              "rollouts": 370,
+              "successes": 351
+            },
+            "step": {
+              "rollouts": 370,
+              "successes": 363
+            },
+            "arm": {
+              "rollouts": 344,
+              "successes": 258
+            },
+            "object": {
+              "rollouts": 219,
+              "successes": 139
+            },
+            "motion": {
+              "rollouts": 351,
+              "successes": 191
+            }
+          },
+          "time": 1793513137.0820758
+        },
+        "error": null
+      },
+      {
+        "name": "craftdev_20261101_fm42_e1_r0",
+        "status": "RUNNING",
+        "gpu": 3,
+        "summary": {
+          "name": "craftdev_20261101_fm42_e1_r0",
+          "complete": false,
+          "episodes": 57,
+          "expected": 160,
+          "successes": 34,
+          "success_rate": 0.5964912280701754,
+          "calls": 1137,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 15
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 4
+            },
+            "click_alarmclock": {
+              "done": 15,
+              "successes": 13
+            },
+            "click_bell": {
+              "done": 2,
+              "successes": 2
+            },
+            "handover_block": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1793514838.4588587
+        },
+        "error": null
+      }
+    ]
+  },
+  "eval/cfg_scan_20261031": {
+    "phase": "EVALUATING",
+    "heartbeat": "2026-11-01T06:34:08.450734+00:00",
+    "jobs": [
+      {
+        "name": "h20cfg_20261031_fm42_plain_e0_r1",
+        "status": "RUNNING",
+        "gpu": 0,
+        "summary": {
+          "name": "h20cfg_20261031_fm42_plain_e0_r1",
+          "complete": false,
+          "episodes": 108,
+          "expected": 160,
+          "successes": 2033,
+          "conditions": {
+            "task": {
+              "rollouts": 584,
+              "successes": 556
+            },
+            "step": {
+              "rollouts": 584,
+              "successes": 562
+            },
+            "arm": {
+              "rollouts": 533,
+              "successes": 402
+            },
+            "object": {
+              "rollouts": 334,
+              "successes": 221
+            },
+            "motion": {
+              "rollouts": 544,
+              "successes": 292
+            }
+          },
+          "time": 1793514848.6020157
+        },
+        "error": null
+      }
+    ]
+  },
+  "gpu": "0, 143771 MiB, 9730 MiB, 3 %\n1, 143771 MiB, 1 MiB, 0 %\n2, 143771 MiB, 1 MiB, 0 %\n3, 143771 MiB, 18928 MiB, 100 %\n4, 143771 MiB, 1 MiB, 0 %\n5, 143771 MiB, 1 MiB, 0 %\n6, 143771 MiB, 1 MiB, 0 %\n7, 143771 MiB, 1 MiB, 0 %\n"
+}

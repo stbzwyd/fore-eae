@@ -1,0 +1,287 @@
+{
+  "utc": "2026-11-01T06:41:27.371405+00:00",
+  "beijing": "2026-11-01T14:41:27.371405+08:00",
+  "craft": {
+    "phase": "NEEDS_ATTENTION",
+    "utc": "2026-11-01T03:14:43.188154+00:00",
+    "owner": {
+      "pid": 2814092,
+      "start_ticks": 378024974
+    },
+    "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/craft_queue.py\", line 213, in <module>\n    try:run()\n        ^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/craft_queue.py\", line 169, in run\n    if result['status']!='COMPLETE':raise RuntimeError('Single GPU smoke failed; inspect actual failure')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Single GPU smoke failed; inspect actual failure\n"
+  },
+  "active_evaluations": {
+    "a100r2_20261030_e1_fm43cfg15_original": {
+      "state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_original/attempt0",
+        "runner": {
+          "pid": 1996777,
+          "ticks": 376423662,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_original/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_original/attempt0/job.json",
+            "--gpu",
+            "4",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 4,
+        "actual_name": "a100r2_20261030_e1_fm43cfg15_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T21:30:16.692239+00:00"
+      },
+      "summary": {
+        "name": "a100r2_20261030_e1_fm43cfg15_original",
+        "complete": false,
+        "episodes": 145,
+        "expected": 160,
+        "successes": 90,
+        "success_rate": 0.6206896551724138,
+        "calls": 2202,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 16
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 6
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 12
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 15
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 8
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 15
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 17
+          },
+          "move_stapler_pad": {
+            "done": 5,
+            "successes": 1
+          }
+        },
+        "time": 1793515262.0182595
+      }
+    },
+    "a100r2_20261030_e1_fm43cfg15_screen2": {
+      "state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_screen2/attempt0",
+        "runner": {
+          "pid": 2036028,
+          "ticks": 376485051,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_screen2/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2_20261030_e1_fm43cfg15_screen2/attempt0/job.json",
+            "--gpu",
+            "0",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 0,
+        "actual_name": "a100r2_20261030_e1_fm43cfg15_screen2",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T21:40:30.581077+00:00"
+      },
+      "summary": {
+        "name": "a100r2_20261030_e1_fm43cfg15_screen2",
+        "complete": false,
+        "episodes": 154,
+        "expected": 160,
+        "successes": 97,
+        "success_rate": 0.6298701298701299,
+        "calls": 2160,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 17
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 8
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 14
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 10
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 15
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 14
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 14
+          },
+          "move_stapler_pad": {
+            "done": 14,
+            "successes": 5
+          }
+        },
+        "time": 1793515273.9077306
+      }
+    },
+    "a100r2add_20261031_e1_fm42cfg15_original": {
+      "state": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_original/attempt0",
+        "runner": {
+          "pid": 2250133,
+          "ticks": 376880655,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+            "--attempt-dir",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_original/attempt0",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_original/attempt0/job.json",
+            "--gpu",
+            "3",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+        },
+        "gpu": 3,
+        "actual_name": "a100r2add_20261031_e1_fm42cfg15_original",
+        "primary_attempt_policy": "earliest valid native attempt, independent of score",
+        "extra_attempts": [],
+        "adopted_native_without_runner": false,
+        "started_utc": "2026-10-31T22:46:26.622081+00:00"
+      },
+      "summary": {
+        "name": "a100r2add_20261031_e1_fm42cfg15_original",
+        "complete": false,
+        "episodes": 134,
+        "expected": 160,
+        "successes": 90,
+        "success_rate": 0.6716417910447762,
+        "calls": 1939,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 16
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 8
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 14
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 16
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 10
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 14
+          },
+          "move_pillbottle_pad": {
+            "done": 14,
+            "successes": 12
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1793515257.2357833
+      }
+    }
+  },
+  "transfer": {
+    "status": "WAIT_CHECKPOINT",
+    "completed": [],
+    "failed": [],
+    "utc": "2026-11-01T06:41:12.574558+00:00"
+  },
+  "variant": {
+    "phase": "POLICY_fm43",
+    "utc": "2026-11-01T06:41:26.866600+00:00",
+    "pid": 2269199,
+    "child": {
+      "pid": 2984827,
+      "start_ticks": 378341217,
+      "uid": 1007,
+      "state": "R",
+      "argv": [
+        "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/variant_expand_20261031/worker_r3.py",
+        "--manifest",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/variant_expand_20261031/manifest_r3.json",
+        "--phase",
+        "policy",
+        "--model",
+        "fm43",
+        "--port",
+        "62334"
+      ]
+    }
+  },
+  "gpu": "0, 81920 MiB, 14108 MiB, 62 %\n1, 81920 MiB, 1 MiB, 0 %\n2, 81920 MiB, 1 MiB, 0 %\n3, 81920 MiB, 15829 MiB, 90 %\n4, 81920 MiB, 15333 MiB, 87 %\n5, 81920 MiB, 2 MiB, 0 %\n6, 81920 MiB, 1 MiB, 0 %\n7, 81920 MiB, 14145 MiB, 88 %\n"
+}

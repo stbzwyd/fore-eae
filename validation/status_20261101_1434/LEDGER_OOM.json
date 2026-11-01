@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "craft_20261031_smoke20_attempt0",
+  "name": "CRAFT真实3B单卡batch8冒烟",
+  "status": "TECHNICAL_FAILURE_OOM",
+  "seed": 42,
+  "data_change": "已批准CRAFT完整损失；参数未完成首步更新",
+  "train_machine_batch": "A100-3 / craft_20261031",
+  "eval_machine": "a100-3",
+  "eval_batch": "craft_smoke20_attempt0",
+  "eval_set_n": "0/20 training steps",
+  "whole": "GPU1峰值61344MiB；申请209.25GiB失败",
+  "verdict": "单卡门槛未通过，未启动8卡/正式训练；是技术失败，不是方法负结果；原始terminal误标oom=false已另记更正",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/runtime/jobs/smoke20/TERMINAL.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/runtime/jobs/smoke20/train_1793501468286570357.log",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261101_1434/CRAFT_OOM_AUDIT.json"
+  ],
+  "observed_utc": "2026-11-01T06:41:27.371405+00:00"
+}
