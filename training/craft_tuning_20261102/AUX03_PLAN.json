@@ -1,0 +1,43 @@
+{
+  "status": "PREPARED_NOT_STARTED",
+  "kind": "candidate parameter plan; not a new launcher",
+  "name": "craft_20261102_obj14_aux03_s42",
+  "base_launcher": "training/craft_20261102_gpu_recovery/launch.py",
+  "base_stage": "full",
+  "initialization": "checkpoints/pi05_aloha_full_base/craft_20261101_obj14_s1_s42/1000/params",
+  "single_change": "multiply all auxiliary objectives by lambda=0.3; FM weight remains 1",
+  "baseline_weights": {
+    "fm": 1.0,
+    "skill": 0.03,
+    "change": 1.0,
+    "preserve": 1.0
+  },
+  "candidate_weights": {
+    "fm": 1.0,
+    "skill": 0.009,
+    "change": 0.3,
+    "preserve": 0.3
+  },
+  "configuration_overrides": {
+    "craft_beta": 0.009,
+    "craft_gamma": 0.3
+  },
+  "unchanged": {
+    "training_seed": 42,
+    "batch_size": 64,
+    "steps": 9000,
+    "warmup_steps": 200,
+    "peak_lr": 2.5e-05,
+    "end_lr": 1e-06,
+    "ema_decay": 0.99,
+    "aux_samples": 16,
+    "cf_fraction": 0.25,
+    "data_recipe": "same as running full_gpu1",
+    "architecture": "unchanged"
+  },
+  "reason": "Test whether weaker auxiliary updates improve action regression while retaining potential instruction-following gains. Gradient conflict is a hypothesis, not established from loss magnitudes.",
+  "monitoring": "Use existing FM and auxiliary logs plus planned behavior evaluation; 14D/18D split may be prepared as diagnostic, never an extra launch gate.",
+  "workflow": "Record nonfatal engineering failures and proceed; repair execution blockers directly or retain failure and continue independent runnable work.",
+  "run_order": "Current run keeps its existing 4000-step behavioral node; this plan does not modify or restart it.",
+  "created_utc": "2026-11-02T12:39:10.293417+00:00"
+}
