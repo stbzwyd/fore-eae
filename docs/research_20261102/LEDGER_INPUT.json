@@ -1,0 +1,38 @@
+[
+  {
+    "evaluation_id": "craft_kv_20261102_tiny_attempt1",
+    "name": "KV接口诊断准备",
+    "status": "TECHNICAL_FAIL",
+    "eval_machine": "deepx-a100-40g-3 CPU",
+    "eval_batch": "craft_kv_20261102",
+    "seed": "synthetic fixture; noise42",
+    "data_change": "独立诊断；训练/队列未改",
+    "train_machine_batch": "未训练",
+    "eval_set_n": "6 NumPy contracts + tiny 2-layer Gemma; no episodes",
+    "whole": "未测",
+    "verdict": "NumPy timestep不满足真实模型JAX类型；保留原件；无行为结论",
+    "observed_utc": "2026-11-02T05:57:08.003341+00:00",
+    "sources": [
+      "eval/craft_kv_20261102/cpu_tiny_attempt1.json"
+    ]
+  },
+  {
+    "evaluation_id": "craft_kv_20261102_cpu_prepared",
+    "name": "KV接口诊断准备",
+    "status": "CPU_PASS",
+    "eval_machine": "deepx-a100-40g-3 CPU",
+    "eval_batch": "craft_kv_20261102",
+    "seed": "synthetic fixture; noise42",
+    "data_change": "独立诊断；训练/队列未改",
+    "train_machine_batch": "未训练",
+    "eval_set_n": "6 NumPy contracts + tiny 2-layer Gemma; no episodes",
+    "whole": "未测",
+    "verdict": "6合同PASS，实际小Gemma采样差4.768e-7；随机权重，不是行为证据",
+    "observed_utc": "2026-11-02T05:57:08.003341+00:00",
+    "sources": [
+      "eval/craft_kv_20261102/PREPARATION.json",
+      "eval/craft_kv_20261102/cpu_tiny_attempt2.json",
+      "eval/craft_kv_20261102/cpu_numpy_attempt2.json"
+    ]
+  }
+]

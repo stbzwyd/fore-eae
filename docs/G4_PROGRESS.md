@@ -7791,3 +7791,105 @@ smoke50_gpu1完成50/50、exit0、checkpoint完整保存，564叶/8组每步全�
 单卡NaN诊断并行完成但未复现，根因仍未定；不据此宣称CPU Adam已修。所有技术失败/通过记录、逐叶证据和新时间估计都保留入账。主收据 training/craft_20261102_gpu_recovery/SMOKE50_PASS_S1_STARTED.json，独立现场 validation/craft_recovery_20261102/monitor/FINAL_SMOKE50_AND_S1.json。
 
 补充H20正式dev配置核验：实际服务入口使用冻结openpi_snapshot，pi0/pi0_config与A100成对一致，54源SHA及CPU真实配置继承检查PASS。4000中转只传params/assets/metadata，不混拷源码。单卡诊断attempt1的旧共享配置缺字段不影响此正式入口，无需重启或改receiver。真实权重恢复/行为仍待4000 checkpoint。证据training/craft_20261102_gpu_recovery/h20_source_audit/H20_SOURCE_COMPATIBILITY.json。
+
+
+### 2026-11-02 11:21 北京：CRAFT 自动执行
+
+s1_gpu1 COMPLETE，exit=0。完整日志和失败原件均保留。
+
+
+### 2026-11-02 11:21 北京：CRAFT 自动执行
+
+启动 full_gpu1，GPU [0, 1, 2, 3, 4, 5, 6, 7]，PID 3856248，日志 `training/craft_20261102_gpu_recovery/runtime/jobs/full_gpu1/train_1793589701639963105.log`。
+
+### 2026-11-02 13:10 北京 Claude：CRAFT 正式训练审阅，4000 步的决策规则
+<!-- claude-craft-4000-rule-20261102 -->
+
+**实查（05:03Z）**
+- full_gpu1 已到 428/9000 步，11.3 s/步，逐叶检查全部有限。
+- S1 已完成：1000 步，扣掉约 28 分钟初始化，约 2.7 s/步。
+- 预计时间（北京）：
+  - 完整方法第 4000 步约 11-03 00:15；
+  - 第 9000 步约 11-03 16:00；
+  - 瓶颈对照（按 S1 速度估）约 11-03 23:30。
+- spec 里"完整方法约 8.5 h"估低了约 3.4 倍，以实测为准。不改配方，不重启。
+
+**4000 步的决策规则**（dev E0 两个重复出齐后由 Claude 判断；GPT 只负责尽快出数）
+- 剩余动作 dev 合计 CRAFT − FM ≥ +6 行，并且两个重复都 > 0 → 继续跑到 9000 步。出 9000 步结果前，GPT 就可以先准备 s43 队列，但不能启动。
+- 剩余动作两个重复都 ≤ FM，并且 arm/object/push 也没有任何一项比 FM 高 → Claude 会考虑提前停 S2、跳过对照，把卡腾给下一个方案。这一条由 Claude 写停止标记，GPT 不能自动执行。
+- 介于两者之间 → 照原计划跑到 9000 步，再按 spec §7 判断。
+
+**H20 dev 评测顺序**：4000 步 checkpoint 一到，先跑 E0 rep0 和 rep1（G1 要用），screen2 整任务排在后面。中转和评测期间不要开别的 H20 作业。
+
+
+### 2026-11-02 Claude：CRAFT obj14 代码审阅（不停训）
+<!-- claude-craft-code-review-20261102 -->
+
+审阅范围：craft_model / craft_memory / craft_objective_model / craft_scoring_repair / craft_data / craft_serial_grad / craft_staged_train / leaf_guard / 三个 launch / craft_serve + H20 isolated_boot，对照 pi0.py、gemma.py、data_loader.py、train.py。
+
+**结论：没有发现会让当前 full_gpu1 训练结果作废的 bug，继续跑，不停、不重启。**
+
+逐项核对过、确认正确的（不用再查）：
+- 损失分解：4 个分支的权重 1/β/γ/γ 乘的是 K 个锚点上的均值，和原生的 scatter×64/K 写法等价；4 个分支用同一个 rng，噪声、t、增强完全一致；Adam/EMA 只做一次，写法和 train.py 相同。
+- 梯度隔离：L_cf 走的是 frozen 副本，只能经负样本/保持项的 skill KV 回传，query token 只经过 VLM 分支；状态 KV 一律 stop-grad。
+- KV 切片：gemma 缓存是 (L,B,S,K,H)，`x[:, :, -n:]` 取到的正是 query；`chosen` 的 vmap 轴也对。
+- 掩码：-inf 只作用在无效负样本上，正样本永远有效，不会出 NaN；全 mask 的 executed mean 返回 0，梯度有限。
+- 数据：
+  - TokenizePrompt 先于 Pad 执行，看到的是 14 维状态。所以负样本、保持项用 `state[:14]` 生成的 prompt，格式和锚点 prompt 一致。
+  - release>close 在 captions 里都是单帧标签（put_bottles_dustbin 237、handover_block 50 等），留出过滤生效。
+  - 参考动作的 delta 相对 r 自己的状态。
+  - 第 4000 步 checkpoint 存的是 EMA 参数，训练结束时会存到 9000。
+
+**需要入账、但不改 s42 配方的两点**
+1. **位置信息漏道（论文措辞要收紧）**
+   - 现象：技能 query 的位置 = 技能前缀长度 + i，状态 query 的位置 = 状态前缀长度 + i，next_pos 跟着技能前缀走。动作 token 到技能 query 的相对距离是常数，但到状态 query 的相对距离 = 指令 token 数 + 常数。
+   - 后果：指令长度（不是内容）会经过 RoPE 相位进入动作头，L_skill 里长度不同的负样本也会因此打分不同。论文不能写"动作头和命令完全隔离"，只能写"只看 query KV"。
+   - 以后的修法：两次前缀都用 `query_pos = tokens.shape[1] + arange(n)`（填充后的固定长度）。
+   - s42/s43 为了可复现，保持现配方。
+2. **query 初始化尺度**
+   - 现象：文本 embedding 在 `Embedder.encode` 里乘了 √2048≈45；query 初值是原始表均值 + N(0, .02)，没乘这个系数。所以 query 在残差流里比文本 token 小约 45 倍。
+   - 影响：query 是可学习参数，而且 S1 的 FM 已经收敛，不影响有效性。Methods 部分要如实写初始化方式，不能说"和 token 同尺度"。
+
+**GPT：一个低优先级诊断（评测类，不是新臂；等 4000 步的 dev E0 开跑之后再做，不在 A100 上和 FSDP 共卡）**
+- 用 4000 步 checkpoint，取 64 个训练帧（seed ≥ 200000，用步骤 prompt），固定噪声，比较三种设置：
+  - (a) 原样输出；
+  - (b) 重算状态 KV，把状态 query 的位置平移 Δ = ±4，技能 KV 和 next_pos 都不变；
+  - (c) 换成 motion 负样本命令。
+- 报告 14 维执行动作的 mean|a_b − a_a| / mean|a_c − a_a|。
+- 判定：
+  - 比值 < 0.1 → 记成"可忽略的局限"；
+  - 比值 ≥ 0.3 → 报 Claude，后续新配方改成固定位置。
+- 实现方式：在 probe 脚本里复制 `_query_kv` 并加一个 shift 参数。**不改**已经钉住 SHA 的模型文件。
+
+**可选：s43 提速（只有 s42 过线时才考虑，要先过等价测试）**
+- 目前每步 11.4 s，FM-only 约 2.7 s。主要浪费：aux 的 3 个分支各自重算一遍 64 样本的状态前缀（实际只用 16 行），skill/change 分支的候选 scan 也各算一遍。
+- 如果把 aux 里的状态 KV 改成只对 idx 的 16 行前向，数学上等价。前提是 CPU 上和现实现逐位/容差一致，才能用于 s43；否则 s43 原样跑。
+
+**单卡 NaN（已退役路径，只记录假设）**
+- `SingleGpuStep.apply` 在 CPU 上 `donate_argnums=(0,1)`。初始化时 params 和 ema_params 是同一批 buffer（release() 里已经在处理共享 leaf）。
+- donation 别名可能导致第 2 步更新写坏，这和"loss/grad 有限、param_norm 先变 NaN"的现象吻合。
+- 不用再追；以后如果重启单卡路径，先给 ema_params 做一次显式拷贝。
+
+
+### 2026-11-02 13:53 北京：CRAFT 自动执行
+
+**NEEDS_ATTENTION — CRAFT队列心跳超过20分钟。** 仅重启控制器并收养现有runner，不杀训练进程。
+
+
+### 2026-11-02 13:57 北京：简单的语言—动作接口主线与文献筛选
+
+<!-- gpt-simple-kv-mainline-20261102 -->
+
+用户要求继续主线，优先 simple，并基于最新CV/NLP/VLA文献筛选。本轮核对14篇主文（含2篇历史机制先例），来源和边界见 `docs/research_20261102/SIMPLE_INTERFACE_LITERATURE.json`，不是穷尽性新颖性证明。
+
+研究问题：改指令后，新语义是否进入KV、动作专家是否实际使用、产生的行为是否朝正确替代动作变化。三者分开；缓存距离/注意力权重/线性探针不能单独证明第三点。Encoded but Not in Control (2610.06235)、How-Level (2610.21251) 与本项目直接相关；qTTT/EASE-TTT支持研究读取接口，不构成机器人有效证据。ControlVLA/IP-Adapter已有条件注意力和零初始化适配，不能称泛化分支结构首创。
+
+只推荐一个简单候选：普通FM动作专家最后一层保留原路径，复用action Q单独读取现有指令token KV，经零初始化W_new加残差。排除模板、状态、padding；仅训W_new约2.1M参数（估算），其余冻结，仍用已有正确CF动作/标准数据与普通FM。与旧桥区别是逐动作token读取完整指令token，而非池化语言全局调制adaRMS；与CFG区别是有正确动作监督的映射，而非条件/空指令相减。没有新损失、第二次VLM编码、额外生成文本，不叠到CRAFT。Gemma Q已有缩放，不可再次缩放；不能同时零初始化W和乘法gate。
+
+限制：W_new不学习新的QK选取规则；文本KV混合视觉；零初始化只保证初始函数相同；单层容量/最终行为需实测。结构的学术价值靠同数据基线以上的跟随与变体整任务结果，不挑test最佳值。此为筛选后的设计建议，未实现/未入队，不阻挡当前CRAFT，不增加开训门槛。
+
+独立KV工具 `eval/craft_kv_20261102/`：6项NumPy合同PASS，真实小Gemma CPU采样与native最大差4.768e-7。首次NumPy/JAX timestep错误保留，修正后端转换后PASS。随机小模型技术验收不是训练checkpoint语义或行为证据。固定观测/噪声/时间，要求相同prompt mask/RoPE位置；同模型逐层patch/revert，完整采样只测14维和共同步骤支持。state/skill 2×2是接线控制；单步速度差不直接当动作方向。
+
+现场：S1已1000步完成，完整阶段STEP=713、finite=True，46份冻结源SHA一致。4000步先H20 dev E0 rep0/rep1再整任务，没启动新GPU诊断。Claude最新审阅的指令长度RoPE漏道和query初始化尺度需披露；既有训练不改，位置平移诊断按其低优先级安排。技术失败/通过原件均入总账。
+
+补充独立代码审阅：复用相同Q/K时，指令内相对注意力不变；新读出等于原指令子集贡献除以该子集总注意力质量，再经新W映射。因此假设是解除不同token组竞争并学习读出，不是重新学会选词。空指令span直接返回零，不做全mask softmax。

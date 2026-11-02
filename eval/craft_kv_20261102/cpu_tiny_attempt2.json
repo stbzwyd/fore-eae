@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "scope": "CPU actual tiny Gemma architecture; not real checkpoint or behavior",
+  "native_sample_max_abs_diff": 4.76837158203125e-07,
+  "same_prompt_exact": true,
+  "report": {
+    "checkpoint_identity": "CPU random tiny Gemma fixture; not a checkpoint",
+    "diagnostic_only": true,
+    "sampled_actions": true,
+    "skill_cache_max_abs": 3.12318217754364,
+    "state_cache_max_abs": 0.0,
+    "wiring_controls": {
+      "AA_vs_AB": {
+        "valid_frames": 6,
+        "delta_rms": 0.0,
+        "delta_l2": 0.0,
+        "relative_delta_l2": 0.0
+      },
+      "BA_vs_BB": {
+        "valid_frames": 6,
+        "delta_rms": 0.0,
+        "delta_l2": 0.0,
+        "relative_delta_l2": 0.0
+      }
+    },
+    "responses": {
+      "AA": {
+        "valid_frames": 6,
+        "delta_rms": 0.0,
+        "delta_l2": 0.0,
+        "relative_delta_l2": 0.0
+      },
+      "BA": {
+        "valid_frames": 6,
+        "delta_rms": 0.05937198972471729,
+        "delta_l2": 0.5441532741473147,
+        "relative_delta_l2": 0.04741984263272024
+      },
+      "AB": {
+        "valid_frames": 6,
+        "delta_rms": 0.0,
+        "delta_l2": 0.0,
+        "relative_delta_l2": 0.0
+      },
+      "BB": {
+        "valid_frames": 6,
+        "delta_rms": 0.05937198972471729,
+        "delta_l2": 0.5441532741473147,
+        "relative_delta_l2": 0.04741984263272024
+      },
+      "patch_A_with_B:0": {
+        "valid_frames": 6,
+        "delta_rms": 0.0,
+        "delta_l2": 0.0,
+        "relative_delta_l2": 0.0
+      },
+      "revert_B_to_A:0": {
+        "valid_frames": 6,
+        "delta_rms": 0.05937198972471729,
+        "delta_l2": 0.5441532741473147,
+        "relative_delta_l2": 0.04741984263272024
+      },
+      "patch_A_with_B:1": {
+        "valid_frames": 6,
+        "delta_rms": 0.05937198972471729,
+        "delta_l2": 0.5441532741473147,
+        "relative_delta_l2": 0.04741984263272024
+      },
+      "revert_B_to_A:1": {
+        "valid_frames": 6,
+        "delta_rms": 0.0,
+        "delta_l2": 0.0,
+        "relative_delta_l2": 0.0
+      },
+      "patch_A_with_B:0,1": {
+        "valid_frames": 6,
+        "delta_rms": 0.05937198972471729,
+        "delta_l2": 0.5441532741473147,
+        "relative_delta_l2": 0.04741984263272024
+      },
+      "revert_B_to_A:0,1": {
+        "valid_frames": 6,
+        "delta_rms": 0.0,
+        "delta_l2": 0.0,
+        "relative_delta_l2": 0.0
+      }
+    },
+    "caveat": "2x2 is wiring/isolation only; cache differences are not semantic correctness. Layer patches may be off-distribution."
+  }
+}

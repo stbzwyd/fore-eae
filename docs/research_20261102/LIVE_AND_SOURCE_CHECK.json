@@ -1,0 +1,43 @@
+{
+  "observed_utc": "2026-11-02T05:57:08.003341+00:00",
+  "host": "deepx-a100-40g-3",
+  "craft_step": {
+    "step": 713,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.007445842027664185,
+      "craft_neg_arm": 0.9375,
+      "craft_neg_motion": 0.875,
+      "craft_neg_object": 0.6875,
+      "craft_pres": 0.008075874298810959,
+      "craft_ref_arm_verb": 0.125,
+      "craft_ref_exact": 0.625,
+      "craft_skill": 0.8637474775314331,
+      "craft_skill_acc": 0.4375,
+      "craft_valid": 0.34375,
+      "fm_loss": 0.003142785979434848,
+      "grad_norm": 0.17015235126018524,
+      "loss": 0.04457692429423332,
+      "param_norm": 1807.136962890625
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-02T05:56:58.876353+00:00"
+  },
+  "pinned_files_checked": 46,
+  "pinned_mismatch": [],
+  "probe_source_mismatch": []
+}

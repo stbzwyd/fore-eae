@@ -1,0 +1,18 @@
+{
+  "status": "CPU_PREPARED",
+  "real_checkpoint_tested": false,
+  "gpu_started": false,
+  "training_modified": false,
+  "numpy_receipt": "cpu_numpy_attempt2.json",
+  "tiny_receipt": "cpu_tiny_attempt2.json",
+  "preserved_failure": "cpu_tiny_attempt1.json",
+  "source_sha256": {
+    "test_tiny_real_model.py": "431910cb6e99cfdf414e755e691386585ae681217b66e06c29b7f9eb47c735bd",
+    "test_diagnostic.py": "6ec2c60e418864c9131dd614f5ec565d8b0e0200e4a4e6d6c0cc021a044674bc",
+    "diagnostic.py": "b4c1594ff0a91c59a4748b44a616359a2c6b8735dee804ba060d2ab0bcf93794"
+  },
+  "notes": [
+    "Tiny real-model test covers backend/cache/Euler path; final expert shape compatibility is covered by NumPy contracts.",
+    "No semantic or rollout evidence; no new training gate."
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "created_utc": "2026-11-02T05:57:08.003341+00:00",
+  "scope": "14 selected primary works; includes two historical mechanism priors; not exhaustive novelty proof",
+  "papers": [
+    {
+      "title": "Encoded but Not in Control",
+      "field": "VLA",
+      "source": "https://arxiv.org/html/2610.06235v1",
+      "date_or_revision": "2026-10-05",
+      "evidence": "指令目标可被解码，动作仍可能沿原策略；检查动作头的文本贡献。",
+      "implication_and_limit": "区分编码、消费和行为；未验证本候选。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "Do VLAs Really Follow Instructions? How-Level",
+      "field": "VLA",
+      "source": "https://arxiv.org/html/2610.21251v2",
+      "date_or_revision": "2026-10-22",
+      "evidence": "分段指令提高响应性，但没有稳定提高成功率。",
+      "implication_and_limit": "与步骤指令数据高度相关；响应增强不等于正确执行。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "RoboFollow",
+      "field": "VLA",
+      "source": "https://arxiv.org/html/2609.25636v1",
+      "date_or_revision": "2026-09",
+      "evidence": "区分意图与执行；多行为场景下强VLM、QA或CFG仍有跟随缺口。",
+      "implication_and_limit": "不构成CFG永远无效的证明。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "IGAR",
+      "field": "VLA",
+      "source": "https://arxiv.org/html/2603.06001v2",
+      "date_or_revision": "2026-07-02 revision",
+      "evidence": "重标定文本注意力，含相矛盾/不可满足指令测试。",
+      "implication_and_limit": "减少原任务成功不等于正确替代行为，不选作主线。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "APT",
+      "field": "VLA",
+      "source": "https://arxiv.org/html/2606.12366v2",
+      "date_or_revision": "2026",
+      "evidence": "先学视觉动作先验，再以门控接入语言。",
+      "implication_and_limit": "支持保留先验、学习条件接口；完整两阶段不能证明小分支。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "Flatness / SAM",
+      "field": "VLA",
+      "source": "https://arxiv.org/html/2606.23641v1",
+      "date_or_revision": "2026-06",
+      "evidence": "同数据下优化方式改善语言跟随。",
+      "implication_and_limit": "数据以外存在改进空间；不并开优化器路线。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "Let’s (not) just put things in Context: qTTT",
+      "field": "NLP",
+      "source": "https://arxiv.org/html/2512.13898v1",
+      "date_or_revision": "2025-12-15",
+      "evidence": "保持KV、调整Q以改善长上下文读取。",
+      "implication_and_limit": "支持改变读取；本候选训练输出映射而非Q，无机器人验证。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "EASE-TTT",
+      "field": "NLP",
+      "source": "https://arxiv.org/html/2606.06906v1",
+      "date_or_revision": "2026-06-05",
+      "evidence": "Q侧更新结合检索证据的软注意力目标。",
+      "implication_and_limit": "正确监督重要；不据此增加注意力辅助loss。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "Spectral Query-Key Product Weight Steering",
+      "field": "VLM",
+      "source": "https://arxiv.org/html/2606.20419v2",
+      "date_or_revision": "2026-08-28 revision",
+      "evidence": "调整QK主导谱模式，缓解VLM幻觉。",
+      "implication_and_limit": "跨专家矩形Q/K不能直接照搬等宽推导。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "KV Cache Steering for Controlling Frozen LLMs",
+      "field": "NLP",
+      "source": "https://arxiv.org/html/2507.08799v2",
+      "date_or_revision": "2025-09-26 revision",
+      "evidence": "成对提示KV差异注入冻结模型。",
+      "implication_and_limit": "KV差异已有先例；不保证正确机器人动作，不再开引导扫描。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "SteerVLM",
+      "field": "VLM",
+      "source": "https://arxiv.org/html/2510.26769v1",
+      "date_or_revision": "2025-10",
+      "evidence": "冻结VLM中加入门控注意力控制模块。",
+      "implication_and_limit": "局部接口可训练；完整方案超出simple要求。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "Attention-space Contrastive Guidance",
+      "field": "VLM",
+      "source": "https://arxiv.org/html/2601.13707v3",
+      "date_or_revision": "2026-10-23 revision",
+      "evidence": "在注意力空间对比视觉与遮蔽分支以减轻幻觉。",
+      "implication_and_limit": "单次前向仍可能有混杂；不选择另一套CFG。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "ControlVLA",
+      "field": "VLA historical mechanism prior",
+      "source": "https://arxiv.org/html/2506.16211v1",
+      "date_or_revision": "2025-06-19",
+      "evidence": "独立条件注意力及零初始化投影适配冻结策略。",
+      "implication_and_limit": "最接近先例；本候选仅读现有指令KV，不增加物体编码器。",
+      "source_type": "primary paper"
+    },
+    {
+      "title": "IP-Adapter",
+      "field": "CV historical mechanism prior",
+      "source": "https://arxiv.org/abs/2308.06721",
+      "date_or_revision": "2023-08",
+      "evidence": "冻结扩散模型中解耦文本与图像条件注意力。",
+      "implication_and_limit": "独立归一化已有先例，图像结果不能当VLA证据。",
+      "source_type": "primary paper"
+    }
+  ],
+  "selected_candidate": {
+    "status": "design recommendation; not implemented or queued",
+    "name": "末层指令KV读取残差",
+    "base": "ordinary FM policy, not added to CRAFT",
+    "formula": "h_new = h_original + W_new concat_heads(softmax(Q_action K_command^T / sqrt(d)) V_command)",
+    "location": "last action attention; after original gated attention residual, before FFN",
+    "trainable": "only zero-initialized W_new, no bias",
+    "frozen": "all existing parameters including Q/K/V",
+    "estimated_parameters": 2097152,
+    "tokens": "instruction span; exclude template/state/padding, verify tokenizer spans",
+    "supervision": "existing correct CF actions plus standard data, original mixture and ordinary FM",
+    "implementation_cautions": [
+      "Reused Gemma Q is already scaled; do not scale twice.",
+      "Do not zero both W and a multiplicative gate.",
+      "An empty instruction span must return zero without all-masked softmax; preserve original RoPE positions."
+    ],
+    "limits": [
+      "QK selection parameters frozen; queries still depend on action/noise input.",
+      "Text-position KV is visually contextualized, not pure language.",
+      "Zero init preserves initialization only, not post-training success.",
+      "Single-layer output mapping may lack capacity.",
+      "Separate normalization is a hypothesis, not established cause.",
+      "Additional attention each denoising step has nonzero cost, not benchmarked.",
+      "Strong ControlVLA/IP-Adapter overlap; no claim this branch is first.",
+      "With unchanged Q/K and token masks, per-head text-only softmax preserves relative attention among instruction tokens: H_text = H_original,text / mass_text. It changes group normalization and output mapping, not word selection."
+    ]
+  },
+  "current_work": {
+    "craft": "continue pinned run and 4000-step dev",
+    "probe": "CPU prepared, not trained checkpoint/rollout evidence",
+    "new_training": false,
+    "new_h20_job": false
+  },
+  "selection_rule": "One candidate; no added research gate. Same-data matched comparison and variant/standard full-task execution determine value."
+}
