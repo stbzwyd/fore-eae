@@ -1,0 +1,160 @@
+{
+  "returncode": 0,
+  "stderr": "",
+  "remote": {
+    "utc": "2026-11-02T12:28:32.647782+00:00",
+    "state.json": {
+      "phase": "WAIT_NEXT_CHECKPOINT",
+      "pid": 248987,
+      "heartbeat_utc": "2026-11-02T12:28:12.872974+00:00",
+      "registered_jobs": 3,
+      "jobs": {
+        "craftdev_20261101_fm42_e0_r0": {
+          "status": "COMPLETE",
+          "started_utc": "2026-11-01T02:57:56.132908+00:00",
+          "finished_utc": "2026-11-01T06:04:50.564281+00:00",
+          "summary": {
+            "name": "craftdev_20261101_fm42_e0_r0",
+            "complete": true,
+            "episodes": 80,
+            "expected": 80,
+            "successes": 1306,
+            "conditions": {
+              "task": {
+                "rollouts": 370,
+                "successes": 355
+              },
+              "step": {
+                "rollouts": 370,
+                "successes": 362
+              },
+              "arm": {
+                "rollouts": 344,
+                "successes": 253
+              },
+              "object": {
+                "rollouts": 219,
+                "successes": 139
+              },
+              "motion": {
+                "rollouts": 351,
+                "successes": 197
+              }
+            },
+            "time": 1793513071.9906845
+          }
+        },
+        "craftdev_20261101_fm42_e0_r1": {
+          "status": "COMPLETE",
+          "started_utc": "2026-11-01T02:57:56.133912+00:00",
+          "finished_utc": "2026-11-01T06:05:51.644053+00:00",
+          "summary": {
+            "name": "craftdev_20261101_fm42_e0_r1",
+            "complete": true,
+            "episodes": 80,
+            "expected": 80,
+            "successes": 1302,
+            "conditions": {
+              "task": {
+                "rollouts": 370,
+                "successes": 351
+              },
+              "step": {
+                "rollouts": 370,
+                "successes": 363
+              },
+              "arm": {
+                "rollouts": 344,
+                "successes": 258
+              },
+              "object": {
+                "rollouts": 219,
+                "successes": 139
+              },
+              "motion": {
+                "rollouts": 351,
+                "successes": 191
+              }
+            },
+            "time": 1793513137.0820758
+          }
+        },
+        "craftdev_20261101_fm42_e1_r0": {
+          "status": "COMPLETE",
+          "started_utc": "2026-11-01T02:57:56.134836+00:00",
+          "finished_utc": "2026-11-01T10:22:35.670157+00:00",
+          "summary": {
+            "name": "craftdev_20261101_fm42_e1_r0",
+            "complete": true,
+            "episodes": 160,
+            "expected": 160,
+            "successes": 98,
+            "success_rate": 0.6125,
+            "calls": 2338,
+            "aborts": 0,
+            "abort_rate_per_call": 0.0,
+            "tasks": {
+              "beat_block_hammer": {
+                "done": 20,
+                "successes": 15
+              },
+              "blocks_ranking_size": {
+                "done": 20,
+                "successes": 4
+              },
+              "click_alarmclock": {
+                "done": 20,
+                "successes": 15
+              },
+              "click_bell": {
+                "done": 20,
+                "successes": 8
+              },
+              "handover_block": {
+                "done": 20,
+                "successes": 13
+              },
+              "move_can_pot": {
+                "done": 20,
+                "successes": 17
+              },
+              "move_pillbottle_pad": {
+                "done": 20,
+                "successes": 16
+              },
+              "move_stapler_pad": {
+                "done": 20,
+                "successes": 10
+              }
+            },
+            "time": 1793528541.4309552
+          }
+        }
+      }
+    },
+    "keeper.json": {
+      "status": "RUNNING",
+      "pid": 197866,
+      "controller": {
+        "pid": 248987,
+        "ticks": 818562885,
+        "uid": 0,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/controller_r2.py",
+          "--run"
+        ],
+        "state": "R",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/controller_r2.py"
+      },
+      "restarts": 1,
+      "utc": "2026-11-02T12:28:22.694794+00:00"
+    },
+    "process_present": {
+      "state.json": true,
+      "keeper.json": true
+    }
+  }
+}

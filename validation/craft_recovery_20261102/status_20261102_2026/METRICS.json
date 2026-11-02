@@ -1,0 +1,672 @@
+{
+  "status": "READ_ONLY_TRAINING_TREND_AUDIT",
+  "observed_utc": "2026-11-02T12:28:57.211321+00:00",
+  "source": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/full_gpu1/train_1793589701639963105.log",
+    "sha256": "e52348a2aedf414a4977ffc53103bedb67371040284984c037524f182c34d366",
+    "bytes": 421492,
+    "nul_bytes": 96633
+  },
+  "method": "Read complete log snapshot, remove NUL for parsing, find every Step record, sort by step. Physical log tail is stale progress output and cannot be treated as latest. Step metrics are trainer means since previous log_interval=100; statistics below summarize these logged aggregates. Not held-out or behavioral evidence.",
+  "aggregation_source": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/code/pi05/scripts/train.py",
+    "lines": [
+      282,
+      294
+    ],
+    "sha256": "a9900421f941e14523f0227c512de05b5ac6ed6a1f326a48a222392c402eaa95"
+  },
+  "records": [
+    {
+      "step": 800,
+      "metrics": {
+        "craft_aux_valid": 0.9975,
+        "craft_change": 0.0066,
+        "craft_neg_arm": 0.7756,
+        "craft_neg_motion": 0.93,
+        "craft_neg_object": 0.5981,
+        "craft_pres": 0.0051,
+        "craft_ref_arm_verb": 0.1675,
+        "craft_ref_exact": 0.4013,
+        "craft_skill": 0.8748,
+        "craft_skill_acc": 0.4571,
+        "craft_valid": 0.3739,
+        "fm_loss": 0.0038,
+        "grad_norm": 0.2414,
+        "loss": 0.0417,
+        "param_norm": 1807.1537
+      }
+    },
+    {
+      "step": 900,
+      "metrics": {
+        "craft_aux_valid": 0.9987,
+        "craft_change": 0.0065,
+        "craft_neg_arm": 0.795,
+        "craft_neg_motion": 0.9156,
+        "craft_neg_object": 0.5687,
+        "craft_pres": 0.0072,
+        "craft_ref_arm_verb": 0.1644,
+        "craft_ref_exact": 0.38,
+        "craft_skill": 0.9636,
+        "craft_skill_acc": 0.4155,
+        "craft_valid": 0.3847,
+        "fm_loss": 0.0035,
+        "grad_norm": 0.2106,
+        "loss": 0.0461,
+        "param_norm": 1807.1953
+      }
+    },
+    {
+      "step": 1000,
+      "metrics": {
+        "craft_aux_valid": 1.0,
+        "craft_change": 0.007,
+        "craft_neg_arm": 0.7906,
+        "craft_neg_motion": 0.9181,
+        "craft_neg_object": 0.5694,
+        "craft_pres": 0.0058,
+        "craft_ref_arm_verb": 0.1506,
+        "craft_ref_exact": 0.4075,
+        "craft_skill": 0.8829,
+        "craft_skill_acc": 0.4794,
+        "craft_valid": 0.3766,
+        "fm_loss": 0.0036,
+        "grad_norm": 0.2167,
+        "loss": 0.0429,
+        "param_norm": 1807.2362
+      }
+    },
+    {
+      "step": 1100,
+      "metrics": {
+        "craft_aux_valid": 0.9969,
+        "craft_change": 0.0059,
+        "craft_neg_arm": 0.7744,
+        "craft_neg_motion": 0.915,
+        "craft_neg_object": 0.5844,
+        "craft_pres": 0.0069,
+        "craft_ref_arm_verb": 0.1569,
+        "craft_ref_exact": 0.4019,
+        "craft_skill": 0.8581,
+        "craft_skill_acc": 0.5313,
+        "craft_valid": 0.3759,
+        "fm_loss": 0.0044,
+        "grad_norm": 0.2252,
+        "loss": 0.043,
+        "param_norm": 1807.282
+      }
+    },
+    {
+      "step": 1200,
+      "metrics": {
+        "craft_aux_valid": 1.0,
+        "craft_change": 0.0083,
+        "craft_neg_arm": 0.7844,
+        "craft_neg_motion": 0.9212,
+        "craft_neg_object": 0.5694,
+        "craft_pres": 0.0073,
+        "craft_ref_arm_verb": 0.1525,
+        "craft_ref_exact": 0.3931,
+        "craft_skill": 0.8032,
+        "craft_skill_acc": 0.5481,
+        "craft_valid": 0.3806,
+        "fm_loss": 0.0047,
+        "grad_norm": 0.3293,
+        "loss": 0.0445,
+        "param_norm": 1807.3264
+      }
+    },
+    {
+      "step": 1300,
+      "metrics": {
+        "craft_aux_valid": 1.0,
+        "craft_change": 0.0111,
+        "craft_neg_arm": 0.7887,
+        "craft_neg_motion": 0.9144,
+        "craft_neg_object": 0.5681,
+        "craft_pres": 0.0106,
+        "craft_ref_arm_verb": 0.1656,
+        "craft_ref_exact": 0.3956,
+        "craft_skill": 0.6998,
+        "craft_skill_acc": 0.6281,
+        "craft_valid": 0.3744,
+        "fm_loss": 0.0059,
+        "grad_norm": 0.5563,
+        "loss": 0.0486,
+        "param_norm": 1807.3722
+      }
+    },
+    {
+      "step": 1400,
+      "metrics": {
+        "craft_aux_valid": 0.9969,
+        "craft_change": 0.0097,
+        "craft_neg_arm": 0.7688,
+        "craft_neg_motion": 0.9169,
+        "craft_neg_object": 0.5856,
+        "craft_pres": 0.0114,
+        "craft_ref_arm_verb": 0.1662,
+        "craft_ref_exact": 0.3875,
+        "craft_skill": 0.6351,
+        "craft_skill_acc": 0.6373,
+        "craft_valid": 0.3753,
+        "fm_loss": 0.0062,
+        "grad_norm": 0.6553,
+        "loss": 0.0464,
+        "param_norm": 1807.4159
+      }
+    },
+    {
+      "step": 1500,
+      "metrics": {
+        "craft_aux_valid": 0.9987,
+        "craft_change": 0.0097,
+        "craft_neg_arm": 0.7906,
+        "craft_neg_motion": 0.9169,
+        "craft_neg_object": 0.605,
+        "craft_pres": 0.0111,
+        "craft_ref_arm_verb": 0.1731,
+        "craft_ref_exact": 0.3881,
+        "craft_skill": 0.6417,
+        "craft_skill_acc": 0.6264,
+        "craft_valid": 0.3736,
+        "fm_loss": 0.0065,
+        "grad_norm": 0.5225,
+        "loss": 0.0465,
+        "param_norm": 1807.4589
+      }
+    },
+    {
+      "step": 1600,
+      "metrics": {
+        "craft_aux_valid": 0.9987,
+        "craft_change": 0.009,
+        "craft_neg_arm": 0.7744,
+        "craft_neg_motion": 0.9237,
+        "craft_neg_object": 0.5913,
+        "craft_pres": 0.0115,
+        "craft_ref_arm_verb": 0.1519,
+        "craft_ref_exact": 0.4094,
+        "craft_skill": 0.5901,
+        "craft_skill_acc": 0.6548,
+        "craft_valid": 0.3773,
+        "fm_loss": 0.0064,
+        "grad_norm": 0.4501,
+        "loss": 0.0446,
+        "param_norm": 1807.5001
+      }
+    },
+    {
+      "step": 1700,
+      "metrics": {
+        "craft_aux_valid": 0.9994,
+        "craft_change": 0.0094,
+        "craft_neg_arm": 0.7925,
+        "craft_neg_motion": 0.9312,
+        "craft_neg_object": 0.5662,
+        "craft_pres": 0.012,
+        "craft_ref_arm_verb": 0.1769,
+        "craft_ref_exact": 0.3937,
+        "craft_skill": 0.6018,
+        "craft_skill_acc": 0.656,
+        "craft_valid": 0.3659,
+        "fm_loss": 0.0065,
+        "grad_norm": 0.5205,
+        "loss": 0.0459,
+        "param_norm": 1807.5375
+      }
+    },
+    {
+      "step": 1800,
+      "metrics": {
+        "craft_aux_valid": 0.9981,
+        "craft_change": 0.0114,
+        "craft_neg_arm": 0.785,
+        "craft_neg_motion": 0.9206,
+        "craft_neg_object": 0.5894,
+        "craft_pres": 0.0104,
+        "craft_ref_arm_verb": 0.1644,
+        "craft_ref_exact": 0.4019,
+        "craft_skill": 0.588,
+        "craft_skill_acc": 0.6312,
+        "craft_valid": 0.3664,
+        "fm_loss": 0.0066,
+        "grad_norm": 0.5265,
+        "loss": 0.046,
+        "param_norm": 1807.5759
+      }
+    },
+    {
+      "step": 1900,
+      "metrics": {
+        "craft_aux_valid": 0.9975,
+        "craft_change": 0.0143,
+        "craft_neg_arm": 0.7887,
+        "craft_neg_motion": 0.9225,
+        "craft_neg_object": 0.5694,
+        "craft_pres": 0.0163,
+        "craft_ref_arm_verb": 0.1719,
+        "craft_ref_exact": 0.3956,
+        "craft_skill": 0.6002,
+        "craft_skill_acc": 0.6561,
+        "craft_valid": 0.3777,
+        "fm_loss": 0.0079,
+        "grad_norm": 1.2037,
+        "loss": 0.0566,
+        "param_norm": 1807.6207
+      }
+    },
+    {
+      "step": 2000,
+      "metrics": {
+        "craft_aux_valid": 1.0,
+        "craft_change": 0.0152,
+        "craft_neg_arm": 0.7738,
+        "craft_neg_motion": 0.9075,
+        "craft_neg_object": 0.605,
+        "craft_pres": 0.0172,
+        "craft_ref_arm_verb": 0.1375,
+        "craft_ref_exact": 0.4025,
+        "craft_skill": 0.6217,
+        "craft_skill_acc": 0.66,
+        "craft_valid": 0.383,
+        "fm_loss": 0.0096,
+        "grad_norm": 1.1836,
+        "loss": 0.0606,
+        "param_norm": 1807.6652
+      }
+    },
+    {
+      "step": 2100,
+      "metrics": {
+        "craft_aux_valid": 1.0,
+        "craft_change": 0.0169,
+        "craft_neg_arm": 0.7869,
+        "craft_neg_motion": 0.9162,
+        "craft_neg_object": 0.5875,
+        "craft_pres": 0.0194,
+        "craft_ref_arm_verb": 0.1637,
+        "craft_ref_exact": 0.4038,
+        "craft_skill": 0.597,
+        "craft_skill_acc": 0.6488,
+        "craft_valid": 0.367,
+        "fm_loss": 0.0105,
+        "grad_norm": 1.1335,
+        "loss": 0.0647,
+        "param_norm": 1807.7085
+      }
+    },
+    {
+      "step": 2200,
+      "metrics": {
+        "craft_aux_valid": 0.9994,
+        "craft_change": 0.0187,
+        "craft_neg_arm": 0.7894,
+        "craft_neg_motion": 0.9231,
+        "craft_neg_object": 0.5856,
+        "craft_pres": 0.0225,
+        "craft_ref_arm_verb": 0.1756,
+        "craft_ref_exact": 0.3981,
+        "craft_skill": 0.6106,
+        "craft_skill_acc": 0.6628,
+        "craft_valid": 0.3769,
+        "fm_loss": 0.0119,
+        "grad_norm": 1.9005,
+        "loss": 0.0715,
+        "param_norm": 1807.7491
+      }
+    },
+    {
+      "step": 2300,
+      "metrics": {
+        "craft_aux_valid": 0.9994,
+        "craft_change": 0.0161,
+        "craft_neg_arm": 0.795,
+        "craft_neg_motion": 0.9175,
+        "craft_neg_object": 0.5731,
+        "craft_pres": 0.0222,
+        "craft_ref_arm_verb": 0.17,
+        "craft_ref_exact": 0.3806,
+        "craft_skill": 0.6131,
+        "craft_skill_acc": 0.6547,
+        "craft_valid": 0.3784,
+        "fm_loss": 0.012,
+        "grad_norm": 1.4002,
+        "loss": 0.0688,
+        "param_norm": 1807.7914
+      }
+    },
+    {
+      "step": 2400,
+      "metrics": {
+        "craft_aux_valid": 1.0,
+        "craft_change": 0.0198,
+        "craft_neg_arm": 0.8044,
+        "craft_neg_motion": 0.8988,
+        "craft_neg_object": 0.5969,
+        "craft_pres": 0.0239,
+        "craft_ref_arm_verb": 0.1681,
+        "craft_ref_exact": 0.4094,
+        "craft_skill": 0.5902,
+        "craft_skill_acc": 0.6675,
+        "craft_valid": 0.3831,
+        "fm_loss": 0.0136,
+        "grad_norm": 1.9748,
+        "loss": 0.075,
+        "param_norm": 1807.834
+      }
+    },
+    {
+      "step": 2500,
+      "metrics": {
+        "craft_aux_valid": 0.9944,
+        "craft_change": 0.0196,
+        "craft_neg_arm": 0.7694,
+        "craft_neg_motion": 0.9275,
+        "craft_neg_object": 0.575,
+        "craft_pres": 0.0264,
+        "craft_ref_arm_verb": 0.185,
+        "craft_ref_exact": 0.3844,
+        "craft_skill": 0.6018,
+        "craft_skill_acc": 0.6867,
+        "craft_valid": 0.3614,
+        "fm_loss": 0.0142,
+        "grad_norm": 2.1966,
+        "loss": 0.0782,
+        "param_norm": 1807.874
+      }
+    },
+    {
+      "step": 2600,
+      "metrics": {
+        "craft_aux_valid": 0.9994,
+        "craft_change": 0.0223,
+        "craft_neg_arm": 0.7944,
+        "craft_neg_motion": 0.9181,
+        "craft_neg_object": 0.5644,
+        "craft_pres": 0.0314,
+        "craft_ref_arm_verb": 0.1569,
+        "craft_ref_exact": 0.3781,
+        "craft_skill": 0.5337,
+        "craft_skill_acc": 0.7256,
+        "craft_valid": 0.3675,
+        "fm_loss": 0.0163,
+        "grad_norm": 2.6931,
+        "loss": 0.086,
+        "param_norm": 1807.9131
+      }
+    },
+    {
+      "step": 2700,
+      "metrics": {
+        "craft_aux_valid": 0.9969,
+        "craft_change": 0.0167,
+        "craft_neg_arm": 0.795,
+        "craft_neg_motion": 0.9156,
+        "craft_neg_object": 0.6012,
+        "craft_pres": 0.0273,
+        "craft_ref_arm_verb": 0.1675,
+        "craft_ref_exact": 0.395,
+        "craft_skill": 0.5413,
+        "craft_skill_acc": 0.7215,
+        "craft_valid": 0.3606,
+        "fm_loss": 0.015,
+        "grad_norm": 1.5411,
+        "loss": 0.0752,
+        "param_norm": 1807.9534
+      }
+    }
+  ],
+  "windows": [
+    {
+      "log_step_range": [
+        0,
+        500
+      ],
+      "logged_aggregate_count": 0,
+      "logged_steps": [],
+      "statistics": null,
+      "missing_reason": "No complete Step metric records currently recoverable in this log range; not imputed"
+    },
+    {
+      "log_step_range": [
+        800,
+        1000
+      ],
+      "logged_aggregate_count": 3,
+      "logged_steps": [
+        800,
+        900,
+        1000
+      ],
+      "statistics": {
+        "fm_loss": {
+          "mean_of_logged_aggregates": 0.0036333333333333335,
+          "median_of_logged_aggregates": 0.0036,
+          "min_logged_aggregate": 0.0035,
+          "max_logged_aggregate": 0.0038
+        },
+        "craft_skill": {
+          "mean_of_logged_aggregates": 0.9071,
+          "median_of_logged_aggregates": 0.8829,
+          "min_logged_aggregate": 0.8748,
+          "max_logged_aggregate": 0.9636
+        },
+        "craft_skill_acc": {
+          "mean_of_logged_aggregates": 0.45066666666666666,
+          "median_of_logged_aggregates": 0.4571,
+          "min_logged_aggregate": 0.4155,
+          "max_logged_aggregate": 0.4794
+        },
+        "craft_change": {
+          "mean_of_logged_aggregates": 0.0067,
+          "median_of_logged_aggregates": 0.0066,
+          "min_logged_aggregate": 0.0065,
+          "max_logged_aggregate": 0.007
+        },
+        "craft_pres": {
+          "mean_of_logged_aggregates": 0.006033333333333333,
+          "median_of_logged_aggregates": 0.0058,
+          "min_logged_aggregate": 0.0051,
+          "max_logged_aggregate": 0.0072
+        },
+        "grad_norm": {
+          "mean_of_logged_aggregates": 0.22290000000000001,
+          "median_of_logged_aggregates": 0.2167,
+          "min_logged_aggregate": 0.2106,
+          "max_logged_aggregate": 0.2414
+        },
+        "loss": {
+          "mean_of_logged_aggregates": 0.04356666666666667,
+          "median_of_logged_aggregates": 0.0429,
+          "min_logged_aggregate": 0.0417,
+          "max_logged_aggregate": 0.0461
+        }
+      },
+      "missing_reason": null
+    },
+    {
+      "log_step_range": [
+        1000,
+        1500
+      ],
+      "logged_aggregate_count": 6,
+      "logged_steps": [
+        1000,
+        1100,
+        1200,
+        1300,
+        1400,
+        1500
+      ],
+      "statistics": {
+        "fm_loss": {
+          "mean_of_logged_aggregates": 0.005216666666666666,
+          "median_of_logged_aggregates": 0.0053,
+          "min_logged_aggregate": 0.0036,
+          "max_logged_aggregate": 0.0065
+        },
+        "craft_skill": {
+          "mean_of_logged_aggregates": 0.7534666666666667,
+          "median_of_logged_aggregates": 0.7515000000000001,
+          "min_logged_aggregate": 0.6351,
+          "max_logged_aggregate": 0.8829
+        },
+        "craft_skill_acc": {
+          "mean_of_logged_aggregates": 0.5751,
+          "median_of_logged_aggregates": 0.58725,
+          "min_logged_aggregate": 0.4794,
+          "max_logged_aggregate": 0.6373
+        },
+        "craft_change": {
+          "mean_of_logged_aggregates": 0.008616666666666667,
+          "median_of_logged_aggregates": 0.009000000000000001,
+          "min_logged_aggregate": 0.0059,
+          "max_logged_aggregate": 0.0111
+        },
+        "craft_pres": {
+          "mean_of_logged_aggregates": 0.00885,
+          "median_of_logged_aggregates": 0.00895,
+          "min_logged_aggregate": 0.0058,
+          "max_logged_aggregate": 0.0114
+        },
+        "grad_norm": {
+          "mean_of_logged_aggregates": 0.41755,
+          "median_of_logged_aggregates": 0.42589999999999995,
+          "min_logged_aggregate": 0.2167,
+          "max_logged_aggregate": 0.6553
+        },
+        "loss": {
+          "mean_of_logged_aggregates": 0.045316666666666665,
+          "median_of_logged_aggregates": 0.04545,
+          "min_logged_aggregate": 0.0429,
+          "max_logged_aggregate": 0.0486
+        }
+      },
+      "missing_reason": null
+    },
+    {
+      "log_step_range": [
+        2300,
+        2700
+      ],
+      "logged_aggregate_count": 5,
+      "logged_steps": [
+        2300,
+        2400,
+        2500,
+        2600,
+        2700
+      ],
+      "statistics": {
+        "fm_loss": {
+          "mean_of_logged_aggregates": 0.01422,
+          "median_of_logged_aggregates": 0.0142,
+          "min_logged_aggregate": 0.012,
+          "max_logged_aggregate": 0.0163
+        },
+        "craft_skill": {
+          "mean_of_logged_aggregates": 0.57602,
+          "median_of_logged_aggregates": 0.5902,
+          "min_logged_aggregate": 0.5337,
+          "max_logged_aggregate": 0.6131
+        },
+        "craft_skill_acc": {
+          "mean_of_logged_aggregates": 0.6912,
+          "median_of_logged_aggregates": 0.6867,
+          "min_logged_aggregate": 0.6547,
+          "max_logged_aggregate": 0.7256
+        },
+        "craft_change": {
+          "mean_of_logged_aggregates": 0.0189,
+          "median_of_logged_aggregates": 0.0196,
+          "min_logged_aggregate": 0.0161,
+          "max_logged_aggregate": 0.0223
+        },
+        "craft_pres": {
+          "mean_of_logged_aggregates": 0.02624,
+          "median_of_logged_aggregates": 0.0264,
+          "min_logged_aggregate": 0.0222,
+          "max_logged_aggregate": 0.0314
+        },
+        "grad_norm": {
+          "mean_of_logged_aggregates": 1.96116,
+          "median_of_logged_aggregates": 1.9748,
+          "min_logged_aggregate": 1.4002,
+          "max_logged_aggregate": 2.6931
+        },
+        "loss": {
+          "mean_of_logged_aggregates": 0.07664,
+          "median_of_logged_aggregates": 0.0752,
+          "min_logged_aggregate": 0.0688,
+          "max_logged_aggregate": 0.086
+        }
+      },
+      "missing_reason": null
+    }
+  ],
+  "latest_durable_step": {
+    "step": 2786,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.020464032888412476,
+      "craft_neg_arm": 0.875,
+      "craft_neg_motion": 0.9375,
+      "craft_neg_object": 0.75,
+      "craft_pres": 0.017589891329407692,
+      "craft_ref_arm_verb": 0.125,
+      "craft_ref_exact": 0.5625,
+      "craft_skill": 0.812248170375824,
+      "craft_skill_acc": 0.5,
+      "craft_valid": 0.421875,
+      "fm_loss": 0.02163144014775753,
+      "grad_norm": 0.9202942252159119,
+      "loss": 0.08405280858278275,
+      "param_norm": 1808.0020751953125
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-02T12:28:48.989040+00:00"
+  },
+  "nonfinite": {
+    "log_term_hits": {
+      "NaN": 0,
+      "NONFINITE": 0,
+      "RESOURCE_EXHAUSTED": 0,
+      "out of memory": 0,
+      "Traceback": 0
+    },
+    "nonfinite_receipts": [],
+    "scope": "Available log and live leaf guard; absence of errors does not mean loss is improving"
+  },
+  "throughput": {
+    "start_step": 967,
+    "start_utc": "2026-11-02T06:44:57.127883+00:00",
+    "end_step": 2786,
+    "end_utc": "2026-11-02T12:28:48.989040+00:00",
+    "seconds_per_update": 11.3424195475536,
+    "eta_4000_beijing": "2026-11-03T00:18:18.686371+08:00",
+    "eta_9000_beijing": "2026-11-03T16:03:30.784108+08:00",
+    "eta_excludes": "checkpoint save, transfer, evaluation and future interruptions"
+  },
+  "interpretation": [
+    "No present nonfinite leaf or OOM evidence; trainer continues.",
+    "Skill discrimination improves while FM/change/preserve error and gradient norm rise across many aggregated windows, not merely one noisy batch.",
+    "This raises a real risk that better training-side skill discrimination is not improving action regression; causal mechanism and rollout effect remain untested.",
+    "Do not stop or alter recipe from these metrics; retain authorized 4000-step behavioral decision."
+  ]
+}

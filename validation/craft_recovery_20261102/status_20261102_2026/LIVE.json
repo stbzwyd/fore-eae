@@ -1,0 +1,85 @@
+{
+  "observed_utc": "2026-11-02T12:31:15.035368+00:00",
+  "training": {
+    "step": 2798,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.014778460375964642,
+      "craft_neg_arm": 0.875,
+      "craft_neg_motion": 0.875,
+      "craft_neg_object": 0.625,
+      "craft_pres": 0.019801119342446327,
+      "craft_ref_arm_verb": 0.3125,
+      "craft_ref_exact": 0.5625,
+      "craft_skill": 0.6351830959320068,
+      "craft_skill_acc": 0.5625,
+      "craft_valid": 0.328125,
+      "fm_loss": 0.021812165156006813,
+      "grad_norm": 1.1414960622787476,
+      "loss": 0.07544723898172379,
+      "param_norm": 1808.0062255859375
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-02T12:31:04.552429+00:00"
+  },
+  "queue": {
+    "phase": "ADOPTING_full_gpu1",
+    "utc": "2026-11-02T12:31:12.373807+00:00",
+    "owner": {
+      "pid": 3953416,
+      "start_ticks": 388259095
+    },
+    "child": {
+      "pid": 3856248,
+      "start_ticks": 387172158
+    }
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-02T12:31:04.394805+00:00",
+    "owner": {
+      "pid": 3791734,
+      "start_ticks": 386496749
+    },
+    "child": {
+      "pid": 3953416,
+      "start_ticks": 388259095
+    },
+    "attempt": 2
+  },
+  "transfer": {
+    "status": "WAIT_CHECKPOINT",
+    "objective_revision": "obj14_tmask_20261101",
+    "source_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests",
+    "completed": [],
+    "failed": [],
+    "owner": {
+      "pid": 3393651,
+      "start_ticks": 381593074,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "watch"
+      ]
+    },
+    "utc": "2026-11-02T12:30:57.736015+00:00"
+  },
+  "pinned_source_count": 46,
+  "pinned_mismatches": []
+}

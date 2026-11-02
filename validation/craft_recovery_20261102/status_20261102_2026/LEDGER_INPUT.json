@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "craft_obj14_full_s42_training_trend_20261102_2026",
+  "name": "CRAFT运行中训练趋势审计",
+  "status": "RUNNING_TRAINING_RISK",
+  "seed": 42,
+  "data_change": "配方不变；只读聚合日志及远端状态",
+  "train_machine_batch": "A100-3 / full_gpu1",
+  "eval_machine": "A100-3 training logs + H20-4 status",
+  "eval_batch": "status_20261102_2026",
+  "eval_set_n": "800–1000三聚合点 vs 2300–2700五聚合点；无CRAFT rollout",
+  "whole": "CRAFT未测；同批FM screen2 98/160",
+  "verdict": "FM上升3.9倍，skill判别改善；非行为结论，继续既有4000节点",
+  "observed_utc": "2026-11-02T12:31:15.035368+00:00",
+  "sources": [
+    "validation/craft_recovery_20261102/status_20261102_2026/METRICS.json",
+    "validation/craft_recovery_20261102/status_20261102_2026/H20.json",
+    "validation/craft_recovery_20261102/status_20261102_2026/LIVE.json"
+  ]
+}
