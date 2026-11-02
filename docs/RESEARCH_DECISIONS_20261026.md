@@ -933,3 +933,14 @@ H20链路13项CPU合同PASS并实际部署：新中转3393640/3393651，H20 cont
 收据：`training/craft_20261101_objective_fix/DEPLOYMENT_VERIFIED.json`、`RECIPE_COMPARE.json`；`transfers/craft_objective_20261101/DEPLOYMENT_FINAL.json`。
 
 补充时间更正：上条“19:58北京”是草拟标题误差，实际部署收据为2026-11-01 11:56:18Z（19:56北京）；新试跑实际启动11:54:27Z。进程、状态和验收内容不变，以JSON时间戳为准。
+
+
+### 2026-11-02 09:30 北京：CRAFT直接8卡试跑已实际启动
+
+<!-- gpt-craft-gpu50-started-20261102 -->
+
+8卡smoke50_gpu1在09:29启动，supervisor3791734、queue3791736、runner3791742、trainer3791743。8卡锁已取得，初始化中，尚未完成更新；不能记成50步通过或正式训练。旧单卡失败保留，本次不再等single重试。
+
+新增逐叶guard已CPU通过：完整目标和FM-only的非零Adam/EMA更新与原路径逐位一致，覆盖8组（输入params/opt/EMA、grads、updates、输出opt/params/EMA）；注入mu NaN准确定位具体路径，上一正常STEP不覆盖。队列CPU验证50失败不进入正式、通过自动三段、OOM才允许原K8回退。41个原源SHA保持，含新模块共46个源SHA固定。
+
+新runtime：training/craft_20261102_gpu_recovery/runtime。旧obj14 H20outbox保持，现有中转和H20 dev控制器健康；旧失败已追加总账。单卡CPU/完整两batch重放并行定位，不阻挡8卡。恢复代码/验证和初始化收据即刻提交GitHub，试跑结果另追加。

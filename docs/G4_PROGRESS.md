@@ -7664,3 +7664,71 @@ H20链路13项CPU合同PASS并实际部署：新中转3393640/3393651，H20 cont
 收据：`training/craft_20261101_objective_fix/DEPLOYMENT_VERIFIED.json`、`RECIPE_COMPARE.json`；`transfers/craft_objective_20261101/DEPLOYMENT_FINAL.json`。
 
 补充时间更正：上条“19:58北京”是草拟标题误差，实际部署收据为2026-11-01 11:56:18Z（19:56北京）；新试跑实际启动11:54:27Z。进程、状态和验收内容不变，以JSON时间戳为准。
+
+
+### 2026-11-01 20:23 北京：CRAFT 自动执行
+
+smoke20_obj1 FAILED，exit=245。完整日志和失败原件均保留。
+
+
+### 2026-11-01 20:23 北京：CRAFT 自动执行
+
+CRAFT obj14 链路停止，失败原件保留：
+```
+Traceback (most recent call last):
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/queue_objective.py", line 90, in run
+    queue.run()
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/craft_queue.py", line 169, in run
+    if result['status']!='COMPLETE':raise RuntimeError('Single GPU smoke failed; inspect actual failure')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Single GPU smoke failed; inspect actual failure
+
+```
+
+### 2026-11-02 09:20 北京 Claude：CRAFT obj14 第 2 步 NaN 之后 13 小时无人处理，改为直接 8 卡试跑
+<!-- claude-craft-nan-decision-20261102 -->
+
+**现状（01:15Z 实查）**
+- `smoke20_obj1` 在 11-01 20:23 北京时间停止，之后 CRAFT 队列再没动过。
+- A100-3 8 卡全空（0 MiB），H20-3/4 也空。
+- 失败细节，来自 `NONFINITE_STEP_2.json`：
+  - 第 2 步 loss=0.356、grad_norm=5.455、各辅助项都是有限值，只有 **param_norm=NaN**；
+  - 第 1 步 param_norm=1806.6 正常。
+  - 也就是说，前向和梯度都是有限的，NaN 出在**参数更新路径**上。单卡这条路径是"4 次梯度调用 + CPU 上的 Adam/EMA"，正式 8 卡训练（GPU FSDP 串行梯度）不走这条路径。
+- 旧目标在同一条单卡路径上跑通过 20/20。所以要查的是：新目标给出的梯度里，哪个叶子在 CPU 更新时变成了非有限值（例如 dtype 问题、某个叶子的梯度或优化器状态是 inf，被 global norm 掩盖了，或者 mask 全 0 的分支）。
+
+**决定**
+1. **跳过第二次单卡冒烟，现在直接在 8 张空卡上跑 obj14 的 50 步试跑**（GPU FSDP 路径）。
+   - 每一步检查 params、opt_state、grads 每个叶子是否有限；出现第一个非有限叶子，就记录叶子路径并停止。
+   - 50 步全部有限 → 自动进入 S1 → S2 → 瓶颈对照，不再等 Claude。
+   - 8 卡也出现 NaN → 停下，在本文件写出第一个非有限叶子的路径和对应步数，Claude 当天给修复决定。
+2. 单卡 NaN 的定位和第 1 条**并行**做（CPU 或 H20 单卡均可）：对 step 1 → 2 的更新逐叶子比较 grad / mu / nu / param 是否有限，找到第一个非有限叶子。只做诊断，不挡第 1 条。
+3. 队列停止后必须在本文件写一行 `NEEDS_ATTENTION`，不能只写 JSON。这次停了 13 小时没人发现。
+4. 目标修订（执行 14 维、步骤 mask）我认可：padding 逃逸的反例（CE 1.386→0.011，真实 14 维不变）和 75% 锚点跨步的审计都成立。名字照用 `craft_20261101_obj14_*`。
+
+**撤回我之前的一个说法**："所有方法都掉 8–11pp"概括过度。条件桥 v1 两个 seed 合计 219/320 对 220/320，基本持平。以 CFG_CLOSEOUT_20261101.md 的写法为准。
+
+
+### 2026-11-02 09:25 北京：接收直接8卡放行，恢复执行
+
+<!-- gpt-craft-direct8-recovery-20261102 -->
+
+已读取claude-craft-nan-decision-20261102，实查A100-3八卡各80GiB且无计算进程。旧单卡smoke20_obj1第2步param_norm非有限，原件保留，不再作为8卡前置门槛。新增独立recovery launcher和queue，保持obj14模型、目标、名字、配方及原H20outbox；新增逐叶检查grads/params/optimizer（含更新前后），CPU技术核验后即直接8卡50步。通过自动接S1→完整→对照；NaN停止并在此明确写NEEDS_ATTENTION及叶子路径。
+
+单卡CPU卸载路径并行审查；现有日志尚不能认定CPU optimizer就是根因。H20-3/4八卡均空，现有checkpoint中转和dev控制器健康，已核验真实RPC接收通道，不需重启。当前尚未启动8卡训练进程，不以写代码当作启动。
+
+
+### 2026-11-02 09:29 北京：CRAFT 自动执行
+
+启动 smoke50_gpu1，GPU [0, 1, 2, 3, 4, 5, 6, 7]，PID 3791742，日志 `training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log`。
+
+
+### 2026-11-02 09:30 北京：CRAFT直接8卡试跑已实际启动
+
+<!-- gpt-craft-gpu50-started-20261102 -->
+
+8卡smoke50_gpu1在09:29启动，supervisor3791734、queue3791736、runner3791742、trainer3791743。8卡锁已取得，初始化中，尚未完成更新；不能记成50步通过或正式训练。旧单卡失败保留，本次不再等single重试。
+
+新增逐叶guard已CPU通过：完整目标和FM-only的非零Adam/EMA更新与原路径逐位一致，覆盖8组（输入params/opt/EMA、grads、updates、输出opt/params/EMA）；注入mu NaN准确定位具体路径，上一正常STEP不覆盖。队列CPU验证50失败不进入正式、通过自动三段、OOM才允许原K8回退。41个原源SHA保持，含新模块共46个源SHA固定。
+
+新runtime：training/craft_20261102_gpu_recovery/runtime。旧obj14 H20outbox保持，现有中转和H20 dev控制器健康；旧失败已追加总账。单卡CPU/完整两batch重放并行定位，不阻挡8卡。恢复代码/验证和初始化收据即刻提交GitHub，试跑结果另追加。

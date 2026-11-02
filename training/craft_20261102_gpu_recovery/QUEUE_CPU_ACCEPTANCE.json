@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "fail": false,
+      "oom": false,
+      "calls": [
+        "smoke50_gpu1",
+        "s1_gpu1",
+        "full_gpu1",
+        "control_gpu1"
+      ],
+      "status": "PASS"
+    },
+    {
+      "fail": true,
+      "oom": false,
+      "calls": [
+        "smoke50_gpu1"
+      ],
+      "status": "PASS"
+    },
+    {
+      "fail": true,
+      "oom": true,
+      "calls": [
+        "smoke50_gpu1",
+        "smoke50_k8_gpu1",
+        "s1_gpu1",
+        "full_gpu1",
+        "control_gpu1"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "same_h20_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests",
+  "original_attempt_untouched": true
+}

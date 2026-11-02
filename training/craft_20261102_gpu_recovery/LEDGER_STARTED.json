@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "craft_obj14_smoke50_gpu1_20261102",
+  "name": "CRAFT authorized direct8GPU50 with per-leaf finite checks",
+  "status": "RUNNING_INITIALIZATION",
+  "eval_machine": "deepx-a100-40g-3",
+  "eval_batch": "craft_obj14_gpu_recovery_20261102",
+  "seed": 42,
+  "data_change": "No objective/data/recipe change; directGPUFSDP path and every-leaf diagnostics",
+  "train_machine_batch": "A100-3 / smoke50_gpu1 / GPUs0-7",
+  "eval_set_n": "50 updates requested; no completed step verified at launch receipt",
+  "panels": {},
+  "whole": {
+    "leaf_guard_cpu": "PASS",
+    "queue_cpu": "PASS",
+    "original_source_sha": "41 unchanged"
+  },
+  "verdict": "Technical recovery started; no behavior evidence. Explicit user waiver of singleGPU smoke. NaN stops with leafpath; PASS auto S1/full/control.",
+  "observed_utc": "2026-11-02T01:30:00.796529+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/DEPLOYMENT_VERIFIED.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/RECOVERY_ACCEPTANCE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/LEAF_GUARD_CPU_attempt2.json"
+  ]
+}

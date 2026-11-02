@@ -1,0 +1,89 @@
+{
+  "status": "PASS_WAITING_CHECKPOINT",
+  "observed_utc": "2026-11-02T01:25:04.822222+00:00",
+  "h20_3_free_gpus": 8,
+  "h20_4_free_gpus": 8,
+  "h20_controller": {
+    "pid": 248987,
+    "start_ticks": 818562885,
+    "state": "S",
+    "uid": 0,
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-u",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/controller_r2.py",
+      "--run"
+    ]
+  },
+  "h20_keeper": {
+    "pid": 197866,
+    "start_ticks": 818543367,
+    "state": "S",
+    "uid": 0,
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/controller_r2.py",
+      "--supervise"
+    ]
+  },
+  "h20_phase": "WAIT_NEXT_CHECKPOINT",
+  "h20_heartbeat": "2026-11-02T01:23:46.059939+00:00",
+  "registered_jobs": 3,
+  "job_statuses": {
+    "craftdev_20261101_fm42_e0_r0": "COMPLETE",
+    "craftdev_20261101_fm42_e0_r1": "COMPLETE",
+    "craftdev_20261101_fm42_e1_r0": "COMPLETE"
+  },
+  "received": [],
+  "source_watch": {
+    "pid": 3393651,
+    "start_ticks": 381593074,
+    "state": "S",
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+      "watch"
+    ]
+  },
+  "source_supervisor": {
+    "pid": 3393640,
+    "start_ticks": 381593058,
+    "state": "S",
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+      "supervise"
+    ]
+  },
+  "receiver_ping": {
+    "ok": true,
+    "free": 4312612667392
+  },
+  "source_sha_checks": {
+    "transfers/craft_objective_20261101/handoff.py": true,
+    "transfers/craft_objective_20261101/check_cpu.py": true,
+    "transfers/craft_20261101/handoff.py": true
+  },
+  "receiver_sha_checks": {
+    "transfers/craft_objective_20261101/handoff.py": true,
+    "transfers/craft_objective_20261101/check_cpu.py": true,
+    "transfers/craft_20261101/handoff.py": true
+  },
+  "required_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests",
+  "required_experiments": [
+    "craft_20261101_obj14_full_s42",
+    "craft_20261101_obj14_fmonly_s42"
+  ],
+  "reconnection_performed": false,
+  "training_or_eval_mutated": false,
+  "limitation": "Current connectivity and process health verified; a future checkpoint transfer/evaluation is not yet complete."
+}

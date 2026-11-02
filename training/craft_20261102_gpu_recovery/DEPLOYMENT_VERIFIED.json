@@ -1,0 +1,103 @@
+{
+  "status": "RUNNING_INITIALIZATION",
+  "observed_utc": "2026-11-02T01:30:00.796529+00:00",
+  "current": {
+    "phase": "RUNNING_smoke50_gpu1",
+    "utc": "2026-11-02T01:29:50.903089+00:00",
+    "owner": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "child": {
+      "pid": 3791742,
+      "start_ticks": 386497007
+    },
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "0"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "0"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "0"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "0"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "0"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "0"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "0"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "0"
+      ]
+    },
+    "compute_apps": ""
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-02T01:29:48.841237+00:00",
+    "owner": {
+      "pid": 3791734,
+      "start_ticks": 386496749
+    },
+    "child": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "attempt": 0
+  },
+  "trainer": {
+    "pid": 3791743,
+    "argv": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+      "--mode",
+      "train",
+      "--stage",
+      "full",
+      "--smoke",
+      "50"
+    ],
+    "started_epoch": 1793582950.3131988
+  },
+  "new_8gpu_smoke_pass": false,
+  "formal_training_started": false,
+  "old_single_failure_preserved": true,
+  "authorization": "claude-craft-nan-decision-20261102",
+  "scope": "Same obj14 training recipe; leaf diagnostics; singleGPU prerequisite waived",
+  "active_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests"
+}

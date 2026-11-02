@@ -1,0 +1,90 @@
+{
+  "step": 5,
+  "finite": false,
+  "metrics": {
+    "craft_aux_valid": 0.0,
+    "craft_change": 0.21910002827644348,
+    "craft_neg_arm": 0.0,
+    "craft_neg_motion": 0.0,
+    "craft_neg_object": 0.0,
+    "craft_pres": 0.05477500706911087,
+    "craft_ref_arm_verb": 0.0,
+    "craft_ref_exact": 0.0,
+    "craft_skill": 0.24152503907680511,
+    "craft_skill_acc": 0.0,
+    "craft_valid": 0.0,
+    "fm_loss": 0.12365886569023132,
+    "grad_norm": 0.5239028334617615,
+    "loss": 0.2541263699531555,
+    "param_norm": 0.5462636351585388
+  },
+  "checked_leaves": 22,
+  "groups": [
+    "params_before",
+    "opt_state_before",
+    "ema_before",
+    "grads",
+    "updates",
+    "opt_state_after",
+    "params_after",
+    "ema_after"
+  ],
+  "first_nonfinite_leaf": {
+    "index": 3,
+    "group": "opt_state_before",
+    "path": "[0].mu['bias'].value",
+    "dtype": "float32",
+    "shape": [
+      2
+    ]
+  },
+  "nonfinite_leaves": [
+    {
+      "index": 3,
+      "group": "opt_state_before",
+      "path": "[0].mu['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "index": 11,
+      "group": "updates",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "index": 14,
+      "group": "opt_state_after",
+      "path": "[0].mu['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "index": 18,
+      "group": "params_after",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "index": 20,
+      "group": "ema_after",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    }
+  ],
+  "nonfinite_metrics": {},
+  "utc": "2026-11-02T01:25:37.593769+00:00"
+}

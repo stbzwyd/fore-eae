@@ -1,0 +1,187 @@
+{
+  "leaves": [
+    {
+      "group": "params_before",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "params_before",
+      "path": "['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "opt_state_before",
+      "path": "[0].count",
+      "dtype": "int32",
+      "shape": []
+    },
+    {
+      "group": "opt_state_before",
+      "path": "[0].mu['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "opt_state_before",
+      "path": "[0].mu['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "opt_state_before",
+      "path": "[0].nu['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "opt_state_before",
+      "path": "[0].nu['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "ema_before",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "ema_before",
+      "path": "['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "grads",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "grads",
+      "path": "['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "updates",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "updates",
+      "path": "['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "opt_state_after",
+      "path": "[0].count",
+      "dtype": "int32",
+      "shape": []
+    },
+    {
+      "group": "opt_state_after",
+      "path": "[0].mu['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "opt_state_after",
+      "path": "[0].mu['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "opt_state_after",
+      "path": "[0].nu['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "opt_state_after",
+      "path": "[0].nu['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "params_after",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "params_after",
+      "path": "['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "group": "ema_after",
+      "path": "['bias'].value",
+      "dtype": "float32",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "group": "ema_after",
+      "path": "['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2
+      ]
+    }
+  ],
+  "ordering": "update-inputs, grads, updates, optimizer, parameters, EMA"
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "full_actual_update_maxdiff": 0,
+  "fm_only_actual_update_maxdiff": 0,
+  "optimizer_maxdiff": 0,
+  "ema_maxdiff": 0,
+  "parameter_change": 0.001000046730041504,
+  "checked_leaf_count": 22,
+  "finite_groups": [
+    "params_before",
+    "opt_state_before",
+    "ema_before",
+    "grads",
+    "updates",
+    "opt_state_after",
+    "params_after",
+    "ema_after"
+  ],
+  "nan_injected_optimizer_first_leaf": {
+    "index": 3,
+    "group": "opt_state_before",
+    "path": "[0].mu['bias'].value",
+    "dtype": "float32",
+    "shape": [
+      2
+    ]
+  },
+  "finite_last_step_preserved": true,
+  "proxy_strips_diagnostic_vector": true,
+  "host_transfer": "only Boolean vector and ordinary scalar metrics; no full tensors",
+  "fixture": "Tiny NNX update-only contract; reference annotation check disabled for compact CPU fixture only",
+  "fixture_directory": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/leaf_guard_cpu_fixture_1793582881944161208",
+  "scientific_improvement_claim": false
+}

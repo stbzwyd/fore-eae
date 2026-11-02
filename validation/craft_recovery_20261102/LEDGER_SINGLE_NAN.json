@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "craft_obj14_smoke20_obj1_20261101",
+  "name": "CRAFT objective-repaired singleGPU smoke nonfinite stop",
+  "status": "FAILED_NONFINITE_STEP2",
+  "eval_machine": "deepx-a100-40g-3",
+  "eval_batch": "craft_obj14_20261101",
+  "seed": 42,
+  "data_change": "Executable14D/current-step auxiliary objective; singleGPU staged CPU optimizer",
+  "train_machine_batch": "A100-3 / smoke20_obj1",
+  "eval_set_n": "1 completed finite update; step2 detected nonfinite param_norm",
+  "panels": {},
+  "whole": {
+    "step": 2,
+    "loss": 0.3561468720436096,
+    "grad_norm": 5.455076694488525,
+    "param_norm": "NaN"
+  },
+  "verdict": "Technical failure, not behavior evidence. Latest user decision waives further singleGPU smoke and authorizes guarded8GPU50. CPU cause not established.",
+  "observed_utc": "2026-11-02T01:25:01.943526+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/jobs/smoke20_obj1/NONFINITE_STEP_2.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/jobs/smoke20_obj1/TERMINAL.json"
+  ]
+}

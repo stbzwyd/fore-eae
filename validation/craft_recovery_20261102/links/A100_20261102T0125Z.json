@@ -1,0 +1,97 @@
+{
+  "utc": "2026-11-02T01:24:09.697958+00:00",
+  "files": {
+    "transfers/craft_objective_20261101/STATE.json": {
+      "status": "WAIT_CHECKPOINT",
+      "objective_revision": "obj14_tmask_20261101",
+      "source_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests",
+      "completed": [],
+      "failed": [],
+      "owner": {
+        "pid": 3393651,
+        "start_ticks": 381593074,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+          "watch"
+        ]
+      },
+      "utc": "2026-11-02T01:23:53.093178+00:00"
+    },
+    "transfers/craft_objective_20261101/SUPERVISOR.json": {
+      "status": "RUNNING",
+      "owner": {
+        "pid": 3393640,
+        "start_ticks": 381593058,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+          "supervise"
+        ]
+      },
+      "child": {
+        "pid": 3393651,
+        "start_ticks": 381593074,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+          "watch"
+        ]
+      },
+      "attempt": 0,
+      "utc": "2026-11-02T01:24:04.794016+00:00"
+    },
+    "training/craft_20261101_objective_fix/runtime/CURRENT.json": {
+      "phase": "NEEDS_ATTENTION",
+      "utc": "2026-11-01T12:23:46.167258+00:00",
+      "owner": {
+        "pid": 3395041,
+        "start_ticks": 381608646
+      },
+      "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/queue_objective.py\", line 90, in run\n    queue.run()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/craft_queue.py\", line 169, in run\n    if result['status']!='COMPLETE':raise RuntimeError('Single GPU smoke failed; inspect actual failure')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Single GPU smoke failed; inspect actual failure\n",
+      "objective_revision": "obj14_tmask_20261101"
+    },
+    "training/craft_20261101_objective_fix/runtime/SUPERVISOR.json": {
+      "status": "STOPPED_NEEDS_ATTENTION",
+      "utc": "2026-11-01T12:23:50.734914+00:00"
+    }
+  },
+  "transfer_watch": {
+    "pid": 3393651,
+    "start_ticks": 381593074,
+    "state": "S",
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+      "watch"
+    ]
+  },
+  "transfer_supervisor": {
+    "pid": 3393640,
+    "start_ticks": 381593058,
+    "state": "S",
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+      "supervise"
+    ]
+  },
+  "sha_checks": {
+    "transfers/craft_objective_20261101/handoff.py": true,
+    "transfers/craft_objective_20261101/check_cpu.py": true,
+    "transfers/craft_20261101/handoff.py": true
+  },
+  "new_checkpoint_events": []
+}
