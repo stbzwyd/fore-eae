@@ -1,0 +1,74 @@
+{
+  "returncode": 0,
+  "stderr": "",
+  "remote": {
+    "utc": "2026-11-02T15:15:56.229051+00:00",
+    "phase": "WAIT_NEXT_CHECKPOINT",
+    "heartbeat": "2026-11-02T15:15:41.134266+00:00",
+    "controller_pid": 248987,
+    "keeper_status": "RUNNING",
+    "keeper_utc": "2026-11-02T15:15:46.392869+00:00",
+    "jobs": {
+      "craftdev_20261101_fm42_e0_r0": "COMPLETE",
+      "craftdev_20261101_fm42_e0_r1": "COMPLETE",
+      "craftdev_20261101_fm42_e1_r0": "COMPLETE"
+    },
+    "gpu": "0, 3007 MiB, 66 %\n1, 2 MiB, 0 %\n2, 2936 MiB, 64 %\n3, 2936 MiB, 67 %\n4, 2 MiB, 0 %\n5, 2 MiB, 0 %\n6, 2936 MiB, 67 %\n7, 2936 MiB, 71 %\n"
+  },
+  "observed_utc": "2026-11-02T15:15:56.679160+00:00",
+  "a100_step": {
+    "step": 3670,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.015788361430168152,
+      "craft_neg_arm": 0.6875,
+      "craft_neg_motion": 1.0,
+      "craft_neg_object": 0.625,
+      "craft_pres": 0.01917613111436367,
+      "craft_ref_arm_verb": 0.125,
+      "craft_ref_exact": 0.375,
+      "craft_skill": 0.6219921112060547,
+      "craft_skill_acc": 0.5625,
+      "craft_valid": 0.421875,
+      "fm_loss": 0.010708004236221313,
+      "grad_norm": 0.597947359085083,
+      "loss": 0.0643322616815567,
+      "param_norm": 1808.271240234375
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-02T15:15:54.324824+00:00"
+  },
+  "transfer": {
+    "status": "WAIT_CHECKPOINT",
+    "objective_revision": "obj14_tmask_20261101",
+    "source_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests",
+    "completed": [],
+    "failed": [],
+    "owner": {
+      "pid": 3393651,
+      "start_ticks": 381593074,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "watch"
+      ]
+    },
+    "utc": "2026-11-02T15:15:54.124976+00:00"
+  }
+}
