@@ -1,0 +1,213 @@
+{
+  "status": "TWO_UPDATES_FINITE_SAME_RECIPE_NOT_HISTORICAL_REPLAY",
+  "terminal": {
+    "status": "COMPLETE",
+    "returncode": 0,
+    "utc": "2026-11-02T01:58:07.492734+00:00",
+    "owner": {
+      "pid": 2693305,
+      "start_ticks": 827064168,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/runner.py"
+      ]
+    },
+    "child": {
+      "pid": 2693310,
+      "start_ticks": 827064194,
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/replay.py"
+      ]
+    },
+    "elapsed_s": 360.37235120590776,
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/H20_REPLAY_attempt1.log"
+  },
+  "updates": [
+    {
+      "step": 1,
+      "stage": "AFTER_UPDATE",
+      "classification": "ALL_CAPTURED_LEAVES_AND_METRICS_FINITE",
+      "phases": {
+        "pre": {
+          "params": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          },
+          "grads": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          },
+          "opt_state": {
+            "leaves": 114,
+            "elements": 6707144232,
+            "dtypes": [
+              "float32",
+              "int32"
+            ],
+            "finite": true
+          },
+          "ema": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          }
+        },
+        "post": {
+          "params": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          },
+          "opt_state": {
+            "leaves": 114,
+            "elements": 6707144232,
+            "dtypes": [
+              "float32",
+              "int32"
+            ],
+            "finite": true
+          },
+          "ema": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          }
+        }
+      },
+      "metrics": {
+        "craft_aux_valid": 0.375,
+        "craft_change": 0.07561792433261871,
+        "craft_neg_arm": 0.375,
+        "craft_neg_motion": 0.25,
+        "craft_neg_object": 0.125,
+        "craft_pres": 0.09190969169139862,
+        "craft_ref_arm_verb": 0.25,
+        "craft_ref_exact": 0.125,
+        "craft_skill": 0.3984397053718567,
+        "craft_skill_acc": 0.6666666865348816,
+        "craft_valid": 0.375,
+        "fm_loss": 0.1741163730621338,
+        "grad_norm": 8.071612358093262,
+        "loss": 0.35359716415405273,
+        "param_norm": 1806.6446533203125
+      },
+      "bad_leaves": [],
+      "negative_adam_variances": []
+    },
+    {
+      "step": 2,
+      "stage": "AFTER_UPDATE",
+      "classification": "ALL_CAPTURED_LEAVES_AND_METRICS_FINITE",
+      "phases": {
+        "pre": {
+          "params": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          },
+          "grads": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          },
+          "opt_state": {
+            "leaves": 114,
+            "elements": 6707144232,
+            "dtypes": [
+              "float32",
+              "int32"
+            ],
+            "finite": true
+          },
+          "ema": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          }
+        },
+        "post": {
+          "params": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          },
+          "opt_state": {
+            "leaves": 114,
+            "elements": 6707144232,
+            "dtypes": [
+              "float32",
+              "int32"
+            ],
+            "finite": true
+          },
+          "ema": {
+            "leaves": 56,
+            "elements": 3353572115,
+            "dtypes": [
+              "float32"
+            ],
+            "finite": true
+          }
+        }
+      },
+      "metrics": {
+        "craft_aux_valid": 0.25,
+        "craft_change": 0.06085050106048584,
+        "craft_neg_arm": 0.25,
+        "craft_neg_motion": 0.25,
+        "craft_neg_object": 0.25,
+        "craft_pres": 0.08423807471990585,
+        "craft_ref_arm_verb": 0.125,
+        "craft_ref_exact": 0.125,
+        "craft_skill": 0.34714388847351074,
+        "craft_skill_acc": 0.0,
+        "craft_valid": 0.25,
+        "fm_loss": 0.26719969511032104,
+        "grad_norm": 8.810419082641602,
+        "loss": 0.4227025806903839,
+        "param_norm": 1806.64453125
+      },
+      "bad_leaves": [],
+      "negative_adam_variances": []
+    }
+  ],
+  "limitations": [
+    "Historical batches were not retained; upstream unseeded default_rng yields different auxiliary rows.",
+    "H20 GPU differs from original A100 and host leaf inspection adds synchronization.",
+    "Two successful updates do not locate or fix the original step2 metric NaN."
+  ]
+}

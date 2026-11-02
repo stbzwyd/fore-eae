@@ -1,0 +1,46 @@
+[
+  {
+    "evaluation_id": "craft_obj14_smoke50_gpu1_20261102",
+    "name": "CRAFT 8GPU full-objective smoke acceptance",
+    "status": "COMPLETE_PASS",
+    "eval_machine": "deepx-a100-40g-3",
+    "eval_batch": "craft_obj14_gpu_recovery_20261102",
+    "seed": 42,
+    "data_change": "Same obj14 recipe; GPU FSDP and finite leaf guard; single prerequisite waived",
+    "train_machine_batch": "A100-3 / GPUs0-7 / batch64 K16",
+    "eval_set_n": "50/50 updates,564 leaves per update,8 groups",
+    "panels": {},
+    "whole": {
+      "exit": 0,
+      "all_leaves_finite": true,
+      "stable_seconds_per_step": 11.382725,
+      "behavior_result": false
+    },
+    "verdict": "Technical acceptance passed and S1 started; not evidence of instruction-following improvement. Prior single NaN remains unexplained.",
+    "observed_utc": "2026-11-02T02:11:27.348276+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/SMOKE50_PASS_S1_STARTED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/FINAL_SMOKE50_AND_S1.json"
+    ]
+  },
+  {
+    "evaluation_id": "craft_obj14_s1_gpu1_20261102",
+    "name": "CRAFT formal S1 FM adaptation",
+    "status": "RUNNING_INITIALIZATION",
+    "eval_machine": "deepx-a100-40g-3",
+    "eval_batch": "craft_obj14_gpu_recovery_20261102",
+    "seed": 42,
+    "data_change": "Authorized1000-step FM adaptation; same obj14 architecture/data",
+    "train_machine_batch": "A100-3 / GPUs0-7 / craft_20261101_obj14_s1_s42",
+    "eval_set_n": "1000 requested updates;0 completed verified at receipt",
+    "panels": {},
+    "whole": {
+      "trainer": 3817376
+    },
+    "verdict": "Automatic formal training after smoke PASS. Full9000/control9000 follow; per-leaf nonfinite triggers stop and explicit G4 NEEDS_ATTENTION.",
+    "observed_utc": "2026-11-02T02:11:27.348276+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/SMOKE50_PASS_S1_STARTED.json"
+    ]
+  }
+]

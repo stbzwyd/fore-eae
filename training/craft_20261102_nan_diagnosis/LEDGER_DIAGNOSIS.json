@@ -1,0 +1,46 @@
+[
+  {
+    "eval_machine": "H20-3",
+    "eval_batch": "craft_single_nan_diagnostic_20261102",
+    "seed": 42,
+    "data_change": "Same recipe captured fresh batches; not historical exact replay because auxiliary default_rng unseeded; separate hardware and synchronized diagnostics",
+    "train_machine_batch": "H20-3 GPU0 isolated diagnostic only",
+    "panels": {},
+    "observed_utc": "2026-11-02T02:02:24.202926+00:00",
+    "evaluation_id": "craft_single_nan_h20_attempt1_20261102",
+    "name": "H20 singleGPU diagnostic initialization failure",
+    "status": "FAILED_INITIALIZATION",
+    "eval_set_n": "0 updates",
+    "whole": "Missing ck_pc_sg_true in old H20 config",
+    "verdict": "Deployment mismatch, not NaN reproduction; original kept, isolated complete source used in attempt2",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/H20_STATUS_MIRROR.json"
+    ]
+  },
+  {
+    "eval_machine": "H20-3",
+    "eval_batch": "craft_single_nan_diagnostic_20261102",
+    "seed": 42,
+    "data_change": "Same recipe captured fresh batches; not historical exact replay because auxiliary default_rng unseeded; separate hardware and synchronized diagnostics",
+    "train_machine_batch": "H20-3 GPU0 isolated diagnostic only",
+    "panels": {},
+    "observed_utc": "2026-11-02T02:02:24.202926+00:00",
+    "evaluation_id": "craft_single_nan_h20_attempt2_20261102",
+    "name": "Full3B CPU optimizer diagnostic two finite updates",
+    "status": "COMPLETE_NOT_REPRODUCED",
+    "eval_set_n": "2/2 updates; 56 params,56 grads,114 optimizer,56 EMA leaves per update",
+    "whole": {
+      "loss_step2": 0.4227025806903839,
+      "grad_norm_step2": 8.810419082641602,
+      "param_norm_step2": 1806.64453125,
+      "all_leaves_finite": true,
+      "GPU_released": true
+    },
+    "verdict": "Old failure not reproduced. Root cause NOT_DETERMINED; does not establish CPU optimizer faulty or repaired. Does not gate8GPU acceptance.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/FINAL_LEAF_SUMMARY.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/GPU_RELEASE_RECEIPT.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/BATCH_SIGNATURES.json"
+    ]
+  }
+]

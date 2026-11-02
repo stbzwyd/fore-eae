@@ -1,0 +1,115 @@
+{
+  "utc": "2026-11-02T01:44:22.403219+00:00",
+  "elapsed_s": 723.8652451718226,
+  "current": {
+    "phase": "RUNNING_smoke50_gpu1",
+    "utc": "2026-11-02T01:44:19.696598+00:00",
+    "owner": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "child": {
+      "pid": 3791742,
+      "start_ticks": 386497007
+    },
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "435"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "427"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "427"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "427"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "427"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "427"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "427"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "427"
+      ]
+    },
+    "compute_apps": "3791743, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n3791743, GPU-38657441-775e-5c15-393d-3ad035227f36\n3791743, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n3791743, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n3791743, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n3791743, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n3791743, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n3791743, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-02T01:44:10.921029+00:00",
+    "owner": {
+      "pid": 3791734,
+      "start_ticks": 386496749
+    },
+    "child": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "attempt": 0
+  },
+  "jobs": {
+    "smoke50_gpu1": {
+      "TRAINER_PID": {
+        "pid": 3791743,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+          "--mode",
+          "train",
+          "--stage",
+          "full",
+          "--smoke",
+          "50"
+        ],
+        "started_epoch": 1793582950.3131988
+      },
+      "nonfinite": {}
+    }
+  },
+  "processes": {
+    "smoke50_gpu1": {
+      "pid": 3791743,
+      "state": "S",
+      "start_ticks": 386497016,
+      "user_ticks": 2285,
+      "sys_ticks": 845,
+      "rss": "VmRSS:\t 2967748 kB",
+      "wchan": "anon_pipe_write"
+    }
+  },
+  "gpu": "0, 435, 0\n1, 427, 0\n2, 427, 0\n3, 427, 0\n4, 427, 0\n5, 427, 0\n6, 427, 0\n7, 427, 0\n",
+  "log_tail": "for item: \"params\". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x73a8080e5f90>` for item \"params\" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (3791743:composite_checkpoint_handler.py:234)\n01:31:12.648 [I] Deferred registration for item: \"metrics\". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x73a818648610>` for item \"metrics\" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`. (3791743:composite_checkpoint_handler.py:234)\n01:31:12.648 [I] Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x73a81864a610>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x73a81864a610>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x73a81864af90>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x73a81864af90>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x73a8080e5f90>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x73a8080e5f90>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x73a818648610>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x73a818648610>}). (3791743:composite_checkpoint_handler.py:502)\n01:31:12.649 [I] orbax-checkpoint version: 0.11.13                                                (3791743:abstract_checkpointer.py:35)\n01:31:12.649 [I] [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x73a818701a80> timeout: 7200 secs and primary_host=0 for async checkpoint writes (3791743:async_checkpointer.py:170)\n01:31:12.654 [I] Found 0 checkpoint steps in /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/checkpoints/pi05_aloha_full_base/smoke_craft_20261101_obj14_full_s42_20261102T013056 (3791743:checkpoint_manager.py:1701)\n01:31:12.654 [I] [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=1000, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/checkpoints/pi05_aloha_full_base/smoke_craft_20261101_obj14_full_s42_20261102T013056: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x73a81870fb10> (3791743:checkpoint_manager.py:801)\n/home/yandong.wang/.cache/openpi/big_vision/paligemma_tokenizer.model\n01:31:12.786 [I] Loaded norm stats from /data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/official_training/pi05_aloha_full_base/fore/robotwin2_clean50x50_official_pi05 (3791743:config.py:195)\n01:31:12.788 [I] data_config: DataConfig(repo_id='fore/robotwin2_clean50x50_official_pi05', asset_id='fore/robotwin2_clean50x50_official_pi05', norm_stats={'state': NormStats(mean=array([-0.22250892,  1.08988833,  0.79596442, -0.3327255 ,  0.05979494,\n       -0.04386166,  0.67307323,  0.23255768,  1.10731053,  0.82398152,\n       -0.34208679, -0.01527898,  0.0103482 ,  0.67311043]), std=array([0.36668551, 0.99405217, 0.78607172, 0.6722638 , 0.24997501,\n       0.55710196, 0.45222393, 0.32254577, 1.01875317, 0.80820268,\n       0.72012609, 0.26058587, 0.61368692, 0.45169127]), q01=array([-9.65091895e-01, -3.16402118e-04, -5.43874736e-03, -1.59083430e+00,\n       -4.39633439e-01, -2.19170116e+00,  0.00000000e+00, -1.58062205e-01,\n       -9.86835217e-04, -1.64767224e-03, -1.70157830e+00, -1.02783506e+00,\n       -1.66826232e+00,  0.00000000e+00]), q99=array([0.1678525 , 2.5784288 , 2.46717431, 1.3251943 , 1.21403028,\n       1.44105015, 0.9998    , 1.06408549, 2.60060433, 2.49291725,\n       1.30889267, 1.05654305, 2.09836536, 0.9998    ])), 'actions': NormStats(mean=array([-0.0152426 ,  0.0553566 ,  0.04061897, -0.00830766,  0.0052038 ,\n       -0.01592848,  0.64439422,  0.02754114,  0.08904896,  0.06243754,\n       -0.0118403 , -0.00198645,  0.01282266,  0.64564943]), std=array([0.21512856, 0.52675104, 0.42676869, 0.36584964, 0.14483897,\n       0.30340061, 0.46301866, 0.18935548, 0.51227397, 0.42472535,\n       0.34619251, 0.14758532, 0.32021233, 0.46215627]), q01=array([-0.65886301, -1.76505363, -1.37271268, -1.14460098, -0.47777414,\n       -1.18843463,  0.        , -0.58380626, -1.5990006 , -1.23936615,\n       -1.15867711, -0.66592155, -0.98576378,  0.        ]), q99=array([0.71625769, 2.06657231, 1.66895521, 1.33904879, 0.61560157,\n       0.8712384 , 0.9998    , 0.67082462, 2.11176138, 1.71285773,\n       1.24642273, 0.50325122, 1.21873327, 0.9998    ]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'images': {'cam_high': 'observation.images.cam_high', 'cam_left_wrist': 'observation.images.cam_left_wrist', 'cam_right_wrist': 'observation.images.cam_right_wrist'}, 'state': 'observation.state', 'actions': 'action', 'prompt': 'prompt'})], outputs=()), data_transforms=Group(inputs=(AlohaInputs(adapt_to_pi=False), DeltaActions(mask=(True, True, True, True, True, True, False, True, True, True, True, True, True, False))), outputs=(AbsoluteActions(mask=(True, True, True, True, True, True, False, True, True, True, True, True, True, False)), AlohaOutputs(adapt_to_pi=False))), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt=None), ResizeImages(height=224, width=224), StatePrompt(tokenizer=TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x73a81864a490>, discrete_state_input=True)), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x73a81864a490>, discrete_state_input=True), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=True, action_sequence_keys=('action',), prompt_from_task=True, rlds_data_dir=None, action_space=None, filter_dict_path=None) (3791743:data_loader.py:549)\n01:31:26.878 [I] local_batch_size: 64                                                             (3791743:data_loader.py:630)\n"
+}

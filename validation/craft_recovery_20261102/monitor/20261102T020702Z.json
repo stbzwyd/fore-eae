@@ -1,0 +1,151 @@
+{
+  "utc": "2026-11-02T02:07:02.981723+00:00",
+  "elapsed_s": 2084.594540542923,
+  "current": {
+    "phase": "RUNNING_smoke50_gpu1",
+    "utc": "2026-11-02T02:06:53.704004+00:00",
+    "owner": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "child": {
+      "pid": 3791742,
+      "start_ticks": 386497007
+    },
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "36889"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "36885"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "36885"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "36885"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "36885"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "36885"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "36885"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "36885"
+      ]
+    },
+    "compute_apps": "3791743, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n3791743, GPU-38657441-775e-5c15-393d-3ad035227f36\n3791743, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n3791743, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n3791743, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n3791743, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n3791743, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n3791743, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-02T02:06:54.132022+00:00",
+    "owner": {
+      "pid": 3791734,
+      "start_ticks": 386496749
+    },
+    "child": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "attempt": 0
+  },
+  "jobs": {
+    "smoke50_gpu1": {
+      "STEP": {
+        "step": 50,
+        "finite": true,
+        "metrics": {
+          "craft_aux_valid": 1.0,
+          "craft_change": 0.04916859045624733,
+          "craft_neg_arm": 0.75,
+          "craft_neg_motion": 0.9375,
+          "craft_neg_object": 0.4375,
+          "craft_pres": 0.07862754911184311,
+          "craft_ref_arm_verb": 0.1875,
+          "craft_ref_exact": 0.375,
+          "craft_skill": 1.1214354038238525,
+          "craft_skill_acc": 0.3125,
+          "craft_valid": 0.34375,
+          "fm_loss": 0.03362859785556793,
+          "grad_norm": 1.0519177913665771,
+          "loss": 0.19506779313087463,
+          "param_norm": 1806.65380859375
+        },
+        "checked_leaves": 564,
+        "groups": [
+          "params_before",
+          "opt_state_before",
+          "ema_before",
+          "grads",
+          "updates",
+          "opt_state_after",
+          "params_after",
+          "ema_after"
+        ],
+        "first_nonfinite_leaf": null,
+        "nonfinite_leaves": [],
+        "nonfinite_metrics": {},
+        "utc": "2026-11-02T02:06:55.354031+00:00"
+      },
+      "TRAINER_PID": {
+        "pid": 3791743,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+          "--mode",
+          "train",
+          "--stage",
+          "full",
+          "--smoke",
+          "50"
+        ],
+        "started_epoch": 1793582950.3131988
+      },
+      "nonfinite": {}
+    }
+  },
+  "processes": {
+    "smoke50_gpu1": {
+      "pid": 3791743,
+      "state": "R",
+      "start_ticks": 386497016,
+      "user_ticks": 353322,
+      "sys_ticks": 207620,
+      "rss": "VmRSS:\t50814068 kB",
+      "wchan": "0"
+    }
+  },
+  "gpu": "0, 36891, 0\n1, 36887, 0\n2, 36887, 0\n3, 36887, 0\n4, 36887, 0\n5, 36887, 0\n6, 36887, 0\n7, 36887, 0\n",
+  "log_tail": "aft_valid=0.3750, fm_loss=0.0533, grad_norm=1.3918, loss=0.2456, param_norm=1806.6526\n02:03:29.795 [I] Progress on: 31.0it/50.0it rate:11.3s/it remaining:03:34 elapsed:16:36 postfix:- (3791743:tqdm_logging.py:145)\n\r\rStep 35: craft_aux_valid=1.0000, craft_change=0.0308, craft_neg_arm=0.7500, craft_neg_motion=0.8750, craft_neg_object=0.6875, craft_pres=0.0965, craft_ref_arm_verb=0.1250, craft_ref_exact=0.4375, craft_skill=1.1732, craft_skill_acc=0.3750, craft_valid=0.3125, fm_loss=0.0417, grad_norm=1.2559, loss=0.2042, param_norm=1806.6527\n02:04:15.858 [I] Progress on: 35.0it/50.0it rate:11.4s/it remaining:02:51 elapsed:17:22 postfix:- (3791743:tqdm_logging.py:145)\n\r\rStep 36: craft_aux_valid=1.0000, craft_change=0.0256, craft_neg_arm=0.8125, craft_neg_motion=1.0000, craft_neg_object=0.6875, craft_pres=0.0873, craft_ref_arm_verb=0.1875, craft_ref_exact=0.3125, craft_skill=1.2486, craft_skill_acc=0.4375, craft_valid=0.4219, fm_loss=0.0385, grad_norm=1.0927, loss=0.1889, param_norm=1806.6527\n02:04:27.093 [I] Progress on: 36.0it/50.0it rate:11.4s/it remaining:02:38 elapsed:17:34 postfix:- (3791743:tqdm_logging.py:145)\n\r\rStep 41: craft_aux_valid=1.0000, craft_change=0.0472, craft_neg_arm=0.8750, craft_neg_motion=0.8125, craft_neg_object=0.6250, craft_pres=0.0849, craft_ref_arm_verb=0.2500, craft_ref_exact=0.3750, craft_skill=1.1840, craft_skill_acc=0.3750, craft_valid=0.4219, fm_loss=0.0348, grad_norm=0.9082, loss=0.2024, param_norm=1806.6532\n02:05:24.354 [I] Progress on: 41.0it/50.0it rate:11.5s/it remaining:01:43 elapsed:18:31 postfix:- (3791743:tqdm_logging.py:145)\n7729, loss=0.1607, param_norm=1806.6536\n02:06:09.469 [I] Progress on: 45.0it/50.0it rate:11.3s/it remaining:00:56 elapsed:19:16 postfix:- (3791743:tqdm_logging.py:145)\n\r\rStep 46: craft_aux_valid=1.0000, craft_change=0.0612, craft_neg_arm=1.0000, craft_neg_motion=0.8750, craft_neg_object=0.5625, craft_pres=0.1007, craft_ref_arm_verb=0.2500, craft_ref_exact=0.6875, craft_skill=1.2308, craft_skill_acc=0.4375, craft_valid=0.3438, fm_loss=0.0409, grad_norm=1.8405, loss=0.2398, param_norm=1806.6537\n02:06:20.700 [I] Progress on: 46.0it/50.0it rate:11.3s/it remaining:00:45 elapsed:19:27 postfix:- (3791743:tqdm_logging.py:145)\n\r\rStep 47: craft_aux_valid=1.0000, craft_change=0.0173, craft_neg_arm=0.8125, craft_neg_motion=1.0000, craft_neg_object=0.1875, craft_pres=0.0806, craft_ref_arm_verb=0.2500, craft_ref_exact=0.2500, craft_skill=1.0988, craft_skill_acc=0.2500, craft_valid=0.4062, fm_loss=0.0482, grad_norm=1.0466, loss=0.1791, param_norm=1806.6537\n02:06:31.932 [I] Progress on: 47.0it/50.0it rate:11.3s/it remaining:00:33 elapsed:19:38 postfix:- (3791743:tqdm_logging.py:145)\n"
+}

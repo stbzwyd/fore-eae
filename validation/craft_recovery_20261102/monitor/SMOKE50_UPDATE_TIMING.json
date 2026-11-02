@@ -1,0 +1,166 @@
+{
+  "status": "50_UPDATES_FINITE_AWAIT_EXIT_AND_S1",
+  "observed_utc": "2026-11-02T02:07:49.888037+00:00",
+  "stable_range": [
+    10,
+    50
+  ],
+  "stable_updates": 40,
+  "stable_elapsed_s": 455.3093430995941,
+  "stable_s_per_step": 11.382733577489853,
+  "sampled_interval_median_s": 11.291105031967163,
+  "sampled_interval_min_s": 11.231751362482706,
+  "sampled_interval_max_s": 11.752892971038818,
+  "measurement": "STEP.utc from durable per-update reports, not observer poll times or tqdm warmup ETA",
+  "startup_to_first_observed_step_s": 1718.8330409526825,
+  "first_observed_step": 2,
+  "first_observed_step_utc": "2026-11-02T01:57:48.974253+00:00",
+  "launcher_started_utc": "2026-11-02T01:29:10.141212+00:00",
+  "training_loop_log_time": "01:46:53.056",
+  "step50_utc": "2026-11-02T02:06:55.354031+00:00",
+  "hypothetical_full4000_update_hours": 12.647481752766502,
+  "hypothetical_full9000_update_hours": 28.456833943724632,
+  "limitation": "Update-only extrapolation from full-objective smoke; excludes S1, model/data initialization, compile, checkpoint transfer and H20 evaluation. Formal S1 and control FM-only may have different speed.",
+  "observed_step_records": [
+    {
+      "step": 10,
+      "utc": "2026-11-02T01:59:20.044688+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T015927Z.json"
+    },
+    {
+      "step": 13,
+      "utc": "2026-11-02T01:59:53.944189+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T015958Z.json"
+    },
+    {
+      "step": 16,
+      "utc": "2026-11-02T02:00:27.682206+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020028Z.json"
+    },
+    {
+      "step": 18,
+      "utc": "2026-11-02T02:00:51.152930+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020058Z.json"
+    },
+    {
+      "step": 21,
+      "utc": "2026-11-02T02:01:25.019821+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020129Z.json"
+    },
+    {
+      "step": 24,
+      "utc": "2026-11-02T02:01:58.717552+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020159Z.json"
+    },
+    {
+      "step": 26,
+      "utc": "2026-11-02T02:02:22.187919+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020229Z.json"
+    },
+    {
+      "step": 29,
+      "utc": "2026-11-02T02:02:56.061234+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020300Z.json"
+    },
+    {
+      "step": 32,
+      "utc": "2026-11-02T02:03:29.756488+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020330Z.json"
+    },
+    {
+      "step": 34,
+      "utc": "2026-11-02T02:03:53.186563+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020400Z.json"
+    },
+    {
+      "step": 37,
+      "utc": "2026-11-02T02:04:27.049842+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020431Z.json"
+    },
+    {
+      "step": 40,
+      "utc": "2026-11-02T02:05:00.808839+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020501Z.json"
+    },
+    {
+      "step": 42,
+      "utc": "2026-11-02T02:05:24.314625+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020531Z.json"
+    },
+    {
+      "step": 45,
+      "utc": "2026-11-02T02:05:58.190576+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020602Z.json"
+    },
+    {
+      "step": 48,
+      "utc": "2026-11-02T02:06:31.890481+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020632Z.json"
+    },
+    {
+      "step": 50,
+      "utc": "2026-11-02T02:06:55.354031+00:00",
+      "finite": true,
+      "checked_leaves": 564,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/STEP.json"
+    }
+  ],
+  "last_metrics": {
+    "craft_aux_valid": 1.0,
+    "craft_change": 0.04916859045624733,
+    "craft_neg_arm": 0.75,
+    "craft_neg_motion": 0.9375,
+    "craft_neg_object": 0.4375,
+    "craft_pres": 0.07862754911184311,
+    "craft_ref_arm_verb": 0.1875,
+    "craft_ref_exact": 0.375,
+    "craft_skill": 1.1214354038238525,
+    "craft_skill_acc": 0.3125,
+    "craft_valid": 0.34375,
+    "fm_loss": 0.03362859785556793,
+    "grad_norm": 1.0519177913665771,
+    "loss": 0.19506779313087463,
+    "param_norm": 1806.65380859375
+  },
+  "checked_leaves": 564,
+  "groups": [
+    "params_before",
+    "opt_state_before",
+    "ema_before",
+    "grads",
+    "updates",
+    "opt_state_after",
+    "params_after",
+    "ema_after"
+  ]
+}

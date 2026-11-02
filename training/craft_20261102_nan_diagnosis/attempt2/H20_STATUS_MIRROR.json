@@ -1,0 +1,139 @@
+{
+  "utc": "2026-11-02T01:58:12.595321+00:00",
+  "snapshot": {
+    "H20_STARTED.json": {
+      "status": "RUNNING",
+      "owner": {
+        "pid": 2693305,
+        "start_ticks": 827064168,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/runner.py"
+        ]
+      },
+      "child": {
+        "pid": 2693310,
+        "start_ticks": 827064194,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/replay.py"
+        ]
+      },
+      "utc": "2026-11-02T01:52:07.120650+00:00",
+      "gpu": 0,
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/H20_REPLAY_attempt1.log",
+      "max_updates": 2
+    },
+    "H20_HEARTBEAT.json": {
+      "status": "COMPLETE",
+      "returncode": 0,
+      "utc": "2026-11-02T01:58:07.492734+00:00",
+      "owner": {
+        "pid": 2693305,
+        "start_ticks": 827064168,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/runner.py"
+        ]
+      },
+      "child": {
+        "pid": 2693310,
+        "start_ticks": 827064194,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/replay.py"
+        ]
+      },
+      "elapsed_s": 360.37235120590776,
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/H20_REPLAY_attempt1.log"
+    },
+    "H20_TERMINAL.json": {
+      "status": "COMPLETE",
+      "returncode": 0,
+      "utc": "2026-11-02T01:58:07.492734+00:00",
+      "owner": {
+        "pid": 2693305,
+        "start_ticks": 827064168,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/runner.py"
+        ]
+      },
+      "child": {
+        "pid": 2693310,
+        "start_ticks": 827064194,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/replay.py"
+        ]
+      },
+      "elapsed_s": 360.37235120590776,
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/attempt2/H20_REPLAY_attempt1.log"
+    },
+    "H20_REPLAY_RESULT.json": {
+      "status": "TWO_UPDATES_FINITE",
+      "machine": "dsw-256310-866b558db4-kvnfm",
+      "utc": "2026-11-02T01:57:58.167432+00:00",
+      "rows": [
+        {
+          "step": 1,
+          "metrics": {
+            "craft_aux_valid": 0.375,
+            "craft_change": 0.07561792433261871,
+            "craft_neg_arm": 0.375,
+            "craft_neg_motion": 0.25,
+            "craft_neg_object": 0.125,
+            "craft_pres": 0.09190969169139862,
+            "craft_ref_arm_verb": 0.25,
+            "craft_ref_exact": 0.125,
+            "craft_skill": 0.3984397053718567,
+            "craft_skill_acc": 0.6666666865348816,
+            "craft_valid": 0.375,
+            "fm_loss": 0.1741163730621338,
+            "grad_norm": 8.071612358093262,
+            "loss": 0.35359716415405273,
+            "param_norm": 1806.6446533203125
+          }
+        },
+        {
+          "step": 2,
+          "metrics": {
+            "craft_aux_valid": 0.25,
+            "craft_change": 0.06085050106048584,
+            "craft_neg_arm": 0.25,
+            "craft_neg_motion": 0.25,
+            "craft_neg_object": 0.25,
+            "craft_pres": 0.08423807471990585,
+            "craft_ref_arm_verb": 0.125,
+            "craft_ref_exact": 0.125,
+            "craft_skill": 0.34714388847351074,
+            "craft_skill_acc": 0.0,
+            "craft_valid": 0.25,
+            "fm_loss": 0.26719969511032104,
+            "grad_norm": 8.810419082641602,
+            "loss": 0.4227025806903839,
+            "param_norm": 1806.64453125
+          }
+        }
+      ],
+      "scope": "Full3B/same recipe and captured current real batches, not exact historical batches. Original host optimizer plus finite stats synchronization."
+    },
+    "runner_alive": false,
+    "updates": [
+      "UPDATE_1.json",
+      "UPDATE_2.json"
+    ]
+  }
+}

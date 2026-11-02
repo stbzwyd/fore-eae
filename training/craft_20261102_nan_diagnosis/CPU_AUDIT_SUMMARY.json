@@ -1,0 +1,75 @@
+{
+  "status": "PASS_SMALL_MODEL_20_UPDATES",
+  "utc": "2026-11-02T01:40:30.326390+00:00",
+  "counts": {
+    "pre_params": 32,
+    "pre_opt": 66,
+    "grad": 32,
+    "post_params": 32,
+    "post_opt": 66,
+    "ema": 32
+  },
+  "parameter_elements": 17168,
+  "parameter_dtypes": [
+    "float32"
+  ],
+  "final_parameter_max_abs_change": 2.2813677787780762e-05,
+  "opt_counts": {
+    "[1][0].count": 20,
+    "[1][2].count": 20
+  },
+  "probe_contract": {
+    "status": "PASS",
+    "params_leaf_count": 2,
+    "params_elements": 8,
+    "optimizer_leaf_count": 5,
+    "params": [
+      {
+        "path": "['bias'].value",
+        "dtype": "float32",
+        "shape": [
+          2
+        ],
+        "finite": true,
+        "min": 0.0,
+        "max": 0.0
+      },
+      {
+        "path": "['kernel'].value",
+        "dtype": "float32",
+        "shape": [
+          3,
+          2
+        ],
+        "finite": true,
+        "min": -0.30357927083969116,
+        "max": 0.7820156812667847
+      }
+    ],
+    "injected_failure": {
+      "path": "['kernel'].value",
+      "dtype": "float32",
+      "shape": [
+        3,
+        2
+      ],
+      "finite": false,
+      "min": NaN,
+      "max": NaN,
+      "nan_count": 1,
+      "inf_count": 0,
+      "first_bad_flat_indices": [
+        1
+      ]
+    },
+    "optimizer_paths": [
+      "[0].count",
+      "[0].mu['bias'].value",
+      "[0].mu['kernel'].value",
+      "[0].nu['bias'].value",
+      "[0].nu['kernel'].value"
+    ]
+  },
+  "corrected_attempt2_field": "param_dtypes=[] came from inspecting already donated initial buffers; current states were traversed, as attempt3 explicitly confirms",
+  "limitation": "Not a full3B reproduction; actual historical first bad leaf remains unknown until H20 replay or8GPU failure provides evidence."
+}

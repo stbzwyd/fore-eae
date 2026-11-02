@@ -1,0 +1,115 @@
+{
+  "utc": "2026-11-02T01:53:25.264886+00:00",
+  "elapsed_s": 1266.7272474057972,
+  "current": {
+    "phase": "RUNNING_smoke50_gpu1",
+    "utc": "2026-11-02T01:53:24.871305+00:00",
+    "owner": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "child": {
+      "pid": 3791742,
+      "start_ticks": 386497007
+    },
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "33413"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "33355"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "33355"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "33355"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "33355"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "33355"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "33355"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "33355"
+      ]
+    },
+    "compute_apps": "3791743, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n3791743, GPU-38657441-775e-5c15-393d-3ad035227f36\n3791743, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n3791743, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n3791743, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n3791743, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n3791743, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n3791743, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-02T01:53:12.215963+00:00",
+    "owner": {
+      "pid": 3791734,
+      "start_ticks": 386496749
+    },
+    "child": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "attempt": 0
+  },
+  "jobs": {
+    "smoke50_gpu1": {
+      "TRAINER_PID": {
+        "pid": 3791743,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+          "--mode",
+          "train",
+          "--stage",
+          "full",
+          "--smoke",
+          "50"
+        ],
+        "started_epoch": 1793582950.3131988
+      },
+      "nonfinite": {}
+    }
+  },
+  "processes": {
+    "smoke50_gpu1": {
+      "pid": 3791743,
+      "state": "R",
+      "start_ticks": 386497016,
+      "user_ticks": 99438,
+      "sys_ticks": 5817,
+      "rss": "VmRSS:\t34682192 kB",
+      "wchan": "0"
+    }
+  },
+  "gpu": "0, 33413, 0\n1, 33355, 0\n2, 33355, 0\n3, 33355, 0\n4, 33355, 0\n5, 33355, 0\n6, 33355, 0\n7, 33355, 0\n",
+  "log_tail": " (3791743:sharding.py:89)\n01:46:39.574 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (3791743:sharding.py:89)\n01:46:39.578 [I] Sharding .ema_params['time_mlp_in']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (3791743:sharding.py:89)\n01:46:39.581 [I] Sharding .ema_params['time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (3791743:sharding.py:89)\n01:46:39.609 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x73a91fc3fb90> (3791743:base_pytree_checkpoint_handler.py:334)\n01:46:39.671 [I] Restoring checkpoint from /data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params. (3791743:checkpointer.py:298)\n01:46:41.375 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 7.3 GiB/s (total bytes: 12.5 GiB) (time elapsed: a second) (per-host) (3791743:base_pytree_checkpoint_handler.py:114)\n01:46:41.376 [I] Finished restoring checkpoint in 1.71 seconds from /data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params. (3791743:checkpointer.py:309)\n/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/jax/_src/interpreters/mlir.py:1178: UserWarning: Some donated buffers were not usable: ShapedArray(float32[27,1152,4304]), ShapedArray(float32[27,4304,1152]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[27,16,72,1152]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[1152,2048]), ShapedArray(float32[257152,2048]), ShapedArray(float32[1024,3072]), ShapedArray(float32[18,8,256,2048]), ShapedArray(float32[18,8,256,1024]), ShapedArray(float32[18,2,1,2048,256]), ShapedArray(float32[18,2,1,1024,256]), ShapedArray(float32[18,8,2048,256]), ShapedArray(float32[18,8,1024,256]), ShapedArray(float32[18,2,2048,16384]), ShapedArray(float32[18,16384,2048]), ShapedArray(float32[18,2,1024,4096]), ShapedArray(float32[18,4096,1024]), ShapedArray(float32[18,1024,3072]), ShapedArray(float32[18,1024,3072]), ShapedArray(float32[1024,1024]), ShapedArray(float32[1024,1024]).\nSee an explanation at https://jax.readthedocs.io/en/latest/faq.html#buffer-donation.\n  warnings.warn(\"Some donated buffers were not usable:\"\n01:46:52.978 [I] Initialized train state:\n['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32\n['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32\n['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32\n['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32\n['PaliGemma']['img']['head']['bias'].value: (2048,)@float32\n['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@float32\n['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32\n['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@float32\n['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@float32\n['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (3072,)@float32\n['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (1024, 3072)@float32\n['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@float32\n['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@float32\n['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@float32\n['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@float32\n['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@float32\n['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@float32\n['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@float32\n['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@float32\n['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@float32\n['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@float32\n['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@float32\n['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32\n['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32\n['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@float32\n['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32\n['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32\n['action_in_proj']['bias'].value: (1024,)@float32\n['action_in_proj']['kernel'].value: (32, 1024)@float32\n['action_out_proj']['bias'].value: (32,)@float32\n['action_out_proj']['kernel'].value: (1024, 32)@float32\n['ck_out']['bias'].value: (3,)@float32\n['ck_out']['kernel'].value: (1024, 3)@float32\n['ck_query'].value: (4, 1024)@float32\n['craft_skill'].value: (32, 2048)@float32\n['craft_state'].value: (32, 2048)@float32\n['time_mlp_in']['bias'].value: (1024,)@float32\n['time_mlp_in']['kernel'].value: (1024, 1024)@float32\n['time_mlp_out']['bias'].value: (1024,)@float32\n['time_mlp_out']['kernel'].value: (1024, 1024)@float32 (3791743:train.py:263)\n01:46:53.056 [I] Progress on: -/50 rate:- remaining:? elapsed:00:00 postfix:-                     (3791743:tqdm_logging.py:145)\n2026-11-02 01:51:47.866840: E external/xla/xla/service/slow_operation_alarm.cc:73] \n********************************\n[Compiling module jit__unnamed_wrapped_function_] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.\n********************************\n"
+}

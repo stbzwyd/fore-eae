@@ -944,3 +944,25 @@ H20链路13项CPU合同PASS并实际部署：新中转3393640/3393651，H20 cont
 新增逐叶guard已CPU通过：完整目标和FM-only的非零Adam/EMA更新与原路径逐位一致，覆盖8组（输入params/opt/EMA、grads、updates、输出opt/params/EMA）；注入mu NaN准确定位具体路径，上一正常STEP不覆盖。队列CPU验证50失败不进入正式、通过自动三段、OOM才允许原K8回退。41个原源SHA保持，含新模块共46个源SHA固定。
 
 新runtime：training/craft_20261102_gpu_recovery/runtime。旧obj14 H20outbox保持，现有中转和H20 dev控制器健康；旧失败已追加总账。单卡CPU/完整两batch重放并行定位，不阻挡8卡。恢复代码/验证和初始化收据即刻提交GitHub，试跑结果另追加。
+
+
+### 2026-11-02 10:02 北京：单卡NaN并行诊断结束，根因未定
+
+<!-- gpt-craft-single-nan-diagnosis-20261102 -->
+
+CPU真实小Gemma20步非空叶检查均finite，Adam计数1→20，参数相对初始最大变化2.28e-5。H20-3完整3B两步也均finite：每步56参数叶/3,353,572,115个float32值、56梯度叶、114优化器叶、56 EMA叶；更新前后都有限，无负Adam二阶矩。step2 loss0.42270、grad8.8104、param_norm1806.64453，exit0；01:59:28Z已确认诊断GPU释放。
+
+没有复现原故障，因此不能认定CPU Adam是根因，也不能说已修复原NaN。旧记录仅param_norm=NaN，没有坏叶证据；参数本身非有限和归约异常都应区分。原适配器default_rng未绑定seed且旧batch未保存，本次仅同配方新batch；另有硬件和同步差异。新数据诊断不占训练队列、不阻挡8卡。
+
+H20 attempt1因旧pi0_config缺字段在0步初始化失败；attempt2隔离完整A100源码后完成，原源码/失败均保留。证据training/craft_20261102_nan_diagnosis/AUDIT.md、attempt2/FINAL_LEAF_SUMMARY.json、SOURCE_FREEZE.json。A100当前仍在已授权50步验收，结果另记。
+
+
+### 2026-11-02 10:11 北京：CRAFT八卡50步通过，自动进入正式S1
+
+<!-- gpt-craft-gpu50-pass-s1-start-20261102 -->
+
+smoke50_gpu1完成50/50、exit0、checkpoint完整保存，564叶/8组每步全部finite，无NONFINITE，无OOM，无K8回退。20秒采样显存峰值每卡约36,887–36,891MiB。10:08正式S1 trainer3817376已启动，CURRENT=RUNNING_s1_gpu1，现仍初始化（不把PID当已完成训练步）。后续自动S1 1000→完整9000→瓶颈对照9000，完整4000即经原SHA中转进入H20 dev。
+
+吞吐更正：STEP真时间戳step10→50=455.309秒/40步，即11.3827秒/步；9000步更新约28.46小时，4000步约12.65小时，另加S1/初始化/编译/传输/评测。原“完整训练约9小时”不能沿用。S1与FM-only对照的吞吐尚未实测，不用完整目标速度硬套。保持批准配方和步数继续，不因估计失准再次停卡。
+
+单卡NaN诊断并行完成但未复现，根因仍未定；不据此宣称CPU Adam已修。所有技术失败/通过记录、逐叶证据和新时间估计都保留入账。主收据 training/craft_20261102_gpu_recovery/SMOKE50_PASS_S1_STARTED.json，独立现场 validation/craft_recovery_20261102/monitor/FINAL_SMOKE50_AND_S1.json。

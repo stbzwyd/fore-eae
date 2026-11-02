@@ -1,0 +1,151 @@
+{
+  "utc": "2026-11-02T01:58:57.642194+00:00",
+  "elapsed_s": 1599.2780247088522,
+  "current": {
+    "phase": "RUNNING_smoke50_gpu1",
+    "utc": "2026-11-02T01:58:48.188264+00:00",
+    "owner": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "child": {
+      "pid": 3791742,
+      "start_ticks": 386497007
+    },
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "36889"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "36885"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "36885"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "36885"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "36885"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "36885"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "36885"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "36885"
+      ]
+    },
+    "compute_apps": "3791743, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n3791743, GPU-38657441-775e-5c15-393d-3ad035227f36\n3791743, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n3791743, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n3791743, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n3791743, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n3791743, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n3791743, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-02T01:58:52.994996+00:00",
+    "owner": {
+      "pid": 3791734,
+      "start_ticks": 386496749
+    },
+    "child": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "attempt": 0
+  },
+  "jobs": {
+    "smoke50_gpu1": {
+      "STEP": {
+        "step": 8,
+        "finite": true,
+        "metrics": {
+          "craft_aux_valid": 1.0,
+          "craft_change": 0.13536109030246735,
+          "craft_neg_arm": 0.9375,
+          "craft_neg_motion": 0.75,
+          "craft_neg_object": 0.5,
+          "craft_pres": 0.1611643135547638,
+          "craft_ref_arm_verb": 0.1875,
+          "craft_ref_exact": 0.375,
+          "craft_skill": 1.1433048248291016,
+          "craft_skill_acc": 0.25,
+          "craft_valid": 0.4375,
+          "fm_loss": 0.14875738322734833,
+          "grad_norm": 6.688633918762207,
+          "loss": 0.47958192229270935,
+          "param_norm": 1806.652587890625
+        },
+        "checked_leaves": 564,
+        "groups": [
+          "params_before",
+          "opt_state_before",
+          "ema_before",
+          "grads",
+          "updates",
+          "opt_state_after",
+          "params_after",
+          "ema_after"
+        ],
+        "first_nonfinite_leaf": null,
+        "nonfinite_leaves": [],
+        "nonfinite_metrics": {},
+        "utc": "2026-11-02T01:58:56.608124+00:00"
+      },
+      "TRAINER_PID": {
+        "pid": 3791743,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+          "--mode",
+          "train",
+          "--stage",
+          "full",
+          "--smoke",
+          "50"
+        ],
+        "started_epoch": 1793582950.3131988
+      },
+      "nonfinite": {}
+    }
+  },
+  "processes": {
+    "smoke50_gpu1": {
+      "pid": 3791743,
+      "state": "S",
+      "start_ticks": 386497016,
+      "user_ticks": 157810,
+      "sys_ticks": 39332,
+      "rss": "VmRSS:\t36729772 kB",
+      "wchan": "futex_do_wait"
+    }
+  },
+  "gpu": "0, 36889, 98\n1, 36885, 100\n2, 36885, 98\n3, 36885, 100\n4, 36885, 98\n5, 36885, 98\n6, 36885, 98\n7, 36885, 100\n",
+  "log_tail": "52)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32\n['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32\n['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32\n['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32\n['PaliGemma']['img']['head']['bias'].value: (2048,)@float32\n['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@float32\n['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32\n['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@float32\n['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@float32\n['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (3072,)@float32\n['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (1024, 3072)@float32\n['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@float32\n['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@float32\n['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@float32\n['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@float32\n['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@float32\n['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@float32\n['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@float32\n['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@float32\n['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@float32\n['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@float32\n['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@float32\n['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32\n['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32\n['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@float32\n['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32\n['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32\n['action_in_proj']['bias'].value: (1024,)@float32\n['action_in_proj']['kernel'].value: (32, 1024)@float32\n['action_out_proj']['bias'].value: (32,)@float32\n['action_out_proj']['kernel'].value: (1024, 32)@float32\n['ck_out']['bias'].value: (3,)@float32\n['ck_out']['kernel'].value: (1024, 3)@float32\n['ck_query'].value: (4, 1024)@float32\n['craft_skill'].value: (32, 2048)@float32\n['craft_state'].value: (32, 2048)@float32\n['time_mlp_in']['bias'].value: (1024,)@float32\n['time_mlp_in']['kernel'].value: (1024, 1024)@float32\n['time_mlp_out']['bias'].value: (1024,)@float32\n['time_mlp_out']['kernel'].value: (1024, 1024)@float32 (3791743:train.py:263)\n01:46:53.056 [I] Progress on: -/50 rate:- remaining:? elapsed:00:00 postfix:-                     (3791743:tqdm_logging.py:145)\n2026-11-02 01:51:47.866840: E external/xla/xla/service/slow_operation_alarm.cc:73] \n********************************\n[Compiling module jit__unnamed_wrapped_function_] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.\n********************************\n2026-11-02 01:56:45.264230: E external/xla/xla/service/slow_operation_alarm.cc:140] The operation took 6m57.397626842s\n\n********************************\n[Compiling module jit__unnamed_wrapped_function_] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.\n********************************\n   (3791743:tqdm_logging.py:145)\n\r\rStep 3: craft_aux_valid=1.0000, craft_change=0.1276, craft_neg_arm=0.8125, craft_neg_motion=1.0000, craft_neg_object=0.4375, craft_pres=0.3016, craft_ref_arm_verb=0.1875, craft_ref_exact=0.2500, craft_skill=1.1587, craft_skill_acc=0.5000, craft_valid=0.3594, fm_loss=0.1886, grad_norm=8.5717, loss=0.6525, param_norm=1806.6528\n01:58:11.694 [I] Progress on: 3.00it/50.0it rate:153.1s/it remaining:1:59:54 elapsed:11:18 postfix:- (3791743:tqdm_logging.py:145)\n\r\rStep 4: craft_aux_valid=1.0000, craft_change=0.1695, craft_neg_arm=0.8750, craft_neg_motion=0.9375, craft_neg_object=0.5000, craft_pres=0.2818, craft_ref_arm_verb=0.3125, craft_ref_exact=0.5000, craft_skill=1.1915, craft_skill_acc=0.2500, craft_valid=0.2969, fm_loss=0.1647, grad_norm=10.0567, loss=0.6518, param_norm=1806.6528\n01:58:22.932 [I] Progress on: 4.00it/50.0it rate:97.1s/it remaining:1:14:25 elapsed:11:29 postfix:- (3791743:tqdm_logging.py:145)\n"
+}

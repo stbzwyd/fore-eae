@@ -1,0 +1,59 @@
+{
+  "status": "COMPLETE",
+  "started_utc": "2026-11-02T01:29:10.141212+00:00",
+  "owner": {
+    "pid": 3791742,
+    "start_ticks": 386497007
+  },
+  "command": [
+    "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+    "-u",
+    "-B",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+    "--mode",
+    "train",
+    "--stage",
+    "full",
+    "--smoke",
+    "50"
+  ],
+  "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log",
+  "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "exit_code": 0,
+  "finite_logged_metrics": true,
+  "total_wall_s": 2344.5983893349767,
+  "peak_gpu_used_mb": {
+    "0": 36891,
+    "1": 36887,
+    "2": 36887,
+    "3": 36887,
+    "4": 36887,
+    "5": 36887,
+    "6": 36887,
+    "7": 36887
+  },
+  "logged_s_per_it": [
+    "11.4",
+    "11.5",
+    "11.3",
+    "11.3",
+    "11.3"
+  ],
+  "finished_utc": "2026-11-02T02:08:14.740517+00:00",
+  "oom": false,
+  "expected_steps": 50,
+  "durable_step": 50,
+  "finite_recorded_metrics": true,
+  "leaf_checks_required": true,
+  "leaf_coverage": true,
+  "nonfinite_records": []
+}

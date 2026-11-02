@@ -1,0 +1,801 @@
+{
+  "status": "EXPORTED",
+  "utc": "2026-11-02T01:44:34.390084+00:00",
+  "seed": 42,
+  "batch_size": 8,
+  "num_workers": 8,
+  "shuffle": true,
+  "loader_backend": "CPU single JAX device; same original sample and worker seeding config",
+  "source_cpu_acceptance_sha256": "b857e00188d72ac750d7ee4b14fcf88a2bd65327188721c19ee6a4d31573ee4e",
+  "batch_receipts": [
+    {
+      "index": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/batches/batch_0.pkl",
+      "bytes": 43586895,
+      "sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "leaves": [
+        {
+          "path": "[0].images['base_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].images['left_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].images['right_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].image_masks['base_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].image_masks['left_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].image_masks['right_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].state",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].ck_cf_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].ck_cf_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].ck_other_actions",
+          "shape": [
+            8,
+            50,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].ck_labels",
+          "shape": [
+            8,
+            6
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_valid",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_state_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_state_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_pos_images['base_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pos_images['left_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pos_images['right_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pos_image_masks['base_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_pos_image_masks['left_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_pos_image_masks['right_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_pos_state",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pos_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_pos_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_neg_tokenized_prompt",
+          "shape": [
+            8,
+            3,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_neg_tokenized_prompt_mask",
+          "shape": [
+            8,
+            3,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_neg_valid",
+          "shape": [
+            8,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_neg_kind",
+          "shape": [
+            8,
+            3
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_cf_index",
+          "shape": [
+            8
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_ref_valid",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_match",
+          "shape": [
+            8
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_ref_images['base_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_images['left_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_images['right_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_image_masks['base_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_ref_image_masks['left_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_ref_image_masks['right_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_ref_state",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_state_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_ref_state_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_ref_actions",
+          "shape": [
+            8,
+            50,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_tmask",
+          "shape": [
+            8,
+            50
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pres_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_pres_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_anchor_tmask",
+          "shape": [
+            8,
+            50
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[1]",
+          "shape": [
+            8,
+            50,
+            32
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/batches/batch_1.pkl",
+      "bytes": 43586895,
+      "sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "leaves": [
+        {
+          "path": "[0].images['base_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].images['left_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].images['right_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].image_masks['base_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].image_masks['left_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].image_masks['right_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].state",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].ck_cf_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].ck_cf_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].ck_other_actions",
+          "shape": [
+            8,
+            50,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].ck_labels",
+          "shape": [
+            8,
+            6
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_valid",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_state_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_state_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_pos_images['base_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pos_images['left_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pos_images['right_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pos_image_masks['base_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_pos_image_masks['left_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_pos_image_masks['right_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_pos_state",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pos_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_pos_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_neg_tokenized_prompt",
+          "shape": [
+            8,
+            3,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_neg_tokenized_prompt_mask",
+          "shape": [
+            8,
+            3,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_neg_valid",
+          "shape": [
+            8,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_neg_kind",
+          "shape": [
+            8,
+            3
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_cf_index",
+          "shape": [
+            8
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_ref_valid",
+          "shape": [
+            8
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_match",
+          "shape": [
+            8
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_ref_images['base_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_images['left_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_images['right_wrist_0_rgb']",
+          "shape": [
+            8,
+            224,
+            224,
+            3
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_image_masks['base_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_ref_image_masks['left_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_ref_image_masks['right_wrist_0_rgb']",
+          "shape": [
+            8
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_ref_state",
+          "shape": [
+            8,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_state_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_ref_state_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_ref_actions",
+          "shape": [
+            8,
+            50,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_ref_tmask",
+          "shape": [
+            8,
+            50
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[0].craft_pres_tokenized_prompt",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "int32"
+        },
+        {
+          "path": "[0].craft_pres_tokenized_prompt_mask",
+          "shape": [
+            8,
+            200
+          ],
+          "dtype": "bool"
+        },
+        {
+          "path": "[0].craft_anchor_tmask",
+          "shape": [
+            8,
+            50
+          ],
+          "dtype": "float32"
+        },
+        {
+          "path": "[1]",
+          "shape": [
+            8,
+            50,
+            32
+          ],
+          "dtype": "float32"
+        }
+      ]
+    }
+  ],
+  "limitation": "Original failed run did not serialize batches; recipe/order reconstruction is matched but historical bytes cannot be independently hash-compared."
+}

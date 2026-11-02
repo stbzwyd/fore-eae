@@ -1,0 +1,350 @@
+{
+  "status": "SMOKE50_PASS_S1_STARTED",
+  "observed_utc": "2026-11-02T02:11:27.348276+00:00",
+  "smoke_terminal": {
+    "status": "COMPLETE",
+    "started_utc": "2026-11-02T01:29:10.141212+00:00",
+    "owner": {
+      "pid": 3791742,
+      "start_ticks": 386497007
+    },
+    "command": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+      "--mode",
+      "train",
+      "--stage",
+      "full",
+      "--smoke",
+      "50"
+    ],
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log",
+    "gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "exit_code": 0,
+    "finite_logged_metrics": true,
+    "total_wall_s": 2344.5983893349767,
+    "peak_gpu_used_mb": {
+      "0": 36891,
+      "1": 36887,
+      "2": 36887,
+      "3": 36887,
+      "4": 36887,
+      "5": 36887,
+      "6": 36887,
+      "7": 36887
+    },
+    "logged_s_per_it": [
+      "11.4",
+      "11.5",
+      "11.3",
+      "11.3",
+      "11.3"
+    ],
+    "finished_utc": "2026-11-02T02:08:14.740517+00:00",
+    "oom": false,
+    "expected_steps": 50,
+    "durable_step": 50,
+    "finite_recorded_metrics": true,
+    "leaf_checks_required": true,
+    "leaf_coverage": true,
+    "nonfinite_records": []
+  },
+  "last_finite_step": {
+    "step": 50,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.04916859045624733,
+      "craft_neg_arm": 0.75,
+      "craft_neg_motion": 0.9375,
+      "craft_neg_object": 0.4375,
+      "craft_pres": 0.07862754911184311,
+      "craft_ref_arm_verb": 0.1875,
+      "craft_ref_exact": 0.375,
+      "craft_skill": 1.1214354038238525,
+      "craft_skill_acc": 0.3125,
+      "craft_valid": 0.34375,
+      "fm_loss": 0.03362859785556793,
+      "grad_norm": 1.0519177913665771,
+      "loss": 0.19506779313087463,
+      "param_norm": 1806.65380859375
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-02T02:06:55.354031+00:00"
+  },
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/checkpoints/pi05_aloha_full_base/smoke_craft_20261101_obj14_full_s42_20261102T013056/50",
+  "checkpoint_metadata_present": true,
+  "timing": {
+    "status": "50_UPDATES_FINITE_AWAIT_EXIT_AND_S1",
+    "observed_utc": "2026-11-02T02:07:49.888037+00:00",
+    "stable_range": [
+      10,
+      50
+    ],
+    "stable_updates": 40,
+    "stable_elapsed_s": 455.3093430995941,
+    "stable_s_per_step": 11.382733577489853,
+    "sampled_interval_median_s": 11.291105031967163,
+    "sampled_interval_min_s": 11.231751362482706,
+    "sampled_interval_max_s": 11.752892971038818,
+    "measurement": "STEP.utc from durable per-update reports, not observer poll times or tqdm warmup ETA",
+    "startup_to_first_observed_step_s": 1718.8330409526825,
+    "first_observed_step": 2,
+    "first_observed_step_utc": "2026-11-02T01:57:48.974253+00:00",
+    "launcher_started_utc": "2026-11-02T01:29:10.141212+00:00",
+    "training_loop_log_time": "01:46:53.056",
+    "step50_utc": "2026-11-02T02:06:55.354031+00:00",
+    "hypothetical_full4000_update_hours": 12.647481752766502,
+    "hypothetical_full9000_update_hours": 28.456833943724632,
+    "limitation": "Update-only extrapolation from full-objective smoke; excludes S1, model/data initialization, compile, checkpoint transfer and H20 evaluation. Formal S1 and control FM-only may have different speed.",
+    "observed_step_records": [
+      {
+        "step": 10,
+        "utc": "2026-11-02T01:59:20.044688+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T015927Z.json"
+      },
+      {
+        "step": 13,
+        "utc": "2026-11-02T01:59:53.944189+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T015958Z.json"
+      },
+      {
+        "step": 16,
+        "utc": "2026-11-02T02:00:27.682206+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020028Z.json"
+      },
+      {
+        "step": 18,
+        "utc": "2026-11-02T02:00:51.152930+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020058Z.json"
+      },
+      {
+        "step": 21,
+        "utc": "2026-11-02T02:01:25.019821+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020129Z.json"
+      },
+      {
+        "step": 24,
+        "utc": "2026-11-02T02:01:58.717552+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020159Z.json"
+      },
+      {
+        "step": 26,
+        "utc": "2026-11-02T02:02:22.187919+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020229Z.json"
+      },
+      {
+        "step": 29,
+        "utc": "2026-11-02T02:02:56.061234+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020300Z.json"
+      },
+      {
+        "step": 32,
+        "utc": "2026-11-02T02:03:29.756488+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020330Z.json"
+      },
+      {
+        "step": 34,
+        "utc": "2026-11-02T02:03:53.186563+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020400Z.json"
+      },
+      {
+        "step": 37,
+        "utc": "2026-11-02T02:04:27.049842+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020431Z.json"
+      },
+      {
+        "step": 40,
+        "utc": "2026-11-02T02:05:00.808839+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020501Z.json"
+      },
+      {
+        "step": 42,
+        "utc": "2026-11-02T02:05:24.314625+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020531Z.json"
+      },
+      {
+        "step": 45,
+        "utc": "2026-11-02T02:05:58.190576+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020602Z.json"
+      },
+      {
+        "step": 48,
+        "utc": "2026-11-02T02:06:31.890481+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/monitor/20261102T020632Z.json"
+      },
+      {
+        "step": 50,
+        "utc": "2026-11-02T02:06:55.354031+00:00",
+        "finite": true,
+        "checked_leaves": 564,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/STEP.json"
+      }
+    ],
+    "last_metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.04916859045624733,
+      "craft_neg_arm": 0.75,
+      "craft_neg_motion": 0.9375,
+      "craft_neg_object": 0.4375,
+      "craft_pres": 0.07862754911184311,
+      "craft_ref_arm_verb": 0.1875,
+      "craft_ref_exact": 0.375,
+      "craft_skill": 1.1214354038238525,
+      "craft_skill_acc": 0.3125,
+      "craft_valid": 0.34375,
+      "fm_loss": 0.03362859785556793,
+      "grad_norm": 1.0519177913665771,
+      "loss": 0.19506779313087463,
+      "param_norm": 1806.65380859375
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ]
+  },
+  "s1_current": {
+    "phase": "RUNNING_s1_gpu1",
+    "utc": "2026-11-02T02:11:16.914877+00:00",
+    "owner": {
+      "pid": 3791736,
+      "start_ticks": 386496871
+    },
+    "child": {
+      "pid": 3817372,
+      "start_ticks": 386731487
+    },
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/s1_gpu1/train_1793585294926861079.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+        "81920",
+        "435"
+      ],
+      "1": [
+        "1",
+        "GPU-38657441-775e-5c15-393d-3ad035227f36",
+        "81920",
+        "427"
+      ],
+      "2": [
+        "2",
+        "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+        "81920",
+        "427"
+      ],
+      "3": [
+        "3",
+        "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+        "81920",
+        "427"
+      ],
+      "4": [
+        "4",
+        "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+        "81920",
+        "427"
+      ],
+      "5": [
+        "5",
+        "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+        "81920",
+        "427"
+      ],
+      "6": [
+        "6",
+        "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+        "81920",
+        "427"
+      ],
+      "7": [
+        "7",
+        "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+        "81920",
+        "427"
+      ]
+    },
+    "compute_apps": "3817376, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n3817376, GPU-38657441-775e-5c15-393d-3ad035227f36\n3817376, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n3817376, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n3817376, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n3817376, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n3817376, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n3817376, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+  },
+  "s1_trainer": {
+    "pid": 3817376,
+    "argv": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+      "--mode",
+      "train",
+      "--stage",
+      "s1",
+      "--aux-samples",
+      "16"
+    ],
+    "started_epoch": 1793585295.063504
+  },
+  "s1_completed_steps_verified": 0,
+  "behavior_result": false,
+  "single_nan_root_cause": "NOT_DETERMINED; same-recipe H20 two-step diagnostic finite, historical batches unavailable"
+}

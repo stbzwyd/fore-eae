@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-02T01:45:52.290650+00:00",
+  "snapshot": {
+    "H20_STARTED.json": {
+      "status": "RUNNING",
+      "owner": {
+        "pid": 2691869,
+        "start_ticks": 827020518,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/h20_runner_qualified.py"
+        ]
+      },
+      "child": {
+        "pid": 2691874,
+        "start_ticks": 827020548,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/replay_qualified.py"
+        ]
+      },
+      "utc": "2026-11-02T01:44:50.659004+00:00",
+      "gpu": 0,
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/H20_REPLAY_attempt1.log",
+      "max_updates": 2
+    },
+    "H20_HEARTBEAT.json": {
+      "status": "NEEDS_ATTENTION",
+      "returncode": 1,
+      "utc": "2026-11-02T01:45:10.679613+00:00",
+      "owner": {
+        "pid": 2691869,
+        "start_ticks": 827020518,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/h20_runner_qualified.py"
+        ]
+      },
+      "child": {
+        "pid": 2691874,
+        "start_ticks": 827020548,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/replay_qualified.py"
+        ]
+      },
+      "elapsed_s": 20.020892278291285,
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/H20_REPLAY_attempt1.log"
+    },
+    "H20_TERMINAL.json": {
+      "status": "NEEDS_ATTENTION",
+      "returncode": 1,
+      "utc": "2026-11-02T01:45:10.679613+00:00",
+      "owner": {
+        "pid": 2691869,
+        "start_ticks": 827020518,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/h20_runner_qualified.py"
+        ]
+      },
+      "child": {
+        "pid": 2691874,
+        "start_ticks": 827020548,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/replay_qualified.py"
+        ]
+      },
+      "elapsed_s": 20.020892278291285,
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/H20_REPLAY_attempt1.log"
+    },
+    "H20_REPLAY_FAILED.json": {
+      "status": "REPLAY_FAILED",
+      "machine": "dsw-256310-866b558db4-kvnfm",
+      "utc": "2026-11-02T01:44:57.458908+00:00",
+      "traceback": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/replay_two_steps.py\", line 62, in <module>\n    try:main()\n        ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/replay_two_steps.py\", line 45, in main\n    state,_=trainer.init_train_state(cfg,init_rng,mesh,resume=False)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/jaxtyping/_decorator.py\", line 559, in wrapped_fn\n    return wrapped_fn_impl(args, kwargs, bound, memos)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/jaxtyping/_decorator.py\", line 483, in wrapped_fn_impl\n    out = fn(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/code/pi05/scripts/train.py\", line 137, in init_train_state\n    train_state_shape = jax.eval_shape(init, init_rng)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/code/pi05/scripts/train.py\", line 110, in init\n    model = config.model.create(model_rng)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/craft_objective_model_20261101.py\", line 22, in create\n    return CraftObjectiveFixPi0(self, rngs=nnx.Rngs(rng))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/flax/nnx/object.py\", line 79, in __call__\n    return _graph_node_meta_call(cls, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/flax/nnx/object.py\", line 88, in _graph_node_meta_call\n    cls._object_meta_construct(node, *args, **kwargs)\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/flax/nnx/object.py\", line 82, in _object_meta_construct\n    self.__init__(*args, **kwargs)\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/loss_variants/craft_model_20261031.py\", line 149, in __init__\n    super().__init__(config, rngs=rngs)\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/replica_pi0.py\", line 156, in __init__\n    self.ck_pc_sg_true = config.ck_pc_sg_true\n                         ^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'CraftObjectiveFixConfig' object has no attribute 'ck_pc_sg_true'\n--------------------\nFor simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.\n"
+    },
+    "runner_alive": false,
+    "updates": []
+  }
+}

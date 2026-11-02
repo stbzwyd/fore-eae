@@ -1,0 +1,31 @@
+{
+  "status": "RUNNING",
+  "started_utc": "2026-11-02T01:29:10.141212+00:00",
+  "owner": {
+    "pid": 3791742,
+    "start_ticks": 386497007
+  },
+  "command": [
+    "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+    "-u",
+    "-B",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+    "--mode",
+    "train",
+    "--stage",
+    "full",
+    "--smoke",
+    "50"
+  ],
+  "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/smoke50_gpu1/train_1793582950129161220.log",
+  "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

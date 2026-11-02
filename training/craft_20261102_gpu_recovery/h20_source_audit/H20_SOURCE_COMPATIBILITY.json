@@ -1,0 +1,38 @@
+{
+  "status": "PASS_CONFIG_SOURCE_PAIRING",
+  "utc": "2026-11-02T02:11:55.826406+00:00",
+  "source_pairing": {
+    "pi0.py": {
+      "training_sha256": "33d3820c0a6062e09fff1ca92b929ab990cf93c7eb4ef7db3a40d7881603dd53",
+      "isolated_snapshot_sha256": "33d3820c0a6062e09fff1ca92b929ab990cf93c7eb4ef7db3a40d7881603dd53",
+      "equal": true
+    },
+    "pi0_config.py": {
+      "training_sha256": "f0959de30480b0322c5a118ea54b8c171410b72731bba71edb6981fd59f75174",
+      "isolated_snapshot_sha256": "f0959de30480b0322c5a118ea54b8c171410b72731bba71edb6981fd59f75174",
+      "equal": true
+    }
+  },
+  "remote_config_probe": "H20_ACTUAL_CONFIG_PROBE_attempt3.json",
+  "receiver_requires_repair": false,
+  "source_deployed_at_checkpoint_time": false,
+  "checkpoint_manifest_scopes": [
+    "_CHECKPOINT_METADATA",
+    "params",
+    "assets"
+  ],
+  "service_route": [
+    "launch_h204_r2.SERVERS[craft]",
+    "serve_craft_isolated.py",
+    "isolated_boot.run(craft=True)",
+    "openpi_snapshot/src",
+    "craft_serve_20261031.install"
+  ],
+  "no_gpu": true,
+  "no_weights_restored": true,
+  "scope_limit": "This validates actual import/config inheritance and source SHA, not future model restoration or behavior evaluation.",
+  "prior_probe_failures": {
+    "attempt1": "Audit incorrectly expected source-side PACKAGE_SHA file to exist remotely; no production call was involved.",
+    "attempt2": "Audit treated mutable registry as frozen; registry contains the three approved FM baseline jobs, all other 68 package entries match."
+  }
+}

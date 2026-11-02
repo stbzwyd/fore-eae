@@ -1,0 +1,4 @@
+{
+  "status": "ERROR",
+  "traceback": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/cpu_multistep.py\", line 67, in <module>\n    try:result=run()\n               ^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/cpu_multistep.py\", line 54, in run\n    state,metrics=apply(state,grads,total,values)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\njaxlib.xla_extension.XlaRuntimeError: INVALID_ARGUMENT: Attempt to donate the same buffer twice in Execute() (flattened argument 99, replica 0, partition 0, first use: 1). Toy example for this bug: `f(donate(a), donate(a))`.\n--------------------\nFor simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.\n"
+}

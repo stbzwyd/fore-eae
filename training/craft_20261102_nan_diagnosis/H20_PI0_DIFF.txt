@@ -1,0 +1,21 @@
+--- A100
++++ H20
+@@ -153,7 +153,6 @@
+         self.ck_queries = config.ck_queries
+         self.ck_pc_w = 0.0
+         self.ck_pc_action_dims = config.ck_pc_action_dims
+-        self.ck_pc_sg_true = config.ck_pc_sg_true
+         if self.ck_queries:
+             if not config.pi05:
+                 raise ValueError("Step check tokens are implemented for pi05 only.")
+@@ -469,9 +468,7 @@
+         kind = labels[:, 5].astype(jnp.int32)
+         valid = labels[:, 3] > 0
+         valid = valid & functools.reduce(jnp.logical_or, [kind == c for c in self.ck_pc_codes], jnp.zeros_like(valid))
+-        hinge = jax.nn.relu(
+-            (1.0 + self.ck_pc_ratio) * (jax.lax.stop_gradient(e_true) if self.ck_pc_sg_true else e_true) - e_cf
+-        )
++        hinge = jax.nn.relu((1.0 + self.ck_pc_ratio) * jax.lax.stop_gradient(e_true) - e_cf)
+         pc = jnp.where(valid, hinge, 0.0)
+         log_ratio = jnp.log(jnp.maximum(e_cf, 1e-12)) - jnp.log(jnp.maximum(e_true, 1e-12))
+         count = jnp.maximum(jnp.sum(valid), 1)

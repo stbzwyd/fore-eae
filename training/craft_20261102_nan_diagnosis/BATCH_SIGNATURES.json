@@ -1,0 +1,72 @@
+{
+  "status": "MISMATCH_OLD_LOG_AGGREGATES",
+  "rows": [
+    {
+      "batch": 0,
+      "craft_valid": 0.375,
+      "craft_ref_exact": 0.125,
+      "craft_ref_arm_verb": 0.25,
+      "neg_motion": 0.25,
+      "neg_arm": 0.375,
+      "neg_object": 0.125,
+      "actions_shape": [
+        8,
+        50,
+        32
+      ],
+      "anchor_remaining": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        15.0,
+        0.0,
+        50.0,
+        7.0
+      ]
+    },
+    {
+      "batch": 1,
+      "craft_valid": 0.25,
+      "craft_ref_exact": 0.125,
+      "craft_ref_arm_verb": 0.125,
+      "neg_motion": 0.25,
+      "neg_arm": 0.25,
+      "neg_object": 0.25,
+      "actions_shape": [
+        8,
+        50,
+        32
+      ],
+      "anchor_remaining": [
+        0.0,
+        0.0,
+        50.0,
+        0.0,
+        0.0,
+        0.0,
+        46.0,
+        0.0
+      ]
+    }
+  ],
+  "expected": [
+    {
+      "craft_valid": 0.375,
+      "craft_ref_exact": 0.125,
+      "craft_ref_arm_verb": 0.0,
+      "neg_motion": 0.25,
+      "neg_arm": 0.375,
+      "neg_object": 0.125
+    },
+    {
+      "craft_valid": 0.375,
+      "craft_ref_exact": 0.25,
+      "craft_ref_arm_verb": 0.125,
+      "neg_motion": 0.375,
+      "neg_arm": 0.375,
+      "neg_object": 0.25
+    }
+  ],
+  "limitation": "Matching six recorded aggregates per batch strengthens reconstruction provenance, but old full batch bytes were not saved."
+}
