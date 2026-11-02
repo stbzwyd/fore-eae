@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": [
+    "HTML parsed",
+    "unique element IDs",
+    "script static IDs present",
+    "all relative code links exist",
+    "no external runtime resources",
+    "standalone SVG XML parsed",
+    "SVG rectangles inside viewBox"
+  ],
+  "limitations": [
+    "No browser renderer installed; no screenshot/layout-engine validation.",
+    "Interactive arithmetic uses illustrative prefix lengths; no model action measurement."
+  ],
+  "sha256": {
+    "index.html": "3b20b2bd9c29ec3e5fb06a46eb5f1075b86c1f1ed95385a23fa755d0d20889ca",
+    "flow.svg": "c120412d90d92c73bff18e5a9d15ba414eb9b79370524d577a6c45360cfd6fea"
+  }
+}

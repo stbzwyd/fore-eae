@@ -1,0 +1,147 @@
+{
+  "observed_utc": "2026-11-02T06:45:04.031188+00:00",
+  "scope": "code-based explanatory diagram; no trained-checkpoint intervention or new GPU experiment",
+  "sources": [
+    {
+      "path": "training/loss_variants/craft_model_20261031.py",
+      "sha256": "a651ffcab5487b28c5a5a066bb5b69b301af6a575b25abcfeb8e76c31adb4812",
+      "lines": {
+        "156": "two separate prefixes; text=False switches task prompt",
+        "174": "query position = valid prefix length + slot offset",
+        "177": "keep final n cache slots and return next query position",
+        "180": "concat skill/state caches then action decoding",
+        "191": "action starts from skill next_pos",
+        "317": "query initializes from raw vocabulary mean",
+        "333": "mean plus seeded .02 Gaussian"
+      }
+    },
+    {
+      "path": "code/pi05/src/openpi/models/gemma.py",
+      "sha256": "53d3b4fd4afd19a29a1060d1a9e9dec3cfe4a5cfa1901955081d38b01bc1e87b",
+      "lines": {
+        "71": "300m action config: 18x1024,8Q/1KV heads,256 head dim",
+        "81": "VLM config:18x2048",
+        "119": "pre-attention RMS normalization",
+        "150": "text embedding multiplied by sqrt(width)",
+        "206": "Q/K RoPE; Q scaled once",
+        "215": "cached KV precedes appended token KV",
+        "374": "scan provides one cache per layer"
+      }
+    },
+    {
+      "path": "code/pi05/src/openpi/models/pi0.py",
+      "sha256": "33d3820c0a6062e09fff1ca92b929ab990cf93c7eb4ef7db3a40d7881603dd53",
+      "lines": {
+        "181": "image and prompt prefix embedding",
+        "232": "noisy action and time inputs",
+        "263": "action tokens share bidirectional block"
+      }
+    },
+    {
+      "path": "code/pi05/src/openpi/models/tokenizer.py",
+      "sha256": "965be8b3c393a6811875bbc32da9e01a5d01cc2f87802de801cf7293e049748c",
+      "lines": {
+        "28": "Task text plus discrete State plus Action template"
+      }
+    },
+    {
+      "path": "training/craft_20261101_objective_fix/craft_objective_model_20261101.py",
+      "sha256": "73a897e0198a78b5e914a88967b58a6f677270cad5fce1c0e13d551432696352",
+      "lines": {
+        "32": "aux state cache stop-gradient",
+        "65": "frozen decoder copy for change/preserve",
+        "83": "frozen decoder remains differentiable to skill cache input"
+      }
+    },
+    {
+      "path": "training/craft_20261101_objective_fix/audit_model.py",
+      "sha256": "ce73c6dec204b65d703611785182923f2cfc83f21ae8687a361f7970c06310ba",
+      "lines": {
+        "55": "FM gradients nonzero for both skill and state queries"
+      }
+    }
+  ],
+  "reference_links": [
+    "https://arxiv.org/abs/2104.09864",
+    "https://arxiv.org/abs/1706.03762"
+  ],
+  "pinned_source_count": 46,
+  "pinned_source_mismatch": [],
+  "live_step": {
+    "step": 967,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.005255895666778088,
+      "craft_neg_arm": 0.6875,
+      "craft_neg_motion": 0.9375,
+      "craft_neg_object": 0.625,
+      "craft_pres": 0.013883309438824654,
+      "craft_ref_arm_verb": 0.0625,
+      "craft_ref_exact": 0.375,
+      "craft_skill": 0.8389464616775513,
+      "craft_skill_acc": 0.625,
+      "craft_valid": 0.4375,
+      "fm_loss": 0.004623955115675926,
+      "grad_norm": 0.2908884286880493,
+      "loss": 0.0489315539598465,
+      "param_norm": 1807.2445068359375
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-02T06:44:57.127883+00:00"
+  },
+  "position_examples": [
+    {
+      "skill_prefix": 110,
+      "state_prefix": 100,
+      "skill_positions": [
+        110,
+        141
+      ],
+      "state_positions": [
+        100,
+        131
+      ],
+      "action0": 142,
+      "action0_to_skill0": 32,
+      "action0_to_state0": 42
+    },
+    {
+      "skill_prefix": 114,
+      "state_prefix": 100,
+      "skill_positions": [
+        114,
+        145
+      ],
+      "state_positions": [
+        100,
+        131
+      ],
+      "action0": 146,
+      "action0_to_skill0": 32,
+      "action0_to_state0": 46
+    }
+  ],
+  "corrections": [
+    "45.25 is an omitted text embedding scale, not measured query/token norm ratio.",
+    "Only auxiliary state-cache gradients are stopped; FM trains both query sets.",
+    "Only external condition cache is query-only; actions also attend to their own 50 tokens and receive time modulation.",
+    "Every decoder layer reads corresponding-layer KV; not final query hidden sent to every layer.",
+    "Length pathway may influence state attention; local ratio is not a proof of universal insignificance.",
+    "The two VLM passes share parameters; separate inputs, not independent frozen encoders."
+  ],
+  "execution": "running training unchanged, no restart"
+}

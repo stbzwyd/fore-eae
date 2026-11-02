@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>当前 CRAFT：从指令到动作的内部信息流</title>
+<style>
+:root{--ink:#172b42;--muted:#52657b;--line:#cbd7e3;--skill:#6b4dc0;--skillbg:#f2edfc;--state:#087d85;--statebg:#e8f7f5;--action:#a65d08;--actionbg:#fff3df;--blue:#245db0;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.65}main{max-width:1280px;margin:auto;padding:38px 28px 70px}h1{font-size:32px;line-height:1.35;margin:8px 0 12px}h2{font-size:23px;margin:0 0 16px}h3{font-size:18px;margin:0 0 8px}p{margin:10px 0}a{color:var(--blue)}code{font-family:ui-monospace,monospace;font-size:.94em;background:#edf1f7;padding:2px 5px;border-radius:4px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--blue)}.lede{font-size:18px;max-width:1050px}.muted,.caption{color:var(--muted);font-size:14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;margin:25px 0;box-shadow:0 4px 20px #172b4205}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px;border-radius:10px;border:1px solid var(--line)}.skill{background:var(--skillbg);border-color:#d3c6f2}.state{background:var(--statebg);border-color:#afdcd7}.action{background:var(--actionbg);border-color:#edcf9c}.pill{display:inline-block;padding:2px 9px;border-radius:12px;background:#e8edf5;font-size:12px;margin:3px}.callout{border-left:4px solid var(--blue);background:#edf4fd;padding:12px 17px;margin:16px 0}.warn{border-left-color:#a65d08;background:#fff6e7}.diagram{overflow:auto}.diagram svg{display:block;min-width:900px;width:100%;height:auto}.diagram text{font-family:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#172b42}.diagram .ttl{font-size:21px;font-weight:700}.diagram .txt{font-size:17px}.diagram .small{font-size:15px;fill:#52657b}.diagram .tiny{font-size:13px;fill:#52657b}.diagram .arrow{stroke:#5f7288;stroke-width:2.2;fill:none;marker-end:url(#arrow)}.diagram .dash{stroke-dasharray:6 5}.math{padding:12px 15px;border-radius:7px;background:#f2f5fa;font-family:ui-monospace,monospace;overflow:auto;white-space:normal}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 10px;vertical-align:top}th{background:#f2f5fa}ul,ol{padding-left:23px}li{margin:7px 0}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.controls label{font-size:14px;font-weight:600;display:block}input[type=range]{width:100%;accent-color:var(--blue)}output{font-weight:700;color:var(--blue)}.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.number{padding:15px;border-radius:9px;background:#f2f5fa}.number b{font-size:23px;display:block}.footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px}.print{float:right;border:1px solid var(--line);background:white;padding:8px 14px;border-radius:7px;cursor:pointer;color:var(--ink)}details{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:12px 15px}summary{cursor:pointer;font-weight:600}.mono{font-family:ui-monospace,monospace}
+@media(max-width:760px){main{padding:22px 14px}.grid,.two,.controls,.numbers{grid-template-columns:1fr}.panel{padding:18px}h1{font-size:26px}.print{float:none}.diagram svg{min-width:960px}}
+@media print{body{background:white}main{max-width:none;padding:0}.panel{box-shadow:none;break-inside:avoid;border-radius:0;margin:18px 0}.print,input{display:none}.diagram{overflow:visible}.diagram svg{min-width:0}.controls{display:none}a{color:inherit;text-decoration:none}.footer{break-before:auto}}
+</style>
+</head>
+<body><main>
+<button class="print" onclick="window.print()">打印 / 保存 PDF</button>
+<div class="eyebrow">代码说明图 · 2026-11-02 · 当前冻结配方</div>
+<h1>CRAFT 内部：指令如何经过 query、KV 缓存，影响动作？</h1>
+<p class="lede">这里有两种名字相近、含义不同的“query”：<strong>32 个可学习的 query token</strong>是模型的输入向量；注意力公式中的 <strong>Q</strong> 是每一层从向量投影得到的查询矩阵。一个 query token 进入 Transformer 后，会产生自己的 <strong>Q、K、V 三者</strong>。</p>
+<div class="callout">“动作头只看 query”更准确的意思是：<strong>从 VLM 接过来的外部条件，仅保留 query 位置的 K/V。</strong>动作头还会读取带噪动作、时间条件，以及动作 token 自己的 K/V。语言内容会经过技能 query 进入动作，绝不是“整个模型只有命令长度能过去”。</div>
+
+<section class="panel" id="overview">
+<h2>1 · 一张完整的信息流图</h2>
+<p class="caption">紫色是带命令的技能分支；绿色是去掉命令内容的状态分支。两路使用同一套 VLM 参数，但分别前向计算。图中形状按当前 18 层、32 + 32 query、50 帧动作块绘制，B 表示 batch。</p>
+<p><strong>32 个技能 query 不代表预先规定的 32 种技能。</strong>它们是32个可学习的信息槽位，没有人为指定“第1个管抓、第2个管推”；技能语义可以分布在多个槽位和多个维度里。</p>
+<div class="diagram">
+<svg viewBox="0 0 1200 1570" role="img" aria-labelledby="flowTitle flowDesc">
+<title id="flowTitle">当前 CRAFT 全部信息流</title><desc id="flowDesc">图像和本体状态进入两条共享权重的 VLM 前缀。指令只进入技能分支。每路追加32个query并只取这些位置的逐层KV，合并成64个外部条件。动作专家结合带噪动作及时间条件迭代生成动作。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5f7288"/></marker></defs>
+<rect x="30" y="20" width="320" height="94" rx="12" fill="#edf4fd" stroke="#a7bddc"/>
+<text x="190" y="52" text-anchor="middle" class="ttl">三路相机图像</text><text x="190" y="81" text-anchor="middle" class="txt">SigLIP → 图像 token</text>
+<rect x="440" y="20" width="320" height="94" rx="12" fill="#f2edfc" stroke="#c4b2e6"/>
+<text x="600" y="52" text-anchor="middle" class="ttl">当前命令</text><text x="600" y="81" text-anchor="middle" class="txt">例如：用左手抓住方块</text>
+<rect x="850" y="20" width="320" height="94" rx="12" fill="#e8f7f5" stroke="#9acfc9"/>
+<text x="1010" y="52" text-anchor="middle" class="ttl">机器人本体状态</text><text x="1010" y="81" text-anchor="middle" class="txt">关节 / 夹爪 → 离散状态文字</text>
+<path d="M190 114 V140 H290 V170" class="arrow"/><path d="M190 140 H900 V170" class="arrow"/>
+<path d="M600 114 V151 H380 V170" class="arrow"/><path d="M1010 114 V130 H400 V170" class="arrow"/><path d="M1010 130 V170" class="arrow"/>
+<rect x="30" y="170" width="550" height="137" rx="12" fill="#f2edfc" stroke="#c4b2e6"/>
+<text x="55" y="201" class="ttl">技能前缀：图像 + 命令 + 本体状态</text>
+<text x="55" y="232" class="txt">图像 token | Task: 用左手抓方块 | State: …</text>
+<text x="55" y="263" class="small">有效长度 P_skill；前缀内图像和文字可双向注意</text>
+<text x="55" y="286" class="small">文字查表向量 × √2048；此处尚未加 query</text>
+<rect x="620" y="170" width="550" height="137" rx="12" fill="#e8f7f5" stroke="#9acfc9"/>
+<text x="645" y="201" class="ttl">状态前缀：图像 + 空命令 + 本体状态</text>
+<text x="645" y="232" class="txt">图像 token | Task: 空 | State: …</text>
+<text x="645" y="263" class="small">有效长度 P_state；保留图像和真实机器人状态</text>
+<text x="645" y="286" class="small">不是空观测，也不是纯机器人关节向量</text>
+<path d="M305 307 V350" class="arrow"/><path d="M895 307 V350" class="arrow"/>
+<rect x="30" y="350" width="550" height="95" rx="12" fill="#f2edfc" stroke="#c4b2e6"/>
+<text x="305" y="382" text-anchor="middle" class="ttl">共享 VLM · 前缀前向 · 18 层</text><text x="305" y="414" text-anchor="middle" class="txt">每层保存前缀 K/V；不含 query</text>
+<rect x="620" y="350" width="550" height="95" rx="12" fill="#e8f7f5" stroke="#9acfc9"/>
+<text x="895" y="382" text-anchor="middle" class="ttl">同一个 VLM · 另一次前向 · 18 层</text><text x="895" y="414" text-anchor="middle" class="txt">每层保存状态前缀 K/V</text>
+<path d="M305 445 V500" class="arrow"/><path d="M895 445 V500" class="arrow"/>
+<rect x="30" y="500" width="550" height="176" rx="12" fill="#f2edfc" stroke="#c4b2e6"/>
+<text x="55" y="532" class="ttl">追加 32 个 skill query token</text><text x="55" y="563" class="txt">可学习参数 S：32 × 2048</text>
+<text x="55" y="594" class="txt">每层读取该层前缀 KV + 32 个 query 自身 KV</text>
+<text x="55" y="625" class="small">query 之间可互看；前缀不会回头读取 query</text><text x="55" y="653" class="small">逐层融合后，query 携带场景与指令相关信息</text>
+<rect x="620" y="500" width="550" height="176" rx="12" fill="#e8f7f5" stroke="#9acfc9"/>
+<text x="645" y="532" class="ttl">追加 32 个 state query token</text><text x="645" y="563" class="txt">另一组可学习参数 Z：32 × 2048</text>
+<text x="645" y="594" class="txt">每层读取该层状态前缀 KV + 自身 query KV</text>
+<text x="645" y="625" class="small">输入中不含命令内容；参数和技能 query 不同</text><text x="645" y="653" class="small">逐层融合图像与本体状态</text>
+<path d="M305 676 V720" class="arrow"/><path d="M895 676 V720" class="arrow"/>
+<rect x="30" y="720" width="550" height="110" rx="12" fill="#f2edfc" stroke="#c4b2e6"/>
+<text x="55" y="751" class="ttl">每层只保留最后 32 个位置</text><text x="55" y="781" class="txt">原缓存：[前缀位置 | query 位置] → [:, :, -32:]</text><text x="55" y="808" class="small">K 与 V 各为 [18, B, 32, 1, 256]</text>
+<rect x="620" y="720" width="550" height="110" rx="12" fill="#e8f7f5" stroke="#9acfc9"/>
+<text x="645" y="751" class="ttl">每层同样只保留最后 32 个位置</text><text x="645" y="781" class="txt">去掉原图像 / 文字 / 状态前缀的直接 KV</text><text x="645" y="808" class="small">K 与 V 各为 [18, B, 32, 1, 256]</text>
+<path d="M305 830 V867 H600 V900" class="arrow"/><path d="M895 830 V867 H600" fill="none" stroke="#5f7288" stroke-width="2.2"/>
+<rect x="250" y="900" width="700" height="101" rx="12" fill="#edf4fd" stroke="#a7bddc"/>
+<text x="600" y="932" text-anchor="middle" class="ttl">沿 token 轴拼接：32 skill + 32 state</text><text x="600" y="964" text-anchor="middle" class="txt">外部条件 KV：每个张量 [18, B, 64, 1, 256]</text><text x="600" y="988" text-anchor="middle" class="small">每个 action 层只取对应层的 64 位置缓存</text>
+<path d="M600 1001 V1080" class="arrow"/>
+<rect x="30" y="1030" width="300" height="82" rx="12" fill="#fff3df" stroke="#edcf9c"/>
+<text x="180" y="1060" text-anchor="middle" class="ttl">带噪动作 x_t</text><text x="180" y="1091" text-anchor="middle" class="txt">B × 50 × 32 → 50 × 1024</text>
+<rect x="870" y="1030" width="300" height="82" rx="12" fill="#fff3df" stroke="#edcf9c"/>
+<text x="1020" y="1060" text-anchor="middle" class="ttl">flow 时间 t</text><text x="1020" y="1091" text-anchor="middle" class="txt">时间 MLP → 每层 adaRMS</text>
+<path d="M180 1112 V1160 H350" class="arrow"/><path d="M1020 1112 V1160 H850" class="arrow"/>
+<rect x="350" y="1080" width="500" height="200" rx="12" fill="#fff3df" stroke="#edcf9c"/>
+<text x="600" y="1113" text-anchor="middle" class="ttl">Action expert · 18 层 · 宽 1024</text>
+<text x="600" y="1145" text-anchor="middle" class="txt">每层 Q_action 读取：</text><text x="600" y="1175" text-anchor="middle" class="txt">64 个外部条件 KV + 50 个动作自身 KV</text>
+<text x="600" y="1206" text-anchor="middle" class="txt">8 个 Q head，1 个 KV head，每头 256 维</text><text x="600" y="1235" text-anchor="middle" class="small">注意力 → 残差 → FFN → 残差，逐层更新动作表示</text><text x="600" y="1261" text-anchor="middle" class="small">“只看 query”限定的是 VLM 条件接口</text>
+<path d="M600 1280 V1325" class="arrow"/>
+<rect x="350" y="1325" width="500" height="95" rx="12" fill="#fff3df" stroke="#edcf9c"/>
+<text x="600" y="1356" text-anchor="middle" class="ttl">输出 flow 速度 v：B × 50 × 32</text><text x="600" y="1387" text-anchor="middle" class="txt">更新 x：x ← x − v / 10；t 从 1 走到 0</text><text x="600" y="1410" text-anchor="middle" class="tiny">默认 10 次迭代；每次动作 KV 重算，外部 64 个 KV 复用</text>
+<path d="M850 1370 H1090 V1195 H850" class="arrow dash"/><text x="1100" y="1292" class="small">重复去噪</text>
+<path d="M600 1420 V1460" class="arrow"/>
+<rect x="250" y="1460" width="700" height="81" rx="12" fill="#edf4fd" stroke="#a7bddc"/>
+<text x="600" y="1492" text-anchor="middle" class="ttl">动作块 → 输出变换 / 反归一化 → 执行</text><text x="600" y="1521" text-anchor="middle" class="txt">模型输出 32 维；真实机器人动作使用其中 14 维</text>
+</svg></div>
+</section>
+
+<section class="panel" id="one-layer">
+<h2>2 · 放大到一层：query token 怎样变成“装有信息的 K/V”？</h2>
+<div class="grid">
+<div class="card skill"><h3>A. query token 是输入向量</h3><p>第 i 个技能 query 最开始是一个可学习的 2048 维向量 <code>s_i</code>。它不是一句文字，也不是已经算好的注意力 Q。</p><p>同一个初始参数用于不同场景；场景相关内容是在前向过程中读入的。</p></div>
+<div class="card"><h3>B. 每层投影出 Q、K、V</h3><p>当前隐藏向量先归一化，再分别投影：</p><div class="math">Q = W_Q · RMSNorm(h)<br>K = W_K · RMSNorm(h)<br>V = W_V · RMSNorm(h)</div><p>Q 用来检索；K 用来被匹配；V 是被加权读出的内容。</p></div>
+<div class="card state"><h3>C. 读信息，再交给下一层</h3><p>query 的 Q 与“前缀 + query”的 K 算分数，softmax 后加权求和 V，经输出投影、残差和 FFN，得到新的隐藏向量。</p><p>下一层从这个新向量再计算 K/V，因此可携带上一层读入的内容。</p></div>
+</div>
+<div class="math">Q̃ = RoPE(Q, position)，K̃ = RoPE(K, position)<br>attention = softmax(Q̃ K̃ᵀ / √256 + mask)<br>readout = attention · V</div>
+<p><strong>RoPE 旋转的是 Q 和 K，不旋转 V。</strong>这里的 position 不是直接加在所有 embedding 上的一段向量。位置通过 Q 与 K 的相对旋转改变注意力分数，进而改变读出的 V 的权重。</p>
+<div class="callout">缓存是<strong>逐层的 K/V</strong>，不是“最后一层的 32 个隐藏向量复制 18 遍”。第 1 层 query K/V 在该层读取前缀之前产生，因此还没有本次场景内容；后续层的 query K/V 才能携带之前各层融合的信息。K 的位置相位从第 1 层就存在。</div>
+<table><thead><tr><th>当前位置</th><th>它发出 Q 去读谁？</th><th>谁能读它的 K/V？</th></tr></thead><tbody>
+<tr><td>VLM 原前缀 token</td><td>有效前缀内部，图像与文字双向</td><td>同分支前缀和后接的 query；原前缀 KV 不直接给动作头</td></tr>
+<tr><td>技能 / 状态 query token</td><td>所属分支的有效前缀，以及同分支 32 个 query</td><td>同分支 query；相应层的 action query</td></tr>
+<tr><td>action token</td><td>64 个外部条件位置，以及 50 个 action 位置</td><td>同一动作块中的 action token；动作不会倒流进已编码的 VLM 条件</td></tr>
+</tbody></table>
+</section>
+
+<section class="panel" id="slice">
+<h2>3 · 为什么“取最后 32 个”就确定是 query？</h2>
+<p>这由<strong>构造顺序</strong>保证，不是训练后观察到“模型喜欢最后 32 个”。每条分支都先算完整前缀，再把 query 作为后续输入送入同一个 VLM。</p>
+<div class="math">第一次：prefix_tokens → prefix_kv<br>第二次：query_tokens + prefix_kv → [旧 prefix KV | 新 query KV]<br>保留：kv[:, :, -32:] → [query 0 … query 31]</div>
+<p>实际缓存维度依次是 <code>[层, batch, token位置, KV头, 每头维度]</code>。因此 <code>[:, :, -32:]</code> 保留所有层、所有 batch，只切第三个轴的最后 32 个位置。</p>
+<table><thead><tr><th>阶段</th><th>每个 K 或 V 的形状</th><th>token 轴是什么</th></tr></thead><tbody>
+<tr><td>query 前向后，未裁剪</td><td><code>[18, B, T_prefix+32, 1, 256]</code></td><td>前缀物理槽位（含 padding）后接 32 query</td></tr>
+<tr><td>技能分支裁剪后</td><td><code>[18, B, 32, 1, 256]</code></td><td>skill query</td></tr>
+<tr><td>状态分支裁剪后</td><td><code>[18, B, 32, 1, 256]</code></td><td>state query</td></tr>
+<tr><td>传给 action expert</td><td><code>[18, B, 64, 1, 256]</code></td><td>32 skill，接着 32 state</td></tr>
+<tr><td>某层 action 注意力实际读取时</td><td><code>[B, 114, 1, 256]</code></td><td>64 个条件位置，再接本层 50 个 action 位置</td></tr>
+</tbody></table>
+<div class="callout warn">数组中的第几个槽位，不等于 RoPE 使用的 position 编号。两路缓存拼接后，代码不会重新旋转原来的 K。因此 state 在数组里排在 skill 后面，也仍保留状态分支编码时的位置相位。</div>
+<p>同理，外部缓存虽然有64个位置，当前 action 起始编号仍是<strong>P_skill + 32</strong>，并不是 P_skill + 64。编号来自技能分支返回值，而非拼接后的数组长度。</p>
+</section>
+
+<section class="panel" id="positions">
+<h2>4 · 命令长度怎样通过位置进入动作头？</h2>
+<p>两路都按自己的有效前缀长度给 query 编号。技能前缀有命令，状态前缀的命令为空，所以通常长度不同。<code>_prepare</code> 取技能分支返回的 <code>next_pos</code> 给 action token 编号，状态分支返回的位置被忽略。</p>
+<div class="math">P_skill = 技能前缀有效 token 数；P_state = 状态前缀有效 token 数<br>p_skill(i) = P_skill + i<br>p_state(i) = P_state + i<br>p_action(j) = P_skill + 32 + j</div>
+<div class="controls">
+<label>前缀有效长度差 Δ = P_skill − P_state：<output id="deltaOut">8</output><input id="delta" type="range" min="0" max="32" value="8"></label>
+<label>选择 query i：<output id="qiOut">0</output><input id="qi" type="range" min="0" max="31" value="0"></label>
+<label>选择 action j：<output id="ajOut">0</output><input id="aj" type="range" min="0" max="49" value="0"></label>
+</div>
+<p class="caption">演示固定 P_state=800。Δ 是两个完整 prompt 分词后的有效长度差，不是汉字数，也不一定等于单独给命令分词的长度。本演示只算编号，不预测真实动作影响。</p>
+<div class="numbers"><div class="number skill">技能 query 编号<b id="skillPos">808</b><span id="skillRange">整段 808–839</span></div><div class="number state">状态 query 编号<b id="statePos">800</b><span>整段 800–831</span></div><div class="number action">action 编号<b id="actionPos">840</b><span id="actionRange">整段 840–889</span></div></div>
+<table><thead><tr><th>action 与谁的相对位置</th><th>公式</th><th>当前数值</th><th>命令变长时</th></tr></thead><tbody>
+<tr><td>skill query i</td><td><code>32 + j − i</code></td><td><output id="skillDistance">32</output></td><td>共同平移，相对距离不因 Δ 改变</td></tr>
+<tr><td>state query i</td><td><code>Δ + 32 + j − i</code></td><td><output id="stateDistance">40</output></td><td>包含 Δ，相对距离随命令长度变化</td></tr>
+</tbody></table>
+<p>所以即使 state query 的内容相同，action 读取它时的注意力分数仍可能变化。这是一条<strong>位置侧通道</strong>。相同长度的两个命令不会通过这条通道传递区别，但它们的内容仍可以正常经过技能分支影响动作。</p>
+<div class="callout warn">“只漏长度”不自动等于“没有影响”：数据里动词或模板可能与长度相关，RoPE 也会影响控制条件的读取强度。但它不说明当前训练作废。现有配方不改，位置平移诊断用来测量影响大小；“应该很小”目前是待验证的预期。</div>
+<noscript><p>浏览器未启用 JavaScript：默认例子是 P_state=800、P_skill=808、i=j=0；skill 距离32，state 距离40。</p></noscript>
+</section>
+
+<section class="panel" id="initialization">
+<h2>5 · “query 比文字 token 小约 45 倍”到底意味着什么？</h2>
+<div class="grid two"><div class="card"><h3>文字 token 的输入</h3><div class="math">h_text = embedding[token_id] × √2048<br>√2048 ≈ 45.25</div><p>原模型在词表查表后显式乘上这一个尺度因子。</p></div><div class="card skill"><h3>当前 query 的输入</h3><div class="math">h_query = mean(原始词表 embedding) + 0.02 × 噪声</div><p>query 直接成为输入，没有经过文字 embedding 的乘法步骤。</p></div></div>
+<p><strong>准确结论是“query 少了一次 45.25 的倍率”，不是“实测每个 query 的范数一定等于文字的 1/45”。</strong>两者底层向量本来就不同：一个来自具体词的 embedding，一个来自全词表均值加噪声。真正尺度差要在相同位置、相同统计口径下测范数。</p>
+<p>每层先做 RMSNorm 再算 Q/K/V，这会削弱初始尺度差对注意力分数的直接影响。但未经相同缩放的原向量仍进入残差流，后续加法和学习动态会受到影响。可以把它理解为：初始化时 query 的“原有底色”与每层新读入的信息占比不同，而不是信息传输能力直接少了 45 倍。</p>
+<div class="callout">query 是可学习参数，S1 还用 FM 适应了新接口。因此这个初始化差异应当如实记入方法，不需要据此推翻训练，也不应在当前运行中途把 query 乘以45。</div>
+</section>
+
+<section class="panel" id="gradients">
+<h2>6 · 前向读信息，与反向训练参数，是两回事</h2>
+<table><thead><tr><th>路径 / 损失</th><th>前向时做什么</th><th>反向时的关键边界</th></tr></thead><tbody>
+<tr><td>普通 FM</td><td>技能与状态条件共同生成正确动作</td><td>会训练技能 query、状态 query 与相关模型参数；不能概括为“状态通路永远无梯度”</td></tr>
+<tr><td>辅助目标中的 state KV</td><td>照常给动作专家提供场景 / 状态</td><td>缓存被 stop-gradient；仍参与前向，只不沿这条辅助路径回传</td></tr>
+<tr><td>改变 / 保持辅助目标</td><td>使用冻结参数的策略副本计算动作误差</td><td>副本权重冻结，但对输入 skill KV 的导数仍存在，可训练生成这些 KV 的技能路径</td></tr>
+</tbody></table>
+<p>“冻结动作头”在这里是针对相应辅助目标的梯度路径；不等于整个训练所有损失都不更新动作头。也不等于冻结副本无法把梯度传给自己的输入。</p>
+</section>
+
+<section class="panel" id="code">
+<h2>7 · 对照代码看这张图</h2>
+<ul>
+<li><a href="../../training/loss_variants/craft_model_20261031.py">craft_model_20261031.py</a>：<code>_query_kv</code> 构造两条前缀、query mask、位置和切片；<code>_prepare</code> 选技能分支的 next_pos；<code>_velocity</code> 拼接64个条件位置并接动作头。</li>
+<li><a href="../../code/pi05/src/openpi/models/gemma.py">gemma.py</a>：文字 embedding 缩放，RMSNorm、Q/K/V、RoPE、前缀缓存拼接、逐层缓存与注意力。</li>
+<li><a href="../../code/pi05/src/openpi/models/pi0.py">pi0.py</a>：图像/文字前缀、带噪动作投影、时间条件和32维动作输出。</li>
+<li><a href="../../training/craft_20261101_objective_fix/craft_objective_model_20261101.py">当前目标修正版</a>与<a href="../../training/loss_variants/craft_serial_grad_20261101.py">梯度拆分路径</a>：辅助目标的有效动作支持、冻结/stop-gradient 边界。</li>
+</ul>
+<p class="caption">本页是当前实现的教学说明，不是新模型方案、行为结果或训练配方变更。二维图上的距离仅用于排版，不代表 embedding 距离或注意力大小。</p>
+</section>
+<div class="footer">制作范围：当前冻结 CRAFT 实现。未修改训练、评测队列或模型权重。页面自包含，可离线浏览；相对代码链接需要保留项目目录结构。</div>
+</main>
+<script>
+(function(){
+  const ids=['delta','qi','aj'];
+  function update(){
+    const d=Number(document.getElementById('delta').value),i=Number(document.getElementById('qi').value),j=Number(document.getElementById('aj').value);
+    const p0=800,p1=p0+d;
+    const values={deltaOut:d,qiOut:i,ajOut:j,skillPos:p1+i,statePos:p0+i,actionPos:p1+32+j,skillRange:'整段 '+p1+'–'+(p1+31),actionRange:'整段 '+(p1+32)+'–'+(p1+81),skillDistance:32+j-i,stateDistance:d+32+j-i};
+    Object.keys(values).forEach(function(id){document.getElementById(id).textContent=String(values[id]);});
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',update);});
+  update();
+})();
+</script>
+</body></html>

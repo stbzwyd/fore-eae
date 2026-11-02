@@ -7893,3 +7893,23 @@ s1_gpu1 COMPLETE，exit=0。完整日志和失败原件均保留。
 现场：S1已1000步完成，完整阶段STEP=713、finite=True，46份冻结源SHA一致。4000步先H20 dev E0 rep0/rep1再整任务，没启动新GPU诊断。Claude最新审阅的指令长度RoPE漏道和query初始化尺度需披露；既有训练不改，位置平移诊断按其低优先级安排。技术失败/通过原件均入总账。
 
 补充独立代码审阅：复用相同Q/K时，指令内相对注意力不变；新读出等于原指令子集贡献除以该子集总注意力质量，再经新W映射。因此假设是解除不同token组竞争并学习读出，不是重新学会选词。空指令span直接返回零，不做全mask softmax。
+
+
+### 2026-11-02 14:22 北京：CRAFT 自动执行
+
+**NEEDS_ATTENTION — CRAFT队列心跳超过20分钟。** 仅重启控制器并收养现有runner，不杀训练进程。
+
+
+### 2026-11-02 14:45 北京：CRAFT信息流教学核验（训练不变）
+
+<!-- gpt-craft-information-flow-explainer-20261102 -->
+
+用户要求详细解释query、KV、位置长度通路、初始化，并绘图。源码核验 `docs/craft_explainer_20261102/SOURCE_AUDIT.json`；详细图 `docs/craft_explainer_20261102/index.html`。本次没有新GPU实验、没有改模型或队列。
+
+两项措辞更正：缺少√2048文字embedding倍率不等于实测query范数或注意力小45倍；query为词表均值加噪声且入层前RMSNorm。状态通路stop-gradient只限辅助项，FM仍训练两组query；共享VLM也非永久冻结状态编码器。
+
+query token是32个可学习2048维槽位，不是attention Q，也不是固定32种技能。每层由query hidden生成Q/K/V；传给动作层的是对应层query KV（18层），非最终query hidden。第一层query KV在读取当前prefix前形成，除K位置外尚无当前场景/指令；后续层开始携带输入信息。动作专家的外部条件只有64query KV，另有50动作自身KV、noisy action与flow time。
+
+query物理上追加在prefix（含padding）的最后，所以序列轴[-32:]精确保留query；物理槽位和RoPE编号不同。令Pc/P0为两前缀有效长度，则skill位置Pc+i、state位置P0+k、action位置Pc+32+j；动作到state的距离含Pc-P0，到skill的距离抵消。64缓存拼接不重编已旋转K，不意味着action从Pc+64开始。长度影响不预先认定无关紧要，仍按现有4000 dev之后的低优先级诊断量化。
+
+现场完整阶段967/9000，finite=True，46冻结源SHA不变。所有原训练规则保持。
