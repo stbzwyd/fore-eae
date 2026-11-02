@@ -1,0 +1,11 @@
+{
+  "status": "RECOVERED_FROM_COMPLETE_RESULT",
+  "source": "eval/craft_fm_split_20261102/s1_cpu16/result.json",
+  "source_sha256": "3dcd7280a2e1d92a6b9fc1e21b6eff3454a4d36604c11193d137de133886f5a5",
+  "original_rows_retained": true,
+  "original_rows_bytes": 18608,
+  "original_rows_nul_bytes": 3458,
+  "recovered": "eval/craft_fm_split_20261102/s1_cpu16/rows_recovered_from_result.jsonl",
+  "n_rows": 16,
+  "note": "Some bytes in the streaming JSONL read as NUL. Complete atomic result.json was valid and retained all16 rows; recovery copies those same computed rows without recomputation. Cause not established."
+}

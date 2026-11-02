@@ -7950,3 +7950,30 @@ query物理上追加在prefix（含padding）的最后，所以序列轴[-32:]�
 H20-4现有连接正常，controller/keeper心跳新鲜，FM基线三项完成、WAIT_NEXT_CHECKPOINT；当前GPU1/4/5空闲，另外5卡各有约2.9GiB计算进程，PID在当前命名空间不可见，归属未核实，未操作这些进程。调度器按GPU占用避让，当前3卡足以供E0两次重复并行。中转在线WAIT_CHECKPOINT，4000尚未保存/传输。
 
 4000预计11-03 00:20前后，保存/中转后接H20 E0；尚无CRAFT行为结果。辅助损失0.3倍候选仍是独立参数方案，未开训，当前原配方保持。源快照及新聚合在 `validation/craft_recovery_20261102/status_20261102_2315/`。
+
+
+### 2026-11-03 00:07 北京：用户要求拆分FM的执行维与padding维，CPU诊断已开始
+
+<!-- gpt-craft-fm-split-start-20261103 -->
+
+不改当前训练，在A100-3空闲CPU限16核做前向。复用两份真实配方batch共16样本，S1/1000 EMA与full/4000 EMA使用相同观测、噪声、时间，train=False；该对照不是历史训练日志逐batch重放。原FM为32维等权平均，按14/32和18/32计算加权贡献；padding动作虽为0，FM速度目标仍为noise。
+
+S1已完成：real14 MSE=0.0058605303，padding18 MSE=0.0000454079；加权贡献0.0025639820与0.0000255419，总FM=0.0025895239。此时约99%误差来自执行维，但尚不能判断后续涨幅来源。结果在`eval/craft_fm_split_20261102/s1_cpu16/result.json`。流式rows遇共享盘NUL，原件保留，从完整原子result另存恢复版；未影响完整16行结果。
+
+`finish_pair.py`已独立启动(PID52044)，等待full4000完整保存后自动跑同输入CPU前向并输出COMPARISON.json。不占GPU，不阻挡4000行为评测；不以此为新门槛。
+
+
+### 2026-11-03 00:19 北京：CRAFT 自动执行
+
+CRAFT obj14 full/4000 完整保存；已写入现有H20中转outbox `training/craft_20261101_objective_fix/runtime/eval_requests/full_4000.json`。等待SHA校验和dev评测。
+
+
+### 2026-11-03 00:28 北京：FM涨幅96.5%来自执行14维，填充维3.5%
+
+<!-- gpt-craft-fm-split-complete-20261103 -->
+
+按用户要求完成同输入拆分：A100-3 CPU，S1/1000 EMA vs full/4000 EMA，16条真实训练配方样本、相同观测/噪声/时间、50帧、train=False。real14 MSE 0.00586053→0.01927268；padding18 MSE 0.00004541→0.00042789。按14/32、18/32加权，总FM 0.00258952→0.00867248；涨幅分别贡献96.46%和3.54%。16/16条都是执行维误差上升，且其增量大于padding。
+
+结论：上涨主要在实际执行维，不能用padding解释。此为小样本EMA速度拟合诊断，不是历史raw训练日志的精确分解，也不等于机械臂毫米精度/成功率下降。当前训练不改、不重启、不因诊断停训。full4000已完整保存，自动中转于16:21:49Z进入TRANSFERRING，现有H20 dev链路继续。
+
+报告`eval/craft_fm_split_20261102/REPORT.md`，完整数值`COMPARISON.json`；两次CPU前向各约6分钟，未占GPU。流式JSONL若有共享盘NUL保留原件并从完整原子result另存恢复版；16行最终结果完整。

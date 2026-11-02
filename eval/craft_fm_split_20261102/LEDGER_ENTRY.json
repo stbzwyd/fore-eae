@@ -1,0 +1,26 @@
+{
+  "evaluation_id": "craft_fm_split_s1_full4000_20261103",
+  "name": "CRAFT FM执行14维与填充18维增量拆分",
+  "status": "COMPLETE_DIAGNOSTIC",
+  "observed_utc": "2026-11-02T16:28:40.087931+00:00",
+  "seed": "training42; diagnostic20261102",
+  "data_change": "同16条真实配方样本、同观测/噪声/t、EMA checkpoint；只读CPU前向",
+  "train_machine_batch": "A100-3 / obj14 S1 1000 vs full4000",
+  "eval_machine": "A100-3 CPU",
+  "eval_batch": "craft_fm_split_20261102",
+  "eval_set_n": "16 paired samples × 50 frames; no rollout",
+  "whole": {
+    "FM32_before": 0.0025895239073818743,
+    "FM32_after": 0.008672484550217519,
+    "increase_share_real14": 0.9646313947925828,
+    "increase_share_padding18": 0.0353686052074172,
+    "real14_increased_samples": 16
+  },
+  "verdict": "涨幅96.46%来自执行维；小样本EMA诊断，非历史raw日志精确分解，不能当机械臂精度或行为证据；训练继续",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/REPORT.md",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/COMPARISON.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/s1_cpu16/result.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/full4000_cpu16/result.json"
+  ]
+}

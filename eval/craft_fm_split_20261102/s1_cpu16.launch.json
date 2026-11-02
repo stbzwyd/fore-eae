@@ -1,0 +1,21 @@
+{
+  "pid": 51409,
+  "command": [
+    "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/probe.py",
+    "run",
+    "--checkpoint",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_s1_s42/1000",
+    "--output-dir",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/s1_cpu16",
+    "--backend",
+    "cpu",
+    "--cpu-threads",
+    "16",
+    "--max-samples",
+    "16",
+    "--noise-repeats",
+    "1"
+  ],
+  "utc": "2026-11-02T16:00:07.208205+00:00"
+}

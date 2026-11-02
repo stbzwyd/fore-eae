@@ -1,0 +1,162 @@
+{
+  "protocol": "craft-fm-split-v1",
+  "machine": "deepx-a100-40g-3",
+  "device": "TFRT_CPU_0",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_s1_s42/1000/params",
+  "checkpoint_params_kind": "EMA (OpenPI checkpoint params)",
+  "checkpoint_metadata_sha256": {
+    "manifest.ocdbt": "57138009e01e800a6e8a3252eb5da4bbf3d460e182cb3580832b6bc02738eed9",
+    "_sharding": "e6fdf4ed0a382a48bed5fc2142dae1fed6ed27ce138b10b2ddf4b2c5587c2b2f",
+    "_METADATA": "984c9ccfd0fa024dd76eb42c3c964c4df89fb36970cb4e6089e0bf0b3f5621a6"
+  },
+  "source_sha256": {
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/probe.py": "881acef1c97c36b399b5c5449e634c001e43f430e61bf041e874710a369ab02c",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/code/pi05/src/openpi/models/model.py": "a05f36ce05e0f0881a0135924735fc4889693c0e9d52df34509bcb54362246b2",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/loss_variants/craft_model_20261031.py": "a651ffcab5487b28c5a5a066bb5b69b301af6a575b25abcfeb8e76c31adb4812",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/craft_objective_model_20261101.py": "73a897e0198a78b5e914a88967b58a6f677270cad5fce1c0e13d551432696352"
+  },
+  "batch_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_nan_diagnosis/BATCH_EXPORT.json",
+  "batch_manifest_sha256": "3c36dacaa6dc045ee5ac32d2f382155d5a0d6afd61259755bb5b2137dfb834df",
+  "samples": [
+    {
+      "index": 0,
+      "batch": "batch_0.pkl",
+      "batch_sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "row": 0,
+      "actions_sha256": "c675abcdd594e706e64da06ef2b0235372c27c9885f2a1a02600b5fdaec0f592",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 1,
+      "batch": "batch_0.pkl",
+      "batch_sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "row": 1,
+      "actions_sha256": "78595dc4749eadc0393377243511a55bc174179d5adf7a41e7b1be262569ae48",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 2,
+      "batch": "batch_0.pkl",
+      "batch_sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "row": 2,
+      "actions_sha256": "c171da7a57e9e2b7aaee393bff446f972afd2889155211ac2df0dc3dbfde1f6f",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 3,
+      "batch": "batch_0.pkl",
+      "batch_sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "row": 3,
+      "actions_sha256": "f6d8f3cc72e8bcd3ac163090312e4d7ed82dd49d74e82ad0ab064a581e87b2c8",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 4,
+      "batch": "batch_0.pkl",
+      "batch_sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "row": 4,
+      "actions_sha256": "3ec77d2d6c1b1452685c0ba8aec0cc8ac7a3159c68eb9331731e2073da73c99e",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 5,
+      "batch": "batch_0.pkl",
+      "batch_sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "row": 5,
+      "actions_sha256": "f85cdbca4f210f9894b26999c60036d468aed8ce1925552d0beeb56972954e40",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 6,
+      "batch": "batch_0.pkl",
+      "batch_sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "row": 6,
+      "actions_sha256": "43492bcaf152fe4b879a7cd8bd739a3a23654513ebd37f0c952075ba0bf52d20",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 7,
+      "batch": "batch_0.pkl",
+      "batch_sha256": "b497626ec3168574c6ed7b48d6c4e9a2de9a1b88f1c4c8078d7899d14305ef4f",
+      "row": 7,
+      "actions_sha256": "425a8065d2cef2d2ee2fa0568b287ca70696d06560259f3d2131fe5d5712ad0f",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 8,
+      "batch": "batch_1.pkl",
+      "batch_sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "row": 0,
+      "actions_sha256": "41d99dec1eac42421af274c395655f7b549ad5b61cc54386bed80fd06e5a20a1",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 9,
+      "batch": "batch_1.pkl",
+      "batch_sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "row": 1,
+      "actions_sha256": "20c81253e99ee1af78d803fcb697cfbf7b3f0a3861dd90f0b873d4712e962945",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 10,
+      "batch": "batch_1.pkl",
+      "batch_sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "row": 2,
+      "actions_sha256": "a722d54d576146037bdda09944ccbe5caffd113fd247bbf1a7f21d96969baa98",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 11,
+      "batch": "batch_1.pkl",
+      "batch_sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "row": 3,
+      "actions_sha256": "8c8106587f25be7084a4ccd1feeef561fb9a4730b4b7b9b499e1707929dee90c",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 12,
+      "batch": "batch_1.pkl",
+      "batch_sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "row": 4,
+      "actions_sha256": "f650944296eeb866e31b52380d8e4a9435ffe4a808c8bdb0f8e74eac60d29aaa",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 13,
+      "batch": "batch_1.pkl",
+      "batch_sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "row": 5,
+      "actions_sha256": "9fbcbe1c26f64afc5fc6b74940aa6712ddfb675f2ca77ca0834fbade49ad3004",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 14,
+      "batch": "batch_1.pkl",
+      "batch_sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "row": 6,
+      "actions_sha256": "4c4e75f4e0998dbb1d8442050e34a123aaef58884d349bd42b2785ed78bf9ffa",
+      "padding_actions_max_abs": 0.0
+    },
+    {
+      "index": 15,
+      "batch": "batch_1.pkl",
+      "batch_sha256": "8f8a342123f82df5b082e80107fcda42a7647aa89494b78aeb4d12bdbe85c3e0",
+      "row": 7,
+      "actions_sha256": "3ae294b25b99822293f913e7a116bcf3bb356df2764f8c6b1c9d222bdcffcdce",
+      "padding_actions_max_abs": 0.0
+    }
+  ],
+  "rng_seed": 20261102,
+  "noise_repeats": 1,
+  "train_augmentation": false,
+  "config": "CraftObjectiveFixConfig(action_dim=32, action_horizon=50, max_token_len=200, dtype='bfloat16', paligemma_variant='gemma_2b', action_expert_variant='gemma_300m', pi05=True, discrete_state_input=True, fs_offsets=(), fs_cameras=3, fs_dim=2048, fs_reg_w=0.1, fs_nce_w=0.1, fs_nce_temp=0.1, fs_negatives=('freeze', 'stretch', 'gripper_hold'), fs_neg_min_change=0.001, fs_gripper_dims=(6, 13), fs_real_action_dim=14, fs_action_conditioned=True, fs_head_hidden=0, ck_queries=4, ck_nce_w=0.1, ck_progress_w=0.1, ck_done_w=0.1, ck_negatives=('freeze', 'stretch', 'gripper_hold'), ck_counterfactual_prompt=False, ck_lora_rank=0, ck_step_prompt_prob=0.5, ck_done_within=25, ck_pc_w=0.0, ck_pc_ratio=1.0, ck_pc_sg_true=True, ck_pc_action_dims=0, ck_pc_min_remaining=0, ck_pc_kinds=('arm', 'object', 'motion', 'sibling'), ck_cf_kinds=(), ck_sibling_negative=False, ck_sibling_min_diff=0.01, craft_skill_queries=32, craft_state_queries=32, craft_beta=0.03, craft_gamma=1.0, craft_tau=0.1, craft_aux_samples=16, craft_fm_only=False, craft_heldout_pairs=('release>close',))",
+  "target": "u=noise-actions; x=t*noise+(1-t)*actions; padding actions=0 implies padding target=noise",
+  "time_distribution": "Beta(1.5,1)*0.999+0.001, identical RNG for each matched sample/repeat",
+  "limitations": [
+    "16 exported training-recipe examples maximum by default; not a held-out task-level panel",
+    "Not exact historical samples; original loader used unseeded adapter randomness",
+    "EMA checkpoint difference, not decomposition of raw-parameter stochastic training logs",
+    "Normalized FM error is not itself robot end-effector precision"
+  ]
+}

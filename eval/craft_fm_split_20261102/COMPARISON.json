@@ -1,0 +1,199 @@
+{
+  "status": "COMPARED",
+  "utc": "2026-11-02T16:26:11.547769+00:00",
+  "before": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/s1_cpu16/result.json",
+  "after": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_fm_split_20261102/full4000_cpu16/result.json",
+  "before_sha256": "3dcd7280a2e1d92a6b9fc1e21b6eff3454a4d36604c11193d137de133886f5a5",
+  "after_sha256": "13d00c2616768a67249f166740140707c953b22c6ac6f660855395f4bca9c71f",
+  "n_rows": 16,
+  "n_unique_samples": 16,
+  "before_mean": {
+    "real14_mse": 0.005860530266602382,
+    "padding18_mse": 4.5407850210368546e-05,
+    "real14_contribution": 0.002563981991638542,
+    "padding18_contribution": 2.554191574333231e-05,
+    "fm32_mse": 0.0025895239073818743
+  },
+  "after_mean": {
+    "real14_mse": 0.019272678402298224,
+    "padding18_mse": 0.0004278893319325209,
+    "real14_contribution": 0.008431796801005476,
+    "padding18_contribution": 0.00024068774921204295,
+    "fm32_mse": 0.008672484550217519
+  },
+  "delta": {
+    "real14_mse": 0.013412148135695842,
+    "padding18_mse": 0.00038248148172215235,
+    "real14_contribution": 0.0058678148093669336,
+    "padding18_contribution": 0.00021514583346871063,
+    "fm32_mse": 0.006082960642835644
+  },
+  "decomposition_residual": 0.0,
+  "rows": [
+    {
+      "pair_id": "0:0",
+      "delta": {
+        "real14_mse": 0.003404181274683132,
+        "padding18_mse": 0.00022644459345934185,
+        "real14_contribution": 0.0014893293076738703,
+        "padding18_contribution": 0.0001273750838208798,
+        "fm32_mse": 0.0016167043914947499
+      }
+    },
+    {
+      "pair_id": "1:0",
+      "delta": {
+        "real14_mse": 0.03310170264947894,
+        "padding18_mse": 0.0002477198486303678,
+        "real14_contribution": 0.014481994909147033,
+        "padding18_contribution": 0.00013934241485458188,
+        "fm32_mse": 0.014621337324001615
+      }
+    },
+    {
+      "pair_id": "2:0",
+      "delta": {
+        "real14_mse": 0.10034046715009026,
+        "padding18_mse": 0.00041457240412354516,
+        "real14_contribution": 0.04389895437816449,
+        "padding18_contribution": 0.00023319697731949418,
+        "fm32_mse": 0.044132151355483984
+      }
+    },
+    {
+      "pair_id": "3:0",
+      "delta": {
+        "real14_mse": 0.007437252822065992,
+        "padding18_mse": 0.0003722549677655075,
+        "real14_contribution": 0.0032537981096538715,
+        "padding18_contribution": 0.00020939341936809797,
+        "fm32_mse": 0.0034631915290219695
+      }
+    },
+    {
+      "pair_id": "4:0",
+      "delta": {
+        "real14_mse": 0.006726461136817566,
+        "padding18_mse": 0.00043097697501555865,
+        "real14_contribution": 0.0029428267473576852,
+        "padding18_contribution": 0.00024242454844625172,
+        "fm32_mse": 0.003185251295803937
+      }
+    },
+    {
+      "pair_id": "5:0",
+      "delta": {
+        "real14_mse": 0.0007977293075133014,
+        "padding18_mse": 0.00028627717988961697,
+        "real14_contribution": 0.0003490065720370694,
+        "padding18_contribution": 0.00016103091368790956,
+        "fm32_mse": 0.000510037485724979
+      }
+    },
+    {
+      "pair_id": "6:0",
+      "delta": {
+        "real14_mse": 0.024499334721310464,
+        "padding18_mse": 0.001100643168885856,
+        "real14_contribution": 0.010718458940573328,
+        "padding18_contribution": 0.0006191117824982939,
+        "fm32_mse": 0.011337570723071622
+      }
+    },
+    {
+      "pair_id": "7:0",
+      "delta": {
+        "real14_mse": 0.0007225614429314321,
+        "padding18_mse": 0.000267531638403145,
+        "real14_contribution": 0.00031612063128250156,
+        "padding18_contribution": 0.00015048654660176908,
+        "fm32_mse": 0.00046660717788427064
+      }
+    },
+    {
+      "pair_id": "8:0",
+      "delta": {
+        "real14_mse": 0.00641617653699151,
+        "padding18_mse": 0.00030465055371880427,
+        "real14_contribution": 0.002807077234933786,
+        "padding18_contribution": 0.0001713659364668274,
+        "fm32_mse": 0.002978443171400613
+      }
+    },
+    {
+      "pair_id": "9:0",
+      "delta": {
+        "real14_mse": 0.0017137284654121948,
+        "padding18_mse": 0.00032509319069302163,
+        "real14_contribution": 0.0007497562036178351,
+        "padding18_contribution": 0.00018286491976482466,
+        "fm32_mse": 0.0009326211233826598
+      }
+    },
+    {
+      "pair_id": "10:0",
+      "delta": {
+        "real14_mse": 0.00238852835952587,
+        "padding18_mse": 0.00040423690178512415,
+        "real14_contribution": 0.0010449811572925682,
+        "padding18_contribution": 0.00022738325725413233,
+        "fm32_mse": 0.0012723644145467006
+      }
+    },
+    {
+      "pair_id": "11:0",
+      "delta": {
+        "real14_mse": 0.0024698644995493984,
+        "padding18_mse": 0.0002640671725405102,
+        "real14_contribution": 0.0010805657185528617,
+        "padding18_contribution": 0.000148537784554037,
+        "fm32_mse": 0.0012291035031068986
+      }
+    },
+    {
+      "pair_id": "12:0",
+      "delta": {
+        "real14_mse": 0.014681579234872646,
+        "padding18_mse": 0.0005063693602601739,
+        "real14_contribution": 0.006423190915256782,
+        "padding18_contribution": 0.0002848327651463478,
+        "fm32_mse": 0.00670802368040313
+      }
+    },
+    {
+      "pair_id": "13:0",
+      "delta": {
+        "real14_mse": 0.0026936778540402884,
+        "padding18_mse": 0.0003642574607612106,
+        "real14_contribution": 0.0011784840611426262,
+        "padding18_contribution": 0.00020489482167818096,
+        "fm32_mse": 0.0013833788828208071
+      }
+    },
+    {
+      "pair_id": "14:0",
+      "delta": {
+        "real14_mse": 0.0010000011585101932,
+        "padding18_mse": 0.000269732028654188,
+        "real14_contribution": 0.0004375005068482096,
+        "padding18_contribution": 0.00015172426611798073,
+        "fm32_mse": 0.0005892247729661904
+      }
+    },
+    {
+      "pair_id": "15:0",
+      "delta": {
+        "real14_mse": 0.006201123557340387,
+        "padding18_mse": 0.0003348762629684643,
+        "real14_contribution": 0.0027129915563364193,
+        "padding18_contribution": 0.00018836789791976116,
+        "fm32_mse": 0.0029013594542561805
+      }
+    }
+  ],
+  "limitation": "Fixed small training-recipe sample; EMA checkpoint difference, not live training log decomposition or robot control accuracy.",
+  "signed_share_of_total_change": {
+    "real14": 0.9646313947925828,
+    "padding18": 0.0353686052074172
+  }
+}
