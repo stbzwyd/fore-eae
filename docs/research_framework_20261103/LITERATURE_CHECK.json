@@ -1,0 +1,220 @@
+{
+  "checked_date_utc": "2026-11-03",
+  "scope": "用户粘贴 review 的事实核查；主文及附录已读。不是系统性新颖性检索，不改训练、门槛或队列。",
+  "sources": [
+    {
+      "id": "BAS-VLA",
+      "title": "Beyond Appearance Shifts: Task-Semantic Action Calibration for VLA Models",
+      "version": "2609.23650v2",
+      "url": "https://arxiv.org/html/2609.23650v2"
+    },
+    {
+      "id": "CRAFT",
+      "title": "Same Scene, Different Task: Skill Alignment for Compositional Generalization in VLAs",
+      "version": "2610.00524v1",
+      "url": "https://arxiv.org/html/2610.00524v1"
+    }
+  ],
+  "checks": [
+    {
+      "id": "B01",
+      "paper": "BAS-VLA",
+      "claim": "只研究换物体",
+      "verdict": "incorrect",
+      "finding": "附录也评测目的地、空间关系、子目标顺序。",
+      "source": "https://arxiv.org/html/2609.23650v2",
+      "locator": "Appendix A.2.1, Changed-task and non-object evaluation, Table 13",
+      "evidence": {
+        "destination": [
+          224,
+          400
+        ],
+        "spatial_relation": [
+          168,
+          400
+        ],
+        "subgoal_order": [
+          128,
+          400
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "paper": "BAS-VLA",
+      "claim": "残差只读动作和指令，因此看不到场景",
+      "verdict": "partly_correct",
+      "finding": "breaking core 直接输入是基座动作和指令特征；基座动作已经依赖观测。preserving auxiliary 另有视觉 probe。",
+      "source": "https://arxiv.org/html/2609.23650v2",
+      "locator": "Sections 4.2–4.4, Equations 2–4; Appendix C.1"
+    },
+    {
+      "id": "B03",
+      "paper": "BAS-VLA",
+      "claim": "98.5→34、2.3→68.5、98→98 可作为同一组前后对照",
+      "verdict": "incorrect_protocol_merge",
+      "finding": "依次是 native 动机评测、四任务 New/Old/Other 分解、Milk-Swap 单任务 clean 保持；不可混为同一协议。",
+      "source": "https://arxiv.org/html/2609.23650v2",
+      "locator": "Tables 1, 7, 19; Section 5.1; Appendix A.2.1",
+      "evidence": {
+        "native_original": [
+          197,
+          200
+        ],
+        "native_perturbed": [
+          68,
+          200
+        ],
+        "new_frozen": [
+          18,
+          800
+        ],
+        "new_bas": [
+          548,
+          800
+        ],
+        "milk_clean_frozen": [
+          196,
+          200
+        ],
+        "milk_clean_bas_core": [
+          196,
+          200
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "paper": "BAS-VLA",
+      "claim": "800 个独立场景或四个训练 seed",
+      "verdict": "not_established",
+      "finding": "原文给出 4 tasks × 4 seeds × 50 episodes；没有据此确认 800 个唯一独立场景或 seed 均为训练 seed。",
+      "source": "https://arxiv.org/html/2609.23650v2",
+      "locator": "Appendix A.2.1, Table 7"
+    },
+    {
+      "id": "B05",
+      "paper": "BAS-VLA",
+      "claim": "31.5% 都是超时，并证明推开旧动作却不会正确动作",
+      "verdict": "overinterpretation",
+      "finding": "原列为 Other/timeout；具体失败机制未被该表识别。",
+      "source": "https://arxiv.org/html/2609.23650v2",
+      "locator": "Table 7",
+      "evidence": {
+        "frozen_old": [
+          712,
+          800
+        ],
+        "bas_old": [
+          0,
+          800
+        ],
+        "frozen_other_timeout": [
+          70,
+          800
+        ],
+        "bas_other_timeout": [
+          252,
+          800
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "paper": "BAS-VLA",
+      "claim": "没有报告成功率提升，只报告保持",
+      "verdict": "incorrect",
+      "finding": "还报告外部扰动基准的成功率提升；应区分原任务保持和改变条件下的成功。",
+      "source": "https://arxiv.org/html/2609.23650v2",
+      "locator": "Section 5.2, Table 8",
+      "evidence": {
+        "libero_plus_frozen": [
+          2632,
+          4800
+        ],
+        "libero_plus_bas": [
+          3741,
+          4800
+        ],
+        "libero_pro_frozen": [
+          443,
+          1200
+        ],
+        "libero_pro_bas": [
+          857,
+          1200
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "paper": "BAS-VLA",
+      "claim": "冻结基座就保证执行不变",
+      "verdict": "incorrect",
+      "finding": "最终输出包含残差；冻结只保证原参数不更新，不能保证加入模块后行为不变。",
+      "source": "https://arxiv.org/html/2609.23650v2",
+      "locator": "Section 4.2; Appendix C.3 Proposition 2, C.4"
+    },
+    {
+      "id": "C01",
+      "paper": "CRAFT",
+      "claim": "原文认为借其他场景的动作一律不可用",
+      "verdict": "too_broad",
+      "finding": "拒绝把别场景动作直接当当前观测的目标；实际用参考观测/状态和参考动作训练反事实技能表示。",
+      "source": "https://arxiv.org/html/2610.00524v1",
+      "locator": "Abstract; Section 4.3; Appendix B.3.2"
+    },
+    {
+      "id": "C02",
+      "paper": "CRAFT",
+      "claim": "可以据原文支持全新未示范动作学习",
+      "verdict": "not_supported",
+      "finding": "前提是 constituent skills 已示范、组合未示范；超出该前提需另证。",
+      "source": "https://arxiv.org/html/2610.00524v1",
+      "locator": "Abstract; Sections 3, 4.3, 6"
+    },
+    {
+      "id": "C03",
+      "paper": "CRAFT",
+      "claim": "反事实损失冻结 action expert 等同执行通路全程冻结",
+      "verdict": "incorrect",
+      "finding": "CF alignment 对 action expert 停梯度；FM 与 skill contrast 仍更新 action expert，FM 也训练状态通路。",
+      "source": "https://arxiv.org/html/2610.00524v1",
+      "locator": "Appendix B.3.3, Table B.2"
+    },
+    {
+      "id": "C04",
+      "paper": "CRAFT",
+      "claim": "原文完全没有 demonstrated-task 下降",
+      "verdict": "too_absolute",
+      "finding": "原文保持较高成功率，但存在小幅下降，且载体相关；本地 RoboTwin 降幅不是同协议复现。",
+      "source": "https://arxiv.org/html/2610.00524v1",
+      "locator": "Section 5.2, Table 1; Appendix B.4",
+      "evidence": {
+        "pi05_pickplace_demonstrated_percent": [
+          100,
+          99
+        ],
+        "pi05_pickplacepress_demonstrated_percent": [
+          100,
+          99.7
+        ],
+        "pi0_pickplace_demonstrated_percent": [
+          100,
+          94
+        ],
+        "pi0_pickplacepress_demonstrated_percent": [
+          99.7,
+          95.3
+        ]
+      }
+    }
+  ],
+  "analysis_not_paper_claims": [
+    "参考动作的状态近邻距离可作探索诊断；单看距离或距离与收益的相关性不能证明目标动作可移植。接触、物体姿态、坐标系和阶段也可能重要。",
+    "冻结执行参数、内部旁路、正向目标是可以检验的设计差异，不能仅据两篇论文宣布无人做过或保证有效。",
+    "BAS 的目标没有直接提供 changed-command 正动作，却产生大量 New successes，因此不能由它推出负向监督必定无法生成正确替代行为。",
+    "冻结权重不等于冻结实际执行；旁路输出仍须在行为上检验保持。",
+    "缺少示范可作为可能机制或能力边界，不能事后把声明范围内的失败排除出方法结果。"
+  ]
+}

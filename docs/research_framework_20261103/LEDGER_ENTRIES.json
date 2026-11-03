@@ -1,0 +1,66 @@
+[
+  {
+    "evaluation_id": "craftdev_obj14_full4000_e1_final_20261103_1410",
+    "name": "CRAFT4000 screen2 final same-scene comparison",
+    "status": "COMPLETE_EXECUTION_REGRESSION",
+    "observed_utc": "2026-11-03T06:12:47.977809+00:00",
+    "seed": "train42/eval_rep0",
+    "data_change": "Final matched screen2 replaces no previous row; partial snapshot retained",
+    "train_machine_batch": "A100-3 / full_gpu1",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "eval_set_n": "160/160 matched scenes",
+    "whole": {
+      "FM": 98,
+      "CRAFT": 30,
+      "n": 160,
+      "delta_pp": -42.5,
+      "wins": 11,
+      "losses": 79,
+      "abort": 0
+    },
+    "verdict": "Execution constraint fails; local bell8->10 remains positive; E0 positive/negative results unchanged. Existing full9000 continues.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1410/E1_FINAL_PAIRED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1410/RAW_RESULTS_RECEIPT.json"
+    ]
+  },
+  {
+    "evaluation_id": "craft_tuning_approved_queue_20261103",
+    "name": "Approved control4000 and AUX03 continuation deployment",
+    "status": "DEPLOYED_ADOPTED_NOT_NEW_TRAINING",
+    "observed_utc": "2026-11-03T06:12:47.977809+00:00",
+    "seed": 42,
+    "data_change": "Control stops4000 while LR horizon9000 retained; AUX03 beta.009 gamma.3 only, sameS1 initialization",
+    "train_machine_batch": "A100-3; current full trainer unchanged",
+    "eval_machine": "A100-3 CPU config; H20-4 registration",
+    "eval_batch": "craft_tuning_20261103",
+    "eval_set_n": "Config and registration checks; no new model rollout",
+    "whole": "full9000 -> control4000 -> AUX03 9000; H20 E0 two reps then E1",
+    "verdict": "Existing authorization implemented without restarting training; no internal-bypass/BAS training started.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_tuning_20261103/DEPLOYMENT_VERIFIED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_tuning_20261103/CONFIG_ACCEPTANCE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/CPU_ACCEPTANCE.json"
+    ]
+  },
+  {
+    "evaluation_id": "research_framework_history_20261103",
+    "name": "Historical following/preservation reframing",
+    "status": "RETROSPECTIVE_SYNTHESIS",
+    "observed_utc": "2026-11-03T06:12:47.977809+00:00",
+    "seed": "Multiple, separated by original batch",
+    "data_change": "No training or new evaluation; preserves original judgments and categories",
+    "train_machine_batch": "Original per-entry provenance retained",
+    "eval_machine": "Original per-entry machine retained",
+    "eval_batch": "research_framework_20261103",
+    "eval_set_n": "15 method families;110 existing three-way rows; no new rollouts",
+    "whole": "New goal / old-only / neither; original execution and variant joint success separately",
+    "verdict": "Push positive on both seeds; method-specific gains/costs retained. Fixed problem, no unlimited ablations/direction changes.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/docs/research_framework_20261103/HISTORICAL_EVIDENCE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/docs/research_framework_20261103/FRAMEWORK.md",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/docs/research_framework_20261103/LITERATURE_CHECK.json"
+    ]
+  }
+]

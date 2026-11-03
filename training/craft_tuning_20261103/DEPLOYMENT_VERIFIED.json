@@ -1,0 +1,101 @@
+{
+  "status": "DEPLOYED_AND_ADOPTED",
+  "utc": "2026-11-03T06:07:45.529049+00:00",
+  "training_controller": {
+    "phase": "ADOPTING_full_gpu1",
+    "utc": "2026-11-03T06:07:35.155333+00:00",
+    "owner": {
+      "pid": 465159,
+      "start_ticks": 396799384
+    },
+    "child": {
+      "pid": 3856248,
+      "start_ticks": 387172158
+    }
+  },
+  "training_supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-03T06:07:34.088321+00:00",
+    "owner": {
+      "pid": 465147,
+      "start_ticks": 396799265
+    },
+    "child": {
+      "pid": 465159,
+      "start_ticks": 396799384
+    },
+    "attempt": 0
+  },
+  "unchanged_live_trainer_pid": 3856251,
+  "live_full_step": 8378,
+  "finite": true,
+  "transfer_state": {
+    "status": "WAIT_CHECKPOINT",
+    "objective_revision": "obj14_tmask_20261101",
+    "source_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests",
+    "completed": [
+      "obj14_full_4000"
+    ],
+    "failed": [],
+    "e1_registration": {
+      "ok": true,
+      "added_e1": [],
+      "waiting_e0": [],
+      "sealed": false,
+      "registered_jobs": 6
+    },
+    "owner": {
+      "pid": 464749,
+      "start_ticks": 396794702,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py",
+        "watch"
+      ]
+    },
+    "utc": "2026-11-03T06:07:32.779007+00:00"
+  },
+  "transfer_supervisor": {
+    "status": "RUNNING",
+    "owner": {
+      "pid": 464747,
+      "start_ticks": 396794682,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py",
+        "supervise"
+      ]
+    },
+    "child": {
+      "pid": 464749,
+      "start_ticks": 396794702,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py",
+        "watch"
+      ]
+    },
+    "attempt": 0,
+    "utc": "2026-11-03T06:07:27.350173+00:00"
+  },
+  "config_check": "CONFIG_ACCEPTANCE.json PASS",
+  "transfer_check": "transfers/craft_tuning_20261103/CPU_ACCEPTANCE.json PASS",
+  "new_training_started": false,
+  "next_order": [
+    "full9000 already running",
+    "control4000",
+    "aux03 9000"
+  ],
+  "source_sha256": {
+    "training/craft_tuning_20261103/launch.py": "6eef67731a4766d924e6bbdd0e1065c61f3a9f4a9b5df209035d26b9399b4448",
+    "training/craft_tuning_20261103/queue_tuning.py": "ebaabd90105a079dc0578ec66273cb9af3024cc82ace6166dbd3fc00ebfcbd2c",
+    "training/craft_tuning_20261103/train_runner.py": "5a940598dfd2b1a8264567c972daee4b5a25dd58336dce7296183b79c8ef0598",
+    "transfers/craft_tuning_20261103/handoff.py": "f0f6d3640b0b5b867e9baa2ae8c3b4f1152e82079970c999966f9b3c49224ff3"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "old_state": {
+    "status": "WAIT_CHECKPOINT",
+    "objective_revision": "obj14_tmask_20261101",
+    "source_outbox": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/runtime/eval_requests",
+    "completed": [
+      "obj14_full_4000"
+    ],
+    "failed": [],
+    "owner": {
+      "pid": 221774,
+      "start_ticks": 393863807,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "watch"
+      ]
+    },
+    "utc": "2026-11-03T06:05:07.988701+00:00"
+  },
+  "old_supervisor": {
+    "status": "RUNNING",
+    "owner": {
+      "pid": 3393640,
+      "start_ticks": 381593058,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "supervise"
+      ]
+    },
+    "child": {
+      "pid": 221774,
+      "start_ticks": 393863807,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "watch"
+      ]
+    },
+    "attempt": 1,
+    "utc": "2026-11-03T06:05:07.802847+00:00"
+  },
+  "identities": [
+    {
+      "pid": 3393640,
+      "start_ticks": 381593058,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "supervise"
+      ],
+      "uid": 1007,
+      "state": "S"
+    },
+    {
+      "pid": 221774,
+      "start_ticks": 393863807,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "watch"
+      ],
+      "uid": 1007,
+      "state": "S"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "status": "CONTINUATION_SUPERVISOR_STARTED",
+  "utc": "2026-11-03T06:06:12.721053+00:00",
+  "new_supervisor": {
+    "pid": 465147,
+    "start_ticks": 396799265,
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_tuning_20261103/queue_tuning.py",
+      "--supervise"
+    ]
+  },
+  "old_controllers_retired": [
+    {
+      "pid": 3791734,
+      "start_ticks": 386496749,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/queue_gpu.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 3953416,
+      "start_ticks": 388259095,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/queue_gpu.py",
+        "--run"
+      ]
+    }
+  ],
+  "trainer_unchanged": {
+    "pid": 3856251,
+    "start_ticks": 387172168,
+    "uid": 1007,
+    "argv": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+      "--mode",
+      "train",
+      "--stage",
+      "full",
+      "--aux-samples",
+      "16"
+    ]
+  },
+  "runner_unchanged": {
+    "pid": 3856248,
+    "start_ticks": 387172158,
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/train_runner.py",
+      "--directory",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/full_gpu1",
+      "--",
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/launch.py",
+      "--mode",
+      "train",
+      "--stage",
+      "full",
+      "--aux-samples",
+      "16"
+    ]
+  },
+  "stage_order": [
+    "existing full9000",
+    "control4000(original9000 LR schedule)",
+    "AUX03 9000"
+  ],
+  "config_proof": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_tuning_20261103/CONFIG_ACCEPTANCE.json",
+  "frozen_sources_unchanged": 46,
+  "runtime": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime"
+}

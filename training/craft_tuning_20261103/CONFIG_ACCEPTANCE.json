@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": [
+    "control4000 early stop with original9000 LR schedule",
+    "aux03 approved scalar weights",
+    "same S1 init, architecture, batch64, seed42, EMA and save interval"
+  ],
+  "configurations": {
+    "control": {
+      "exp_name": "craft_20261101_obj14_fmonly_s42",
+      "steps": 4000,
+      "model": "CraftObjectiveFixConfig(action_dim=32, action_horizon=50, max_token_len=200, dtype='bfloat16', paligemma_variant='gemma_2b', action_expert_variant='gemma_300m', pi05=True, discrete_state_input=True, fs_offsets=(), fs_cameras=3, fs_dim=2048, fs_reg_w=0.1, fs_nce_w=0.1, fs_nce_temp=0.1, fs_negatives=('freeze', 'stretch', 'gripper_hold'), fs_neg_min_change=0.001, fs_gripper_dims=(6, 13), fs_real_action_dim=14, fs_action_conditioned=True, fs_head_hidden=0, ck_queries=4, ck_nce_w=0.1, ck_progress_w=0.1, ck_done_w=0.1, ck_negatives=('freeze', 'stretch', 'gripper_hold'), ck_counterfactual_prompt=False, ck_lora_rank=0, ck_step_prompt_prob=0.5, ck_done_within=25, ck_pc_w=0.0, ck_pc_ratio=1.0, ck_pc_sg_true=True, ck_pc_action_dims=0, ck_pc_min_remaining=0, ck_pc_kinds=('arm', 'object', 'motion', 'sibling'), ck_cf_kinds=(), ck_sibling_negative=False, ck_sibling_min_diff=0.01, craft_skill_queries=32, craft_state_queries=32, craft_beta=0.03, craft_gamma=1.0, craft_tau=0.1, craft_aux_samples=16, craft_fm_only=True, craft_heldout_pairs=('release>close',))",
+      "schedule": "CosineDecaySchedule(warmup_steps=200, peak_lr=2.5e-05, decay_steps=9000, decay_lr=1e-06)",
+      "init": "CraftWeightLoader(params_path='/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_s1_s42/1000/params', base_init=False, seed=42, query_mean_path='/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/query_init_mean.npy')",
+      "batch": 64,
+      "seed": 42,
+      "save_interval": 4000
+    },
+    "aux03": {
+      "exp_name": "craft_20261102_obj14_aux03_s42",
+      "steps": 9000,
+      "model": "CraftObjectiveFixConfig(action_dim=32, action_horizon=50, max_token_len=200, dtype='bfloat16', paligemma_variant='gemma_2b', action_expert_variant='gemma_300m', pi05=True, discrete_state_input=True, fs_offsets=(), fs_cameras=3, fs_dim=2048, fs_reg_w=0.1, fs_nce_w=0.1, fs_nce_temp=0.1, fs_negatives=('freeze', 'stretch', 'gripper_hold'), fs_neg_min_change=0.001, fs_gripper_dims=(6, 13), fs_real_action_dim=14, fs_action_conditioned=True, fs_head_hidden=0, ck_queries=4, ck_nce_w=0.1, ck_progress_w=0.1, ck_done_w=0.1, ck_negatives=('freeze', 'stretch', 'gripper_hold'), ck_counterfactual_prompt=False, ck_lora_rank=0, ck_step_prompt_prob=0.5, ck_done_within=25, ck_pc_w=0.0, ck_pc_ratio=1.0, ck_pc_sg_true=True, ck_pc_action_dims=0, ck_pc_min_remaining=0, ck_pc_kinds=('arm', 'object', 'motion', 'sibling'), ck_cf_kinds=(), ck_sibling_negative=False, ck_sibling_min_diff=0.01, craft_skill_queries=32, craft_state_queries=32, craft_beta=0.009, craft_gamma=0.3, craft_tau=0.1, craft_aux_samples=16, craft_fm_only=False, craft_heldout_pairs=('release>close',))",
+      "schedule": "CosineDecaySchedule(warmup_steps=200, peak_lr=2.5e-05, decay_steps=9000, decay_lr=1e-06)",
+      "init": "CraftWeightLoader(params_path='/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_s1_s42/1000/params', base_init=False, seed=42, query_mean_path='/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261031/query_init_mean.npy')",
+      "batch": 64,
+      "seed": 42,
+      "save_interval": 4000
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "status": "NEW_TRANSFER_STARTED",
+  "utc": "2026-11-03T06:05:26.888093+00:00",
+  "old_retired": [
+    {
+      "pid": 3393640,
+      "start_ticks": 381593058,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "supervise"
+      ],
+      "uid": 1007,
+      "state": "S"
+    },
+    {
+      "pid": 221774,
+      "start_ticks": 393863807,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/handoff.py",
+        "watch"
+      ],
+      "uid": 1007,
+      "state": "S"
+    }
+  ],
+  "new_supervisor": {
+    "pid": 464747,
+    "start_ticks": 396794682,
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py",
+      "supervise"
+    ],
+    "uid": 1007,
+    "state": "R"
+  },
+  "existing_channel_ping": {
+    "ok": true,
+    "free": 4297460051968
+  },
+  "expected": [
+    "obj14_aux03_4000",
+    "obj14_aux03_9000",
+    "obj14_control_4000",
+    "obj14_full_4000",
+    "obj14_full_9000"
+  ],
+  "completed_copied": [
+    "obj14_full_4000"
+  ]
+}
