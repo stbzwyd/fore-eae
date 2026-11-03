@@ -1,0 +1,240 @@
+[
+  {
+    "evaluation_id": "cmdchan_20261103_channel_s42_complete",
+    "name": "cmdchan channel 3000 steps complete",
+    "status": "TRAINING_COMPLETE_BEHAVIOR_PENDING",
+    "observed_utc": "2026-11-03T14:19:51.097152+00:00",
+    "seed": "42",
+    "data_change": "Approved unchanged cmdchan recipe; all3000 complete; no 1000-step hyperparameter change",
+    "train_machine_batch": "H20-4 / cmdchan_20261103",
+    "eval_machine": "H20-4",
+    "eval_batch": "cmdchan_execution_20261103",
+    "eval_set_n": "3000 optimizer steps;30 logged rows ending2900",
+    "whole": {
+      "exit": {
+        "returncode": 0,
+        "utc": "2026-11-03T13:52:20.118756+00:00",
+        "pid": 3959410
+      },
+      "checkpoints": [
+        {
+          "step": "1000",
+          "metadata": true,
+          "params": true
+        },
+        {
+          "step": "2000",
+          "metadata": true,
+          "params": true
+        },
+        {
+          "step": "3000",
+          "metadata": true,
+          "params": true
+        }
+      ],
+      "last_logged": {
+        "step": 2900,
+        "epoch": 1793713675.5416355,
+        "metrics": {
+          "cc_base_fit": 0.002971959300339222,
+          "cc_branch_delta2": 0.0005971561186015606,
+          "cc_branch_frac": 0.5040624737739563,
+          "cc_fit": 0.0022709353361278772,
+          "cc_pres_delta2": 1.804666499083396e-05,
+          "grad_norm": 0.020255189388990402,
+          "loss": 0.001149068120867014,
+          "param_norm": 1809.7015380859375
+        }
+      }
+    },
+    "verdict": "Training completed normally, final checkpoint saved. Behavior not yet measured; original numerical-identity warning retained.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/H20_RAW.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/H20_METRICS_ANALYSIS.json"
+    ]
+  },
+  {
+    "evaluation_id": "cmdchan_20261103_shared_s42_complete",
+    "name": "cmdchan shared 3000 steps complete",
+    "status": "TRAINING_COMPLETE_BEHAVIOR_PENDING",
+    "observed_utc": "2026-11-03T14:19:51.097152+00:00",
+    "seed": "42",
+    "data_change": "Approved unchanged cmdchan recipe; all3000 complete; no 1000-step hyperparameter change",
+    "train_machine_batch": "H20-4 / cmdchan_20261103",
+    "eval_machine": "H20-4",
+    "eval_batch": "cmdchan_execution_20261103",
+    "eval_set_n": "3000 optimizer steps;30 logged rows ending2900",
+    "whole": {
+      "exit": {
+        "returncode": 0,
+        "utc": "2026-11-03T14:03:08.546565+00:00",
+        "pid": 3959423
+      },
+      "checkpoints": [
+        {
+          "step": "1000",
+          "metadata": true,
+          "params": true
+        },
+        {
+          "step": "2000",
+          "metadata": true,
+          "params": true
+        },
+        {
+          "step": "3000",
+          "metadata": true,
+          "params": true
+        }
+      ],
+      "last_logged": {
+        "step": 2900,
+        "epoch": 1793714269.9318836,
+        "metrics": {
+          "ck_acc": 0.986855149269104,
+          "ck_done_acc": 0.9992782473564148,
+          "ck_nce": 0.011358284391462803,
+          "ck_other_acc": 0.9863412380218506,
+          "ck_progress_mae": 0.015131993219256401,
+          "ck_step_frac": 0.8692187070846558,
+          "fm_loss": 0.0009830242488533258,
+          "grad_norm": 0.06276651471853256,
+          "loss": 0.0023131119087338448,
+          "param_norm": 1805.774658203125
+        }
+      }
+    },
+    "verdict": "Training completed normally, final checkpoint saved. Behavior not yet measured; original numerical-identity warning retained.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/H20_RAW.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/H20_METRICS_ANALYSIS.json"
+    ]
+  },
+  {
+    "evaluation_id": "cmdchan_training_curves_20261103_2220",
+    "name": "cmdchan paired-base training trend",
+    "status": "COMPLETE_TRAINING_ANALYSIS",
+    "observed_utc": "2026-11-03T14:19:51.097152+00:00",
+    "seed": "42",
+    "data_change": "Read-only fixed500-step-window analysis, no training change",
+    "train_machine_batch": "H20-4 / cmdchan_20261103",
+    "eval_machine": "H20-4 logs analyzed on A100 CPU",
+    "eval_batch": "cmdchan_execution_20261103",
+    "eval_set_n": "30 logged windows per arm; first row single batch, subsequent100-batch means",
+    "whole": {
+      "channel_fit_reduction_pct_early_mid_late": [
+        1.86,
+        10.44,
+        22.32
+      ],
+      "delta2_branch_to_preserve_ratio": [
+        2.27,
+        11.18,
+        30.18
+      ],
+      "shared_own_fm_early_late": [
+        0.0018679,
+        0.0009623
+      ]
+    },
+    "verdict": "Consistent training-side fitting and selective correction; logs include32dims/all50frames, not rollout. 1000-step fit gain7.62% below20% reference retained; no automatic adjustment.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/H20_METRICS_ANALYSIS.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/H20_TRAINING_CURVES.csv"
+    ]
+  },
+  {
+    "evaluation_id": "cmdchan_real14_fixed16_20261103",
+    "name": "channel3000 real14 versus padding18 attribution",
+    "status": "COMPLETE_DIAGNOSTIC_MIXED",
+    "observed_utc": "2026-11-03T14:24:40.816374+00:00",
+    "seed": "diagnostic20261103/noise37",
+    "data_change": "Read-only16 stratified training examples, no augmentation, same noise/t; 8branch+4CFpreserve+4basepreserve",
+    "train_machine_batch": "H20-4 / cmdchan_channel_s42",
+    "eval_machine": "H20-4 GPU0",
+    "eval_batch": "cmdchan_execution_20261103 fixed16 diagnostic",
+    "eval_set_n": "16 train samples×50 frames; not held-out rollout",
+    "whole": {
+      "branch": {
+        "executed14": {
+          "base_mse": 0.007135351654142141,
+          "channel_mse": 0.005301815457642078,
+          "mse_change": -0.001833536196500063,
+          "relative_improvement": 0.25696507829935433,
+          "delta_mean_square": 0.002039806917309761,
+          "delta_rms": 0.045164221650657956,
+          "samples": 8
+        },
+        "padded18": {
+          "base_mse": 4.409321991261095e-05,
+          "channel_mse": 4.379181700642221e-05,
+          "mse_change": -3.014029061887413e-07,
+          "relative_improvement": 0.00683558394660444,
+          "delta_mean_square": 3.962153641623445e-06,
+          "delta_rms": 0.0019905159234789973,
+          "samples": 8
+        },
+        "all32": {
+          "base_mse": 0.003146518487483263,
+          "channel_mse": 0.002344176871702075,
+          "mse_change": -0.000802341615781188,
+          "relative_improvement": 0.2549934535496531,
+          "delta_mean_square": 0.0008946441812440753,
+          "delta_rms": 0.029910603157477036,
+          "samples": 8
+        },
+        "weighted_mse_reduction": {
+          "executed14": 0.0008021720859687775,
+          "padded18": 1.69539134731167e-07,
+          "executed14_share": 0.9997886945791834
+        }
+      },
+      "preserve": {
+        "executed14": {
+          "base_mse": 0.017863068729639053,
+          "channel_mse": 0.018125100061297417,
+          "mse_change": 0.00026203133165836334,
+          "relative_improvement": -0.014668886719536145,
+          "delta_mean_square": 1.991105636989232e-05,
+          "delta_rms": 0.004462180674277132,
+          "samples": 8
+        },
+        "padded18": {
+          "base_mse": 3.648865458671935e-05,
+          "channel_mse": 3.6662586353486404e-05,
+          "mse_change": 1.739317667670548e-07,
+          "relative_improvement": -0.004766735543884959,
+          "delta_mean_square": 3.381730948603945e-07,
+          "delta_rms": 0.0005815265212012212,
+          "samples": 8
+        },
+        "all32": {
+          "base_mse": 0.007835617288947105,
+          "channel_mse": 0.007950353436172009,
+          "mse_change": 0.0001147361472249031,
+          "relative_improvement": -0.014642898318521613,
+          "delta_mean_square": 8.901310138753615e-06,
+          "delta_rms": 0.002983506349708949,
+          "samples": 8
+        },
+        "weighted_mse_reduction": {
+          "executed14": -0.00011463870760053396,
+          "padded18": -9.783661880646832e-08,
+          "executed14_share": 0.9991472933103211
+        }
+      },
+      "base_parameters": {
+        "leaves": 54,
+        "different": [],
+        "all_equal": true
+      }
+    },
+    "verdict": "Execution14 MSE-25.70% in branch8;99.979%of reduction from14dims;7/8improve, one true segment worsens. Preserve14 MSE+1.47%; original execution not proven unchanged. No new gate or recipe change.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/REAL14_RESULT.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/REAL14_READBACK_FINAL.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/probe_real14.py"
+    ]
+  }
+]

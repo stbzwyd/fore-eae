@@ -1,0 +1,115 @@
+{
+  "utc": "2026-11-03T14:22:24.549606+00:00",
+  "files": {
+    "CURRENT.json": {
+      "phase": "ADOPTING_aux03_gpu1",
+      "utc": "2026-11-03T14:22:05.920380+00:00",
+      "owner": {
+        "pid": 707735,
+        "start_ticks": 399602131
+      },
+      "child": {
+        "pid": 646691,
+        "start_ticks": 398867981
+      }
+    },
+    "SUPERVISOR.json": {
+      "status": "RUNNING",
+      "utc": "2026-11-03T14:22:05.526610+00:00",
+      "owner": {
+        "pid": 465147,
+        "start_ticks": 396799265
+      },
+      "child": {
+        "pid": 707735,
+        "start_ticks": 399602131
+      },
+      "attempt": 2
+    },
+    "jobs/control_gpu1/STEP.json": {
+      "step": 4000,
+      "finite": true,
+      "metrics": {
+        "fm_loss": 0.002003622008487582,
+        "grad_norm": 0.04370969533920288,
+        "loss": 0.002003622008487582,
+        "param_norm": 1807.723388671875
+      },
+      "checked_leaves": 564,
+      "groups": [
+        "params_before",
+        "opt_state_before",
+        "ema_before",
+        "grads",
+        "updates",
+        "opt_state_after",
+        "params_after",
+        "ema_after"
+      ],
+      "first_nonfinite_leaf": null,
+      "nonfinite_leaves": [],
+      "nonfinite_metrics": {},
+      "utc": "2026-11-03T11:49:24.608550+00:00"
+    },
+    "jobs/control_gpu1/EXIT.json": {
+      "returncode": 0,
+      "finished_epoch": 1793706641.3093433,
+      "trainer_pid": 529336
+    },
+    "jobs/aux03_gpu1/STEP.json": {
+      "step": 653,
+      "finite": true,
+      "metrics": {
+        "craft_aux_valid": 1.0,
+        "craft_change": 0.004237789660692215,
+        "craft_neg_arm": 0.9375,
+        "craft_neg_motion": 0.875,
+        "craft_neg_object": 0.5,
+        "craft_pres": 0.0017608021153137088,
+        "craft_ref_arm_verb": 0.1875,
+        "craft_ref_exact": 0.625,
+        "craft_skill": 0.9480394124984741,
+        "craft_skill_acc": 0.3125,
+        "craft_valid": 0.453125,
+        "fm_loss": 0.0023283446207642555,
+        "grad_norm": 0.0853191390633583,
+        "loss": 0.01266027707606554,
+        "param_norm": 1807.06787109375
+      },
+      "checked_leaves": 564,
+      "groups": [
+        "params_before",
+        "opt_state_before",
+        "ema_before",
+        "grads",
+        "updates",
+        "opt_state_after",
+        "params_after",
+        "ema_after"
+      ],
+      "first_nonfinite_leaf": null,
+      "nonfinite_leaves": [],
+      "nonfinite_metrics": {},
+      "utc": "2026-11-03T14:22:22.129324+00:00"
+    },
+    "jobs/aux03_gpu1/TRAINER_PID.json": {
+      "pid": 646692,
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_tuning_20261103/launch.py",
+        "--mode",
+        "train",
+        "--stage",
+        "aux03",
+        "--aux-samples",
+        "16"
+      ],
+      "started_epoch": 1793706659.9992077
+    }
+  },
+  "log_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/aux03_gpu1/train_1793706659868000880.log",
+  "log_tail": "emaining:26:35:13 elapsed:1:53:48 postfix:- (646692:tqdm_logging.py:145)\n14:03:05.819 [I] Progress on: 551it/9.00kit rate:11.3s/it remaining:26:30:02 elapsed:1:54:00 postfix:- (646692:tqdm_logging.py:145)\n14:03:17.493 [I] Progress on: 552it/9.00kit rate:11.4s/it remaining:26:46:00 elapsed:1:54:11 postfix:- (646692:tqdm_logging.py:145)\n14:03:28.871 [I] Progress on: 553it/9.00kit rate:11.4s/it remaining:26:44:38 elapsed:1:54:23 postfix:- (646692:tqdm_logging.py:145)\n14:03:40.065 [I] Progress on: 554it/9.00kit rate:11.3s/it remaining:26:35:50 elapsed:1:54:34 postfix:- (646692:tqdm_logging.py:145)\n14:03:51.443 [I] Progress on: 555it/9.00kit rate:11.3s/it remaining:26:37:23 elapsed:1:54:45 postfix:- (646692:tqdm_logging.py:145)\n14:04:02.642 [I] Progress on: 556it/9.00kit rate:11.3s/it remaining:26:30:50 elapsed:1:54:56 postfix:- (646692:tqdm_logging.py:145)\n14:04:13.853 [I] Progress on: 557it/9.00kit rate:11.3s/it remaining:26:26:44 elapsed:1:55:08 postfix:- (646692:tqdm_logging.py:145)\n14:04:25.302 [I] Progress on: 558it/9.00kit rate:11.3s/it remaining:26:33:50 elapsed:1:55:19 postfix:- (646692:tqdm_logging.py:145)\n14:04:36.517 [I] Progress on: 559it/9.00kit rate:11.3s/it remaining:26:28:53 elapsed:1:55:30 postfix:- (646692:tqdm_logging.py:145)\n14:04:48.203 [I] Progress on: 560it/9.00kit rate:11.4s/it remaining:26:45:15 elapsed:1:55:42 postfix:- (646692:tqdm_logging.py:145)\n14:04:59.578 [I] Progress on: 561it/9.00kit rate:11.4s/it remaining:26:43:30 elapsed:1:55:53 postfix:- (646692:tqdm_logging.py:145)\n14:05:10.774 [I] Progress on: 562it/9.00kit rate:11.3s/it remaining:26:34:41 elapsed:1:56:05 postfix:- (646692:tqdm_logging.py:145)\n14:05:22.143 [I] Progress on: 563it/9.00kit rate:11.3s/it remaining:26:35:42 elapsed:1:56:16 postfix:- (646692:tqdm_logging.py:145)\n14:05:33.349 [I] Progress on: 564it/9.00kit rate:11.3s/it remaining:26:29:33 elapsed:1:56:27 postfix:- (646692:tqdm_logging.py:145)\n14:05:44.566 [I] Progress on: 565it/9.00kit rate:11.3s/it remaining:26:25:38 elapsed:1:56:38 postfix:- (646692:tqdm_logging.py:145)\n14:05:56.010 [I] Progress on: 566it/9.00kit rate:11.3s/it remaining:26:32:23 elapsed:1:56:50 postfix:- (646692:tqdm_logging.py:145)\n14:06:07.219 [I] Progress on: 567it/9.00kit rate:11.3s/it remaining:26:27:10 elapsed:1:57:01 postfix:- (646692:tqdm_logging.py:145)\n14:06:18.895 [I] Progress on: 568it/9.00kit rate:11.4s/it remaining:26:43:10 elapsed:1:57:13 postfix:- (646692:tqdm_logging.py:145)\n14:06:30.263 [I] Progress on: 569it/9.00kit rate:11.4s/it remaining:26:41:18 elapsed:1:57:24 postfix:- (646692:tqdm_logging.py:145)\n14:06:41.460 [I] Progress on: 570it/9.00kit rate:11.3s/it remaining:26:32:43 elapsed:1:57:35 postfix:- (646692:tqdm_logging.py:145)\n14:06:52.839 [I] Progress on: 571it/9.00kit rate:11.3s/it remaining:26:34:20 elapsed:1:57:47 postfix:- (646692:tqdm_logging.py:145)\n14:07:04.037 [I] Progress on: 572it/9.00kit rate:11.3s/it remaining:26:27:47 elapsed:1:57:58 postfix:- (646692:tqdm_logging.py:145)\n14:07:15.244 [I] Progress on: 573it/9.00kit rate:11.3s/it remaining:26:23:31 elapsed:1:58:09 postfix:- (646692:tqdm_logging.py:145)\n14:07:26.693 [I] Progress on: 574it/9.00kit rate:11.3s/it remaining:26:30:41 elapsed:1:58:20 postfix:- (646692:tqdm_logging.py:145)\n14:07:37.897 [I] Progress on: 575it/9.00kit rate:11.3s/it remaining:26:25:18 elapsed:1:58:32 postfix:- (646692:tqdm_logging.py:145)\n14:07:49.582 [I] Progress on: 576it/9.00kit rate:11.4s/it remaining:26:41:45 elapsed:1:58:43 postfix:- (646692:tqdm_logging.py:145)\n14:08:00.957 [I] Progress on: 577it/9.00kit rate:11.4s/it remaining:26:40:08 elapsed:1:58:55 postfix:- (646692:tqdm_logging.py:145)\n14:08:12.160 [I] Progress on: 578it/9.00kit rate:11.3s/it remaining:26:31:43 elapsed:1:59:06 postfix:- (646692:tqdm_logging.py:145)\n14:08:23.531 [I] Progress on: 579it/9.00kit rate:11.3s/it remaining:26:32:53 elapsed:1:59:17 postfix:- (646692:tqdm_logging.py:145)\n14:08:34.731 [I] Progress on: 580it/9.00kit rate:11.3s/it remaining:26:26:22 elapsed:1:59:29 postfix:- (646692:tqdm_logging.py:145)\n14:08:45.945 [I] Progress on: 581it/9.00kit rate:11.3s/it remaining:26:22:22 elapsed:1:59:40 postfix:- (646692:tqdm_logging.py:145)\n14:08:57.407 [I] Progress on: 582it/9.00kit rate:11.3s/it remaining:26:29:58 elapsed:1:59:51 postfix:- (646692:tqdm_logging.py:145)\n14:09:08.626 [I] Progress on: 583it/9.00kit rate:11.3s/it remaining:26:24:59 elapsed:2:00:02 postfix:- (646692:tqdm_logging.py:145)\n14:09:20.287 [I] Progress on: 584it/9.00kit rate:11.4s/it remaining:26:40:04 elapsed:2:00:14 postfix:- (646692:tqdm_logging.py:145)\n14:09:31.659 [I] Progress on: 585it/9.00kit rate:11.4s/it remaining:26:38:24 elapsed:2:00:25 postfix:- (646692:tqdm_logging.py:145)\n14:09:42.856 [I] Progress on: 586it/9.00kit rate:11.3s/it remaining:26:29:46 elapsed:2:00:37 postfix:- (646692:tqdm_logging.py:145)\n14:09:54.232 [I] Progress on: 587it/9.00kit rate:11.3s/it remaining:26:31:15 elapsed:2:00:48 postfix:- (646692:tqdm_logging.py:145)\n14:10:05.431 [I] Progress on: 588it/9.00kit rate:11.3s/it remaining:26:24:45 elapsed:2:00:59 postfix:- (646692:tqdm_logging.py:145)\n14:10:16.648 [I] Progress on: 589it/9.00kit rate:11.3s/it remaining:26:20:56 elapsed:2:01:10 postfix:- (646692:tqdm_logging.py:145)\n14:10:28.098 [I] Progress on: 590it/9.00kit rate:11.3s/it remaining:26:28:00 elapsed:2:01:22 postfix:- (646692:tqdm_logging.py:145)\n14:10:39.310 [I] Progress on: 591it/9.00kit rate:11.3s/it remaining:26:22:54 elapsed:2:01:33 postfix:- (646692:tqdm_logging.py:145)\n14:10:50.974 [I] Progress on: 592it/9.00kit rate:11.4s/it remaining:26:38:13 elapsed:2:01:45 postfix:- (646692:tqdm_logging.py:145)\n14:11:02.343 [I] Progress on: 593it/9.00kit rate:11.4s/it remaining:26:36:31 elapsed:2:01:56 postfix:- (646692:tqdm_logging.py:145)\n14:11:13.538 [I] Progress on: 594it/9.00kit rate:11.3s/it remaining:26:27:57 elapsed:2:02:07 postfix:- (646692:tqdm_logging.py:145)\n14:11:24.925 [I] Progress on: 595it/9.00kit rate:11.4s/it remaining:26:30:00 elapsed:2:02:19 postfix:- (646692:tqdm_logging.py:145)\n14:11:36.123 [I] Progress on: 596it/9.00kit rate:11.3s/it remaining:26:23:23 elapsed:2:02:30 postfix:- (646692:tqdm_logging.py:145)\n14:11:47.334 [I] Progress on: 597it/9.00kit rate:11.3s/it remaining:26:19:17 elapsed:2:02:41 postfix:- (646692:tqdm_logging.py:145)\n14:11:58.789 [I] Progress on: 598it/9.00kit rate:11.3s/it remaining:26:26:35 elapsed:2:02:53 postfix:- (646692:tqdm_logging.py:145)\n14:12:10.001 [I] Progress on: 599it/9.00kit rate:11.3s/it remaining:26:21:26 elapsed:2:03:04 postfix:- (646692:tqdm_logging.py:145)\n14:12:21.636 [I] Progress on: 600it/9.00kit rate:11.4s/it remaining:26:35:32 elapsed:2:03:15 postfix:- (646692:tqdm_logging.py:145)\n\r\rStep 600: craft_aux_valid=0.9994, craft_change=0.0046, craft_neg_arm=0.7637, craft_neg_motion=0.9300, craft_neg_object=0.6162, craft_pres=0.0041, craft_ref_arm_verb=0.1462, craft_ref_exact=0.3906, craft_skill=0.8942, craft_skill_acc=0.4497, craft_valid=0.3752, fm_loss=0.0025, grad_norm=0.0741, loss=0.0132, param_norm=1807.0309\n14:12:32.793 [I] Progress on: 600it/9.00kit rate:11.4s/it remaining:26:35:32 elapsed:2:03:27 postfix:- (646692:tqdm_logging.py:145)\n14:12:44.270 [I] Progress on: 602it/9.00kit rate:11.3s/it remaining:26:28:05 elapsed:2:03:38 postfix:- (646692:tqdm_logging.py:145)\n14:12:55.640 [I] Progress on: 603it/9.00kit rate:11.4s/it remaining:26:28:52 elapsed:2:03:49 postfix:- (646692:tqdm_logging.py:145)\n14:13:06.867 [I] Progress on: 604it/9.00kit rate:11.3s/it remaining:26:23:24 elapsed:2:04:01 postfix:- (646692:tqdm_logging.py:145)\n14:13:18.073 [I] Progress on: 605it/9.00kit rate:11.3s/it remaining:26:18:36 elapsed:2:04:12 postfix:- (646692:tqdm_logging.py:145)\n14:13:29.524 [I] Progress on: 606it/9.00kit rate:11.3s/it remaining:26:25:30 elapsed:2:04:23 postfix:- (646692:tqdm_logging.py:145)\n14:13:40.732 [I] Progress on: 607it/9.00kit rate:11.3s/it remaining:26:20:03 elapsed:2:04:35 postfix:- (646692:tqdm_logging.py:145)\n14:13:52.429 [I] Progress on: 608it/9.00kit rate:11.4s/it remaining:26:36:41 elapsed:2:04:46 postfix:- (646692:tqdm_logging.py:145)\n14:14:03.787 [I] Progress on: 609it/9.00kit rate:11.4s/it remaining:26:34:04 elapsed:2:04:58 postfix:- (646692:tqdm_logging.py:145)\n14:14:14.997 [I] Progress on: 610it/9.00kit rate:11.3s/it remaining:26:26:00 elapsed:2:05:09 postfix:- (646692:tqdm_logging.py:145)\n14:14:26.360 [I] Progress on: 611it/9.00kit rate:11.3s/it remaining:26:26:42 elapsed:2:05:20 postfix:- (646692:tqdm_logging.py:145)\n14:14:37.567 [I] Progress on: 612it/9.00kit rate:11.3s/it remaining:26:20:32 elapsed:2:05:31 postfix:- (646692:tqdm_logging.py:145)\n14:14:48.776 [I] Progress on: 613it/9.00kit rate:11.3s/it remaining:26:16:19 elapsed:2:05:43 postfix:- (646692:tqdm_logging.py:145)\n14:15:00.247 [I] Progress on: 614it/9.00kit rate:11.3s/it remaining:26:24:15 elapsed:2:05:54 postfix:- (646692:tqdm_logging.py:145)\n14:15:11.445 [I] Progress on: 615it/9.00kit rate:11.3s/it remaining:26:18:20 elapsed:2:06:05 postfix:- (646692:tqdm_logging.py:145)\n14:15:23.144 [I] Progress on: 616it/9.00kit rate:11.4s/it remaining:26:35:06 elapsed:2:06:17 postfix:- (646692:tqdm_logging.py:145)\n14:15:34.518 [I] Progress on: 617it/9.00kit rate:11.4s/it remaining:26:33:12 elapsed:2:06:28 postfix:- (646692:tqdm_logging.py:145)\n14:15:45.725 [I] Progress on: 618it/9.00kit rate:11.3s/it remaining:26:24:47 elapsed:2:06:40 postfix:- (646692:tqdm_logging.py:145)\n14:15:57.101 [I] Progress on: 619it/9.00kit rate:11.4s/it remaining:26:25:56 elapsed:2:06:51 postfix:- (646692:tqdm_logging.py:145)\n14:16:08.305 [I] Progress on: 620it/9.00kit rate:11.3s/it remaining:26:19:27 elapsed:2:07:02 postfix:- (646692:tqdm_logging.py:145)\n14:16:19.503 [I] Progress on: 621it/9.00kit rate:11.3s/it remaining:26:14:37 elapsed:2:07:13 postfix:- (646692:tqdm_logging.py:145)\n14:16:30.959 [I] Progress on: 622it/9.00kit rate:11.3s/it remaining:26:21:58 elapsed:2:07:25 postfix:- (646692:tqdm_logging.py:145)\n14:16:42.155 [I] Progress on: 623it/9.00kit rate:11.3s/it remaining:26:16:13 elapsed:2:07:36 postfix:- (646692:tqdm_logging.py:145)\n14:16:53.900 [I] Progress on: 624it/9.00kit rate:11.4s/it remaining:26:35:05 elapsed:2:07:48 postfix:- (646692:tqdm_logging.py:145)\n14:17:05.254 [I] Progress on: 625it/9.00kit rate:11.4s/it remaining:26:31:53 elapsed:2:07:59 postfix:- (646692:tqdm_logging.py:145)\n14:17:16.461 [I] Progress on: 626it/9.00kit rate:11.3s/it remaining:26:23:24 elapsed:2:08:10 postfix:- (646692:tqdm_logging.py:145)\n14:17:27.816 [I] Progress on: 627it/9.00kit rate:11.3s/it remaining:26:23:38 elapsed:2:08:22 postfix:- (646692:tqdm_logging.py:145)\n14:17:39.023 [I] Progress on: 628it/9.00kit rate:11.3s/it remaining:26:17:32 elapsed:2:08:33 postfix:- (646692:tqdm_logging.py:145)\n14:17:50.219 [I] Progress on: 629it/9.00kit rate:11.3s/it remaining:26:12:45 elapsed:2:08:44 postfix:- (646692:tqdm_logging.py:145)\n14:18:01.659 [I] Progress on: 630it/9.00kit rate:11.3s/it remaining:26:19:34 elapsed:2:08:55 postfix:- (646692:tqdm_logging.py:145)\n14:18:12.867 [I] Progress on: 631it/9.00kit rate:11.3s/it remaining:26:14:32 elapsed:2:09:07 postfix:- (646692:tqdm_logging.py:145)\n14:18:24.575 [I] Progress on: 632it/9.00kit rate:11.4s/it remaining:26:31:54 elapsed:2:09:18 postfix:- (646692:tqdm_logging.py:145)\n14:18:35.924 [I] Progress on: 633it/9.00kit rate:11.4s/it remaining:26:28:59 elapsed:2:09:30 postfix:- (646692:tqdm_logging.py:145)\n14:18:47.132 [I] Progress on: 634it/9.00kit rate:11.3s/it remaining:26:21:00 elapsed:2:09:41 postfix:- (646692:tqdm_logging.py:145)\n14:18:58.495 [I] Progress on: 635it/9.00kit rate:11.3s/it remaining:26:21:50 elapsed:2:09:52 postfix:- (646692:tqdm_logging.py:145)\n14:19:09.709 [I] Progress on: 636it/9.00kit rate:11.3s/it remaining:26:16:06 elapsed:2:10:04 postfix:- (646692:tqdm_logging.py:145)\n14:19:20.915 [I] Progress on: 637it/9.00kit rate:11.3s/it remaining:26:11:44 elapsed:2:10:15 postfix:- (646692:tqdm_logging.py:145)\n14:19:32.350 [I] Progress on: 638it/9.00kit rate:11.3s/it remaining:26:18:09 elapsed:2:10:26 postfix:- (646692:tqdm_logging.py:145)\n14:19:43.552 [I] Progress on: 639it/9.00kit rate:11.3s/it remaining:26:12:52 elapsed:2:10:37 postfix:- (646692:tqdm_logging.py:145)\n14:19:55.250 [I] Progress on: 640it/9.00kit rate:11.4s/it remaining:26:29:50 elapsed:2:10:49 postfix:- (646692:tqdm_logging.py:145)\n14:20:06.597 [I] Progress on: 641it/9.00kit rate:11.4s/it remaining:26:27:00 elapsed:2:11:00 postfix:- (646692:tqdm_logging.py:145)\n14:20:17.803 [I] Progress on: 642it/9.00kit rate:11.3s/it remaining:26:19:06 elapsed:2:11:12 postfix:- (646692:tqdm_logging.py:145)\n14:20:29.171 [I] Progress on: 643it/9.00kit rate:11.3s/it remaining:26:20:15 elapsed:2:11:23 postfix:- (646692:tqdm_logging.py:145)\n14:20:40.375 [I] Progress on: 644it/9.00kit rate:11.3s/it remaining:26:14:06 elapsed:2:11:34 postfix:- (646692:tqdm_logging.py:145)\n14:20:51.575 [I] Progress on: 645it/9.00kit rate:11.3s/it remaining:26:09:37 elapsed:2:11:45 postfix:- (646692:tqdm_logging.py:145)\n14:21:03.011 [I] Progress on: 646it/9.00kit rate:11.3s/it remaining:26:16:17 elapsed:2:11:57 postfix:- (646692:tqdm_logging.py:145)\n14:21:14.209 [I] Progress on: 647it/9.00kit rate:11.3s/it remaining:26:10:59 elapsed:2:12:08 postfix:- (646692:tqdm_logging.py:145)\n14:21:25.905 [I] Progress on: 648it/9.00kit rate:11.4s/it remaining:26:27:57 elapsed:2:12:20 postfix:- (646692:tqdm_logging.py:145)\n14:21:37.251 [I] Progress on: 649it/9.00kit rate:11.4s/it remaining:26:25:12 elapsed:2:12:31 postfix:- (646692:tqdm_logging.py:145)\n14:21:48.456 [I] Progress on: 650it/9.00kit rate:11.3s/it remaining:26:17:17 elapsed:2:12:42 postfix:- (646692:tqdm_logging.py:145)\n14:21:59.818 [I] Progress on: 651it/9.00kit rate:11.3s/it remaining:26:18:17 elapsed:2:12:54 postfix:- (646692:tqdm_logging.py:145)\n14:22:11.033 [I] Progress on: 652it/9.00kit rate:11.3s/it remaining:26:12:47 elapsed:2:13:05 postfix:- (646692:tqdm_logging.py:145)\n14:22:22.235 [I] Progress on: 653it/9.00kit rate:11.3s/it remaining:26:08:20 elapsed:2:13:16 postfix:- (646692:tqdm_logging.py:145)\n",
+  "gpu": "0, 36885 MiB, 100 %\n1, 36885 MiB, 100 %\n2, 36885 MiB, 99 %\n3, 36885 MiB, 100 %\n4, 36885 MiB, 100 %\n5, 36885 MiB, 99 %\n6, 36885 MiB, 99 %\n7, 36885 MiB, 100 %\n"
+}

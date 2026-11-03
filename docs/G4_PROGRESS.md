@@ -8316,3 +8316,48 @@ control_gpu1 COMPLETE，exit=0。完整日志和失败原件均保留。
 queue3948971/supervisor3948979均RUNNING，由H20本地独立接续。GPU helper3949800已释放1–3卡（显存0），仅持0/4–7卡；当前5卡约100%利用率。H20-3只恢复连接，没有启动/修改任何任务。A100-3 control已于19:49:24到4000步且finite，正在收尾，后续AUX03仍按原队列自动接续。CRAFT full9000中转首个新增256MiB块于19:44:33校验成功，约1.5MB/s，继续分块推进。
 
 预计cmdchan约今晚22:00–22:20训完（依据冒烟和正式初期速度），不等于评测完成。1000步节点约20:35–20:40会落REVIEW记录但不自动改超参。固定证据`training/cmdchan_execution_20261103/FORMAL_STARTED_READBACK.json`，GPU释放证据`validation/cmdchan_execution_20261103/GPU_RESERVATION_RELEASE123_20261103T114944Z.json`；入结果总账区分技术PASS、TRAINING_RUNNING和未产生的行为结果。
+
+
+### 2026-11-03 21:13 北京：CRAFT 自动执行
+
+**NEEDS_ATTENTION — CRAFT队列心跳超过20分钟。** 仅重启控制器并收养现有runner，不杀训练进程。
+
+
+### 2026-11-03 21:53 北京：CRAFT 自动执行
+
+**NEEDS_ATTENTION — CRAFT队列心跳超过20分钟。** 仅重启控制器并收养现有runner，不杀训练进程。
+
+
+### 2026-11-03 22:28 北京：cmdchan已训完，训练趋势与执行14维诊断
+
+<!-- gpt-cmdchan-training-readout-20261103-2228 -->
+
+H20 channel3000于21:52:20、shared3000于22:03:08均EXIT0；1000/2000/3000 metadata与params齐全。旁路固定500步窗同批基座误差收益1.86%→10.44%→22.32%，晚期五窗均21.19–23.59%；分叉/保持δ²比2.27→11.18→30.18，保持δ²后期下降。1000节点7.62%未达20%参考线，REVIEW仍保留且没有自动调参；按既有规则继续的3000步现已完成。shared自身FM从.001868降到.000962，不能与旁路branch-only fit绝对值横比。
+
+日志cc指标实际是32维×50帧，根同步做了55秒固定16条小批只读诊断：branch8执行14维MSE .007135→.005302（−25.70%），填充18维仅−0.68%，总改善99.979%来自执行14维。7/8branch改善（6条CF全改善、1条true变差）；preserve8执行维MSE+1.47%，修改RMS分叉/保持约10.12倍。基座54个参数叶与FM42逐一相等。该诊断是分层训练样本、全50帧，不能当全日志或行为结果，但支持改善不是由填充维赚来的。所有原训练核心源码不动。GPU0双锁已随诊断退出释放。
+
+A100 control4000于19:50:59完成并自动启动AUX03；22:22附近653/9000、约11.3s/步、finite。21:13/21:53仅更换监控controller，trainer646692没重启，当前心跳正常；具体历史阻塞无栈证据，不猜测原因。
+
+完整只读快照、报告、曲线PNG/PDF/SVG和CSV位于`validation/cmdchan_execution_20261103/status_20261103_2220/`。接下来直接推进三模型同机同批E0 dev两rep与screen2，不新增训练门槛；真实启动状态另记，尚不声称行为有增益。
+
+## 2026-11-03 14:33Z / 北京 22:33 — cmdchan 两臂与同批 FM42 的 dev 行为评测已实际启动
+
+<!-- gpt-cmdchan-dev-start-20261103-1433 -->
+
+- 依据 `training/cmdchan_20261103/METHOD_SPEC.md` §6 启动已批准评测，不新开训练。两正式臂均 3000 步正常完成；评测不再等待中转。
+- 新批次 `h20_cmdchan_dev_20261103`；H20-4 GPU 0/3/4/5/6/7。原 CRAFT 的 GPU 1/2 保持运行。
+- 北京 22:28:48 六组 E0 并行开跑；22:33:09 回读确认 6 个 policy server ready、12 个仿真 worker 存活且有实际仿真 step 进展（channel 两重复四个 worker 均到 step 44/400）。这只是启动/执行证据，当前完整 episode 汇总仍是 0/80，不当作行为效果。
+- 比较为 FM42、channel3000、shared3000，各 rep0/rep1；统一冻结专家缓存、8 任务 × dev 奇数 episode 1..19 = 每重复 80 场、execute25、相同重复的相同噪声协议；test 未启用。六组 E0 收尾后自动接三个模型 screen2 E1 各 160 场。FM42 本批重测，不挪用旧基线。
+- 所有新结果、检查点读取、运行日志和持久缓存均使用真实共享 `/data/yandong_claude_xfer/fore_eae`；逻辑结果目录只新建兼容链接。没有改 `step_eval.py`、`eae_launch.py`、`pi0.py`、`train.py` 或 cmdchan 五个核心文件。
+- 复用现有持锁准入、环境失败重试和监督器；本批 keeper PID 4110600、controller PID 4110601，restarts=0，各 job 均 attempt0；当前日志无技术异常。
+
+| E0 job | GPU | runner PID | server PID | sim worker PIDs |
+|---|---:|---:|---:|---|
+| cmddev_20261103_fm42_e0_r0 | 0 | 4110609 | 4110709 | 4112668,4112671 |
+| cmddev_20261103_channel3000_e0_r0 | 3 | 4110610 | 4110708 | 4112758,4112759 |
+| cmddev_20261103_shared3000_e0_r0 | 4 | 4110612 | 4110705 | 4112752,4112754 |
+| cmddev_20261103_fm42_e0_r1 | 5 | 4110614 | 4110710 | 4112669,4112672 |
+| cmddev_20261103_channel3000_e0_r1 | 6 | 4110617 | 4110707 | 4112756,4112757 |
+| cmddev_20261103_shared3000_e0_r1 | 7 | 4110621 | 4110706 | 4112753,4112755 |
+
+固定本机证据：`eval/cmdchan_h20_20261103/EVAL_STARTED_READBACK.json`（含完整进程、ready 元数据、日志尾）、`REGISTRY_DEPLOYED.json`、`LAUNCH_SUMMARY.json`、`DEPLOYMENT_START.json`。部署源码为同目录四个新 Python 文件，README 记录协议与共享落点。原始失败记录不改。

@@ -1,0 +1,1220 @@
+{
+  "utc": "2026-11-03T14:19:51.097152+00:00",
+  "host": "dsw-256313-7c5577578f-l44qk",
+  "state": {
+    "status": "COMPLETE",
+    "utc": "2026-11-03T14:03:22.624030+00:00",
+    "owner": {
+      "pid": 3948971,
+      "start_ticks": 839227254,
+      "state": "R"
+    }
+  },
+  "supervisor": {
+    "status": "STOPPED_COMPLETE",
+    "utc": "2026-11-03T14:03:34.189565+00:00",
+    "owner": {
+      "pid": 3948979,
+      "start_ticks": 839227284,
+      "state": "R"
+    },
+    "queue": {
+      "pid": 3948971,
+      "start_ticks": 839227254,
+      "state": "R"
+    },
+    "restarts": 0
+  },
+  "review1000": {
+    "status": "REVIEW_REQUESTED_CONTINUE_APPROVED_RUN",
+    "row": {
+      "step": 1000,
+      "epoch": 1793709018.629792,
+      "metrics": {
+        "cc_base_fit": 0.0030467966571450233,
+        "cc_branch_delta2": 0.0002284075308125466,
+        "cc_branch_frac": 0.503125011920929,
+        "cc_fit": 0.002814703620970249,
+        "cc_pres_delta2": 2.688388485694304e-05,
+        "grad_norm": 0.03416172042489052,
+        "loss": 0.0014355892781168222,
+        "param_norm": 1809.68310546875
+      }
+    },
+    "job": "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/formal_channel/attempt_20261103T114809Z",
+    "note": "No automatic LR/lambda changes; Claude decision required"
+  },
+  "complete": {
+    "status": "COMPLETE",
+    "utc": "2026-11-03T14:03:22.620991+00:00",
+    "formal": [
+      "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/formal_channel/attempt_20261103T114809Z",
+      "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/formal_shared/attempt_20261103T114809Z"
+    ]
+  },
+  "gpu_reservation": {
+    "status": "RELEASED",
+    "utc": "2026-11-03T14:03:22.887142+00:00",
+    "queue_status": "COMPLETE",
+    "owner": {
+      "pid": 3949800,
+      "start_ticks": 839231983,
+      "state": "R"
+    },
+    "held_cards": [],
+    "reason": "Queue terminal and no child remains alive"
+  },
+  "gpu": "0, 58 MiB, 0 %\n1, 12929 MiB, 0 %\n2, 14730 MiB, 0 %\n3, 1 MiB, 0 %\n4, 1 MiB, 0 %\n5, 1 MiB, 0 %\n6, 1 MiB, 0 %\n7, 1 MiB, 0 %\n",
+  "jobs": {
+    "formal_channel": {
+      "path": "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/formal_channel/attempt_20261103T114809Z",
+      "spec": {
+        "name": "formal_channel",
+        "command": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong_claude_xfer/fore_eae/training/cmdchan_execution_20261103/entry.py",
+          "/data/yandong_claude_xfer/fore_eae/transfers/h20_shared_routes_20261103/cmdchan_shared_launch.py",
+          "--arm",
+          "channel",
+          "--mode",
+          "train"
+        ],
+        "cards": [
+          0
+        ],
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "0",
+          "OMP_NUM_THREADS": "8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "JAX_COMPILATION_CACHE_DIR": "/data/yandong_claude_xfer/fore_eae/cache/jax",
+          "TMPDIR": "/data/yandong_claude_xfer/fore_eae/tmp",
+          "WANDB_DIR": "/data/yandong_claude_xfer/fore_eae/cache/wandb",
+          "CMDCHAN_METRICS": "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/formal_channel/attempt_20261103T114809Z/metrics.jsonl",
+          "CMDCHAN_LEROBOT_HOME": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/lerobot",
+          "CMDCHAN_DATASET_CACHE": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/hf_datasets_cache"
+        },
+        "started_utc": "2026-11-03T11:48:09.590985+00:00"
+      },
+      "trainer_pid": {
+        "pid": 3959410,
+        "start_ticks": 839277849,
+        "state": "R",
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong_claude_xfer/fore_eae/training/cmdchan_execution_20261103/entry.py",
+          "/data/yandong_claude_xfer/fore_eae/transfers/h20_shared_routes_20261103/cmdchan_shared_launch.py",
+          "--arm",
+          "channel",
+          "--mode",
+          "train"
+        ]
+      },
+      "runner": {
+        "pid": 3959407,
+        "start_ticks": 839277845,
+        "state": "R"
+      },
+      "exit": {
+        "returncode": 0,
+        "utc": "2026-11-03T13:52:20.118756+00:00",
+        "pid": 3959410
+      },
+      "resource": {
+        "utc": "2026-11-03T14:03:22.603718+00:00",
+        "gpu_peaks_mib": {
+          "0": 107873
+        },
+        "first_metric_epoch": 1793706577.157514,
+        "last_metric": {
+          "step": 2900,
+          "epoch": 1793713675.5416355,
+          "metrics": {
+            "cc_base_fit": 0.002971959300339222,
+            "cc_branch_delta2": 0.0005971561186015606,
+            "cc_branch_frac": 0.5040624737739563,
+            "cc_fit": 0.0022709353361278772,
+            "cc_pres_delta2": 1.804666499083396e-05,
+            "grad_norm": 0.020255189388990402,
+            "loss": 0.001149068120867014,
+            "param_norm": 1809.7015380859375
+          }
+        },
+        "seconds_per_logged_step": 2.447718662557931
+      },
+      "latest_metrics": {
+        "step": 2900,
+        "epoch": 1793713675.5416355,
+        "metrics": {
+          "cc_base_fit": 0.002971959300339222,
+          "cc_branch_delta2": 0.0005971561186015606,
+          "cc_branch_frac": 0.5040624737739563,
+          "cc_fit": 0.0022709353361278772,
+          "cc_pres_delta2": 1.804666499083396e-05,
+          "grad_norm": 0.020255189388990402,
+          "loss": 0.001149068120867014,
+          "param_norm": 1809.7015380859375
+        }
+      },
+      "acceptance": null,
+      "trainer_alive": false,
+      "runner_alive": false,
+      "metrics": [
+        {
+          "step": 0,
+          "epoch": 1793706577.157514,
+          "metrics": {
+            "cc_base_fit": 0.0031805348116904497,
+            "cc_branch_delta2": 0.0,
+            "cc_branch_frac": 0.578125,
+            "cc_fit": 0.0031805348116904497,
+            "cc_pres_delta2": 0.0,
+            "grad_norm": 0.026172751560807228,
+            "loss": 0.001838746597059071,
+            "param_norm": 1809.66357421875
+          }
+        },
+        {
+          "step": 100,
+          "epoch": 1793706821.5817163,
+          "metrics": {
+            "cc_base_fit": 0.0028308641631156206,
+            "cc_branch_delta2": 2.5487061066087335e-05,
+            "cc_branch_frac": 0.5137500166893005,
+            "cc_fit": 0.0028237025253474712,
+            "cc_pres_delta2": 1.5296174751711078e-05,
+            "grad_norm": 0.024836167693138123,
+            "loss": 0.001453049131669104,
+            "param_norm": 1809.6636962890625
+          }
+        },
+        {
+          "step": 200,
+          "epoch": 1793707065.7505944,
+          "metrics": {
+            "cc_base_fit": 0.0027397775556892157,
+            "cc_branch_delta2": 5.310996493790299e-05,
+            "cc_branch_frac": 0.5059375166893005,
+            "cc_fit": 0.002705806167796254,
+            "cc_pres_delta2": 3.0394936402444728e-05,
+            "grad_norm": 0.032837074249982834,
+            "loss": 0.0013805311173200607,
+            "param_norm": 1809.6646728515625
+          }
+        },
+        {
+          "step": 300,
+          "epoch": 1793707309.7981226,
+          "metrics": {
+            "cc_base_fit": 0.0030203741043806076,
+            "cc_branch_delta2": 5.6016662711044773e-05,
+            "cc_branch_frac": 0.5217187404632568,
+            "cc_fit": 0.0029739856254309416,
+            "cc_pres_delta2": 2.86317754216725e-05,
+            "grad_norm": 0.03808655962347984,
+            "loss": 0.0015555262798443437,
+            "param_norm": 1809.666259765625
+          }
+        },
+        {
+          "step": 400,
+          "epoch": 1793707553.9194596,
+          "metrics": {
+            "cc_base_fit": 0.0026883184909820557,
+            "cc_branch_delta2": 7.17762450221926e-05,
+            "cc_branch_frac": 0.5096874833106995,
+            "cc_fit": 0.0026135044172406197,
+            "cc_pres_delta2": 2.7937710910919122e-05,
+            "grad_norm": 0.036736663430929184,
+            "loss": 0.0013488596305251122,
+            "param_norm": 1809.6680908203125
+          }
+        },
+        {
+          "step": 500,
+          "epoch": 1793707798.0374024,
+          "metrics": {
+            "cc_base_fit": 0.003021125216037035,
+            "cc_branch_delta2": 9.316735668107867e-05,
+            "cc_branch_frac": 0.512499988079071,
+            "cc_fit": 0.002918014070019126,
+            "cc_pres_delta2": 2.9741246180492453e-05,
+            "grad_norm": 0.037539683282375336,
+            "loss": 0.0015112748369574547,
+            "param_norm": 1809.6705322265625
+          }
+        },
+        {
+          "step": 600,
+          "epoch": 1793708042.165991,
+          "metrics": {
+            "cc_base_fit": 0.0028248720336705446,
+            "cc_branch_delta2": 0.00011205614282516763,
+            "cc_branch_frac": 0.512499988079071,
+            "cc_fit": 0.002710206201300025,
+            "cc_pres_delta2": 3.059714799746871e-05,
+            "grad_norm": 0.03700430691242218,
+            "loss": 0.001403688918799162,
+            "param_norm": 1809.6732177734375
+          }
+        },
+        {
+          "step": 700,
+          "epoch": 1793708286.2285607,
+          "metrics": {
+            "cc_base_fit": 0.0028514647856354713,
+            "cc_branch_delta2": 0.0001392745616612956,
+            "cc_branch_frac": 0.520312488079071,
+            "cc_fit": 0.002704305574297905,
+            "cc_pres_delta2": 2.9767465093755163e-05,
+            "grad_norm": 0.03617147356271744,
+            "loss": 0.0014297807356342673,
+            "param_norm": 1809.6759033203125
+          }
+        },
+        {
+          "step": 800,
+          "epoch": 1793708530.3529263,
+          "metrics": {
+            "cc_base_fit": 0.00286838854663074,
+            "cc_branch_delta2": 0.00013759388821199536,
+            "cc_branch_frac": 0.522656261920929,
+            "cc_fit": 0.002725044032558799,
+            "cc_pres_delta2": 2.8251804906176403e-05,
+            "grad_norm": 0.03394396975636482,
+            "loss": 0.0014434820041060448,
+            "param_norm": 1809.67822265625
+          }
+        },
+        {
+          "step": 900,
+          "epoch": 1793708774.4829893,
+          "metrics": {
+            "cc_base_fit": 0.0028402465395629406,
+            "cc_branch_delta2": 0.00017965141159947962,
+            "cc_branch_frac": 0.5143749713897705,
+            "cc_fit": 0.0026507072616368532,
+            "cc_pres_delta2": 2.9067476134514436e-05,
+            "grad_norm": 0.03441973030567169,
+            "loss": 0.0013839250896126032,
+            "param_norm": 1809.6807861328125
+          }
+        },
+        {
+          "step": 1000,
+          "epoch": 1793709018.629792,
+          "metrics": {
+            "cc_base_fit": 0.0030467966571450233,
+            "cc_branch_delta2": 0.0002284075308125466,
+            "cc_branch_frac": 0.503125011920929,
+            "cc_fit": 0.002814703620970249,
+            "cc_pres_delta2": 2.688388485694304e-05,
+            "grad_norm": 0.03416172042489052,
+            "loss": 0.0014355892781168222,
+            "param_norm": 1809.68310546875
+          }
+        },
+        {
+          "step": 1100,
+          "epoch": 1793709267.558271,
+          "metrics": {
+            "cc_base_fit": 0.003224021755158901,
+            "cc_branch_delta2": 0.0002625344495754689,
+            "cc_branch_frac": 0.5184375047683716,
+            "cc_fit": 0.002950349124148488,
+            "cc_pres_delta2": 2.9730264941463247e-05,
+            "grad_norm": 0.03474504128098488,
+            "loss": 0.001542061334475875,
+            "param_norm": 1809.685302734375
+          }
+        },
+        {
+          "step": 1200,
+          "epoch": 1793709512.1076417,
+          "metrics": {
+            "cc_base_fit": 0.0029273575637489557,
+            "cc_branch_delta2": 0.00029326058574952185,
+            "cc_branch_frac": 0.508593738079071,
+            "cc_fit": 0.0026403891388326883,
+            "cc_pres_delta2": 2.8223730623722076e-05,
+            "grad_norm": 0.034365132451057434,
+            "loss": 0.001369031029753387,
+            "param_norm": 1809.6875
+          }
+        },
+        {
+          "step": 1300,
+          "epoch": 1793709756.6119509,
+          "metrics": {
+            "cc_base_fit": 0.003490144619718194,
+            "cc_branch_delta2": 0.0003114916617050767,
+            "cc_branch_frac": 0.5128124952316284,
+            "cc_fit": 0.003114161780104041,
+            "cc_pres_delta2": 2.6270523449056782e-05,
+            "grad_norm": 0.03167589753866196,
+            "loss": 0.0016318232519552112,
+            "param_norm": 1809.6893310546875
+          }
+        },
+        {
+          "step": 1400,
+          "epoch": 1793710000.966279,
+          "metrics": {
+            "cc_base_fit": 0.002908087568357587,
+            "cc_branch_delta2": 0.00032620271667838097,
+            "cc_branch_frac": 0.5214062333106995,
+            "cc_fit": 0.0025626965798437595,
+            "cc_pres_delta2": 2.546705218264833e-05,
+            "grad_norm": 0.030465316027402878,
+            "loss": 0.0013412865810096264,
+            "param_norm": 1809.6910400390625
+          }
+        },
+        {
+          "step": 1500,
+          "epoch": 1793710245.49511,
+          "metrics": {
+            "cc_base_fit": 0.003057513851672411,
+            "cc_branch_delta2": 0.0003217199700884521,
+            "cc_branch_frac": 0.5134375095367432,
+            "cc_fit": 0.002710181986913085,
+            "cc_pres_delta2": 2.5838315195869654e-05,
+            "grad_norm": 0.03000750206410885,
+            "loss": 0.001393674174323678,
+            "param_norm": 1809.6925048828125
+          }
+        },
+        {
+          "step": 1600,
+          "epoch": 1793710489.7985876,
+          "metrics": {
+            "cc_base_fit": 0.002952119568362832,
+            "cc_branch_delta2": 0.0003876480332110077,
+            "cc_branch_frac": 0.5193749666213989,
+            "cc_fit": 0.0025398465804755688,
+            "cc_pres_delta2": 2.6669571525417268e-05,
+            "grad_norm": 0.030294908210635185,
+            "loss": 0.0013288056943565607,
+            "param_norm": 1809.6939697265625
+          }
+        },
+        {
+          "step": 1700,
+          "epoch": 1793710734.2877686,
+          "metrics": {
+            "cc_base_fit": 0.0026723272167146206,
+            "cc_branch_delta2": 0.0003761589468922466,
+            "cc_branch_frac": 0.5126562118530273,
+            "cc_fit": 0.0022855864372104406,
+            "cc_pres_delta2": 2.496756314940285e-05,
+            "grad_norm": 0.029276210814714432,
+            "loss": 0.0011878934456035495,
+            "param_norm": 1809.6949462890625
+          }
+        },
+        {
+          "step": 1800,
+          "epoch": 1793710978.8690882,
+          "metrics": {
+            "cc_base_fit": 0.0027145163621753454,
+            "cc_branch_delta2": 0.0004380876780487597,
+            "cc_branch_frac": 0.5215625166893005,
+            "cc_fit": 0.002240142785012722,
+            "cc_pres_delta2": 2.2220769096747972e-05,
+            "grad_norm": 0.027778977528214455,
+            "loss": 0.001180726452730596,
+            "param_norm": 1809.6961669921875
+          }
+        },
+        {
+          "step": 1900,
+          "epoch": 1793711223.442921,
+          "metrics": {
+            "cc_base_fit": 0.002833122154697776,
+            "cc_branch_delta2": 0.0004379922174848616,
+            "cc_branch_frac": 0.5089062452316284,
+            "cc_fit": 0.002349176676943898,
+            "cc_pres_delta2": 2.275227780046407e-05,
+            "grad_norm": 0.02513856440782547,
+            "loss": 0.001206787652336061,
+            "param_norm": 1809.6971435546875
+          }
+        },
+        {
+          "step": 2000,
+          "epoch": 1793711468.0657346,
+          "metrics": {
+            "cc_base_fit": 0.002701443387195468,
+            "cc_branch_delta2": 0.0004323101311456412,
+            "cc_branch_frac": 0.5143749713897705,
+            "cc_fit": 0.0022276255767792463,
+            "cc_pres_delta2": 2.3228194550029002e-05,
+            "grad_norm": 0.02667318284511566,
+            "loss": 0.001162504544481635,
+            "param_norm": 1809.6978759765625
+          }
+        },
+        {
+          "step": 2100,
+          "epoch": 1793711718.6750224,
+          "metrics": {
+            "cc_base_fit": 0.002858392894268036,
+            "cc_branch_delta2": 0.00047707752673886716,
+            "cc_branch_frac": 0.5076562166213989,
+            "cc_fit": 0.00233703525736928,
+            "cc_pres_delta2": 2.0853492969763465e-05,
+            "grad_norm": 0.025608649477362633,
+            "loss": 0.001190973212942481,
+            "param_norm": 1809.6986083984375
+          }
+        },
+        {
+          "step": 2200,
+          "epoch": 1793711963.3010638,
+          "metrics": {
+            "cc_base_fit": 0.002647449029609561,
+            "cc_branch_delta2": 0.0004685605235863477,
+            "cc_branch_frac": 0.5267187356948853,
+            "cc_fit": 0.002134118229150772,
+            "cc_pres_delta2": 2.1082549210404977e-05,
+            "grad_norm": 0.02437722682952881,
+            "loss": 0.001126037328504026,
+            "param_norm": 1809.6993408203125
+          }
+        },
+        {
+          "step": 2300,
+          "epoch": 1793712207.9096677,
+          "metrics": {
+            "cc_base_fit": 0.0026433002203702927,
+            "cc_branch_delta2": 0.0005441228277049959,
+            "cc_branch_frac": 0.5174999833106995,
+            "cc_fit": 0.002060839207842946,
+            "cc_pres_delta2": 2.161147494916804e-05,
+            "grad_norm": 0.023810584098100662,
+            "loss": 0.0010806050850078464,
+            "param_norm": 1809.6998291015625
+          }
+        },
+        {
+          "step": 2400,
+          "epoch": 1793712452.5188985,
+          "metrics": {
+            "cc_base_fit": 0.0033835822250694036,
+            "cc_branch_delta2": 0.0005836287746205926,
+            "cc_branch_frac": 0.5103124976158142,
+            "cc_fit": 0.0027247678954154253,
+            "cc_pres_delta2": 2.1057505364296958e-05,
+            "grad_norm": 0.02313862554728985,
+            "loss": 0.0013925110688433051,
+            "param_norm": 1809.7000732421875
+          }
+        },
+        {
+          "step": 2500,
+          "epoch": 1793712697.1787589,
+          "metrics": {
+            "cc_base_fit": 0.0027823233976960182,
+            "cc_branch_delta2": 0.0005256120930425823,
+            "cc_branch_frac": 0.5151562094688416,
+            "cc_fit": 0.002180984243750572,
+            "cc_pres_delta2": 1.8968567019328475e-05,
+            "grad_norm": 0.022243382409214973,
+            "loss": 0.0011315483134239912,
+            "param_norm": 1809.70068359375
+          }
+        },
+        {
+          "step": 2600,
+          "epoch": 1793712941.7376368,
+          "metrics": {
+            "cc_base_fit": 0.0033543494064360857,
+            "cc_branch_delta2": 0.0005962512223049998,
+            "cc_branch_frac": 0.5064062476158142,
+            "cc_fit": 0.0026435228064656258,
+            "cc_pres_delta2": 2.0692095858976245e-05,
+            "grad_norm": 0.023320820182561874,
+            "loss": 0.0013040860649198294,
+            "param_norm": 1809.700927734375
+          }
+        },
+        {
+          "step": 2700,
+          "epoch": 1793713186.3368917,
+          "metrics": {
+            "cc_base_fit": 0.0028450428508222103,
+            "cc_branch_delta2": 0.0005612442037090659,
+            "cc_branch_frac": 0.5121874809265137,
+            "cc_fit": 0.0022151062730699778,
+            "cc_pres_delta2": 1.7883807231555693e-05,
+            "grad_norm": 0.021456049755215645,
+            "loss": 0.0011442608665674925,
+            "param_norm": 1809.700927734375
+          }
+        },
+        {
+          "step": 2800,
+          "epoch": 1793713430.9654057,
+          "metrics": {
+            "cc_base_fit": 0.0027977407444268465,
+            "cc_branch_delta2": 0.0005831896560266614,
+            "cc_branch_frac": 0.5192187428474426,
+            "cc_fit": 0.002147997496649623,
+            "cc_pres_delta2": 1.9277662431704812e-05,
+            "grad_norm": 0.021575026214122772,
+            "loss": 0.001119225868023932,
+            "param_norm": 1809.7015380859375
+          }
+        },
+        {
+          "step": 2900,
+          "epoch": 1793713675.5416355,
+          "metrics": {
+            "cc_base_fit": 0.002971959300339222,
+            "cc_branch_delta2": 0.0005971561186015606,
+            "cc_branch_frac": 0.5040624737739563,
+            "cc_fit": 0.0022709353361278772,
+            "cc_pres_delta2": 1.804666499083396e-05,
+            "grad_norm": 0.020255189388990402,
+            "loss": 0.001149068120867014,
+            "param_norm": 1809.7015380859375
+          }
+        }
+      ],
+      "log_tail": "00kit rate:2.4s/it remaining:01:39 elapsed:2:00:46 postfix:- (3959410:tqdm_logging.py:145)\n13:50:27.635 [I] Progress on: 2.96kit/3.00kit rate:2.4s/it remaining:01:27 elapsed:2:00:59 postfix:- (3959410:tqdm_logging.py:145)\n13:50:39.864 [I] Progress on: 2.97kit/3.00kit rate:2.4s/it remaining:01:15 elapsed:2:01:11 postfix:- (3959410:tqdm_logging.py:145)\n13:50:52.062 [I] Progress on: 2.97kit/3.00kit rate:2.4s/it remaining:01:03 elapsed:2:01:23 postfix:- (3959410:tqdm_logging.py:145)\n13:51:04.340 [I] Progress on: 2.98kit/3.00kit rate:2.5s/it remaining:00:51 elapsed:2:01:35 postfix:- (3959410:tqdm_logging.py:145)\n13:51:16.550 [I] Progress on: 2.98kit/3.00kit rate:2.5s/it remaining:00:39 elapsed:2:01:48 postfix:- (3959410:tqdm_logging.py:145)\n13:51:28.795 [I] Progress on: 2.99kit/3.00kit rate:2.5s/it remaining:00:26 elapsed:2:02:00 postfix:- (3959410:tqdm_logging.py:145)\n13:51:41.000 [I] Progress on: 2.99kit/3.00kit rate:2.4s/it remaining:00:14 elapsed:2:02:12 postfix:- (3959410:tqdm_logging.py:145)\n13:51:53.204 [I] Progress on: 3.00kit/3.00kit rate:2.4s/it remaining:00:02 elapsed:2:02:24 postfix:- (3959410:tqdm_logging.py:145)\n13:51:55.699 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (3959410:checkpoint_manager.py:1987)\n13:51:55.699 [I] [process=0] Saving checkpoint at step 3000                                       (3959410:checkpoint_manager.py:1408)\n13:51:55.699 [I] [process=0] Started async saving checkpoint to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000. (3959410:async_checkpointer.py:439)\n13:51:55.712 [I] Creating tmp directory /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8 (3959410:atomicity.py:144)\n13:51:55.738 [I] Creating tmp directory /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/assets.orbax-checkpoint-tmp-9 (3959410:atomicity.py:144)\n13:51:55.739 [I] Creating tmp directory /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/params.orbax-checkpoint-tmp-10 (3959410:atomicity.py:144)\n13:51:55.743 [I] Creating tmp directory /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/train_state.orbax-checkpoint-tmp-11 (3959410:atomicity.py:144)\n13:51:55.803 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (3959410:replica_slices.py:341)\n13:52:01.006 [I] Array name: 'params.PaliGemma.llm.layers.mlp.gating_einsum.value', global shape: (18, 2, 2048, 16384), write shape: (18, 2, 2048, 16384), chosen chunk shape: (18, 2, 2048, 4096) (3959410:tensorstore_utils.py:408)\n13:52:01.006 [I] Array name: 'params.PaliGemma.llm.layers.mlp.linear.value', global shape: (18, 16384, 2048), write shape: (18, 16384, 2048), chosen chunk shape: (18, 8192, 2048) (3959410:tensorstore_utils.py:408)\n13:52:01.015 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (3959410:replica_slices.py:341)\n13:52:01.048 [I] [process=0][thread=array_type_handler] Wrote 119 array_metadata.ArrayMetadata to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/params.orbax-checkpoint-tmp-10/array_metadatas/process_0 (3959410:array_metadata_store.py:198)\n13:52:01.081 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 2.3 GiB/s (total bytes: 12.5 GiB) (time elapsed: 5 seconds) (per-host) (3959410:base_pytree_checkpoint_handler.py:114)\n13:52:01.086 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 14.2 MiB/s (total bytes: 76.5 MiB) (time elapsed: 5 seconds) (per-host) (3959410:base_pytree_checkpoint_handler.py:114)\n13:52:01.100 [I] [process=0][thread=async_save] Background save thread started.                   (3959410:async_checkpointer.py:77)\n13:52:01.102 [I] Finished blocking save in 5.40 seconds. Continuing to save asynchronously to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000. (3959410:async_checkpointer.py:548)\n13:52:01.102 [I] Preserving Checkpoint[step=1000 | time=2026-11-03 12:30:23.399443+00:00]: (Reason: on keep_period=1000). (3959410:checkpoint_manager.py:1949)\n13:52:01.102 [I] Preserving Checkpoint[step=2000 | time=2026-11-03 13:11:14.170841+00:00]: (Reason: on keep_period=1000). (3959410:checkpoint_manager.py:1949)\n13:52:01.102 [I] [process=0][thread=MainThread][step=3000] Starting CheckpointManager Save Finalize thread=save_finalize (3959410:checkpoint_manager.py:1453)\n13:52:01.103 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (3959410:async_checkpointer.py:258)\n13:52:01.104 [I] {'step': 3000, 'event_type': 'save', 'directory': '/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1793713915.699027, 'wait_for_prev_duration_secs': 0.00010442733764648438, 'checkpointer_blocking_start_time': 1793713915.6994076, 'checkpointer_blocking_duration_secs': 5.403135061264038, 'get_old_steps_start_time': 1793713921.1025643, 'get_old_steps_duration_secs': 0.00013947486877441406, 'checkpoint_manager_blocking_start_time': 1793713915.6988645, 'checkpoint_manager_blocking_duration_secs': 5.406062602996826} (3959410:standard_logger.py:34)\n13:52:01.105 [I] Progress on: 3.00kit/3.00kit rate:4.1s/it remaining:00:00 elapsed:2:02:32 postfix:- (3959410:tqdm_logging.py:145)\n13:52:01.105 [I] Waiting for checkpoint manager to finish                                         (3959410:train.py:303)\n13:52:01.105 [I] [process=0][thread=MainThread][step=3000][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (3959410:checkpoint_manager.py:1998)\n13:52:01.114 [I] [process=0][thread=array_type_handler] Wrote 133 array_metadata.ArrayMetadata to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/train_state.orbax-checkpoint-tmp-11/array_metadatas/process_0 (3959410:array_metadata_store.py:198)\n13:52:16.251 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 624.4 MiB/s (total bytes: 12.5 GiB) (time elapsed: 20 seconds) (per-host) (3959410:base_pytree_checkpoint_handler.py:114)\n13:52:16.252 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 3.7 MiB/s (total bytes: 76.5 MiB) (time elapsed: 20 seconds) (per-host) (3959410:base_pytree_checkpoint_handler.py:114)\n13:52:16.252 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (3959410:async_checkpointer.py:87)\n13:52:16.253 [I] Renaming /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/assets.orbax-checkpoint-tmp-9 to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/assets (3959410:atomicity.py:289)\n13:52:16.257 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (3959410:array_metadata_store.py:362)\n13:52:16.271 [I] Renaming /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/train_state.orbax-checkpoint-tmp-11 to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/train_state (3959410:atomicity.py:289)\n13:52:16.274 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (3959410:array_metadata_store.py:362)\n13:52:16.415 [I] Renaming /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/params.orbax-checkpoint-tmp-10 to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8/params (3959410:atomicity.py:289)\n13:52:16.417 [I] Renaming /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000.orbax-checkpoint-tmp-8 to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000 (3959410:atomicity.py:289)\n13:52:16.420 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000`. (3959410:atomicity.py:573)\n13:52:16.420 [I] Finished asynchronous save (blocking + background) in 20.72 seconds to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000 (3959410:async_checkpointer.py:412)\n13:52:16.420 [I] [process=0][thread=async_save] Background save thread done.                      (3959410:async_checkpointer.py:143)\n13:52:16.420 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (3959410:async_checkpointer.py:266)\n13:52:16.420 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (3959410:async_checkpointer.py:276)\n13:52:16.420 [I] [process=0][thread=save_finalize][step=3000] CheckpointManager Save Finalize is syncing with other hosts... (3959410:checkpoint_manager.py:2095)\n13:52:16.420 [I] [process=0][thread=save_finalize][step=3000] CheckpointManager Save Finalize is done on all hosts. (3959410:checkpoint_manager.py:2110)\n13:52:16.420 [I] [process=0][thread=MainThread][step=3000][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=3000. (3959410:checkpoint_manager.py:2010)\n",
+      "checkpoint_root": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42",
+      "checkpoints": [
+        {
+          "step": "1000",
+          "metadata": true,
+          "params": true
+        },
+        {
+          "step": "2000",
+          "metadata": true,
+          "params": true
+        },
+        {
+          "step": "3000",
+          "metadata": true,
+          "params": true
+        }
+      ]
+    },
+    "formal_shared": {
+      "path": "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/formal_shared/attempt_20261103T114809Z",
+      "spec": {
+        "name": "formal_shared",
+        "command": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong_claude_xfer/fore_eae/training/cmdchan_execution_20261103/entry.py",
+          "/data/yandong_claude_xfer/fore_eae/transfers/h20_shared_routes_20261103/cmdchan_shared_launch.py",
+          "--arm",
+          "shared",
+          "--mode",
+          "train",
+          "--fsdp-devices",
+          "4"
+        ],
+        "cards": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "4,5,6,7",
+          "OMP_NUM_THREADS": "8",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "JAX_COMPILATION_CACHE_DIR": "/data/yandong_claude_xfer/fore_eae/cache/jax",
+          "TMPDIR": "/data/yandong_claude_xfer/fore_eae/tmp",
+          "WANDB_DIR": "/data/yandong_claude_xfer/fore_eae/cache/wandb",
+          "CMDCHAN_METRICS": "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/formal_shared/attempt_20261103T114809Z/metrics.jsonl",
+          "CMDCHAN_LEROBOT_HOME": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/lerobot",
+          "CMDCHAN_DATASET_CACHE": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/hf_datasets_cache"
+        },
+        "started_utc": "2026-11-03T11:48:09.837209+00:00"
+      },
+      "trainer_pid": {
+        "pid": 3959423,
+        "start_ticks": 839277873,
+        "state": "R",
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong_claude_xfer/fore_eae/training/cmdchan_execution_20261103/entry.py",
+          "/data/yandong_claude_xfer/fore_eae/transfers/h20_shared_routes_20261103/cmdchan_shared_launch.py",
+          "--arm",
+          "shared",
+          "--mode",
+          "train",
+          "--fsdp-devices",
+          "4"
+        ]
+      },
+      "runner": {
+        "pid": 3959413,
+        "start_ticks": 839277870,
+        "state": "R"
+      },
+      "exit": {
+        "returncode": 0,
+        "utc": "2026-11-03T14:03:08.546565+00:00",
+        "pid": 3959423
+      },
+      "resource": {
+        "utc": "2026-11-03T14:03:22.611544+00:00",
+        "gpu_peaks_mib": {
+          "4": 109829,
+          "5": 109827,
+          "6": 109827,
+          "7": 109827
+        },
+        "first_metric_epoch": 1793706588.4616616,
+        "last_metric": {
+          "step": 2900,
+          "epoch": 1793714269.9318836,
+          "metrics": {
+            "ck_acc": 0.986855149269104,
+            "ck_done_acc": 0.9992782473564148,
+            "ck_nce": 0.011358284391462803,
+            "ck_other_acc": 0.9863412380218506,
+            "ck_progress_mae": 0.015131993219256401,
+            "ck_step_frac": 0.8692187070846558,
+            "fm_loss": 0.0009830242488533258,
+            "grad_norm": 0.06276651471853256,
+            "loss": 0.0023131119087338448,
+            "param_norm": 1805.774658203125
+          }
+        },
+        "seconds_per_logged_step": 2.6487828351711404
+      },
+      "latest_metrics": {
+        "step": 2900,
+        "epoch": 1793714269.9318836,
+        "metrics": {
+          "ck_acc": 0.986855149269104,
+          "ck_done_acc": 0.9992782473564148,
+          "ck_nce": 0.011358284391462803,
+          "ck_other_acc": 0.9863412380218506,
+          "ck_progress_mae": 0.015131993219256401,
+          "ck_step_frac": 0.8692187070846558,
+          "fm_loss": 0.0009830242488533258,
+          "grad_norm": 0.06276651471853256,
+          "loss": 0.0023131119087338448,
+          "param_norm": 1805.774658203125
+        }
+      },
+      "acceptance": null,
+      "trainer_alive": false,
+      "runner_alive": false,
+      "metrics": [
+        {
+          "step": 0,
+          "epoch": 1793706588.4616616,
+          "metrics": {
+            "ck_acc": 0.953125,
+            "ck_done_acc": 0.9999999403953552,
+            "ck_nce": 0.03300689160823822,
+            "ck_other_acc": 0.9523810148239136,
+            "ck_progress_mae": 0.023123059421777725,
+            "ck_step_frac": 0.859375,
+            "fm_loss": 0.002233692444860935,
+            "grad_norm": 0.04234404116868973,
+            "loss": 0.00562668964266777,
+            "param_norm": 1805.697509765625
+          }
+        },
+        {
+          "step": 100,
+          "epoch": 1793706852.3540795,
+          "metrics": {
+            "ck_acc": 0.9821437001228333,
+            "ck_done_acc": 0.9990964531898499,
+            "ck_nce": 0.021118124946951866,
+            "ck_other_acc": 0.9814480543136597,
+            "ck_progress_mae": 0.022475194185972214,
+            "ck_step_frac": 0.8709374666213989,
+            "fm_loss": 0.0019519295310601592,
+            "grad_norm": 0.15235957503318787,
+            "loss": 0.0045143067836761475,
+            "param_norm": 1805.6982421875
+          }
+        },
+        {
+          "step": 200,
+          "epoch": 1793707116.2619278,
+          "metrics": {
+            "ck_acc": 0.9786897301673889,
+            "ck_done_acc": 0.9990817904472351,
+            "ck_nce": 0.02953505516052246,
+            "ck_other_acc": 0.9780755639076233,
+            "ck_progress_mae": 0.02585527114570141,
+            "ck_step_frac": 0.8732812404632568,
+            "fm_loss": 0.0018235227325931191,
+            "grad_norm": 0.20621617138385773,
+            "loss": 0.005114227999001741,
+            "param_norm": 1805.70263671875
+          }
+        },
+        {
+          "step": 300,
+          "epoch": 1793707380.0907338,
+          "metrics": {
+            "ck_acc": 0.9814306497573853,
+            "ck_done_acc": 0.9982367753982544,
+            "ck_nce": 0.03358593210577965,
+            "ck_other_acc": 0.9808436632156372,
+            "ck_progress_mae": 0.027456214651465416,
+            "ck_step_frac": 0.8814062476158142,
+            "fm_loss": 0.001991092227399349,
+            "grad_norm": 0.23923581838607788,
+            "loss": 0.0058715855702757835,
+            "param_norm": 1805.708740234375
+          }
+        },
+        {
+          "step": 400,
+          "epoch": 1793707643.9919908,
+          "metrics": {
+            "ck_acc": 0.9810779094696045,
+            "ck_done_acc": 0.9974194169044495,
+            "ck_nce": 0.025610847398638725,
+            "ck_other_acc": 0.9803318381309509,
+            "ck_progress_mae": 0.025230273604393005,
+            "ck_step_frac": 0.8720312118530273,
+            "fm_loss": 0.0018403243739157915,
+            "grad_norm": 0.17151710391044617,
+            "loss": 0.0050610266625881195,
+            "param_norm": 1805.71533203125
+          }
+        },
+        {
+          "step": 500,
+          "epoch": 1793707907.8335116,
+          "metrics": {
+            "ck_acc": 0.982483446598053,
+            "ck_done_acc": 0.9980598092079163,
+            "ck_nce": 0.0251625869423151,
+            "ck_other_acc": 0.9818382859230042,
+            "ck_progress_mae": 0.02604006417095661,
+            "ck_step_frac": 0.8762499690055847,
+            "fm_loss": 0.0017328289104625583,
+            "grad_norm": 0.19681797921657562,
+            "loss": 0.004821861162781715,
+            "param_norm": 1805.720947265625
+          }
+        },
+        {
+          "step": 600,
+          "epoch": 1793708171.704463,
+          "metrics": {
+            "ck_acc": 0.980985701084137,
+            "ck_done_acc": 0.9984068274497986,
+            "ck_nce": 0.027286753058433533,
+            "ck_other_acc": 0.9804434776306152,
+            "ck_progress_mae": 0.025775542482733727,
+            "ck_step_frac": 0.8810937404632568,
+            "fm_loss": 0.0016742986626923084,
+            "grad_norm": 0.192250594496727,
+            "loss": 0.0048338305205106735,
+            "param_norm": 1805.726318359375
+          }
+        },
+        {
+          "step": 700,
+          "epoch": 1793708435.5344603,
+          "metrics": {
+            "ck_acc": 0.9839465022087097,
+            "ck_done_acc": 0.9989269971847534,
+            "ck_nce": 0.02219674549996853,
+            "ck_other_acc": 0.9834192991256714,
+            "ck_progress_mae": 0.023296598345041275,
+            "ck_step_frac": 0.8806250095367432,
+            "fm_loss": 0.0016016324516385794,
+            "grad_norm": 0.14829334616661072,
+            "loss": 0.0042591099627316,
+            "param_norm": 1805.7318115234375
+          }
+        },
+        {
+          "step": 800,
+          "epoch": 1793708699.434133,
+          "metrics": {
+            "ck_acc": 0.9838294982910156,
+            "ck_done_acc": 0.9985752701759338,
+            "ck_nce": 0.019987504929304123,
+            "ck_other_acc": 0.9832842946052551,
+            "ck_progress_mae": 0.023203590884804726,
+            "ck_step_frac": 0.8840624690055847,
+            "fm_loss": 0.0015794142382219434,
+            "grad_norm": 0.14788782596588135,
+            "loss": 0.004012830089777708,
+            "param_norm": 1805.73681640625
+          }
+        },
+        {
+          "step": 900,
+          "epoch": 1793708963.2574387,
+          "metrics": {
+            "ck_acc": 0.9871001839637756,
+            "ck_done_acc": 0.9976799488067627,
+            "ck_nce": 0.014715348370373249,
+            "ck_other_acc": 0.986674964427948,
+            "ck_progress_mae": 0.022800888866186142,
+            "ck_step_frac": 0.8760937452316284,
+            "fm_loss": 0.001470298389904201,
+            "grad_norm": 0.1356118619441986,
+            "loss": 0.003780375001952052,
+            "param_norm": 1805.7415771484375
+          }
+        },
+        {
+          "step": 1000,
+          "epoch": 1793709227.2533011,
+          "metrics": {
+            "ck_acc": 0.9822850823402405,
+            "ck_done_acc": 0.9980188012123108,
+            "ck_nce": 0.022765159606933594,
+            "ck_other_acc": 0.981674313545227,
+            "ck_progress_mae": 0.023036718368530273,
+            "ck_step_frac": 0.8715624809265137,
+            "fm_loss": 0.0014316532760858536,
+            "grad_norm": 0.15415099263191223,
+            "loss": 0.004230906721204519,
+            "param_norm": 1805.74658203125
+          }
+        },
+        {
+          "step": 1100,
+          "epoch": 1793709508.6848285,
+          "metrics": {
+            "ck_acc": 0.9855178594589233,
+            "ck_done_acc": 0.998399019241333,
+            "ck_nce": 0.01631566882133484,
+            "ck_other_acc": 0.9849939346313477,
+            "ck_progress_mae": 0.02052701823413372,
+            "ck_step_frac": 0.8821874856948853,
+            "fm_loss": 0.001424428541213274,
+            "grad_norm": 0.11781074106693268,
+            "loss": 0.003612979082390666,
+            "param_norm": 1805.7506103515625
+          }
+        },
+        {
+          "step": 1200,
+          "epoch": 1793709772.5556226,
+          "metrics": {
+            "ck_acc": 0.9843171238899231,
+            "ck_done_acc": 0.9973540902137756,
+            "ck_nce": 0.019108111038804054,
+            "ck_other_acc": 0.9836799502372742,
+            "ck_progress_mae": 0.021628281101584435,
+            "ck_step_frac": 0.8779687285423279,
+            "fm_loss": 0.001352718099951744,
+            "grad_norm": 0.1545114815235138,
+            "loss": 0.0038694797549396753,
+            "param_norm": 1805.754638671875
+          }
+        },
+        {
+          "step": 1300,
+          "epoch": 1793710036.3721998,
+          "metrics": {
+            "ck_acc": 0.9839938282966614,
+            "ck_done_acc": 0.9985734224319458,
+            "ck_nce": 0.02150588482618332,
+            "ck_other_acc": 0.9832994341850281,
+            "ck_progress_mae": 0.021681245416402817,
+            "ck_step_frac": 0.8806250095367432,
+            "fm_loss": 0.0015995705034583807,
+            "grad_norm": 0.1356034129858017,
+            "loss": 0.004258464556187391,
+            "param_norm": 1805.758056640625
+          }
+        },
+        {
+          "step": 1400,
+          "epoch": 1793710300.2374022,
+          "metrics": {
+            "ck_acc": 0.9866711497306824,
+            "ck_done_acc": 0.9989031553268433,
+            "ck_nce": 0.015108169987797737,
+            "ck_other_acc": 0.9860270619392395,
+            "ck_progress_mae": 0.020641209557652473,
+            "ck_step_frac": 0.875781238079071,
+            "fm_loss": 0.0013615451753139496,
+            "grad_norm": 0.11850988119840622,
+            "loss": 0.003262873273342848,
+            "param_norm": 1805.7606201171875
+          }
+        },
+        {
+          "step": 1500,
+          "epoch": 1793710564.045539,
+          "metrics": {
+            "ck_acc": 0.986110270023346,
+            "ck_done_acc": 0.9992982149124146,
+            "ck_nce": 0.014905006624758244,
+            "ck_other_acc": 0.985579252243042,
+            "ck_progress_mae": 0.019503198564052582,
+            "ck_step_frac": 0.8703124523162842,
+            "fm_loss": 0.0013483104994520545,
+            "grad_norm": 0.09111026674509048,
+            "loss": 0.0031529050320386887,
+            "param_norm": 1805.762939453125
+          }
+        },
+        {
+          "step": 1600,
+          "epoch": 1793710827.9135711,
+          "metrics": {
+            "ck_acc": 0.9859805107116699,
+            "ck_done_acc": 0.9989047050476074,
+            "ck_nce": 0.01840214803814888,
+            "ck_other_acc": 0.9855734705924988,
+            "ck_progress_mae": 0.018826868385076523,
+            "ck_step_frac": 0.8790624737739563,
+            "fm_loss": 0.0012372577330097556,
+            "grad_norm": 0.12065812945365906,
+            "loss": 0.003364219795912504,
+            "param_norm": 1805.765380859375
+          }
+        },
+        {
+          "step": 1700,
+          "epoch": 1793711091.708898,
+          "metrics": {
+            "ck_acc": 0.9875070452690125,
+            "ck_done_acc": 0.9980567693710327,
+            "ck_nce": 0.015273506753146648,
+            "ck_other_acc": 0.9871411919593811,
+            "ck_progress_mae": 0.018147623166441917,
+            "ck_step_frac": 0.8815624713897705,
+            "fm_loss": 0.0010820638854056597,
+            "grad_norm": 0.10815179347991943,
+            "loss": 0.0031570997089147568,
+            "param_norm": 1805.76708984375
+          }
+        },
+        {
+          "step": 1800,
+          "epoch": 1793711355.5914361,
+          "metrics": {
+            "ck_acc": 0.9851226806640625,
+            "ck_done_acc": 0.9984490871429443,
+            "ck_nce": 0.015055899508297443,
+            "ck_other_acc": 0.9846660494804382,
+            "ck_progress_mae": 0.017961135134100914,
+            "ck_step_frac": 0.8778125047683716,
+            "fm_loss": 0.0010521068470552564,
+            "grad_norm": 0.08711685240268707,
+            "loss": 0.0030339842196553946,
+            "param_norm": 1805.7686767578125
+          }
+        },
+        {
+          "step": 1900,
+          "epoch": 1793711619.560961,
+          "metrics": {
+            "ck_acc": 0.9848219752311707,
+            "ck_done_acc": 0.9994826316833496,
+            "ck_nce": 0.01386822946369648,
+            "ck_other_acc": 0.9844317436218262,
+            "ck_progress_mae": 0.01738864928483963,
+            "ck_step_frac": 0.8818749785423279,
+            "fm_loss": 0.001199839636683464,
+            "grad_norm": 0.08669441193342209,
+            "loss": 0.0028641766402870417,
+            "param_norm": 1805.770263671875
+          }
+        },
+        {
+          "step": 2000,
+          "epoch": 1793711883.4291995,
+          "metrics": {
+            "ck_acc": 0.9845080971717834,
+            "ck_done_acc": 0.9994729161262512,
+            "ck_nce": 0.014985105954110622,
+            "ck_other_acc": 0.9839470386505127,
+            "ck_progress_mae": 0.016944458708167076,
+            "ck_step_frac": 0.8778125047683716,
+            "fm_loss": 0.0010305235628038645,
+            "grad_norm": 0.08341201394796371,
+            "loss": 0.0026721113827079535,
+            "param_norm": 1805.771240234375
+          }
+        },
+        {
+          "step": 2100,
+          "epoch": 1793712158.9317234,
+          "metrics": {
+            "ck_acc": 0.9832085967063904,
+            "ck_done_acc": 0.9992449879646301,
+            "ck_nce": 0.017198583111166954,
+            "ck_other_acc": 0.9825674295425415,
+            "ck_progress_mae": 0.016213104128837585,
+            "ck_step_frac": 0.8687499761581421,
+            "fm_loss": 0.0011003953404724598,
+            "grad_norm": 0.09451019763946533,
+            "loss": 0.003033515065908432,
+            "param_norm": 1805.7718505859375
+          }
+        },
+        {
+          "step": 2200,
+          "epoch": 1793712422.8176677,
+          "metrics": {
+            "ck_acc": 0.9842803478240967,
+            "ck_done_acc": 0.9996550679206848,
+            "ck_nce": 0.013979543931782246,
+            "ck_other_acc": 0.9836230874061584,
+            "ck_progress_mae": 0.016238247975707054,
+            "ck_step_frac": 0.8806250095367432,
+            "fm_loss": 0.000972029403783381,
+            "grad_norm": 0.06308954209089279,
+            "loss": 0.0024956315755844116,
+            "param_norm": 1805.7724609375
+          }
+        },
+        {
+          "step": 2300,
+          "epoch": 1793712686.6505935,
+          "metrics": {
+            "ck_acc": 0.9855902791023254,
+            "ck_done_acc": 0.9996395707130432,
+            "ck_nce": 0.01675521396100521,
+            "ck_other_acc": 0.9850456118583679,
+            "ck_progress_mae": 0.016045399010181427,
+            "ck_step_frac": 0.871874988079071,
+            "fm_loss": 0.0009362006094306707,
+            "grad_norm": 0.07431212067604065,
+            "loss": 0.0027202810160815716,
+            "param_norm": 1805.7730712890625
+          }
+        },
+        {
+          "step": 2400,
+          "epoch": 1793712950.559789,
+          "metrics": {
+            "ck_acc": 0.9869167804718018,
+            "ck_done_acc": 0.998938262462616,
+            "ck_nce": 0.01331658847630024,
+            "ck_other_acc": 0.9863682389259338,
+            "ck_progress_mae": 0.016038475558161736,
+            "ck_step_frac": 0.8787499666213989,
+            "fm_loss": 0.0010273219086229801,
+            "grad_norm": 0.09356915950775146,
+            "loss": 0.0025926181115210056,
+            "param_norm": 1805.7734375
+          }
+        },
+        {
+          "step": 2500,
+          "epoch": 1793713214.3972948,
+          "metrics": {
+            "ck_acc": 0.9887761473655701,
+            "ck_done_acc": 0.9994826912879944,
+            "ck_nce": 0.010002681985497475,
+            "ck_other_acc": 0.9882815480232239,
+            "ck_progress_mae": 0.015498412773013115,
+            "ck_step_frac": 0.8776562213897705,
+            "fm_loss": 0.0009123852360062301,
+            "grad_norm": 0.07302927225828171,
+            "loss": 0.002118094824254513,
+            "param_norm": 1805.773681640625
+          }
+        },
+        {
+          "step": 2600,
+          "epoch": 1793713478.300436,
+          "metrics": {
+            "ck_acc": 0.9874699115753174,
+            "ck_done_acc": 0.9992660284042358,
+            "ck_nce": 0.012267918325960636,
+            "ck_other_acc": 0.9869305491447449,
+            "ck_progress_mae": 0.015665320679545403,
+            "ck_step_frac": 0.8768749833106995,
+            "fm_loss": 0.0009778522653505206,
+            "grad_norm": 0.07583726942539215,
+            "loss": 0.002406185492873192,
+            "param_norm": 1805.7740478515625
+          }
+        },
+        {
+          "step": 2700,
+          "epoch": 1793713742.1241436,
+          "metrics": {
+            "ck_acc": 0.9856679439544678,
+            "ck_done_acc": 0.9994595646858215,
+            "ck_nce": 0.013827204704284668,
+            "ck_other_acc": 0.9853906035423279,
+            "ck_progress_mae": 0.015105840750038624,
+            "ck_step_frac": 0.8720312118530273,
+            "fm_loss": 0.0009783853311091661,
+            "grad_norm": 0.07749342918395996,
+            "loss": 0.002586598973721266,
+            "param_norm": 1805.7742919921875
+          }
+        },
+        {
+          "step": 2800,
+          "epoch": 1793714005.9641407,
+          "metrics": {
+            "ck_acc": 0.98520827293396,
+            "ck_done_acc": 0.9991316199302673,
+            "ck_nce": 0.012380984611809254,
+            "ck_other_acc": 0.9845848679542542,
+            "ck_progress_mae": 0.014769230969250202,
+            "ck_step_frac": 0.8776562213897705,
+            "fm_loss": 0.0009596837335266173,
+            "grad_norm": 0.06787126511335373,
+            "loss": 0.0024634443689137697,
+            "param_norm": 1805.7745361328125
+          }
+        },
+        {
+          "step": 2900,
+          "epoch": 1793714269.9318836,
+          "metrics": {
+            "ck_acc": 0.986855149269104,
+            "ck_done_acc": 0.9992782473564148,
+            "ck_nce": 0.011358284391462803,
+            "ck_other_acc": 0.9863412380218506,
+            "ck_progress_mae": 0.015131993219256401,
+            "ck_step_frac": 0.8692187070846558,
+            "fm_loss": 0.0009830242488533258,
+            "grad_norm": 0.06276651471853256,
+            "loss": 0.0023131119087338448,
+            "param_norm": 1805.774658203125
+          }
+        }
+      ],
+      "log_tail": "3959423:tqdm_logging.py:145)\n14:00:14.937 [I] Progress on: 2.96kit/3.00kit rate:2.6s/it remaining:01:55 elapsed:2:10:42 postfix:- (3959423:tqdm_logging.py:145)\n14:00:25.510 [I] Progress on: 2.96kit/3.00kit rate:2.6s/it remaining:01:45 elapsed:2:10:53 postfix:- (3959423:tqdm_logging.py:145)\n14:00:36.033 [I] Progress on: 2.96kit/3.00kit rate:2.6s/it remaining:01:34 elapsed:2:11:03 postfix:- (3959423:tqdm_logging.py:145)\n14:00:46.602 [I] Progress on: 2.97kit/3.00kit rate:2.6s/it remaining:01:24 elapsed:2:11:14 postfix:- (3959423:tqdm_logging.py:145)\n14:00:57.122 [I] Progress on: 2.97kit/3.00kit rate:2.6s/it remaining:01:13 elapsed:2:11:24 postfix:- (3959423:tqdm_logging.py:145)\n14:01:07.697 [I] Progress on: 2.98kit/3.00kit rate:2.6s/it remaining:01:03 elapsed:2:11:35 postfix:- (3959423:tqdm_logging.py:145)\n14:01:18.219 [I] Progress on: 2.98kit/3.00kit rate:2.6s/it remaining:00:52 elapsed:2:11:45 postfix:- (3959423:tqdm_logging.py:145)\n14:01:28.792 [I] Progress on: 2.98kit/3.00kit rate:2.6s/it remaining:00:42 elapsed:2:11:56 postfix:- (3959423:tqdm_logging.py:145)\n14:01:39.319 [I] Progress on: 2.99kit/3.00kit rate:2.6s/it remaining:00:31 elapsed:2:12:07 postfix:- (3959423:tqdm_logging.py:145)\n14:01:49.898 [I] Progress on: 2.99kit/3.00kit rate:2.6s/it remaining:00:21 elapsed:2:12:17 postfix:- (3959423:tqdm_logging.py:145)\n14:02:00.423 [I] Progress on: 3.00kit/3.00kit rate:2.6s/it remaining:00:10 elapsed:2:12:28 postfix:- (3959423:tqdm_logging.py:145)\n14:02:11.012 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (3959423:checkpoint_manager.py:1987)\n14:02:11.013 [I] [process=0] Saving checkpoint at step 3000                                       (3959423:checkpoint_manager.py:1408)\n14:02:11.013 [I] [process=0] Started async saving checkpoint to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000. (3959423:async_checkpointer.py:439)\n14:02:11.023 [I] Creating tmp directory /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8 (3959423:atomicity.py:144)\n14:02:11.070 [I] Creating tmp directory /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/assets.orbax-checkpoint-tmp-9 (3959423:atomicity.py:144)\n14:02:11.070 [I] Creating tmp directory /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/params.orbax-checkpoint-tmp-10 (3959423:atomicity.py:144)\n14:02:11.071 [I] Creating tmp directory /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/train_state.orbax-checkpoint-tmp-11 (3959423:atomicity.py:144)\n14:02:11.122 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (3959423:replica_slices.py:341)\n14:02:12.014 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (3959423:replica_slices.py:341)\n14:02:12.025 [I] [process=0][thread=array_type_handler] Wrote 54 array_metadata.ArrayMetadata to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/params.orbax-checkpoint-tmp-10/array_metadatas/process_0 (3959423:array_metadata_store.py:198)\n14:02:17.985 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 1.8 GiB/s (total bytes: 12.5 GiB) (time elapsed: 6 seconds) (per-host) (3959423:base_pytree_checkpoint_handler.py:114)\n14:02:17.991 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 5.4 GiB/s (total bytes: 37.5 GiB) (time elapsed: 6 seconds) (per-host) (3959423:base_pytree_checkpoint_handler.py:114)\n14:02:17.999 [I] [process=0][thread=async_save] Background save thread started.                   (3959423:async_checkpointer.py:77)\n14:02:18.003 [I] Finished blocking save in 6.99 seconds. Continuing to save asynchronously to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000. (3959423:async_checkpointer.py:548)\n14:02:18.003 [I] Preserving Checkpoint[step=1000 | time=2026-11-03 12:34:00.274740+00:00]: (Reason: on keep_period=1000). (3959423:checkpoint_manager.py:1949)\n14:02:18.003 [I] Preserving Checkpoint[step=2000 | time=2026-11-03 13:18:12.786108+00:00]: (Reason: on keep_period=1000). (3959423:checkpoint_manager.py:1949)\n14:02:18.003 [I] [process=0][thread=MainThread][step=3000] Starting CheckpointManager Save Finalize thread=save_finalize (3959423:checkpoint_manager.py:1453)\n14:02:18.004 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (3959423:async_checkpointer.py:258)\n14:02:18.021 [I] {'step': 3000, 'event_type': 'save', 'directory': '/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1793714531.0128047, 'wait_for_prev_duration_secs': 0.00010275840759277344, 'checkpointer_blocking_start_time': 1793714531.0131645, 'checkpointer_blocking_duration_secs': 6.990357160568237, 'get_old_steps_start_time': 1793714538.0035405, 'get_old_steps_duration_secs': 0.00011396408081054688, 'checkpoint_manager_blocking_start_time': 1793714531.0126507, 'checkpoint_manager_blocking_duration_secs': 7.008647441864014} (3959423:standard_logger.py:34)\n14:02:18.021 [I] Progress on: 3.00kit/3.00kit rate:4.7s/it remaining:00:00 elapsed:2:12:45 postfix:- (3959423:tqdm_logging.py:145)\n14:02:18.021 [I] Progress on: 3.00kit/3.00kit rate:4.7s/it remaining:00:00 elapsed:2:12:45 postfix:- (3959423:tqdm_logging.py:145)\n14:02:18.021 [I] Waiting for checkpoint manager to finish                                         (3959423:train.py:303)\n14:02:18.021 [I] [process=0][thread=MainThread][step=3000][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (3959423:checkpoint_manager.py:1998)\n14:02:18.159 [I] [process=0][thread=array_type_handler] Wrote 165 array_metadata.ArrayMetadata to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/train_state.orbax-checkpoint-tmp-11/array_metadatas/process_0 (3959423:array_metadata_store.py:198)\n14:03:01.442 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 253.7 MiB/s (total bytes: 12.5 GiB) (time elapsed: 50 seconds) (per-host) (3959423:base_pytree_checkpoint_handler.py:114)\n14:03:01.442 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 761.1 MiB/s (total bytes: 37.5 GiB) (time elapsed: 50 seconds) (per-host) (3959423:base_pytree_checkpoint_handler.py:114)\n14:03:01.442 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (3959423:async_checkpointer.py:87)\n14:03:01.443 [I] Renaming /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/assets.orbax-checkpoint-tmp-9 to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/assets (3959423:atomicity.py:289)\n14:03:01.447 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (3959423:array_metadata_store.py:362)\n14:03:01.463 [I] Renaming /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/train_state.orbax-checkpoint-tmp-11 to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/train_state (3959423:atomicity.py:289)\n14:03:01.470 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (3959423:array_metadata_store.py:362)\n14:03:01.581 [I] Renaming /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/params.orbax-checkpoint-tmp-10 to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8/params (3959423:atomicity.py:289)\n14:03:01.582 [I] Renaming /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000.orbax-checkpoint-tmp-8 to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000 (3959423:atomicity.py:289)\n14:03:01.585 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000`. (3959423:atomicity.py:573)\n14:03:01.585 [I] Finished asynchronous save (blocking + background) in 50.57 seconds to /data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42/3000 (3959423:async_checkpointer.py:412)\n14:03:01.586 [I] [process=0][thread=async_save] Background save thread done.                      (3959423:async_checkpointer.py:143)\n14:03:01.586 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (3959423:async_checkpointer.py:266)\n14:03:01.586 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (3959423:async_checkpointer.py:276)\n14:03:01.586 [I] [process=0][thread=save_finalize][step=3000] CheckpointManager Save Finalize is syncing with other hosts... (3959423:checkpoint_manager.py:2095)\n14:03:01.586 [I] [process=0][thread=save_finalize][step=3000] CheckpointManager Save Finalize is done on all hosts. (3959423:checkpoint_manager.py:2110)\n14:03:01.586 [I] [process=0][thread=MainThread][step=3000][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=3000. (3959423:checkpoint_manager.py:2010)\n",
+      "checkpoint_root": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42",
+      "checkpoints": [
+        {
+          "step": "1000",
+          "metadata": true,
+          "params": true
+        },
+        {
+          "step": "2000",
+          "metadata": true,
+          "params": true
+        },
+        {
+          "step": "3000",
+          "metadata": true,
+          "params": true
+        }
+      ]
+    }
+  }
+}

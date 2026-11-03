@@ -1,0 +1,495 @@
+{
+  "status": "COMPLETE",
+  "utc": "2026-11-03T14:24:40.816374+00:00",
+  "sample_count": 16,
+  "rollout": false,
+  "full_training_log_decomposition": false,
+  "train_augmentation": false,
+  "temporal_scope": "all 50 frames, matching current training objective",
+  "diagnostic_seed": 20261103,
+  "noise_time_seed": 37,
+  "gpu0_uuid": "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+  "source_sha256": {
+    "smoke_cmdchan.py": "81e8dce0db292ef94adee2d7ea8571fefb3652bb5ac5695fd1a8624c5ec72072",
+    "cmdchan_model.py": "064cfc3f807aa593b9f6fe78ca0d3e288f48a8cc65e2981bd5d990350c89d27f",
+    "cmdchan_launch.py": "9a353256f9265a9c414dda5f49da68e4a028c1bb45817def16a34c53aded2efb",
+    "cmdchan_serve.py": "d153371e792bb1a2ab9913459e9e5003b0b4486535af4da4cccae69d672dc274",
+    "cmdchan_data.py": "05958edbfd7da240b978fa9dbba1e34105a0f60978c99ecefb3bde323f529242",
+    "step0_branch_stats.py": "befcc31548e3dcde75875e8f89ea0b880552c861051120419fafe1fbf3c82884"
+  },
+  "samples": [
+    {
+      "dataset_index": 550477,
+      "scope": "branch",
+      "segment": 285,
+      "frame": 13361,
+      "kind": "arm",
+      "group": "click_bell/6/0",
+      "caption": "move the left gripper above the bell"
+    },
+    {
+      "dataset_index": 553807,
+      "scope": "branch",
+      "segment": 1594,
+      "frame": 80034,
+      "kind": "motion",
+      "group": "motion/motion_5aedfe606d90afadaa5e9ae3",
+      "caption": "push the large block with the left arm"
+    },
+    {
+      "dataset_index": 552043,
+      "scope": "branch",
+      "segment": 974,
+      "frame": 48443,
+      "kind": "object",
+      "group": "blocks_ranking_size/29/4",
+      "caption": "grasp the large block with the left arm"
+    },
+    {
+      "dataset_index": 551442,
+      "scope": "branch",
+      "segment": 743,
+      "frame": 36950,
+      "kind": "true",
+      "group": "blocks_ranking_size/17/0",
+      "caption": "grasp the small block with the left arm"
+    },
+    {
+      "dataset_index": 550875,
+      "scope": "branch",
+      "segment": 516,
+      "frame": 25234,
+      "kind": "arm",
+      "group": "beat_block_hammer/11/0",
+      "caption": "grasp the hammer with the left arm"
+    },
+    {
+      "dataset_index": 553456,
+      "scope": "branch",
+      "segment": 1566,
+      "frame": 77873,
+      "kind": "motion",
+      "group": "motion/motion_8b5f451ce0ba81b1667a155c",
+      "caption": "push the can with the left arm"
+    },
+    {
+      "dataset_index": 551574,
+      "scope": "branch",
+      "segment": 789,
+      "frame": 39278,
+      "kind": "object",
+      "group": "blocks_ranking_size/19/4",
+      "caption": "grasp the large block with the right arm"
+    },
+    {
+      "dataset_index": 552269,
+      "scope": "branch",
+      "segment": 1134,
+      "frame": 53762,
+      "kind": "true",
+      "group": "handover_block/13/3",
+      "caption": "grasp the block with the right arm"
+    },
+    {
+      "dataset_index": 730262,
+      "scope": "cf_preserve",
+      "segment": 1337,
+      "frame": 63373,
+      "kind": "true",
+      "group": "move_pillbottle_pad/10/1",
+      "caption": "lift the pill bottle with the left arm"
+    },
+    {
+      "dataset_index": 688457,
+      "scope": "cf_preserve",
+      "segment": 204,
+      "frame": 10350,
+      "kind": "true",
+      "group": "blocks_ranking_size/8/2",
+      "caption": "place the small block next to the large block with the left arm"
+    },
+    {
+      "dataset_index": 710174,
+      "scope": "cf_preserve",
+      "segment": 755,
+      "frame": 37629,
+      "kind": "true",
+      "group": "blocks_ranking_size/17/7",
+      "caption": "raise the right arm"
+    },
+    {
+      "dataset_index": 680377,
+      "scope": "cf_preserve",
+      "segment": 1,
+      "frame": 114,
+      "kind": "arm",
+      "group": "beat_block_hammer/0/0",
+      "caption": "grasp the hammer with the left arm"
+    },
+    {
+      "dataset_index": 405910,
+      "scope": "base_preserve"
+    },
+    {
+      "dataset_index": 386548,
+      "scope": "base_preserve"
+    },
+    {
+      "dataset_index": 36488,
+      "scope": "base_preserve"
+    },
+    {
+      "dataset_index": 172810,
+      "scope": "base_preserve"
+    }
+  ],
+  "weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "plan": {
+    "branch_segments": 841,
+    "branch_frames": 4350,
+    "preserve_frames": 65434,
+    "branch_frames_by_kind": {
+      "true": 1856,
+      "arm": 628,
+      "object": 1246,
+      "motion": 620
+    },
+    "window_hist": {
+      "4": 584,
+      "5": 119,
+      "6": 33,
+      "7": 21,
+      "8": 18,
+      "9": 10,
+      "10": 2,
+      "11": 4,
+      "12": 2,
+      "13": 2,
+      "14": 4,
+      "15": 2,
+      "16": 40
+    },
+    "branch_repeat": 30,
+    "cf_items": 195934,
+    "branch_share": 0.6660406055100186
+  },
+  "actions_shape": [
+    16,
+    50,
+    32
+  ],
+  "data_seconds": 18.17956781387329,
+  "input_sha256": "92fae05f8d537a1b41259e4225ba5627c15e3fd7814ae360ded08c4864da0efc",
+  "seconds": 55.4374258518219,
+  "base_parameter_comparison": {
+    "leaves": 54,
+    "different": [],
+    "all_equal": true
+  },
+  "base_checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params",
+  "channel_checkpoint": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42/3000/params",
+  "result": {
+    "branch": {
+      "executed14": {
+        "base_mse": 0.007135351654142141,
+        "channel_mse": 0.005301815457642078,
+        "mse_change": -0.001833536196500063,
+        "relative_improvement": 0.25696507829935433,
+        "delta_mean_square": 0.002039806917309761,
+        "delta_rms": 0.045164221650657956,
+        "samples": 8
+      },
+      "padded18": {
+        "base_mse": 4.409321991261095e-05,
+        "channel_mse": 4.379181700642221e-05,
+        "mse_change": -3.014029061887413e-07,
+        "relative_improvement": 0.00683558394660444,
+        "delta_mean_square": 3.962153641623445e-06,
+        "delta_rms": 0.0019905159234789973,
+        "samples": 8
+      },
+      "all32": {
+        "base_mse": 0.003146518487483263,
+        "channel_mse": 0.002344176871702075,
+        "mse_change": -0.000802341615781188,
+        "relative_improvement": 0.2549934535496531,
+        "delta_mean_square": 0.0008946441812440753,
+        "delta_rms": 0.029910603157477036,
+        "samples": 8
+      },
+      "weighted_mse_reduction": {
+        "executed14": 0.0008021720859687775,
+        "padded18": 1.69539134731167e-07,
+        "executed14_share": 0.9997886945791834
+      }
+    },
+    "preserve": {
+      "executed14": {
+        "base_mse": 0.017863068729639053,
+        "channel_mse": 0.018125100061297417,
+        "mse_change": 0.00026203133165836334,
+        "relative_improvement": -0.014668886719536145,
+        "delta_mean_square": 1.991105636989232e-05,
+        "delta_rms": 0.004462180674277132,
+        "samples": 8
+      },
+      "padded18": {
+        "base_mse": 3.648865458671935e-05,
+        "channel_mse": 3.6662586353486404e-05,
+        "mse_change": 1.739317667670548e-07,
+        "relative_improvement": -0.004766735543884959,
+        "delta_mean_square": 3.381730948603945e-07,
+        "delta_rms": 0.0005815265212012212,
+        "samples": 8
+      },
+      "all32": {
+        "base_mse": 0.007835617288947105,
+        "channel_mse": 0.007950353436172009,
+        "mse_change": 0.0001147361472249031,
+        "relative_improvement": -0.014642898318521613,
+        "delta_mean_square": 8.901310138753615e-06,
+        "delta_rms": 0.002983506349708949,
+        "samples": 8
+      },
+      "weighted_mse_reduction": {
+        "executed14": -0.00011463870760053396,
+        "padded18": -9.783661880646832e-08,
+        "executed14_share": 0.9991472933103211
+      }
+    },
+    "cf_preserve": {
+      "executed14": {
+        "base_mse": 0.03361665830016136,
+        "channel_mse": 0.03410812094807625,
+        "mse_change": 0.0004914626479148865,
+        "relative_improvement": -0.014619616367773425,
+        "delta_mean_square": 2.4008893888094462e-05,
+        "delta_rms": 0.00489988713013825,
+        "samples": 4
+      },
+      "padded18": {
+        "base_mse": 4.471197826205753e-05,
+        "channel_mse": 4.482188887777738e-05,
+        "mse_change": 1.0991061571985483e-07,
+        "relative_improvement": -0.0024581917417223487,
+        "delta_mean_square": 4.407651488236297e-07,
+        "delta_rms": 0.000663901460175853,
+        "samples": 4
+      },
+      "all32": {
+        "base_mse": 0.014732436276972294,
+        "channel_mse": 0.014947515912353992,
+        "mse_change": 0.0002150796353816986,
+        "relative_improvement": -0.014599054178016768,
+        "delta_mean_square": 1.0751820809673518e-05,
+        "delta_rms": 0.0032789969212662457,
+        "samples": 4
+      },
+      "weighted_mse_reduction": {
+        "executed14": -0.00021501490846276283,
+        "padded18": -6.182472134241834e-08,
+        "executed14_share": 0.9997125457485468
+      }
+    },
+    "base_preserve": {
+      "executed14": {
+        "base_mse": 0.0021094821859151125,
+        "channel_mse": 0.0021420777775347233,
+        "mse_change": 3.2595591619610786e-05,
+        "relative_improvement": -0.01545193974011716,
+        "delta_mean_square": 1.581321885169018e-05,
+        "delta_rms": 0.003976583816756561,
+        "samples": 4
+      },
+      "padded18": {
+        "base_mse": 2.826533636834938e-05,
+        "channel_mse": 2.850327655323781e-05,
+        "mse_change": 2.3794018488842994e-07,
+        "relative_improvement": -0.008418091396034777,
+        "delta_mean_square": 2.3558104089715926e-07,
+        "delta_rms": 0.0004853669136819683,
+        "samples": 4
+      },
+      "all32": {
+        "base_mse": 0.0009387976606376469,
+        "channel_mse": 0.0009531920659355819,
+        "mse_change": 1.4394405297935009e-05,
+        "relative_improvement": -0.01533280908279866,
+        "delta_mean_square": 7.050797648844309e-06,
+        "delta_rms": 0.0026553338111891525,
+        "samples": 4
+      },
+      "weighted_mse_reduction": {
+        "executed14": -1.4260571333579719e-05,
+        "padded18": -1.3384135399974184e-07,
+        "executed14_share": 0.9907018537744697
+      }
+    }
+  },
+  "timesteps": [
+    0.19172275066375732,
+    0.5023691058158875,
+    0.8123289942741394,
+    0.9557009935379028,
+    0.8244245052337646,
+    0.6845898032188416,
+    0.18407751619815826,
+    0.7366823554039001,
+    0.6448764801025391,
+    0.19361290335655212,
+    0.8509483933448792,
+    0.12743167579174042,
+    0.7292851209640503,
+    0.8633610606193542,
+    0.8688015937805176,
+    0.21205903589725494
+  ],
+  "per_sample": [
+    {
+      "sample": 0,
+      "scope": "branch",
+      "executed14_base": 0.013859022408723831,
+      "executed14_channel": 0.012012898921966553,
+      "padded18_base": 5.9452533605508506e-05,
+      "padded18_channel": 5.6787714129313827e-05
+    },
+    {
+      "sample": 1,
+      "scope": "branch",
+      "executed14_base": 0.003137671621516347,
+      "executed14_channel": 0.0017184012103825808,
+      "padded18_base": 3.353453575982712e-05,
+      "padded18_channel": 3.578129690140486e-05
+    },
+    {
+      "sample": 2,
+      "scope": "branch",
+      "executed14_base": 0.011561870574951172,
+      "executed14_channel": 0.005245726089924574,
+      "padded18_base": 3.1755687814438716e-05,
+      "padded18_channel": 4.188287857687101e-05
+    },
+    {
+      "sample": 3,
+      "scope": "branch",
+      "executed14_base": 0.0007540973601862788,
+      "executed14_channel": 0.0005838993820361793,
+      "padded18_base": 3.3258656912948936e-05,
+      "padded18_channel": 3.172993456246331e-05
+    },
+    {
+      "sample": 4,
+      "scope": "branch",
+      "executed14_base": 0.00033017760142683983,
+      "executed14_channel": 0.0003293869667686522,
+      "padded18_base": 2.8562877560034394e-05,
+      "padded18_channel": 2.666196451173164e-05
+    },
+    {
+      "sample": 5,
+      "scope": "branch",
+      "executed14_base": 0.002385272877290845,
+      "executed14_channel": 0.0012779877288267016,
+      "padded18_base": 3.137064413749613e-05,
+      "padded18_channel": 2.898747698054649e-05
+    },
+    {
+      "sample": 6,
+      "scope": "branch",
+      "executed14_base": 0.024779267609119415,
+      "executed14_channel": 0.020761961117386818,
+      "padded18_base": 8.788564446149394e-05,
+      "padded18_channel": 8.169338252628222e-05
+    },
+    {
+      "sample": 7,
+      "scope": "branch",
+      "executed14_base": 0.0002754293673206121,
+      "executed14_channel": 0.0004842624475713819,
+      "padded18_base": 4.692519360105507e-05,
+      "padded18_channel": 4.680990241467953e-05
+    },
+    {
+      "sample": 8,
+      "scope": "cf_preserve",
+      "executed14_base": 0.002739024581387639,
+      "executed14_channel": 0.002686923136934638,
+      "padded18_base": 3.1923060305416584e-05,
+      "padded18_channel": 3.286125502199866e-05
+    },
+    {
+      "sample": 9,
+      "scope": "cf_preserve",
+      "executed14_base": 0.002436865819618106,
+      "executed14_channel": 0.0024365619756281376,
+      "padded18_base": 3.326085789012723e-05,
+      "padded18_channel": 3.352558269398287e-05
+    },
+    {
+      "sample": 10,
+      "scope": "cf_preserve",
+      "executed14_base": 0.12509936094284058,
+      "executed14_channel": 0.12706543505191803,
+      "padded18_base": 3.6446104786591604e-05,
+      "padded18_channel": 3.5773242416325957e-05
+    },
+    {
+      "sample": 11,
+      "scope": "cf_preserve",
+      "executed14_base": 0.004191376268863678,
+      "executed14_channel": 0.00424356572329998,
+      "padded18_base": 7.721789734205231e-05,
+      "padded18_channel": 7.712747174082324e-05
+    },
+    {
+      "sample": 12,
+      "scope": "base_preserve",
+      "executed14_base": 0.00747212627902627,
+      "executed14_channel": 0.007572628557682037,
+      "padded18_base": 2.6979852918884717e-05,
+      "padded18_channel": 2.712284549488686e-05
+    },
+    {
+      "sample": 13,
+      "scope": "base_preserve",
+      "executed14_base": 0.0006015119142830372,
+      "executed14_channel": 0.0006070725503377616,
+      "padded18_base": 2.421942917862907e-05,
+      "padded18_channel": 2.4449496777378954e-05
+    },
+    {
+      "sample": 14,
+      "scope": "base_preserve",
+      "executed14_base": 0.0001162622866104357,
+      "executed14_channel": 0.00012795750808436424,
+      "padded18_base": 2.1520057998714037e-05,
+      "padded18_channel": 2.2031574189895764e-05
+    },
+    {
+      "sample": 15,
+      "scope": "base_preserve",
+      "executed14_base": 0.00024802779080346227,
+      "executed14_channel": 0.0002606529160402715,
+      "padded18_base": 4.03420053771697e-05,
+      "padded18_channel": 4.040919156977907e-05
+    }
+  ],
+  "source_unchanged": true
+}

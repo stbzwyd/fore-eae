@@ -1,0 +1,244 @@
+{
+  "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261103_2220/H20_RAW.json",
+  "source_sha256": "ee3bc844dbe9ad1cd703102197debea0c1df1b7ee60c95082ba2de3f23f7be3e",
+  "observed_utc": "2026-11-03T14:19:51.097152+00:00",
+  "metric_semantics": {
+    "action_dimensions": 32,
+    "executed_dimensions": 14,
+    "padding_dimensions": 18,
+    "horizon": 50,
+    "per_timestep_mask": false,
+    "branch_mask": "one scalar w per observation, repeated across all50 output frames",
+    "cf_horizon_tail": "native CfDemoDataset repeats segment final state when horizon exceeds segment end; all50 positions are counted",
+    "training_reduction": "per-batch subset mean over selected samples ×50frames ×32dims; log step100n is arithmetic mean of previous100 minibatch metrics; step0 is singleton",
+    "fit": "mean((frozen_base_velocity+delta−(noise−target_actions))²) on branch samples",
+    "base_fit": "same branch samples/inputs/noise/time, frozen base without delta",
+    "branch_delta2": "mean(delta²) on branch samples",
+    "pres_delta2": "mean(delta²) on combined CF-late and base-preserve samples; cannot distinguish clean-only",
+    "branch_frac": "fraction of branch samples; window mean of this fraction",
+    "loss_identity": "per minibatch mean(loss)=branch_frac*cc_fit+(1−branch_frac)*lambda*cc_pres_delta2; products of logged means need not match exactly",
+    "not_measured": "real14/padding18 split, clean-only drift, final sampled action drift, behavior success"
+  },
+  "channel": {
+    "windows": {
+      "early_1_500": {
+        "logged_steps": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "covered_updates": "1..500",
+        "logged_100_batch_windows": 5,
+        "mean": {
+          "cc_fit": 0.0028070025611668823,
+          "cc_base_fit": 0.0028600919060409067,
+          "cc_branch_delta2": 5.991145808366127e-05,
+          "cc_pres_delta2": 2.6400368733447975e-05,
+          "cc_branch_frac": 0.5127187490463256,
+          "loss": 0.001449848199263215,
+          "grad_norm": 0.03400722965598106
+        },
+        "fit_gain_percent": 1.8562111504840995,
+        "branch_to_preserve_delta2_ratio": 2.26934171596461,
+        "preserve_to_branch_delta2_percent": 44.065642162442614,
+        "branch_delta_rms": 0.007740249226198164,
+        "preserve_delta_rms": 0.0051381289136657494,
+        "each_100_batch_fit_gain_percent": [
+          0.25298415450168976,
+          1.2399323376607319,
+          1.5358520946920584,
+          2.7829319328196878,
+          3.4130047132957086
+        ],
+        "gain_min_max_percent": [
+          0.25298415450168976,
+          3.4130047132957086
+        ]
+      },
+      "mid_1001_1500": {
+        "logged_steps": [
+          1100,
+          1200,
+          1300,
+          1400,
+          1500
+        ],
+        "covered_updates": "1001..1500",
+        "logged_100_batch_windows": 5,
+        "mean": {
+          "cc_fit": 0.0027955557219684125,
+          "cc_base_fit": 0.0031214250717312097,
+          "cc_branch_delta2": 0.0003030418767593801,
+          "cc_pres_delta2": 2.7105977278552017e-05,
+          "cc_branch_frac": 0.5149374961853027,
+          "loss": 0.0014555752743035555,
+          "grad_norm": 0.032251777872443196
+        },
+        "fit_gain_percent": 10.439762040549738,
+        "branch_to_preserve_delta2_ratio": 11.179891196882474,
+        "preserve_to_branch_delta2_percent": 8.944630876898437,
+        "branch_delta_rms": 0.01740809802245438,
+        "preserve_delta_rms": 0.005206340104003197,
+        "each_100_batch_fit_gain_percent": [
+          8.488547900537501,
+          9.802985069878446,
+          10.772700864312924,
+          11.876911557683778,
+          11.359944111760644
+        ],
+        "gain_min_max_percent": [
+          8.488547900537501,
+          11.876911557683778
+        ]
+      },
+      "late_2401_2900": {
+        "logged_steps": [
+          2500,
+          2600,
+          2700,
+          2800,
+          2900
+        ],
+        "covered_updates": "2401..2900",
+        "logged_100_batch_windows": 5,
+        "mean": {
+          "cc_fit": 0.002291709231212735,
+          "cc_base_fit": 0.0029502831399440765,
+          "cc_branch_delta2": 0.000572690658736974,
+          "cc_pres_delta2": 1.8973759506479836e-05,
+          "cc_branch_frac": 0.5114062309265137,
+          "loss": 0.0011696378467604518,
+          "grad_norm": 0.021770093590021133
+        },
+        "fit_gain_percent": 22.322396783375343,
+        "branch_to_preserve_delta2_ratio": 30.183299126427272,
+        "preserve_to_branch_delta2_percent": 3.3130904471752745,
+        "branch_delta_rms": 0.023930956076533467,
+        "preserve_delta_rms": 0.004355887912524821,
+        "each_100_batch_fit_gain_percent": [
+          21.612841786954096,
+          21.191191311393396,
+          22.141549733431344,
+          23.223854786099274,
+          23.587939583537676
+        ],
+        "gain_min_max_percent": [
+          21.191191311393396,
+          23.587939583537676
+        ]
+      }
+    },
+    "node1000": {
+      "logged_window": "901..1000",
+      "metrics": {
+        "cc_base_fit": 0.0030467966571450233,
+        "cc_branch_delta2": 0.0002284075308125466,
+        "cc_branch_frac": 0.503125011920929,
+        "cc_fit": 0.002814703620970249,
+        "cc_pres_delta2": 2.688388485694304e-05,
+        "grad_norm": 0.03416172042489052,
+        "loss": 0.0014355892781168222,
+        "param_norm": 1809.68310546875
+      },
+      "fit_gain_percent": 7.617608337284154,
+      "criterion_20percent_met": false,
+      "planned_response": "lr×3, Claude decision required; no automatic change",
+      "clean_drift_requirement": "mean same-noise sampled action difference(channel,FM42) <=0.1*mean different-noise sampled action difference(FM42,FM42)",
+      "clean_drift_available_in_logs": false
+    },
+    "last_logged": {
+      "step": 2900,
+      "epoch": 1793713675.5416355,
+      "metrics": {
+        "cc_base_fit": 0.002971959300339222,
+        "cc_branch_delta2": 0.0005971561186015606,
+        "cc_branch_frac": 0.5040624737739563,
+        "cc_fit": 0.0022709353361278772,
+        "cc_pres_delta2": 1.804666499083396e-05,
+        "grad_norm": 0.020255189388990402,
+        "loss": 0.001149068120867014,
+        "param_norm": 1809.7015380859375
+      }
+    },
+    "last_fit_gain_percent": 23.587939583537676,
+    "all_logged_metrics_finite": true,
+    "exit": {
+      "returncode": 0,
+      "utc": "2026-11-03T13:52:20.118756+00:00",
+      "pid": 3959410
+    }
+  },
+  "shared": {
+    "windows": {
+      "early_1_500": {
+        "logged_steps": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "covered_updates": "1..500",
+        "mean": {
+          "fm_loss": 0.0018679395550861954,
+          "loss": 0.0050766016356647015,
+          "grad_norm": 0.19322932958602906,
+          "ck_acc": 0.981165087223053,
+          "ck_nce": 0.027002509310841562,
+          "ck_progress_mae": 0.02541140355169773
+        }
+      },
+      "mid_1001_1500": {
+        "logged_steps": [
+          1100,
+          1200,
+          1300,
+          1400,
+          1500
+        ],
+        "covered_updates": "1001..1500",
+        "mean": {
+          "fm_loss": 0.0014173145638778806,
+          "loss": 0.003631340339779854,
+          "grad_norm": 0.12350915670394898,
+          "ck_acc": 0.9853220462799073,
+          "ck_nce": 0.01738856825977564,
+          "ck_progress_mae": 0.020796190574765207
+        }
+      },
+      "late_2401_2900": {
+        "logged_steps": [
+          2500,
+          2600,
+          2700,
+          2800,
+          2900
+        ],
+        "covered_updates": "2401..2900",
+        "mean": {
+          "fm_loss": 0.000962266162969172,
+          "loss": 0.002377487113699317,
+          "grad_norm": 0.07139955013990402,
+          "ck_acc": 0.9867954850196838,
+          "ck_nce": 0.011967414803802968,
+          "ck_progress_mae": 0.01523415967822075
+        }
+      }
+    },
+    "early_to_late_fm_reduction_percent": 48.48515518882684,
+    "all_logged_metrics_finite": true,
+    "exit": {
+      "returncode": 0,
+      "utc": "2026-11-03T14:03:08.546565+00:00",
+      "pid": 3959423
+    },
+    "comparability": "native FM+check loss over all data vs channel branch-only fit+preserve penalty; LR1e-5/EMA.99 vs channel1e-4/noEMA, so total loss and FM levels do not isolate routing effect"
+  },
+  "logging_coverage": {
+    "both_rows": 30,
+    "last_logged_step": 2900,
+    "unlogged_completed_tail": "steps2901..2999; final checkpoint and EXIT0 establish full3000 completion"
+  }
+}

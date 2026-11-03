@@ -1,0 +1,31 @@
+{
+  "evaluation_id": "cmdchan_dev_20261103_started",
+  "name": "FM42/channel3000/shared3000 same-batch dev E0 and screen2 E1",
+  "status": "EVALUATION_RUNNING_NO_BEHAVIOR_RESULT",
+  "eval_machine": "H20-4",
+  "eval_batch": "h20_cmdchan_dev_20261103",
+  "seed": "train42; E0 noise rep0/rep1",
+  "data_change": "Frozen expert dev panel, same matched protocol for three models; no train change",
+  "train_machine_batch": "H20-4 / cmdchan_20261103; FM42 saved baseline",
+  "eval_set_n": "6 E0 jobs; each80 dev scenes; then3 screen2 E1 jobs each160 scenes",
+  "whole": {
+    "E0_running": 6,
+    "E1_queued": 3,
+    "servers_ready": 6,
+    "sim_workers": 12,
+    "gpus": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "verdict": "Started22:28:48 Beijing; actual simulation progress verified22:33. No complete behavior rate yet. Existing CRAFT GPU1/2 retained. All new results on shared /data.",
+  "observed_utc": "2026-11-03T14:33:08+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cmdchan_h20_20261103/EVAL_STARTED_READBACK.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/cmdchan_h20_20261103/REGISTRY_DEPLOYED.json"
+  ]
+}

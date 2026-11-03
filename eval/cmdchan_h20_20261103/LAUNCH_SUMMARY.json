@@ -1,0 +1,164 @@
+{
+  "batch_id": "h20_cmdchan_dev_20261103",
+  "snapshot_utc": "2026-11-03T14:33:08.757730+00:00",
+  "keeper_pid": 4110600,
+  "controller_pid": 4110601,
+  "keeper_restarts": 0,
+  "jobs": [
+    {
+      "name": "cmddev_20261103_fm42_e0_r0",
+      "gpu": 0,
+      "status": "RUNNING",
+      "runner_pid": 4110609,
+      "server_pids": [
+        4110709
+      ],
+      "worker_pids": [
+        4112668,
+        4112671
+      ],
+      "last_logged_sim_steps": [
+        [
+          "44",
+          "400"
+        ],
+        [
+          "18",
+          "400"
+        ]
+      ],
+      "episodes_completed": 0,
+      "expected": 80
+    },
+    {
+      "name": "cmddev_20261103_channel3000_e0_r0",
+      "gpu": 3,
+      "status": "RUNNING",
+      "runner_pid": 4110610,
+      "server_pids": [
+        4110708
+      ],
+      "worker_pids": [
+        4112758,
+        4112759
+      ],
+      "last_logged_sim_steps": [
+        [
+          "44",
+          "400"
+        ],
+        [
+          "44",
+          "400"
+        ]
+      ],
+      "episodes_completed": 0,
+      "expected": 80
+    },
+    {
+      "name": "cmddev_20261103_shared3000_e0_r0",
+      "gpu": 4,
+      "status": "RUNNING",
+      "runner_pid": 4110612,
+      "server_pids": [
+        4110705
+      ],
+      "worker_pids": [
+        4112752,
+        4112754
+      ],
+      "last_logged_sim_steps": [
+        [
+          "44",
+          "400"
+        ],
+        [
+          "44",
+          "400"
+        ]
+      ],
+      "episodes_completed": 0,
+      "expected": 80
+    },
+    {
+      "name": "cmddev_20261103_fm42_e0_r1",
+      "gpu": 5,
+      "status": "RUNNING",
+      "runner_pid": 4110614,
+      "server_pids": [
+        4110710
+      ],
+      "worker_pids": [
+        4112669,
+        4112672
+      ],
+      "last_logged_sim_steps": [
+        [
+          "44",
+          "400"
+        ],
+        [
+          "25",
+          "400"
+        ]
+      ],
+      "episodes_completed": 0,
+      "expected": 80
+    },
+    {
+      "name": "cmddev_20261103_channel3000_e0_r1",
+      "gpu": 6,
+      "status": "RUNNING",
+      "runner_pid": 4110617,
+      "server_pids": [
+        4110707
+      ],
+      "worker_pids": [
+        4112756,
+        4112757
+      ],
+      "last_logged_sim_steps": [
+        [
+          "44",
+          "400"
+        ],
+        [
+          "44",
+          "400"
+        ]
+      ],
+      "episodes_completed": 0,
+      "expected": 80
+    },
+    {
+      "name": "cmddev_20261103_shared3000_e0_r1",
+      "gpu": 7,
+      "status": "RUNNING",
+      "runner_pid": 4110621,
+      "server_pids": [
+        4110706
+      ],
+      "worker_pids": [
+        4112753,
+        4112755
+      ],
+      "last_logged_sim_steps": [
+        [
+          "44",
+          "400"
+        ],
+        [
+          "44",
+          "400"
+        ]
+      ],
+      "episodes_completed": 0,
+      "expected": 80
+    }
+  ],
+  "registered_jobs": 9,
+  "e0_running": 6,
+  "e1_registered": 3,
+  "artifact": "EVAL_STARTED_READBACK.json",
+  "artifact_sha256": "f94354600e418982bbb821b02bb65f1a0d3eb984f57555d29da32a12dca28ed0"
+}
