@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-03T11:41:24.716251+00:00",
+  "error": "resume_full9000 current() saw empty cmdline during intended transport process exit and raised Recorded PID has an unexpected command",
+  "effect": "Old exact transport PIDs464747/464749 exited; active failure marker was untouched and no training process was signalled",
+  "fix": "Treat empty cmdline for an exiting process as gone; preserve PID/start_ticks/argv check for live processes",
+  "retry": "A second explicit restart after verifying both old PIDs absent; no automatic authentication retry"
+}

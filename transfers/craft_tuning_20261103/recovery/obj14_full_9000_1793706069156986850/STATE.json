@@ -1,0 +1,11 @@
+{
+  "status": "RETRY_EXISTING_CHANNEL",
+  "completed": [
+    "obj14_full_4000"
+  ],
+  "failed": [
+    "obj14_full_9000"
+  ],
+  "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py\", line 167, in watch\n    advanced=transport.remote(dict(action='advance'))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_20261101/handoff.py\", line 110, in remote\n    if p.returncode:raise RuntimeError('Existing channel failed: '+p.stderr.decode(errors='replace')[-1000:])\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Existing channel failed: RuntimeError: EOFError: pipe closed\n\n",
+  "utc": "2026-11-03T10:40:43.957489+00:00"
+}

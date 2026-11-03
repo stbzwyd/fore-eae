@@ -8270,3 +8270,49 @@ H20-4队列PID3922373，16:57:38启动：`training/cmdchan_execution_20261103/`�
 <!-- user-h20-diagnostic-hold-20261103-1841 -->
 
 用户要求“H卡等等，那边在排查”。根停止H20连接恢复、部署和开训操作，并按精确PID/start_ticks以SIGSTOP暂停本地中转supervisor464747/watch464749，避免诊断期间仍向H20发送请求；没有终止或重启训练/评测，没有发远端命令。暂停收据`transfers/craft_tuning_20261103/USER_HOLD_20261103_1841.json`。A100 control训练PID529336继续，8卡正常；既有control→AUX03队列不变。H20及中转须等用户解除等待后恢复，不能只因端口出现就自行恢复。
+
+
+### 2026-11-03 19:35 北京：用户解除H20排查等待，恢复检查与批准队列
+
+<!-- user-h20-resume-20261103-1935 -->
+
+用户表示H20现在可以，要求检查训练。A100已看到22022监听，开始一次性恢复既有控制/权重通道；先核对H20现有STATE/DECISION/PID以免与其它会话重复启动。原18:41暂停记录保留，现已解除H20操作等待；中转实际恢复须待路由可用和cmdchan冒烟启动。
+
+
+### 2026-11-03 19:42 北京：H20双层连接恢复，cmdchan20步已启动，中转续传恢复
+
+<!-- gpt-h20-resumed-smoke-20261103-1942 -->
+
+A100→电脑新control/weight两路均一次非交互连接成功；电脑旧H20 pool锁在MANUAL_RECOVERY_REQUIRED，但既有H20-4/3 master273500/273149均存活。新pool311484只复用既有master，未重新登录或操作已有训练，H20-3/4 hostname通过。记录在`transfers/ssh_pipe_pool_20261028/recovery_20261103_bridge_return/`。
+
+19:39:31 inspect证明H20仍是原identityFAILED，没有活cmdchan进程，上次断线部署未落地。19:39:44按既有数值WARN决定恢复queue3948971/supervisor3948979；channel20 trainer3948989已进入数据加载/编译。未修改5核心文件；原FAIL和旧状态保留，尚未将冒烟或正式训练标成完成。checkpoint/缓存/日志均用共享/data。GPU helper3949800已保留0–7调度锁，shared4通过后释放1–3供评测。
+
+中转先前用户暂停已解除。恢复脚本在终止已核验的旧中转PID后遇到进程退出与cmdline读取竞态，原failed标记未动；根修正空cmdline退出情况，确认旧PID消失后续跑，未改handoff核心或训练。新中转supervisor640673，原full9000失败原件移入recovery归档并记录SHA，已验证256MiB分块继续复用。详见`transfers/craft_tuning_20261103/RECOVERY_EXIT_RACE_20261103.json`及recovery收据。
+
+
+### 2026-11-03 19:50 北京：CRAFT 自动执行
+
+CRAFT obj14 control/4000 完整保存；已写入现有H20中转outbox `training/craft_20261101_objective_fix/runtime/eval_requests/control_4000.json`。等待SHA校验和dev评测。
+
+
+### 2026-11-03 19:50 北京：CRAFT 自动执行
+
+control_gpu1 COMPLETE，exit=0。完整日志和失败原件均保留。
+
+
+### 2026-11-03 19:50 北京：CRAFT 自动执行
+
+启动 aux03_gpu1，GPU [0, 1, 2, 3, 4, 5, 6, 7]，PID 646691，日志 `training/craft_20261102_gpu_recovery/runtime/jobs/aux03_gpu1/train_1793706659868000880.log`。
+
+
+### 2026-11-03 19:51 北京：cmdchan两正式臂已并行训练，首步正常
+
+<!-- gpt-cmdchan-formal-started-20261103-1951 -->
+
+两项20步冒烟均PASS/EXIT0，无NaN/OOM：channel首步pres_delta2=0且fit=base_fit，末步branch_delta2=5.2897e-6；shared4末步FM=.00196763、grad=.0870083。20步稳态约2.50/2.70秒每步。原identity精确相等FAIL及数值WARN决定全部保留，不重写为PASS。
+
+19:48:09队列自动启动两个3000步正式臂，同FM42/5000起点、seed42、batch64。19:50:13固定回读：channel trainer3959410/GPU0，日志13步，首步loss=.00183875/grad=.02617；shared trainer3959423/GPU4–7，日志9步，首步FM=.00223369/loss=.00562669/grad=.04234。checkpoint_dir分别为共享`/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_{channel,shared}_s42`。原5核心源码未改。
+
+queue3948971/supervisor3948979均RUNNING，由H20本地独立接续。GPU helper3949800已释放1–3卡（显存0），仅持0/4–7卡；当前5卡约100%利用率。H20-3只恢复连接，没有启动/修改任何任务。A100-3 control已于19:49:24到4000步且finite，正在收尾，后续AUX03仍按原队列自动接续。CRAFT full9000中转首个新增256MiB块于19:44:33校验成功，约1.5MB/s，继续分块推进。
+
+预计cmdchan约今晚22:00–22:20训完（依据冒烟和正式初期速度），不等于评测完成。1000步节点约20:35–20:40会落REVIEW记录但不自动改超参。固定证据`training/cmdchan_execution_20261103/FORMAL_STARTED_READBACK.json`，GPU释放证据`validation/cmdchan_execution_20261103/GPU_RESERVATION_RELEASE123_20261103T114944Z.json`；入结果总账区分技术PASS、TRAINING_RUNNING和未产生的行为结果。

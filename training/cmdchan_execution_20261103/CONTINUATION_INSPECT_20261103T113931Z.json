@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-03T11:39:31.867935+00:00",
+  "mode": "inspect",
+  "returncode": 0,
+  "stdout": "{\"state\": {\"status\": \"FAILED\", \"utc\": \"2026-11-03T09:05:44.040316+00:00\", \"owner\": {\"pid\": 3922373, \"start_ticks\": 838254719, \"state\": \"R\"}, \"error\": \"Traceback (most recent call last):\\n  File \\\"/data/yandong_claude_xfer/fore_eae/training/cmdchan_execution_20261103/queue.py\\\", line 187, in run\\n    if proof.get('C_identity_real_fm42') is not True or proof.get('C_max_abs_diff')!=0.0: raise RuntimeError('Real FM42 zero-init identity failed')\\nRuntimeError: Real FM42 zero-init identity failed\\n\"}, \"supervisor\": {\"status\": \"STOPPED_FAILED\", \"utc\": \"2026-11-03T09:06:02.458334+00:00\", \"owner\": {\"pid\": 3923260, \"start_ticks\": 838287104, \"state\": \"R\"}, \"queue\": {\"pid\": 3922373, \"start_ticks\": 838254719, \"state\": \"R\"}, \"restarts\": 0}, \"queue_alive\": false, \"supervisor_alive\": false, \"decision\": null, \"active_cmdchan_processes\": [], \"queue_sha256\": \"c6ad89b7482b7ab92de70202b8c21371ff10fdb12d980b430d2847ee8b69ebdb\", \"entry_sha256\": \"9c3a43aee5450b843bda22610ce7769c42f484ce85ac52b6f6e116ca085d1888\"}\n",
+  "stderr": ""
+}

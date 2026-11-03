@@ -29,8 +29,19 @@ def live(owner):
  return bool(actual and actual['start_ticks']==owner['start_ticks'] and actual['state']!='Z')
 def snapshot():
  state=read(run/'STATE.json') or {};supervisor=read(run/'SUPERVISOR.json') or {}
+ active=[]
+ for p in Path('/proc').iterdir():
+  if not p.name.isdigit():continue
+  try:
+   argv=p.joinpath('cmdline').read_bytes().decode().split('\0')[:-1]
+   if '-c' in argv:continue
+   if any('/cmdchan_20261103/' in a or '/cmdchan_execution_20261103/entry.py' in a or '/cmdchan_shared_launch.py' in a for a in argv):
+    who=ident(int(p.name))
+    if who and who['state']!='Z':active.append(dict(who,argv=argv))
+  except (FileNotFoundError,PermissionError,ProcessLookupError):pass
  return dict(state=state,supervisor=supervisor,queue_alive=live(state.get('owner')),
   supervisor_alive=live(supervisor.get('owner')),decision=read(run/'NUMERIC_IDENTITY_DECISION.json'),
+  active_cmdchan_processes=active,
   queue_sha256=hashlib.sha256((dest/'queue.py').read_bytes()).hexdigest(),
   entry_sha256=hashlib.sha256((dest/'entry.py').read_bytes()).hexdigest())
 payload=PAYLOAD
@@ -42,6 +53,8 @@ if before['queue_alive']:
  print(json.dumps(dict(status='ALREADY_RUNNING_NO_CHANGE',snapshot=before),ensure_ascii=False));raise SystemExit(0)
 if before['supervisor_alive']:
  print(json.dumps(dict(status='LIVE_SUPERVISOR_NO_CHANGE',snapshot=before),ensure_ascii=False));raise SystemExit(0)
+if before['active_cmdchan_processes']:
+ print(json.dumps(dict(status='EXISTING_CMDCHAN_PROCESS_NO_CHANGE',snapshot=before),ensure_ascii=False));raise SystemExit(0)
 if state.get('status')=='COMPLETE':
  print(json.dumps(dict(status='ALREADY_COMPLETE',snapshot=before),ensure_ascii=False));raise SystemExit(0)
 if state.get('status')!='FAILED' or 'Real FM42 zero-init identity failed' not in state.get('error',''):

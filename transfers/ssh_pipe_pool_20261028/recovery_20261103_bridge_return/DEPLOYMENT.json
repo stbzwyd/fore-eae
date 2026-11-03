@@ -1,0 +1,85 @@
+{
+  "status": "ACTIVE_DUAL_LANE",
+  "utc": "2026-11-03T11:36:51.280844+00:00",
+  "lanes": {
+    "control": {
+      "broker_pid": 638356,
+      "config": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_bridge_return/config.control.json",
+      "warmup": {
+        "seconds": 2.7893243320286274,
+        "returncode": 0,
+        "stdout": "BRIDGE_RETURN_CONTROL",
+        "stderr": ""
+      },
+      "status": {
+        "host": "deepx-a100-40g-3",
+        "pid": 638356,
+        "endpoints": {
+          "workstation": {
+            "endpoint": "workstation",
+            "ssh_starts": 1,
+            "ssh_pid": 638361,
+            "status": "CONNECTED",
+            "error": null,
+            "hello": {
+              "protocol": "fore_shared_ssh_pipe_v2_credit",
+              "nonce": "058fb47f59784840a7ece7e0d0ae232a",
+              "implementation": "d18f82613579840bcb55b3c7b11d2bb4f37ab6ebd04ce687cb3a3c3e229cb42c",
+              "host": "sh-xi608",
+              "pid": 310377,
+              "uid": 1001
+            },
+            "calls": {
+              "status": 1,
+              "completed": 1
+            },
+            "active": 0,
+            "automatic_reconnect": false
+          }
+        }
+      }
+    },
+    "weight": {
+      "broker_pid": 638381,
+      "config": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_bridge_return/config.weight.json",
+      "warmup": {
+        "seconds": 2.705475855153054,
+        "returncode": 0,
+        "stdout": "BRIDGE_RETURN_WEIGHT",
+        "stderr": ""
+      },
+      "status": {
+        "host": "deepx-a100-40g-3",
+        "pid": 638381,
+        "endpoints": {
+          "workstation": {
+            "endpoint": "workstation",
+            "ssh_starts": 1,
+            "ssh_pid": 638385,
+            "status": "CONNECTED",
+            "error": null,
+            "hello": {
+              "protocol": "fore_shared_ssh_pipe_v1",
+              "nonce": "bfe66163767d4b5393ccdaad962ec037",
+              "implementation": "14d699831765329c226a69706a4f496860bc02c4307007508b28405b444fb666",
+              "host": "sh-xi608",
+              "pid": 310434,
+              "uid": 1001
+            },
+            "calls": {
+              "status": 1,
+              "completed": 1
+            },
+            "active": 0,
+            "automatic_reconnect": false
+          }
+        }
+      }
+    }
+  },
+  "old_processes_signalled": false,
+  "h20_authentication_started": false,
+  "public_entry_switched": true,
+  "switched_utc": "2026-11-03T11:36:57.303268+00:00",
+  "router": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_bridge_return/fore_remote_router.py"
+}

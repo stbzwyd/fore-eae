@@ -1,0 +1,203 @@
+[
+  {
+    "seed": "42",
+    "train_machine_batch": "H20-4 / cmdchan_20261103",
+    "eval_machine": "H20-4",
+    "eval_batch": "cmdchan_execution_20261103",
+    "observed_utc": "2026-11-03T11:50:13.961609+00:00",
+    "data_change": "Verified private CF/base datasets; identical 841 branch segments/4350 branch frames/65434 preserve frames; frozen FM42/5000 initialization",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_execution_20261103/FORMAL_STARTED_READBACK.json"
+    ],
+    "evaluation_id": "cmdchan_channel_smoke20_20261103",
+    "name": "cmdchan channel 20-step smoke",
+    "status": "TECHNICAL_PASS_NOT_BEHAVIOR_RESULT",
+    "eval_set_n": "20 optimizer steps, batch64",
+    "whole": {
+      "acceptance": "PASS",
+      "exit_code": 0,
+      "first": {
+        "step": 0,
+        "epoch": 1793706119.0175211,
+        "metrics": {
+          "cc_base_fit": 0.0031805348116904497,
+          "cc_branch_delta2": 0.0,
+          "cc_branch_frac": 0.578125,
+          "cc_fit": 0.0031805348116904497,
+          "cc_pres_delta2": 0.0,
+          "grad_norm": 0.026172751560807228,
+          "loss": 0.001838746597059071,
+          "param_norm": 1809.66357421875
+        }
+      },
+      "last": {
+        "step": 19,
+        "epoch": 1793706166.4482558,
+        "metrics": {
+          "cc_base_fit": 0.0026956922374665737,
+          "cc_branch_delta2": 5.289710770739475e-06,
+          "cc_branch_frac": 0.5,
+          "cc_fit": 0.002700171433389187,
+          "cc_pres_delta2": 4.519056346907746e-06,
+          "grad_norm": 0.024473069235682487,
+          "loss": 0.0013523453380912542,
+          "param_norm": 1809.66357421875
+        }
+      },
+      "seconds_per_step": 2.4963544544420744
+    },
+    "verdict": "20-step run passed; no NaN/OOM. Channel delta learns. Original exact-identity FAIL remains separately recorded as numerical WARN. No rollout evidence yet."
+  },
+  {
+    "seed": "42",
+    "train_machine_batch": "H20-4 / cmdchan_20261103",
+    "eval_machine": "H20-4",
+    "eval_batch": "cmdchan_execution_20261103",
+    "observed_utc": "2026-11-03T11:50:13.961609+00:00",
+    "data_change": "Verified private CF/base datasets; identical 841 branch segments/4350 branch frames/65434 preserve frames; frozen FM42/5000 initialization",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_execution_20261103/FORMAL_STARTED_READBACK.json"
+    ],
+    "evaluation_id": "cmdchan_shared_smoke20_20261103",
+    "name": "cmdchan shared 20-step smoke",
+    "status": "TECHNICAL_PASS_NOT_BEHAVIOR_RESULT",
+    "eval_set_n": "20 optimizer steps, batch64",
+    "whole": {
+      "acceptance": "PASS",
+      "exit_code": 0,
+      "first": {
+        "step": 0,
+        "epoch": 1793706369.1858459,
+        "metrics": {
+          "ck_acc": 0.953125,
+          "ck_done_acc": 1.0,
+          "ck_nce": 0.03301408514380455,
+          "ck_other_acc": 0.9523810148239136,
+          "ck_progress_mae": 0.021520938724279404,
+          "ck_step_frac": 0.875,
+          "fm_loss": 0.002099716104567051,
+          "grad_norm": 0.04136595129966736,
+          "loss": 0.005487594287842512,
+          "param_norm": 1805.697509765625
+        }
+      },
+      "last": {
+        "step": 19,
+        "epoch": 1793706420.4410346,
+        "metrics": {
+          "ck_acc": 1.0,
+          "ck_done_acc": 1.0,
+          "ck_nce": 0.0010044811060652137,
+          "ck_other_acc": 1.0,
+          "ck_progress_mae": 0.03113972768187523,
+          "ck_step_frac": 0.90625,
+          "fm_loss": 0.0019676333758980036,
+          "grad_norm": 0.08700829744338989,
+          "loss": 0.00321251736022532,
+          "param_norm": 1805.697509765625
+        }
+      },
+      "seconds_per_step": 2.697641510712473
+    },
+    "verdict": "20-step run passed; no NaN/OOM. Channel delta learns. Original exact-identity FAIL remains separately recorded as numerical WARN. No rollout evidence yet."
+  },
+  {
+    "seed": "42",
+    "train_machine_batch": "H20-4 / cmdchan_20261103",
+    "eval_machine": "H20-4",
+    "eval_batch": "cmdchan_execution_20261103",
+    "observed_utc": "2026-11-03T11:50:13.961609+00:00",
+    "data_change": "Verified private CF/base datasets; identical 841 branch segments/4350 branch frames/65434 preserve frames; frozen FM42/5000 initialization",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_execution_20261103/FORMAL_STARTED_READBACK.json"
+    ],
+    "evaluation_id": "cmdchan_20261103_channel_s42_started",
+    "name": "cmdchan channel formal3000 start",
+    "status": "TRAINING_RUNNING",
+    "eval_set_n": "3000 planned optimizer steps; first logged step0 confirmed",
+    "whole": {
+      "trainer_pid": 3959410,
+      "cards": [
+        0
+      ],
+      "configuration": {
+        "created_utc": "2026-11-03T11:48:16.372154+00:00",
+        "checkpoint_dir": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_channel_s42",
+        "num_train_steps": 3000,
+        "batch_size": 64,
+        "seed": 42,
+        "fsdp_devices": 1,
+        "ema_decay": null,
+        "params_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params"
+      },
+      "first_metric": {
+        "step": 0,
+        "epoch": 1793706577.157514,
+        "metrics": {
+          "cc_base_fit": 0.0031805348116904497,
+          "cc_branch_delta2": 0.0,
+          "cc_branch_frac": 0.578125,
+          "cc_fit": 0.0031805348116904497,
+          "cc_pres_delta2": 0.0,
+          "grad_norm": 0.026172751560807228,
+          "loss": 0.001838746597059071,
+          "param_norm": 1809.66357421875
+        }
+      },
+      "trainer_alive": true
+    },
+    "verdict": "Formal run started and first update finite; no behavior conclusion. Shared checkpoint path verified. H20-local queue/supervisor continues independently of SSH."
+  },
+  {
+    "seed": "42",
+    "train_machine_batch": "H20-4 / cmdchan_20261103",
+    "eval_machine": "H20-4",
+    "eval_batch": "cmdchan_execution_20261103",
+    "observed_utc": "2026-11-03T11:50:13.961609+00:00",
+    "data_change": "Verified private CF/base datasets; identical 841 branch segments/4350 branch frames/65434 preserve frames; frozen FM42/5000 initialization",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_execution_20261103/FORMAL_STARTED_READBACK.json"
+    ],
+    "evaluation_id": "cmdchan_20261103_shared_s42_started",
+    "name": "cmdchan shared formal3000 start",
+    "status": "TRAINING_RUNNING",
+    "eval_set_n": "3000 planned optimizer steps; first logged step0 confirmed",
+    "whole": {
+      "trainer_pid": 3959423,
+      "cards": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "configuration": {
+        "created_utc": "2026-11-03T11:48:16.492599+00:00",
+        "checkpoint_dir": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/cmdchan_20261103_shared_s42",
+        "num_train_steps": 3000,
+        "batch_size": 64,
+        "seed": 42,
+        "fsdp_devices": 4,
+        "ema_decay": 0.99,
+        "params_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params"
+      },
+      "first_metric": {
+        "step": 0,
+        "epoch": 1793706588.4616616,
+        "metrics": {
+          "ck_acc": 0.953125,
+          "ck_done_acc": 0.9999999403953552,
+          "ck_nce": 0.03300689160823822,
+          "ck_other_acc": 0.9523810148239136,
+          "ck_progress_mae": 0.023123059421777725,
+          "ck_step_frac": 0.859375,
+          "fm_loss": 0.002233692444860935,
+          "grad_norm": 0.04234404116868973,
+          "loss": 0.00562668964266777,
+          "param_norm": 1805.697509765625
+        }
+      },
+      "trainer_alive": true
+    },
+    "verdict": "Formal run started and first update finite; no behavior conclusion. Shared checkpoint path verified. H20-local queue/supervisor continues independently of SSH."
+  }
+]

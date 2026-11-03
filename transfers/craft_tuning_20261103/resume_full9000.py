@@ -31,6 +31,10 @@ def current(record, mode):
         return None
     if stat[0] == 'Z' or int(stat[19]) != record['start_ticks']:
         return None
+    # A process may exit between reading stat and cmdline. An exiting
+    # user process has no command to signal, even before /proc disappears.
+    if not argv:
+        return None
     if str(HANDOFF) not in argv or argv[-1] != mode:
         raise RuntimeError('Recorded PID has an unexpected command; no signal sent')
     return record['pid']
