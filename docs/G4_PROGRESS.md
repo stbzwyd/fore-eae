@@ -8254,3 +8254,12 @@ H20-4队列PID3922373，16:57:38启动：`training/cmdchan_execution_20261103/`�
 新v2控制与旧v1权重两条通道于17:26:17.343几乎同时被远端关闭，transport日志为`Connection to 127.0.0.1 closed by remote host`。A100本机22022/22023/22024监听均不存在。此次明确是A100→电脑反向入口丢失，不是H20并发数耗尽，也没有证据归咎新v2实现。两pool均锁定MANUAL_RECOVERY_REQUIRED，未自动重认证。
 
 因此NUMERIC_IDENTITY_DECISION/queue继续部署请求返回255 EOF，不能宣称已恢复冒烟，更不能宣称正式训练已开始。根已异步向用户提供恢复22022反向连接命令。恢复后先读远端DECISION/STATE判断之前请求是否送达，再部署/收养，避免重复启动。H20数据复制已完成，诊断原件已回读；A100训练独立继续。证据`validation/cmdchan_execution_20261103/UPSTREAM_DISCONNECT_1726.json`。
+
+
+### 2026-11-03 17:52 北京：用户电脑进程已读，复用control3补反向入口
+
+<!-- gpt-control3-forward-recovery-20261103 -->
+
+用户提供电脑ps输出：两个ssh -D为本地SOCKS，另一个-S control3为电脑到A100的v2命令agent；这些命令未显示-R，A100当前TCP/Unix入口及fore-remote配置也未见新增可用反向路由。根已请用户在电脑复用既有control3执行-O forward补127.0.0.1:22022→电脑22，不要求重新登录或OTP；尚未宣称恢复。
+
+同时备好CRAFT full9000中转恢复入口 `transfers/craft_tuning_20261103/resume_full9000.py`。原watch在启动时缓存failed集合，因此只恢复SSH不足以重试09:29的四次EOF失败。入口先单次只读ping，再按PID/start_ticks仅重启中转supervisor/watch，原失败原字节移入recovery归档并记录SHA，复用已验证256MiB分块；训练和评测不动。当前仅本地准备，连接恢复且cmdchan冒烟启动后执行。
