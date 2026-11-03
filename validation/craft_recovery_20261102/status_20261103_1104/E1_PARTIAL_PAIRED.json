@@ -1,0 +1,1132 @@
+{
+  "status": "PARTIAL_MATCHED_SCENES",
+  "observed_utc": "2026-11-03T03:06:15.981975+00:00",
+  "computed_utc": "2026-11-03T03:07:21.292398+00:00",
+  "machine": "h20-4",
+  "batch_id": "h20_craft_dev_20261101",
+  "panel": "screen2",
+  "baseline": "craftdev_20261101_fm42_e1_r0",
+  "method": "craftdev_20261101_obj14_full_4000_e1_r0",
+  "paired": {
+    "n": 119,
+    "baseline_successes": 72,
+    "craft_successes": 28,
+    "baseline_rate": 0.6050420168067226,
+    "craft_rate": 0.23529411764705882,
+    "delta_pp": -36.97478991596638,
+    "craft_wins": 10,
+    "craft_losses": 54,
+    "both_success": 18,
+    "both_failure": 37
+  },
+  "tasks": {
+    "beat_block_hammer": {
+      "n": 20,
+      "baseline_successes": 15,
+      "craft_successes": 3,
+      "baseline_rate": 0.75,
+      "craft_rate": 0.15,
+      "delta_pp": -60.0,
+      "craft_wins": 1,
+      "craft_losses": 13,
+      "both_success": 2,
+      "both_failure": 4
+    },
+    "blocks_ranking_size": {
+      "n": 20,
+      "baseline_successes": 4,
+      "craft_successes": 0,
+      "baseline_rate": 0.2,
+      "craft_rate": 0.0,
+      "delta_pp": -20.0,
+      "craft_wins": 0,
+      "craft_losses": 4,
+      "both_success": 0,
+      "both_failure": 16
+    },
+    "click_alarmclock": {
+      "n": 20,
+      "baseline_successes": 15,
+      "craft_successes": 10,
+      "baseline_rate": 0.75,
+      "craft_rate": 0.5,
+      "delta_pp": -25.0,
+      "craft_wins": 2,
+      "craft_losses": 7,
+      "both_success": 8,
+      "both_failure": 3
+    },
+    "click_bell": {
+      "n": 20,
+      "baseline_successes": 8,
+      "craft_successes": 10,
+      "baseline_rate": 0.4,
+      "craft_rate": 0.5,
+      "delta_pp": 10.0,
+      "craft_wins": 7,
+      "craft_losses": 5,
+      "both_success": 3,
+      "both_failure": 5
+    },
+    "handover_block": {
+      "n": 20,
+      "baseline_successes": 13,
+      "craft_successes": 1,
+      "baseline_rate": 0.65,
+      "craft_rate": 0.05,
+      "delta_pp": -60.0,
+      "craft_wins": 0,
+      "craft_losses": 12,
+      "both_success": 1,
+      "both_failure": 7
+    },
+    "move_can_pot": {
+      "n": 18,
+      "baseline_successes": 16,
+      "craft_successes": 3,
+      "baseline_rate": 0.8888888888888888,
+      "craft_rate": 0.16666666666666666,
+      "delta_pp": -72.22222222222223,
+      "craft_wins": 0,
+      "craft_losses": 13,
+      "both_success": 3,
+      "both_failure": 2
+    },
+    "move_pillbottle_pad": {
+      "n": 1,
+      "baseline_successes": 1,
+      "craft_successes": 1,
+      "baseline_rate": 1.0,
+      "craft_rate": 1.0,
+      "delta_pp": 0.0,
+      "craft_wins": 0,
+      "craft_losses": 0,
+      "both_success": 1,
+      "both_failure": 0
+    },
+    "move_stapler_pad": {
+      "n": 0,
+      "baseline_successes": 0,
+      "craft_successes": 0,
+      "baseline_rate": null,
+      "craft_rate": null,
+      "delta_pp": null,
+      "craft_wins": 0,
+      "craft_losses": 0,
+      "both_success": 0,
+      "both_failure": 0
+    }
+  },
+  "matching_mismatches": [],
+  "method_complete": 119,
+  "expected": 160,
+  "remaining": 41,
+  "baseline_full_success": 98,
+  "craft_final_success_min": 28,
+  "craft_final_success_max": 69,
+  "rows": [
+    {
+      "task": "beat_block_hammer",
+      "episode": 20,
+      "scene_seed": 30000000,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 21,
+      "scene_seed": 30000001,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 22,
+      "scene_seed": 30000002,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 23,
+      "scene_seed": 30000003,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 24,
+      "scene_seed": 30000004,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 25,
+      "scene_seed": 30000005,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 26,
+      "scene_seed": 30000006,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 27,
+      "scene_seed": 30000007,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 28,
+      "scene_seed": 30000008,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 29,
+      "scene_seed": 30000009,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 30,
+      "scene_seed": 30000010,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 31,
+      "scene_seed": 30000011,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 32,
+      "scene_seed": 30000012,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 33,
+      "scene_seed": 30000013,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 34,
+      "scene_seed": 30000014,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 35,
+      "scene_seed": 30000015,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 36,
+      "scene_seed": 30000016,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 37,
+      "scene_seed": 30000017,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 38,
+      "scene_seed": 30000018,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 39,
+      "scene_seed": 30000019,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 20,
+      "scene_seed": 30100000,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 21,
+      "scene_seed": 30100001,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 22,
+      "scene_seed": 30100002,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 23,
+      "scene_seed": 30100003,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 24,
+      "scene_seed": 30100004,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 25,
+      "scene_seed": 30100005,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 26,
+      "scene_seed": 30100006,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 27,
+      "scene_seed": 30100007,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 28,
+      "scene_seed": 30100008,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 29,
+      "scene_seed": 30100009,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 30,
+      "scene_seed": 30100010,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 31,
+      "scene_seed": 30100011,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 32,
+      "scene_seed": 30100012,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 33,
+      "scene_seed": 30100013,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 34,
+      "scene_seed": 30100014,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 35,
+      "scene_seed": 30100015,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 36,
+      "scene_seed": 30100016,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 37,
+      "scene_seed": 30100017,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 38,
+      "scene_seed": 30100018,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 39,
+      "scene_seed": 30100019,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 20,
+      "scene_seed": 30200000,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 21,
+      "scene_seed": 30200001,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 22,
+      "scene_seed": 30200002,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 23,
+      "scene_seed": 30200003,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 24,
+      "scene_seed": 30200004,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 25,
+      "scene_seed": 30200006,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 26,
+      "scene_seed": 30200007,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 27,
+      "scene_seed": 30200008,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 28,
+      "scene_seed": 30200009,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 29,
+      "scene_seed": 30200010,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 30,
+      "scene_seed": 30200011,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 31,
+      "scene_seed": 30200012,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 32,
+      "scene_seed": 30200014,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 33,
+      "scene_seed": 30200015,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 34,
+      "scene_seed": 30200016,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 35,
+      "scene_seed": 30200017,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 36,
+      "scene_seed": 30200018,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 37,
+      "scene_seed": 30200019,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 38,
+      "scene_seed": 30200020,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 39,
+      "scene_seed": 30200022,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 20,
+      "scene_seed": 30300000,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 21,
+      "scene_seed": 30300001,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 22,
+      "scene_seed": 30300002,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 23,
+      "scene_seed": 30300003,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 24,
+      "scene_seed": 30300004,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 25,
+      "scene_seed": 30300005,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 26,
+      "scene_seed": 30300006,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 27,
+      "scene_seed": 30300007,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 28,
+      "scene_seed": 30300008,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 29,
+      "scene_seed": 30300009,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 30,
+      "scene_seed": 30300010,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 31,
+      "scene_seed": 30300011,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 32,
+      "scene_seed": 30300012,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 33,
+      "scene_seed": 30300013,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 34,
+      "scene_seed": 30300014,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 35,
+      "scene_seed": 30300015,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 36,
+      "scene_seed": 30300016,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 37,
+      "scene_seed": 30300017,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "click_bell",
+      "episode": 38,
+      "scene_seed": 30300018,
+      "baseline_success": false,
+      "craft_success": true
+    },
+    {
+      "task": "click_bell",
+      "episode": 39,
+      "scene_seed": 30300019,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 20,
+      "scene_seed": 30400000,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 21,
+      "scene_seed": 30400001,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 22,
+      "scene_seed": 30400002,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "handover_block",
+      "episode": 23,
+      "scene_seed": 30400003,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 24,
+      "scene_seed": 30400004,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 25,
+      "scene_seed": 30400005,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 26,
+      "scene_seed": 30400006,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 27,
+      "scene_seed": 30400007,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 28,
+      "scene_seed": 30400008,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 29,
+      "scene_seed": 30400009,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 30,
+      "scene_seed": 30400010,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 31,
+      "scene_seed": 30400011,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 32,
+      "scene_seed": 30400012,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 33,
+      "scene_seed": 30400013,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 34,
+      "scene_seed": 30400014,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 35,
+      "scene_seed": 30400015,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 36,
+      "scene_seed": 30400016,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 37,
+      "scene_seed": 30400017,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 38,
+      "scene_seed": 30400018,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "handover_block",
+      "episode": 39,
+      "scene_seed": 30400019,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 20,
+      "scene_seed": 30500000,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 21,
+      "scene_seed": 30500001,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 22,
+      "scene_seed": 30500002,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 23,
+      "scene_seed": 30500003,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 24,
+      "scene_seed": 30500004,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 25,
+      "scene_seed": 30500005,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 26,
+      "scene_seed": 30500006,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 27,
+      "scene_seed": 30500007,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 28,
+      "scene_seed": 30500008,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 29,
+      "scene_seed": 30500009,
+      "baseline_success": false,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 30,
+      "scene_seed": 30500010,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 31,
+      "scene_seed": 30500011,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 32,
+      "scene_seed": 30500012,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 33,
+      "scene_seed": 30500013,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 34,
+      "scene_seed": 30500014,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 35,
+      "scene_seed": 30500015,
+      "baseline_success": true,
+      "craft_success": false
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 37,
+      "scene_seed": 30500017,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 39,
+      "scene_seed": 30500019,
+      "baseline_success": true,
+      "craft_success": true
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 21,
+      "scene_seed": 30600001,
+      "baseline_success": true,
+      "craft_success": true
+    }
+  ],
+  "remaining_scene_keys": [
+    [
+      "move_can_pot",
+      36
+    ],
+    [
+      "move_can_pot",
+      38
+    ],
+    [
+      "move_pillbottle_pad",
+      20
+    ],
+    [
+      "move_pillbottle_pad",
+      22
+    ],
+    [
+      "move_pillbottle_pad",
+      23
+    ],
+    [
+      "move_pillbottle_pad",
+      24
+    ],
+    [
+      "move_pillbottle_pad",
+      25
+    ],
+    [
+      "move_pillbottle_pad",
+      26
+    ],
+    [
+      "move_pillbottle_pad",
+      27
+    ],
+    [
+      "move_pillbottle_pad",
+      28
+    ],
+    [
+      "move_pillbottle_pad",
+      29
+    ],
+    [
+      "move_pillbottle_pad",
+      30
+    ],
+    [
+      "move_pillbottle_pad",
+      31
+    ],
+    [
+      "move_pillbottle_pad",
+      32
+    ],
+    [
+      "move_pillbottle_pad",
+      33
+    ],
+    [
+      "move_pillbottle_pad",
+      34
+    ],
+    [
+      "move_pillbottle_pad",
+      35
+    ],
+    [
+      "move_pillbottle_pad",
+      36
+    ],
+    [
+      "move_pillbottle_pad",
+      37
+    ],
+    [
+      "move_pillbottle_pad",
+      38
+    ],
+    [
+      "move_pillbottle_pad",
+      39
+    ],
+    [
+      "move_stapler_pad",
+      20
+    ],
+    [
+      "move_stapler_pad",
+      21
+    ],
+    [
+      "move_stapler_pad",
+      22
+    ],
+    [
+      "move_stapler_pad",
+      23
+    ],
+    [
+      "move_stapler_pad",
+      24
+    ],
+    [
+      "move_stapler_pad",
+      25
+    ],
+    [
+      "move_stapler_pad",
+      26
+    ],
+    [
+      "move_stapler_pad",
+      27
+    ],
+    [
+      "move_stapler_pad",
+      28
+    ],
+    [
+      "move_stapler_pad",
+      29
+    ],
+    [
+      "move_stapler_pad",
+      30
+    ],
+    [
+      "move_stapler_pad",
+      31
+    ],
+    [
+      "move_stapler_pad",
+      32
+    ],
+    [
+      "move_stapler_pad",
+      33
+    ],
+    [
+      "move_stapler_pad",
+      34
+    ],
+    [
+      "move_stapler_pad",
+      35
+    ],
+    [
+      "move_stapler_pad",
+      36
+    ],
+    [
+      "move_stapler_pad",
+      37
+    ],
+    [
+      "move_stapler_pad",
+      38
+    ],
+    [
+      "move_stapler_pad",
+      39
+    ]
+  ],
+  "raw_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/RAW_RESULTS_RECEIPT.json",
+  "best_possible_final_delta_pp": -18.125,
+  "technical_failure_count": 0,
+  "abort_count": 0
+}

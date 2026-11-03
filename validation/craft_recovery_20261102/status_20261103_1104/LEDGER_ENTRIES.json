@@ -1,0 +1,108 @@
+[
+  {
+    "evaluation_id": "craftdev_obj14_full4000_e0_rep0_formal",
+    "name": "CRAFT4000 matched dev E0",
+    "status": "COMPLETE_MIXED_EXECUTION_REGRESSION",
+    "observed_utc": "2026-11-03T03:08:46.950654+00:00",
+    "seed": "train42/eval_rep0",
+    "data_change": "CRAFT obj14 full4000 vs same-batch FM; frozen E0 v1.1 definitions",
+    "train_machine_batch": "A100-3 / craft_obj14_full_s42",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "eval_set_n": "80 odd dev scenes",
+    "panels": {
+      "arm": "FM 39/49 -> CRAFT 49/49",
+      "object": "FM 50/51 -> CRAFT 21/51",
+      "push": "FM 29/90 -> CRAFT 42/90",
+      "remaining": "FM 13/59 -> CRAFT 11/59",
+      "step": "FM 321/329 -> CRAFT 215/329"
+    },
+    "whole": "E0 only; E1 separately recorded",
+    "verdict": "Arm/push improve; object/step regress. remaining -2/+1 across repeats. Existing4000 intermediate rule continues9000; no automatic stop.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/behavior/rep0.e0_v11.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/behavior/CRAFT4000_DEV_E0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/behavior/RELEASE_CLOSE_SELECTIVITY.json"
+    ]
+  },
+  {
+    "evaluation_id": "craftdev_obj14_full4000_e0_rep1_formal",
+    "name": "CRAFT4000 matched dev E0",
+    "status": "COMPLETE_MIXED_EXECUTION_REGRESSION",
+    "observed_utc": "2026-11-03T03:08:46.950654+00:00",
+    "seed": "train42/eval_rep1",
+    "data_change": "CRAFT obj14 full4000 vs same-batch FM; frozen E0 v1.1 definitions",
+    "train_machine_batch": "A100-3 / craft_obj14_full_s42",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "eval_set_n": "80 odd dev scenes",
+    "panels": {
+      "arm": "FM 39/49 -> CRAFT 48/49",
+      "object": "FM 49/51 -> CRAFT 23/51",
+      "push": "FM 31/90 -> CRAFT 43/90",
+      "remaining": "FM 12/59 -> CRAFT 13/59",
+      "step": "FM 322/329 -> CRAFT 230/329"
+    },
+    "whole": "E0 only; E1 separately recorded",
+    "verdict": "Arm/push improve; object/step regress. remaining -2/+1 across repeats. Existing4000 intermediate rule continues9000; no automatic stop.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/behavior/rep1.e0_v11.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/behavior/CRAFT4000_DEV_E0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/behavior/RELEASE_CLOSE_SELECTIVITY.json"
+    ]
+  },
+  {
+    "evaluation_id": "craftdev_obj14_full4000_e1_partial_20261103_1106",
+    "name": "CRAFT4000 standard task matched partial result",
+    "status": "PARTIAL_CONSTRAINT_UNREACHABLE",
+    "observed_utc": "2026-11-03T03:06:15.981975+00:00",
+    "seed": "train42/eval_rep0",
+    "data_change": "Same-machine same-scene screen2 FM vs CRAFT4000",
+    "train_machine_batch": "A100-3 / craft_obj14_full_s42",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "eval_set_n": "119/160 completed matched scenes; evaluation continues",
+    "whole": {
+      "n": 119,
+      "baseline_successes": 72,
+      "craft_successes": 28,
+      "baseline_rate": 0.6050420168067226,
+      "craft_rate": 0.23529411764705882,
+      "delta_pp": -36.97478991596638,
+      "craft_wins": 10,
+      "craft_losses": 54,
+      "both_success": 18,
+      "both_failure": 37
+    },
+    "verdict": "Maximum final CRAFT69/160 vs full FM98/160: at least-18.125pp. Positive bell8->10/20 retained. No technical failure; cannot extrapolate final exact success count.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/E1_PARTIAL_PAIRED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/RAW_RESULTS_RECEIPT.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/H20_STATUS.json"
+    ]
+  },
+  {
+    "evaluation_id": "craft4000_joint_readout_20261103_1104",
+    "name": "CRAFT4000 behavior with late training trend",
+    "status": "READOUT_CONTINUE_EXISTING9000",
+    "observed_utc": "2026-11-03T03:15:32.782161+00:00",
+    "seed": "42; two eval noise repeats",
+    "data_change": "Read-only results and fixed-counterfactual gripper selectivity analysis",
+    "train_machine_batch": "A100-3 full_gpu1",
+    "eval_machine": "H20-4; training logs A100-3",
+    "eval_batch": "status_20261103_1104",
+    "eval_set_n": "2x80 dev scenes; release-close10 scenes repeated; latest training window6700-7300",
+    "whole": {
+      "fm_recent": 0.007657142857142857,
+      "skill_acc_recent": 0.8528571428571429,
+      "release_close_both_commands_correct": "CRAFT9/20 vs FM0/20",
+      "release_failure_bias": "CRAFT11/20 remains closed under original release"
+    },
+    "verdict": "Selective gains coexist with major execution loss; late FM partly recovers but9000 behavior unknown. Continue existing intermediate decision rule.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/REPORT.md",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/TRAINING_METRICS_FINAL.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/craft_recovery_20261102/status_20261103_1104/behavior/RELEASE_CLOSE_SELECTIVITY.json"
+    ]
+  }
+]

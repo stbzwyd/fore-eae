@@ -1,0 +1,171 @@
+{
+  "observed_utc": "2026-11-03T03:04:44.077669+00:00",
+  "source": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/full_gpu1/train_1793589701639963105.log",
+    "sha256": "3d03a52f7b0aa98feaef81d73faab16daacc3f4233533e5b5b5fce1bd4aad7b7",
+    "bytes": 546495,
+    "nul_bytes": 101446
+  },
+  "method": "Scan complete NUL-stripped log; each Step row is an existing 100-update aggregate; compare equal ranges within this same run. Not held-out or rollout evidence.",
+  "windows": [
+    {
+      "range": [
+        800,
+        1000
+      ],
+      "steps": [
+        800,
+        900,
+        1000
+      ],
+      "n": 3,
+      "metrics": {
+        "fm_loss": {
+          "mean": 0.0036333333333333335,
+          "min": 0.0035,
+          "max": 0.0038
+        },
+        "craft_skill": {
+          "mean": 0.9071,
+          "min": 0.8748,
+          "max": 0.9636
+        },
+        "craft_skill_acc": {
+          "mean": 0.45066666666666666,
+          "min": 0.4155,
+          "max": 0.4794
+        },
+        "craft_change": {
+          "mean": 0.0067,
+          "min": 0.0065,
+          "max": 0.007
+        },
+        "craft_pres": {
+          "mean": 0.006033333333333333,
+          "min": 0.0051,
+          "max": 0.0072
+        },
+        "grad_norm": {
+          "mean": 0.22290000000000001,
+          "min": 0.2106,
+          "max": 0.2414
+        },
+        "loss": {
+          "mean": 0.04356666666666667,
+          "min": 0.0417,
+          "max": 0.0461
+        }
+      }
+    },
+    {
+      "range": [
+        3400,
+        3600
+      ],
+      "steps": [
+        3400,
+        3500,
+        3600
+      ],
+      "n": 3,
+      "metrics": {
+        "fm_loss": {
+          "mean": 0.012966666666666666,
+          "min": 0.0119,
+          "max": 0.0136
+        },
+        "craft_skill": {
+          "mean": 0.5308666666666666,
+          "min": 0.5253,
+          "max": 0.5346
+        },
+        "craft_skill_acc": {
+          "mean": 0.7107666666666667,
+          "min": 0.701,
+          "max": 0.7188
+        },
+        "craft_change": {
+          "mean": 0.0199,
+          "min": 0.0188,
+          "max": 0.0219
+        },
+        "craft_pres": {
+          "mean": 0.023466666666666667,
+          "min": 0.0227,
+          "max": 0.0245
+        },
+        "grad_norm": {
+          "mean": 1.5240666666666667,
+          "min": 1.3695,
+          "max": 1.648
+        },
+        "loss": {
+          "mean": 0.07226666666666667,
+          "min": 0.0693,
+          "max": 0.0748
+        }
+      }
+    },
+    {
+      "range": [
+        6700,
+        7300
+      ],
+      "steps": [],
+      "n": 0,
+      "metrics": null
+    }
+  ],
+  "latest_complete_log_step": 3600,
+  "latest_durable_step": {
+    "step": 7413,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.020112840458750725,
+      "craft_neg_arm": 0.875,
+      "craft_neg_motion": 0.9375,
+      "craft_neg_object": 0.75,
+      "craft_pres": 0.01590561494231224,
+      "craft_ref_arm_verb": 0.1875,
+      "craft_ref_exact": 0.4375,
+      "craft_skill": 0.3649025857448578,
+      "craft_skill_acc": 0.8125,
+      "craft_valid": 0.40625,
+      "fm_loss": 0.007820933125913143,
+      "grad_norm": 1.622618317604065,
+      "loss": 0.05478646606206894,
+      "param_norm": 1808.7213134765625
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-03T03:04:36.120336+00:00"
+  },
+  "throughput": {
+    "previous_step": 2786,
+    "latest_step": 7413,
+    "seconds_per_update": 11.35663092630214,
+    "eta_9000_beijing": "2026-11-03T16:04:59.093616+08:00",
+    "caveat": "Elapsed average includes checkpoint work; excludes future save/interruptions"
+  },
+  "recent_rows": [],
+  "nonfinite_files": [],
+  "log_error_counts": {
+    "NONFINITE": 0,
+    "RESOURCE_EXHAUSTED": 0,
+    "out of memory": 0,
+    "Traceback": 0
+  }
+}

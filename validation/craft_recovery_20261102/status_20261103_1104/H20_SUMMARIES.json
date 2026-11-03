@@ -1,0 +1,693 @@
+{
+  "summaries": {
+    "craftdev_20261101_fm42_e0_r0": {
+      "status.json": {
+        "phase": "complete",
+        "failed": {},
+        "name": "craftdev_20261101_fm42_e0_r0",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 1306,
+        "conditions": {
+          "task": {
+            "rollouts": 370,
+            "successes": 355
+          },
+          "step": {
+            "rollouts": 370,
+            "successes": 362
+          },
+          "arm": {
+            "rollouts": 344,
+            "successes": 253
+          },
+          "object": {
+            "rollouts": 219,
+            "successes": 139
+          },
+          "motion": {
+            "rollouts": 351,
+            "successes": 197
+          }
+        },
+        "time": 1793513071.9906845
+      },
+      "worker0.json": {
+        "phase": "complete",
+        "completed": 40,
+        "time": 1793513053.2755415
+      },
+      "worker1.json": {
+        "phase": "complete",
+        "completed": 40,
+        "time": 1793513070.113017
+      },
+      "summary.json": {
+        "name": "craftdev_20261101_fm42_e0_r0",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 1306,
+        "conditions": {
+          "task": {
+            "rollouts": 370,
+            "successes": 355
+          },
+          "step": {
+            "rollouts": 370,
+            "successes": 362
+          },
+          "arm": {
+            "rollouts": 344,
+            "successes": 253
+          },
+          "object": {
+            "rollouts": 219,
+            "successes": 139
+          },
+          "motion": {
+            "rollouts": 351,
+            "successes": 197
+          }
+        },
+        "time": 1793513071.9906845
+      }
+    },
+    "craftdev_20261101_fm42_e0_r1": {
+      "status.json": {
+        "phase": "complete",
+        "failed": {},
+        "name": "craftdev_20261101_fm42_e0_r1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 1302,
+        "conditions": {
+          "task": {
+            "rollouts": 370,
+            "successes": 351
+          },
+          "step": {
+            "rollouts": 370,
+            "successes": 363
+          },
+          "arm": {
+            "rollouts": 344,
+            "successes": 258
+          },
+          "object": {
+            "rollouts": 219,
+            "successes": 139
+          },
+          "motion": {
+            "rollouts": 351,
+            "successes": 191
+          }
+        },
+        "time": 1793513137.0820758
+      },
+      "worker0.json": {
+        "phase": "complete",
+        "completed": 40,
+        "time": 1793513061.255507
+      },
+      "worker1.json": {
+        "phase": "complete",
+        "completed": 40,
+        "time": 1793513132.1790195
+      },
+      "summary.json": {
+        "name": "craftdev_20261101_fm42_e0_r1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 1302,
+        "conditions": {
+          "task": {
+            "rollouts": 370,
+            "successes": 351
+          },
+          "step": {
+            "rollouts": 370,
+            "successes": 363
+          },
+          "arm": {
+            "rollouts": 344,
+            "successes": 258
+          },
+          "object": {
+            "rollouts": 219,
+            "successes": 139
+          },
+          "motion": {
+            "rollouts": 351,
+            "successes": 191
+          }
+        },
+        "time": 1793513137.0820758
+      }
+    },
+    "craftdev_20261101_fm42_e1_r0": {
+      "status.json": {
+        "phase": "complete",
+        "failed": {},
+        "name": "craftdev_20261101_fm42_e1_r0",
+        "complete": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 98,
+        "success_rate": 0.6125,
+        "calls": 2338,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 15
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 4
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 15
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 8
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 13
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 17
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 16
+          },
+          "move_stapler_pad": {
+            "done": 20,
+            "successes": 10
+          }
+        },
+        "time": 1793528541.4309552
+      },
+      "worker0.json": {
+        "phase": "complete",
+        "completed": 80,
+        "time": 1793526400.419898
+      },
+      "worker1.json": {
+        "phase": "complete",
+        "completed": 80,
+        "time": 1793528539.0567365
+      },
+      "summary.json": {
+        "name": "craftdev_20261101_fm42_e1_r0",
+        "complete": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 98,
+        "success_rate": 0.6125,
+        "calls": 2338,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 15
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 4
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 15
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 8
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 13
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 17
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 16
+          },
+          "move_stapler_pad": {
+            "done": 20,
+            "successes": 10
+          }
+        },
+        "time": 1793528541.4309552
+      }
+    },
+    "craftdev_20261101_obj14_full_4000_e0_r0": {
+      "status.json": {
+        "phase": "complete",
+        "failed": {},
+        "name": "craftdev_20261101_obj14_full_4000_e0_r0",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 876,
+        "conditions": {
+          "task": {
+            "rollouts": 370,
+            "successes": 242
+          },
+          "step": {
+            "rollouts": 370,
+            "successes": 256
+          },
+          "arm": {
+            "rollouts": 344,
+            "successes": 161
+          },
+          "object": {
+            "rollouts": 219,
+            "successes": 89
+          },
+          "motion": {
+            "rollouts": 351,
+            "successes": 128
+          }
+        },
+        "time": 1793658320.7741303
+      },
+      "worker0.json": {
+        "phase": "complete",
+        "completed": 40,
+        "time": 1793658316.6687746
+      },
+      "worker1.json": {
+        "phase": "complete",
+        "completed": 40,
+        "time": 1793658193.0251079
+      },
+      "summary.json": {
+        "name": "craftdev_20261101_obj14_full_4000_e0_r0",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 876,
+        "conditions": {
+          "task": {
+            "rollouts": 370,
+            "successes": 242
+          },
+          "step": {
+            "rollouts": 370,
+            "successes": 256
+          },
+          "arm": {
+            "rollouts": 344,
+            "successes": 161
+          },
+          "object": {
+            "rollouts": 219,
+            "successes": 89
+          },
+          "motion": {
+            "rollouts": 351,
+            "successes": 128
+          }
+        },
+        "time": 1793658320.7741303
+      }
+    },
+    "craftdev_20261101_obj14_full_4000_e0_r1": {
+      "status.json": {
+        "phase": "complete",
+        "failed": {},
+        "name": "craftdev_20261101_obj14_full_4000_e0_r1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 887,
+        "conditions": {
+          "task": {
+            "rollouts": 370,
+            "successes": 241
+          },
+          "step": {
+            "rollouts": 370,
+            "successes": 270
+          },
+          "arm": {
+            "rollouts": 344,
+            "successes": 158
+          },
+          "object": {
+            "rollouts": 219,
+            "successes": 87
+          },
+          "motion": {
+            "rollouts": 351,
+            "successes": 131
+          }
+        },
+        "time": 1793658165.8640778
+      },
+      "worker0.json": {
+        "phase": "complete",
+        "completed": 40,
+        "time": 1793658144.2369266
+      },
+      "worker1.json": {
+        "phase": "complete",
+        "completed": 40,
+        "time": 1793658162.5811043
+      },
+      "summary.json": {
+        "name": "craftdev_20261101_obj14_full_4000_e0_r1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 887,
+        "conditions": {
+          "task": {
+            "rollouts": 370,
+            "successes": 241
+          },
+          "step": {
+            "rollouts": 370,
+            "successes": 270
+          },
+          "arm": {
+            "rollouts": 344,
+            "successes": 158
+          },
+          "object": {
+            "rollouts": 219,
+            "successes": 87
+          },
+          "motion": {
+            "rollouts": 351,
+            "successes": 131
+          }
+        },
+        "time": 1793658165.8640778
+      }
+    },
+    "craftdev_20261101_obj14_full_4000_e1_r0": {
+      "status.json": {
+        "episodes": 118,
+        "expected": 160,
+        "successes": 27,
+        "retries": {
+          "0": 0,
+          "1": 0
+        },
+        "failed": {},
+        "time": 1793675099.247508
+      },
+      "worker0.json": {
+        "phase": "evaluating",
+        "task": "move_can_pot",
+        "episode": 36,
+        "commands": 100,
+        "calls": 4,
+        "completed": 58,
+        "time": 1793675123.3395739
+      },
+      "worker1.json": {
+        "phase": "evaluating",
+        "task": "move_pillbottle_pad",
+        "episode": 21,
+        "commands": 125,
+        "calls": 5,
+        "completed": 60,
+        "time": 1793675116.4780612
+      },
+      "summary.json": {
+        "name": "craftdev_20261101_obj14_full_4000_e1_r0",
+        "complete": false,
+        "episodes": 118,
+        "expected": 160,
+        "successes": 27,
+        "success_rate": 0.2288135593220339,
+        "calls": 2576,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 3
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 10
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 10
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 1
+          },
+          "move_can_pot": {
+            "done": 18,
+            "successes": 3
+          },
+          "move_pillbottle_pad": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1793675099.247234
+      }
+    }
+  },
+  "examples": {
+    "craftdev_20261101_fm42_e0_r0": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r0/beat_block_hammer/episode007/step0_arm.npz",
+        "bytes": 8406
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r0/beat_block_hammer/episode007/step1_arm.npz",
+        "bytes": 5196
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r0/beat_block_hammer/episode007/step2_step.npz",
+        "bytes": 4379
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r0/beat_block_hammer/episode007/step0_object.npz",
+        "bytes": 6996
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r0/beat_block_hammer/episode007/step1_task.npz",
+        "bytes": 3934
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r0/beat_block_hammer/episode007/expert.pkl",
+        "bytes": 60704
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r0/beat_block_hammer/episode007/result.json",
+        "bytes": 22554
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r0/beat_block_hammer/episode007/step2_task.npz",
+        "bytes": 4451
+      }
+    ],
+    "craftdev_20261101_fm42_e0_r1": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r1/beat_block_hammer/episode007/step0_arm.npz",
+        "bytes": 8461
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r1/beat_block_hammer/episode007/step1_arm.npz",
+        "bytes": 5182
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r1/beat_block_hammer/episode007/step2_step.npz",
+        "bytes": 4337
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r1/beat_block_hammer/episode007/step0_object.npz",
+        "bytes": 6958
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r1/beat_block_hammer/episode007/step1_task.npz",
+        "bytes": 3810
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r1/beat_block_hammer/episode007/expert.pkl",
+        "bytes": 60704
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r1/beat_block_hammer/episode007/result.json",
+        "bytes": 22560
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e0_r1/beat_block_hammer/episode007/step2_task.npz",
+        "bytes": 4412
+      }
+    ],
+    "craftdev_20261101_fm42_e1_r0": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e1_r0/beat_block_hammer/episode039/physical_trajectory.npz",
+        "bytes": 2704005
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e1_r0/beat_block_hammer/episode039/physical_trajectory.json",
+        "bytes": 1312
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e1_r0/beat_block_hammer/episode039/result.json",
+        "bytes": 2522
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e1_r0/beat_block_hammer/episode039/trajectory.npz",
+        "bytes": 42024
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e1_r0/beat_block_hammer/episode022/physical_trajectory.npz",
+        "bytes": 1258472
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e1_r0/beat_block_hammer/episode022/physical_trajectory.json",
+        "bytes": 1310
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e1_r0/beat_block_hammer/episode022/result.json",
+        "bytes": 1194
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_fm42_e1_r0/beat_block_hammer/episode022/trajectory.npz",
+        "bytes": 11728
+      }
+    ],
+    "craftdev_20261101_obj14_full_4000_e0_r0": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r0/beat_block_hammer/episode007/step0_arm.npz",
+        "bytes": 7613
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r0/beat_block_hammer/episode007/step1_arm.npz",
+        "bytes": 5250
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r0/beat_block_hammer/episode007/step2_step.npz",
+        "bytes": 5184
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r0/beat_block_hammer/episode007/step0_object.npz",
+        "bytes": 7720
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r0/beat_block_hammer/episode007/step1_task.npz",
+        "bytes": 4075
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r0/beat_block_hammer/episode007/expert.pkl",
+        "bytes": 60704
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r0/beat_block_hammer/episode007/result.json",
+        "bytes": 22586
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r0/beat_block_hammer/episode007/step2_task.npz",
+        "bytes": 5227
+      }
+    ],
+    "craftdev_20261101_obj14_full_4000_e0_r1": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r1/beat_block_hammer/episode007/step0_arm.npz",
+        "bytes": 8583
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r1/beat_block_hammer/episode007/step1_arm.npz",
+        "bytes": 5259
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r1/beat_block_hammer/episode007/step2_step.npz",
+        "bytes": 5122
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r1/beat_block_hammer/episode007/step0_object.npz",
+        "bytes": 8393
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r1/beat_block_hammer/episode007/step1_task.npz",
+        "bytes": 3845
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r1/beat_block_hammer/episode007/expert.pkl",
+        "bytes": 60704
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r1/beat_block_hammer/episode007/result.json",
+        "bytes": 22569
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e0_r1/beat_block_hammer/episode007/step2_task.npz",
+        "bytes": 5035
+      }
+    ],
+    "craftdev_20261101_obj14_full_4000_e1_r0": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e1_r0/beat_block_hammer/episode039/physical_trajectory.npz",
+        "bytes": 4073610
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e1_r0/beat_block_hammer/episode039/physical_trajectory.json",
+        "bytes": 1324
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e1_r0/beat_block_hammer/episode039/result.json",
+        "bytes": 2531
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e1_r0/beat_block_hammer/episode039/trajectory.npz",
+        "bytes": 42867
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e1_r0/beat_block_hammer/episode022/physical_trajectory.npz",
+        "bytes": 4225619
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e1_r0/beat_block_hammer/episode022/physical_trajectory.json",
+        "bytes": 1324
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e1_r0/beat_block_hammer/episode022/result.json",
+        "bytes": 2516
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_4000_e1_r0/beat_block_hammer/episode022/trajectory.npz",
+        "bytes": 42879
+      }
+    ]
+  },
+  "report_paths": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_serve_20261031.py",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101"
+  ]
+}
