@@ -1,0 +1,170 @@
+{
+  "utc": "2026-11-03T09:24:35.218060+00:00",
+  "returncode": 0,
+  "payload": {
+    "RESULT.json": {
+      "reference_correction": {
+        "old_ck_queries": 0,
+        "correct_ck_queries": 4,
+        "old_counterfactual_prompt": true,
+        "correct_counterfactual_prompt": false,
+        "correct_config": "Pi0Config(action_dim=32, action_horizon=50, max_token_len=200, dtype='bfloat16', paligemma_variant='gemma_2b', action_expert_variant='gemma_300m', pi05=True, discrete_state_input=True, fs_offsets=(), fs_cameras=3, fs_dim=2048, fs_reg_w=0.1, fs_nce_w=0.1, fs_nce_temp=0.1, fs_negatives=('freeze', 'stretch', 'gripper_hold'), fs_neg_min_change=0.001, fs_gripper_dims=(6, 13), fs_real_action_dim=14, fs_action_conditioned=True, fs_head_hidden=0, ck_queries=4, ck_nce_w=0.1, ck_progress_w=0.1, ck_done_w=0.1, ck_negatives=('freeze', 'stretch', 'gripper_hold'), ck_counterfactual_prompt=False, ck_lora_rank=0, ck_step_prompt_prob=0.5, ck_done_within=25, ck_pc_w=0.0, ck_pc_ratio=1.0, ck_pc_action_dims=0, ck_pc_min_remaining=0, ck_pc_kinds=('arm', 'object', 'motion', 'sibling'), ck_cf_kinds=(), ck_sibling_negative=False, ck_sibling_min_diff=0.01)",
+        "model_source_modified": false,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params"
+      },
+      "single_step": {
+        "hidden": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0
+        },
+        "base_velocity": {
+          "equal": false,
+          "max_abs_diff": 7.152557373046875e-07,
+          "mean_abs_diff": 1.1720083392674496e-07,
+          "executed14": {
+            "equal": false,
+            "max_abs_diff": 7.152557373046875e-07,
+            "mean_abs_diff": 1.1861257576128992e-07
+          },
+          "padded18": {
+            "equal": false,
+            "max_abs_diff": 7.152557373046875e-07,
+            "mean_abs_diff": 1.1610281092089281e-07
+          },
+          "first_difference": {
+            "index": [
+              0,
+              0,
+              0
+            ],
+            "native": 0.4854508340358734,
+            "candidate": 0.4854508638381958
+          }
+        },
+        "native_extra_return_consumer": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "executed14": {
+            "equal": true,
+            "max_abs_diff": 0.0,
+            "mean_abs_diff": 0.0
+          },
+          "padded18": {
+            "equal": true,
+            "max_abs_diff": 0.0,
+            "mean_abs_diff": 0.0
+          },
+          "first_difference": null
+        },
+        "native_vs_channel_combined": {
+          "equal": false,
+          "max_abs_diff": 7.152557373046875e-07,
+          "mean_abs_diff": 1.1720083392674496e-07,
+          "executed14": {
+            "equal": false,
+            "max_abs_diff": 7.152557373046875e-07,
+            "mean_abs_diff": 1.1861257576128992e-07
+          },
+          "padded18": {
+            "equal": false,
+            "max_abs_diff": 7.152557373046875e-07,
+            "mean_abs_diff": 1.1610281092089281e-07
+          },
+          "first_difference": {
+            "index": [
+              0,
+              0,
+              0
+            ],
+            "native": 0.4854508340358734,
+            "candidate": 0.4854508638381958
+          }
+        },
+        "hidden_dtype": "bfloat16",
+        "v_base_dtype": "float32",
+        "delta_dtype": "float32",
+        "delta_max_abs": 0.0
+      },
+      "status": "COMPLETE",
+      "seconds": 52.329262495040894,
+      "real_channel": {
+        "action": {
+          "equal": false,
+          "max_abs_diff": 0.0022005438804626465,
+          "mean_abs_diff": 0.0003656911721918732,
+          "executed14": {
+            "equal": false,
+            "max_abs_diff": 0.0022005438804626465,
+            "mean_abs_diff": 0.0004221160779707134
+          },
+          "padded18": {
+            "equal": false,
+            "max_abs_diff": 0.0016748309135437012,
+            "mean_abs_diff": 0.00032180515700019896
+          },
+          "first_difference": {
+            "index": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native": -0.04222022369503975,
+            "candidate": -0.04254800081253052
+          }
+        },
+        "check": {
+          "equal": false,
+          "max_abs_diff": 0.020299911499023438,
+          "mean_abs_diff": 0.010593811981379986
+        }
+      },
+      "zero_stub_diagnostic_only": {
+        "action": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "executed14": {
+            "equal": true,
+            "max_abs_diff": 0.0,
+            "mean_abs_diff": 0.0
+          },
+          "padded18": {
+            "equal": true,
+            "max_abs_diff": 0.0,
+            "mean_abs_diff": 0.0
+          },
+          "first_difference": null
+        },
+        "check": {
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0
+        },
+        "note": "This disables the real channel only to locate consumer effects; it is not a proposed training or inference fix."
+      }
+    },
+    "EXIT.json": {
+      "returncode": 0,
+      "utc": "2026-11-03T09:23:34.319513+00:00",
+      "pid": 3930636
+    },
+    "TRAINER_PID.json": {
+      "pid": 3930636,
+      "start_ticks": 838404554,
+      "state": "R",
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-u",
+        "-B",
+        "/data/yandong_claude_xfer/fore_eae/training/cmdchan_execution_20261103/identity_consumer_probe.py",
+        "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/identity_consumer_probe/attempt_20261103T092236Z/RESULT.json"
+      ]
+    },
+    "train.log": "_abs_diff\": 0.00032180515700019896\n      },\n      \"first_difference\": {\n        \"index\": [\n          0,\n          0,\n          0,\n          0\n        ],\n        \"native\": -0.04222022369503975,\n        \"candidate\": -0.04254800081253052\n      }\n    },\n    \"check\": {\n      \"equal\": false,\n      \"max_abs_diff\": 0.020299911499023438,\n      \"mean_abs_diff\": 0.010593811981379986\n    }\n  },\n  \"zero_stub_diagnostic_only\": {\n    \"action\": {\n      \"equal\": true,\n      \"max_abs_diff\": 0.0,\n      \"mean_abs_diff\": 0.0,\n      \"executed14\": {\n        \"equal\": true,\n        \"max_abs_diff\": 0.0,\n        \"mean_abs_diff\": 0.0\n      },\n      \"padded18\": {\n        \"equal\": true,\n        \"max_abs_diff\": 0.0,\n        \"mean_abs_diff\": 0.0\n      },\n      \"first_difference\": null\n    },\n    \"check\": {\n      \"equal\": true,\n      \"max_abs_diff\": 0.0,\n      \"mean_abs_diff\": 0.0\n    },\n    \"note\": \"This disables the real channel only to locate consumer effects; it is not a proposed training or inference fix.\"\n  }\n}\n",
+    "runner.log": ""
+  },
+  "stderr": ""
+}

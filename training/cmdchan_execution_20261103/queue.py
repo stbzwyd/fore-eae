@@ -164,6 +164,22 @@ def json_objects(text):
             except json.JSONDecodeError: pass
 
 
+def numeric_identity_decision(identity_out):
+    """Accept only this recorded engineering exception; keep the failed test failed."""
+    path=RUN/'NUMERIC_IDENTITY_DECISION.json'
+    decision=read(path)
+    if decision.get('status')!='WARN_PROCEED_SMOKE' or decision.get('source_sha256')!=EXPECTED:
+        raise RuntimeError('No applicable numerical-identity continuation decision')
+    if hashlib.sha256(identity_out.read_bytes()).hexdigest()!=decision['original_identity_sha256']:
+        raise RuntimeError('Numerical decision belongs to another identity attempt')
+    for record in decision['diagnostics']:
+        if hashlib.sha256(Path(record['path']).read_bytes()).hexdigest()!=record['sha256']:
+            raise RuntimeError('Numerical diagnostic receipt changed')
+    return dict(status='WARN_PROCEED',identity_passed=False,decision=str(path),
+                decision_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                note='Exact-equality FAIL retained; only the recorded zero-delta compiler discrepancy is nonblocking.')
+
+
 def run():
     RUN.mkdir(parents=True,exist_ok=True)
     for d in ['tmp','cache/jax','cache/wandb']: (SHARED/d).mkdir(parents=True,exist_ok=True)
@@ -184,8 +200,10 @@ def run():
         identity_out=RUN/'IDENTITY_GPU.json'
         smoke=start('identity',[PY,'-u','-B',str(SOURCE/'training/cmdchan_20261103/smoke_cmdchan.py'),str(identity_out),'c='+str(CF)],cards=[0])
         ensure_exit(smoke); proof=read(identity_out)
-        if proof.get('C_identity_real_fm42') is not True or proof.get('C_max_abs_diff')!=0.0: raise RuntimeError('Real FM42 zero-init identity failed')
-        write(smoke/'ACCEPTANCE.json',dict(status='PASS',proof=proof))
+        if proof.get('C_identity_real_fm42') is not True or proof.get('C_max_abs_diff')!=0.0:
+            write(smoke/'ACCEPTANCE_NUMERIC_WARN.json',dict(numeric_identity_decision(identity_out),proof=proof))
+        else:
+            write(smoke/'ACCEPTANCE.json',dict(status='PASS',proof=proof))
         channel=start('smoke_channel',command('channel',20),cards=[0]);ensure_exit(channel);check_smoke(channel,True)
         shared=start('smoke_shared4',command('shared',20,4),cards=[4,5,6,7]);rc=wait([shared])[0]
         parallel=True

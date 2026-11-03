@@ -1,0 +1,75 @@
+{
+  "status": "PREPARED_ONLY_NO_SSH_ATTEMPT",
+  "utc": "2026-11-03T09:31:13.412404+00:00",
+  "old_lanes": {
+    "control": {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_credit/runtime/workstation.json",
+      "state": {
+        "endpoint": "workstation",
+        "ssh_starts": 1,
+        "ssh_pid": 560552,
+        "status": "MANUAL_RECOVERY_REQUIRED",
+        "error": "EOFError: pipe closed",
+        "hello": {
+          "protocol": "fore_shared_ssh_pipe_v2_credit",
+          "nonce": "e4215420d4cc42c694415f57dba90bf3",
+          "implementation": "d18f82613579840bcb55b3c7b11d2bb4f37ab6ebd04ce687cb3a3c3e229cb42c",
+          "host": "sh-xi608",
+          "pid": 247743,
+          "uid": 1001
+        },
+        "calls": {
+          "status": 11,
+          "completed": 13,
+          "cancelled": 1,
+          "failed": 1,
+          "deploy": 2
+        },
+        "active": 0,
+        "automatic_reconnect": false
+      }
+    },
+    "weight": {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/runtime_a100_v3/workstation.json",
+      "state": {
+        "endpoint": "workstation",
+        "ssh_starts": 1,
+        "ssh_pid": 830584,
+        "status": "MANUAL_RECOVERY_REQUIRED",
+        "error": "EOFError: pipe closed",
+        "hello": {
+          "protocol": "fore_shared_ssh_pipe_v1",
+          "nonce": "d9a24270e2734769a7a188d8b20f1764",
+          "implementation": "14d699831765329c226a69706a4f496860bc02c4307007508b28405b444fb666",
+          "host": "sh-xi608",
+          "pid": 38712,
+          "uid": 1001
+        },
+        "calls": {
+          "status": 6415,
+          "completed": 6993,
+          "failed": 864,
+          "deploy": 38,
+          "weight_destination": 539,
+          "manual": 2
+        },
+        "active": 0,
+        "automatic_reconnect": false
+      }
+    }
+  },
+  "old_entry": {
+    "path": "/home/yandong.wang/.local/bin/fore-remote",
+    "target": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_credit/fore_remote_router.py"
+  },
+  "runtime_sha256": {
+    "control_runtime/agent.py": "d18f82613579840bcb55b3c7b11d2bb4f37ab6ebd04ce687cb3a3c3e229cb42c",
+    "control_runtime/pool.py": "fca754beeac1039fa987fc2542e7b20a7f7dcd1f1e8c03737f5ca060d409aac7",
+    "control_runtime/client.py": "60a1ebbaf42babf93c4a5b74c85abca5fa32bb6a6138712a75c7aead21288c50",
+    "weight_runtime/agent.py": "14d699831765329c226a69706a4f496860bc02c4307007508b28405b444fb666",
+    "weight_runtime/pool.py": "d0b64bd8e3509f4a5655aa16bff0db551fe1cd726533f6146c2b9e12563cbc2e",
+    "weight_runtime/client.py": "6effe9cdb4f4095415ddbee6950d6fadf9bbc8f2736565589701131f7b1f96ca"
+  },
+  "network_attempted": false,
+  "root_trigger_required": true
+}

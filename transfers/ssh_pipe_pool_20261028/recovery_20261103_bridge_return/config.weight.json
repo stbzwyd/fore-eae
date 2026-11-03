@@ -1,0 +1,70 @@
+{
+  "socket": "/tmp/fore-pipe-a100-1007-20261103-return-weight.sock",
+  "state_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_bridge_return/state_weight",
+  "endpoints": {
+    "workstation": {
+      "expected_host": "sh-xi608",
+      "ssh": [
+        "/usr/bin/ssh",
+        "-T",
+        "-p",
+        "22022",
+        "-o",
+        "HostKeyAlias=[127.0.0.1]:22023",
+        "-o",
+        "ControlMaster=no",
+        "-o",
+        "ControlPath=none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectionAttempts=1",
+        "-o",
+        "ConnectTimeout=8",
+        "-o",
+        "PasswordAuthentication=no",
+        "-o",
+        "KbdInteractiveAuthentication=no",
+        "isaac4090"
+      ]
+    }
+  },
+  "routes": [
+    {
+      "endpoint": "workstation",
+      "aliases": [
+        "isaac4090"
+      ]
+    }
+  ],
+  "forwarded_endpoints": {
+    "a100-1": {
+      "gateway": "workstation",
+      "cli": "/home/yandongwang/workspace/fore/relay/g4_chunked_20261026/ssh_pipe_pool_20261028/bin/fore-remote"
+    },
+    "a100-2": {
+      "gateway": "workstation",
+      "cli": "/home/yandongwang/workspace/fore/relay/g4_chunked_20261026/ssh_pipe_pool_20261028/bin/fore-remote"
+    },
+    "a100-3": {
+      "gateway": "workstation",
+      "cli": "/home/yandongwang/workspace/fore/relay/g4_chunked_20261026/ssh_pipe_pool_20261028/bin/fore-remote"
+    },
+    "h20-1": {
+      "gateway": "workstation",
+      "cli": "/home/yandongwang/workspace/fore/relay/g4_chunked_20261026/ssh_pipe_pool_20261028/bin/fore-remote"
+    },
+    "h20-2": {
+      "gateway": "workstation",
+      "cli": "/home/yandongwang/workspace/fore/relay/g4_chunked_20261026/ssh_pipe_pool_20261028/bin/fore-remote"
+    },
+    "h20-3": {
+      "gateway": "workstation",
+      "cli": "/home/yandongwang/workspace/fore/relay/g4_chunked_20261026/ssh_pipe_pool_20261028/bin/fore-remote"
+    },
+    "h20-4": {
+      "gateway": "workstation",
+      "cli": "/home/yandongwang/workspace/fore/relay/g4_chunked_20261026/ssh_pipe_pool_20261028/bin/fore-remote"
+    }
+  }
+}

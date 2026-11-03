@@ -8234,3 +8234,23 @@ H20-4队列PID3922373，16:57:38启动：`training/cmdchan_execution_20261103/`�
 已启用独立控制入口：`~/.local/bin/fore-remote`指向`transfers/ssh_pipe_pool_20261028/recovery_20261103_credit/fore_remote_router.py`。status/deploy/manual走新v2_credit broker560548，weight_source/weight_destination及--ssh走原broker830539，显式FORE_PIPE_CONFIG优先。新外层A100→电脑只进行一次BatchMode非交互连接；H20认证/master不改、不重登录。旧pool和在途权重没有被发信号或重启。H20-4新路查询2.61秒返回，1MiB有限上传SHA通过且并发短请求在上传结束前返回；4MiB/20s探针期限失败保留，因此不强制把大权重切到新路。这里只修复已知共享背压结构，不宣称已复现用户那次超时的唯一根因。
 
 恒等原检查的参考确实不等于FM42：original默认ck_queries=0/ck_counterfactual_prompt=true，实际FM42为4/false；load(remove_extra_params=True)静默丢弃了ck参数，原检查头相等条件必失败。已启动独立同配置诊断，原5核心文件未改、原FAIL保留；0.0022动作差是否同样由配置引起仍待实测，未提前改判通过。
+
+
+### 2026-11-03 17:25 北京：数值差定位完成，依据用户长期规则继续20步冒烟
+
+<!-- gpt-cmdchan-numeric-continue-20261103 -->
+
+原恒等FAIL及所有定位结果保留，不改逐位阈值、不标为PASS。独立诊断已确认：同KV/noise的action-expert hidden逐位相同，delta严格0，v_base/delta均FP32；原投影在额外consumer图中约7.15e-7舍入差，完整10步action最大差0.00220054（执行14维也有）。只在诊断中用zeros_like替代真实delta计算后，完整action/check恢复逐位一致。这支持额外特征消费引发编译数值路径变化，非权重/输入错误；Euler分写与barrier候选无效，不继续扩诊断。证据`training/cmdchan_execution_20261103/CONSUMER_DIAGNOSTIC_READBACK.json`及同配置/Euler原件。
+
+用户此前直接要求“工程门槛不过时，标记后继续往下跑。拒绝审计过重”，并在11-03再次要求长期遵守轻量探索。依据这项既有授权，GPT把本次已定位的精确恒等失败保留为数值WARN后继续原20步冒烟，不把它变成新的科研阻塞，也不再请求重复放行。这是执行用户长期规则的具体决定，不伪称Claude又放行或测试已通过。
+
+原5个核心文件、训练目标、数据、超参不改；不使用zero参数时直接绕回native的测试特判，不增加额外前向。新运行保留原FAILED状态快照并引用诊断，先channel20再shared4（OOM才fallback8）；正式训练仍待20步loss/梯度与branch更新通过。SHA/数据失败、NaN或真实执行错误不由本次数值WARN豁免。
+
+
+### 2026-11-03 17:30 北京：上游反向通道再次断开，继续部署尚未确认落地
+
+<!-- gpt-upstream-22022-lost-20261103-1726 -->
+
+新v2控制与旧v1权重两条通道于17:26:17.343几乎同时被远端关闭，transport日志为`Connection to 127.0.0.1 closed by remote host`。A100本机22022/22023/22024监听均不存在。此次明确是A100→电脑反向入口丢失，不是H20并发数耗尽，也没有证据归咎新v2实现。两pool均锁定MANUAL_RECOVERY_REQUIRED，未自动重认证。
+
+因此NUMERIC_IDENTITY_DECISION/queue继续部署请求返回255 EOF，不能宣称已恢复冒烟，更不能宣称正式训练已开始。根已异步向用户提供恢复22022反向连接命令。恢复后先读远端DECISION/STATE判断之前请求是否送达，再部署/收养，避免重复启动。H20数据复制已完成，诊断原件已回读；A100训练独立继续。证据`validation/cmdchan_execution_20261103/UPSTREAM_DISCONNECT_1726.json`。

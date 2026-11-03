@@ -1,0 +1,28 @@
+[
+  {
+    "evaluation_id": "cmdchan_identity_numeric_diagnostic_20261103",
+    "name": "cmdchan same-config numerical identity diagnosis",
+    "status": "NONFATAL_NUMERICAL_WARN_ORIGINAL_FAIL_RETAINED",
+    "observed_utc": "2026-11-03T09:24:35+00:00",
+    "seed": "FM42 / noise7",
+    "data_change": "No model-source change or training; fixed reference configuration in independent diagnostic",
+    "train_machine_batch": "not trained",
+    "eval_machine": "H20-4 GPU0",
+    "eval_batch": "cmdchan_execution_20261103 diagnostic",
+    "eval_set_n": "one real observation/two candidates; single-step and 10-step comparisons",
+    "whole": {
+      "same_hidden": true,
+      "delta_max_abs": 0.0,
+      "projection_max_abs_diff": 7.152557373046875e-07,
+      "action_max_abs_diff": 0.0022005438804626465,
+      "executed14_max_abs_diff": 0.0022005438804626465,
+      "zero_stub_action_check_bitwise_equal": true
+    },
+    "verdict": "Original exact identity FAIL retained. Known compiler numerical-path difference recorded as WARN under user lightweight-engineering rule; continue20-step smoke, not relax criteria or claim identity PASS. Continuation deployment currently blocked by lost reverse22022.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_execution_20261103/CONSUMER_DIAGNOSTIC_READBACK.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_execution_20261103/EULER_DIAGNOSTIC_READBACK.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/UPSTREAM_DISCONNECT_1726.json"
+    ]
+  }
+]
