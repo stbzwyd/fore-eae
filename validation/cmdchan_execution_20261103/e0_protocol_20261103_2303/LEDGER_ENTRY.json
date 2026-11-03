@@ -1,0 +1,55 @@
+{
+  "evaluation_id": "cmdchan_dev_20261103_partial10",
+  "name": "cmdchan E0 partial10 and explicit proxy interpretation",
+  "status": "PARTIAL_10_OF_80_SCENES",
+  "eval_machine": "H20-4",
+  "eval_batch": "h20_cmdchan_dev_20261103",
+  "seed": "train42; noise rep0/rep1",
+  "data_change": "No recipe, metric or queue change; clarify proxy semantics",
+  "train_machine_batch": "H20-4/cmdchan_20261103; matched FM42",
+  "eval_set_n": "10/80 paired scenes perrepeat; beat_block_hammer only",
+  "whole": {
+    "arm": {
+      "n_repeated_observations": 20,
+      "counts": {
+        "fm42": 20,
+        "channel3000": 19,
+        "shared3000": 20
+      }
+    },
+    "object_endpoint": {
+      "n_repeated_observations": 20,
+      "counts": {
+        "fm42": 20,
+        "channel3000": 20,
+        "shared3000": 20
+      }
+    },
+    "grasp_push": {
+      "n_repeated_observations": 20,
+      "counts": {
+        "fm42": 6,
+        "channel3000": 5,
+        "shared3000": 7
+      }
+    },
+    "step": {
+      "n_repeated_observations": 60,
+      "counts": {
+        "fm42": 60,
+        "channel3000": 60,
+        "shared3000": 58
+      }
+    },
+    "remaining_motion": {
+      "status": "NO_ELIGIBLE_ROWS_YET"
+    }
+  },
+  "verdict": "Counts are frozen E0 proxy judges, not complete skill/whole-task success. No channel benefit established in first task; original-step preserved. All runs continue.",
+  "observed_utc": "2026-11-03T15:02:29.718685+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/e0_protocol_20261103_2303/H20_SNAPSHOT.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/e0_protocol_20261103_2303/PROTOCOL_SOURCE_SHA.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/e0_protocol_20261103_2303/REPORT.md"
+  ]
+}
