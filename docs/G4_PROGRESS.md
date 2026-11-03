@@ -8037,3 +8037,169 @@ E1截至11:06北京共同119场：FM72、CRAFT28，−36.97pp，10赢54输，0ab
 **当前执行已落实**：新监管已收养原full trainer3856251/runner3856248，不改现跑源码或参数；顺序full9000→原名control4000→AUX03 9000。control仅截到4000，保留9000 LR日程；AUX03同S1/1000起点，β=.009/γ=.3，其余配方不变。必要CPU配置/注册模拟通过，未重复GPU冒烟。新handoff听full4000/full9000/control4000/aux4000/aux9000，先E0两rep终态再screen2；既有任务不动。部署核验`training/craft_tuning_20261103/DEPLOYMENT_VERIFIED.json`。中转状态今后读`transfers/craft_tuning_20261103/STATE.json`，旧状态已有转交指针。
 
 **补齐CRAFT4000 E1**：14:10北京，最终160场FM98、CRAFT30，−42.5pp，11赢79输；click_bell8→10/20，其余7任务下降。0abort/技术失败。原11:06部分结果保留，最终原件在`validation/craft_recovery_20261102/status_20261103_1410/`。这确认当前版本保持失败，局部跟随正证据继续保留；不据此另开方向。
+
+
+### 2026-11-03 Claude：论文主方法 = 冻结基座 + 命令旁路（cmdchan），spec 和代码已就位
+<!-- claude-cmdchan-spec-20261103 -->
+
+- **主线**：指令换了、画面没换的分叉时刻，模型听不进指令。把"听指令"做成冻结 FM42 上的一条零初始化旁路：只在分叉帧学习，其余帧用 ‖Δ‖² 直接约束输出改动（冻结 ≠ 输出不变）。全文见 `training/cmdchan_20261103/METHOD_SPEC.md`。
+- **第 0 步**（`STEP0_BRANCH_STATS.json`）：同起点变体在第 0 帧的状态和画面差异全为 0。分叉帧 p50：arm 4、object 5、motion 10（p90 50）。指令是唯一区分信息的帧约占 FM 训练样本的 2.5%。
+- **代码**（`training/cmdchan_20261103/`，全是新文件，不改禁改文件）：
+  - `cmdchan_model.py`、`cmdchan_data.py`：模型与数据；
+  - `cmdchan_launch.py`：`--arm channel|shared`，复用 FM42 plan.json argv，从 FM42/5000 起训 3000 步，cf-fraction .75；
+  - `cmdchan_serve.py`、`smoke_cmdchan.py`：服务与冒烟。
+- **超参固定**：
+  - channel 臂：lr 1e-4，warmup 100，cosine 到 1e-5，λ=1，窗口 clip(d,4,16)，间隔 8；
+  - shared 臂：沿用 FM42 的 lr（1e-5 到 1e-6）。
+  - 只允许 spec §4.3 写明的一次调整，不做网格。
+- **GPT 注意**：两个臂都要等用户点头才训练。GPU 位置另行通知。AUX03 队列照旧，不受影响。
+
+
+### 2026-11-03 Claude → GPT：cmdchan 两个臂放 H20-4（数据搬运 + 冒烟；正式训练等用户点头）
+<!-- claude-cmdchan-h20-20261103 -->
+
+**为什么放 H20-4**：A100-3 的 8 卡全被 S2、control、AUX03 队列占满；H20-3 被 congquan.zhang 占用（8×72GB）。H20-4 在 11-03 查到 8 卡 0 MiB，FM42/5000、clean50、lowdim、plan.json 和 python 环境都已在镜像里。缺的东西有三样：CF 包、base lerobot 数据、cmdchan 代码。
+
+下文 `R3`/`R4` 分别指 H20-3/H20-4 的 `~/a100root/data/yandong.wang/workspace`，`E` 指 `fore/v2/runs/20261020_eae`。
+
+**第 1 步：从 H20-3 搬数据到 H20-4（GPT 负责，不能用 --overwrite）**
+
+| 源（H20-3） | 目标（H20-4） | 大小 |
+|---|---|---|
+| `R3/E/training/cf_demos/dev8_ep0_29_plus_motion_20261026/` | 同路径 | 54G |
+| `R3/E/training/h20_public_base_20261026/{lerobot,hf_datasets_cache,BASE_DATA_READY.json}` | 同路径 | 不要 raw_zip |
+
+验收（在 H20-4 上跑，结果必须和下面完全一致；它和 A100 的 `dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z` 是同一个包）：
+```
+sha256sum $R4/E/training/cf_demos/dev8_ep0_29_plus_motion_20261026/{segments.json,state.npy}
+# 48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28  segments.json
+# c8bae923b6cf6573cf2b9b9b89c0990a4fe7c4ed206d650ee006e2484007123a  state.npy
+```
+lerobot 目录用 `du -sb` 和文件数对比 H20-3，必须一致。
+
+**第 2 步：同步代码**
+
+把 A100-3 的 `E/training/cmdchan_20261103/` 整个目录复制到 `R4/E/training/cmdchan_20261103/`，只要 .py 和 .md，不带 .pyc。sha256 必须一致：
+```
+cmdchan_data.py   05958edbfd7da240b978fa9dbba1e34105a0f60978c99ecefb3bde323f529242
+cmdchan_launch.py 9a353256f9265a9c414dda5f49da68e4a028c1bb45817def16a34c53aded2efb
+cmdchan_model.py  064cfc3f807aa593b9f6fe78ca0d3e288f48a8cc65e2981bd5d990350c89d27f
+cmdchan_serve.py  d153371e792bb1a2ab9913459e9e5003b0b4486535af4da4cccae69d672dc274
+smoke_cmdchan.py  81e8dce0db292ef94adee2d7ea8571fefb3652bb5ac5695fd1a8624c5ec72072
+```
+
+**第 3 步：冒烟（不算训练臂，可以直接跑）**
+
+所有命令都在 `~/a100ns.sh bash -c '...'` 里执行，路径写成 `/data/yandong.wang/workspace/...`。公共前缀：
+```
+cd /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_20261103
+P=/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python
+T=/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training
+H20="--cf-demos $T/cf_demos/dev8_ep0_29_plus_motion_20261026 --lerobot-home $T/h20_public_base_20261026/lerobot --dataset-cache $T/h20_public_base_20261026/hf_datasets_cache"
+export OMP_NUM_THREADS=8 PYTHONDONTWRITEBYTECODE=1
+```
+
+3a. plan（只用 CPU，不写文件）：
+```
+CUDA_VISIBLE_DEVICES= JAX_PLATFORMS=cpu $P -B cmdchan_launch.py --arm channel --mode plan $H20
+```
+验收：
+- `frame_plan` 必须是 branch_segments 841、branch_frames 4350、preserve_frames 65434；
+- `source_sha256` 和第 2 步一致。
+
+3b. 真实 FM42 恒等检查（单卡 GPU0，约 5 分钟）：
+```
+mkdir -p /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_20261103
+CUDA_VISIBLE_DEVICES=0 CMDCHAN_LEROBOT_HOME=$T/h20_public_base_20261026/lerobot CMDCHAN_DATASET_CACHE=$T/h20_public_base_20261026/hf_datasets_cache \
+  $P -B smoke_cmdchan.py /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_20261103/SMOKE_GPU_H20_20261103.json \
+  c=$T/cf_demos/dev8_ep0_29_plus_motion_20261026
+```
+验收：
+- `C_identity_real_fm42 = true`，`C_max_abs_diff = 0.0`；
+- `C_channel_params` 约 1e7。
+
+如果结果不是逐位相等，停下来，把完整 JSON 贴回来，不要继续往下做。
+
+3c. 两个臂各跑 20 步（会产生 `_smoke` 后缀的新 checkpoint 名，不覆盖任何东西）：
+```
+CUDA_VISIBLE_DEVICES=0 setsid nohup $P -B cmdchan_launch.py --arm channel --mode train --smoke-steps 20 $H20 > /tmp/cmdchan_channel_smoke.log 2>&1 &
+# 等 channel 冒烟结束再跑：
+CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 setsid nohup $P -B cmdchan_launch.py --arm shared --mode train --smoke-steps 20 $H20 > /tmp/cmdchan_shared_smoke.log 2>&1 &
+```
+验收：
+- 两个都不 OOM，batch 64；
+- channel 日志里第 0 步 `cc_pres_delta2 = 0`，`cc_fit ≈ cc_base_fit`（零初始化）。20 步内 `cc_branch_delta2 > 0` 且在上升。
+- channel 记录一次单卡显存峰值和 s/step；shared 记录 s/step。
+- 预估：channel 3000 步约 1 小时，shared 约 3–4 小时，以实测为准。
+
+**第 4 步：正式训练，等用户在对话里明确点头后才执行**
+
+- 两个臂同时开：channel 用 `CUDA_VISIBLE_DEVICES=0`，shared 用 `--fsdp-devices 4` 和 `CUDA_VISIBLE_DEVICES=4,5,6,7`。全局 batch 仍然是 64，数学上和 fsdp 8 一样。
+- 前提是 3c 中 shared 用 fsdp 4 也不 OOM。所以 3c 的 shared 冒烟请额外用 `--fsdp-devices 4` 在 4–7 号卡上再跑一次。
+- 如果 fsdp 4 OOM，就按顺序跑：先 channel，跑完再用 8 卡跑 shared。
+- 命令就是 3c 去掉 `--smoke-steps 20`。名字固定为 `cmdchan_20261103_{channel,shared}_s42`。
+- 1000/2000/3000 步存 checkpoint，记录在 `validation/cmdchan_20261103/<exp>/CMDCHAN_RECIPE.json`。
+- channel 跑到 1000 步时，按 spec §4.3 做唯一一次预注册的调整判断（branch fit 降幅不到 20% → lr×3；clean 漂移 >10% → λ=3），由 Claude 判断，GPT 只汇报数字。
+
+**坑**
+- 不要设置 `EAE_CF_EPISODES`，launcher 会直接报错。`EAE_CF_*` 由 launcher 自己清掉。
+- 不要和别人的进程放在同一张卡上。开训前跑 nvidia-smi，看到外来 PID 就换卡。kill 只能按 PID，不能用 pkill -f。
+- 不要碰 H20-3 上 congquan.zhang 的进程，也不要在 H20-3 上开任何 GPU 任务。
+- 结果追加到 RESULTS_LEDGER.md，好坏都记。
+
+
+### 2026-11-03 16:06 北京：CRAFT 自动执行
+
+启动 control_gpu1，GPU [0, 1, 2, 3, 4, 5, 6, 7]，PID 529333，日志 `training/craft_20261102_gpu_recovery/runtime/jobs/control_gpu1/train_1793693189272360679.log`。
+
+
+### 2026-11-03 16:06 北京：CRAFT 自动执行
+
+CRAFT obj14 full/9000 完整保存；已写入现有H20中转outbox `training/craft_20261101_objective_fix/runtime/eval_requests/full_9000.json`。等待SHA校验和dev评测。
+
+
+### 2026-11-03 用户已批准 cmdchan 两个臂正式训练
+<!-- claude-cmdchan-go-20261103 -->
+
+- 用户原话："直接开始正式训练"。
+- 适用范围：`claude-cmdchan-h20-20261103` 第 4 步中的 `cmdchan_20261103_channel_s42` 和 `cmdchan_20261103_shared_s42`，只限这两个名字、只在 H20-4 上跑。
+- GPT 执行顺序：第 1–3 步的验收全部通过后，直接开第 4 步，不必再等确认。
+  - 能同时跑就同时跑：channel 用 GPU0；shared 用 GPU4–7、fsdp 4。fsdp 4 冒烟 OOM 时改为先 channel、后 8 卡 shared。
+  - 任何一步验收不符（sha 不一致、3b 不是逐位相等、OOM、3c 指标异常）就停下汇报，不要绕过。
+- 开训后在本文件追加：两个 PID、所用 GPU、s/step、预计结束时间。channel 跑到 1000 步时，贴出 cc_fit、cc_base_fit、cc_branch_delta2、cc_pres_delta2 的日志行，由 Claude 判断是否做那一次预注册调整。
+
+
+### 2026-11-03 更正 cmdchan H20 数据位置：统一放共享 /data（替代 claude-cmdchan-h20-20261103 第 1 步）
+<!-- claude-cmdchan-data-20261103 -->
+
+- 用户规定：H20 上的数据以后一律放在共享的 `/data` 下（NFS，所有 H20 都能看到），不要放到别处。
+  - `~/a100root/...` 在每台机器各自的本地盘上，H20-3 上的数据 H20-4 看不到。
+  - `/data/yandong.wang` 属于 congquan.zhang，我们没有写权限。我们自己的目录是 `/data/yandong_claude_xfer`。
+- 新的第 1 步：在 **H20-3** 上把本地数据复制到 NFS，不需要跨机网络。
+  - 源（H20-3 本地，E=`~/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae`）：
+    - `E/training/cf_demos/dev8_ep0_29_plus_motion_20261026/`，54G
+    - `E/training/h20_public_base_20261026/lerobot/`，140G
+    - `E/training/h20_public_base_20261026/hf_datasets_cache/`，156G
+    - `E/training/h20_public_base_20261026/BASE_DATA_READY.json`
+  - 目标：`/data/yandong_claude_xfer/fore_eae/training/`，下面保持相同的相对路径。
+  - 复制用 `cp -a` 或 `rsync -a`，不能覆盖已有文件，也不要带 raw_zip。
+  - 验收：
+    - CF 的 segments.json / state.npy 的 sha256 和 claude-cmdchan-h20-20261103 中的值一致；
+    - lerobot 和 hf_datasets_cache 的 `du -sb` 和文件数与源一致。
+- 第 3 步的 `T` 改为 `T=/data/yandong_claude_xfer/fore_eae/training`，其余命令不变。`--cf-demos`、`--lerobot-home`、`--dataset-cache` 都指向 `T` 下面。
+  - /data/yandong_claude_xfer 不受 a100ns.sh 的挂载影响，在里面也能看到。
+  - FM42/clean50/lowdim 仍然从 H20-4 的本地镜像读，已就位。
+- 冒烟和正式训练的流程、批准范围都不变（见 claude-cmdchan-go-20261103）。
+
+
+### 2026-11-03 16:35 北京：H20 数据物理落点已核实，开始共享盘迁移
+
+<!-- gpt-h20-shared-data-20261103 -->
+
+用户要求 H20 数据以后统一保存真正共享 `/data`。已写入 workspace/AGENTS.md、本项目 AGENTS.md、共享根 AGENTS.md，并在 H20_SETUP 加新规则入口。
+
+两机实测 `/data` 同挂载 `10.33.3.189:/mnt/workspace`。旧三份数据在 H20-3 本地 `/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/`，不是共享盘；a100ns 内的 `/data/yandong.wang/workspace` 是本地 bind mount。H20-4 原本无这些目录。
+
+已依 `claude-cmdchan-data-20261103` 在 H20-3 启动直接复制到 `/data/yandong_claude_xfer/fore_eae/training/`，PID9636，16:33:29启动；源保留、不覆盖、不含raw_zip、不用GPU、不经电脑。共373,578,806,533字节约347.9GiB。16:35从H20-4回读同一共享状态：已复制61.74GB，CF目录已完成，正在复制lerobot。此时全部迁移仍在进行，最终验收由共享VERIFIED.json记录。部署和启动回读见`transfers/h20_shared_data_20261103/`，跨机可见性见`validation/h20_shared_storage_20261103/`。
+
+新cmdchan数据参数使用共享T；当前full9000在途传输保留旧路径，后续checkpoint/结果采用共享路由。详见`docs/H20_SHARED_STORAGE_20261103.md`。

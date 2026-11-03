@@ -26,3 +26,10 @@
 
 <!-- user-research-teaching-20261103 -->
 遵循workspace/AGENTS.md的长期研究协作规则：直接给出研究判断并解释机制、证据和取舍，主动教用户如何定性结果；不要用泛泛免责或过重审计代替判断。消融必须回答明确问题，优先推进主假设；不形成“消融—否定—换方向—重做”循环。允许有范围的成功、失败和能力边界，固定评价问题并保留所有结果。非致命工程问题留痕继续，真实执行故障直接修复，不增加额外开训门槛或重复请示。
+
+## H20 共享数据落点（2026-11-03 用户规定）
+
+<!-- user-h20-shared-data-20261103 -->
+H20 新数据集、checkpoint、持久缓存、实验结果与中转产物统一写真正的共享 NFS：`/data/yandong_claude_xfer/fore_eae/`，训练数据在 `training/` 下。不要再写各机 `/home/yandong.wang/a100root` 本地镜像。`a100ns.sh` 内的 `/data/yandong.wang/workspace` 实际是本地镜像挂载，不能据路径名称判断共享；H20 真正的 `/data/yandong.wang` 属于其他用户。复制后各机复用同一份，保留旧源和运行中任务。当前三份历史训练数据的迁移依 `G4_PROGRESS` 的 `claude-cmdchan-data-20261103` 执行。
+
+补充授权更新：`G4_PROGRESS` 的 `claude-cmdchan-go-20261103` 已记录用户批准 H20-4 的 `cmdchan_20261103_channel_s42` 和 `cmdchan_20261103_shared_s42`；按该条准备和启动规则执行，不再沿用早先“两个臂未批准”的状态。

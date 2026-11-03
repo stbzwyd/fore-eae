@@ -1,0 +1,279 @@
+{
+  "status": "PLAN",
+  "utc": "2026-11-03T08:35:02.513147+00:00",
+  "host": "dsw-256313-7c5577578f-l44qk",
+  "routes": [
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261102_obj14_aux03_s42",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/craft_20261102_obj14_aux03_s42",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/staging/obj14_control_4000",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/transfers/craft_tuning_20261103/staging/obj14_control_4000",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/staging/obj14_aux03_4000",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/transfers/craft_tuning_20261103/staging/obj14_aux03_4000",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/staging/obj14_aux03_9000",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/transfers/craft_tuning_20261103/staging/obj14_aux03_9000",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_full_9000_e0_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_full_9000_e0_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r0_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r0_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r0_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r0_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_full_9000_e0_r1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_full_9000_e0_r1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r1_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r1_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r1_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e0_r1_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_full_9000_e1_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_full_9000_e1_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e1_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e1_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e1_r0_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e1_r0_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_full_9000_e1_r0_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_full_9000_e1_r0_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_control_4000_e0_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_control_4000_e0_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r0_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r0_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r0_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r0_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_control_4000_e0_r1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_control_4000_e0_r1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r1_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r1_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r1_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e0_r1_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_control_4000_e1_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_control_4000_e1_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e1_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e1_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e1_r0_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e1_r0_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_control_4000_e1_r0_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_control_4000_e1_r0_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_4000_e0_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_4000_e0_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r0_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r0_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r0_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r0_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_4000_e0_r1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_4000_e0_r1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r1_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r1_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r1_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e0_r1_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_4000_e1_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_4000_e1_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e1_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e1_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e1_r0_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e1_r0_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e1_r0_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_4000_e1_r0_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_9000_e0_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_9000_e0_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r0_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r0_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r0_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r0_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_9000_e0_r1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_9000_e0_r1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r1_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r1_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r1_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e0_r1_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_9000_e1_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/craft_h20_20261101/runtime/attempts/craftdev_20261101_obj14_aux03_9000_e1_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e1_r0",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e1_r0",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e1_r0_retry1",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e1_r0_retry1",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e1_r0_retry2",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/eval/results/craftdev_20261101_obj14_aux03_9000_e1_r0_retry2",
+      "status": "CREATE_ROUTE"
+    },
+    {
+      "logical_mirror": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_20261103",
+      "physical_shared": "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_20261103",
+      "status": "CREATE_ROUTE"
+    }
+  ],
+  "existing_full9000_checkpoint_and_staging": "UNCHANGED_IN_FLIGHT",
+  "training_or_eval_processes_changed": false
+}

@@ -1,5 +1,7 @@
 # H20-4 / H20-3 使用说明（2026-10-23）
 
+> **2026-11-03 用户更新：** 新数据集、checkpoint、持久缓存、结果和中转产物统一写真正共享的 `/data/yandong_claude_xfer/fore_eae/`。下文 `~/a100root` 是历史本地环境镜像方案，不再作为新数据落点。`a100ns.sh` 内的 `/data/yandong.wang/workspace` 实际映射本地盘，不代表共享。三份历史训练数据的位置与迁移见 [H20_SHARED_STORAGE_20261103.md](H20_SHARED_STORAGE_20261103.md)。
+
 ## 1. 现状
 
 - **硬件**：H20-4 和 H20-3 各有 8 张 H20-3e（141 GB 显存），2026-10-23 时空闲。175 核，1.7 TB 内存，Ubuntu 22.04，驱动 570，带 NVIDIA Vulkan ICD（SAPIEN 渲染需要）。
