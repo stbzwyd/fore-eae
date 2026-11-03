@@ -1,0 +1,69 @@
+{
+  "control": {
+    "returncode": 0,
+    "status": {
+      "host": "deepx-a100-40g-3",
+      "pid": 560548,
+      "endpoints": {
+        "workstation": {
+          "endpoint": "workstation",
+          "ssh_starts": 1,
+          "ssh_pid": 560552,
+          "status": "CONNECTED",
+          "error": null,
+          "hello": {
+            "protocol": "fore_shared_ssh_pipe_v2_credit",
+            "nonce": "e4215420d4cc42c694415f57dba90bf3",
+            "implementation": "d18f82613579840bcb55b3c7b11d2bb4f37ab6ebd04ce687cb3a3c3e229cb42c",
+            "host": "sh-xi608",
+            "pid": 247743,
+            "uid": 1001
+          },
+          "calls": {
+            "status": 8,
+            "completed": 8,
+            "cancelled": 1,
+            "failed": 1
+          },
+          "active": 0,
+          "automatic_reconnect": false
+        }
+      }
+    }
+  },
+  "weight": {
+    "returncode": 0,
+    "status": {
+      "host": "deepx-a100-40g-3",
+      "pid": 830539,
+      "endpoints": {
+        "workstation": {
+          "endpoint": "workstation",
+          "ssh_starts": 1,
+          "ssh_pid": 830584,
+          "status": "CONNECTED",
+          "error": null,
+          "hello": {
+            "protocol": "fore_shared_ssh_pipe_v1",
+            "nonce": "d9a24270e2734769a7a188d8b20f1764",
+            "implementation": "14d699831765329c226a69706a4f496860bc02c4307007508b28405b444fb666",
+            "host": "sh-xi608",
+            "pid": 38712,
+            "uid": 1001
+          },
+          "calls": {
+            "status": 6415,
+            "completed": 6987,
+            "failed": 864,
+            "deploy": 38,
+            "weight_destination": 533,
+            "manual": 2
+          },
+          "active": 1,
+          "automatic_reconnect": false
+        }
+      }
+    }
+  },
+  "utc": "2026-11-03T09:11:18.616175+00:00"
+}

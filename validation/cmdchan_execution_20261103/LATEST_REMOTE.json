@@ -1,0 +1,187 @@
+{
+  "host": "dsw-256313-7c5577578f-l44qk",
+  "STATE.json": {
+    "status": "RUNNING",
+    "utc": "2026-11-03T08:58:40.135078+00:00",
+    "owner": {
+      "pid": 3922373,
+      "start_ticks": 838254719,
+      "state": "R"
+    },
+    "jobs": [
+      "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/identity/attempt_20261103T085759Z"
+    ],
+    "pending": [
+      "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/identity/attempt_20261103T085759Z"
+    ],
+    "gpu": {
+      "0": {
+        "memory_mib": 0,
+        "utilization": 0
+      },
+      "1": {
+        "memory_mib": 0,
+        "utilization": 0
+      },
+      "2": {
+        "memory_mib": 0,
+        "utilization": 0
+      },
+      "3": {
+        "memory_mib": 0,
+        "utilization": 0
+      },
+      "4": {
+        "memory_mib": 0,
+        "utilization": 0
+      },
+      "5": {
+        "memory_mib": 0,
+        "utilization": 0
+      },
+      "6": {
+        "memory_mib": 0,
+        "utilization": 0
+      },
+      "7": {
+        "memory_mib": 0,
+        "utilization": 0
+      }
+    }
+  },
+  "PREPARED.json": {
+    "utc": "2026-11-03T08:57:38.373199+00:00",
+    "host": "dsw-256313-7c5577578f-l44qk",
+    "source_sha256": {
+      "cmdchan_data.py": "05958edbfd7da240b978fa9dbba1e34105a0f60978c99ecefb3bde323f529242",
+      "cmdchan_launch.py": "9a353256f9265a9c414dda5f49da68e4a028c1bb45817def16a34c53aded2efb",
+      "cmdchan_model.py": "064cfc3f807aa593b9f6fe78ca0d3e288f48a8cc65e2981bd5d990350c89d27f",
+      "cmdchan_serve.py": "d153371e792bb1a2ab9913459e9e5003b0b4486535af4da4cccae69d672dc274",
+      "smoke_cmdchan.py": "81e8dce0db292ef94adee2d7ea8571fefb3652bb5ac5695fd1a8624c5ec72072"
+    },
+    "copy_verified": true
+  },
+  "plan": {
+    "EXIT.json": {
+      "returncode": 0,
+      "utc": "2026-11-03T08:57:44.565637+00:00",
+      "pid": 3922378
+    },
+    "ACCEPTANCE.json": {
+      "status": "PASS",
+      "proof": {
+        "status": "PLAN",
+        "gpu": false,
+        "writes": false,
+        "arm": "channel",
+        "exp": "cmdchan_20261103_channel_s42",
+        "host": "dsw-256313-7c5577578f-l44qk",
+        "cuda": "",
+        "actual_argv": [
+          "--mode",
+          "train",
+          "--stage",
+          "B",
+          "--variant",
+          "check",
+          "--steps",
+          "3000",
+          "--fsdp-devices",
+          "1",
+          "--init-params",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params",
+          "--schedule",
+          "warmup_steps=100",
+          "--schedule",
+          "peak_lr=0.0001",
+          "--schedule",
+          "decay_steps=3000",
+          "--schedule",
+          "decay_lr=1e-05",
+          "--exp-name",
+          "cmdchan_20261103_channel_s42",
+          "--seed",
+          "42",
+          "--override",
+          "ck_counterfactual_prompt=false",
+          "--override",
+          "ck_pc_w=0.0",
+          "--cf-demos",
+          "/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026",
+          "--cf-fraction",
+          "0.75"
+        ],
+        "batch_size": "recipe default",
+        "save_interval": 1000,
+        "keep_period": 1000,
+        "init": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params",
+        "cf_demos": "/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026",
+        "lerobot_home": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/lerobot",
+        "frame_plan": {
+          "branch_segments": 841,
+          "branch_frames": 4350,
+          "preserve_frames": 65434,
+          "branch_frames_by_kind": {
+            "true": 1856,
+            "arm": 628,
+            "object": 1246,
+            "motion": 620
+          },
+          "window_hist": {
+            "4": 584,
+            "5": 119,
+            "6": 33,
+            "7": 21,
+            "8": 18,
+            "9": 10,
+            "10": 2,
+            "11": 4,
+            "12": 2,
+            "13": 2,
+            "14": 4,
+            "15": 2,
+            "16": 40
+          }
+        },
+        "trainable": "cmdchan/* only, base fp32 frozen, no EMA",
+        "source_sha256": {
+          "cmdchan_launch.py": "9a353256f9265a9c414dda5f49da68e4a028c1bb45817def16a34c53aded2efb",
+          "cmdchan_model.py": "064cfc3f807aa593b9f6fe78ca0d3e288f48a8cc65e2981bd5d990350c89d27f",
+          "cmdchan_data.py": "05958edbfd7da240b978fa9dbba1e34105a0f60978c99ecefb3bde323f529242"
+        }
+      }
+    },
+    "TRAINER_PID.json": {
+      "pid": 3922378,
+      "start_ticks": 838254728,
+      "state": "R",
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-u",
+        "-B",
+        "/data/yandong_claude_xfer/fore_eae/transfers/h20_shared_routes_20261103/cmdchan_shared_launch.py",
+        "--arm",
+        "channel",
+        "--mode",
+        "plan"
+      ]
+    },
+    "log_tail": "{\n  \"status\": \"PLAN\",\n  \"gpu\": false,\n  \"writes\": false,\n  \"arm\": \"channel\",\n  \"exp\": \"cmdchan_20261103_channel_s42\",\n  \"host\": \"dsw-256313-7c5577578f-l44qk\",\n  \"cuda\": \"\",\n  \"actual_argv\": [\n    \"--mode\",\n    \"train\",\n    \"--stage\",\n    \"B\",\n    \"--variant\",\n    \"check\",\n    \"--steps\",\n    \"3000\",\n    \"--fsdp-devices\",\n    \"1\",\n    \"--init-params\",\n    \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params\",\n    \"--schedule\",\n    \"warmup_steps=100\",\n    \"--schedule\",\n    \"peak_lr=0.0001\",\n    \"--schedule\",\n    \"decay_steps=3000\",\n    \"--schedule\",\n    \"decay_lr=1e-05\",\n    \"--exp-name\",\n    \"cmdchan_20261103_channel_s42\",\n    \"--seed\",\n    \"42\",\n    \"--override\",\n    \"ck_counterfactual_prompt=false\",\n    \"--override\",\n    \"ck_pc_w=0.0\",\n    \"--cf-demos\",\n    \"/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026\",\n    \"--cf-fraction\",\n    \"0.75\"\n  ],\n  \"batch_size\": \"recipe default\",\n  \"save_interval\": 1000,\n  \"keep_period\": 1000,\n  \"init\": \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params\",\n  \"cf_demos\": \"/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026\",\n  \"lerobot_home\": \"/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/lerobot\",\n  \"frame_plan\": {\n    \"branch_segments\": 841,\n    \"branch_frames\": 4350,\n    \"preserve_frames\": 65434,\n    \"branch_frames_by_kind\": {\n      \"true\": 1856,\n      \"arm\": 628,\n      \"object\": 1246,\n      \"motion\": 620\n    },\n    \"window_hist\": {\n      \"4\": 584,\n      \"5\": 119,\n      \"6\": 33,\n      \"7\": 21,\n      \"8\": 18,\n      \"9\": 10,\n      \"10\": 2,\n      \"11\": 4,\n      \"12\": 2,\n      \"13\": 2,\n      \"14\": 4,\n      \"15\": 2,\n      \"16\": 40\n    }\n  },\n  \"trainable\": \"cmdchan/* only, base fp32 frozen, no EMA\",\n  \"source_sha256\": {\n    \"cmdchan_launch.py\": \"9a353256f9265a9c414dda5f49da68e4a028c1bb45817def16a34c53aded2efb\",\n    \"cmdchan_model.py\": \"064cfc3f807aa593b9f6fe78ca0d3e288f48a8cc65e2981bd5d990350c89d27f\",\n    \"cmdchan_data.py\": \"05958edbfd7da240b978fa9dbba1e34105a0f60978c99ecefb3bde323f529242\"\n  }\n}\n"
+  },
+  "identity": {
+    "TRAINER_PID.json": {
+      "pid": 3922469,
+      "start_ticks": 838256792,
+      "state": "R",
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_20261103/smoke_cmdchan.py",
+        "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/IDENTITY_GPU.json",
+        "c=/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026"
+      ]
+    },
+    "log_tail": ", 1564.99 examples/s]\rGenerating train split: 19198 examples [00:10, 1809.91 examples/s]\rGenerating train split: 19500 examples [00:10, 1976.37 examples/s]\rGenerating train split: 19831 examples [00:11, 2146.76 examples/s]\rGenerating train split: 20133 examples [00:11, 1035.19 examples/s]\rGenerating train split: 20449 examples [00:11, 1284.06 examples/s]\rGenerating train split: 20750 examples [00:11, 1489.65 examples/s]\rGenerating train split: 21059 examples [00:12, 1570.44 examples/s]\rGenerating train split: 21355 examples [00:12, 1777.44 examples/s]\rGenerating train split: 21692 examples [00:12, 1991.75 examples/s]\rGenerating train split: 21996 examples [00:12, 2090.86 examples/s]\rGenerating train split: 22313 examples [00:13, 1037.19 examples/s]\rGenerating train split: 22611 examples [00:13, 1246.45 examples/s]\rGenerating train split: 22919 examples [00:13, 1470.59 examples/s]\rGenerating train split: 23233 examples [00:13, 1734.65 examples/s]\rGenerating train split: 23546 examples [00:13, 1930.82 examples/s]\rGenerating train split: 23864 examples [00:13, 2106.60 examples/s]\rGenerating train split: 24169 examples [00:14, 1043.14 examples/s]\rGenerating train split: 24457 examples [00:14, 1244.72 examples/s]\rGenerating train split: 24770 examples [00:14, 1473.83 examples/s]\rGenerating train split: 25070 examples [00:14, 1690.65 examples/s]\rGenerating train split: 25384 examples [00:14, 1898.70 examples/s]\rGenerating train split: 25692 examples [00:14, 1976.72 examples/s]\rGenerating train split: 26040 examples [00:15, 1121.75 examples/s]\rGenerating train split: 26334 examples [00:15, 1304.32 examples/s]\rGenerating train split: 26626 examples [00:15, 1535.78 examples/s]\rGenerating train split: 26936 examples [00:15, 1735.93 examples/s]\rGenerating train split: 27261 examples [00:16, 1922.23 examples/s]\rGenerating train split: 27568 examples [00:16, 2056.45 examples/s]\rGenerating train split: 27879 examples [00:16, 992.43 examples/s] \rGenerating train split: 28341 examples [00:17, 1327.42 examples/s]\rGenerating train split: 28791 examples [00:17, 1605.75 examples/s]\rGenerating train split: 29242 examples [00:17, 1841.34 examples/s]\rGenerating train split: 29604 examples [00:18, 1135.25 examples/s]\rGenerating train split: 29904 examples [00:18, 1258.21 examples/s]\rGenerating train split: 30222 examples [00:18, 1464.43 examples/s]\rGenerating train split: 30709 examples [00:18, 1749.09 examples/s]\rGenerating train split: 31214 examples [00:18, 1999.64 examples/s]"
+  }
+}

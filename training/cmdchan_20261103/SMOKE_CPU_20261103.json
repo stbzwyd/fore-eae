@@ -1,0 +1,117 @@
+{
+  "A_identity_sample_and_check": true,
+  "A_identity_sample_actions": true,
+  "A_fit_equals_native_fm": 0.0,
+  "A_preserve_loss_at_init": 0.0,
+  "A_grad_leaves": 65,
+  "A_grad_only_cmdchan": true,
+  "A_grad_out_kernel_norm": 1.0191971063613892,
+  "A_channel_params": 8517920,
+  "A_nonzero_channel_moves_actions": 1.0971007347106934,
+  "A_metrics_after_perturb": {
+    "cc_fit": 4.973785400390625,
+    "cc_base_fit": 3.1379809379577637,
+    "cc_branch_delta2": 1.5582079887390137,
+    "cc_pres_delta2": 1.6323965787887573,
+    "cc_branch_frac": 0.5
+  },
+  "a_seconds": 114.0,
+  "B_plan": {
+    "branch_segments": 841,
+    "branch_frames": 4350,
+    "preserve_frames": 65434,
+    "branch_frames_by_kind": {
+      "true": 1856,
+      "arm": 628,
+      "object": 1246,
+      "motion": 620
+    },
+    "window_hist": {
+      "4": 584,
+      "5": 119,
+      "6": 33,
+      "7": 21,
+      "8": 18,
+      "9": 10,
+      "10": 2,
+      "11": 4,
+      "12": 2,
+      "13": 2,
+      "14": 4,
+      "15": 2,
+      "16": 40
+    },
+    "branch_repeat": 30,
+    "cf_items": 195934,
+    "branch_share": 0.6660406055100186
+  },
+  "B_lengths": {
+    "base": 549787,
+    "extra": 195934,
+    "mixture": 2199148
+  },
+  "B_base": {
+    "w": 0.0,
+    "seconds": 1.13,
+    "actions": [
+      50,
+      32
+    ],
+    "images": [
+      "base_0_rgb",
+      "left_wrist_0_rgb",
+      "right_wrist_0_rgb"
+    ]
+  },
+  "B_branch": {
+    "w": 1.0,
+    "seconds": 0.04,
+    "actions": [
+      50,
+      32
+    ],
+    "images": [
+      "base_0_rgb",
+      "left_wrist_0_rgb",
+      "right_wrist_0_rgb"
+    ]
+  },
+  "B_cf_preserve": {
+    "w": 0.0,
+    "seconds": 0.01,
+    "actions": [
+      50,
+      32
+    ],
+    "images": [
+      "base_0_rgb",
+      "left_wrist_0_rgb",
+      "right_wrist_0_rgb"
+    ]
+  },
+  "B_pair": {
+    "captions": [
+      "grasp the hammer with the right arm",
+      "grasp the hammer with the left arm"
+    ],
+    "kinds": [
+      "true",
+      "arm"
+    ],
+    "w": [
+      1.0,
+      1.0
+    ],
+    "same_state": true,
+    "same_image": true,
+    "same_prompt": false,
+    "action_l1": 0.23322939906641657
+  },
+  "B_observation_type": "CmdChanObservation",
+  "B_batch_w": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "b_seconds": 25.6
+}

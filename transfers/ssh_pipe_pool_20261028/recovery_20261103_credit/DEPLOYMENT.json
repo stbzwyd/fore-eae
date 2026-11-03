@@ -1,0 +1,34 @@
+{
+  "status": "CONTROL_V2_WEIGHT_LEGACY_ROUTER_ACTIVE",
+  "utc": "2026-11-03T09:04:11.422639+00:00",
+  "broker_pid": 560548,
+  "new_config": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_credit/config.credit.json",
+  "new_socket": "/tmp/fore-pipe-a100-1007-20261103-credit.sock",
+  "old_config": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/config.json",
+  "old_socket": "/tmp/fore-pipe-a100-1007-20261029-v3.sock",
+  "old_pool_preserved": true,
+  "source_sha256": {
+    "agent.py": "d18f82613579840bcb55b3c7b11d2bb4f37ab6ebd04ce687cb3a3c3e229cb42c",
+    "pool.py": "fca754beeac1039fa987fc2542e7b20a7f7dcd1f1e8c03737f5ca060d409aac7",
+    "client.py": "60a1ebbaf42babf93c4a5b74c85abca5fa32bb6a6138712a75c7aead21288c50"
+  },
+  "first_request": {
+    "returncode": 0,
+    "stdout": "CREDIT_WORKSTATION_OK",
+    "stderr": "",
+    "seconds": 2.914776080287993
+  },
+  "updated_utc": "2026-11-03T09:08:59.419391+00:00",
+  "old_active_config_unchanged": true,
+  "limited_upload_sha": "PASS_1MiB",
+  "forwarded_optional_timeout": "UNSUPPORTED_BY_WORKSTATION_CLI_USE_EXISTING_BASIC_CLI",
+  "performance_note": "4MiB/20s deadline exceeded; 1MiB with 2s intentional consumer pause took11.1s. Concurrent request completed6.43s before upload ended. Does not establish sustained bulk throughput.",
+  "switched_utc": "2026-11-03T09:10:23.228540+00:00",
+  "entry": "/home/yandong.wang/.local/bin/fore-remote",
+  "router": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_credit/fore_remote_router.py",
+  "control_config": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_credit/config.credit.json",
+  "weight_config": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/ssh_pipe_pool_20261028/recovery_20261103_credit/config.previous.json",
+  "legacy_ssh_adapter_uses_old": true,
+  "explicit_environment_override_preserved": true,
+  "old_inflight_not_signalled": true
+}

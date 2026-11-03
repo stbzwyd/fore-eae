@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-03T09:03:20.867470+00:00",
+  "returncode": 0,
+  "payload": {
+    "STATE.json": {
+      "status": "RUNNING",
+      "utc": "2026-11-03T09:03:02.529961+00:00",
+      "owner": {
+        "pid": 3922373,
+        "start_ticks": 838254719,
+        "state": "R"
+      },
+      "jobs": [
+        "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/identity/attempt_20261103T085759Z"
+      ],
+      "pending": [
+        "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/identity/attempt_20261103T085759Z"
+      ],
+      "gpu": {
+        "0": {
+          "memory_mib": 0,
+          "utilization": 0
+        },
+        "1": {
+          "memory_mib": 0,
+          "utilization": 0
+        },
+        "2": {
+          "memory_mib": 0,
+          "utilization": 0
+        },
+        "3": {
+          "memory_mib": 0,
+          "utilization": 0
+        },
+        "4": {
+          "memory_mib": 0,
+          "utilization": 0
+        },
+        "5": {
+          "memory_mib": 0,
+          "utilization": 0
+        },
+        "6": {
+          "memory_mib": 0,
+          "utilization": 0
+        },
+        "7": {
+          "memory_mib": 0,
+          "utilization": 0
+        }
+      }
+    },
+    "SUPERVISOR.json": {
+      "status": "RUNNING",
+      "utc": "2026-11-03T09:03:02.210805+00:00",
+      "owner": {
+        "pid": 3923260,
+        "start_ticks": 838287104,
+        "state": "R"
+      },
+      "queue": {
+        "pid": 3922373,
+        "start_ticks": 838254719,
+        "state": "R"
+      },
+      "restarts": 0
+    },
+    "dataset_info": {
+      "total_episodes": 2500,
+      "total_frames": 549787,
+      "total_tasks": 2408,
+      "fps": 50
+    },
+    "identity": {
+      "log_tail": "3.96 examples/s]\nGenerating train split: 419444 examples [04:53, 1394.18 examples/s]\nGenerating train split: 419665 examples [04:53, 1536.77 examples/s]\nGenerating train split: 419893 examples [04:53, 1692.50 examples/s]\nGenerating train split: 420105 examples [04:54, 1755.53 examples/s]\nGenerating train split: 420330 examples [04:54, 1798.92 examples/s]\nGenerating train split: 420552 examples [04:54, 882.15 examples/s] \nGenerating train split: 420776 examples [04:54, 1047.84 examples/s]\nGenerating train split: 421008 examples [04:54, 1247.52 examples/s]\nGenerating train split: 421226 examples [04:55, 1414.35 examples/s]\nGenerating train split: 421560 examples [04:55, 1656.88 examples/s]\nGenerating train split: 421787 examples [04:55, 1768.19 examples/s]\nGenerating train split: 421995 examples [04:55, 1821.33 examples/s]\nGenerating train split: 422211 examples [04:55, 1892.82 examples/s]",
+      "TRAINER_PID.json": {
+        "pid": 3922469,
+        "start_ticks": 838256792,
+        "state": "R",
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_20261103/smoke_cmdchan.py",
+          "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/IDENTITY_GPU.json",
+          "c=/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026"
+        ]
+      }
+    },
+    "gpu": "0, 0, 0\n1, 0, 0\n2, 0, 0\n3, 0, 0\n4, 0, 0\n5, 0, 0\n6, 0, 0\n7, 0, 0\n"
+  },
+  "stderr": ""
+}

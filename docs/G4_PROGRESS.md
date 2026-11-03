@@ -8203,3 +8203,34 @@ CRAFT obj14 full/9000 完整保存；已写入现有H20中转outbox `training/cr
 已依 `claude-cmdchan-data-20261103` 在 H20-3 启动直接复制到 `/data/yandong_claude_xfer/fore_eae/training/`，PID9636，16:33:29启动；源保留、不覆盖、不含raw_zip、不用GPU、不经电脑。共373,578,806,533字节约347.9GiB。16:35从H20-4回读同一共享状态：已复制61.74GB，CF目录已完成，正在复制lerobot。此时全部迁移仍在进行，最终验收由共享VERIFIED.json记录。部署和启动回读见`transfers/h20_shared_data_20261103/`，跨机可见性见`validation/h20_shared_storage_20261103/`。
 
 新cmdchan数据参数使用共享T；当前full9000在途传输保留旧路径，后续checkpoint/结果采用共享路由。详见`docs/H20_SHARED_STORAGE_20261103.md`。
+
+
+### 2026-11-03 16:59 北京：H20 通道恢复，cmdchan 准备通过并开始真实恒等检查
+
+<!-- gpt-cmdchan-execution-20261103 -->
+
+用户明确要求恢复后按数据完成、代码核对、冒烟、通过后直接正式训练推进。复用既有连接，未重新登录。H20-4探测2.29秒返回；H20-3随后也可读。电脑relay状态H20-3/4均CONNECTED、ssh_starts=1、active分别0/1，上限24，未见会话数耗尽。A100→电脑外层仍v1、有同步输入队列背压点，256MiB权重上传可能延迟共享控制流；本次超时未复现，不能把潜在队头阻塞写成已确认根因。现有checkpoint仍逐块推进，未重启pool或训练。
+
+共享数据已于16:49:25全部完成：2845文件、373578806533字节，CF两文件SHA一致，VERIFIED=true。源保留。回执本机存`validation/cmdchan_execution_20261103/DATA_VERIFIED_H20_3.json`。H20-4的5个cmdchan核心.py均与交接SHA一致，未缺代码。
+
+直接用原cmdchan_launch仍会落本地镜像；必须经`/data/yandong_claude_xfer/fore_eae/transfers/h20_shared_routes_20261103/cmdchan_shared_launch.py`。该入口把eae_config.RUN设置成共享根，正式两个名字落共享`checkpoints/pi05_aloha_full_base/cmdchan_20261103_{channel,shared}_s42`，动态smoke落共享`validation/checkpoints`，新日志/数据缓存也在共享盘。初始权重和既有代码仍原地只读。
+
+H20-4队列PID3922373，16:57:38启动：`training/cmdchan_execution_20261103/`；共享状态`/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/STATE.json`。plan在16:57:44 PASS，841/4350/65434全部匹配；随后启动真实FM42恒等，PID3922469，当前构建数据缓存，尚未声称恒等或20步冒烟通过。顺序为plan→identity→channel20→shared4卡20（仅OOM回退8卡）→两个正式臂；非OOM验收失败留记录并停下报告。正常时无需额外确认。
+
+
+### 2026-11-03 17:06 北京：cmdchan 真实恒等未通过，已停在冒烟前
+
+<!-- gpt-cmdchan-identity-fail-20261103 -->
+
+真实FM42检查输出`C_identity_real_fm42=false`，`C_max_abs_diff=0.0022005438804626465`，旁路参数10031136。原件在共享`validation/cmdchan_execution_20261103/IDENTITY_GPU.json`及本机`training/cmdchan_execution_20261103/STATUS_090542.json`。queue按既定规则FAILED，未启动任何20步训练或正式臂；supervisor不重试明确FAILED；GPU reservation在无存活child后自动释放。已向用户报告，未改阈值或将失败标成通过。
+
+定位中发现原part_c把`eae_config.build_config`返回的original默认model（ck_queries=0）当作FM42对照，而实际FM42/check配置带4个check query；正在用独立诊断比较同一真实配置，动作输出和check输出分别报告。原5个已审核核心文件和原失败原件保留，当前未绕过恒等验收开训。
+
+
+### 2026-11-03 17:11 北京：控制/权重分路已启用，恒等测试参考配置定位
+
+<!-- gpt-h20-control-credit-route-20261103 -->
+
+已启用独立控制入口：`~/.local/bin/fore-remote`指向`transfers/ssh_pipe_pool_20261028/recovery_20261103_credit/fore_remote_router.py`。status/deploy/manual走新v2_credit broker560548，weight_source/weight_destination及--ssh走原broker830539，显式FORE_PIPE_CONFIG优先。新外层A100→电脑只进行一次BatchMode非交互连接；H20认证/master不改、不重登录。旧pool和在途权重没有被发信号或重启。H20-4新路查询2.61秒返回，1MiB有限上传SHA通过且并发短请求在上传结束前返回；4MiB/20s探针期限失败保留，因此不强制把大权重切到新路。这里只修复已知共享背压结构，不宣称已复现用户那次超时的唯一根因。
+
+恒等原检查的参考确实不等于FM42：original默认ck_queries=0/ck_counterfactual_prompt=true，实际FM42为4/false；load(remove_extra_params=True)静默丢弃了ck参数，原检查头相等条件必失败。已启动独立同配置诊断，原5核心文件未改、原FAIL保留；0.0022动作差是否同样由配置引起仍待实测，未提前改判通过。

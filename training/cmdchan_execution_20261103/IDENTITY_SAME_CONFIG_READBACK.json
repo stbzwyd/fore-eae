@@ -1,0 +1,80 @@
+{
+  "utc": "2026-11-03T09:12:01.094018+00:00",
+  "returncode": 0,
+  "payload": {
+    "RESULT.json": {
+      "reference_correction": {
+        "old_ck_queries": 0,
+        "correct_ck_queries": 4,
+        "old_counterfactual_prompt": true,
+        "correct_counterfactual_prompt": false,
+        "correct_config": "Pi0Config(action_dim=32, action_horizon=50, max_token_len=200, dtype='bfloat16', paligemma_variant='gemma_2b', action_expert_variant='gemma_300m', pi05=True, discrete_state_input=True, fs_offsets=(), fs_cameras=3, fs_dim=2048, fs_reg_w=0.1, fs_nce_w=0.1, fs_nce_temp=0.1, fs_negatives=('freeze', 'stretch', 'gripper_hold'), fs_neg_min_change=0.001, fs_gripper_dims=(6, 13), fs_real_action_dim=14, fs_action_conditioned=True, fs_head_hidden=0, ck_queries=4, ck_nce_w=0.1, ck_progress_w=0.1, ck_done_w=0.1, ck_negatives=('freeze', 'stretch', 'gripper_hold'), ck_counterfactual_prompt=False, ck_lora_rank=0, ck_step_prompt_prob=0.5, ck_done_within=25, ck_pc_w=0.0, ck_pc_ratio=1.0, ck_pc_action_dims=0, ck_pc_min_remaining=0, ck_pc_kinds=('arm', 'object', 'motion', 'sibling'), ck_cf_kinds=(), ck_sibling_negative=False, ck_sibling_min_diff=0.01)",
+        "model_source_modified": false,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params"
+      },
+      "status": "COMPLETE",
+      "action": {
+        "equal": false,
+        "max_abs_diff": 0.0022005438804626465,
+        "mean_abs_diff": 0.0003656911721918732
+      },
+      "check": {
+        "equal": false,
+        "max_abs_diff": 0.020299911499023438,
+        "mean_abs_diff": 0.010593811981379986
+      },
+      "channel_params": 10031136,
+      "device": "cuda:0",
+      "identity": false,
+      "seconds": 40.2832977771759,
+      "native_repeat_action": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0
+      },
+      "native_repeat_check": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0
+      },
+      "prefix_kv": {
+        "equal": true,
+        "max_abs_diff": 0.0,
+        "leaves": [
+          {
+            "equal": true,
+            "max_abs_diff": 0.0,
+            "mean_abs_diff": 0.0
+          },
+          {
+            "equal": true,
+            "max_abs_diff": 0.0,
+            "mean_abs_diff": 0.0
+          }
+        ],
+        "mask_equal": true
+      }
+    },
+    "EXIT.json": {
+      "returncode": 0,
+      "utc": "2026-11-03T09:10:36.608248+00:00",
+      "pid": 3926574
+    },
+    "TRAINER_PID.json": {
+      "pid": 3926574,
+      "start_ticks": 838327978,
+      "state": "R",
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-u",
+        "-B",
+        "/data/yandong_claude_xfer/fore_eae/training/cmdchan_execution_20261103/identity_same_config.py",
+        "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/jobs/identity_same_config/attempt_20261103T090950Z/RESULT.json"
+      ]
+    },
+    "train.log": "variant='gemma_300m', pi05=True, discrete_state_input=True, fs_offsets=(), fs_cameras=3, fs_dim=2048, fs_reg_w=0.1, fs_nce_w=0.1, fs_nce_temp=0.1, fs_negatives=('freeze', 'stretch', 'gripper_hold'), fs_neg_min_change=0.001, fs_gripper_dims=(6, 13), fs_real_action_dim=14, fs_action_conditioned=True, fs_head_hidden=0, ck_queries=4, ck_nce_w=0.1, ck_progress_w=0.1, ck_done_w=0.1, ck_negatives=('freeze', 'stretch', 'gripper_hold'), ck_counterfactual_prompt=False, ck_lora_rank=0, ck_step_prompt_prob=0.5, ck_done_within=25, ck_pc_w=0.0, ck_pc_ratio=1.0, ck_pc_action_dims=0, ck_pc_min_remaining=0, ck_pc_kinds=('arm', 'object', 'motion', 'sibling'), ck_cf_kinds=(), ck_sibling_negative=False, ck_sibling_min_diff=0.01)\",\n    \"model_source_modified\": false,\n    \"checkpoint\": \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/params\"\n  },\n  \"status\": \"COMPLETE\",\n  \"action\": {\n    \"equal\": false,\n    \"max_abs_diff\": 0.0022005438804626465,\n    \"mean_abs_diff\": 0.0003656911721918732\n  },\n  \"check\": {\n    \"equal\": false,\n    \"max_abs_diff\": 0.020299911499023438,\n    \"mean_abs_diff\": 0.010593811981379986\n  },\n  \"channel_params\": 10031136,\n  \"device\": \"cuda:0\",\n  \"identity\": false,\n  \"seconds\": 40.2832977771759,\n  \"native_repeat_action\": {\n    \"equal\": true,\n    \"max_abs_diff\": 0.0,\n    \"mean_abs_diff\": 0.0\n  },\n  \"native_repeat_check\": {\n    \"equal\": true,\n    \"max_abs_diff\": 0.0,\n    \"mean_abs_diff\": 0.0\n  },\n  \"prefix_kv\": {\n    \"equal\": true,\n    \"max_abs_diff\": 0.0,\n    \"leaves\": [\n      {\n        \"equal\": true,\n        \"max_abs_diff\": 0.0,\n        \"mean_abs_diff\": 0.0\n      },\n      {\n        \"equal\": true,\n        \"max_abs_diff\": 0.0,\n        \"mean_abs_diff\": 0.0\n      }\n    ],\n    \"mask_equal\": true\n  }\n}\n",
+    "runner.log": "",
+    "gpu": "0, 0, 0\n1, 0, 0\n2, 0, 0\n3, 0, 0\n4, 0, 0\n5, 0, 0\n6, 0, 0\n7, 0, 0\n"
+  },
+  "stderr": ""
+}

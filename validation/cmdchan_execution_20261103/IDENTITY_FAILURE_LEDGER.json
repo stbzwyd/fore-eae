@@ -1,0 +1,24 @@
+[
+  {
+    "evaluation_id": "cmdchan_identity_original_20261103_170532",
+    "name": "cmdchan real FM42 zero-init identity original check",
+    "status": "FAILED_TECHNICAL_IDENTITY_NOT_BEHAVIOR",
+    "observed_utc": "2026-11-03T09:05:32+00:00",
+    "seed": "identity noise7 / frozen FM42",
+    "data_change": "Shared verified CF and base datasets; no training started",
+    "train_machine_batch": "not trained",
+    "eval_machine": "H20-4 GPU0",
+    "eval_batch": "cmdchan_execution_20261103 original identity",
+    "eval_set_n": "one real observation, two noise candidates",
+    "whole": {
+      "identity": false,
+      "action_max_abs_diff": 0.0022005438804626465,
+      "channel_params": 10031136
+    },
+    "verdict": "Gate retained as FAIL; 20-step smokes and formal training not started. Investigating default ck0 versus actual FM42 ck4 test configuration; threshold unchanged.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cmdchan_execution_20261103/STATUS_090542.json"
+    ],
+    "remote_source": "/data/yandong_claude_xfer/fore_eae/validation/cmdchan_execution_20261103/IDENTITY_GPU.json"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "status": "FAIL_NO_SWITCH",
+  "utc": "2026-11-03T09:06:47.457798+00:00",
+  "limited_upload": {
+    "seconds": 11.10884845489636,
+    "returncode": 0,
+    "stdout": "{\"bytes\": 1048576, \"sha256\": \"fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83\"}\n",
+    "stderr": ""
+  },
+  "upload_bytes": 1048576,
+  "upload_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+  "concurrent_status": {
+    "seconds": 6.427325920201838,
+    "returncode": 0,
+    "stdout": "CONCURRENT_STATUS_OK",
+    "stderr": ""
+  },
+  "new_h20_login": false,
+  "gpu_used": false,
+  "h20_existing_pool": {
+    "seconds": 0.4698049449361861,
+    "returncode": 2,
+    "stdout": "",
+    "stderr": "usage: fore-remote [-h] [--status]\n                   [--purpose {status,deploy,manual,weight_source,weight_destination}]\n                   [--command COMMAND]\n                   [endpoint]\nfore-remote: error: unrecognized arguments: --timeout-seconds 30.0\n"
+  },
+  "error": "AssertionError()"
+}
