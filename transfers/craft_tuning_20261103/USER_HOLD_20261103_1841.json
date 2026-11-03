@@ -1,0 +1,33 @@
+{
+  "status": "PAUSED_BY_USER",
+  "utc": "2026-11-03T10:41:06.224909+00:00",
+  "reason": "User: H卡等等，那边在排查。Pause A100-origin H20 requests until user releases hold.",
+  "processes": [
+    {
+      "pid": 464747,
+      "start_ticks": 396794682,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py",
+        "supervise"
+      ],
+      "mode": "supervise"
+    },
+    {
+      "pid": 464749,
+      "start_ticks": 396794702,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py",
+        "watch"
+      ],
+      "mode": "watch"
+    }
+  ],
+  "training_unchanged": true,
+  "remote_commands_sent": false
+}

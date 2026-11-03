@@ -8263,3 +8263,10 @@ H20-4队列PID3922373，16:57:38启动：`training/cmdchan_execution_20261103/`�
 用户提供电脑ps输出：两个ssh -D为本地SOCKS，另一个-S control3为电脑到A100的v2命令agent；这些命令未显示-R，A100当前TCP/Unix入口及fore-remote配置也未见新增可用反向路由。根已请用户在电脑复用既有control3执行-O forward补127.0.0.1:22022→电脑22，不要求重新登录或OTP；尚未宣称恢复。
 
 同时备好CRAFT full9000中转恢复入口 `transfers/craft_tuning_20261103/resume_full9000.py`。原watch在启动时缓存failed集合，因此只恢复SSH不足以重试09:29的四次EOF失败。入口先单次只读ping，再按PID/start_ticks仅重启中转supervisor/watch，原失败原字节移入recovery归档并记录SHA，复用已验证256MiB分块；训练和评测不动。当前仅本地准备，连接恢复且cmdchan冒烟启动后执行。
+
+
+### 2026-11-03 18:41 北京：按用户要求暂停H20操作，A100训练继续
+
+<!-- user-h20-diagnostic-hold-20261103-1841 -->
+
+用户要求“H卡等等，那边在排查”。根停止H20连接恢复、部署和开训操作，并按精确PID/start_ticks以SIGSTOP暂停本地中转supervisor464747/watch464749，避免诊断期间仍向H20发送请求；没有终止或重启训练/评测，没有发远端命令。暂停收据`transfers/craft_tuning_20261103/USER_HOLD_20261103_1841.json`。A100 control训练PID529336继续，8卡正常；既有control→AUX03队列不变。H20及中转须等用户解除等待后恢复，不能只因端口出现就自行恢复。
