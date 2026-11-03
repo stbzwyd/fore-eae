@@ -1,0 +1,55 @@
+{
+  "evaluation_id": "cmdchan_dev_20261103_partial6",
+  "name": "cmdchan three-model E0 first6 scenes two noise repeats",
+  "status": "PARTIAL_6_OF_80_SCENES",
+  "eval_machine": "H20-4",
+  "eval_batch": "h20_cmdchan_dev_20261103",
+  "seed": "train42; noise rep0/rep1",
+  "data_change": "No changes; existing E0 v1.1 paired completed rows",
+  "train_machine_batch": "H20-4/cmdchan_20261103; matched FM42",
+  "eval_set_n": "6/80 common dev scenes each repeat; beat_block_hammer only",
+  "whole": {
+    "arm": {
+      "n_repeat_observations": 12,
+      "successes": {
+        "fm42": 12,
+        "channel3000": 12,
+        "shared3000": 12
+      }
+    },
+    "object_endpoint": {
+      "n_repeat_observations": 12,
+      "successes": {
+        "fm42": 12,
+        "channel3000": 12,
+        "shared3000": 12
+      }
+    },
+    "grasp_push": {
+      "n_repeat_observations": 12,
+      "successes": {
+        "fm42": 5,
+        "channel3000": 4,
+        "shared3000": 6
+      }
+    },
+    "step": {
+      "n_repeat_observations": 36,
+      "successes": {
+        "fm42": 36,
+        "channel3000": 36,
+        "shared3000": 35
+      }
+    },
+    "remaining_motion": {
+      "status": "NO_ELIGIBLE_ROWS_YET"
+    }
+  },
+  "verdict": "No established channel behavior benefit yet. Two repetitions of same6 scenes, not12 independent scenes. Remaining-motion has no eligible judged rows; all6 jobs continue, no retry/failure.",
+  "observed_utc": "2026-11-03T14:45:44.968563+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/e0_status_20261103_2245/H20_RAW.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/e0_status_20261103_2245/PARTIAL_E0.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/e0_status_20261103_2245/partial_readout_source.py"
+  ]
+}

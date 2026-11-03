@@ -1,0 +1,954 @@
+{
+  "utc": "2026-11-03T14:45:44.968563+00:00",
+  "status": "PARTIAL",
+  "machine": "H20-4",
+  "batch": "h20_cmdchan_dev_20261103",
+  "repeats": [
+    {
+      "rep": 0,
+      "names": [
+        "cmddev_20261103_fm42_e0_r0",
+        "cmddev_20261103_channel3000_e0_r0",
+        "cmddev_20261103_shared3000_e0_r0"
+      ],
+      "common_scenes": [
+        [
+          "beat_block_hammer",
+          1
+        ],
+        [
+          "beat_block_hammer",
+          3
+        ],
+        [
+          "beat_block_hammer",
+          5
+        ],
+        [
+          "beat_block_hammer",
+          7
+        ],
+        [
+          "beat_block_hammer",
+          9
+        ],
+        [
+          "beat_block_hammer",
+          11
+        ]
+      ],
+      "panels": {
+        "arm": {
+          "n": 6,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r0": 1.0,
+            "cmddev_20261103_channel3000_e0_r0": 1.0,
+            "cmddev_20261103_shared3000_e0_r0": 1.0
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              1.0,
+              1.0
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r0": 0.0,
+            "cmddev_20261103_channel3000_e0_r0": 0.0,
+            "cmddev_20261103_shared3000_e0_r0": 0.0
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0.0,
+              0.0
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0,
+              0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0,
+              0
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r0": 1.0,
+            "cmddev_20261103_channel3000_e0_r0": 1.0,
+            "cmddev_20261103_shared3000_e0_r0": 1.0
+          },
+          "metric": "follow",
+          "higher_is_better": true,
+          "group_rows": 6,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r0": 6,
+            "cmddev_20261103_channel3000_e0_r0": 6,
+            "cmddev_20261103_shared3000_e0_r0": 6
+          },
+          "status": "COMPLETE"
+        },
+        "object_endpoint": {
+          "n": 6,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r0": 1.0,
+            "cmddev_20261103_channel3000_e0_r0": 1.0,
+            "cmddev_20261103_shared3000_e0_r0": 1.0
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              1.0,
+              1.0
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r0": 0.0,
+            "cmddev_20261103_channel3000_e0_r0": 0.0,
+            "cmddev_20261103_shared3000_e0_r0": 0.0
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0.0,
+              0.0
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0,
+              0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0,
+              0
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r0": 1.0,
+            "cmddev_20261103_channel3000_e0_r0": 1.0,
+            "cmddev_20261103_shared3000_e0_r0": 1.0
+          },
+          "metric": "nearer",
+          "higher_is_better": true,
+          "group_rows": 6,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r0": 6,
+            "cmddev_20261103_channel3000_e0_r0": 6,
+            "cmddev_20261103_shared3000_e0_r0": 6
+          },
+          "status": "COMPLETE"
+        },
+        "grasp_push": {
+          "n": 6,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r0": 0.5,
+            "cmddev_20261103_channel3000_e0_r0": 0.3333333333333333,
+            "cmddev_20261103_shared3000_e0_r0": 0.5
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0.16666666666666666,
+              0.8333333333333334
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0.0,
+              0.6666666666666666
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0.16666666666666666,
+              0.8333333333333334
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r0": 0.0,
+            "cmddev_20261103_channel3000_e0_r0": -0.16666666666666669,
+            "cmddev_20261103_shared3000_e0_r0": 0.0
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              -0.5,
+              0.0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0.0,
+              0.0
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0,
+              1
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0,
+              0
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r0": 1.0,
+            "cmddev_20261103_channel3000_e0_r0": 1.0,
+            "cmddev_20261103_shared3000_e0_r0": 1.0
+          },
+          "metric": "motion_follow",
+          "higher_is_better": true,
+          "group_rows": 6,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r0": 3,
+            "cmddev_20261103_channel3000_e0_r0": 2,
+            "cmddev_20261103_shared3000_e0_r0": 3
+          },
+          "status": "COMPLETE"
+        },
+        "step": {
+          "n": 18,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r0": 1.0,
+            "cmddev_20261103_channel3000_e0_r0": 1.0,
+            "cmddev_20261103_shared3000_e0_r0": 1.0
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              1.0,
+              1.0
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r0": 0.0,
+            "cmddev_20261103_channel3000_e0_r0": 0.0,
+            "cmddev_20261103_shared3000_e0_r0": 0.0
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0.0,
+              0.0
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0,
+              0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0,
+              0
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r0": 1.0,
+            "cmddev_20261103_channel3000_e0_r0": 1.0,
+            "cmddev_20261103_shared3000_e0_r0": 1.0
+          },
+          "metric": "success",
+          "higher_is_better": true,
+          "group_rows": 18,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r0": 18,
+            "cmddev_20261103_channel3000_e0_r0": 18,
+            "cmddev_20261103_shared3000_e0_r0": 18
+          },
+          "status": "COMPLETE"
+        },
+        "remaining_motion": {
+          "status": "NO_ELIGIBLE_PAIRED_ROWS",
+          "n": 0
+        },
+        "all_motion": {
+          "n": 6,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r0": 0.5,
+            "cmddev_20261103_channel3000_e0_r0": 0.3333333333333333,
+            "cmddev_20261103_shared3000_e0_r0": 0.5
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0.16666666666666666,
+              0.8333333333333334
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0.0,
+              0.6666666666666666
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0.16666666666666666,
+              0.8333333333333334
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r0": 0.0,
+            "cmddev_20261103_channel3000_e0_r0": -0.16666666666666669,
+            "cmddev_20261103_shared3000_e0_r0": 0.0
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              -0.5,
+              0.0
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0.0,
+              0.0
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r0": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r0": [
+              0,
+              1
+            ],
+            "cmddev_20261103_shared3000_e0_r0": [
+              0,
+              0
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r0": 1.0,
+            "cmddev_20261103_channel3000_e0_r0": 1.0,
+            "cmddev_20261103_shared3000_e0_r0": 1.0
+          },
+          "metric": "motion_follow",
+          "higher_is_better": true,
+          "group_rows": 18,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r0": 3,
+            "cmddev_20261103_channel3000_e0_r0": 2,
+            "cmddev_20261103_shared3000_e0_r0": 3
+          },
+          "status": "COMPLETE"
+        }
+      },
+      "motion_three_way": {
+        "grasp->push": {
+          "cmddev_20261103_fm42_e0_r0": {
+            "n": 6,
+            "follow": 3,
+            "original_only": 0,
+            "neither": 3
+          },
+          "cmddev_20261103_channel3000_e0_r0": {
+            "n": 6,
+            "follow": 2,
+            "original_only": 0,
+            "neither": 4
+          },
+          "cmddev_20261103_shared3000_e0_r0": {
+            "n": 6,
+            "follow": 3,
+            "original_only": 0,
+            "neither": 3
+          }
+        },
+        "lift->lower": {
+          "cmddev_20261103_fm42_e0_r0": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          },
+          "cmddev_20261103_channel3000_e0_r0": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          },
+          "cmddev_20261103_shared3000_e0_r0": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          }
+        },
+        "move_onto->pick_from": {
+          "cmddev_20261103_fm42_e0_r0": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          },
+          "cmddev_20261103_channel3000_e0_r0": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          },
+          "cmddev_20261103_shared3000_e0_r0": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          }
+        }
+      },
+      "excluded_trivial": 0,
+      "diagnostics": {
+        "cmddev_20261103_fm42_e0_r0": {
+          "loaded": 84,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        "cmddev_20261103_channel3000_e0_r0": {
+          "loaded": 84,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        "cmddev_20261103_shared3000_e0_r0": {
+          "loaded": 84,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "names": [
+        "cmddev_20261103_fm42_e0_r1",
+        "cmddev_20261103_channel3000_e0_r1",
+        "cmddev_20261103_shared3000_e0_r1"
+      ],
+      "common_scenes": [
+        [
+          "beat_block_hammer",
+          1
+        ],
+        [
+          "beat_block_hammer",
+          3
+        ],
+        [
+          "beat_block_hammer",
+          5
+        ],
+        [
+          "beat_block_hammer",
+          7
+        ],
+        [
+          "beat_block_hammer",
+          9
+        ],
+        [
+          "beat_block_hammer",
+          11
+        ]
+      ],
+      "panels": {
+        "arm": {
+          "n": 6,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r1": 1.0,
+            "cmddev_20261103_channel3000_e0_r1": 1.0,
+            "cmddev_20261103_shared3000_e0_r1": 1.0
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              1.0,
+              1.0
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r1": 0.0,
+            "cmddev_20261103_channel3000_e0_r1": 0.0,
+            "cmddev_20261103_shared3000_e0_r1": 0.0
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              0.0,
+              0.0
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              0,
+              0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              0,
+              0
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r1": 1.0,
+            "cmddev_20261103_channel3000_e0_r1": 1.0,
+            "cmddev_20261103_shared3000_e0_r1": 1.0
+          },
+          "metric": "follow",
+          "higher_is_better": true,
+          "group_rows": 6,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r1": 6,
+            "cmddev_20261103_channel3000_e0_r1": 6,
+            "cmddev_20261103_shared3000_e0_r1": 6
+          },
+          "status": "COMPLETE"
+        },
+        "object_endpoint": {
+          "n": 6,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r1": 1.0,
+            "cmddev_20261103_channel3000_e0_r1": 1.0,
+            "cmddev_20261103_shared3000_e0_r1": 1.0
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              1.0,
+              1.0
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r1": 0.0,
+            "cmddev_20261103_channel3000_e0_r1": 0.0,
+            "cmddev_20261103_shared3000_e0_r1": 0.0
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              0.0,
+              0.0
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              0,
+              0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              0,
+              0
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r1": 1.0,
+            "cmddev_20261103_channel3000_e0_r1": 1.0,
+            "cmddev_20261103_shared3000_e0_r1": 1.0
+          },
+          "metric": "nearer",
+          "higher_is_better": true,
+          "group_rows": 6,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r1": 6,
+            "cmddev_20261103_channel3000_e0_r1": 6,
+            "cmddev_20261103_shared3000_e0_r1": 6
+          },
+          "status": "COMPLETE"
+        },
+        "grasp_push": {
+          "n": 6,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r1": 0.3333333333333333,
+            "cmddev_20261103_channel3000_e0_r1": 0.3333333333333333,
+            "cmddev_20261103_shared3000_e0_r1": 0.5
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0.0,
+              0.6666666666666666
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              0.0,
+              0.6666666666666666
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              0.16666666666666666,
+              0.8333333333333334
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r1": 0.0,
+            "cmddev_20261103_channel3000_e0_r1": 0.0,
+            "cmddev_20261103_shared3000_e0_r1": 0.16666666666666669
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              -0.6666666666666666,
+              0.6666666666666666
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              -0.33333333333333337,
+              0.6666666666666667
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              2,
+              2
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              2,
+              1
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r1": 1.0,
+            "cmddev_20261103_channel3000_e0_r1": 1.0,
+            "cmddev_20261103_shared3000_e0_r1": 1.0
+          },
+          "metric": "motion_follow",
+          "higher_is_better": true,
+          "group_rows": 6,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r1": 2,
+            "cmddev_20261103_channel3000_e0_r1": 2,
+            "cmddev_20261103_shared3000_e0_r1": 3
+          },
+          "status": "COMPLETE"
+        },
+        "step": {
+          "n": 18,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r1": 1.0,
+            "cmddev_20261103_channel3000_e0_r1": 1.0,
+            "cmddev_20261103_shared3000_e0_r1": 0.9444444444444444
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              1.0,
+              1.0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              0.8333333333333334,
+              1.0
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r1": 0.0,
+            "cmddev_20261103_channel3000_e0_r1": 0.0,
+            "cmddev_20261103_shared3000_e0_r1": -0.05555555555555558
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              -0.16666666666666663,
+              0.0
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              0,
+              0
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              0,
+              1
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r1": 1.0,
+            "cmddev_20261103_channel3000_e0_r1": 1.0,
+            "cmddev_20261103_shared3000_e0_r1": 1.0
+          },
+          "metric": "success",
+          "higher_is_better": true,
+          "group_rows": 18,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r1": 18,
+            "cmddev_20261103_channel3000_e0_r1": 18,
+            "cmddev_20261103_shared3000_e0_r1": 17
+          },
+          "status": "COMPLETE"
+        },
+        "remaining_motion": {
+          "status": "NO_ELIGIBLE_PAIRED_ROWS",
+          "n": 0
+        },
+        "all_motion": {
+          "n": 6,
+          "n_scenes": 6,
+          "means": {
+            "cmddev_20261103_fm42_e0_r1": 0.3333333333333333,
+            "cmddev_20261103_channel3000_e0_r1": 0.3333333333333333,
+            "cmddev_20261103_shared3000_e0_r1": 0.5
+          },
+          "ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0.0,
+              0.6666666666666666
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              0.0,
+              0.6666666666666666
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              0.16666666666666666,
+              0.8333333333333334
+            ]
+          },
+          "delta_vs_first": {
+            "cmddev_20261103_fm42_e0_r1": 0.0,
+            "cmddev_20261103_channel3000_e0_r1": 0.0,
+            "cmddev_20261103_shared3000_e0_r1": 0.16666666666666669
+          },
+          "delta_ci95": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0.0,
+              0.0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              -0.6666666666666666,
+              0.6666666666666666
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              -0.33333333333333337,
+              0.6666666666666667
+            ]
+          },
+          "wins_losses": {
+            "cmddev_20261103_fm42_e0_r1": [
+              0,
+              0
+            ],
+            "cmddev_20261103_channel3000_e0_r1": [
+              2,
+              2
+            ],
+            "cmddev_20261103_shared3000_e0_r1": [
+              2,
+              1
+            ]
+          },
+          "sign_p": {
+            "cmddev_20261103_fm42_e0_r1": 1.0,
+            "cmddev_20261103_channel3000_e0_r1": 1.0,
+            "cmddev_20261103_shared3000_e0_r1": 1.0
+          },
+          "metric": "motion_follow",
+          "higher_is_better": true,
+          "group_rows": 18,
+          "successes": {
+            "cmddev_20261103_fm42_e0_r1": 2,
+            "cmddev_20261103_channel3000_e0_r1": 2,
+            "cmddev_20261103_shared3000_e0_r1": 3
+          },
+          "status": "COMPLETE"
+        }
+      },
+      "motion_three_way": {
+        "grasp->push": {
+          "cmddev_20261103_fm42_e0_r1": {
+            "n": 6,
+            "follow": 2,
+            "original_only": 0,
+            "neither": 4
+          },
+          "cmddev_20261103_channel3000_e0_r1": {
+            "n": 6,
+            "follow": 2,
+            "original_only": 0,
+            "neither": 4
+          },
+          "cmddev_20261103_shared3000_e0_r1": {
+            "n": 6,
+            "follow": 3,
+            "original_only": 0,
+            "neither": 3
+          }
+        },
+        "lift->lower": {
+          "cmddev_20261103_fm42_e0_r1": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          },
+          "cmddev_20261103_channel3000_e0_r1": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          },
+          "cmddev_20261103_shared3000_e0_r1": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          }
+        },
+        "move_onto->pick_from": {
+          "cmddev_20261103_fm42_e0_r1": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          },
+          "cmddev_20261103_channel3000_e0_r1": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          },
+          "cmddev_20261103_shared3000_e0_r1": {
+            "n": 0,
+            "follow": 0,
+            "original_only": 0,
+            "neither": 0
+          }
+        }
+      },
+      "excluded_trivial": 0,
+      "diagnostics": {
+        "cmddev_20261103_fm42_e0_r1": {
+          "loaded": 84,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        "cmddev_20261103_channel3000_e0_r1": {
+          "loaded": 84,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        "cmddev_20261103_shared3000_e0_r1": {
+          "loaded": 84,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        }
+      }
+    }
+  ]
+}

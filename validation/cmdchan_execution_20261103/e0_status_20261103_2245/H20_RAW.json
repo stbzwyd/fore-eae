@@ -1,0 +1,894 @@
+{
+  "utc": "2026-11-03T14:44:52.604899+00:00",
+  "state": {
+    "jobs": {
+      "cmddev_20261103_fm42_e0_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_fm42_e0_r0/attempt0",
+        "actual_name": "cmddev_20261103_fm42_e0_r0",
+        "runner": {
+          "pid": 4110609,
+          "ticks": 840241725,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_fm42_e0_r0/attempt0",
+            "--job",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_fm42_e0_r0/attempt0/job.json",
+            "--gpu",
+            "0",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-03T14:28:48.388174+00:00",
+        "gpu": 0
+      },
+      "cmddev_20261103_channel3000_e0_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_channel3000_e0_r0/attempt0",
+        "actual_name": "cmddev_20261103_channel3000_e0_r0",
+        "runner": {
+          "pid": 4110610,
+          "ticks": 840241726,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_channel3000_e0_r0/attempt0",
+            "--job",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_channel3000_e0_r0/attempt0/job.json",
+            "--gpu",
+            "3",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-03T14:28:48.404094+00:00",
+        "gpu": 3
+      },
+      "cmddev_20261103_shared3000_e0_r0": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_shared3000_e0_r0/attempt0",
+        "actual_name": "cmddev_20261103_shared3000_e0_r0",
+        "runner": {
+          "pid": 4110612,
+          "ticks": 840241728,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_shared3000_e0_r0/attempt0",
+            "--job",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_shared3000_e0_r0/attempt0/job.json",
+            "--gpu",
+            "4",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-03T14:28:48.423094+00:00",
+        "gpu": 4
+      },
+      "cmddev_20261103_fm42_e0_r1": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_fm42_e0_r1/attempt0",
+        "actual_name": "cmddev_20261103_fm42_e0_r1",
+        "runner": {
+          "pid": 4110614,
+          "ticks": 840241730,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_fm42_e0_r1/attempt0",
+            "--job",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_fm42_e0_r1/attempt0/job.json",
+            "--gpu",
+            "5",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-03T14:28:48.438667+00:00",
+        "gpu": 5
+      },
+      "cmddev_20261103_channel3000_e0_r1": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_channel3000_e0_r1/attempt0",
+        "actual_name": "cmddev_20261103_channel3000_e0_r1",
+        "runner": {
+          "pid": 4110617,
+          "ticks": 840241731,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_channel3000_e0_r1/attempt0",
+            "--job",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_channel3000_e0_r1/attempt0/job.json",
+            "--gpu",
+            "6",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-03T14:28:48.454017+00:00",
+        "gpu": 6
+      },
+      "cmddev_20261103_shared3000_e0_r1": {
+        "status": "RUNNING",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_shared3000_e0_r1/attempt0",
+        "actual_name": "cmddev_20261103_shared3000_e0_r1",
+        "runner": {
+          "pid": 4110621,
+          "ticks": 840241733,
+          "uid": 0,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+            "--attempt-dir",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_shared3000_e0_r1/attempt0",
+            "--job",
+            "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runtime/attempts/cmddev_20261103_shared3000_e0_r1/attempt0/job.json",
+            "--gpu",
+            "7",
+            "--sims",
+            "2"
+          ],
+          "state": "S",
+          "script": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/runner_r2.py",
+          "native_without_runner": false
+        },
+        "primary_attempt_policy": "earliest_valid_no_score_selection",
+        "started_utc": "2026-11-03T14:28:48.471374+00:00",
+        "gpu": 7
+      }
+    },
+    "idle_since": {},
+    "pid": 4110601,
+    "heartbeat_utc": "2026-11-03T14:44:38.816409+00:00",
+    "machine": "h20-4",
+    "batch_id": "h20_cmdchan_dev_20261103",
+    "registered_jobs": 6,
+    "resources": {
+      "utc": "2026-11-03T14:44:38.816370+00:00",
+      "rows": {
+        "0": [
+          "0",
+          "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+          "12937"
+        ],
+        "1": [
+          "1",
+          "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+          "12058"
+        ],
+        "2": [
+          "2",
+          "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+          "10812"
+        ],
+        "3": [
+          "3",
+          "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+          "10562"
+        ],
+        "4": [
+          "4",
+          "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+          "10098"
+        ],
+        "5": [
+          "5",
+          "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+          "12950"
+        ],
+        "6": [
+          "6",
+          "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+          "12716"
+        ],
+        "7": [
+          "7",
+          "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+          "14708"
+        ]
+      },
+      "compute_apps": "636861, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n639196, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n639199, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n373227, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n374226, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n374227, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n373228, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n374229, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n374228, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n636859, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n639353, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n639354, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n636837, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n639347, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n639349, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n636866, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n639200, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n639197, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n636845, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n639352, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n639351, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n636838, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n639348, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n639350, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n",
+      "free_after_priority_grace": []
+    },
+    "phase": "EVALUATING"
+  },
+  "keeper": {
+    "status": "RUNNING",
+    "pid": 4110600,
+    "controller": {
+      "pid": 4110601,
+      "ticks": 840241687,
+      "uid": 0,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/controller.py",
+        "--run"
+      ],
+      "state": "R",
+      "script": "/data/yandong_claude_xfer/fore_eae/eval/cmdchan_h20_20261103/controller.py"
+    },
+    "restarts": 0,
+    "utc": "2026-11-03T14:44:49.234267+00:00"
+  },
+  "jobs": [
+    {
+      "name": "cmddev_20261103_fm42_e0_r0",
+      "status": "RUNNING",
+      "gpu": 0,
+      "summary": {
+        "name": "cmddev_20261103_fm42_e0_r0",
+        "complete": false,
+        "episodes": 6,
+        "expected": 80,
+        "successes": 63,
+        "conditions": {
+          "task": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "step": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "arm": {
+            "rollouts": 18,
+            "successes": 12
+          },
+          "object": {
+            "rollouts": 12,
+            "successes": 6
+          },
+          "motion": {
+            "rollouts": 18,
+            "successes": 9
+          }
+        },
+        "time": 1793717091.1477227
+      },
+      "status_json": {
+        "episodes": 6,
+        "expected": 80,
+        "successes": 63,
+        "retries": {
+          "0": 0,
+          "1": 0
+        },
+        "failed": {},
+        "time": 1793717091.1513937
+      },
+      "exit": null,
+      "logs": [
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/logs/sim0.log",
+          "mtime": 1793717082.9663608,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        },
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/logs/sim1.log",
+          "mtime": 1793717091.1355133,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        }
+      ],
+      "top_files": [
+        "BATCH_LAUNCH.json",
+        "EXPERT_PANEL_BINDING.json",
+        "spec.json",
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad",
+        "expert_pairing.json",
+        "logs",
+        "summary.json",
+        "status.json",
+        "server0_ready.json",
+        "FIXED_EXPERT_WORKER_shard1.json",
+        "FIXED_EXPERT_WORKER_shard0.json",
+        "worker0.json",
+        "worker1.json"
+      ],
+      "result_files": [
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/BATCH_LAUNCH.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/EXPERT_PANEL_BINDING.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/spec.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/expert_pairing.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/summary.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/status.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/server0_ready.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/FIXED_EXPERT_WORKER_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/FIXED_EXPERT_WORKER_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/worker0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/worker1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode001/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode001/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode003/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode003/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode005/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode005/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode007/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode007/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r0/beat_block_hammer/episode009/rows.json"
+      ]
+    },
+    {
+      "name": "cmddev_20261103_channel3000_e0_r0",
+      "status": "RUNNING",
+      "gpu": 3,
+      "summary": {
+        "name": "cmddev_20261103_channel3000_e0_r0",
+        "complete": false,
+        "episodes": 6,
+        "expected": 80,
+        "successes": 63,
+        "conditions": {
+          "task": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "step": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "arm": {
+            "rollouts": 18,
+            "successes": 12
+          },
+          "object": {
+            "rollouts": 12,
+            "successes": 6
+          },
+          "motion": {
+            "rollouts": 18,
+            "successes": 9
+          }
+        },
+        "time": 1793717091.1274393
+      },
+      "status_json": {
+        "episodes": 6,
+        "expected": 80,
+        "successes": 63,
+        "retries": {
+          "0": 0,
+          "1": 0
+        },
+        "failed": {},
+        "time": 1793717091.132738
+      },
+      "exit": null,
+      "logs": [
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/logs/sim0.log",
+          "mtime": 1793717092.671542,
+          "tail": "92m19 / 400\u001b[0m\rstep: \u001b[92m20 / 400\u001b[0m\rstep: \u001b[92m21 / 400\u001b[0m\rstep: \u001b[92m22 / 400\u001b[0m\rstep: \u001b[92m23 / 400\u001b[0m\rstep: \u001b[92m24 / 400\u001b[0m\rstep: \u001b[92m25 / 400\u001b[0m\rstep: \u001b[92m26 / 400\u001b[0m\rstep: \u001b[92m27 / 400\u001b[0m\rstep: \u001b[92m28 / 400\u001b[0m\rstep: \u001b[92m29 / 400\u001b[0m\rstep: \u001b[92m30 / 400\u001b[0m\rstep: \u001b[92m31 / 400\u001b[0m\rstep: \u001b[92m32 / 400\u001b[0m\rstep: \u001b[92m33 / 400\u001b[0m\rstep: \u001b[92m34 / 400\u001b[0m\rstep: \u001b[92m35 / 400\u001b[0m\rstep: \u001b[92m36 / 400\u001b[0m\rstep: \u001b[92m37 / 400\u001b[0m\rstep: \u001b[92m38 / 400\u001b[0m\rstep: \u001b[92m39 / 400\u001b[0m\rstep: \u001b[92m40 / 400\u001b[0m\rstep: \u001b[92m41 / 400\u001b[0m\rstep: \u001b[92m42 / 400\u001b[0m\rstep: \u001b[92m43 / 400\u001b[0m\rstep: \u001b[92m44 / 400\u001b[0m\rstep: \u001b[92m45 / 400\u001b[0m\rstep: \u001b[92m46 / 400\u001b[0m\rstep: \u001b[92m47 / 400\u001b[0m\rstep: \u001b[92m48 / 400\u001b[0m\rstep: \u001b[92m49 / 400\u001b[0m\rstep: \u001b[92m50 / 400\u001b[0m\rstep: \u001b[92m51 / 400\u001b[0m\rstep: \u001b[92m52 / 400\u001b[0m\rstep: \u001b[92m53 / 400\u001b[0m\rstep: \u001b[92m54 / 400\u001b[0m\rstep: \u001b[92m55 / 400\u001b[0m\rstep: \u001b[92m56 / 400\u001b[0m\rstep: \u001b[92m57 / 400\u001b[0m\rstep: \u001b[92m58 / 400\u001b[0m\rstep: \u001b[92m59 / 400\u001b[0m\rstep: \u001b[92m60 / 400\u001b[0m\rstep: \u001b[92m61 / 400\u001b[0m\rstep: \u001b[92m62 / 400\u001b[0m\rstep: \u001b[92m63 / 400\u001b[0m\rstep: \u001b[92m64 / 400\u001b[0m\rstep: \u001b[92m65 / 400\u001b[0m\rstep: \u001b[92m66 / 400\u001b[0m\rstep: \u001b[92m67 / 400\u001b[0m\rstep: \u001b[92m68 / 400\u001b[0m\rstep: \u001b[92m69 / 400\u001b[0m\rstep: \u001b[92m70 / 400\u001b[0m\rstep: \u001b[92m71 / 400\u001b[0m\rstep: \u001b[92m72 / 400\u001b[0m\rstep: \u001b[92m73 / 400\u001b[0m\rstep: \u001b[92m74 / 400\u001b[0m\rstep: \u001b[92m75 / 400\u001b[0m\rstep: \u001b[92m76 / 400\u001b[0m\rstep: \u001b[92m77 / 400\u001b[0m\rstep: \u001b[92m78 / 400\u001b[0m\rstep: \u001b[92m79 / 400\u001b[0m\rstep: \u001b[92m80 / 400\u001b[0m\rstep: \u001b[92m81 / 400\u001b[0m\rstep: \u001b[92m82 / 400\u001b[0m\rstep: \u001b[92m83 / 400\u001b[0m\rstep: \u001b[92m84 / 400\u001b[0m\rstep: \u001b[92m85 / 400\u001b[0m\r"
+        },
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/logs/sim1.log",
+          "mtime": 1793717089.086475,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        }
+      ],
+      "top_files": [
+        "BATCH_LAUNCH.json",
+        "EXPERT_PANEL_BINDING.json",
+        "spec.json",
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad",
+        "expert_pairing.json",
+        "logs",
+        "summary.json",
+        "status.json",
+        "server3_ready.json",
+        "FIXED_EXPERT_WORKER_shard1.json",
+        "FIXED_EXPERT_WORKER_shard0.json",
+        "worker0.json",
+        "worker1.json"
+      ],
+      "result_files": [
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/BATCH_LAUNCH.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/EXPERT_PANEL_BINDING.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/spec.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/expert_pairing.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/summary.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/status.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/server3_ready.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/FIXED_EXPERT_WORKER_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/FIXED_EXPERT_WORKER_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/worker0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/worker1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode001/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode001/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode003/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode003/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode005/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode005/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode007/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode007/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r0/beat_block_hammer/episode009/rows.json"
+      ]
+    },
+    {
+      "name": "cmddev_20261103_shared3000_e0_r0",
+      "status": "RUNNING",
+      "gpu": 4,
+      "summary": {
+        "name": "cmddev_20261103_shared3000_e0_r0",
+        "complete": false,
+        "episodes": 6,
+        "expected": 80,
+        "successes": 61,
+        "conditions": {
+          "task": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "step": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "arm": {
+            "rollouts": 18,
+            "successes": 10
+          },
+          "object": {
+            "rollouts": 12,
+            "successes": 6
+          },
+          "motion": {
+            "rollouts": 18,
+            "successes": 9
+          }
+        },
+        "time": 1793717091.1258554
+      },
+      "status_json": {
+        "episodes": 6,
+        "expected": 80,
+        "successes": 61,
+        "retries": {
+          "0": 0,
+          "1": 0
+        },
+        "failed": {},
+        "time": 1793717091.1316173
+      },
+      "exit": null,
+      "logs": [
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/logs/sim0.log",
+          "mtime": 1793717092.671542,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        },
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/logs/sim1.log",
+          "mtime": 1793717092.671542,
+          "tail": "m60 / 400\u001b[0m\rstep: \u001b[92m61 / 400\u001b[0m\rstep: \u001b[92m62 / 400\u001b[0m\rstep: \u001b[92m63 / 400\u001b[0m\rstep: \u001b[92m64 / 400\u001b[0m\rstep: \u001b[92m65 / 400\u001b[0m\rstep: \u001b[92m66 / 400\u001b[0m\rstep: \u001b[92m67 / 400\u001b[0m\rstep: \u001b[92m68 / 400\u001b[0m\rstep: \u001b[92m69 / 400\u001b[0m\rstep: \u001b[92m70 / 400\u001b[0m\rstep: \u001b[92m71 / 400\u001b[0m\rstep: \u001b[92m72 / 400\u001b[0m\rstep: \u001b[92m73 / 400\u001b[0m\rstep: \u001b[92m74 / 400\u001b[0m\rstep: \u001b[92m75 / 400\u001b[0m\rstep: \u001b[92m76 / 400\u001b[0m\rstep: \u001b[92m77 / 400\u001b[0m\rstep: \u001b[92m78 / 400\u001b[0m\rstep: \u001b[92m79 / 400\u001b[0m\rstep: \u001b[92m80 / 400\u001b[0m\rstep: \u001b[92m81 / 400\u001b[0m\rstep: \u001b[92m82 / 400\u001b[0m\rstep: \u001b[92m83 / 400\u001b[0m\rstep: \u001b[92m84 / 400\u001b[0m\rstep: \u001b[92m85 / 400\u001b[0m\rstep: \u001b[92m86 / 400\u001b[0m\rstep: \u001b[92m87 / 400\u001b[0m\rstep: \u001b[92m88 / 400\u001b[0m\rstep: \u001b[92m89 / 400\u001b[0m\rstep: \u001b[92m90 / 400\u001b[0m\rstep: \u001b[92m91 / 400\u001b[0m\rstep: \u001b[92m92 / 400\u001b[0m\rstep: \u001b[92m93 / 400\u001b[0m\rstep: \u001b[92m94 / 400\u001b[0m\rstep: \u001b[92m95 / 400\u001b[0m\rstep: \u001b[92m96 / 400\u001b[0m\rstep: \u001b[92m97 / 400\u001b[0m\rstep: \u001b[92m98 / 400\u001b[0m\rstep: \u001b[92m99 / 400\u001b[0m\rstep: \u001b[92m100 / 400\u001b[0m\rstep: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\r"
+        }
+      ],
+      "top_files": [
+        "BATCH_LAUNCH.json",
+        "EXPERT_PANEL_BINDING.json",
+        "spec.json",
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad",
+        "expert_pairing.json",
+        "logs",
+        "summary.json",
+        "status.json",
+        "server4_ready.json",
+        "FIXED_EXPERT_WORKER_shard0.json",
+        "FIXED_EXPERT_WORKER_shard1.json",
+        "worker0.json",
+        "worker1.json"
+      ],
+      "result_files": [
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/BATCH_LAUNCH.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/EXPERT_PANEL_BINDING.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/spec.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/expert_pairing.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/summary.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/status.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/server4_ready.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/FIXED_EXPERT_WORKER_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/FIXED_EXPERT_WORKER_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/worker0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/worker1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode001/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode001/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode003/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode003/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode005/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode005/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode007/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode007/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r0/beat_block_hammer/episode009/rows.json"
+      ]
+    },
+    {
+      "name": "cmddev_20261103_fm42_e0_r1",
+      "status": "RUNNING",
+      "gpu": 5,
+      "summary": {
+        "name": "cmddev_20261103_fm42_e0_r1",
+        "complete": false,
+        "episodes": 6,
+        "expected": 80,
+        "successes": 63,
+        "conditions": {
+          "task": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "step": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "arm": {
+            "rollouts": 18,
+            "successes": 12
+          },
+          "object": {
+            "rollouts": 12,
+            "successes": 6
+          },
+          "motion": {
+            "rollouts": 18,
+            "successes": 9
+          }
+        },
+        "time": 1793717091.1494825
+      },
+      "status_json": {
+        "episodes": 6,
+        "expected": 80,
+        "successes": 63,
+        "retries": {
+          "0": 0,
+          "1": 0
+        },
+        "failed": {},
+        "time": 1793717091.1531324
+      },
+      "exit": null,
+      "logs": [
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/logs/sim0.log",
+          "mtime": 1793717091.1355133,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        },
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/logs/sim1.log",
+          "mtime": 1793717083.4783704,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        }
+      ],
+      "top_files": [
+        "BATCH_LAUNCH.json",
+        "EXPERT_PANEL_BINDING.json",
+        "spec.json",
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad",
+        "expert_pairing.json",
+        "logs",
+        "summary.json",
+        "status.json",
+        "server5_ready.json",
+        "FIXED_EXPERT_WORKER_shard1.json",
+        "FIXED_EXPERT_WORKER_shard0.json",
+        "NOISE_REPLICATE_shard1.json",
+        "NOISE_REPLICATE_shard0.json",
+        "worker1.json",
+        "worker0.json"
+      ],
+      "result_files": [
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/BATCH_LAUNCH.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/EXPERT_PANEL_BINDING.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/spec.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/expert_pairing.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/summary.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/status.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/server5_ready.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/FIXED_EXPERT_WORKER_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/FIXED_EXPERT_WORKER_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/NOISE_REPLICATE_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/NOISE_REPLICATE_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/worker1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/worker0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/beat_block_hammer/episode001/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/beat_block_hammer/episode001/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/beat_block_hammer/episode003/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/beat_block_hammer/episode003/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/beat_block_hammer/episode005/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/beat_block_hammer/episode005/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_fm42_e0_r1/beat_block_hammer/episode007/rows.json"
+      ]
+    },
+    {
+      "name": "cmddev_20261103_channel3000_e0_r1",
+      "status": "RUNNING",
+      "gpu": 6,
+      "summary": {
+        "name": "cmddev_20261103_channel3000_e0_r1",
+        "complete": false,
+        "episodes": 6,
+        "expected": 80,
+        "successes": 63,
+        "conditions": {
+          "task": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "step": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "arm": {
+            "rollouts": 18,
+            "successes": 12
+          },
+          "object": {
+            "rollouts": 12,
+            "successes": 6
+          },
+          "motion": {
+            "rollouts": 18,
+            "successes": 9
+          }
+        },
+        "time": 1793717091.1214178
+      },
+      "status_json": {
+        "episodes": 6,
+        "expected": 80,
+        "successes": 63,
+        "retries": {
+          "0": 0,
+          "1": 0
+        },
+        "failed": {},
+        "time": 1793717091.125217
+      },
+      "exit": null,
+      "logs": [
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/logs/sim0.log",
+          "mtime": 1793717083.4783704,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        },
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/logs/sim1.log",
+          "mtime": 1793717091.6465228,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        }
+      ],
+      "top_files": [
+        "BATCH_LAUNCH.json",
+        "EXPERT_PANEL_BINDING.json",
+        "spec.json",
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad",
+        "expert_pairing.json",
+        "logs",
+        "summary.json",
+        "status.json",
+        "server6_ready.json",
+        "FIXED_EXPERT_WORKER_shard1.json",
+        "FIXED_EXPERT_WORKER_shard0.json",
+        "NOISE_REPLICATE_shard1.json",
+        "NOISE_REPLICATE_shard0.json",
+        "worker1.json",
+        "worker0.json"
+      ],
+      "result_files": [
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/BATCH_LAUNCH.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/EXPERT_PANEL_BINDING.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/spec.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/expert_pairing.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/summary.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/status.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/server6_ready.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/FIXED_EXPERT_WORKER_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/FIXED_EXPERT_WORKER_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/NOISE_REPLICATE_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/NOISE_REPLICATE_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/worker1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/worker0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/beat_block_hammer/episode001/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/beat_block_hammer/episode001/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/beat_block_hammer/episode003/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/beat_block_hammer/episode003/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/beat_block_hammer/episode005/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/beat_block_hammer/episode005/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_channel3000_e0_r1/beat_block_hammer/episode007/rows.json"
+      ]
+    },
+    {
+      "name": "cmddev_20261103_shared3000_e0_r1",
+      "status": "RUNNING",
+      "gpu": 7,
+      "summary": {
+        "name": "cmddev_20261103_shared3000_e0_r1",
+        "complete": false,
+        "episodes": 6,
+        "expected": 80,
+        "successes": 59,
+        "conditions": {
+          "task": {
+            "rollouts": 18,
+            "successes": 18
+          },
+          "step": {
+            "rollouts": 18,
+            "successes": 17
+          },
+          "arm": {
+            "rollouts": 18,
+            "successes": 11
+          },
+          "object": {
+            "rollouts": 12,
+            "successes": 5
+          },
+          "motion": {
+            "rollouts": 18,
+            "successes": 8
+          }
+        },
+        "time": 1793717091.1250594
+      },
+      "status_json": {
+        "episodes": 6,
+        "expected": 80,
+        "successes": 59,
+        "retries": {
+          "0": 0,
+          "1": 0
+        },
+        "failed": {},
+        "time": 1793717091.1307807
+      },
+      "exit": null,
+      "logs": [
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/logs/sim0.log",
+          "mtime": 1793717088.062456,
+          "tail": "step: \u001b[92m101 / 400\u001b[0m\rstep: \u001b[92m102 / 400\u001b[0m\rstep: \u001b[92m103 / 400\u001b[0m\rstep: \u001b[92m104 / 400\u001b[0m\rstep: \u001b[92m105 / 400\u001b[0m\rstep: \u001b[92m106 / 400\u001b[0m\rstep: \u001b[92m107 / 400\u001b[0m\rstep: \u001b[92m108 / 400\u001b[0m\rstep: \u001b[92m109 / 400\u001b[0m\rstep: \u001b[92m110 / 400\u001b[0m\rstep: \u001b[92m111 / 400\u001b[0m\rstep: \u001b[92m112 / 400\u001b[0m\rstep: \u001b[92m113 / 400\u001b[0m\rstep: \u001b[92m114 / 400\u001b[0m\rstep: \u001b[92m115 / 400\u001b[0m\rstep: \u001b[92m116 / 400\u001b[0m\rstep: \u001b[92m117 / 400\u001b[0m\rstep: \u001b[92m118 / 400\u001b[0m\rstep: \u001b[92m119 / 400\u001b[0m\rstep: \u001b[92m120 / 400\u001b[0m\rstep: \u001b[92m121 / 400\u001b[0m\rstep: \u001b[92m122 / 400\u001b[0m\rstep: \u001b[92m123 / 400\u001b[0m\rstep: \u001b[92m124 / 400\u001b[0m\rstep: \u001b[92m125 / 400\u001b[0m\rstep: \u001b[92m126 / 400\u001b[0m\rstep: \u001b[92m127 / 400\u001b[0m\rstep: \u001b[92m128 / 400\u001b[0m\rstep: \u001b[92m129 / 400\u001b[0m\rstep: \u001b[92m130 / 400\u001b[0m\rstep: \u001b[92m131 / 400\u001b[0m\rstep: \u001b[92m132 / 400\u001b[0m\rstep: \u001b[92m133 / 400\u001b[0m\rstep: \u001b[92m134 / 400\u001b[0m\rstep: \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\r"
+        },
+        {
+          "file": "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/logs/sim1.log",
+          "mtime": 1793717092.9095464,
+          "tail": " \u001b[92m135 / 400\u001b[0m\rstep: \u001b[92m136 / 400\u001b[0m\rstep: \u001b[92m137 / 400\u001b[0m\rstep: \u001b[92m138 / 400\u001b[0m\rstep: \u001b[92m139 / 400\u001b[0m\rstep: \u001b[92m140 / 400\u001b[0m\rstep: \u001b[92m141 / 400\u001b[0m\rstep: \u001b[92m142 / 400\u001b[0m\rstep: \u001b[92m143 / 400\u001b[0m\rstep: \u001b[92m144 / 400\u001b[0m\rstep: \u001b[92m145 / 400\u001b[0m\rstep: \u001b[92m146 / 400\u001b[0m\rstep: \u001b[92m147 / 400\u001b[0m\rstep: \u001b[92m148 / 400\u001b[0m\rstep: \u001b[92m149 / 400\u001b[0m\rstep: \u001b[92m150 / 400\u001b[0m\rstep: \u001b[92m151 / 400\u001b[0m\rstep: \u001b[92m152 / 400\u001b[0m\rstep: \u001b[92m153 / 400\u001b[0m\rstep: \u001b[92m154 / 400\u001b[0m\rstep: \u001b[92m155 / 400\u001b[0m\rstep: \u001b[92m156 / 400\u001b[0m\rstep: \u001b[92m157 / 400\u001b[0m\rstep: \u001b[92m158 / 400\u001b[0m\rstep: \u001b[92m159 / 400\u001b[0m\rstep: \u001b[92m160 / 400\u001b[0m\rstep: \u001b[92m161 / 400\u001b[0m\rstep: \u001b[92m162 / 400\u001b[0m\rstep: \u001b[92m163 / 400\u001b[0m\rstep: \u001b[92m164 / 400\u001b[0m\rstep: \u001b[92m1 / 400\u001b[0m\rstep: \u001b[92m2 / 400\u001b[0m\rstep: \u001b[92m3 / 400\u001b[0m\rstep: \u001b[92m4 / 400\u001b[0m\rstep: \u001b[92m5 / 400\u001b[0m\rstep: \u001b[92m6 / 400\u001b[0m\rstep: \u001b[92m7 / 400\u001b[0m\rstep: \u001b[92m8 / 400\u001b[0m\rstep: \u001b[92m9 / 400\u001b[0m\rstep: \u001b[92m10 / 400\u001b[0m\rstep: \u001b[92m11 / 400\u001b[0m\rstep: \u001b[92m12 / 400\u001b[0m\rstep: \u001b[92m13 / 400\u001b[0m\rstep: \u001b[92m14 / 400\u001b[0m\rstep: \u001b[92m15 / 400\u001b[0m\rstep: \u001b[92m16 / 400\u001b[0m\rstep: \u001b[92m17 / 400\u001b[0m\rstep: \u001b[92m18 / 400\u001b[0m\rstep: \u001b[92m19 / 400\u001b[0m\rstep: \u001b[92m20 / 400\u001b[0m\rstep: \u001b[92m21 / 400\u001b[0m\rstep: \u001b[92m22 / 400\u001b[0m\rstep: \u001b[92m23 / 400\u001b[0m\rstep: \u001b[92m24 / 400\u001b[0m\rstep: \u001b[92m25 / 400\u001b[0m\rstep: \u001b[92m26 / 400\u001b[0m\rstep: \u001b[92m27 / 400\u001b[0m\rstep: \u001b[92m28 / 400\u001b[0m\rstep: \u001b[92m29 / 400\u001b[0m\rstep: \u001b[92m30 / 400\u001b[0m\rstep: \u001b[92m31 / 400\u001b[0m\rstep: \u001b[92m32 / 400\u001b[0m\rstep: \u001b[92m33 / 400\u001b[0m\rstep: \u001b[92m34 / 400\u001b[0m\rstep: \u001b[92m35 / 400\u001b[0m\rstep: \u001b[92m36 / 400\u001b[0m\r"
+        }
+      ],
+      "top_files": [
+        "BATCH_LAUNCH.json",
+        "EXPERT_PANEL_BINDING.json",
+        "spec.json",
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad",
+        "expert_pairing.json",
+        "logs",
+        "summary.json",
+        "status.json",
+        "server7_ready.json",
+        "FIXED_EXPERT_WORKER_shard1.json",
+        "FIXED_EXPERT_WORKER_shard0.json",
+        "NOISE_REPLICATE_shard1.json",
+        "NOISE_REPLICATE_shard0.json",
+        "worker0.json",
+        "worker1.json"
+      ],
+      "result_files": [
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/BATCH_LAUNCH.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/EXPERT_PANEL_BINDING.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/spec.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/expert_pairing.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/summary.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/status.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/server7_ready.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/FIXED_EXPERT_WORKER_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/FIXED_EXPERT_WORKER_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/NOISE_REPLICATE_shard1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/NOISE_REPLICATE_shard0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/worker0.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/worker1.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/beat_block_hammer/episode001/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/beat_block_hammer/episode001/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/beat_block_hammer/episode003/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/beat_block_hammer/episode003/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/beat_block_hammer/episode005/rows.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/beat_block_hammer/episode005/result.json",
+        "/data/yandong_claude_xfer/fore_eae/eval/results/cmddev_20261103_shared3000_e0_r1/beat_block_hammer/episode007/rows.json"
+      ]
+    }
+  ],
+  "gpu": "0, 0 %, 10449 MiB\n1, 0 %, 12344 MiB\n2, 18 %, 12980 MiB\n3, 24 %, 12352 MiB\n4, 100 %, 14722 MiB\n5, 0 %, 10288 MiB\n6, 0 %, 10256 MiB\n7, 0 %, 12462 MiB\n"
+}
