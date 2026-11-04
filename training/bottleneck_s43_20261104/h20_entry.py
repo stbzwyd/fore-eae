@@ -46,7 +46,7 @@ def main():
     for key in list(os.environ):
         if key.startswith('EAE_CF_'):
             os.environ.pop(key)
-    os.environ.update(EAE_STEPS_DIR=str(SOURCE/'eval/step_annotations/clean50'),
+    os.environ.update(EAE_STEPS_DIR=str(SHARED/'eval/step_annotations/clean50'),
                       EAE_LOWDIM=str(SOURCE/'features/siglip_base_meanpool/lowdim.npz'),
                       JAX_COMPILATION_CACHE_DIR=str(SHARED/'cache/jax'),
                       TMPDIR=str(SHARED/'tmp'))

@@ -1,0 +1,92 @@
+[
+  {
+    "evaluation_id": "craftdev_20261101_fm42_e1_r0",
+    "name": "craftdev_20261101_fm42_e1_r0 progress snapshot",
+    "status": "PARTIAL",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Existing frozen recipe; no change",
+    "eval_set_n": "screen2; common 135/160",
+    "whole": {
+      "successes": 85,
+      "n": 135,
+      "baseline_successes": 85,
+      "delta_pp": 0.0,
+      "delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins_losses": [
+        0,
+        0
+      ]
+    },
+    "verdict": "PARTIAL; same-batch complete-scene intersection; wait final160",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/042236Z/E1.json"
+    ],
+    "observed_utc": "2026-11-04T04:22:36.838218+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_full_9000_e1_r0",
+    "name": "craftdev_20261101_obj14_full_9000_e1_r0 progress snapshot",
+    "status": "PARTIAL",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Existing frozen recipe; no change",
+    "eval_set_n": "screen2; common 135/160",
+    "whole": {
+      "successes": 24,
+      "n": 135,
+      "baseline_successes": 85,
+      "delta_pp": -45.18518518518518,
+      "delta_ci95_pp": [
+        -54.833333333333336,
+        -34.81481481481481
+      ],
+      "wins_losses": [
+        8,
+        69
+      ]
+    },
+    "verdict": "PARTIAL; same-batch complete-scene intersection; wait final160",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/042236Z/E1.json"
+    ],
+    "observed_utc": "2026-11-04T04:22:36.838218+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_control_4000_e1_r0",
+    "name": "craftdev_20261101_obj14_control_4000_e1_r0 progress snapshot",
+    "status": "PARTIAL",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Existing frozen recipe; no change",
+    "eval_set_n": "screen2; common 135/160",
+    "whole": {
+      "successes": 89,
+      "n": 135,
+      "baseline_successes": 85,
+      "delta_pp": 2.962962962962956,
+      "delta_ci95_pp": [
+        -6.666666666666665,
+        11.851851851851858
+      ],
+      "wins_losses": [
+        23,
+        19
+      ]
+    },
+    "verdict": "PARTIAL; same-batch complete-scene intersection; wait final160",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/042236Z/E1.json"
+    ],
+    "observed_utc": "2026-11-04T04:22:36.838218+00:00"
+  }
+]

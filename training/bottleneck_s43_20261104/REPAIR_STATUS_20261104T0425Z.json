@@ -1,0 +1,37 @@
+{
+  "recorded_utc": "2026-11-04T04:27:19.675587+00:00",
+  "last_observed_state_utc": "2026-11-04T04:25:45.166036+00:00",
+  "phase": "WAIT_GPU",
+  "supervisor_pid": 54289,
+  "controller_pid": 54644,
+  "gpus": [
+    3,
+    4,
+    6,
+    7
+  ],
+  "first_smoke": {
+    "status": "FAILED_BEFORE_FIRST_OPTIMIZER_STEP",
+    "reason": "Missing CF source result JSONs",
+    "directory": "runtime_h20/jobs/smoke20",
+    "exit_utc": "2026-11-04T03:43:54Z"
+  },
+  "repair": {
+    "status": "PASS",
+    "source_result_files": 240,
+    "segments": 1627,
+    "sha_verified": true,
+    "recipe_changed": false
+  },
+  "retry_label": "smoke20_retry_provenance_20261104",
+  "retry_trainer_started": false,
+  "s1_started": false,
+  "control_started": false,
+  "occupied_gpu_pids": [
+    1210293,
+    1210294,
+    1210295,
+    1210296
+  ],
+  "remote_changes_complete": true
+}

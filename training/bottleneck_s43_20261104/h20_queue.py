@@ -17,6 +17,7 @@ q=importlib.util.module_from_spec(spec);spec.loader.exec_module(q)
 q.ROOT=ROOT;q.HERE=HERE/'h20';q.RUNTIME=HERE/'runtime_h20'
 q.PY=Path('/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python')
 GPUS=[3,4,6,7]
+SMOKE_LABEL='smoke20_retry_provenance_20261104'
 SOURCE=Path('/data/yandong.wang/workspace/fore/v2/runs/20261020_eae')
 
 def acquire(cards):
@@ -60,7 +61,7 @@ q.checkpoint_events=checkpoints
 
 def finish(label,result):
     path=q.RUNTIME/'jobs'/label; step=read(path/'STEP.json')
-    expect={'smoke20':20,'s1':1000,'control':4000}[label]
+    expect=20 if label.startswith('smoke20') else {'s1':1000,'control':4000}[label]
     good=result.get('exit_code')==0 and step.get('finite') is True and step.get('step')==expect
     result.update(status='COMPLETE' if good else 'FAILED',expected_steps=expect,durable_step=step.get('step'))
     q.atomic(path/'TERMINAL.json',result);return result
@@ -84,7 +85,7 @@ def run():
             handles=q.acquire(GPUS)
             if handles is None:q.state('WAIT_GPU',gpus=GPUS);time.sleep(20)
         try:
-            for label,args in [('smoke20',['--stage','s1','--smoke','20']),('s1',['--stage','s1']),('control',['--stage','control'])]:
+            for label,args in [(SMOKE_LABEL,['--stage','s1','--smoke','20']),('s1',['--stage','s1']),('control',['--stage','control'])]:
                 os.environ['CRAFT_PROGRESS_PATH']=str(q.RUNTIME/'jobs'/label/'STEP.json')
                 result=finish(label,q.run_child(label,args,GPUS,handles))
                 if result['status']!='COMPLETE':raise RuntimeError(label+' failed; receipt retained')
@@ -99,7 +100,9 @@ def supervise():
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         for attempt in range(4):
             phase=read(q.RUNTIME/'CURRENT.json').get('phase')
-            if phase in ['TRAINING_COMPLETE','NEEDS_ATTENTION']:return
+            if phase in ['TRAINING_COMPLETE','NEEDS_ATTENTION']:
+                q.atomic(q.RUNTIME/'SUPERVISOR.json',dict(status='STOPPED_'+phase,utc=q.utc(),owner=q.identity(os.getpid())))
+                return
             with (q.RUNTIME/f'controller_{time.time_ns()}.log').open('x') as log:
                 p=subprocess.Popen(['/usr/bin/python3','-u','-B',str(HERE/'h20_queue.py'),'--run'],stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
                 while p.poll() is None:
@@ -108,6 +111,7 @@ def supervise():
                 if p.returncode==0:
                     q.atomic(q.RUNTIME/'SUPERVISOR.json',dict(status='COMPLETE',utc=q.utc()));return
         q.state('NEEDS_ATTENTION',error='Controller retry limit')
+        q.atomic(q.RUNTIME/'SUPERVISOR.json',dict(status='STOPPED_RETRY_LIMIT',utc=q.utc(),owner=q.identity(os.getpid())))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--run',action='store_true');p.add_argument('--supervise',action='store_true');a=p.parse_args()

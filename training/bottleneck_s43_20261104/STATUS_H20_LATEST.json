@@ -1,8 +1,8 @@
 {
-  "utc": "2026-11-04T03:43:32.491018+00:00",
+  "utc": "2026-11-04T04:23:20.597608+00:00",
   "supervisor": {
     "status": "RUNNING",
-    "utc": "2026-11-04T03:43:32.481535+00:00",
+    "utc": "2026-11-04T03:43:52.494717+00:00",
     "owner": {
       "pid": 2974029,
       "start_ticks": 845004124
@@ -14,155 +14,108 @@
     "attempt": 0
   },
   "current": {
-    "phase": "RUNNING_smoke20",
-    "utc": "2026-11-04T03:43:14.009262+00:00",
+    "phase": "NEEDS_ATTENTION",
+    "utc": "2026-11-04T03:43:54.396903+00:00",
     "owner": {
       "pid": 2974031,
       "start_ticks": 845004128
     },
-    "child": {
-      "pid": 2974037,
-      "start_ticks": 845004181
-    },
-    "log": "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/runtime_h20/jobs/smoke20/train_1793763752949695296.log",
-    "cards": {
-      "0": [
-        "0",
-        "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
-        "143771",
-        "12217"
-      ],
-      "1": [
-        "1",
-        "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
-        "143771",
-        "14754"
-      ],
-      "2": [
-        "2",
-        "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
-        "143771",
-        "15412"
-      ],
-      "3": [
-        "3",
-        "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
-        "143771",
-        "354"
-      ],
-      "4": [
-        "4",
-        "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
-        "143771",
-        "336"
-      ],
-      "5": [
-        "5",
-        "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
-        "143771",
-        "14987"
-      ],
-      "6": [
-        "6",
-        "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
-        "143771",
-        "336"
-      ],
-      "7": [
-        "7",
-        "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
-        "143771",
-        "336"
-      ]
-    },
-    "compute_apps": "599481, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n600656, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n600657, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n599482, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n600658, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n600659, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n4112969, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n4113536, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n4113537, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n622836, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n622836, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n3356550, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n3358130, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n3358131, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n622836, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n622836, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n"
+    "error": "Traceback (most recent call last):\n  File \"/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/h20_queue.py\", line 116, in <module>\n    try:run()\n  File \"/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/h20_queue.py\", line 90, in run\n    if result['status']!='COMPLETE':raise RuntimeError(label+' failed; receipt retained')\nRuntimeError: smoke20 failed; receipt retained\n"
   },
-  "reservation": {
-    "gpus": [
-      3,
-      4,
-      6,
-      7
-    ],
-    "utc": "2026-11-04T03:42:32.942904+00:00",
-    "owner": {
-      "pid": 2974031,
-      "start_ticks": 845004128
-    },
-    "lock_paths": [
-      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/gpu3.lock",
-      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_20261026/gpu3.lock",
-      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/gpu4.lock",
-      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_20261026/gpu4.lock",
-      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/gpu6.lock",
-      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_20261026/gpu6.lock",
-      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/gpu7.lock",
-      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_20261026/gpu7.lock"
-    ],
-    "reason": "GPU0/1 acquired by eval after initial check; use four idle approved H20 cards"
-  },
-  "started": {
-    "status": "RUNNING",
-    "started_utc": "2026-11-04T03:42:32.952637+00:00",
-    "owner": {
-      "pid": 2974037,
-      "start_ticks": 845004181
-    },
-    "command": [
-      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
-      "-u",
-      "-B",
-      "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/h20/launch.py",
-      "--mode",
-      "train",
-      "--stage",
-      "s1",
-      "--smoke",
-      "20"
-    ],
-    "log": "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/runtime_h20/jobs/smoke20/train_1793763752949695296.log",
-    "gpus": [
-      3,
-      4,
-      6,
-      7
-    ]
-  },
-  "trainer": {
-    "pid": 2974040,
-    "argv": [
-      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
-      "-u",
-      "-B",
-      "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/h20/launch.py",
-      "--mode",
-      "train",
-      "--stage",
-      "s1",
-      "--smoke",
-      "20"
-    ],
-    "started_epoch": 1793763752.9830732
-  },
-  "step": null,
-  "exit": null,
-  "plan": {
-    "stage": "s1",
-    "seed": 43,
-    "query_noise_seed": 43,
-    "batch_size": 64,
-    "fsdp_devices": 4,
-    "num_train_steps": 1000,
-    "smoke_steps": 20,
-    "exp_name": "craft_20261104_obj14_s1_s43",
-    "lr_schedule": "CosineDecaySchedule(warmup_steps=200, peak_lr=2.5e-05, decay_steps=1000, decay_lr=2.5e-05)",
-    "init": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params",
-    "checkpoint_dir": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/craft_20261104_obj14_s1_s43",
-    "query_mean_path": "/data/yandong_claude_xfer/fore_eae/training/craft_20261031/query_init_mean.npy",
-    "cf_demos": "/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026",
-    "cf_fraction": 0.25,
-    "base_data": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/lerobot",
-    "cache": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/hf_datasets_cache"
-  },
-  "log_tail": "2, 0.32021233, 0.46215627]), q01=array([-0.65886301, -1.76505363, -1.37271268, -1.14460098, -0.47777414,\n       -1.18843463,  0.        , -0.58380626, -1.5990006 , -1.23936615,\n       -1.15867711, -0.66592155, -0.98576378,  0.        ]), q99=array([0.71625769, 2.06657231, 1.66895521, 1.33904879, 0.61560157,\n       0.8712384 , 0.9998    , 0.67082462, 2.11176138, 1.71285773,\n       1.24642273, 0.50325122, 1.21873327, 0.9998    ]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'images': {'cam_high': 'observation.images.cam_high', 'cam_left_wrist': 'observation.images.cam_left_wrist', 'cam_right_wrist': 'observation.images.cam_right_wrist'}, 'state': 'observation.state', 'actions': 'action', 'prompt': 'prompt'})], outputs=()), data_transforms=Group(inputs=(AlohaInputs(adapt_to_pi=False), DeltaActions(mask=(True, True, True, True, True, True, False, True, True, True, True, True, True, False))), outputs=(AbsoluteActions(mask=(True, True, True, True, True, True, False, True, True, True, True, True, True, False)), AlohaOutputs(adapt_to_pi=False))), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt=None), ResizeImages(height=224, width=224), StatePrompt(tokenizer=TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7f92c4569a10>, discrete_state_input=True)), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7f92c4569a10>, discrete_state_input=True), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=True, action_sequence_keys=('action',), prompt_from_task=True, rlds_data_dir=None, action_space=None, filter_dict_path=None) (2974040:data_loader.py:549)\n03:42:53.235 [I] local_batch_size: 64                                                             (2974040:data_loader.py:630)\n"
+  "jobs": {
+    "smoke20": {
+      "STARTED": {
+        "status": "RUNNING",
+        "started_utc": "2026-11-04T03:42:32.952637+00:00",
+        "owner": {
+          "pid": 2974037,
+          "start_ticks": 845004181
+        },
+        "command": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/h20/launch.py",
+          "--mode",
+          "train",
+          "--stage",
+          "s1",
+          "--smoke",
+          "20"
+        ],
+        "log": "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/runtime_h20/jobs/smoke20/train_1793763752949695296.log",
+        "gpus": [
+          3,
+          4,
+          6,
+          7
+        ]
+      },
+      "TRAINER_PID": {
+        "pid": 2974040,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/h20/launch.py",
+          "--mode",
+          "train",
+          "--stage",
+          "s1",
+          "--smoke",
+          "20"
+        ],
+        "started_epoch": 1793763752.9830732
+      },
+      "STEP": null,
+      "EXIT": {
+        "returncode": 1,
+        "finished_epoch": 1793763831.7816913,
+        "trainer_pid": 2974040
+      },
+      "TERMINAL": {
+        "status": "FAILED",
+        "started_utc": "2026-11-04T03:42:32.952637+00:00",
+        "owner": {
+          "pid": 2974037,
+          "start_ticks": 845004181
+        },
+        "command": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-u",
+          "-B",
+          "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/h20/launch.py",
+          "--mode",
+          "train",
+          "--stage",
+          "s1",
+          "--smoke",
+          "20"
+        ],
+        "log": "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/runtime_h20/jobs/smoke20/train_1793763752949695296.log",
+        "gpus": [
+          3,
+          4,
+          6,
+          7
+        ],
+        "exit_code": 1,
+        "finite_logged_metrics": true,
+        "total_wall_s": 81.43394238129258,
+        "peak_gpu_used_mb": {
+          "3": 354,
+          "4": 336,
+          "6": 336,
+          "7": 336
+        },
+        "logged_s_per_it": [],
+        "finished_utc": "2026-11-04T03:43:54.386792+00:00",
+        "oom": false,
+        "expected_steps": 20,
+        "durable_step": null
+      },
+      "trainer_alive": false,
+      "log_tail": "ise()\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/torch/_utils.py\", line 750, in reraise\n    raise exception\nFileNotFoundError: Caught FileNotFoundError in DataLoader worker process 0.\nOriginal Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/torch/utils/data/_utils/worker.py\", line 349, in _worker_loop\n    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/torch/utils/data/_utils/fetch.py\", line 52, in fetch\n    data = [self.dataset[idx] for idx in possibly_batched_index]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/lib/python3.11/site-packages/torch/utils/data/_utils/fetch.py\", line 52, in <listcomp>\n    data = [self.dataset[idx] for idx in possibly_batched_index]\n            ~~~~~~~~~~~~^^^^^\n  File \"/data/yandong_claude_xfer/fore_eae/training/loss_variants/craft_data_20261031.py\", line 180, in __getitem__\n    result = super().__getitem__(index)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/code/pi05/src/openpi/training/data_loader.py\", line 183, in __getitem__\n    self._load()\n  File \"/data/yandong_claude_xfer/fore_eae/training/loss_variants/craft_data_20261031.py\", line 121, in _load\n    source_receipts[str(source_path)] = json.loads(source_path.read_text())\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/tools/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/tools/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode000/result.json'\n\n"
+    }
+  }
 }

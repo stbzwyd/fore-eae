@@ -1103,3 +1103,19 @@ E1截至11:06北京共同119场：FM72、CRAFT28，−36.97pp，10赢54输，0ab
 - 独立链：同4卡batch64的20步冒烟→S1 1000→FM-only control4000（保持9000步LR日程）；成功自动接续。没有改H20现有pi0.py，也不改AUX03训练源。
 - A100-3 AUX03 11:37读数约4860/9000，原PID646692仍在训练；4000 checkpoint按原链路评测。
 - 具体入口、CPU diff、部署与启动回执：`training/bottleneck_s43_20261104/`。研究审阅已推GitHub main `496bd16`，本次训练入口另行提交。
+
+
+### 2026-11-04 12:25 北京 GPT：先等当前实验最终结果，不展开新改法
+<!-- gpt-wait-final-results-20261104 -->
+
+用户：“先不管了吧，先看最后的实验结果”。执行：当前已批准训练/评测继续，暂不实施idea文档A–D/M1–M5或新增调参；等结果收齐统一判断。
+
+- 04:22:36Z CRAFT E1：full和control各137/160，三模型共同135场，FM85、control89、full24；PARTIAL，不将点估计当终值。cmdchan终值仍FM96/channel100/shared94，各160。原始快照 `validation/final_results_watch_20261104/042236Z/E1.json`，总账已追加575–577。
+- 04:23Z AUX03 STEP.json为5100/9000，finite=true，8卡GPU96–97%，持续训练，无需重启。
+- s43真实状态更正：03:42启动后，在03:43:54数据加载时报缺失CF来源JSON，0优化步，未进入S1；不是OOM或NaN。失败回执保留，正在一次补齐craft_data引用的来源JSON，再按同配方重试；不能把旧supervisor RUNNING回执当成训练持续。修复结果另附启动记录。
+
+
+### 2026-11-04 GPT：s43数据入口修复完成，等待GPU
+<!-- gpt-s43-provenance-repaired-wait-gpu-20261104 -->
+
+240份CF来源JSON（8,478,633字节）已补到共享/data，逐文件SHA一致；1627个segment全部CPU读取通过。原失败smoke目录保留，原配方独立retry已由supervisor54289/controller54644排队；04:25Z真实状态WAIT_GPU、0优化步。3/4/6/7卡已有其它进程，未终止任何作业，复用既有两套GPU锁等待空闲。supervisor失败状态现在明确写STOPPED_NEEDS_ATTENTION，防止再把旧RUNNING当实况。README与证据在training/bottleneck_s43_20261104。训练后dev请求的消费者另行补齐，复用现有评测调度器，不增加研究臂。

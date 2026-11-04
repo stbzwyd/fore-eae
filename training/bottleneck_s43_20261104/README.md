@@ -60,3 +60,31 @@ No H20 core file, running evaluation or A100 AUX03 was modified.
 The existing CPU proof and source SHA checks are reused; no new research
 gate, loss, data split, or training arm was introduced. Behavioral conclusions
 still require E0 dev rep0/rep1 and screen2 E1 with same-machine baselines.
+
+## 04:25Z correction and technical retry
+
+The initial smoke did **not** reach an optimizer step. It exited03:43:54Z
+because CRAFT's training reference loader reads the CF demonstrations' source
+`result.json` files to verify their private training seeds. Those small files
+had not been deployed. The initial failed `jobs/smoke20/` remains untouched.
+
+The repair enumerated all dependencies from the1627 CF segments:240 original
+result JSONs totaling8,478,633 bytes, all with seeds200000–200038. All240 were
+copied to shared `/data`, checked individually against A100 SHA256, and all1627
+segments were read and verified on H20 by the same identity/seed rule. The
+unchanged captions/index were copied locally from the H20 mirror into shared
+`eval/step_annotations/clean50`; only the new H20 entry's path was changed so
+the frozen loader can find the shared result JSONs. No recipe/data content or
+model/data source changed. Evidence: `CF_PROVENANCE_DEPENDENCIES.json` and
+`PROVENANCE_REPAIR_DEPLOYMENT.json`.
+
+The supervisor now writes `STOPPED_NEEDS_ATTENTION` on a terminal failure
+instead of leaving a stale `RUNNING` record. The retained failed attempt is
+followed by a distinct `smoke20_retry_provenance_20261104` technical attempt,
+with exactly the same20-step recipe. Restart receipt:
+`STARTED_H20_provenance_retry.json` (supervisor54289, controller54644).
+
+At04:25Z this repaired chain is **WAIT_GPU**, not training: all H20-4 GPUs are
+busy, including GPUs3/4/6/7 with newly appearing GPU PIDs1210293–1210296 and
+about16GB each. It will resume automatically when its four cards are free.
+No occupying process was interrupted. S1 and control have not started yet.
