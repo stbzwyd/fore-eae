@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-04T03:39:13.411248+00:00",
+  "cpu_only": true,
+  "diffs": {
+    "s1": [
+      {
+        "field": "exp_name",
+        "s42": "craft_20261101_obj14_s1_s42",
+        "s43": "craft_20261104_obj14_s1_s43"
+      },
+      {
+        "field": "seed",
+        "s42": 42,
+        "s43": 43
+      },
+      {
+        "field": "weight_loader.seed",
+        "s42": 42,
+        "s43": 43
+      }
+    ],
+    "control": [
+      {
+        "field": "exp_name",
+        "s42": "craft_20261101_obj14_fmonly_s42",
+        "s43": "craft_20261104_obj14_fmonly_s43"
+      },
+      {
+        "field": "seed",
+        "s42": 42,
+        "s43": 43
+      },
+      {
+        "field": "weight_loader.params_path",
+        "s42": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_s1_s42/1000/params",
+        "s43": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261104_obj14_s1_s43/1000/params"
+      },
+      {
+        "field": "weight_loader.seed",
+        "s42": 42,
+        "s43": 43
+      }
+    ]
+  },
+  "hardware_option_4gpu_diff": {
+    "s1": [
+      {
+        "field": "fsdp_devices",
+        "s42": 8,
+        "s43": 4
+      }
+    ],
+    "control": [
+      {
+        "field": "fsdp_devices",
+        "s42": 8,
+        "s43": 4
+      }
+    ]
+  },
+  "checks": [
+    "complete config diff: seed/name/independent S1 path only",
+    "control stops4000 with decay9000",
+    "batch64 EMA.99 FM-only unchanged",
+    "20-step smoke keeps the formal model/data/FSDP recipe",
+    "optional4-GPU setting changes only fsdp_devices"
+  ]
+}

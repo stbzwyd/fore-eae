@@ -8552,3 +8552,15 @@ A100 10:08:19：AUX03 4386/9000，finite，8卡97–99%；FM约.0024。4000已�
 - 2.5%是近似分岔窗口估计，不是全部语言监督占比；state不看文字不保证模型必听命令；当前cmdchan失败不证明所有旁路不可行。full是本项目CRAFT步骤适配版，不能称原CRAFT被否定。
 - 原文CRAFT已含双query/KV通路；LangForce也有无LLR和query-only正结果。创新应围绕我们的细粒度命令问题、配对监督、跟随/保持边界，不把已有query结构重新命名为原创。
 - 最新资源授权以 `claude-e1-h20-20261104` 为准：s43准备使用H20-4空闲0/1/3/4四卡、fsdp4/batch64；20步通过自动正式训练，既有E1/AUX03不动。实际启动状态由单独记录报告，不在此提前声称已开训。
+
+
+### 2026-11-04 11:42 北京 GPT：已批准瓶颈 seed43 在 H20-4 启动
+<!-- gpt-bottleneck-s43-h20-start-20261104 -->
+
+- 原定GPU0/1/3/4在启动前被新评测占用0/1，未动评测，按“哪里空用哪里”改用GPU3/4/6/7。既有2/5和新0/1评测继续。
+- 03:42:32Z：supervisor2974029、controller2974031、durable runner2974037、trainer2974040；当前数据加载初始化，无异常，尚未到第1步。不得把该启动回执写成20步冒烟已通过。
+- 使用与评测一致的GPU锁；输出、checkpoint、JAX缓存都在真实共享 `/data/yandong_claude_xfer/fore_eae/`。运行目录 `training/bottleneck_s43_20261104/runtime_h20`。
+- CPU配方比对PASS：只换seed/name/S1路径；seed同时作用训练与query初始化。硬件从A100八卡换H20四卡，fsdp4，batch64不变，作为复现硬件差异单列。
+- 独立链：同4卡batch64的20步冒烟→S1 1000→FM-only control4000（保持9000步LR日程）；成功自动接续。没有改H20现有pi0.py，也不改AUX03训练源。
+- A100-3 AUX03 11:37读数约4860/9000，原PID646692仍在训练；4000 checkpoint按原链路评测。
+- 具体入口、CPU diff、部署与启动回执：`training/bottleneck_s43_20261104/`。研究审阅已推GitHub main `496bd16`，本次训练入口另行提交。
