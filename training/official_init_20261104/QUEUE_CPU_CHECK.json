@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "current_chain_waits",
+      "passed": true,
+      "phase": "WAIT_SCALEUP_TRAINING"
+    },
+    {
+      "name": "failed_upstream_no_launch",
+      "passed": true
+    },
+    {
+      "name": "one_arm_three_stages",
+      "passed": true
+    },
+    {
+      "name": "own_runtime_and_checkpoint_events",
+      "passed": true
+    },
+    {
+      "name": "new_launcher_path",
+      "passed": true
+    }
+  ],
+  "gpu_started": false,
+  "policy_modified": false
+}

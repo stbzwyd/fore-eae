@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "status": "CPU_READY_WAIT_SCALEUP_COMPLETE",
+  "created_utc": "2026-11-04T14:34:18.774856+00:00",
+  "authorized_model_family": "pi0.5",
+  "scope": "ONE new initialization-route arm, not another structure ablation",
+  "architecture": "32skill+32state query bottleneck, pure FM, full-parameter fine-tuning",
+  "names": {
+    "s1": "officialinit_20261104_bottleneck_s1_s42",
+    "main": "officialinit_20261104_bottleneck_s42"
+  },
+  "official_checkpoint": {
+    "status": "PASS",
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params",
+    "official_source": "gs://openpi-assets/checkpoints/pi05_base/params",
+    "source_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/source_receipt.json",
+    "source_receipt_sha256": "79a0ee91dafd0a32b9f8a0a94bbcfec2a235832905aaff568e6a4ba6234b3e3b",
+    "source_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/official_base_download_manifest.json",
+    "source_manifest_sha256": "1d07e2f2dd7f7f7344de3e15c32f0e847702e9c33814393eb8adf57cadc37892",
+    "checkpoint_metadata_sha256": "250d0ad0f6540a5e4bdd70442d6864cef729724f2d23e2dd2cc669563a668d70",
+    "policy_leaves": 51,
+    "all_policy_keys_shapes_equal_b0": true,
+    "body_inherited": [
+      "SigLIP",
+      "PaliGemma language model",
+      "action expert",
+      "action input/output projections",
+      "time MLP"
+    ],
+    "selected_shapes": {
+      "PaliGemma/llm/embedder/input_embedding": [
+        257152,
+        2048
+      ],
+      "action_in_proj/kernel": [
+        32,
+        1024
+      ],
+      "action_out_proj/kernel": [
+        1024,
+        32
+      ],
+      "time_mlp_in/kernel": [
+        1024,
+        1024
+      ],
+      "time_mlp_out/kernel": [
+        1024,
+        1024
+      ]
+    },
+    "official_files_stat_checked": 20,
+    "new_full_weight_hash_not_needed": true
+  },
+  "data_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/DATA_MANIFEST.json",
+  "data_manifest_sha256": "01aac848cbe83a5c8908690e248df459b5a01694e22d485d6ec0c825ae14ffcf",
+  "data": {
+    "status": "PENDING_DATA",
+    "protocol": "scaleup_cf_pack_v1",
+    "cf_demos": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1",
+    "standard_fraction": 0.75,
+    "cf_fraction": 0.25,
+    "motion_pair_sampling_fraction": 0.10682367149758454,
+    "motion_pair_sampling_scope": "both true and alternative branches, provenance is_motion_pair",
+    "steps_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50",
+    "lowdim": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/features/siglip_base_meanpool/lowdim.npz",
+    "standard_dataset": "fore/robotwin2_clean50x50_official_pi05",
+    "private_seed_start": 2000000,
+    "new_arm_object_scene_attempts": 800,
+    "new_motion_scene_attempts": 150,
+    "training_scope": "16 tasks x50 fixed private scenes + 3 push recipes x50 fixed attempts, append existing CF",
+    "preserve_heldout": "release>close receives no new CF demonstration",
+    "ready_receipt": "cf_demos/DATA_READY.json",
+    "note": "PENDING is the preparation-time status; launcher requires actual matching DATA_READY.json at execution, no fallback to old pack"
+  },
+  "comparator": {
+    "experiment": "scaleup_20261104_bottleneck_s42",
+    "stage_steps": 9000,
+    "total_updates": 10000,
+    "initialization": "RoboTwin B0/30000",
+    "same_expanded_data": true,
+    "same_followup_budget": true,
+    "interpretation": "Initialization-route comparison. B0 carries 30000 previous RoboTwin updates; total lifetime domain training is not matched."
+  },
+  "training_seed": 42,
+  "total_followup_steps": 10000,
+  "stages": {
+    "s1": {
+      "name": "pi05_aloha_full_base",
+      "project_name": "openpi",
+      "exp_name": "officialinit_20261104_bottleneck_s1_s42",
+      "model": {
+        "action_dim": 32,
+        "action_horizon": 50,
+        "max_token_len": 200,
+        "dtype": "bfloat16",
+        "paligemma_variant": "gemma_2b",
+        "action_expert_variant": "gemma_300m",
+        "pi05": true,
+        "discrete_state_input": true,
+        "fs_offsets": [],
+        "fs_cameras": 3,
+        "fs_dim": 2048,
+        "fs_reg_w": 0.1,
+        "fs_nce_w": 0.1,
+        "fs_nce_temp": 0.1,
+        "fs_negatives": [
+          "freeze",
+          "stretch",
+          "gripper_hold"
+        ],
+        "fs_neg_min_change": 0.001,
+        "fs_gripper_dims": [
+          6,
+          13
+        ],
+        "fs_real_action_dim": 14,
+        "fs_action_conditioned": true,
+        "fs_head_hidden": 0,
+        "ck_queries": 4,
+        "ck_nce_w": 0.0,
+        "ck_progress_w": 0.0,
+        "ck_done_w": 0.0,
+        "ck_negatives": [
+          "freeze",
+          "stretch",
+          "gripper_hold"
+        ],
+        "ck_counterfactual_prompt": false,
+        "ck_lora_rank": 0,
+        "ck_step_prompt_prob": 0.5,
+        "ck_done_within": 25,
+        "ck_pc_w": 0.0,
+        "ck_pc_ratio": 1.0,
+        "ck_pc_sg_true": true,
+        "ck_pc_action_dims": 0,
+        "ck_pc_min_remaining": 0,
+        "ck_pc_kinds": [
+          "arm",
+          "object",
+          "motion",
+          "sibling"
+        ],
+        "ck_cf_kinds": [],
+        "ck_sibling_negative": false,
+        "ck_sibling_min_diff": 0.01,
+        "craft_skill_queries": 32,
+        "craft_state_queries": 32,
+        "craft_beta": 0.03,
+        "craft_gamma": 1.0,
+        "craft_tau": 0.1,
+        "craft_aux_samples": 16,
+        "craft_fm_only": true,
+        "craft_heldout_pairs": [
+          "release>close"
+        ],
+        "scale_interface": "bottleneck"
+      },
+      "weight_loader": {
+        "params_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params",
+        "base_init": true,
+        "seed": 42,
+        "query_mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/query_init_mean_official_pi05.npy"
+      },
+      "pytorch_weight_path": null,
+      "pytorch_training_precision": "bfloat16",
+      "lr_schedule": {
+        "warmup_steps": 200,
+        "peak_lr": 2.5e-05,
+        "decay_steps": 1000,
+        "decay_lr": 2.5e-05
+      },
+      "optimizer": {
+        "b1": 0.9,
+        "b2": 0.95,
+        "eps": 1e-08,
+        "weight_decay": 1e-10,
+        "clip_gradient_norm": 1.0
+      },
+      "ema_decay": 0.99,
+      "freeze_filter": {
+        "type": "flax.nnx.filterlib.Nothing",
+        "attrs": {}
+      },
+      "data": {
+        "base": {
+          "repo_id": "fore/robotwin2_clean50x50_official_pi05",
+          "assets": {
+            "assets_dir": null,
+            "asset_id": null
+          },
+          "base_config": {
+            "repo_id": null,
+            "asset_id": null,
+            "norm_stats": null,
+            "repack_transforms": {
+              "inputs": [],
+              "outputs": []
+            },
+            "data_transforms": {
+              "inputs": [],
+              "outputs": []
+            },
+            "model_transforms": {
+              "inputs": [],
+              "outputs": []
+            },
+            "use_quantile_norm": false,
+            "action_sequence_keys": [
+              "actions"
+            ],
+            "prompt_from_task": true,
+            "rlds_data_dir": null,
+            "action_space": null,
+            "filter_dict_path": null
+          },
+          "use_delta_joint_actions": true,
+          "default_prompt": null,
+          "adapt_to_pi": false,
+          "repack_transforms": {
+            "inputs": [
+              {
+                "structure": {
+                  "images": {
+                    "cam_high": "observation.images.cam_high",
+                    "cam_left_wrist": "observation.images.cam_left_wrist",
+                    "cam_right_wrist": "observation.images.cam_right_wrist"
+                  },
+                  "state": "observation.state",
+                  "actions": "action",
+                  "prompt": "prompt"
+                }
+              }
+            ],
+            "outputs": []
+          },
+          "action_sequence_keys": [
+            "action"
+          ]
+        }
+      },
+      "assets_base_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/official_training",
+      "checkpoint_base_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints",
+      "seed": 42,
+      "batch_size": 64,
+      "num_workers": 8,
+      "num_train_steps": 1000,
+      "log_interval": 100,
+      "save_interval": 1000,
+      "keep_period": 1000,
+      "overwrite": false,
+      "resume": false,
+      "wandb_enabled": false,
+      "policy_metadata": null,
+      "fsdp_devices": 8
+    },
+    "main": {
+      "name": "pi05_aloha_full_base",
+      "project_name": "openpi",
+      "exp_name": "officialinit_20261104_bottleneck_s42",
+      "model": {
+        "action_dim": 32,
+        "action_horizon": 50,
+        "max_token_len": 200,
+        "dtype": "bfloat16",
+        "paligemma_variant": "gemma_2b",
+        "action_expert_variant": "gemma_300m",
+        "pi05": true,
+        "discrete_state_input": true,
+        "fs_offsets": [],
+        "fs_cameras": 3,
+        "fs_dim": 2048,
+        "fs_reg_w": 0.1,
+        "fs_nce_w": 0.1,
+        "fs_nce_temp": 0.1,
+        "fs_negatives": [
+          "freeze",
+          "stretch",
+          "gripper_hold"
+        ],
+        "fs_neg_min_change": 0.001,
+        "fs_gripper_dims": [
+          6,
+          13
+        ],
+        "fs_real_action_dim": 14,
+        "fs_action_conditioned": true,
+        "fs_head_hidden": 0,
+        "ck_queries": 4,
+        "ck_nce_w": 0.0,
+        "ck_progress_w": 0.0,
+        "ck_done_w": 0.0,
+        "ck_negatives": [
+          "freeze",
+          "stretch",
+          "gripper_hold"
+        ],
+        "ck_counterfactual_prompt": false,
+        "ck_lora_rank": 0,
+        "ck_step_prompt_prob": 0.5,
+        "ck_done_within": 25,
+        "ck_pc_w": 0.0,
+        "ck_pc_ratio": 1.0,
+        "ck_pc_sg_true": true,
+        "ck_pc_action_dims": 0,
+        "ck_pc_min_remaining": 0,
+        "ck_pc_kinds": [
+          "arm",
+          "object",
+          "motion",
+          "sibling"
+        ],
+        "ck_cf_kinds": [],
+        "ck_sibling_negative": false,
+        "ck_sibling_min_diff": 0.01,
+        "craft_skill_queries": 32,
+        "craft_state_queries": 32,
+        "craft_beta": 0.03,
+        "craft_gamma": 1.0,
+        "craft_tau": 0.1,
+        "craft_aux_samples": 16,
+        "craft_fm_only": true,
+        "craft_heldout_pairs": [
+          "release>close"
+        ],
+        "scale_interface": "bottleneck"
+      },
+      "weight_loader": {
+        "params_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/officialinit_20261104_bottleneck_s1_s42/1000/params",
+        "base_init": false,
+        "seed": 42,
+        "query_mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/query_init_mean_official_pi05.npy"
+      },
+      "pytorch_weight_path": null,
+      "pytorch_training_precision": "bfloat16",
+      "lr_schedule": {
+        "warmup_steps": 200,
+        "peak_lr": 2.5e-05,
+        "decay_steps": 9000,
+        "decay_lr": 1e-06
+      },
+      "optimizer": {
+        "b1": 0.9,
+        "b2": 0.95,
+        "eps": 1e-08,
+        "weight_decay": 1e-10,
+        "clip_gradient_norm": 1.0
+      },
+      "ema_decay": 0.99,
+      "freeze_filter": {
+        "type": "flax.nnx.filterlib.Nothing",
+        "attrs": {}
+      },
+      "data": {
+        "base": {
+          "repo_id": "fore/robotwin2_clean50x50_official_pi05",
+          "assets": {
+            "assets_dir": null,
+            "asset_id": null
+          },
+          "base_config": {
+            "repo_id": null,
+            "asset_id": null,
+            "norm_stats": null,
+            "repack_transforms": {
+              "inputs": [],
+              "outputs": []
+            },
+            "data_transforms": {
+              "inputs": [],
+              "outputs": []
+            },
+            "model_transforms": {
+              "inputs": [],
+              "outputs": []
+            },
+            "use_quantile_norm": false,
+            "action_sequence_keys": [
+              "actions"
+            ],
+            "prompt_from_task": true,
+            "rlds_data_dir": null,
+            "action_space": null,
+            "filter_dict_path": null
+          },
+          "use_delta_joint_actions": true,
+          "default_prompt": null,
+          "adapt_to_pi": false,
+          "repack_transforms": {
+            "inputs": [
+              {
+                "structure": {
+                  "images": {
+                    "cam_high": "observation.images.cam_high",
+                    "cam_left_wrist": "observation.images.cam_left_wrist",
+                    "cam_right_wrist": "observation.images.cam_right_wrist"
+                  },
+                  "state": "observation.state",
+                  "actions": "action",
+                  "prompt": "prompt"
+                }
+              }
+            ],
+            "outputs": []
+          },
+          "action_sequence_keys": [
+            "action"
+          ]
+        }
+      },
+      "assets_base_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/official_training",
+      "checkpoint_base_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints",
+      "seed": 42,
+      "batch_size": 64,
+      "num_workers": 8,
+      "num_train_steps": 9000,
+      "log_interval": 100,
+      "save_interval": 3999,
+      "keep_period": 1000,
+      "overwrite": false,
+      "resume": false,
+      "wandb_enabled": false,
+      "policy_metadata": null,
+      "fsdp_devices": 8
+    }
+  },
+  "query_initialization": {
+    "status": "PASS",
+    "source_checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params",
+    "tensorstore_key": "params.PaliGemma.llm.embedder.input_embedding",
+    "embedding_shape": [
+      257152,
+      2048
+    ],
+    "method": "float64 sum in row chunks4096, divide, float32; same as CraftWeightLoader",
+    "mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/query_init_mean_official_pi05.npy",
+    "mean_sha256": "1e2f937e89d312b807e758a928acbd11a2169a6cdc2ef58e82d941e7205523de",
+    "checkpoint_metadata_sha256": "250d0ad0f6540a5e4bdd70442d6864cef729724f2d23e2dd2cc669563a668d70",
+    "source_is_official_pi05": true,
+    "reuses_b0_mean": false,
+    "max_abs_difference_from_b0_mean": 2.9206275939941406e-06,
+    "query_initialization": "official input embedding mean + Normal(0,0.02^2), numpy seed42; 32skill+32state",
+    "gpu_used": false,
+    "full_policy_arrays_restored": false
+  },
+  "predecessor_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/runtime/EVAL_READY.json",
+  "predecessor_requirement": "Both current scaleup arms have completed 10000 updates; acquire only idle owned-authorized A100-3 GPUs through external watcher.",
+  "automatic_queue_started": false,
+  "evaluation": "Same machine/batch as B0-init bottleneck on frozen scaleup E0/E1 panels; per-task CF exposure unchanged.",
+  "stage_commands": {
+    "s1": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/launch.py",
+      "--stage",
+      "s1",
+      "--mode",
+      "train"
+    ],
+    "main": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/launch.py",
+      "--stage",
+      "main",
+      "--mode",
+      "train"
+    ]
+  }
+}
