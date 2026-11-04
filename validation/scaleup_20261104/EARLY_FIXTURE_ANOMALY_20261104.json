@@ -1,0 +1,26 @@
+{
+  "date_utc": "2026-11-04",
+  "scope": "CPU-only synthetic early evaluation fixture; no simulator or GPU run",
+  "first_run": {
+    "status": "FAILED",
+    "test": "check_early_eval_cpu.py",
+    "tool_session": 91424,
+    "error": "AssertionError at generate_eval_scenes.py:73 while freezing 320 temporary fake expert.pkl files (expert cache SHA assertion)",
+    "observed_root_cause": "Not established",
+    "classification": "Nonfatal fixture anomaly; retained separately from priority tests"
+  },
+  "already_started_rerun": {
+    "status": "PASS",
+    "tool_session": 88256,
+    "extra_observation": "Before freeze, independently compared every fixture cache with its recorded SHA; no mismatch printed. All seven original checks passed.",
+    "result": "EARLY_EVAL_CPU_CHECKS.json",
+    "does_not_erase_first_failure": true
+  },
+  "priority_verification": [
+    "eval/craft_h20_20261101/S43_PRIORITY_CPU_20261104.json: nine checks PASS",
+    "validation/scaleup_20261104/EARLY_PRIORITY_CPU_20261104.json: four checks PASS"
+  ],
+  "gpu_started": false,
+  "remote_calls": false,
+  "additional_fixture_runs_planned": false
+}

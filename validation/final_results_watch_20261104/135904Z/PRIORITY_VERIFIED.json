@@ -1,0 +1,66 @@
+{
+  "gate_phase": "WAIT_S43_REGISTRATION",
+  "allow_low_priority": false,
+  "heartbeat": "2026-11-04T14:08:22.169281+00:00",
+  "controller": 2949331,
+  "keeper": {
+    "status": "RUNNING",
+    "pid": 2948820,
+    "controller": {
+      "pid": 2949331,
+      "ticks": 848750860,
+      "uid": 0,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/controller_s43_priority_20261104.py",
+        "--run"
+      ],
+      "state": "R",
+      "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/controller_s43_priority_20261104.py"
+    },
+    "restarts": 0,
+    "utc": "2026-11-04T14:08:14.821731+00:00"
+  },
+  "early_wait": {
+    "utc": "2026-11-04T14:08:20.925203+00:00",
+    "pending": [
+      "WAIT_S43_REGISTRATION",
+      "bnsdev_20261104_bns43_fm42_e0_r0",
+      "bnsdev_20261104_bns43_control42_e0_r0",
+      "bnsdev_20261104_bns43_control43_e0_r0",
+      "bnsdev_20261104_bns43_fm42_e0_r1",
+      "bnsdev_20261104_bns43_control42_e0_r1",
+      "bnsdev_20261104_bns43_control43_e0_r1",
+      "bnsdev_20261104_bns43_fm42_e1_r0",
+      "bnsdev_20261104_bns43_control42_e1_r0",
+      "bnsdev_20261104_bns43_control43_e1_r0"
+    ]
+  },
+  "s43_step": {
+    "step": 2974,
+    "finite": true,
+    "metrics": {
+      "fm_loss": 0.002473459579050541,
+      "grad_norm": 0.041646722704172134,
+      "loss": 0.002473459579050541,
+      "param_norm": 1807.586181640625
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-04T14:08:18.469882+00:00"
+  }
+}

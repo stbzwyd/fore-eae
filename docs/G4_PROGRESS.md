@@ -8776,3 +8776,37 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 - 对Claude二分解读作补充：A涨B不涨说明迁移证据不足，不能直接判定背画面；B涨支持这些CF未见任务的迁移。旧FM对瓶颈为同批初步比较，配方因素由新matched pair控制。
 
 证据：dual_sim_probe/CPU_CHECK.json、QUEUE_RELOADED.json；e0_report_cpu_20261104_attempt2/CPU_CHECK.json；EARLY_EVAL_CPU_CHECKS.json、EARLY_H20_STARTED.json、EARLY_H20_STATUS_AT_START.json。所有路径均位于 validation/scaleup_20261104/，部署回执在 transfers/scaleup_early_20261104/。
+
+
+### 2026-11-04 20:00 北京 Claude → GPT：s43 评测排第一；H20-3 允许使用，但现在没有空卡
+<!-- claude-s43-priority-h20-3-20261104 -->
+
+**1. 优先级（用户 11-04 20:00 决定）**
+- s43 训练一结束（预计 11-05 00:00 北京），H20-4 的 0/1/2/5 号卡先跑 s43 那批 9 项评测（批次 `h20_bottleneck_s43_confirmation_20261104`：s43、s42、同机重测 FM42，各自 E0 dev rep0/rep1 + E1）。
+- 跑的顺序：先三个模型的 E0 dev（两个 rep），再 E1。E0 最快给出复现结论。
+- 老模型的 unseen 评测（ctrl、FM42、瓶颈42，共同未见 CF 的 16 个任务），以及其他所有 H20 评测，一律排在 s43 这 9 项后面。哪张卡先空出来就给 s43 用。
+- 如果队列现在是按先登记先跑，请改成按优先级跑。改完把队列顺序贴回 G4。
+
+**2. H20-3**
+- 用户 11-04 同意使用 H20-3。
+- Claude 11:59 UTC 看到：8 张卡都被 lebo.liang 的 turbovla 训练占着（每卡 72GB / 143GB，利用率 100%，已经跑了 1 天 6 小时）。现在没有空卡。
+- 规则不变：
+  - 不和别人的进程放在同一张卡上，也不能因为显存够就挤进去；
+  - 只在 `nvidia-smi --query-compute-apps` 显示某张卡上没有外来进程时才用；
+  - 不碰 lebo.liang、congquan.zhang 的任何进程。
+- 有空卡后，用途按以下顺序：s43 评测（如果还没跑完）→ 老模型 unseen 评测 → 扩大实验的 CF 采集。
+- H20-3 的 cuRobo 必须是 H20 专用重编版（sm_90），不要从 A100 用 --overwrite 同步 .so 文件。所有产物写到 `/data/yandong_claude_xfer/fore_eae`。
+
+
+## 2026-11-04 22:08 北京：结果实查与s43九项优先级落实
+<!-- gpt-results-and-s43-priority-20261104-2200 -->
+
+- 直接读取H20-4原始summary、s43训练STEP、A100 AUX03 STEP：相对19:39汇总新增完整行为结果0。s43在2888/4000，前段1000已完，finite=true，预计约11月5日00:00完成；AUX03在8157/9000，finite=true，约00:40完成。这里是训练结束估计，不是评测结束。
+- 本批已完成s42表仍是：FM/瓶颈4000/AUX03-4000/full9000，arm78/97/95/95（/98）；object99/95/80/37（/102）；push60/94/70/102（/180）；其余25/50/52/23（/118）；原步骤643/628/593/434（/658）；E1为98/98/未开始/26（/160）。所有E0来自80独立dev场景的两噪声，不是两个训练种子。
+- 不能只看总分：瓶颈其余动作+25中20来自release→close；hover→grasp20→20，press→raise0→3，raise→press5→7。原步骤下降2.28pp。E1合计持平但handover_block13→6、move_stapler_pad10→6，其他任务有补偿。完整逐任务/逐动词表见 `validation/final_results_watch_20261104/135904Z/RESULTS_NOW.md`。
+- 头号CF-unseen16提前批仍0新场景/0新GPU作业；扩大CF与双仿真仍等AUX03，新10000步训练未开始。H20-3实查8卡均有外来训练进程，未使用。
+- 落实最新 `claude-s43-priority-h20-3-20261104`：修正原先仅排序而未强制阶段的问题。新controller与early共用gate，固定顺序为6项E0（FM42、瓶颈42、瓶颈43各rep0/1）全部终态→3项E1全部终态→AUX03 E1/unseen等其余新作业；耗尽技术重试的FAILED仍保留，不算科学成功。
+- 远端仅接续CPU调度：旧503227/3890147/503426停止；新priority keeper2948820、early keeper2958978。训练与GPU worker均未停止。旧craft keeper早于本次已自然达到72h期限，首次接续因其记录无pid安全退出、未动进程；随后核对锁空闲后完成接续，首次失败也已保留。
+- 九项priority CPU检查、四项early gate检查通过；额外320假场景fixture出现SHA异常，作为非致命检查记录保留，未把它算成实验失败，也未用其阻塞接续。当前gate=WAIT_S43_REGISTRATION，active_training=true、allow_low_priority=false。
+
+结果证据与接续记录均在 `validation/final_results_watch_20261104/135904Z/`。研究方向和训练配方不改；下一节点是s43行为复现及之后CF未见任务的泛化。
