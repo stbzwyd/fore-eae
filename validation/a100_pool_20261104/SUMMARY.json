@@ -1,0 +1,46 @@
+{
+  "hosts": [
+    {
+      "hostname": "deepx-a100-40g-1",
+      "endpoint": "a100-1",
+      "idle_gpu_indices": [],
+      "cpu_count": 96,
+      "meminfo": {
+        "MemTotal": "1857743960 kB",
+        "MemAvailable": "1770780416 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "shared_file_sha256_match_local": true,
+      "paths_all_present": true,
+      "evidence": "validation/a100_pool_20261104/a100-1.json",
+      "gpu_started": false
+    },
+    {
+      "hostname": "deepx-a100-40g-2",
+      "endpoint": "a100-2",
+      "idle_gpu_indices": [],
+      "cpu_count": 96,
+      "meminfo": {
+        "MemTotal": "1857743984 kB",
+        "MemAvailable": "1707969340 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "shared_file_sha256_match_local": true,
+      "paths_all_present": true,
+      "evidence": "validation/a100_pool_20261104/a100-2.json",
+      "gpu_started": false
+    }
+  ],
+  "read_only": true,
+  "new_login_or_otp": false,
+  "eligible_when_idle": [
+    "private CF collection chunks from frozen TRAIN_DATA_MANIFEST",
+    "authorized fresh clean/hard expert scene generation",
+    "same-machine matched FM42/bottleneck E0/E1 evaluations",
+    "already-authorized expanded FM/bottleneck training after data readiness"
+  ],
+  "scheduler_adaptation_needed": "Existing scaleup launch_eval hostname allow-list excludes A100-1/2; GPU lock paths are shared without hostname. A multi-host wrapper must use per-host GPU locks and explicit chunk assignment before dispatch; do not run an unpartitioned duplicate full collection.",
+  "current_dispatch": "NONE: all GPU indices 0..7 on both hosts owned by sipei.fang"
+}
