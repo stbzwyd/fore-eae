@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "ready_only_s43_priority_and_e0_before_e1",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_checkpoint_does_not_launch_policy",
+      "status": "PASS"
+    },
+    {
+      "name": "scene_yield_after_original_progress_not_on_technical_failure",
+      "status": "PASS"
+    },
+    {
+      "name": "shared_claim_protects_other_host_and_original_worker",
+      "status": "PASS"
+    },
+    {
+      "name": "pause_and_ready_s43_win_environment_retry_requeues",
+      "status": "PASS"
+    },
+    {
+      "name": "eight_gpu_lanes_without_two_card_cap",
+      "status": "PASS"
+    },
+    {
+      "name": "surviving_cpu_components_adopted_without_duplicate_launch",
+      "status": "PASS"
+    },
+    {
+      "name": "h20_1_2_host_scoped_locks_and_actual_gpu_checks",
+      "status": "PASS"
+    },
+    {
+      "name": "configurable_source_e_and_shared_runtime_plan",
+      "status": "PASS"
+    },
+    {
+      "name": "scene_cpu_waiters_not_limited_to_first_eight_tasks",
+      "status": "PASS"
+    }
+  ],
+  "check_count": 10,
+  "gpu_started": false,
+  "remote_operations": false,
+  "utc": "2026-11-04T15:36:21.300684+00:00",
+  "fixtures": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/cpu_checks/1793806580503416902"
+}
