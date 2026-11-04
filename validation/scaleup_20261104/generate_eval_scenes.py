@@ -63,7 +63,9 @@ def worker(a):
 
 def freeze(a):
  plan=read(HERE/'EVAL_PLAN.json');panels={};entries=[];cases=[];missing=[];coverage={};allseeds=[]
- for task in plan['tasks50']:
+ tasks=a.tasks.split(',') if getattr(a,'tasks',None) else plan['tasks50']
+ assert len(tasks)==len(set(tasks)) and set(tasks)<=set(plan['tasks50'])
+ for task in tasks:
   state=read(a.root/'runtime'/task/'COMPLETE.json')
   if not state or not state['complete']:missing.append(task);continue
   p=a.root/'panels'/(task+'.json');panels[task]=dict(path=str(p),sha256=sha(p));coverage[task]=[r['coverage'] for r in state['accepted']]
@@ -74,12 +76,14 @@ def freeze(a):
     for variant in ['standard','swap']:
      cases.append(dict(task=task,episode=r['episode'],seed=r['seed'],source_language=r['language'],default_arm=r['default_arm'],requested_arm=r['default_arm'] if variant=='standard' else {'left':'right','right':'left'}[r['default_arm']],variant=variant))
  if missing:print(json.dumps({'status':'WAIT_EXPERT_TASKS','missing_tasks':missing}));return 2
- assert len(entries)==1000 and len(set(allseeds))==1000 and len(cases)==240
+ expected=sum(plan['candidates'][t]['target_accepted'] for t in tasks)
+ expected_variants=sum(plan['candidates'][t]['target_accepted']*2 for t in tasks if t in plan['variant_tasks6'])
+ assert len(entries)==expected and len(set(allseeds))==expected and len(cases)==expected_variants
  write(a.root/'expert/MANIFEST.json',dict(status='FROZEN_COMPLETE',schema_version=1,entries=entries,not_training_data=True,selection_rule='Same qualification rollout generated path and caption; no model outcomes'))
  write(a.root/'SUPPORT_COVERAGE.json',dict(status='CANDIDATE_CONDITION_COVERAGE_NOT_BEHAVIOR_VALIDATION',tasks=coverage,judged_motion_pairs=sorted('->'.join(x)for x in JUDGED),unsupported_conditions_excluded_not_failures=True))
  write(a.root/'VARIANT_CASES.json',dict(cases=cases,per_task_scenes=20,conditions=['standard','swap']))
- write(a.root/'MANIFEST.json',dict(status='FROZEN_COMPLETE',plan_sha256=sha(HERE/'EVAL_PLAN.json'),tasks=plan['tasks50'],panels=panels,expert_manifest_sha256=sha(a.root/'expert/MANIFEST.json'),scenes=1000,policy_based_selection=False,seed_disjoint_from_train_reserved=True))
- print(json.dumps({'status':'FROZEN_COMPLETE','scenes':1000,'variant_cases':240}));return 0
+ write(a.root/'MANIFEST.json',dict(status='FROZEN_COMPLETE',plan_sha256=sha(HERE/'EVAL_PLAN.json'),tasks=tasks,panels=panels,expert_manifest_sha256=sha(a.root/'expert/MANIFEST.json'),scenes=expected,policy_based_selection=False,seed_disjoint_from_train_reserved=True))
+ print(json.dumps({'status':'FROZEN_COMPLETE','scenes':expected,'variant_cases':expected_variants}));return 0
 
 def launch(a):
  import eae_launch
@@ -91,7 +95,7 @@ def launch(a):
  return subprocess.call(command,env=env,pass_fds=(lock.fileno(),))
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('command',choices=['task','worker','freeze']);p.add_argument('--root',type=Path,required=True);p.add_argument('--task');p.add_argument('--gpu',type=int);a=p.parse_args();a.root=a.root.resolve()
+ p=argparse.ArgumentParser();p.add_argument('command',choices=['task','worker','freeze']);p.add_argument('--root',type=Path,required=True);p.add_argument('--task');p.add_argument('--tasks',help='Optional freeze-only task subset; default all 50');p.add_argument('--gpu',type=int);a=p.parse_args();a.root=a.root.resolve()
  if a.command=='task' and(a.gpu is None or not a.task):p.error('task requires --gpu and --task')
  if a.command=='worker' and not a.task:p.error('worker requires --task')
  sys.exit({'task':launch,'worker':worker,'freeze':freeze}[a.command](a))

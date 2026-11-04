@@ -31,6 +31,7 @@ MANIFEST = ROOT / "validation/scaleup_20261104/TRAIN_DATA_MANIFEST.json"
 SIM = ROOT.parents[2] / "benchmarks/envs/robotwin-sim/bin/python"
 PY = "/usr/bin/python3"
 STAGES = [
+    ("dual_sim_probe", [PY, "-u", "-B", str(HERE/"probe_dual_sim.py"), "--gpus", "0,1", "--execute"]),
     ("cf", [PY, "-u", "-B", str(HERE/"collect_cf.py"), "--gpus", "0,1,2,3,4,5,6,7", "--execute"]),
     ("push_prepare", [PY, "-u", "-B", str(HERE/"push_pairs.py"), "prepare"]),
     ("push_collect", [PY, "-u", "-B", str(HERE/"push_pairs.py"), "collect", "--gpus", "0,1,2,3,4,5,6,7", "--execute"]),
@@ -125,6 +126,16 @@ def check_stage(label):
     return True, ""
 
 
+def selected_cf_command(command):
+    """A failed optimization probe falls back to the established single lane."""
+    receipt = ROOT/"validation/scaleup_20261104/dual_sim_probe/SELECTION.json"
+    result = read(receipt)
+    sims = result.get("selected_sims_per_gpu", 1) if result.get("complete") else 1
+    if sims not in (1, 2):
+        sims = 1
+    return [*command, "--sims-per-gpu", str(sims)], sims
+
+
 def finalize(directory, label):
     receipt = read(directory/"STARTED.json")
     ex = read(directory/"EXIT.json")
@@ -202,7 +213,20 @@ def run():
             claim_drain()
             progress("AUX03已完成且8卡均空闲；扩大数据链取得既有GPU锁，drain转交scaleup_20261104。")
             for label,command in STAGES:
-                run_stage(label,command,handles)
+                if label == "cf":
+                    command, sims = selected_cf_command(command)
+                    progress(f"双仿真小样本测试已结束，正式CF采集使用每卡{sims}进程；选择和失败原件见validation/scaleup_20261104/dual_sim_probe。")
+                if label == "dual_sim_probe":
+                    try:
+                        run_stage(label,command,handles)
+                    except Exception as exc:
+                        # A throughput optimization is never a data/learning gate.
+                        receipt=ROOT/"validation/scaleup_20261104/dual_sim_probe/SELECTION.json"
+                        if not receipt.exists():
+                            q.atomic(receipt,dict(complete=True,selected_sims_per_gpu=1,status="fallback_one",reason=repr(exc),utc=q.utc()))
+                        progress("双仿真测试故障已保留，退回每卡1进程继续采集："+repr(exc))
+                else:
+                    run_stage(label,command,handles)
             ready = Path(read(MANIFEST)["combined_cf_path"])/"DATA_READY.json"
             q.state("DATA_READY",ready_receipt=str(ready),drain_owner=OWNER)
             progress(f"扩大数据全部完成：`{ready.relative_to(ROOT)}`。释放本批GPU锁，保留drain给FM/瓶颈训练对接续。")

@@ -1,0 +1,25 @@
+{
+  "utc": "20261104T113833Z",
+  "returncode": 0,
+  "stdout": "{\"status\": \"DEPLOYED\", \"source_sha256\": {\"validation/scaleup_20261104/early_eval_queue.py\": \"7b29a0618c913fbbcf84d433a2c5055ba1b4e0089db2340865d596a97d32c6a3\", \"validation/scaleup_20261104/early_launch_eval.py\": \"5745ae9751f63a520861ef7a9a98ad68cf34fc2e610f4b66e79b21a86acfc243\", \"validation/scaleup_20261104/generate_eval_scenes.py\": \"247a6b2f5d6a56578bb0d9ba5a580081bb78c8a766820c136114a90b40a7b028\", \"validation/scaleup_20261104/prepare_eval.py\": \"fd8d140e234459e6fb96429191dc4ed4764ce511872ea85b5eb31fddf11f9ac4\", \"validation/scaleup_20261104/launch_eval.py\": \"de3c078229bde07f1ff43088b8c4a8a908d265b63f1a95319c919a2224c6b04e\", \"validation/scaleup_20261104/cf_feasibility_worker.py\": \"4c9784a82942215ae5d5166daed2c166757ceb44560e611cef454d77a05736f1\", \"validation/scaleup_20261104/analyze_e0.py\": \"567ffc916ed804e13c7f5d20f7400150aaed957a38621da417e23effdea08d3e\", \"validation/scaleup_20261104/e0_cohorts.py\": \"dbe576c180e53e4a37e0612c8895064b1f7a25b8fa0a2abbd6f21bad22fff39d\", \"validation/scaleup_20261104/report_e0_support.py\": \"5716abe7ffc7ad29815ed73b92e0d1e7d8a2b28a0bce89935152a95f55cee7e9\", \"validation/scaleup_20261104/EVAL_PLAN.json\": \"e50786eb8735ad0119c1bbec281f5a93812a0c059033ff4fccfc2ef0bd6c191e\", \"validation/scaleup_20261104/TRAIN_DATA_MANIFEST.json\": \"b500229cf1cc8791bde2c86383e9609d4e233352a0276f50726e813dea5642fe\", \"validation/scaleup_20261104/MODEL_EXPOSURE_20261104.json\": \"d157bd1db6cc5909b03d8cf50f2c0704492074370ec0b615b5fb9d761954663c\", \"validation/scaleup_20261104/EARLY_EVAL_README.md\": \"3173a638faea3e00c266fb5ce0646116d283ffdb1b629b93cbc7c901384c5267\", \"validation/scaleup_20261104/E0_UNSEEN_ADDENDUM_20261104.md\": \"0e47056c54a7cdb32b968eb66f89b8189aeea121b03cc435c1a812ee501ffc1b\", \"training/scaleup_20261104/train_runner.py\": \"36679fbe0f5e6b5a2c6e9d356f1b5ae1bf4e93a171e8676a5395e3fbe233282b\", \"training/craft_20261031/train_runner.py\": \"c84d0c1488be527024a39659197baf03e8d0e105f2c10fbeb243f400acb9835b\"}, \"archive_sha256\": \"ce5fb286e1f208f95b0069e2c4b171406aa58a28d63af166cf33d9cd14c1a241\", \"plan\": {\"status\": \"PLAN_ONLY\", \"host\": \"dsw-256313-7c5577578f-l44qk\", \"tasks\": [\"adjust_bottle\", \"place_shoe\", \"place_object_stand\", \"stack_blocks_three\", \"stack_bowls_two\", \"shake_bottle\", \"rotate_qrcode\", \"move_playingcard_away\", \"blocks_ranking_rgb\", \"handover_mic\", \"place_mouse_pad\", \"place_object_basket\", \"place_container_plate\", \"place_can_basket\", \"stack_blocks_two\", \"place_object_scale\"], \"scene_count\": 320, \"e0_model_scene_noise_pairs\": 1920, \"model_jobs\": 96, \"b0_jobs\": 16, \"feasibility_jobs\": 16, \"max_gpus\": 2, \"shared_root\": \"/data/yandong_claude_xfer/fore_eae/validation/scaleup_20261104_early_h20\", \"no_e1\": true, \"no_gpu_started\": true}, \"models\": \"/data/yandong_claude_xfer/fore_eae/validation/scaleup_20261104_early_h20/DEPLOY_MODELS.json\", \"cpu_imports\": \"CPU_IMPORT_OK\", \"gpu_started\": false}\n",
+  "stderr": "",
+  "archive_sha256": "ce5fb286e1f208f95b0069e2c4b171406aa58a28d63af166cf33d9cd14c1a241",
+  "source_sha256": {
+    "validation/scaleup_20261104/early_eval_queue.py": "7b29a0618c913fbbcf84d433a2c5055ba1b4e0089db2340865d596a97d32c6a3",
+    "validation/scaleup_20261104/early_launch_eval.py": "5745ae9751f63a520861ef7a9a98ad68cf34fc2e610f4b66e79b21a86acfc243",
+    "validation/scaleup_20261104/generate_eval_scenes.py": "247a6b2f5d6a56578bb0d9ba5a580081bb78c8a766820c136114a90b40a7b028",
+    "validation/scaleup_20261104/prepare_eval.py": "fd8d140e234459e6fb96429191dc4ed4764ce511872ea85b5eb31fddf11f9ac4",
+    "validation/scaleup_20261104/launch_eval.py": "de3c078229bde07f1ff43088b8c4a8a908d265b63f1a95319c919a2224c6b04e",
+    "validation/scaleup_20261104/cf_feasibility_worker.py": "4c9784a82942215ae5d5166daed2c166757ceb44560e611cef454d77a05736f1",
+    "validation/scaleup_20261104/analyze_e0.py": "567ffc916ed804e13c7f5d20f7400150aaed957a38621da417e23effdea08d3e",
+    "validation/scaleup_20261104/e0_cohorts.py": "dbe576c180e53e4a37e0612c8895064b1f7a25b8fa0a2abbd6f21bad22fff39d",
+    "validation/scaleup_20261104/report_e0_support.py": "5716abe7ffc7ad29815ed73b92e0d1e7d8a2b28a0bce89935152a95f55cee7e9",
+    "validation/scaleup_20261104/EVAL_PLAN.json": "e50786eb8735ad0119c1bbec281f5a93812a0c059033ff4fccfc2ef0bd6c191e",
+    "validation/scaleup_20261104/TRAIN_DATA_MANIFEST.json": "b500229cf1cc8791bde2c86383e9609d4e233352a0276f50726e813dea5642fe",
+    "validation/scaleup_20261104/MODEL_EXPOSURE_20261104.json": "d157bd1db6cc5909b03d8cf50f2c0704492074370ec0b615b5fb9d761954663c",
+    "validation/scaleup_20261104/EARLY_EVAL_README.md": "3173a638faea3e00c266fb5ce0646116d283ffdb1b629b93cbc7c901384c5267",
+    "validation/scaleup_20261104/E0_UNSEEN_ADDENDUM_20261104.md": "0e47056c54a7cdb32b968eb66f89b8189aeea121b03cc435c1a812ee501ffc1b",
+    "training/scaleup_20261104/train_runner.py": "36679fbe0f5e6b5a2c6e9d356f1b5ae1bf4e93a171e8676a5395e3fbe233282b",
+    "training/craft_20261031/train_runner.py": "c84d0c1488be527024a39659197baf03e8d0e105f2c10fbeb243f400acb9835b"
+  }
+}

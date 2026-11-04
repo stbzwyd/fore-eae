@@ -1,0 +1,690 @@
+{
+  "schema_version": 1,
+  "models": {
+    "ctrl42": {
+      "tasks_with_positive_cf": [],
+      "tasks_by_positive_kind": {
+        "arm": [],
+        "object": [],
+        "motion": []
+      },
+      "evidence": {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/logs/train_s3B_ctrl_5k_g8.log",
+        "launch_cf_demos": null,
+        "launch_cf_fraction": null
+      },
+      "e0_tasks_without_positive_cf": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "handover_mic",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "place_can_basket",
+        "place_container_plate",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_shoe",
+        "rotate_qrcode",
+        "shake_bottle",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_two"
+      ],
+      "base_normal_demonstration_tasks": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "dump_bin_bigbin",
+        "grab_roller",
+        "handover_block",
+        "handover_mic",
+        "hanging_mug",
+        "lift_pot",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "open_laptop",
+        "open_microwave",
+        "pick_diverse_bottles",
+        "pick_dual_bottles",
+        "place_a2b_left",
+        "place_a2b_right",
+        "place_bread_basket",
+        "place_bread_skillet",
+        "place_burger_fries",
+        "place_can_basket",
+        "place_cans_plasticbox",
+        "place_container_plate",
+        "place_dual_shoes",
+        "place_empty_cup",
+        "place_fan",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_phone_stand",
+        "place_shoe",
+        "press_stapler",
+        "put_bottles_dustbin",
+        "put_object_cabinet",
+        "rotate_qrcode",
+        "scan_object",
+        "shake_bottle",
+        "shake_bottle_horizontally",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_three",
+        "stack_bowls_two",
+        "stamp_seal",
+        "turn_switch"
+      ]
+    },
+    "fm42": {
+      "status": "OBSERVED_SEGMENTS",
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z/segments.json",
+      "sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28",
+      "segments": 1627,
+      "segments_by_task": {
+        "beat_block_hammer": {
+          "true": 91,
+          "arm": 30,
+          "object": 30,
+          "motion": 1
+        },
+        "blocks_ranking_size": {
+          "true": 379,
+          "object": 195,
+          "arm": 11,
+          "motion": 19
+        },
+        "click_alarmclock": {
+          "true": 60
+        },
+        "click_bell": {
+          "true": 89,
+          "arm": 29
+        },
+        "handover_block": {
+          "true": 223,
+          "arm": 47,
+          "motion": 16
+        },
+        "move_can_pot": {
+          "true": 107,
+          "motion": 17
+        },
+        "move_pillbottle_pad": {
+          "true": 90,
+          "arm": 26,
+          "object": 28
+        },
+        "move_stapler_pad": {
+          "true": 92,
+          "object": 30,
+          "arm": 15,
+          "motion": 2
+        }
+      },
+      "frames_by_task": {
+        "beat_block_hammer": {
+          "true": 3581,
+          "arm": 2172,
+          "object": 2399,
+          "motion": 92
+        },
+        "blocks_ranking_size": {
+          "true": 15094,
+          "object": 13428,
+          "arm": 896,
+          "motion": 1518
+        },
+        "click_alarmclock": {
+          "true": 906
+        },
+        "click_bell": {
+          "true": 2303,
+          "arm": 1965
+        },
+        "handover_block": {
+          "true": 9574,
+          "arm": 3039,
+          "motion": 1449
+        },
+        "move_can_pot": {
+          "true": 5969,
+          "motion": 1568
+        },
+        "move_pillbottle_pad": {
+          "true": 4514,
+          "arm": 2000,
+          "object": 1932
+        },
+        "move_stapler_pad": {
+          "true": 4849,
+          "object": 2144,
+          "arm": 1239,
+          "motion": 169
+        }
+      },
+      "tasks_by_positive_kind": {
+        "true": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "arm": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_bell",
+          "handover_block",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "object": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "motion": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "handover_block",
+          "move_can_pot",
+          "move_stapler_pad"
+        ]
+      },
+      "tasks_with_positive_cf": [
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad"
+      ],
+      "factual_only_in_cf_package": [
+        "click_alarmclock"
+      ],
+      "negative_captions_are_not_positive_demonstrations": true,
+      "evidence": {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/motion_a100_20261027/plan.json",
+        "sha256": "821533eec6a16dbf24e27e122ac8e1566ac2c6eed41230f8dfb57022973d049e",
+        "cf_fraction": 0.25
+      },
+      "e0_tasks_without_positive_cf": [
+        "adjust_bottle",
+        "blocks_ranking_rgb",
+        "click_alarmclock",
+        "handover_mic",
+        "move_playingcard_away",
+        "place_can_basket",
+        "place_container_plate",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_shoe",
+        "rotate_qrcode",
+        "shake_bottle",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_two"
+      ],
+      "base_normal_demonstration_tasks": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "dump_bin_bigbin",
+        "grab_roller",
+        "handover_block",
+        "handover_mic",
+        "hanging_mug",
+        "lift_pot",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "open_laptop",
+        "open_microwave",
+        "pick_diverse_bottles",
+        "pick_dual_bottles",
+        "place_a2b_left",
+        "place_a2b_right",
+        "place_bread_basket",
+        "place_bread_skillet",
+        "place_burger_fries",
+        "place_can_basket",
+        "place_cans_plasticbox",
+        "place_container_plate",
+        "place_dual_shoes",
+        "place_empty_cup",
+        "place_fan",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_phone_stand",
+        "place_shoe",
+        "press_stapler",
+        "put_bottles_dustbin",
+        "put_object_cabinet",
+        "rotate_qrcode",
+        "scan_object",
+        "shake_bottle",
+        "shake_bottle_horizontally",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_three",
+        "stack_bowls_two",
+        "stamp_seal",
+        "turn_switch"
+      ]
+    },
+    "bottleneck42": {
+      "status": "OBSERVED_SEGMENTS",
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z/segments.json",
+      "sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28",
+      "segments": 1627,
+      "segments_by_task": {
+        "beat_block_hammer": {
+          "true": 91,
+          "arm": 30,
+          "object": 30,
+          "motion": 1
+        },
+        "blocks_ranking_size": {
+          "true": 379,
+          "object": 195,
+          "arm": 11,
+          "motion": 19
+        },
+        "click_alarmclock": {
+          "true": 60
+        },
+        "click_bell": {
+          "true": 89,
+          "arm": 29
+        },
+        "handover_block": {
+          "true": 223,
+          "arm": 47,
+          "motion": 16
+        },
+        "move_can_pot": {
+          "true": 107,
+          "motion": 17
+        },
+        "move_pillbottle_pad": {
+          "true": 90,
+          "arm": 26,
+          "object": 28
+        },
+        "move_stapler_pad": {
+          "true": 92,
+          "object": 30,
+          "arm": 15,
+          "motion": 2
+        }
+      },
+      "frames_by_task": {
+        "beat_block_hammer": {
+          "true": 3581,
+          "arm": 2172,
+          "object": 2399,
+          "motion": 92
+        },
+        "blocks_ranking_size": {
+          "true": 15094,
+          "object": 13428,
+          "arm": 896,
+          "motion": 1518
+        },
+        "click_alarmclock": {
+          "true": 906
+        },
+        "click_bell": {
+          "true": 2303,
+          "arm": 1965
+        },
+        "handover_block": {
+          "true": 9574,
+          "arm": 3039,
+          "motion": 1449
+        },
+        "move_can_pot": {
+          "true": 5969,
+          "motion": 1568
+        },
+        "move_pillbottle_pad": {
+          "true": 4514,
+          "arm": 2000,
+          "object": 1932
+        },
+        "move_stapler_pad": {
+          "true": 4849,
+          "object": 2144,
+          "arm": 1239,
+          "motion": 169
+        }
+      },
+      "tasks_by_positive_kind": {
+        "true": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_alarmclock",
+          "click_bell",
+          "handover_block",
+          "move_can_pot",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "arm": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "click_bell",
+          "handover_block",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "object": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "move_pillbottle_pad",
+          "move_stapler_pad"
+        ],
+        "motion": [
+          "beat_block_hammer",
+          "blocks_ranking_size",
+          "handover_block",
+          "move_can_pot",
+          "move_stapler_pad"
+        ]
+      },
+      "tasks_with_positive_cf": [
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad"
+      ],
+      "factual_only_in_cf_package": [
+        "click_alarmclock"
+      ],
+      "negative_captions_are_not_positive_demonstrations": true,
+      "evidence": {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261101_objective_fix/launch.py",
+        "sha256": "8d235ffe0cd9036e6b00a198bb3539db150ffc6592aacefcd2cd6119dfe327c0",
+        "cf_fraction": 0.25
+      },
+      "e0_tasks_without_positive_cf": [
+        "adjust_bottle",
+        "blocks_ranking_rgb",
+        "click_alarmclock",
+        "handover_mic",
+        "move_playingcard_away",
+        "place_can_basket",
+        "place_container_plate",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_shoe",
+        "rotate_qrcode",
+        "shake_bottle",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_two"
+      ],
+      "base_normal_demonstration_tasks": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "dump_bin_bigbin",
+        "grab_roller",
+        "handover_block",
+        "handover_mic",
+        "hanging_mug",
+        "lift_pot",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "open_laptop",
+        "open_microwave",
+        "pick_diverse_bottles",
+        "pick_dual_bottles",
+        "place_a2b_left",
+        "place_a2b_right",
+        "place_bread_basket",
+        "place_bread_skillet",
+        "place_burger_fries",
+        "place_can_basket",
+        "place_cans_plasticbox",
+        "place_container_plate",
+        "place_dual_shoes",
+        "place_empty_cup",
+        "place_fan",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_phone_stand",
+        "place_shoe",
+        "press_stapler",
+        "put_bottles_dustbin",
+        "put_object_cabinet",
+        "rotate_qrcode",
+        "scan_object",
+        "shake_bottle",
+        "shake_bottle_horizontally",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_three",
+        "stack_bowls_two",
+        "stamp_seal",
+        "turn_switch"
+      ]
+    },
+    "expanded_fm": {
+      "status": "PENDING_SEGMENTS",
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1/segments.json",
+      "tasks_with_positive_cf": null,
+      "intended_cf_task_families": [
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad",
+        "blocks_ranking_rgb",
+        "handover_mic",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_container_plate",
+        "place_can_basket",
+        "stack_blocks_two",
+        "place_object_scale"
+      ],
+      "e0_tasks_without_positive_cf": null,
+      "base_normal_demonstration_tasks": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "dump_bin_bigbin",
+        "grab_roller",
+        "handover_block",
+        "handover_mic",
+        "hanging_mug",
+        "lift_pot",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "open_laptop",
+        "open_microwave",
+        "pick_diverse_bottles",
+        "pick_dual_bottles",
+        "place_a2b_left",
+        "place_a2b_right",
+        "place_bread_basket",
+        "place_bread_skillet",
+        "place_burger_fries",
+        "place_can_basket",
+        "place_cans_plasticbox",
+        "place_container_plate",
+        "place_dual_shoes",
+        "place_empty_cup",
+        "place_fan",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_phone_stand",
+        "place_shoe",
+        "press_stapler",
+        "put_bottles_dustbin",
+        "put_object_cabinet",
+        "rotate_qrcode",
+        "scan_object",
+        "shake_bottle",
+        "shake_bottle_horizontally",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_three",
+        "stack_bowls_two",
+        "stamp_seal",
+        "turn_switch"
+      ]
+    },
+    "expanded_bottleneck": {
+      "status": "PENDING_SEGMENTS",
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1/segments.json",
+      "tasks_with_positive_cf": null,
+      "intended_cf_task_families": [
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad",
+        "blocks_ranking_rgb",
+        "handover_mic",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_container_plate",
+        "place_can_basket",
+        "stack_blocks_two",
+        "place_object_scale"
+      ],
+      "e0_tasks_without_positive_cf": null,
+      "base_normal_demonstration_tasks": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "dump_bin_bigbin",
+        "grab_roller",
+        "handover_block",
+        "handover_mic",
+        "hanging_mug",
+        "lift_pot",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "open_laptop",
+        "open_microwave",
+        "pick_diverse_bottles",
+        "pick_dual_bottles",
+        "place_a2b_left",
+        "place_a2b_right",
+        "place_bread_basket",
+        "place_bread_skillet",
+        "place_burger_fries",
+        "place_can_basket",
+        "place_cans_plasticbox",
+        "place_container_plate",
+        "place_dual_shoes",
+        "place_empty_cup",
+        "place_fan",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_phone_stand",
+        "place_shoe",
+        "press_stapler",
+        "put_bottles_dustbin",
+        "put_object_cabinet",
+        "rotate_qrcode",
+        "scan_object",
+        "shake_bottle",
+        "shake_bottle_horizontally",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_three",
+        "stack_bowls_two",
+        "stamp_seal",
+        "turn_switch"
+      ]
+    }
+  },
+  "common_old_model_cf_unseen16": [
+    "adjust_bottle",
+    "blocks_ranking_rgb",
+    "handover_mic",
+    "move_playingcard_away",
+    "place_can_basket",
+    "place_container_plate",
+    "place_mouse_pad",
+    "place_object_basket",
+    "place_object_scale",
+    "place_object_stand",
+    "place_shoe",
+    "rotate_qrcode",
+    "shake_bottle",
+    "stack_blocks_three",
+    "stack_blocks_two",
+    "stack_bowls_two"
+  ],
+  "interpretation": "CF-unseen excludes positive counterfactual demos; normal base demos were seen.",
+  "old_pairing_note": "Old FM has check auxiliary losses; old bottleneck uses FM only. This is preliminary, not the new matched-recipe comparison.",
+  "created_utc": "2026-11-04T11:33:08.837964+00:00",
+  "frozen_historical_evidence": true
+}

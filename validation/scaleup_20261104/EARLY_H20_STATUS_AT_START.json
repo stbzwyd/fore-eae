@@ -1,0 +1,26 @@
+{
+  "current": {
+    "phase": "RUNNING",
+    "utc": "2026-11-04T11:39:09.792520+00:00",
+    "owner": {
+      "pid": 503426,
+      "start_ticks": 847861860
+    },
+    "stage": "generate_scenes",
+    "queued": 14,
+    "lanes": 2,
+    "max_gpus": 2
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "child": {
+      "pid": 503426,
+      "start_ticks": 847861860
+    },
+    "utc": "2026-11-04T11:39:09.767195+00:00",
+    "attempt": 0
+  },
+  "active_jobs": [],
+  "mount": "nfs    /data\n",
+  "gpus": "0, 68249, 100\n1, 68245, 100\n2, 68245, 100\n3, 16811, 48\n4, 16847, 45\n5, 68245, 100\n6, 16875, 79\n7, 16619, 59\n"
+}

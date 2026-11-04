@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": {
+    "held8_first_newcf8_second_same_reserved_seeds": true,
+    "subset_freeze320_keeps_original_plan_sha": true,
+    "96_paired_e0_plus16_b0_no_e1": true,
+    "both_locks_and_actual_memory_process_guard": true,
+    "pending_s43_precedes_any_new_early_gpu_job": true,
+    "physical_gpu_inheritance_and_shared_caches": true,
+    "no_a100_drain_import_or_mutation": true
+  },
+  "gpu_launched": false,
+  "remote_calls": false,
+  "root_followup_checks": [
+    "CPU jobs hide CUDA devices",
+    "expert support emitted before paired model jobs"
+  ],
+  "source_sha256": {
+    "early_eval_queue.py": "7b29a0618c913fbbcf84d433a2c5055ba1b4e0089db2340865d596a97d32c6a3",
+    "early_launch_eval.py": "5745ae9751f63a520861ef7a9a98ad68cf34fc2e610f4b66e79b21a86acfc243",
+    "generate_eval_scenes.py": "247a6b2f5d6a56578bb0d9ba5a580081bb78c8a766820c136114a90b40a7b028",
+    "prepare_eval.py": "fd8d140e234459e6fb96429191dc4ed4764ce511872ea85b5eb31fddf11f9ac4"
+  }
+}

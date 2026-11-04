@@ -1,0 +1,20 @@
+{
+  "evaluation_id": "scaleup1104_early_h20_deployment",
+  "name": "旧模型CF未见16任务提前E0与双仿真采集接入",
+  "status": "QUEUED_WAIT_FREE_GPUS",
+  "eval_machine": "h20-4",
+  "eval_batch": "scaleup_20261104_fresh_v1_early_h20",
+  "seed": "训练s42；评测噪声0/1",
+  "data_change": "固定正确步骤命令；旧模型同批未见CF16任务；主比较16/8分组；不新增训练",
+  "train_machine_batch": "既有ctrl/FM/瓶颈42；新扩大训练不等待本早评",
+  "eval_set_n": "计划16任务×20场×2噪声/模型；当前新GPU作业0",
+  "whole": "本早评仅E0，整任务保持原队列",
+  "verdict": "部署与CPU检查通过；等待空卡，不是行为结果。双仿真GPU验证待AUX03结束。",
+  "observed_utc": "2026-11-04T11:39:46.879802+00:00",
+  "sources": [
+    "validation/scaleup_20261104/EARLY_H20_STARTED.json",
+    "validation/scaleup_20261104/EARLY_H20_STATUS_AT_START.json",
+    "validation/scaleup_20261104/dual_sim_probe/QUEUE_RELOADED.json",
+    "validation/scaleup_20261104/e0_report_cpu_20261104_attempt2/CPU_CHECK.json"
+  ]
+}

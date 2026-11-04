@@ -34,6 +34,7 @@ def attempt(job,gpu):
                             locks=q.acquire([gpu]) or [];time.sleep(1 if locks else 20)
                     env=eae_launch.clean_environment()
                     if gpu is not None and job.get('sim'):env=eae_launch.sim_environment(env,gpu)
+                    if gpu is None:env.update(CUDA_VISIBLE_DEVICES='',JAX_PLATFORM_NAME='cpu')
                     env.update(OMP_NUM_THREADS='8',CRAFT_LOCK_FDS=','.join(str(f.fileno()) for f in locks),
                                SCALE_EVAL_LOCK_FDS=','.join(str(f.fileno()) for f in locks))
                     cmd=[str(x).replace('{gpu}',str(gpu)) for x in job['command']]
@@ -90,8 +91,8 @@ def model_jobs(path):
 
 def reports():
     for rep in (0,1):
-        cpu('report_e0_'+str(rep),command('analyze_e0.py','--jobs',HERE/'paired/JOBS.json','--models','expanded_fm,expanded_bottleneck','--replicate',rep,'--cf-root',HERE/'cf_feasibility','--calibration-root',HERE/'calibration_view','--output',HERE/f'reports/e0_r{rep}'))
-    cpu('report_e1_variant',command('report_campaign.py'))
+        cpu('report_e0_'+str(rep),command('analyze_e0.py','--jobs',HERE/'paired/JOBS.json','--models','expanded_fm,expanded_bottleneck','--replicate',rep,'--cf-root',HERE/'cf_feasibility','--calibration-root',HERE/'calibration_view','--output',HERE/f'reports/e0_r{rep}',sim=True))
+    cpu('report_e1_variant',command('report_campaign.py',sim=True))
 
 def run():
     if socket.gethostname()!='deepx-a100-40g-3':raise RuntimeError('A100-3 only')
@@ -108,6 +109,9 @@ def run():
     jobs=[dict(name='scene_'+t,sim=True,command=command('generate_eval_scenes.py','worker','--root',SCENES,'--task',t,sim=True)) for t in plan['tasks50']]
     batch('generate_scenes',jobs)
     cpu('freeze_scenes',command('generate_eval_scenes.py','freeze','--root',SCENES))
+    cpu('support_candidates',command('report_e0_support.py','--scene-root',SCENES,'--cf-root',HERE/'cf_feasibility','--output',HERE/'reports/support_candidates',sim=True))
+    batch('cf_feasibility',[dict(name='feasible_'+t,sim=True,command=command('cf_feasibility_worker.py','--scene-root',SCENES,'--output',HERE/'cf_feasibility','--task',t,sim=True)) for t in plan['cf_unseen_tasks8']+plan['cf_train_tasks16']])
+    cpu('support_expert',command('report_e0_support.py','--scene-root',SCENES,'--cf-root',HERE/'cf_feasibility','--output',HERE/'reports/support_expert',sim=True))
     for label,models,selected in [('paired','MODEL_REGISTRY_SCALEUP.json','expanded_fm,expanded_bottleneck'),('calibration','MODEL_REGISTRY_CALIBRATION.json','b0_calibration')]:
         cpu('prepare_'+label,command('prepare_eval.py','jobs','--scene-root',SCENES,'--output',HERE/label,'--models',HERE/models,'--select',selected,'--label',label,'--machine','a100-3'))
     # Two single-scene technical runs first; unchanged worker/selection criteria.
@@ -124,7 +128,6 @@ def run():
     for entry in read(HERE/'calibration/JOBS.json')['jobs']:
         spec=read(entry['job']);t=spec['tasks'][0];dest=HERE/'calibration_view'/t;dest.parent.mkdir(exist_ok=True)
         if not dest.is_symlink():dest.symlink_to(Path(spec['out'])/t,target_is_directory=True)
-    batch('cf_feasibility',[dict(name='feasible_'+t,sim=True,command=command('cf_feasibility_worker.py','--scene-root',SCENES,'--output',HERE/'cf_feasibility','--task',t,sim=True)) for t in plan['cf_train_tasks16']+plan['cf_unseen_tasks8']])
     models=read(HERE/'MODEL_REGISTRY_SCALEUP.json');models['ctrl42']=read(HERE/'MODEL_REGISTRY.json')['ctrl42'];put(HERE/'VARIANT_MODELS.json',models)
     cpu('prepare_variant',command('variant_prepare.py','--scene-root',SCENES,'--models',HERE/'VARIANT_MODELS.json','--select',','.join(models),'--output',HERE/'VARIANT_MANIFEST.json','--machine','a100-3','--label','expanded'))
     full=read(HERE/'VARIANT_MANIFEST.json');jobs=[]

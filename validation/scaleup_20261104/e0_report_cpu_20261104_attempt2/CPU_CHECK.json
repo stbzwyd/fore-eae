@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-11-04T11:34:22.145568+00:00",
+  "cpu_only": true,
+  "gpu_process_launched": false,
+  "checks": [
+    "Actual exposure: ctrl0; FM/bottleneck7 CF tasks, 6arm/4object/5motion; common unseen16",
+    "Original arm predicate requires >5cm AND more than demo arm; unsupported motion remains unsupported",
+    "Exact RNG picks one caption/kind; feasibility is rowwise; motion feasibility stays UNKNOWN; noise not counted",
+    "End-to-end CLI: correct cohorts/per-verb/original-step/CIs; identity deltas zero; FM-vs-bottleneck comparator; reject mixed machine"
+  ],
+  "fixture_reports_are_not_research_results": true,
+  "source_sha256": {
+    "analyze_e0.py": "567ffc916ed804e13c7f5d20f7400150aaed957a38621da417e23effdea08d3e",
+    "e0_cohorts.py": "dbe576c180e53e4a37e0612c8895064b1f7a25b8fa0a2abbd6f21bad22fff39d",
+    "report_e0_support.py": "5716abe7ffc7ad29815ed73b92e0d1e7d8a2b28a0bce89935152a95f55cee7e9",
+    "check_e0_reports.py": "342a0c285521daebbefaf78d0efaff6614354d9003824b8c5f7f295b9c894ab6"
+  }
+}

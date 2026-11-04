@@ -1,0 +1,21 @@
+{
+  "status": "SUPERVISOR_STARTED",
+  "owner": {
+    "pid": 503227,
+    "start_ticks": 847861856
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "-B",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/early_eval_queue.py",
+    "--supervise",
+    "--root",
+    "/data/yandong_claude_xfer/fore_eae/validation/scaleup_20261104_early_h20",
+    "--models",
+    "/data/yandong_claude_xfer/fore_eae/validation/scaleup_20261104_early_h20/DEPLOY_MODELS.json"
+  ],
+  "log": "/data/yandong_claude_xfer/fore_eae/validation/scaleup_20261104_early_h20/supervisor_1793792329701257271.log",
+  "utc": "2026-11-04T11:38:50.704945+00:00",
+  "note": "Waiting only on available H20-4 GPUs; existing jobs remain running"
+}

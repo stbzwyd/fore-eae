@@ -1167,3 +1167,19 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 - 实测旧CF 80场均值605秒/场，800场8卡理想约16.8小时。新增任务、push和打包计入后，数据准备预算24–48小时；两臂10000步合计约16–20小时（旧FM-only约3秒/步），不含后续大评测。按5场小批动态派发，减少复杂任务占单卡造成的拖尾。数据变多不等于每步成倍变慢，batch仍64。
 - CPU配置检查、数据队列六项模拟、训练watchdog有限重启和全部新文件编译通过。GPU仿真/冒烟还未发生，等待状态不能写成正式新训练已开始。
 - 证据：`validation/scaleup_20261104/STARTED.json`、`STATUS_AT_DEPLOY.json`、`HISTORICAL_TIME_ESTIMATE.json`、`DEPLOY_CPU_CHECK.json`。所有失败和既有结果保留，本轮没有新增研究方向。
+
+
+## 2026-11-04 19:39 北京：落实 CF 未见任务主面板、双仿真试验和旧模型提前评测
+<!-- gpt-cf-unseen-implemented-20261104 -->
+
+- 按用户决定，当前不接真实 Agent，固定正确命令；E0 测同状态局部响应，变体整任务测连续执行。主线仍是32+32 query、纯FM，不增新训练臂。详细实现见 `docs/SCALEUP_CF_UNSEEN_20261104.md`。
+- 已接入非阻塞双仿真测试：AUX03结束后2卡×3任务×2私有seed，同场景跑1/2进程；标签、官方打包段数、state.npy SHA全部一致且吞吐≥1.10倍才选2，否则保留失败自动退回1。800固定场景/160chunk的CPU模拟无遗漏/重复，缓存和日志按lane隔离。真实GPU测试尚未发生，不宣称已加速。
+- 只重载等待中的数据controller，新supervisor1351601/controller1351602；训练supervisor1333749不动。A100现有AUX03未中断，本轮快照7361/9000、finite=true。
+- 报告代码已实现主16/8分组、旧模型共同CF未见16、逐动词、原步骤及配对场景簇CI。真实曝光纠正：ctrl无CF；FM42/瓶颈42同包实际CF正例覆盖7任务（arm6/object4/motion5），click_alarmclock仅有原步骤。旧16共同面板确实未见CF正例。不能写成三个旧模型都见过原8任务。
+- 候选可判数、抽样后可判数、专家followed、未知与不支持分别列；motion现有专家没有逐条可行标签，继续测行为但不伪造可行性。少于30独立项/场景的面板只描述，不挡其它实验。换手5cm还要求指定手比原手移动更多，是响应代理；变体整任务仍须完成任务且用了指定手。
+- 扩大A100评测改为先发布支撑数，再评模型；只重载WAIT_MODELS的supervisor1354025/controller1354026。报告用带NumPy的SIM Python在CPU运行，修复原/usr/bin/python3缺NumPy的潜在故障。模型训练配方、10000步主比较、场景和判据不变。
+- 旧模型提前评测已部署H20-4并启动：supervisor503227/controller503426；真共享路径 `/data/yandong_claude_xfer/fore_eae/validation/scaleup_20261104_early_h20/`。ctrl42/FM42/瓶颈42均现成；16任务×20新场景×2噪声，先held8，再新增8。至多2张实测空卡，s43待评任务优先；没有新增E1。当前H20全部8卡被原任务占用，新GPU作业数为0，属于已启动等待链，不称新E0已经开跑。远端16文件sha一致、checkpoint可读、CPU import通过。
+- Hi Robot、RT-H、YAY Robot原文已核对，均训练并测试语言纠错，不能说它们默认底层听话；我们的研究边界是固定正确命令下的配对响应、跨CF任务迁移和执行保持。出处在 `docs/AGENT_MOTIVATION_PRIMARY_20261104.md`。
+- 对Claude二分解读作补充：A涨B不涨说明迁移证据不足，不能直接判定背画面；B涨支持这些CF未见任务的迁移。旧FM对瓶颈为同批初步比较，配方因素由新matched pair控制。
+
+证据：dual_sim_probe/CPU_CHECK.json、QUEUE_RELOADED.json；e0_report_cpu_20261104_attempt2/CPU_CHECK.json；EARLY_EVAL_CPU_CHECKS.json、EARLY_H20_STARTED.json、EARLY_H20_STATUS_AT_START.json。所有路径均位于 validation/scaleup_20261104/，部署回执在 transfers/scaleup_early_20261104/。
