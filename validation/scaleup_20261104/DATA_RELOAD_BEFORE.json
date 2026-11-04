@@ -1,0 +1,25 @@
+{
+  "supervisor": {
+    "owner": {
+      "pid": 1304725,
+      "start_ticks": 406857324
+    },
+    "child": {
+      "pid": 1304732,
+      "start_ticks": 406857342
+    },
+    "status": "RUNNING",
+    "attempt": 0,
+    "utc": "2026-11-04T11:14:03.901675+00:00"
+  },
+  "current": {
+    "phase": "WAIT_AUX03_COMPLETE",
+    "utc": "2026-11-04T11:14:04.752945+00:00",
+    "owner": {
+      "pid": 1304732,
+      "start_ticks": 406857342
+    },
+    "prior": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/CURRENT.json",
+    "prior_phase": "ADOPTING_aux03_gpu1"
+  }
+}

@@ -69,3 +69,7 @@ python3 -u -B "$E/training/scaleup_20261104/finite_queue.py" --run
 ## 文件边界
 
 所有改动都在此新目录。`pi0.py`、`train.py`、冻结 CRAFT 代码、四个历史评测入口不改。训练 runtime 借用现有 serial/progress/leaf-finite 组件；两臂 FM-only 路径均只更新一次 Adam/EMA。保存适配器按真实 update count 命名，修正旧 trainer 中循环下标和 update count 差1的情况，因此总5000确实对应1000+4000次更新。
+
+## 2026-11-04 速度修订
+
+新两臂常规STEP.json在前3步及每10步写入，非有限值和schema始终写入；每步数值检查与训练数学不变。CF复用每GPU编译缓存，push每5对动态分配至8GPU。见SPEED_CHANGES.json及DATA_SPEED_CPU_CHECK.json。当前s43不改。

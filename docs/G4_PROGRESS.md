@@ -8703,3 +8703,20 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 - 实测旧CF 80场均值605秒/场，800场8卡理想约16.8小时。新增任务、push和打包计入后，数据准备预算24–48小时；两臂10000步合计约16–20小时（旧FM-only约3秒/步），不含后续大评测。按5场小批动态派发，减少复杂任务占单卡造成的拖尾。数据变多不等于每步成倍变慢，batch仍64。
 - CPU配置检查、数据队列六项模拟、训练watchdog有限重启和全部新文件编译通过。GPU仿真/冒烟还未发生，等待状态不能写成正式新训练已开始。
 - 证据：`validation/scaleup_20261104/STARTED.json`、`STATUS_AT_DEPLOY.json`、`HISTORICAL_TIME_ESTIMATE.json`、`DEPLOY_CPU_CHECK.json`。所有失败和既有结果保留，本轮没有新增研究方向。
+
+
+### 2026-11-04T11:14:16.232558+00:00 扩大数据自动执行
+
+扩大数据看门狗已启动等待；AUX03未TRAINING_COMPLETE前不改drain、不取得GPU锁。
+
+
+### 2026-11-04 19:14 北京：扩大采集与训练I/O提速，研究问题保持不变
+<!-- gpt-scaleup-speed-lr-20261104 -->
+
+- 用户重申问题：VLA细粒度命令跟随，缓解依据画面猜习惯动作的视觉捷径。解释记录在 `docs/SCALEUP_LR_AND_SPEED_20261104.md`。新增query允许分组学习率调优，但不等于必须提高全网LR；当前两臂2.5e-5峰值、S1重置和纯FM配方均未改。
+- 已落实：CF每GPU复用NUMBA/字体缓存；push固定候选每5对一块，8卡动态领取，消除只用3卡的拖尾。CPU模拟150候选恰好覆盖一次，完成项不重采，残片和失败均保留。
+- 在确认尚无数据GPU作业后，只停止原WAIT_AUX03_COMPLETE的supervisor1304725/controller1304732，重启数据等待为supervisor1341871/controller1341881；现有AUX03、s43、训练/评测等待进程没有中断。
+- 新scaleup训练入口只将常规STEP.json从每步fsync改为前3步及每10步；末步50/1000/9000仍保存。每步NaN检测、异常抛出、loss/梯度/Adam/EMA均不变，不改当前s43。减少NFS同步写，无实测加速比。
+- 6.5秒/步是H20四卡s43速度；A100八卡FM-only旧实测约3秒/步。速度变化不证明LR或检查损失改进了行为。若本轮结构优势缩小，只能先说明匹配配方下优势变小，不能将三个训练因素逐个判为原因（扩大数据与步数也变了）。
+- H20-3/4刚核对均被占用，没有借用他人卡。数据预算仍24–48小时；首批实测后再收窄。
+- 证据：DATA_SPEED_CPU_CHECK.json、DATA_SPEED_RELOAD.json、TRAIN_PROGRESS_IO_CHECK.json、SPEED_CHANGES.json。

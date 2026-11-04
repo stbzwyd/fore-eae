@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-04T11:14:46.315385+00:00",
+  "source_sha256": {
+    "collect_cf.py": "9c4b2b53d039a0f47d5e6263c79fdb21a5c661e18d7bdc10a05ff6723c6a255a",
+    "push_pairs.py": "92a20e19816d588007f2c87d84cc60df510fa3ec8d897695afa8258b73b917e6",
+    "queue_data.py": "0733e31b5e16831c2bb7dca1a5ec91c882cc1398ed447bf273b64b2c41caeb24",
+    "launch.py": "06344d7a2c21758f141312df7d491a85b7301606553d5350634ef99599ebd3dd"
+  },
+  "train_config_plan_sha256": "f1d64e3adcfda53616c0c3b73eae119374120df2c7464eaf900f63a90ec37712",
+  "loss_lr_optimizer_changed": false,
+  "current_s43_modified": false,
+  "data_queue": {
+    "phase": "WAIT_AUX03_COMPLETE",
+    "utc": "2026-11-04T11:14:36.448642+00:00",
+    "owner": {
+      "pid": 1341881,
+      "start_ticks": 407287620
+    },
+    "prior": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/CURRENT.json",
+    "prior_phase": "ADOPTING_aux03_gpu1"
+  },
+  "training_progress": "first3 and every10; every-step finite checking preserved; all schema/nonfinite outputs preserved"
+}
