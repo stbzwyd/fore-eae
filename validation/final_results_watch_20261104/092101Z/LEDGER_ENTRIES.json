@@ -1,0 +1,270 @@
+[
+  {
+    "evaluation_id": "craftdev_20261101_fm42_e1_r0",
+    "name": "craftdev_20261101_fm42_e1_r0 final160",
+    "status": "COMPLETE",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Frozen existing recipe",
+    "eval_set_n": "screen2 ep20..39;160 matched scenes",
+    "whole": {
+      "successes": 98,
+      "n": 160,
+      "baseline_successes": 98,
+      "delta_pp": 0.0,
+      "delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins_losses": [
+        0,
+        0
+      ]
+    },
+    "verdict": "Final standard E1; one training seed. Counts equality is not a formal5pp noninferiority proof.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/REMOTE.json"
+    ],
+    "observed_utc": "2026-11-04T09:21:02.655897+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_full_9000_e1_r0",
+    "name": "craftdev_20261101_obj14_full_9000_e1_r0 final160",
+    "status": "COMPLETE",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Frozen existing recipe",
+    "eval_set_n": "screen2 ep20..39;160 matched scenes",
+    "whole": {
+      "successes": 26,
+      "n": 160,
+      "baseline_successes": 98,
+      "delta_pp": -45.00000000000001,
+      "delta_ci95_pp": [
+        -54.37500000000001,
+        -35.62500000000001
+      ],
+      "wins_losses": [
+        9,
+        81
+      ]
+    },
+    "verdict": "Final standard E1; one training seed. Counts equality is not a formal5pp noninferiority proof.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/REMOTE.json"
+    ],
+    "observed_utc": "2026-11-04T09:21:02.655897+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_control_4000_e1_r0",
+    "name": "craftdev_20261101_obj14_control_4000_e1_r0 final160",
+    "status": "COMPLETE",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Frozen existing recipe",
+    "eval_set_n": "screen2 ep20..39;160 matched scenes",
+    "whole": {
+      "successes": 98,
+      "n": 160,
+      "baseline_successes": 98,
+      "delta_pp": 0.0,
+      "delta_ci95_pp": [
+        -9.375,
+        8.125000000000004
+      ],
+      "wins_losses": [
+        25,
+        25
+      ]
+    },
+    "verdict": "Final standard E1; one training seed. Counts equality is not a formal5pp noninferiority proof.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/REMOTE.json"
+    ],
+    "observed_utc": "2026-11-04T09:21:02.655897+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_fm42_e0_r0_r1",
+    "name": "fm42 complete E0 comparison including AUX03",
+    "status": "COMPLETE",
+    "seed": "train42; same80 scenes×2 eval noises",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Original fixed E0 judges; no experiment change",
+    "eval_set_n": "80dev scenes×2noise; denominators per panel",
+    "panels": {
+      "arm": "78/98",
+      "object": "99/102",
+      "push": "60/180",
+      "remaining": "25/118",
+      "step": "643/658"
+    },
+    "whole": "E1 separately reported; AUX03 E1 queued",
+    "verdict": "AUX03 remaining+2 vs control; object−15,push−24,step−35. Direct gripper trace confirms original release opens and ends open, cf close stays closed; no claim all frames after opening remain open.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/AUX03_E0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/AUX03_RELEASE_TRACE.json"
+    ],
+    "observed_utc": "2026-11-04T09:22:30.970525+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_control_4000_e0_r0_r1",
+    "name": "obj14_control_4000 complete E0 comparison including AUX03",
+    "status": "COMPLETE",
+    "seed": "train42; same80 scenes×2 eval noises",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Original fixed E0 judges; no experiment change",
+    "eval_set_n": "80dev scenes×2noise; denominators per panel",
+    "panels": {
+      "arm": "97/98",
+      "object": "95/102",
+      "push": "94/180",
+      "remaining": "50/118",
+      "step": "628/658"
+    },
+    "whole": "E1 separately reported; AUX03 E1 queued",
+    "verdict": "AUX03 remaining+2 vs control; object−15,push−24,step−35. Direct gripper trace confirms original release opens and ends open, cf close stays closed; no claim all frames after opening remain open.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/AUX03_E0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/AUX03_RELEASE_TRACE.json"
+    ],
+    "observed_utc": "2026-11-04T09:22:30.970525+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_aux03_4000_e0_r0_r1",
+    "name": "obj14_aux03_4000 complete E0 comparison including AUX03",
+    "status": "COMPLETE",
+    "seed": "train42; same80 scenes×2 eval noises",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "Original fixed E0 judges; no experiment change",
+    "eval_set_n": "80dev scenes×2noise; denominators per panel",
+    "panels": {
+      "arm": "95/98",
+      "object": "80/102",
+      "push": "70/180",
+      "remaining": "52/118",
+      "step": "593/658"
+    },
+    "whole": "E1 separately reported; AUX03 E1 queued",
+    "verdict": "AUX03 remaining+2 vs control; object−15,push−24,step−35. Direct gripper trace confirms original release opens and ends open, cf close stays closed; no claim all frames after opening remain open.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/AUX03_E0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/AUX03_RELEASE_TRACE.json"
+    ],
+    "observed_utc": "2026-11-04T09:22:30.970525+00:00"
+  },
+  {
+    "evaluation_id": "bottleneck43_training_smoke20",
+    "name": "bottleneck seed43 initial smoke",
+    "status": "FAILED",
+    "seed": 43,
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_training_20261104",
+    "train_machine_batch": "H20-4 FSDP4 batch64",
+    "data_change": "Same approved recipe; initial missing CF provenance repaired without data-content changes",
+    "eval_set_n": "training steps 0",
+    "whole": {
+      "step": 0,
+      "finite": null,
+      "metrics": {}
+    },
+    "verdict": "Training status, not behavior evidence; initial failure was a missing provenance JSON at0steps.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/REMOTE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/S43_TIMING.json"
+    ],
+    "observed_utc": "2026-11-04T09:21:02.655897+00:00"
+  },
+  {
+    "evaluation_id": "bottleneck43_training_smoke20_retry_provenance_20261104",
+    "name": "bottleneck seed43 repaired smoke",
+    "status": "COMPLETE",
+    "seed": 43,
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_training_20261104",
+    "train_machine_batch": "H20-4 FSDP4 batch64",
+    "data_change": "Same approved recipe; initial missing CF provenance repaired without data-content changes",
+    "eval_set_n": "training steps 20",
+    "whole": {
+      "step": 20,
+      "finite": true,
+      "metrics": {
+        "fm_loss": 0.07724897563457489,
+        "grad_norm": 1.0761269330978394,
+        "loss": 0.07724897563457489,
+        "param_norm": 1806.6519775390625
+      }
+    },
+    "verdict": "Training status, not behavior evidence; initial failure was a missing provenance JSON at0steps.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/REMOTE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/S43_TIMING.json"
+    ],
+    "observed_utc": "2026-11-04T09:21:02.655897+00:00"
+  },
+  {
+    "evaluation_id": "bottleneck43_training_s1",
+    "name": "bottleneck seed43 S1",
+    "status": "COMPLETE",
+    "seed": 43,
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_training_20261104",
+    "train_machine_batch": "H20-4 FSDP4 batch64",
+    "data_change": "Same approved recipe; initial missing CF provenance repaired without data-content changes",
+    "eval_set_n": "training steps 1000",
+    "whole": {
+      "step": 1000,
+      "finite": true,
+      "metrics": {
+        "fm_loss": 0.0024532461538910866,
+        "grad_norm": 0.05435841530561447,
+        "loss": 0.0024532461538910866,
+        "param_norm": 1806.92724609375
+      }
+    },
+    "verdict": "Training status, not behavior evidence; initial failure was a missing provenance JSON at0steps.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/REMOTE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/S43_TIMING.json"
+    ],
+    "observed_utc": "2026-11-04T09:21:02.655897+00:00"
+  },
+  {
+    "evaluation_id": "bottleneck43_training_control",
+    "name": "bottleneck seed43 control",
+    "status": "RUNNING",
+    "seed": 43,
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_training_20261104",
+    "train_machine_batch": "H20-4 FSDP4 batch64",
+    "data_change": "Same approved recipe; initial missing CF provenance repaired without data-content changes",
+    "eval_set_n": "training steps 340",
+    "whole": {
+      "step": 340,
+      "finite": true,
+      "metrics": {
+        "fm_loss": 0.002393421484157443,
+        "grad_norm": 0.04086298123002052,
+        "loss": 0.002393421484157443,
+        "param_norm": 1806.95166015625
+      }
+    },
+    "verdict": "Training status, not behavior evidence; initial failure was a missing provenance JSON at0steps.",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/REMOTE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/092101Z/S43_TIMING.json"
+    ],
+    "observed_utc": "2026-11-04T09:24:38.249002+00:00"
+  }
+]
