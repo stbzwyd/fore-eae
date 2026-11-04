@@ -1,0 +1,194 @@
+[
+  {
+    "evaluation_id": "cmddev_20261103_fm42_e1_r0",
+    "name": "cmddev_20261103_fm42_e1_r0 review snapshot",
+    "status": "COMPLETE",
+    "seed": "train42; E1 noise rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "data_change": "Frozen existing model; no training or protocol change",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "eval_set_n": "screen2 ep20..39; common 160/160",
+    "whole": {
+      "successes": 96,
+      "n": 160,
+      "baseline": "cmddev_20261103_fm42_e1_r0",
+      "baseline_successes": 96,
+      "delta_pp": 0.0,
+      "delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins_losses": [
+        0,
+        0
+      ]
+    },
+    "verdict": "Same-batch paired complete scenes only; current recipe behavior, not architecture causality. COMPLETE",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/E1_LATEST.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/REVIEW.md"
+    ],
+    "observed_utc": "2026-11-04T03:29:46.118552+00:00"
+  },
+  {
+    "evaluation_id": "cmddev_20261103_channel3000_e1_r0",
+    "name": "cmddev_20261103_channel3000_e1_r0 review snapshot",
+    "status": "COMPLETE",
+    "seed": "train42; E1 noise rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "data_change": "Frozen existing model; no training or protocol change",
+    "train_machine_batch": "H20-4 cmdchan",
+    "eval_set_n": "screen2 ep20..39; common 160/160",
+    "whole": {
+      "successes": 100,
+      "n": 160,
+      "baseline": "cmddev_20261103_fm42_e1_r0",
+      "baseline_successes": 96,
+      "delta_pp": 2.500000000000002,
+      "delta_ci95_pp": [
+        -4.374999999999996,
+        9.375
+      ],
+      "wins_losses": [
+        17,
+        13
+      ]
+    },
+    "verdict": "Same-batch paired complete scenes only; current recipe behavior, not architecture causality. COMPLETE",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/E1_LATEST.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/REVIEW.md"
+    ],
+    "observed_utc": "2026-11-04T03:29:46.118552+00:00"
+  },
+  {
+    "evaluation_id": "cmddev_20261103_shared3000_e1_r0",
+    "name": "cmddev_20261103_shared3000_e1_r0 review snapshot",
+    "status": "COMPLETE",
+    "seed": "train42; E1 noise rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "data_change": "Frozen existing model; no training or protocol change",
+    "train_machine_batch": "H20-4 cmdchan",
+    "eval_set_n": "screen2 ep20..39; common 160/160",
+    "whole": {
+      "successes": 94,
+      "n": 160,
+      "baseline": "cmddev_20261103_fm42_e1_r0",
+      "baseline_successes": 96,
+      "delta_pp": -1.2499999999999956,
+      "delta_ci95_pp": [
+        -8.750000000000002,
+        6.25
+      ],
+      "wins_losses": [
+        18,
+        20
+      ]
+    },
+    "verdict": "Same-batch paired complete scenes only; current recipe behavior, not architecture causality. COMPLETE",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/E1_LATEST.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/REVIEW.md"
+    ],
+    "observed_utc": "2026-11-04T03:29:46.118552+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_fm42_e1_r0",
+    "name": "craftdev_20261101_fm42_e1_r0 review snapshot",
+    "status": "PARTIAL",
+    "seed": "train42; E1 noise rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "data_change": "Frozen existing model; no training or protocol change",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "eval_set_n": "screen2 ep20..39; common 104/160",
+    "whole": {
+      "successes": 58,
+      "n": 104,
+      "baseline": "craftdev_20261101_fm42_e1_r0",
+      "baseline_successes": 58,
+      "delta_pp": 0.0,
+      "delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins_losses": [
+        0,
+        0
+      ]
+    },
+    "verdict": "Same-batch paired complete scenes only; current recipe behavior, not architecture causality. PARTIAL; do not extrapolate to160",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/E1_LATEST.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/REVIEW.md"
+    ],
+    "observed_utc": "2026-11-04T03:29:46.118552+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_full_9000_e1_r0",
+    "name": "craftdev_20261101_obj14_full_9000_e1_r0 review snapshot",
+    "status": "PARTIAL",
+    "seed": "train42; E1 noise rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "data_change": "Frozen existing model; no training or protocol change",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "eval_set_n": "screen2 ep20..39; common 104/160",
+    "whole": {
+      "successes": 21,
+      "n": 104,
+      "baseline": "craftdev_20261101_fm42_e1_r0",
+      "baseline_successes": 58,
+      "delta_pp": -35.57692307692308,
+      "delta_ci95_pp": [
+        -47.11538461538462,
+        -24.03846153846154
+      ],
+      "wins_losses": [
+        7,
+        44
+      ]
+    },
+    "verdict": "Same-batch paired complete scenes only; current recipe behavior, not architecture causality. PARTIAL; do not extrapolate to160",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/E1_LATEST.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/REVIEW.md"
+    ],
+    "observed_utc": "2026-11-04T03:29:46.118552+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_control_4000_e1_r0",
+    "name": "craftdev_20261101_obj14_control_4000_e1_r0 review snapshot",
+    "status": "PARTIAL",
+    "seed": "train42; E1 noise rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "data_change": "Frozen existing model; no training or protocol change",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "eval_set_n": "screen2 ep20..39; common 104/160",
+    "whole": {
+      "successes": 63,
+      "n": 104,
+      "baseline": "craftdev_20261101_fm42_e1_r0",
+      "baseline_successes": 58,
+      "delta_pp": 4.807692307692301,
+      "delta_ci95_pp": [
+        -5.769230769230771,
+        16.346153846153843
+      ],
+      "wins_losses": [
+        21,
+        16
+      ]
+    },
+    "verdict": "Same-batch paired complete scenes only; current recipe behavior, not architecture causality. PARTIAL; do not extrapolate to160",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/E1_LATEST.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idea_review_20261104/REVIEW.md"
+    ],
+    "observed_utc": "2026-11-04T03:29:46.118552+00:00"
+  }
+]

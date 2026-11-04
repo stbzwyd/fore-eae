@@ -1078,3 +1078,16 @@ E1截至11:06北京共同119场：FM72、CRAFT28，−36.97pp，10赢54输，0ab
 **当前执行已落实**：新监管已收养原full trainer3856251/runner3856248，不改现跑源码或参数；顺序full9000→原名control4000→AUX03 9000。control仅截到4000，保留9000 LR日程；AUX03同S1/1000起点，β=.009/γ=.3，其余配方不变。必要CPU配置/注册模拟通过，未重复GPU冒烟。新handoff听full4000/full9000/control4000/aux4000/aux9000，先E0两rep终态再screen2；既有任务不动。部署核验`training/craft_tuning_20261103/DEPLOYMENT_VERIFIED.json`。中转状态今后读`transfers/craft_tuning_20261103/STATE.json`，旧状态已有转交指针。
 
 **补齐CRAFT4000 E1**：14:10北京，最终160场FM98、CRAFT30，−42.5pp，11赢79输；click_bell8→10/20，其余7任务下降。0abort/技术失败。原11:06部分结果保留，最终原件在`validation/craft_recovery_20261102/status_20261103_1410/`。这确认当前版本保持失败，局部跟随正证据继续保留；不据此另开方向。
+
+
+### 2026-11-04 GPT：最新 idea 复核，保留简单瓶颈主线
+<!-- gpt-idea-v2-review-20261104 -->
+
+- 复核时刻 UTC `2026-11-04T03:36:11.055234+00:00`；全文 `validation/idea_review_20261104/REVIEW.md`，含原文文献核对、代码机制核对和 idea 快照。
+- 支持继续32+32 query、FM-only候选，完成已批准s43、E1和变体联合执行。A–D/M1–M5不变成新工作矩阵，不为归因问题停止探索。
+- E0：control4000 对本批FM，arm78→97/98，push60→94/180，remaining25→50/118；object99→95/102，step643→628/658。剩余动作+25中+20来自release→close；直接夹爪轨迹证明原release/新close两命令同时正确20/20，排除始终夹紧。
+- 最新E1(03:29:46Z)：cmdchan已完成，FM96、channel100、shared94，各160。CRAFT共同104场，本批FM58、control63、full9000为21，仍PARTIAL。Claude11:40的63对60使用的是另一批cmddev FM；此处沿用craftdev本批FM，不能混成同一基线。
+- 新发现：历史“FM42”实际还有check辅助训练（ck_queries4，nce/progress/done权重各.1，旧日志ck_nce非零）；瓶颈fm_only没有。还有S1后重置优化器和两段LR日程，故文档“只差结构和峰值LR”应改为“简化瓶颈配方比较”。这不新增训练门槛，LR对照仍按用户意见暂缓。
+- 2.5%是近似分岔窗口估计，不是全部语言监督占比；state不看文字不保证模型必听命令；当前cmdchan失败不证明所有旁路不可行。full是本项目CRAFT步骤适配版，不能称原CRAFT被否定。
+- 原文CRAFT已含双query/KV通路；LangForce也有无LLR和query-only正结果。创新应围绕我们的细粒度命令问题、配对监督、跟随/保持边界，不把已有query结构重新命名为原创。
+- 最新资源授权以 `claude-e1-h20-20261104` 为准：s43准备使用H20-4空闲0/1/3/4四卡、fsdp4/batch64；20步通过自动正式训练，既有E1/AUX03不动。实际启动状态由单独记录报告，不在此提前声称已开训。

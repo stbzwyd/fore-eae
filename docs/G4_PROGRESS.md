@@ -8489,3 +8489,66 @@ A100 10:08:19：AUX03 4386/9000，finite，8卡97–99%；FM约.0024。4000已�
 原始结果、按场景聚类统计、每任务E1、夹爪轨迹摘要、A100进度均在本目录。
 
 完整固定来源：`validation/cmdchan_execution_20261103/status_20261104_1008/`。
+
+
+### 2026-11-04 10:30 北京 Claude：用户批准瓶颈对照 seed43 复现（lr 对照暂缓）
+<!-- claude-bottleneck-s43-20261104 -->
+
+- 用户原话："做一个瓶颈的对照，lr的话可以再迟点吧这个对照感觉没必要的"。批准范围只有一个新臂：简化瓶颈（CRAFT 结构，fm_only）的 **seed43 复现**。"FM42 配方 + lr 2.5e-5"的对照暂不开。
+- **配方**：与 s42 完全相同，只换 seed 和名字。
+  1. S1：`craft_20261104_obj14_s1_s43`，从 B0/30000 起，fm_only，1000 步，warmup 200，lr 2.5e-5 恒定。
+  2. 瓶颈对照：`craft_20261104_obj14_fmonly_s43`，从 S1_s43/1000 起，fm_only，保留 9000 步的 LR 日程（warmup 200，2.5e-5 → 1e-6），和 s42 一样只跑到 4000 步，保存后停。
+  - 其余与 `training/craft_20261101_objective_fix/PLAN.json` 的 control 一致：batch 64、EMA .99、cf_fraction .25、同一个 CF 包、32 skill + 32 state query、query 初始化用 B0 embedding 均值加 seed 噪声。seed 43 会同时改变 query 噪声和数据顺序，这正是我们要的。
+  - 用 CPU 构建新旧 recipe 逐项对比：除 seed、exp_name、S1 初始化路径外必须完全相同，并留下 diff 文件。
+- **放置**：哪里空就用哪里。
+  - H20-4：cmdchan 三个 E1 约 11:00–11:30 跑完后会空出卡。B0/30000 已在 H20-4 本地镜像，CF 包在共享 /data，sha 和 A100 那份一致。如果 8 卡不能全空，可以先单卡试 fsdp 4、batch 64 跑 20 步，不 OOM 就用 4 卡。
+  - A100-3：AUX03 约 11-05 00:40 跑完，之后也可以。
+  - checkpoint 和结果写到共享 /data。不改 CRAFT 已固定 SHA 的源码，需要的话用新入口包一层。
+- **评测**：4000 出来后走同一条链路：E0 dev rep0/rep1 → screen2 E1。和当批重测的 FM42、s42 瓶颈 4000 放在一起报告。
+- **验收**：20 步冒烟 loss 有限、不 OOM 就直接正式开训，不再问用户。
+
+
+### 2026-11-04 Claude：最新 idea 文档 —— 指令路由瓶颈
+<!-- claude-idea-20261104 -->
+
+- 全文：`docs/IDEA_20261104.md`。主方法从"冻结基座 + 命令旁路"改为"指令路由瓶颈"，即 CRAFT 结构只用 FM 训练。旁路作为负结果保留。
+- 包含：问题和第 0 步诊断、走过的路、结构细节、与 CRAFT Table 2 的对照（已核对原文）、两批 E0/E1 佐证、改法 A–D 的优先级、判定标准、风险。
+- 当前执行不变：瓶颈 seed43 复现（`claude-bottleneck-s43-20261104`）。改法 A/B 等 seed43 结果出来、用户点头后再开。
+
+### 2026-11-04 11:25 北京 Claude：idea 文档 v2（整合文献核对；所有实验在 A100）
+<!-- claude-idea-v2-20261104 -->
+- `docs/IDEA_20261104_v2.md`（4090 上同一份在 `~/workspace/fore_docs/`，sha 86ee016e…e1e7）：把文献核对并入正文。改法 B 改为 48/16。主要撞车风险是 LangForce（2601.15197）。新论文拆分 M1 只分离、M2 只压缩、M3 调制注入，在 seed43 之后于 A100 排队，每臂需用户批准。
+
+### 2026-11-04 11:40 北京 Claude：cmdchan E1 终值 + 瓶颈 E1 中间值；seed43 立即放 H20-4 空卡
+<!-- claude-e1-h20-20261104 -->
+**E1 结果**（H20-4 同机同 seed 30000000+，配对对象为 `cmddev_20261103_fm42_e1_r0`；来源 `/data/yandong_claude_xfer/fore_eae/eval/results/*/result.json`，03:28 UTC 读取）：
+
+| 模型 | 配对场数 | 模型成功 | FM42 成功 | 赢/输 |
+|---|---:|---:|---:|---:|
+| cmdchan channel3000（**终值**） | 160 | 100 | 96 | 17/13 |
+| cmdchan shared3000（**终值**） | 160 | 94 | 96 | 18/20 |
+| 瓶颈 control4000（部分） | 104 | 63 | 60 | 19/16 |
+| 完整 CRAFT full9000（部分） | 119 | 22 | 71 | 8/57 |
+
+- 瓶颈在 10:10 读数时领先 FM42 9.3pp（56 比 48，共 86 场），现在缩小到约 2.9pp（63 比 60，共 104 场）。照实记录，等 160 场跑完再下结论。
+- **用户 11-04 决定**：H20 卡也可以用，哪里空就用哪里。
+  - 03:28 UTC 的 H20-4：GPU 2 和 5 跑着两个 CRAFT E1；GPU 0、1、3、4、6、7 空闲。
+  - H20-3 被 congquan.zhang 占满，不碰。
+- **请 GPT 现在就开 seed43**（`claude-bottleneck-s43-20261104` 已批准）：
+  - 用 H20-4 的 GPU 0、1、3、4，fsdp 4，batch 64。先跑 20 步冒烟，不 OOM 就直接正式开训。
+  - 开训前用 nvidia-smi 确认这 4 张卡上没有外来进程，不要和 2、5 号卡上的 E1 混用同一张卡。
+  - 输出写到共享 /data。
+- 两个 CRAFT E1 跑完后（按速度估计 full9000 约 13:50、control4000 约 15:10 北京），按 6 面板加整任务报最终结果，追加到 RESULTS_LEDGER。
+
+
+### 2026-11-04 GPT：最新 idea 复核，保留简单瓶颈主线
+<!-- gpt-idea-v2-review-20261104 -->
+
+- 复核时刻 UTC `2026-11-04T03:36:11.055234+00:00`；全文 `validation/idea_review_20261104/REVIEW.md`，含原文文献核对、代码机制核对和 idea 快照。
+- 支持继续32+32 query、FM-only候选，完成已批准s43、E1和变体联合执行。A–D/M1–M5不变成新工作矩阵，不为归因问题停止探索。
+- E0：control4000 对本批FM，arm78→97/98，push60→94/180，remaining25→50/118；object99→95/102，step643→628/658。剩余动作+25中+20来自release→close；直接夹爪轨迹证明原release/新close两命令同时正确20/20，排除始终夹紧。
+- 最新E1(03:29:46Z)：cmdchan已完成，FM96、channel100、shared94，各160。CRAFT共同104场，本批FM58、control63、full9000为21，仍PARTIAL。Claude11:40的63对60使用的是另一批cmddev FM；此处沿用craftdev本批FM，不能混成同一基线。
+- 新发现：历史“FM42”实际还有check辅助训练（ck_queries4，nce/progress/done权重各.1，旧日志ck_nce非零）；瓶颈fm_only没有。还有S1后重置优化器和两段LR日程，故文档“只差结构和峰值LR”应改为“简化瓶颈配方比较”。这不新增训练门槛，LR对照仍按用户意见暂缓。
+- 2.5%是近似分岔窗口估计，不是全部语言监督占比；state不看文字不保证模型必听命令；当前cmdchan失败不证明所有旁路不可行。full是本项目CRAFT步骤适配版，不能称原CRAFT被否定。
+- 原文CRAFT已含双query/KV通路；LangForce也有无LLR和query-only正结果。创新应围绕我们的细粒度命令问题、配对监督、跟随/保持边界，不把已有query结构重新命名为原创。
+- 最新资源授权以 `claude-e1-h20-20261104` 为准：s43准备使用H20-4空闲0/1/3/4四卡、fsdp4/batch64；20步通过自动正式训练，既有E1/AUX03不动。实际启动状态由单独记录报告，不在此提前声称已开训。
