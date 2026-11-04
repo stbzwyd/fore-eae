@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "gpu_launched": false,
+  "checks": {
+    "frozen_partition": {
+      "scenes": 800,
+      "chunks": 160,
+      "manifest_sha256": "b500229cf1cc8791bde2c86383e9609d4e233352a0276f50726e813dea5642fe"
+    },
+    "four_process_shared_claims": {
+      "chunks": 8,
+      "unique_scenes": 40,
+      "duplicates": 0
+    },
+    "real_subprocess_keeps_claim_gpu_lane_after_parent_close": true,
+    "max_one_chunk_and_no_false_global_success": true,
+    "global_environment_retry_cap_survives_restart": 4,
+    "non_environment_failure_preserved_other_task_runs": true,
+    "host_gpu_locks_busy_card_skip_and_inherited_lease": true,
+    "host_cache_isolation": true,
+    "only_cf_stage_changes_runtime_and_prior_preserved": true
+  },
+  "utc": "2026-11-04T15:03:13.860834+00:00"
+}

@@ -29,3 +29,39 @@
 如果不切换等待中的数据控制器，先分配独立的原dev8 hard评测或CF未见任务评测更直接。一个比较块必须把 FM 与瓶颈放在同一台机器、同一批冻结场景和同一噪声重复上；可以按任务块分给不同机器，但不能把FM放A100-1、瓶颈放A100-2直接算方法差值。主机/批次写进输出路径与报告，现有A100-3训练优先级不变。
 
 本记录只保留后续接入依据。目前没有新增多机wrapper、没有改动活跃文件、没有启动GPU作业。
+
+## 后续授权与实现（2026-11-04 15:03Z）
+
+用户随后批准空卡自动补任务，现已新增 `training/scaleup_20261104/collect_cf_multihost.py` 和 `queue_data_multihost.py`。这条更新替代上文“未实现wrapper”的准备状态；之前16张卡被占用的实测记录仍保留，不能据本条推断现在有空卡。
+
+CPU并发验证通过，收据在 `multihost_cpu_attempt1/CPU_CHECK.json`：4个独立进程领取40个模拟场景、没有重复；真实子进程继承claim、GPU和lane锁，父端关闭全部句柄后仍不能重复领取；跨控制器重启保留最多4次环境尝试；一个失败任务不取消其他任务。
+
+公共A100节点在实测空卡时调用一次：
+
+```bash
+/usr/bin/python3 -u -B "$E/training/scaleup_20261104/collect_cf_multihost.py" \
+  --gpus 0 --one-chunk --receipt "$UNIQUE_RECEIPT" --execute
+```
+
+`--max-chunks 1` 与 `--one-chunk` 等价。`--receipt` 使用每次独立的新路径；末行也打印相同的compact JSON。`status` 为 `SUCCESS`、`FAILED`、`NO_WORK` 或 `SKIPPED`，附 `claimed_chunks` 和 `global_complete`。没有空卡是 `SKIPPED`；全部场景完成或剩余chunk正被其他worker持有，是 `NO_WORK`。公共节点可据此退避，避免反复启动空任务。
+
+实际GPU锁路径为：
+
+- A100-1/2：`validation/a100_pool_20261104/locks/deepx-a100-40g-{1|2}/gpuN.lock`。
+- A100-3：保留 `validation/recovery_20261026/gpuN.lock`，由原数据队列取得8张卡后传入 `CRAFT_LOCK_FDS`。普通公共节点不在A100-3抢先运行CF。
+
+共享chunk池在 `eval/results/scale16_s2000000_20261104/multihost/`，其注册文件固定清单SHA与每chunk5场。领取锁跨主机共享；host/lane缓存和日志隔离。A100-3重试时还用lane锁避免与仍存活的旧worker共用GPU缓存。真实仿真仍是原 `collect_cf.py --worker-task ...`，专家、种子、场景输出和打包逻辑没有改动。
+
+### 主数据控制器的切换
+
+只在 `data_runtime/CURRENT.json` 仍为等待阶段、且没有活跃数据runner时切换。由主代理读取 `SUPERVISOR.json` 与 `CURRENT.json`，核对PID/start_ticks和命令行；先终止旧CPU supervisor，再终止它的等待controller。不要操作AUX03 trainer，也不要终止已开跑的采集worker。保留整个 `data_runtime`，随后用新日志运行：
+
+```bash
+nohup /usr/bin/python3 -u -B \
+  "$E/training/scaleup_20261104/queue_data_multihost.py" --supervise \
+  > "$UNIQUE_SUPERVISOR_LOG" 2>&1 < /dev/null &
+```
+
+新的supervisor重启自己的child时继续使用这个新入口；只有CF阶段换成共享领取器并等待其他主机的chunk。AUX03前置、双仿真探针、push链、打包以及训练优先级保持原样。不能保留旧无claim collector并同时启动远机预采集。
+
+本实现任务未启动GPU或自行切换控制器，部署状态以主代理记录为准。
