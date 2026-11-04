@@ -1,0 +1,608 @@
+[
+  {
+    "evaluation_id": "h20_cmdchan_dev_20261103/fm42/dev_e0_reps01",
+    "name": "fm42 / completed dev E0 two noise repeats",
+    "status": "COMPLETE_E0_DEV",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "seed": "train42; evalnoise rep0/rep1",
+    "data_change": "Frozen evaluator; paired fixed dev80 panel; existing proxy metrics retained",
+    "train_machine_batch": "A100-3 / existing approved recipe",
+    "eval_set_n": "80 scenes repeated twice; panel denominators differ aftereligibility",
+    "whole": {
+      "all_motion": {
+        "n": 298,
+        "successes": 90,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "arm": {
+        "n": 98,
+        "successes": 78,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "grasp_push": {
+        "n": 180,
+        "successes": 64,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "object_endpoint": {
+        "n": 102,
+        "successes": 98,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "remaining_motion": {
+        "n": 118,
+        "successes": 26,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "step": {
+        "n": 658,
+        "successes": 640,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "verdict": "Method effect interpreted within same batch; original scene-cluster CI; no automatic new train or final test claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/read_behavior.py"
+    ]
+  },
+  {
+    "evaluation_id": "h20_cmdchan_dev_20261103/fm42/screen2_e1",
+    "name": "fm42 / partial standard task matched scenes",
+    "status": "PARTIAL_E1_MATCHED",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "seed": "train42; evalnoise rep0",
+    "eval_set_n": "137 common complete scenes of160; same intersection across3models",
+    "whole": {
+      "n": 137,
+      "successes": 87,
+      "delta_pp_vs_fm42": 0.0,
+      "delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins_losses": [
+        0,
+        0
+      ]
+    },
+    "verdict": "Partial standard task evidence; own run totals not used across unequal coverage. No complete noninferiority claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/H20_RAW.json"
+    ]
+  },
+  {
+    "evaluation_id": "h20_cmdchan_dev_20261103/channel3000/dev_e0_reps01",
+    "name": "channel3000 / completed dev E0 two noise repeats",
+    "status": "COMPLETE_E0_DEV",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "seed": "train42; evalnoise rep0/rep1",
+    "data_change": "Frozen evaluator; paired fixed dev80 panel; existing proxy metrics retained",
+    "train_machine_batch": "H20-4/cmdchan_20261103",
+    "eval_set_n": "80 scenes repeated twice; panel denominators differ aftereligibility",
+    "whole": {
+      "all_motion": {
+        "n": 298,
+        "successes": 82,
+        "delta_pp_vs_fm42": -2.684563758389262,
+        "scene_cluster_ci95": [
+          -0.07857142857142857,
+          0.01807338047843545
+        ]
+      },
+      "arm": {
+        "n": 98,
+        "successes": 77,
+        "delta_pp_vs_fm42": -1.0204081632653061,
+        "scene_cluster_ci95": [
+          -0.03191489361702127,
+          0.0
+        ]
+      },
+      "grasp_push": {
+        "n": 180,
+        "successes": 57,
+        "delta_pp_vs_fm42": -3.888888888888889,
+        "scene_cluster_ci95": [
+          -0.12087912087912084,
+          0.03846153846153849
+        ]
+      },
+      "object_endpoint": {
+        "n": 102,
+        "successes": 100,
+        "delta_pp_vs_fm42": 1.9607843137254901,
+        "scene_cluster_ci95": [
+          0.0,
+          0.04629629629629628
+        ]
+      },
+      "remaining_motion": {
+        "n": 118,
+        "successes": 25,
+        "delta_pp_vs_fm42": -0.847457627118644,
+        "scene_cluster_ci95": [
+          -0.025873411978221437,
+          0.0
+        ]
+      },
+      "step": {
+        "n": 658,
+        "successes": 642,
+        "delta_pp_vs_fm42": 0.303951367781155,
+        "scene_cluster_ci95": [
+          -0.009620901639344228,
+          0.016289314892935326
+        ]
+      }
+    },
+    "verdict": "Method effect interpreted within same batch; original scene-cluster CI; no automatic new train or final test claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/read_behavior.py"
+    ]
+  },
+  {
+    "evaluation_id": "h20_cmdchan_dev_20261103/channel3000/screen2_e1",
+    "name": "channel3000 / partial standard task matched scenes",
+    "status": "PARTIAL_E1_MATCHED",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "seed": "train42; evalnoise rep0",
+    "eval_set_n": "137 common complete scenes of160; same intersection across3models",
+    "whole": {
+      "n": 137,
+      "successes": 91,
+      "delta_pp_vs_fm42": 2.9197080291970767,
+      "delta_ci95_pp": [
+        -4.379562043795615,
+        10.21897810218978
+      ],
+      "wins_losses": [
+        15,
+        11
+      ]
+    },
+    "verdict": "Partial standard task evidence; own run totals not used across unequal coverage. No complete noninferiority claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/H20_RAW.json"
+    ]
+  },
+  {
+    "evaluation_id": "h20_cmdchan_dev_20261103/shared3000/dev_e0_reps01",
+    "name": "shared3000 / completed dev E0 two noise repeats",
+    "status": "COMPLETE_E0_DEV",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "seed": "train42; evalnoise rep0/rep1",
+    "data_change": "Frozen evaluator; paired fixed dev80 panel; existing proxy metrics retained",
+    "train_machine_batch": "H20-4/cmdchan_20261103",
+    "eval_set_n": "80 scenes repeated twice; panel denominators differ aftereligibility",
+    "whole": {
+      "all_motion": {
+        "n": 298,
+        "successes": 92,
+        "delta_pp_vs_fm42": 0.6711409395973155,
+        "scene_cluster_ci95": [
+          -0.046060256186824654,
+          0.055883320433436495
+        ]
+      },
+      "arm": {
+        "n": 98,
+        "successes": 86,
+        "delta_pp_vs_fm42": 8.16326530612245,
+        "scene_cluster_ci95": [
+          0.022222222222222254,
+          0.14423076923076927
+        ]
+      },
+      "grasp_push": {
+        "n": 180,
+        "successes": 62,
+        "delta_pp_vs_fm42": -1.1111111111111112,
+        "scene_cluster_ci95": [
+          -0.09375,
+          0.07216638029782356
+        ]
+      },
+      "object_endpoint": {
+        "n": 102,
+        "successes": 100,
+        "delta_pp_vs_fm42": 1.9607843137254901,
+        "scene_cluster_ci95": [
+          0.0,
+          0.04629629629629628
+        ]
+      },
+      "remaining_motion": {
+        "n": 118,
+        "successes": 30,
+        "delta_pp_vs_fm42": 3.389830508474576,
+        "scene_cluster_ci95": [
+          -0.008928571428571397,
+          0.078125
+        ]
+      },
+      "step": {
+        "n": 658,
+        "successes": 642,
+        "delta_pp_vs_fm42": 0.303951367781155,
+        "scene_cluster_ci95": [
+          -0.013607251411202795,
+          0.02114803625377648
+        ]
+      }
+    },
+    "verdict": "Method effect interpreted within same batch; original scene-cluster CI; no automatic new train or final test claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/read_behavior.py"
+    ]
+  },
+  {
+    "evaluation_id": "h20_cmdchan_dev_20261103/shared3000/screen2_e1",
+    "name": "shared3000 / partial standard task matched scenes",
+    "status": "PARTIAL_E1_MATCHED",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_cmdchan_dev_20261103",
+    "seed": "train42; evalnoise rep0",
+    "eval_set_n": "137 common complete scenes of160; same intersection across3models",
+    "whole": {
+      "n": 137,
+      "successes": 80,
+      "delta_pp_vs_fm42": -5.109489051094895,
+      "delta_ci95_pp": [
+        -13.138686131386867,
+        2.9197080291970767
+      ],
+      "wins_losses": [
+        12,
+        19
+      ]
+    },
+    "verdict": "Partial standard task evidence; own run totals not used across unequal coverage. No complete noninferiority claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/H20_RAW.json"
+    ]
+  },
+  {
+    "evaluation_id": "h20_craft_dev_20261101/fm42/dev_e0_reps01",
+    "name": "fm42 / completed dev E0 two noise repeats",
+    "status": "COMPLETE_E0_DEV",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "seed": "train42; evalnoise rep0/rep1",
+    "data_change": "Frozen evaluator; paired fixed dev80 panel; existing proxy metrics retained",
+    "train_machine_batch": "A100-3 / existing approved recipe",
+    "eval_set_n": "80 scenes repeated twice; panel denominators differ aftereligibility",
+    "whole": {
+      "all_motion": {
+        "n": 298,
+        "successes": 85,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "arm": {
+        "n": 98,
+        "successes": 78,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "grasp_push": {
+        "n": 180,
+        "successes": 60,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "object_endpoint": {
+        "n": 102,
+        "successes": 99,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "remaining_motion": {
+        "n": 118,
+        "successes": 25,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "step": {
+        "n": 658,
+        "successes": 643,
+        "delta_pp_vs_fm42": 0.0,
+        "scene_cluster_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "verdict": "Method effect interpreted within same batch; original scene-cluster CI; no automatic new train or final test claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/read_behavior.py"
+    ]
+  },
+  {
+    "evaluation_id": "h20_craft_dev_20261101/fm42/screen2_e1",
+    "name": "fm42 / partial standard task matched scenes",
+    "status": "PARTIAL_E1_MATCHED",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "seed": "train42; evalnoise rep0",
+    "eval_set_n": "86 common complete scenes of160; same intersection across3models",
+    "whole": {
+      "n": 86,
+      "successes": 48,
+      "delta_pp_vs_fm42": 0.0,
+      "delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins_losses": [
+        0,
+        0
+      ]
+    },
+    "verdict": "Partial standard task evidence; own run totals not used across unequal coverage. No complete noninferiority claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/H20_RAW.json"
+    ]
+  },
+  {
+    "evaluation_id": "h20_craft_dev_20261101/obj14_full_9000/dev_e0_reps01",
+    "name": "obj14_full_9000 / completed dev E0 two noise repeats",
+    "status": "COMPLETE_E0_DEV",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "seed": "train42; evalnoise rep0/rep1",
+    "data_change": "Frozen evaluator; paired fixed dev80 panel; existing proxy metrics retained",
+    "train_machine_batch": "A100-3 / existing approved recipe",
+    "eval_set_n": "80 scenes repeated twice; panel denominators differ aftereligibility",
+    "whole": {
+      "all_motion": {
+        "n": 298,
+        "successes": 125,
+        "delta_pp_vs_fm42": 13.422818791946309,
+        "scene_cluster_ci95": [
+          0.059699021449046166,
+          0.20165863573581114
+        ]
+      },
+      "arm": {
+        "n": 98,
+        "successes": 95,
+        "delta_pp_vs_fm42": 17.346938775510203,
+        "scene_cluster_ci95": [
+          0.07446808510638303,
+          0.27002083333333327
+        ]
+      },
+      "grasp_push": {
+        "n": 180,
+        "successes": 102,
+        "delta_pp_vs_fm42": 23.333333333333332,
+        "scene_cluster_ci95": [
+          0.14583333333333337,
+          0.32585989451960545
+        ]
+      },
+      "object_endpoint": {
+        "n": 102,
+        "successes": 37,
+        "delta_pp_vs_fm42": -60.78431372549019,
+        "scene_cluster_ci95": [
+          -0.7019230769230769,
+          -0.5108478260869566
+        ]
+      },
+      "remaining_motion": {
+        "n": 118,
+        "successes": 23,
+        "delta_pp_vs_fm42": -1.694915254237288,
+        "scene_cluster_ci95": [
+          -0.13392857142857142,
+          0.08620689655172414
+        ]
+      },
+      "step": {
+        "n": 658,
+        "successes": 434,
+        "delta_pp_vs_fm42": -31.762917933130698,
+        "scene_cluster_ci95": [
+          -0.3661837798917786,
+          -0.26630022242621104
+        ]
+      }
+    },
+    "verdict": "Method effect interpreted within same batch; original scene-cluster CI; no automatic new train or final test claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/read_behavior.py"
+    ]
+  },
+  {
+    "evaluation_id": "h20_craft_dev_20261101/obj14_full_9000/screen2_e1",
+    "name": "obj14_full_9000 / partial standard task matched scenes",
+    "status": "PARTIAL_E1_MATCHED",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "seed": "train42; evalnoise rep0",
+    "eval_set_n": "86 common complete scenes of160; same intersection across3models",
+    "whole": {
+      "n": 86,
+      "successes": 20,
+      "delta_pp_vs_fm42": -32.55813953488372,
+      "delta_ci95_pp": [
+        -45.348837209302324,
+        -19.76744186046512
+      ],
+      "wins_losses": [
+        6,
+        34
+      ]
+    },
+    "verdict": "Partial standard task evidence; own run totals not used across unequal coverage. No complete noninferiority claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/H20_RAW.json"
+    ]
+  },
+  {
+    "evaluation_id": "h20_craft_dev_20261101/obj14_control_4000/dev_e0_reps01",
+    "name": "obj14_control_4000 / completed dev E0 two noise repeats",
+    "status": "COMPLETE_E0_DEV",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "seed": "train42; evalnoise rep0/rep1",
+    "data_change": "Frozen evaluator; paired fixed dev80 panel; existing proxy metrics retained",
+    "train_machine_batch": "A100-3 / existing approved recipe",
+    "eval_set_n": "80 scenes repeated twice; panel denominators differ aftereligibility",
+    "whole": {
+      "all_motion": {
+        "n": 298,
+        "successes": 144,
+        "delta_pp_vs_fm42": 19.798657718120804,
+        "scene_cluster_ci95": [
+          0.13595864661654133,
+          0.25455278592375363
+        ]
+      },
+      "arm": {
+        "n": 98,
+        "successes": 97,
+        "delta_pp_vs_fm42": 19.387755102040817,
+        "scene_cluster_ci95": [
+          0.09574468085106391,
+          0.29000000000000004
+        ]
+      },
+      "grasp_push": {
+        "n": 180,
+        "successes": 94,
+        "delta_pp_vs_fm42": 18.88888888888889,
+        "scene_cluster_ci95": [
+          0.10240963855421686,
+          0.2744270395290158
+        ]
+      },
+      "object_endpoint": {
+        "n": 102,
+        "successes": 95,
+        "delta_pp_vs_fm42": -3.9215686274509802,
+        "scene_cluster_ci95": [
+          -0.09615384615384615,
+          0.011111111111111072
+        ]
+      },
+      "remaining_motion": {
+        "n": 118,
+        "successes": 50,
+        "delta_pp_vs_fm42": 21.1864406779661,
+        "scene_cluster_ci95": [
+          0.12903225806451615,
+          0.296304143126177
+        ]
+      },
+      "step": {
+        "n": 658,
+        "successes": 628,
+        "delta_pp_vs_fm42": -2.2796352583586628,
+        "scene_cluster_ci95": [
+          -0.03751002186588919,
+          -0.00828706413962171
+        ]
+      }
+    },
+    "verdict": "Method effect interpreted within same batch; original scene-cluster CI; no automatic new train or final test claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/read_behavior.py"
+    ]
+  },
+  {
+    "evaluation_id": "h20_craft_dev_20261101/obj14_control_4000/screen2_e1",
+    "name": "obj14_control_4000 / partial standard task matched scenes",
+    "status": "PARTIAL_E1_MATCHED",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "seed": "train42; evalnoise rep0",
+    "eval_set_n": "86 common complete scenes of160; same intersection across3models",
+    "whole": {
+      "n": 86,
+      "successes": 56,
+      "delta_pp_vs_fm42": 9.302325581395355,
+      "delta_ci95_pp": [
+        -3.488372093023251,
+        20.93023255813954
+      ],
+      "wins_losses": [
+        19,
+        11
+      ]
+    },
+    "verdict": "Partial standard task evidence; own run totals not used across unequal coverage. No complete noninferiority claim.",
+    "observed_utc": "2026-11-04T02:10:24.836633+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/BEHAVIOR.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/cmdchan_execution_20261103/status_20261104_1008/H20_RAW.json"
+    ]
+  }
+]

@@ -1,0 +1,183 @@
+{
+  "utc": "2026-11-04T02:08:20.059310+00:00",
+  "machine": "deepx-a100-40g-3",
+  "training_current": {
+    "phase": "ADOPTING_aux03_gpu1",
+    "utc": "2026-11-04T02:08:08.578295+00:00",
+    "owner": {
+      "pid": 707735,
+      "start_ticks": 399602131
+    },
+    "child": {
+      "pid": 646691,
+      "start_ticks": 398867981
+    }
+  },
+  "training_supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-04T02:08:05.139139+00:00",
+    "owner": {
+      "pid": 465147,
+      "start_ticks": 396799265
+    },
+    "child": {
+      "pid": 707735,
+      "start_ticks": 399602131
+    },
+    "attempt": 2
+  },
+  "aux03_step": {
+    "step": 4386,
+    "finite": true,
+    "metrics": {
+      "craft_aux_valid": 1.0,
+      "craft_change": 0.006061255000531673,
+      "craft_neg_arm": 0.9375,
+      "craft_neg_motion": 0.9375,
+      "craft_neg_object": 0.5625,
+      "craft_pres": 0.004517633002251387,
+      "craft_ref_arm_verb": 0.125,
+      "craft_ref_exact": 0.625,
+      "craft_skill": 0.3134278655052185,
+      "craft_skill_acc": 0.9375,
+      "craft_valid": 0.390625,
+      "fm_loss": 0.0027174653951078653,
+      "grad_norm": 0.06391297280788422,
+      "loss": 0.008711982518434525,
+      "param_norm": 1808.0963134765625
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-04T02:08:19.898212+00:00"
+  },
+  "trainer": {
+    "pid": 646692,
+    "argv": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_tuning_20261103/launch.py",
+      "--mode",
+      "train",
+      "--stage",
+      "aux03",
+      "--aux-samples",
+      "16"
+    ],
+    "started_epoch": 1793706659.9992077
+  },
+  "recent100_step_means": [
+    "Step 3900: craft_aux_valid=0.9994, craft_change=0.0046, craft_neg_arm=0.7856, craft_neg_motion=0.9231, craft_neg_object=0.5825, craft_pres=0.0044, craft_ref_arm_verb=0.1662, craft_ref_exact=0.3975, craft_skill=0.3328, craft_skill_acc=0.8286, craft_valid=0.3778, fm_loss=0.0025, grad_norm=0.0819, loss=0.0081, param_norm=1808.0151",
+    "Step 4000: craft_aux_valid=0.9987, craft_change=0.0046, craft_neg_arm=0.7875, craft_neg_motion=0.9175, craft_neg_object=0.5781, craft_pres=0.0040, craft_ref_arm_verb=0.1713, craft_ref_exact=0.3925, craft_skill=0.3088, craft_skill_acc=0.8290, craft_valid=0.3748, fm_loss=0.0025, grad_norm=0.0913, loss=0.0078, param_norm=1808.0314",
+    "Step 4100: craft_aux_valid=1.0000, craft_change=0.0043, craft_neg_arm=0.8006, craft_neg_motion=0.9281, craft_neg_object=0.5919, craft_pres=0.0037, craft_ref_arm_verb=0.1725, craft_ref_exact=0.4050, craft_skill=0.3148, craft_skill_acc=0.8156, craft_valid=0.3698, fm_loss=0.0022, grad_norm=0.0688, loss=0.0075, param_norm=1808.0474",
+    "Step 4200: craft_aux_valid=0.9994, craft_change=0.0045, craft_neg_arm=0.7881, craft_neg_motion=0.9181, craft_neg_object=0.5900, craft_pres=0.0040, craft_ref_arm_verb=0.1644, craft_ref_exact=0.3987, craft_skill=0.3070, craft_skill_acc=0.8286, craft_valid=0.3758, fm_loss=0.0024, grad_norm=0.1347, loss=0.0077, param_norm=1808.0625",
+    "Step 4300: craft_aux_valid=0.9994, craft_change=0.0044, craft_neg_arm=0.7794, craft_neg_motion=0.9081, craft_neg_object=0.6062, craft_pres=0.0037, craft_ref_arm_verb=0.1456, craft_ref_exact=0.3875, craft_skill=0.3022, craft_skill_acc=0.8262, craft_valid=0.3745, fm_loss=0.0024, grad_norm=0.0744, loss=0.0076, param_norm=1808.0760"
+  ],
+  "last_timing": [
+    "02:08:08.805 [I] Progress on: 4.38kit/9.00kit rate:11.4s/it remaining:14:36:32 elapsed:13:59:03 postfix:- (646692:tqdm_logging.py:145)",
+    "02:08:20.000 [I] Progress on: 4.39kit/9.00kit rate:11.3s/it remaining:14:31:42 elapsed:13:59:14 postfix:- (646692:tqdm_logging.py:145)"
+  ],
+  "checkpoint4000": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261102_obj14_aux03_s42/4000",
+    "metadata_exists": true,
+    "params_exists": true,
+    "top_files": [
+      "_CHECKPOINT_METADATA",
+      "assets",
+      "params",
+      "train_state"
+    ]
+  },
+  "eval_request": {
+    "status": "READY_FOR_H20_DEV",
+    "objective_revision": "obj14_tmask_20261101",
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261102_obj14_aux03_s42/4000",
+    "experiment": "craft_20261102_obj14_aux03_s42",
+    "stage": "aux03",
+    "steps": 4000,
+    "utc": "2026-11-04T00:56:19.728044+00:00",
+    "required_baseline": "motiona100_20261027_v2_push_s42",
+    "replicates": [
+      0,
+      1
+    ],
+    "dev": "odd scene IDs + screen2",
+    "test_locked": true,
+    "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_serve_20261031.py",
+    "recovery_runtime": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime"
+  },
+  "transfer_state": {
+    "status": "TRANSFERRING",
+    "key": "obj14_aux03_4000",
+    "path": "params/ocdbt.process_0/d/1ce4e03cd8f395c0c081622131a2c01b",
+    "chunk": 7,
+    "utc": "2026-11-04T02:07:32.963944+00:00"
+  },
+  "transfer_supervisor": {
+    "status": "RUNNING",
+    "owner": {
+      "pid": 640673,
+      "start_ticks": 398808928,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py",
+        "supervise"
+      ]
+    },
+    "child": {
+      "pid": 640674,
+      "start_ticks": 398808945,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/handoff.py",
+        "watch"
+      ]
+    },
+    "attempt": 0,
+    "utc": "2026-11-04T02:08:06.178323+00:00"
+  },
+  "completed_transfer": {
+    "obj14_full_9000": {
+      "ok": true,
+      "status": "REGISTERED_DEV",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_full_s42/9000",
+      "jobs": 8,
+      "receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/staging/obj14_full_9000/VERIFIED.json",
+      "utc": "2026-11-03T12:59:56.799187+00:00"
+    },
+    "obj14_full_4000": {
+      "ok": true,
+      "status": "REGISTERED_DEV",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_full_s42/4000",
+      "jobs": 6,
+      "receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_objective_20261101/staging/obj14_full_4000/VERIFIED.json",
+      "utc": "2026-11-02T18:41:19.269035+00:00"
+    },
+    "obj14_control_4000": {
+      "ok": true,
+      "status": "REGISTERED_DEV",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+      "jobs": 10,
+      "receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/staging/obj14_control_4000/VERIFIED.json",
+      "utc": "2026-11-03T15:10:03.690414+00:00"
+    }
+  },
+  "failed_transfer": [],
+  "gpu": "0, 81920 MiB, 36887 MiB, 99 %\n1, 81920 MiB, 36887 MiB, 100 %\n2, 81920 MiB, 36887 MiB, 99 %\n3, 81920 MiB, 36887 MiB, 100 %\n4, 81920 MiB, 36887 MiB, 100 %\n5, 81920 MiB, 36887 MiB, 100 %\n6, 81920 MiB, 36887 MiB, 100 %\n7, 81920 MiB, 36887 MiB, 100 %\n"
+}
