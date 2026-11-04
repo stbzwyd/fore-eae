@@ -1,0 +1,92 @@
+[
+  {
+    "evaluation_id": "craftdev_20261101_fm42_e1_r0",
+    "name": "craftdev_20261101_fm42_e1_r0 12:53 progress",
+    "status": "PARTIAL",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "No recipe/protocol change",
+    "eval_set_n": "screen2 common 146/160",
+    "whole": {
+      "successes": 90,
+      "n": 146,
+      "baseline_successes": 90,
+      "delta_pp": 0.0,
+      "delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins_losses": [
+        0,
+        0
+      ]
+    },
+    "verdict": "PARTIAL; matching craftdev FM exists in old H20 mirror; do not substitute cmddev baseline",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/045309Z/REMOTE.json"
+    ],
+    "observed_utc": "2026-11-04T04:53:10.073793+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_full_9000_e1_r0",
+    "name": "craftdev_20261101_obj14_full_9000_e1_r0 12:53 progress",
+    "status": "PARTIAL",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "No recipe/protocol change",
+    "eval_set_n": "screen2 common 146/160",
+    "whole": {
+      "successes": 25,
+      "n": 146,
+      "baseline_successes": 90,
+      "delta_pp": -44.52054794520548,
+      "delta_ci95_pp": [
+        -54.109589041095894,
+        -34.93150684931508
+      ],
+      "wins_losses": [
+        9,
+        74
+      ]
+    },
+    "verdict": "PARTIAL; matching craftdev FM exists in old H20 mirror; do not substitute cmddev baseline",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/045309Z/REMOTE.json"
+    ],
+    "observed_utc": "2026-11-04T04:53:10.073793+00:00"
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_control_4000_e1_r0",
+    "name": "craftdev_20261101_obj14_control_4000_e1_r0 12:53 progress",
+    "status": "PARTIAL",
+    "seed": "train42; E1 rep0",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_craft_dev_20261101",
+    "train_machine_batch": "A100-3 existing checkpoint",
+    "data_change": "No recipe/protocol change",
+    "eval_set_n": "screen2 common 146/160",
+    "whole": {
+      "successes": 94,
+      "n": 146,
+      "baseline_successes": 90,
+      "delta_pp": 2.73972602739726,
+      "delta_ci95_pp": [
+        -6.164383561643838,
+        10.95890410958904
+      ],
+      "wins_losses": [
+        24,
+        20
+      ]
+    },
+    "verdict": "PARTIAL; matching craftdev FM exists in old H20 mirror; do not substitute cmddev baseline",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/final_results_watch_20261104/045309Z/REMOTE.json"
+    ],
+    "observed_utc": "2026-11-04T04:53:10.073793+00:00"
+  }
+]

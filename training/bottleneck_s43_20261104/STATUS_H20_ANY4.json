@@ -1,0 +1,80 @@
+{
+  "utc": "2026-11-04T04:58:07.616878+00:00",
+  "CURRENT.json": {
+    "phase": "WAIT_GPU",
+    "utc": "2026-11-04T04:57:56.978618+00:00",
+    "owner": {
+      "pid": 3454281,
+      "start_ticks": 845456558
+    },
+    "allocation": "any4",
+    "required_gpus": 4,
+    "free_gpus": [],
+    "selected_gpus": [],
+    "cards": {
+      "0": [
+        "0",
+        "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+        "143771",
+        "11115"
+      ],
+      "1": [
+        "1",
+        "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+        "143771",
+        "10009"
+      ],
+      "2": [
+        "2",
+        "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+        "143771",
+        "15639"
+      ],
+      "3": [
+        "3",
+        "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+        "143771",
+        "16326"
+      ],
+      "4": [
+        "4",
+        "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+        "143771",
+        "16360"
+      ],
+      "5": [
+        "5",
+        "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+        "143771",
+        "18946"
+      ],
+      "6": [
+        "6",
+        "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+        "143771",
+        "16374"
+      ],
+      "7": [
+        "7",
+        "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+        "143771",
+        "16138"
+      ]
+    },
+    "compute_apps": "599481, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n600656, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n600657, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n599482, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n600658, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n600659, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n4112969, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n4113536, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n4113537, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n1210293, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n1210294, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n3356550, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n3358130, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n3358131, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n1210295, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n1210296, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n"
+  },
+  "SUPERVISOR.json": {
+    "status": "RUNNING",
+    "utc": "2026-11-04T04:57:56.720946+00:00",
+    "owner": {
+      "pid": 3454114,
+      "start_ticks": 845456554
+    },
+    "child": {
+      "pid": 3454281,
+      "start_ticks": 845456558
+    },
+    "attempt": 0
+  },
+  "trainer": null
+}

@@ -1,0 +1,115 @@
+{
+  "checked_utc": "2026-11-04T04:53:23.031285+00:00",
+  "checked_beijing": "2026-11-04T12:53:23.031285+08:00",
+  "host": "deepx-a100-40g-3",
+  "training_name": "craft_20261102_obj14_aux03_s42",
+  "pid": 646692,
+  "step": 5259,
+  "target_steps": 9000,
+  "step_status_utc": "2026-11-04T04:53:13.068563+00:00",
+  "finite": true,
+  "metrics": {
+    "craft_aux_valid": 1.0,
+    "craft_change": 0.007065075449645519,
+    "craft_neg_arm": 0.8125,
+    "craft_neg_motion": 0.9375,
+    "craft_neg_object": 0.4375,
+    "craft_pres": 0.012197675183415413,
+    "craft_ref_arm_verb": 0.25,
+    "craft_ref_exact": 0.3125,
+    "craft_skill": 0.1252598762512207,
+    "craft_skill_acc": 1.0,
+    "craft_valid": 0.375,
+    "fm_loss": 0.002828930038958788,
+    "grad_norm": 0.10959026217460632,
+    "loss": 0.009735094383358955,
+    "param_norm": 1808.1846923828125
+  },
+  "recent_rate_seconds_per_step": 11.328622666666666,
+  "rate_method": "STEP.json time difference from observed step5100 at2026-11-04T04:23:11.817559Z",
+  "eta_training_complete_utc": "2026-11-04T16:39:33.445959+00:00",
+  "eta_training_complete_beijing": "2026-11-05T00:39:33.445959+08:00",
+  "eta_note": "Training completion estimate only; final checkpoint transfer and E0/E1 need additional time. Current recipe continues unchanged.",
+  "gpu_observed": {
+    "checked_approx_utc": "2026-11-04T04:52:50Z",
+    "gpu_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "gpu_utilization_percent": [
+      99,
+      99,
+      99,
+      98,
+      99,
+      99,
+      99,
+      99
+    ],
+    "memory_used_mib_each": 36887
+  },
+  "checkpoints": {
+    "4000": {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261102_obj14_aux03_s42/4000",
+      "exists": true,
+      "committed": true,
+      "params_metadata_exists": true,
+      "commit_utc": "2026-11-04T00:56:02.141563+00:00",
+      "commit_beijing": "2026-11-04T08:56:02.141563+08:00"
+    },
+    "9000": {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261102_obj14_aux03_s42/9000",
+      "exists": false,
+      "committed": false,
+      "params_metadata_exists": false
+    }
+  },
+  "handoff": {
+    "source": "A100 local handoff receipts; H20 not contacted",
+    "state_utc": "2026-11-04T04:53:10.263833+00:00",
+    "status": "WAIT_CHECKPOINT",
+    "completed_keys": [
+      "obj14_aux03_4000",
+      "obj14_control_4000",
+      "obj14_full_4000",
+      "obj14_full_9000"
+    ],
+    "failed": [],
+    "aux03_4000_completion_receipt": {
+      "ok": true,
+      "status": "REGISTERED_DEV",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261102_obj14_aux03_s42/4000",
+      "jobs": 14,
+      "receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/staging/obj14_aux03_4000/VERIFIED.json",
+      "utc": "2026-11-04T03:36:15.603232+00:00"
+    },
+    "checkpoint_bytes": 12440664973,
+    "e1_registration": {
+      "ok": true,
+      "added_e1": [],
+      "waiting_e0": [
+        {
+          "key": "obj14_aux03_4000",
+          "e0_states": [
+            "RUNNING",
+            "RUNNING"
+          ]
+        }
+      ],
+      "sealed": false,
+      "registered_jobs": 14
+    }
+  },
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/aux03_gpu1/STEP.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/jobs/aux03_gpu1/train_1793706659868000880.log",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/STATE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/completed/obj14_aux03_4000.json"
+  ]
+}

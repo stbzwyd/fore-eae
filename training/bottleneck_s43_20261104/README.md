@@ -89,6 +89,22 @@ busy, including GPUs3/4/6/7 with newly appearing GPU PIDs1210293–1210296 and
 about16GB each. It will resume automatically when its four cards are free.
 No occupying process was interrupted. S1 and control have not started yet.
 
+## 04:58Z allocation correction
+
+The fixed3/4/6/7 allocation was changed to **any four idle H20-4 GPUs** under
+the existing "use whichever cards are free" authorization. Each allocation
+pass takes one GPU snapshot, chooses four idle cards, and reserves the same
+two existing lock families; global batch64 and FSDP4 remain unchanged.
+`CURRENT.json` reports the free cards and actual selected cards.
+
+Before deployment there was no live trainer and the old controller was in
+WAIT_GPU. Only that waiting controller/supervisor (54644/54289) were stopped
+by their recorded PID+start time, with their old states archived. The new
+supervisor/controller are3454114/3454281. No evaluation or other process was
+interrupted. At04:58:07Z all eight GPUs were occupied, so the actual status
+remainsWAIT_GPU and no retry trainer has started. Evidence:
+`BEFORE_ANY4_DEPLOY.json`, `STARTED_H20_any4.json`, `STATUS_H20_ANY4.json`.
+
 ## Automatic evaluation handoff (2026-11-04 04:29Z)
 
 `register_eval.py --watch` is a CPU-only request consumer, PID978296 on

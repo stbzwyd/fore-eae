@@ -16,11 +16,16 @@ spec=importlib.util.spec_from_file_location('h20_bottleneck_queue_helpers',HERE/
 q=importlib.util.module_from_spec(spec);spec.loader.exec_module(q)
 q.ROOT=ROOT;q.HERE=HERE/'h20';q.RUNTIME=HERE/'runtime_h20'
 q.PY=Path('/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python')
-GPUS=[3,4,6,7]
+GPU_COUNT=4
 SMOKE_LABEL='smoke20_retry_provenance_20261104'
 SOURCE=Path('/data/yandong.wang/workspace/fore/v2/runs/20261020_eae')
+native_state=q.state
+def state(phase,**kwargs):
+    kwargs.setdefault('selected_gpus',getattr(q,'selected_gpus',[]))
+    return native_state(phase,**kwargs)
+q.state=state
 
-def acquire(cards):
+def acquire(cards, snapshot):
     # The existing H20 eval controllers honor both of these namespace-local
     # lock families. Inherit them into the durable runner and trainer.
     handles=[]
@@ -30,12 +35,12 @@ def acquire(cards):
                 directory.mkdir(parents=True,exist_ok=True)
                 handle=(directory/f'gpu{card}.lock').open('a');handles.append(handle)
                 fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        snapshot,busy,_=q.gpu_snapshot()
-        if any(snapshot[g][1] in busy or int(snapshot[g][3])>256 for g in cards):
-            raise BlockingIOError('GPU became occupied before launch')
+        rows,busy,_=snapshot
+        if any(rows[g][1] in busy or int(rows[g][3])>256 for g in cards):
+            raise BlockingIOError('GPU occupied in the current allocation scan')
         q.atomic(q.RUNTIME/'GPU_RESERVATION.json',dict(gpus=cards,utc=q.utc(),
             owner=q.identity(os.getpid()),lock_paths=[x.name for x in handles],
-            reason='GPU0/1 acquired by eval after initial check; use four idle approved H20 cards'))
+            reason='Use any four idle approved H20-4 cards; preserve FSDP4 and batch64'))
         return handles
     except BlockingIOError:
         for handle in handles:handle.close()
@@ -82,12 +87,22 @@ def run():
             finish(job.name,dict(receipt,exit_code=exit_record['returncode'],adopted=True))
         handles=None
         while handles is None:
-            handles=q.acquire(GPUS)
-            if handles is None:q.state('WAIT_GPU',gpus=GPUS);time.sleep(20)
+            # One GPU snapshot per allocation pass; the existing scheduler
+            # lock families arbitrate the subsequent reservation.
+            snapshot=q.gpu_snapshot();rows,busy,apps=snapshot
+            free=[i for i in sorted(rows) if rows[i][1] not in busy and int(rows[i][3])<=256]
+            gpus=free[:GPU_COUNT] if len(free)>=GPU_COUNT else []
+            if gpus:handles=q.acquire(gpus,snapshot)
+            if handles is None:
+                q.state('WAIT_GPU',allocation='any4',required_gpus=GPU_COUNT,
+                    free_gpus=free,selected_gpus=[],cards=rows,compute_apps=apps)
+                time.sleep(20)
+        q.selected_gpus=gpus
+        q.state('GPU_RESERVED',allocation='any4',gpus=gpus)
         try:
             for label,args in [(SMOKE_LABEL,['--stage','s1','--smoke','20']),('s1',['--stage','s1']),('control',['--stage','control'])]:
                 os.environ['CRAFT_PROGRESS_PATH']=str(q.RUNTIME/'jobs'/label/'STEP.json')
-                result=finish(label,q.run_child(label,args,GPUS,handles))
+                result=finish(label,q.run_child(label,args,gpus,handles))
                 if result['status']!='COMPLETE':raise RuntimeError(label+' failed; receipt retained')
                 checkpoints()
             q.state('TRAINING_COMPLETE')
@@ -120,4 +135,4 @@ if __name__=='__main__':
         try:run()
         except Exception:
             q.state('NEEDS_ATTENTION',error=traceback.format_exc());progress('Queue stopped; see CURRENT.json');raise
-    else:print('H20-4 GPU3,4,6,7: smoke20 -> S1 seed43/1000 -> control seed43/4000; batch64 FSDP4')
+    else:print('H20-4 any4 idle GPUs: smoke20 -> S1 seed43/1000 -> control seed43/4000; batch64 FSDP4')
