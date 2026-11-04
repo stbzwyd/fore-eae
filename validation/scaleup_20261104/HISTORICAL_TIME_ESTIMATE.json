@@ -1,0 +1,42 @@
+{
+  "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9",
+  "n": 80,
+  "mean_s": 605.1456708951039,
+  "median_s": 466.61853405367583,
+  "by_task": {
+    "beat_block_hammer": {
+      "n": 10,
+      "mean_s": 530.590481437277
+    },
+    "blocks_ranking_size": {
+      "n": 10,
+      "mean_s": 1852.4078782823403
+    },
+    "click_alarmclock": {
+      "n": 10,
+      "mean_s": 157.80133717451244
+    },
+    "click_bell": {
+      "n": 10,
+      "mean_s": 273.21481094378976
+    },
+    "handover_block": {
+      "n": 10,
+      "mean_s": 746.7184131988324
+    },
+    "move_can_pot": {
+      "n": 10,
+      "mean_s": 530.7930887175723
+    },
+    "move_pillbottle_pad": {
+      "n": 10,
+      "mean_s": 441.5428916317411
+    },
+    "move_stapler_pad": {
+      "n": 10,
+      "mean_s": 308.09646577476525
+    }
+  },
+  "projected_cf800_8gpu_h": 16.809601969308442,
+  "notes": "Historical 8-task estimate only; new tasks and push/packing overhead are additional; no new-scenes throughput measurement yet."
+}

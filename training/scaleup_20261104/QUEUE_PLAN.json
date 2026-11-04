@@ -1,0 +1,66 @@
+{
+  "status": "PREPARED_NOT_STARTED",
+  "jobs": [
+    [
+      "fm_smoke50",
+      [
+        "--arm",
+        "fm",
+        "--stage",
+        "s1",
+        "--smoke-steps",
+        "50"
+      ]
+    ],
+    [
+      "fm_s1",
+      [
+        "--arm",
+        "fm",
+        "--stage",
+        "s1"
+      ]
+    ],
+    [
+      "fm_main",
+      [
+        "--arm",
+        "fm",
+        "--stage",
+        "main"
+      ]
+    ],
+    [
+      "bottleneck_smoke50",
+      [
+        "--arm",
+        "bottleneck",
+        "--stage",
+        "s1",
+        "--smoke-steps",
+        "50"
+      ]
+    ],
+    [
+      "bottleneck_s1",
+      [
+        "--arm",
+        "bottleneck",
+        "--stage",
+        "s1"
+      ]
+    ],
+    [
+      "bottleneck_main",
+      [
+        "--arm",
+        "bottleneck",
+        "--stage",
+        "main"
+      ]
+    ]
+  ],
+  "host": "deepx-a100-40g-3",
+  "requires_all_8_free": true,
+  "wait_data_ready": true
+}

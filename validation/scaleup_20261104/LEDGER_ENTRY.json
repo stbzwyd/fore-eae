@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "scaleup_20261104_deployment",
+  "name": "Expanded matched FM and 32+32 bottleneck campaign",
+  "status": "QUEUED_CPU_READY",
+  "eval_machine": "a100-3",
+  "eval_batch": "scaleup_20261104_fresh_v1",
+  "observed_utc": "2026-11-04T11:01:09.158827+00:00",
+  "seed": "42; existing43 continues",
+  "data_change": "16 tasks x50 fixed private scene attempts; 3 push recipes; matched75/25",
+  "train_machine_batch": "A100-3; new matched two-arm10000-step pair",
+  "eval_set_n": "planned E1 1000/model; E0 480scenes x2noise; variant240/model",
+  "verdict": "Waiting for AUX03/data/models; no new behavior result yet",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/STARTED.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/STATUS_AT_DEPLOY.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/DEPLOY_CPU_CHECK.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/HISTORICAL_TIME_ESTIMATE.json"
+  ]
+}

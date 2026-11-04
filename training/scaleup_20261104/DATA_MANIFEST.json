@@ -1,0 +1,19 @@
+{
+  "status": "PENDING_DATA",
+  "protocol": "scaleup_cf_pack_v1",
+  "cf_demos": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1",
+  "standard_fraction": 0.75,
+  "cf_fraction": 0.25,
+  "motion_pair_sampling_fraction": 0.10682367149758454,
+  "motion_pair_sampling_scope": "both true and alternative branches, provenance is_motion_pair",
+  "steps_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50",
+  "lowdim": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/features/siglip_base_meanpool/lowdim.npz",
+  "standard_dataset": "fore/robotwin2_clean50x50_official_pi05",
+  "private_seed_start": 2000000,
+  "new_arm_object_scene_attempts": 800,
+  "new_motion_scene_attempts": 150,
+  "training_scope": "16 tasks x50 fixed private scenes + 3 push recipes x50 fixed attempts, append existing CF",
+  "preserve_heldout": "release>close receives no new CF demonstration",
+  "ready_receipt": "cf_demos/DATA_READY.json",
+  "note": "PENDING is the preparation-time status; launcher requires actual matching DATA_READY.json at execution, no fallback to old pack"
+}

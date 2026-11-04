@@ -1,0 +1,31 @@
+{
+  "data": {
+    "phase": "WAIT_AUX03_COMPLETE",
+    "utc": "2026-11-04T11:01:02.740013+00:00",
+    "owner": {
+      "pid": 1304732,
+      "start_ticks": 406857342
+    },
+    "prior": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/craft_20261102_gpu_recovery/runtime/CURRENT.json",
+    "prior_phase": "ADOPTING_aux03_gpu1"
+  },
+  "train": {
+    "phase": "WAIT_DATA",
+    "utc": "2026-11-04T11:00:46.091804+00:00",
+    "owner": {
+      "pid": 1333751,
+      "start_ticks": 407206584
+    },
+    "job": "fm_smoke50",
+    "ready_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1/DATA_READY.json"
+  },
+  "eval": {
+    "phase": "WAIT_MODELS",
+    "utc": "2026-11-04T11:01:06.117435+00:00",
+    "owner": {
+      "pid": 1333752,
+      "start_ticks": 407206589
+    },
+    "ready": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/runtime/EVAL_READY.json"
+  }
+}

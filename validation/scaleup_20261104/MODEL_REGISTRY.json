@@ -1,0 +1,24 @@
+{
+  "ctrl42": {
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+    "service": "plain"
+  },
+  "fm42": {
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+    "service": "plain"
+  },
+  "bottleneck42": {
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+    "service": "craft"
+  },
+  "expanded_fm": {
+    "checkpoint": null,
+    "service": "plain",
+    "status": "AWAIT_MATCHED_EXPANDED_TRAINING"
+  },
+  "expanded_bottleneck": {
+    "checkpoint": null,
+    "service": "craft",
+    "status": "AWAIT_MATCHED_EXPANDED_TRAINING"
+  }
+}

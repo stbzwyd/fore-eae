@@ -1,0 +1,34 @@
+{
+  "status": "CPU_READY_DATA_PENDING",
+  "created_utc": "2026-11-04T09:58:18.954230+00:00",
+  "gpu_started": false,
+  "finite_queue_started": false,
+  "cpu_config_check": "PASS",
+  "launcher_inspect_exit_code": 0,
+  "launch_inspect": "INSPECT_plain.log",
+  "files_sha256": {
+    "scale_model.py": "5e4f980034abe0db3e11e0824e6e5fbbb7ef6a5aa1a46e924c6767eb18537ae0",
+    "scale_data.py": "e851c75dc6a82d3e17b1f00643885bda9e8542a5862b212690d6648cc4705b4d",
+    "launch.py": "6cc8b835640c443e17b1d3735bd5b7693d99dfd023bb07d3be87cac4c7a17415",
+    "serve_scale.py": "5443bfed587a826fbd4ab6b09014983170de07bc4cd1225fa959214ae9941792",
+    "check_config.py": "de07eac4b1bde3fba287e0be497e1a16d361fb73231e72d8488628bebe85a601",
+    "finite_queue.py": "0aaeae212ee0680283b8948acb4a87ab20e6ea090109499a9ee30691bf85c1e4",
+    "train_runner.py": "36679fbe0f5e6b5a2c6e9d356f1b5ae1bf4e93a171e8676a5395e3fbe233282b",
+    "DATA_MANIFEST.json": "01aac848cbe83a5c8908690e248df459b5a01694e22d485d6ec0c825ae14ffcf",
+    "PLAN.json": "f1d64e3adcfda53616c0c3b73eae119374120df2c7464eaf900f63a90ec37712",
+    "QUEUE_PLAN.json": "7d1f8a360ddf23affe39554da25c0f4acb07d90b3393cff2b5add526d2238ab7",
+    "README.md": "c94863159b204f7f990668d1afdb5fc355da1a86c7c7fb9cf5ef0fdc4c6d8d47"
+  },
+  "requires_at_runtime": [
+    "expanded pack DATA_READY.json",
+    "all 8 A100-3 GPUs free",
+    "shared drain owner scaleup_20261104 from queue_data"
+  ],
+  "unchanged_sources": [
+    "code/pi05/src/openpi/models/pi0.py",
+    "code/pi05/scripts/train.py",
+    "training/craft_20261031",
+    "eval/step_eval.py",
+    "eval/eae_launch.py"
+  ]
+}

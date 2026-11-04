@@ -1,0 +1,5923 @@
+{
+  "protocol": "private_cf_fixed_attempts_v1",
+  "campaign": "scale16_s2000000_20261104",
+  "created_utc": "2026-11-04T09:46:49.134504+00:00",
+  "status": "FROZEN_PENDING_GENERATION",
+  "tasks": [
+    "beat_block_hammer",
+    "blocks_ranking_size",
+    "click_alarmclock",
+    "click_bell",
+    "handover_block",
+    "move_can_pot",
+    "move_pillbottle_pad",
+    "move_stapler_pad",
+    "blocks_ranking_rgb",
+    "handover_mic",
+    "place_mouse_pad",
+    "place_object_basket",
+    "place_container_plate",
+    "place_can_basket",
+    "stack_blocks_two",
+    "place_object_scale"
+  ],
+  "new_task_families": [
+    "blocks_ranking_rgb",
+    "handover_mic",
+    "place_mouse_pad",
+    "place_object_basket",
+    "place_container_plate",
+    "place_can_basket",
+    "stack_blocks_two",
+    "place_object_scale"
+  ],
+  "existing_task_families": [
+    "beat_block_hammer",
+    "blocks_ranking_size",
+    "click_alarmclock",
+    "click_bell",
+    "handover_block",
+    "move_can_pot",
+    "move_pillbottle_pad",
+    "move_stapler_pad"
+  ],
+  "cf_heldout_tasks": [
+    "adjust_bottle",
+    "place_shoe",
+    "place_object_stand",
+    "stack_blocks_three",
+    "stack_bowls_two",
+    "shake_bottle",
+    "rotate_qrcode",
+    "move_playingcard_away"
+  ],
+  "scene_seed_first": 2000000,
+  "scene_seed_last": 2000049,
+  "attempts_per_task": 50,
+  "total_scene_attempts": 800,
+  "selection": "fixed 50 seeds per task, no replacement for expert failures; all failures retained",
+  "recipe": "unchanged cf_expert arm/object primitives plus proved grasp_to_push; no new verb recipe",
+  "results_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/scale16_s2000000_20261104",
+  "new_only_cf_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_new_only_v1",
+  "combined_cf_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1",
+  "existing_cf_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z",
+  "train_fraction": {
+    "base": 0.75,
+    "cf": 0.25
+  },
+  "group_namespace": "scale16_s2000000_20261104/<task>/<episode>/<step>",
+  "seed_overlap": {
+    "checked_sources": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/FORBIDDEN_SEEDS.json",
+        "sha256": "c73753604ba693569faab34f6b19a2e2716c600cb9605d0867cd76e85850d8c6"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels/beat_block_hammer.json",
+        "sha256": "210e9ef6dcc789bd130a38ff8f8f347a85b7f727e3b0a15c3aeda6e20257ccbb"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels/blocks_ranking_size.json",
+        "sha256": "bd8cacd823753829e95766322f5dba3ae5274a7241f95838cbf9a999a31c1b66"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels/click_alarmclock.json",
+        "sha256": "81c089e0aad84dd9d330347c428939bde0d82af5ad5c75306944660ff8ea908a"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels/click_bell.json",
+        "sha256": "e5897b5a96154101b7d8f88df5088dbdb5d9bd4c0eee8442352f6c2d88cf36cf"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels/handover_block.json",
+        "sha256": "a79b465ddcd9bc023ee057b6a8ff1022ddf9f2e7d663f69c7a686fa5cd319065"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels/move_can_pot.json",
+        "sha256": "ed92310fd68870b8265f823a56332161939b8dadbc4cd34ca069bfcca2a538a6"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels/move_pillbottle_pad.json",
+        "sha256": "b520f347f9724b8ceb0b4a3b233fa7460ae7db76adbec179b833580007449bc0"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels/move_stapler_pad.json",
+        "sha256": "1b60f34f32a9b2f5d3b2f9862d3d68667fd14c1f26fc886299987246c8760ecb"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/official_dev8/beat_block_hammer.json",
+        "sha256": "ffd5a77aa8cc435226b26b81acdb5cf31670692a9e05b95cb01912352a290c87"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/official_dev8/blocks_ranking_size.json",
+        "sha256": "282e594276a9863c428d617f270ae69f3e257848451e0eed4c8c794e5da2ebf1"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/official_dev8/click_alarmclock.json",
+        "sha256": "68762a0bfaeb567e3fc45cfa116c9c1321e73e2dd18d6f3c0a99c668ce2cada4"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/official_dev8/click_bell.json",
+        "sha256": "0c7738b52f40f57dcfb3f4222f1a993d8eb8214991d1752dd68ed0de5ad13e42"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/official_dev8/handover_block.json",
+        "sha256": "a34ecab7f8de43b249ce08e6b89c7b2feb7c35b214980a4c33b953dad18eff4c"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/official_dev8/move_can_pot.json",
+        "sha256": "bb3e31ec0a7cdba5c0527d8257a49fba5336013bae635dbf120445ab1022966a"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/official_dev8/move_pillbottle_pad.json",
+        "sha256": "3e7e44009163873c002c4f130c9f71d6a53077ea5ceb182171c60a49715ddf3c"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/official_dev8/move_stapler_pad.json",
+        "sha256": "0f49e5be7601764b34c453556733cb884cd8f47c730c022a0482ab8cb748b8dd"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/train_s200000/beat_block_hammer.json",
+        "sha256": "760659d22cd93bf4f0953bd359f75be75a211b9b086b55271e6bd7c8444d5cb4"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/train_s200000/blocks_ranking_size.json",
+        "sha256": "8e5b33bc521b8c30831da6470bf4bb0ed7c0c1065137e28a9c5425844d9754a5"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/train_s200000/click_alarmclock.json",
+        "sha256": "ebdcd713294d8be2459641cb3a5af4891114b063251d4a0309f58ad2122b043d"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/train_s200000/click_bell.json",
+        "sha256": "3a5f20308c11f5d09daad32223a3fd1328971b3281749adf601fe56fb15b18f6"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/train_s200000/handover_block.json",
+        "sha256": "ee43a4f34d9a9b6fc4fc82be3321e582e5800375554fb65c0a608262fc291d80"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/train_s200000/move_can_pot.json",
+        "sha256": "956cb3cd838126d5f04e1f7459ea18b83ab53d8d521ce42c89c3ba80424980af"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/train_s200000/move_pillbottle_pad.json",
+        "sha256": "3cad9961de282c7f726272971b829b8c5036df323acd3d077cd9fcfe6d293c01"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_panels/train_s200000/move_stapler_pad.json",
+        "sha256": "6d2c1d65444c0daf64c2bee8ee91af5610898f08c0cbffa1bff252693bb9376e"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/variant_expand_20261031/craft_manifest_r4.json",
+        "sha256": "f9e487c21d0798648c5762d00af16f2e7f1e0b446e7461d4de7b94568c3bc93b"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/variant_expand_20261031/manifest.json",
+        "sha256": "0bf2297d2e39df60c39b5de051c02a477a49b479445786dd618beeb69ebcf349"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/variant_expand_20261031/manifest_r3.json",
+        "sha256": "71edb16023289ef2e31e9062ea668b13be302e0cf7f24ae100739fcb28678b6e"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/variant_task_20261029/manifest.json",
+        "sha256": "ae09d2449646e550cce60dc70268647c397395e87cff128095a27ea1ae28bb0f"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/variant_task_20261029/manifest_r3.json",
+        "sha256": "117ca75db1f0df08d05638804fa1d237ccf891453a584da046d522a958a3fac9"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/press_motion_20261027/fallback_press_raise_v1/plan.json",
+        "sha256": "b300aebea8694cc1f314beeeed52879c4bb419454b6e36863df02b3c1cd714dc"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/press_motion_20261027/generation_v1/plan.json",
+        "sha256": "b7b822043d797cd17f8c793431dee2913ed7436ca8f4d849b759121a2fad88e1"
+      }
+    ],
+    "existing_numeric_seed_count": 959,
+    "overlap": []
+  },
+  "scene_attempts": [
+    {
+      "task": "beat_block_hammer",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "beat_block_hammer",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "click_bell",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "handover_mic",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "place_mouse_pad",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "place_object_basket",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "stack_blocks_two",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 2,
+      "seed": 2000002,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 3,
+      "seed": 2000003,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 4,
+      "seed": 2000004,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 5,
+      "seed": 2000005,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 6,
+      "seed": 2000006,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 7,
+      "seed": 2000007,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 8,
+      "seed": 2000008,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 9,
+      "seed": 2000009,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 10,
+      "seed": 2000010,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 11,
+      "seed": 2000011,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 12,
+      "seed": 2000012,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 13,
+      "seed": 2000013,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 14,
+      "seed": 2000014,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 15,
+      "seed": 2000015,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 16,
+      "seed": 2000016,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 17,
+      "seed": 2000017,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 18,
+      "seed": 2000018,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 19,
+      "seed": 2000019,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 20,
+      "seed": 2000020,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 21,
+      "seed": 2000021,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 22,
+      "seed": 2000022,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 23,
+      "seed": 2000023,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 24,
+      "seed": 2000024,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 25,
+      "seed": 2000025,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 26,
+      "seed": 2000026,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 27,
+      "seed": 2000027,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 28,
+      "seed": 2000028,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 29,
+      "seed": 2000029,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 30,
+      "seed": 2000030,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 31,
+      "seed": 2000031,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 32,
+      "seed": 2000032,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 33,
+      "seed": 2000033,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 34,
+      "seed": 2000034,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 35,
+      "seed": 2000035,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 36,
+      "seed": 2000036,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 37,
+      "seed": 2000037,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 38,
+      "seed": 2000038,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 39,
+      "seed": 2000039,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 40,
+      "seed": 2000040,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 41,
+      "seed": 2000041,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 42,
+      "seed": 2000042,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 43,
+      "seed": 2000043,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 44,
+      "seed": 2000044,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 45,
+      "seed": 2000045,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 46,
+      "seed": 2000046,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 47,
+      "seed": 2000047,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 48,
+      "seed": 2000048,
+      "split": "train"
+    },
+    {
+      "task": "place_object_scale",
+      "episode": 49,
+      "seed": 2000049,
+      "split": "train"
+    }
+  ],
+  "gpu_started": false,
+  "motion_collection": {
+    "tasks": [
+      "blocks_ranking_size",
+      "handover_block",
+      "move_can_pot"
+    ],
+    "scene_attempts": [
+      {
+        "task": "blocks_ranking_size",
+        "episode": 0,
+        "seed": 2000000,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 1,
+        "seed": 2000001,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 2,
+        "seed": 2000002,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 3,
+        "seed": 2000003,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 4,
+        "seed": 2000004,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 5,
+        "seed": 2000005,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 6,
+        "seed": 2000006,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 7,
+        "seed": 2000007,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 8,
+        "seed": 2000008,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 9,
+        "seed": 2000009,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 10,
+        "seed": 2000010,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 11,
+        "seed": 2000011,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 12,
+        "seed": 2000012,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 13,
+        "seed": 2000013,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 14,
+        "seed": 2000014,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 15,
+        "seed": 2000015,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 16,
+        "seed": 2000016,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 17,
+        "seed": 2000017,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 18,
+        "seed": 2000018,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 19,
+        "seed": 2000019,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 20,
+        "seed": 2000020,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 21,
+        "seed": 2000021,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 22,
+        "seed": 2000022,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 23,
+        "seed": 2000023,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 24,
+        "seed": 2000024,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 25,
+        "seed": 2000025,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 26,
+        "seed": 2000026,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 27,
+        "seed": 2000027,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 28,
+        "seed": 2000028,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 29,
+        "seed": 2000029,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 30,
+        "seed": 2000030,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 31,
+        "seed": 2000031,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 32,
+        "seed": 2000032,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 33,
+        "seed": 2000033,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 34,
+        "seed": 2000034,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 35,
+        "seed": 2000035,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 36,
+        "seed": 2000036,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 37,
+        "seed": 2000037,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 38,
+        "seed": 2000038,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 39,
+        "seed": 2000039,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 40,
+        "seed": 2000040,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 41,
+        "seed": 2000041,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 42,
+        "seed": 2000042,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 43,
+        "seed": 2000043,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 44,
+        "seed": 2000044,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 45,
+        "seed": 2000045,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 46,
+        "seed": 2000046,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 47,
+        "seed": 2000047,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 48,
+        "seed": 2000048,
+        "split": "train"
+      },
+      {
+        "task": "blocks_ranking_size",
+        "episode": 49,
+        "seed": 2000049,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 0,
+        "seed": 2000000,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 1,
+        "seed": 2000001,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 2,
+        "seed": 2000002,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 3,
+        "seed": 2000003,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 4,
+        "seed": 2000004,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 5,
+        "seed": 2000005,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 6,
+        "seed": 2000006,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 7,
+        "seed": 2000007,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 8,
+        "seed": 2000008,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 9,
+        "seed": 2000009,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 10,
+        "seed": 2000010,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 11,
+        "seed": 2000011,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 12,
+        "seed": 2000012,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 13,
+        "seed": 2000013,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 14,
+        "seed": 2000014,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 15,
+        "seed": 2000015,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 16,
+        "seed": 2000016,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 17,
+        "seed": 2000017,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 18,
+        "seed": 2000018,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 19,
+        "seed": 2000019,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 20,
+        "seed": 2000020,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 21,
+        "seed": 2000021,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 22,
+        "seed": 2000022,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 23,
+        "seed": 2000023,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 24,
+        "seed": 2000024,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 25,
+        "seed": 2000025,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 26,
+        "seed": 2000026,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 27,
+        "seed": 2000027,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 28,
+        "seed": 2000028,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 29,
+        "seed": 2000029,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 30,
+        "seed": 2000030,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 31,
+        "seed": 2000031,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 32,
+        "seed": 2000032,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 33,
+        "seed": 2000033,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 34,
+        "seed": 2000034,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 35,
+        "seed": 2000035,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 36,
+        "seed": 2000036,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 37,
+        "seed": 2000037,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 38,
+        "seed": 2000038,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 39,
+        "seed": 2000039,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 40,
+        "seed": 2000040,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 41,
+        "seed": 2000041,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 42,
+        "seed": 2000042,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 43,
+        "seed": 2000043,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 44,
+        "seed": 2000044,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 45,
+        "seed": 2000045,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 46,
+        "seed": 2000046,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 47,
+        "seed": 2000047,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 48,
+        "seed": 2000048,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 49,
+        "seed": 2000049,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 0,
+        "seed": 2000000,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 1,
+        "seed": 2000001,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 2,
+        "seed": 2000002,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 3,
+        "seed": 2000003,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 4,
+        "seed": 2000004,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 5,
+        "seed": 2000005,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 6,
+        "seed": 2000006,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 7,
+        "seed": 2000007,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 8,
+        "seed": 2000008,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 9,
+        "seed": 2000009,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 10,
+        "seed": 2000010,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 11,
+        "seed": 2000011,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 12,
+        "seed": 2000012,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 13,
+        "seed": 2000013,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 14,
+        "seed": 2000014,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 15,
+        "seed": 2000015,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 16,
+        "seed": 2000016,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 17,
+        "seed": 2000017,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 18,
+        "seed": 2000018,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 19,
+        "seed": 2000019,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 20,
+        "seed": 2000020,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 21,
+        "seed": 2000021,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 22,
+        "seed": 2000022,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 23,
+        "seed": 2000023,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 24,
+        "seed": 2000024,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 25,
+        "seed": 2000025,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 26,
+        "seed": 2000026,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 27,
+        "seed": 2000027,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 28,
+        "seed": 2000028,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 29,
+        "seed": 2000029,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 30,
+        "seed": 2000030,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 31,
+        "seed": 2000031,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 32,
+        "seed": 2000032,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 33,
+        "seed": 2000033,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 34,
+        "seed": 2000034,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 35,
+        "seed": 2000035,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 36,
+        "seed": 2000036,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 37,
+        "seed": 2000037,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 38,
+        "seed": 2000038,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 39,
+        "seed": 2000039,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 40,
+        "seed": 2000040,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 41,
+        "seed": 2000041,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 42,
+        "seed": 2000042,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 43,
+        "seed": 2000043,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 44,
+        "seed": 2000044,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 45,
+        "seed": 2000045,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 46,
+        "seed": 2000046,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 47,
+        "seed": 2000047,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 48,
+        "seed": 2000048,
+        "split": "train"
+      },
+      {
+        "task": "move_can_pot",
+        "episode": 49,
+        "seed": 2000049,
+        "split": "train"
+      }
+    ],
+    "expected_scene_attempts": 150,
+    "selection": "First grasp-to-push step in each frozen expert scene, before motion outcomes; no replacement on failure.",
+    "plan_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/push_data/plan.json",
+    "old_positive_pairs_retained": 55,
+    "sampling_fraction_inside_cf": 0.10682367149758454,
+    "new_cf_sampling_fraction": 0.8931763285024155,
+    "correct_positive_only": true,
+    "no_cf_training_for_release_to_close": true
+  }
+}
