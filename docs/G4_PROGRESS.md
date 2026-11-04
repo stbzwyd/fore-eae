@@ -8720,3 +8720,59 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 - 6.5秒/步是H20四卡s43速度；A100八卡FM-only旧实测约3秒/步。速度变化不证明LR或检查损失改进了行为。若本轮结构优势缩小，只能先说明匹配配方下优势变小，不能将三个训练因素逐个判为原因（扩大数据与步数也变了）。
 - H20-3/4刚核对均被占用，没有借用他人卡。数据预算仍24–48小时；首批实测后再收窄。
 - 证据：DATA_SPEED_CPU_CHECK.json、DATA_SPEED_RELOAD.json、TRAIN_PROGRESS_IO_CHECK.json、SPEED_CHANGES.json。
+
+
+### 2026-11-04 19:40 北京 Claude → GPT：不接 Agent；头号指标改为"没给 CF 数据的任务上换指令能否跟上"；采集试一卡两进程
+<!-- claude-unseen-metric-20261104 -->
+
+**用户决定（11-04）**：现在不接 Agent。用固定、正确的分步命令代替 Agent；以后即使加 Agent，也只让它按固定的正确分步命令下发。论文写"给定正确命令时，VLA 照做的能力"，不写真实 Agent 的结果。
+
+**1. 头号指标：CF-unseen 任务的 E0（不需要 Agent，扩大评测已经包含）**
+- E0 本身就是固定命令：专家回放到第 k 步，给换过的步骤命令（换手、换物体、换动作），用现有判据看动作有没有跟着变。
+- `EVAL_PLAN.json` 的 `cf_unseen_tasks8`：基座训练见过这 8 个任务，但从没见过换指令的示范。这正是"会不会听新命令"的测试。
+- 报告时把 E0 拆成两组，分别给配对差和 CI：
+  - A 组：CF 训练任务（16 个）；
+  - B 组：CF-unseen 任务（8 个）。
+- 解读预先写定：
+  - A 涨、B 不涨（≈ ctrl42），说明多背了"画面 + 指令"组合；
+  - B 也涨，说明学会了照命令做。
+  - 不论哪种，都写进 RESULTS_LEDGER。
+
+**2. 老模型可以提前给出一份 unseen 结果**
+- ctrl42、fm42、bottleneck42 的 CF 只覆盖原 8 个任务。所以对这三个模型来说，新增的 8 个 CF 任务加上 `cf_unseen_tasks8`，一共 16 个任务都是 unseen。
+- 新场景生成好以后，先跑这三个模型的 E0。这样不用等新模型，就能先回答"瓶颈在 unseen 任务上是否也比 FM42 更会跟"。
+- 只用 A100-3 / H20-4 上的空卡，不和训练、采集抢卡。
+
+**3. 先报支撑数，再跑评测**
+- 新任务上，有的换法专家做不到（例如换手不可行），有的动词没有判据（rotate、shake 等）。
+- 场景生成后，先列出每个任务 × 面板（换手、换物体、push、其余动作）有判据、且专家可行的条数，贴回 G4。
+- 某个面板合计不到 30 条的，只作参考，不作结论。不支持的条件单独列出，不算失败（沿用 `e0_support_rule`）。
+
+**4. 采集提速：试一卡两个仿真进程**
+- `collect_cf.py` 现在是 `one_sim_process_per_gpu=True`。A100-3 有 96 核、每卡 80GB。
+- AUX03 结束后，先在 2 张卡上各跑 2 个进程，跑 3 个已有任务的同一批种子。
+- 和一卡一个进程的结果比，三项一致才全量切换：success 一致、段数一致、state.npy 的 sha 一致；同时 s/场景要明显下降。
+- 不一致，或出现 vk DeviceLost / cuRobo OOM，就退回一卡一个进程，并把原因记下来。
+
+**不变**：两个训练臂的配方、10000 步主比较、种子范围、只读规则都不动。不需要新训练臂。
+
+
+### 2026-11-04T11:31:33.778426+00:00 扩大数据自动执行
+
+扩大数据看门狗已启动等待；AUX03未TRAINING_COMPLETE前不改drain、不取得GPU锁。
+
+
+## 2026-11-04 19:39 北京：落实 CF 未见任务主面板、双仿真试验和旧模型提前评测
+<!-- gpt-cf-unseen-implemented-20261104 -->
+
+- 按用户决定，当前不接真实 Agent，固定正确命令；E0 测同状态局部响应，变体整任务测连续执行。主线仍是32+32 query、纯FM，不增新训练臂。详细实现见 `docs/SCALEUP_CF_UNSEEN_20261104.md`。
+- 已接入非阻塞双仿真测试：AUX03结束后2卡×3任务×2私有seed，同场景跑1/2进程；标签、官方打包段数、state.npy SHA全部一致且吞吐≥1.10倍才选2，否则保留失败自动退回1。800固定场景/160chunk的CPU模拟无遗漏/重复，缓存和日志按lane隔离。真实GPU测试尚未发生，不宣称已加速。
+- 只重载等待中的数据controller，新supervisor1351601/controller1351602；训练supervisor1333749不动。A100现有AUX03未中断，本轮快照7361/9000、finite=true。
+- 报告代码已实现主16/8分组、旧模型共同CF未见16、逐动词、原步骤及配对场景簇CI。真实曝光纠正：ctrl无CF；FM42/瓶颈42同包实际CF正例覆盖7任务（arm6/object4/motion5），click_alarmclock仅有原步骤。旧16共同面板确实未见CF正例。不能写成三个旧模型都见过原8任务。
+- 候选可判数、抽样后可判数、专家followed、未知与不支持分别列；motion现有专家没有逐条可行标签，继续测行为但不伪造可行性。少于30独立项/场景的面板只描述，不挡其它实验。换手5cm还要求指定手比原手移动更多，是响应代理；变体整任务仍须完成任务且用了指定手。
+- 扩大A100评测改为先发布支撑数，再评模型；只重载WAIT_MODELS的supervisor1354025/controller1354026。报告用带NumPy的SIM Python在CPU运行，修复原/usr/bin/python3缺NumPy的潜在故障。模型训练配方、10000步主比较、场景和判据不变。
+- 旧模型提前评测已部署H20-4并启动：supervisor503227/controller503426；真共享路径 `/data/yandong_claude_xfer/fore_eae/validation/scaleup_20261104_early_h20/`。ctrl42/FM42/瓶颈42均现成；16任务×20新场景×2噪声，先held8，再新增8。至多2张实测空卡，s43待评任务优先；没有新增E1。当前H20全部8卡被原任务占用，新GPU作业数为0，属于已启动等待链，不称新E0已经开跑。远端16文件sha一致、checkpoint可读、CPU import通过。
+- Hi Robot、RT-H、YAY Robot原文已核对，均训练并测试语言纠错，不能说它们默认底层听话；我们的研究边界是固定正确命令下的配对响应、跨CF任务迁移和执行保持。出处在 `docs/AGENT_MOTIVATION_PRIMARY_20261104.md`。
+- 对Claude二分解读作补充：A涨B不涨说明迁移证据不足，不能直接判定背画面；B涨支持这些CF未见任务的迁移。旧FM对瓶颈为同批初步比较，配方因素由新matched pair控制。
+
+证据：dual_sim_probe/CPU_CHECK.json、QUEUE_RELOADED.json；e0_report_cpu_20261104_attempt2/CPU_CHECK.json；EARLY_EVAL_CPU_CHECKS.json、EARLY_H20_STARTED.json、EARLY_H20_STATUS_AT_START.json。所有路径均位于 validation/scaleup_20261104/，部署回执在 transfers/scaleup_early_20261104/。

@@ -31,11 +31,16 @@ def prepare():
 def jobs(a):
     plan=json.loads((HERE/'EVAL_PLAN.json').read_text());root=a.scene_root.resolve();freeze=json.loads((root/'MANIFEST.json').read_text());assert freeze['status']=='FROZEN_COMPLETE' and freeze['plan_sha256']==sha(HERE/'EVAL_PLAN.json')
     models=json.loads(a.models.read_text());selected=a.select.split(',');out=a.output.resolve();jobs=[]
+    subset=a.tasks.split(',') if getattr(a,'tasks',None) else None
+    if subset is not None:
+        assert len(subset)==len(set(subset)) and set(subset)<=set(freeze['tasks'])
     for mi,name in enumerate(selected):
         m=models[name]
         if not m.get('checkpoint'):raise ValueError('Model checkpoint not ready: '+name)
         groups=[('e0',plan['cf_train_tasks16']+plan['cf_unseen_tasks8'],[0])] if name=='b0_calibration' else [('e1',plan['tasks50'],[0]),('e0',plan['cf_train_tasks16']+plan['cf_unseen_tasks8'],[0,1])]
+        if getattr(a,'e0_only',False):groups=[g for g in groups if g[0]=='e0']
         for kind,tasks,reps in groups:
+            if subset is not None:tasks=[t for t in tasks if t in subset]
             for task in tasks:
                 for rep in reps:
                     label=f'scaleup1104_{a.label}_{kind}_{name}_{task}_r{rep}'
@@ -48,4 +53,4 @@ def jobs(a):
     write(out/'JOBS.json',dict(batch_id=plan['batch_id']+'_'+a.label,status='READY_MANIFESTS_NOT_LAUNCHED',jobs=jobs));print(json.dumps({'jobs':len(jobs),'manifest':str(out/'JOBS.json')}))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();s=p.add_subparsers(dest='command',required=True);s.add_parser('prepare');j=s.add_parser('jobs');j.add_argument('--scene-root',type=Path,required=True);j.add_argument('--output',type=Path,required=True);j.add_argument('--models',type=Path,default=HERE/'MODEL_REGISTRY.json');j.add_argument('--select',default='fm42,bottleneck42');j.add_argument('--label',required=True);j.add_argument('--machine',choices=['a100-3','h20-3','h20-4'],required=True);a=p.parse_args();prepare() if a.command=='prepare' else jobs(a)
+    p=argparse.ArgumentParser();s=p.add_subparsers(dest='command',required=True);s.add_parser('prepare');j=s.add_parser('jobs');j.add_argument('--scene-root',type=Path,required=True);j.add_argument('--output',type=Path,required=True);j.add_argument('--models',type=Path,default=HERE/'MODEL_REGISTRY.json');j.add_argument('--select',default='fm42,bottleneck42');j.add_argument('--label',required=True);j.add_argument('--tasks',help='Optional frozen task subset');j.add_argument('--e0-only',action='store_true');j.add_argument('--machine',choices=['a100-3','h20-3','h20-4'],required=True);a=p.parse_args();prepare() if a.command=='prepare' else jobs(a)

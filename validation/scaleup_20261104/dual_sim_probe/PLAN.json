@@ -1,0 +1,53 @@
+{
+  "execute": false,
+  "scenes": [
+    {
+      "task": "click_alarmclock",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 0,
+      "seed": 2000000,
+      "split": "train"
+    },
+    {
+      "task": "handover_block",
+      "episode": 1,
+      "seed": 2000001,
+      "split": "train"
+    }
+  ],
+  "gpus": [
+    0,
+    1
+  ],
+  "lanes_per_gpu": [
+    1,
+    2
+  ],
+  "chunk_scenes": 1,
+  "minimum_speedup": 1.1,
+  "selection": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/dual_sim_probe/SELECTION.json",
+  "prerequisite": "queue waits AUX03 complete and owns GPU locks"
+}

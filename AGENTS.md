@@ -33,3 +33,8 @@
 H20 新数据集、checkpoint、持久缓存、实验结果与中转产物统一写真正的共享 NFS：`/data/yandong_claude_xfer/fore_eae/`，训练数据在 `training/` 下。不要再写各机 `/home/yandong.wang/a100root` 本地镜像。`a100ns.sh` 内的 `/data/yandong.wang/workspace` 实际是本地镜像挂载，不能据路径名称判断共享；H20 真正的 `/data/yandong.wang` 属于其他用户。复制后各机复用同一份，保留旧源和运行中任务。当前三份历史训练数据的迁移依 `G4_PROGRESS` 的 `claude-cmdchan-data-20261103` 执行。
 
 补充授权更新：`G4_PROGRESS` 的 `claude-cmdchan-go-20261103` 已记录用户批准 H20-4 的 `cmdchan_20261103_channel_s42` 和 `cmdchan_20261103_shared_s42`；按该条准备和启动规则执行，不再沿用早先“两个臂未批准”的状态。
+
+## 2026-11-04 当前研究范围
+
+<!-- user-fixed-commands-cf-unseen-20261104 -->
+用户决定当前不接真实 Agent，采用固定、正确的分步命令。E0 测同状态换命令的局部响应，变体整任务测固定命令连续执行；不因 Agent 动机另开规划器工程。扩大训练的主比较重点是未给 CF 正例示范的 8 个任务，同时保留 16 个计划 CF 任务和原执行保持指标。CF 未见任务仍见过基础正常示范；曝光按实际正例段清单核实，不用目录名代替。上涨支持该面板的迁移；未上涨不自动定性为背画面或触发换方向。采集双进程测试只决定每卡并发数，失败回退单进程继续，不成为新的研究开训门槛。当前授权和实现详见 `docs/SCALEUP_CF_UNSEEN_20261104.md`。

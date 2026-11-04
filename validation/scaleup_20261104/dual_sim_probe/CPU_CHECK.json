@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "gpu_launched": false,
+  "checks": {
+    "coverage_lanes1": {
+      "scenes": 800,
+      "batches": 160,
+      "peak_processes_per_gpu": {
+        "0": 1,
+        "1": 1
+      },
+      "unique_caches": 2
+    },
+    "coverage_lanes2": {
+      "scenes": 800,
+      "batches": 160,
+      "peak_processes_per_gpu": {
+        "0": 2,
+        "1": 2
+      },
+      "unique_caches": 4
+    },
+    "duplicate_task_rejected": true,
+    "chunk_failure_does_not_cancel_remaining_chunks": true,
+    "fixed_private_panel": [
+      {
+        "task": "click_alarmclock",
+        "episode": 0,
+        "seed": 2000000,
+        "split": "train"
+      },
+      {
+        "task": "click_alarmclock",
+        "episode": 1,
+        "seed": 2000001,
+        "split": "train"
+      },
+      {
+        "task": "move_stapler_pad",
+        "episode": 0,
+        "seed": 2000000,
+        "split": "train"
+      },
+      {
+        "task": "move_stapler_pad",
+        "episode": 1,
+        "seed": 2000001,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 0,
+        "seed": 2000000,
+        "split": "train"
+      },
+      {
+        "task": "handover_block",
+        "episode": 1,
+        "seed": 2000001,
+        "split": "train"
+      }
+    ],
+    "fallback_on_labels": true,
+    "fallback_on_segments": true,
+    "fallback_on_state_sha256": true,
+    "fallback_on_collection_seconds": true,
+    "fallback_on_resource_failures": true,
+    "failure_receipt_and_restart_resume": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/dual_sim_probe/cpu_fixture_vv_zj9a1/SELECTION.json"
+  },
+  "checked_unix": 1793791820.4229794,
+  "source_sha256": {
+    "collect_cf.py": "d6f53af2a902d7882ff0ba40c409d2c1ab9c82291a75f30bb9b0502ca7a58841",
+    "probe_dual_sim.py": "4ac2a568ea54f7ef1304bac1c4fe9a8b22dfb77609168c928153559d192c619a",
+    "check_dual_sim_cpu.py": "796b51101f5ade4d5e5a348ee27efb49f315e59c4e0236b9b07766b1fd073a71"
+  }
+}
