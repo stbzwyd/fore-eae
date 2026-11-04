@@ -78,7 +78,13 @@ def task_run(task, gpu, manifest, manifest_path, episodes=None):
     env = eae_launch.sim_environment(eae_launch.clean_environment(), gpu)
     cache = output / "runtime" / task / suffix
     cache.mkdir(parents=True, exist_ok=True)
-    env.update(TMPDIR=str(cache), NUMBA_CACHE_DIR=str(cache), MPLCONFIGDIR=str(cache))
+    # One worker at a time uses a GPU. Reuse disk compilation/font caches across
+    # chunks while keeping each chunk's scratch files and receipts separate.
+    shared_cache = output / "runtime" / "gpu_cache" / str(gpu)
+    for name in ("numba", "matplotlib"):
+        (shared_cache / name).mkdir(parents=True, exist_ok=True)
+    env.update(TMPDIR=str(cache), NUMBA_CACHE_DIR=str(shared_cache / "numba"),
+               MPLCONFIGDIR=str(shared_cache / "matplotlib"))
     log_path = output / "logs" / f"{task}_{suffix}.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
     attempts = []

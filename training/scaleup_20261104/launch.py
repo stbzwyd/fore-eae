@@ -75,6 +75,28 @@ def data_environment(manifest):
     os.environ['EAE_LOWDIM'] = manifest['lowdim']
 
 
+def install_progress_write_throttle():
+    """Keep every finite check; reduce only ordinary progress fsync frequency.
+
+    Process-local to these two new arms. Existing trainers and frozen source are
+    unchanged. Ten divides smoke50/S1/main lengths, so final progress is saved.
+    """
+    import leaf_guard
+    if getattr(leaf_guard.atomic, '_scale_progress_throttled', False):
+        return
+    original = leaf_guard.atomic
+
+    def atomic(path, record):
+        step = record.get('step')
+        if (Path(path).name == 'STEP.json' and record.get('finite') is True
+                and isinstance(step, int) and step > 3 and step % 10):
+            return
+        return original(path, record)
+
+    atomic._scale_progress_throttled = True
+    leaf_guard.atomic = atomic
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--arm', choices=list(NAMES), required=True)
@@ -108,6 +130,8 @@ def main():
         if not Path(cfg.weight_loader.params_path).exists():
             raise FileNotFoundError(cfg.weight_loader.params_path)
     native = native_launcher()
+    if a.mode == 'train':
+        install_progress_write_throttle()
     os.environ['CRAFT_PROGRESS_PATH'] = str(HERE/'runtime/metrics'/
         (a.arm+'_'+a.stage+('_smoke'+str(a.smoke_steps) if a.smoke_steps else ''))/'STEP.json')
     old_build = native.eae_config.build_config

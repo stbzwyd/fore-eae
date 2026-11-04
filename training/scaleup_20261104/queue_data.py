@@ -33,7 +33,7 @@ PY = "/usr/bin/python3"
 STAGES = [
     ("cf", [PY, "-u", "-B", str(HERE/"collect_cf.py"), "--gpus", "0,1,2,3,4,5,6,7", "--execute"]),
     ("push_prepare", [PY, "-u", "-B", str(HERE/"push_pairs.py"), "prepare"]),
-    ("push_collect", [PY, "-u", "-B", str(HERE/"push_pairs.py"), "collect", "--gpus", "0,1,2", "--execute"]),
+    ("push_collect", [PY, "-u", "-B", str(HERE/"push_pairs.py"), "collect", "--gpus", "0,1,2,3,4,5,6,7", "--execute"]),
     ("push_validate", [PY, "-u", "-B", str(HERE/"push_pairs.py"), "validate"]),
     ("pack", [str(SIM), "-u", "-B", str(HERE/"pack_cf.py"), "--execute"]),
 ]

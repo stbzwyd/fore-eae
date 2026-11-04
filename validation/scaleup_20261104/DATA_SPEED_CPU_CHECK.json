@@ -1,0 +1,14 @@
+{
+  "status": "PASS_CPU_ONLY",
+  "gpu_launched": false,
+  "frozen_candidates": 150,
+  "chunks": 30,
+  "max_pairs_per_chunk": 5,
+  "all_candidate_ids_covered_once": true,
+  "worker_filter_scoped_to_chunk": true,
+  "completed_pairs_not_recollected": true,
+  "logs_unique_between_chunks": true,
+  "partial_directory_preserved": true,
+  "cf_cache": "stable per GPU for NUMBA/MPL; scratch remains per chunk",
+  "note": "No measured speedup claimed; old source and model config unchanged"
+}
