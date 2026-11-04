@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "differences_from_b0_bottleneck": {
+    "s1": [
+      {
+        "field": "exp_name",
+        "b0_init": "scaleup_20261104_bottleneck_s1_s42",
+        "official_init": "officialinit_20261104_bottleneck_s1_s42"
+      },
+      {
+        "field": "weight_loader.params_path",
+        "b0_init": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params",
+        "official_init": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params"
+      },
+      {
+        "field": "weight_loader.query_mean_path",
+        "b0_init": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/query_init_mean.npy",
+        "official_init": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/query_init_mean_official_pi05.npy"
+      }
+    ],
+    "main": [
+      {
+        "field": "exp_name",
+        "b0_init": "scaleup_20261104_bottleneck_s42",
+        "official_init": "officialinit_20261104_bottleneck_s42"
+      },
+      {
+        "field": "weight_loader.params_path",
+        "b0_init": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s1_s42/1000/params",
+        "official_init": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/officialinit_20261104_bottleneck_s1_s42/1000/params"
+      },
+      {
+        "field": "weight_loader.query_mean_path",
+        "b0_init": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/query_init_mean.npy",
+        "official_init": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/query_init_mean_official_pi05.npy"
+      }
+    ]
+  },
+  "model_optimizer_lr_data_batch_ema_budget_unchanged": true,
+  "init_route_only": true,
+  "cpu_only": true,
+  "gpu_launched": false
+}

@@ -1,0 +1,11 @@
+{
+  "status": "FAILED_PRESERVED",
+  "gpu_started": false,
+  "fixture": "cpu_fixture_l7zwdia1",
+  "failure": "Two immediately read dummy expert files yielded the empty SHA despite nonempty bytes visible afterwards; original freeze rejected these receipts. No real scene or training was run.",
+  "affected_dummy_rows": [
+    "beat_block_hammer/episode019",
+    "move_stapler_pad/episode002"
+  ],
+  "resolution": "New wrapper allows one 100ms reread only when a completed artifact reads empty; CPU fixture expected digest is computed from written payload. One CPU rerun passed, see CPU_CHECK.json."
+}

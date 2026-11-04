@@ -8810,3 +8810,17 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 - 九项priority CPU检查、四项early gate检查通过；额外320假场景fixture出现SHA异常，作为非致命检查记录保留，未把它算成实验失败，也未用其阻塞接续。当前gate=WAIT_S43_REGISTRATION，active_training=true、allow_low_priority=false。
 
 结果证据与接续记录均在 `validation/final_results_watch_20261104/135904Z/`。研究方向和训练配方不改；下一节点是s43行为复现及之后CF未见任务的泛化。
+
+
+## 2026-11-04 22:36 北京：用户新增hard8评测和官方π0.5初始化后续训练，已实现并排队
+<!-- gpt-hard8-official-init-authorized-20261104 -->
+
+用户明确确认“hard环境＋官方π0.5”。详细范围见 `docs/HARD8_AND_OFFICIAL_INIT_20261104.md`。当前AUX03、s43和扩大数据/训练/评测均继续，不重启、不替换。
+
+- hard使用官方demo_randomized：背景、桌面干扰物、光照、桌高随机化，整任务为unseen文本；E0步骤字幕仍来自hard专家轨迹。原dev8各20新专家可行场景，候选seed620000000..620700999。FM42对瓶颈42，同机同批E0两噪声（每模型320场景-噪声配对）、E1每模型160场。新生成hard专家缓存、B0校准和CF可行性，不借用clean缓存。换手、换物体、逐动词、原步骤和整任务都报告；不把这8个旧任务称为CF-unseen16。
+- hard代码在 `eval/hard8_20261104/`，CPU场景/配置/任务规格检查PASS，队列9项检查PASS；旧step_eval/eae_run/eae_launch未改。首轮CPU假fixture的空SHA异常留存，新wrapper作一次有界稳定读，不新增科研门槛。尚无真实hard rollout结果。
+- H20-4部署成功：supervisor1615276/controller1615571，实时WAIT_S43_NINE，GPU作业数0；1000个unseen背景及干扰物catalog存在，CPU import通过，实际输出filesystem=nfs。共享根 `/data/yandong_claude_xfer/fore_eae/validation/hard8_20261104_h20/`。s43九项先结束；之后旧unseen16先占其两张并发卡，hard可用额外真空卡最多2张。不是等unseen全部结束才用空余卡。每次分配依据durable GPU进程身份重查。
+- 官方初始化只新增一个 `officialinit_20261104_bottleneck_s42`，32+32query、纯FM、同扩大数据、s42、batch64、1000+9000步，LR/EMA/优化器与本轮B0-init瓶颈一致。来源为现有官方gs://openpi-assets/checkpoints/pi05_base/params；51个主体叶全局形状与B0兼容，query均值独立读取官方embedding。CPU配方差别仅实验名、初始化路径和query均值路径。准备脚本的分片metadata/TensorStore路径兼容问题已修复，前两次工程失败原件保留。
+- 官方初始化后续CPU队列已启动：supervisor1444809/controller1444810，WAIT_SCALEUP_TRAINING、GPU作业0。等本轮扩大训练和评测链结束、A100-3八卡空闲后自动50步冒烟→1000→9000。完成发独立EVAL_READY；当前没有把“已排队”写成“已训练”。对照为本轮B0-init瓶颈，回答初始化路线；B0多了既往30000步域内训练，不能称总训练算力相等。
+
+部署与状态证据：`transfers/hard8_20261104/DEPLOY_20261104T143512Z.json`、`validation/hard8_followup_20261104/`、`training/official_init_20261104/preparation_20261104_attempt3/`。新方向为零，新增训练臂1个，已有结果全部保留。

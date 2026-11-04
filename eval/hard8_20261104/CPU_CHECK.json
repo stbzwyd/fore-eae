@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "gpu_started": false,
+  "fixture": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/hard8_20261104/cpu_fixture_63sfhpzz",
+  "checks": {
+    "original_clean_argument_overridden": true,
+    "actual_hard_receipt": true,
+    "independent_seed_candidates": 8000,
+    "frozen_scenes": 160,
+    "expert_entries": 160,
+    "e0_jobs": 32,
+    "e1_jobs": 16,
+    "clean_panel_rejected": true,
+    "shared_original_worker_logic": true,
+    "original_workers_modified": false
+  },
+  "sources": {
+    "runtime.py": "99fe275282edcdd13813cc6e85785ca37f2ab4cc468ca14e8878a94ebdfae654",
+    "generate.py": "2bea2768b4896f1c9bfa58bd556ac393044134694c5456f8d28dbe7e5322be61",
+    "prepare.py": "6372720087279e415b67c3b6c03d25909d8bb2cd8229719aa55fe280c7d5eae2",
+    "worker.py": "ea5c1d1a83fea734e2dbf5be847172c6e8e48b9f43b72c6753ddb115070b5dba",
+    "cf_feasibility_worker.py": "c09946a6960ae8689e78eae1982bdf0b63b2bca7e612b435fbe133b1b8e64495",
+    "check_cpu.py": "455eeffda44319e3b49a8a364c7aac881c1f858dcc1205b4a826c3ad7d062a4a"
+  },
+  "environment_protocol": "robotwin2_demo_randomized_hard8_v1",
+  "task_config": "demo_randomized",
+  "task_config_sha256": "2c4637952d5c80b521e4d24a3f9f5257262abcd2f15933616b1e58d2430473c0",
+  "standard_instruction_source": "official demo_randomized eval_instruction=unseen",
+  "step_instruction_source": "step_captions from this randomized scene expert",
+  "source_workers_modified": false
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params",
+  "tensorstore_key": "params.PaliGemma.llm.embedder.input_embedding",
+  "embedding_shape": [
+    257152,
+    2048
+  ],
+  "method": "float64 sum in row chunks4096, divide, float32; same as CraftWeightLoader",
+  "mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/query_init_mean_official_pi05.npy",
+  "mean_sha256": "1e2f937e89d312b807e758a928acbd11a2169a6cdc2ef58e82d941e7205523de",
+  "checkpoint_metadata_sha256": "250d0ad0f6540a5e4bdd70442d6864cef729724f2d23e2dd2cc669563a668d70",
+  "source_is_official_pi05": true,
+  "reuses_b0_mean": false,
+  "max_abs_difference_from_b0_mean": 2.9206275939941406e-06,
+  "query_initialization": "official input embedding mean + Normal(0,0.02^2), numpy seed42; 32skill+32state",
+  "gpu_used": false,
+  "full_policy_arrays_restored": false
+}

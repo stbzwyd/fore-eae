@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params",
+  "official_source": "gs://openpi-assets/checkpoints/pi05_base/params",
+  "source_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/source_receipt.json",
+  "source_receipt_sha256": "79a0ee91dafd0a32b9f8a0a94bbcfec2a235832905aaff568e6a4ba6234b3e3b",
+  "source_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/official_base_download_manifest.json",
+  "source_manifest_sha256": "1d07e2f2dd7f7f7344de3e15c32f0e847702e9c33814393eb8adf57cadc37892",
+  "checkpoint_metadata_sha256": "250d0ad0f6540a5e4bdd70442d6864cef729724f2d23e2dd2cc669563a668d70",
+  "policy_leaves": 51,
+  "all_policy_keys_shapes_equal_b0": true,
+  "body_inherited": [
+    "SigLIP",
+    "PaliGemma language model",
+    "action expert",
+    "action input/output projections",
+    "time MLP"
+  ],
+  "selected_shapes": {
+    "PaliGemma/llm/embedder/input_embedding": [
+      257152,
+      2048
+    ],
+    "action_in_proj/kernel": [
+      32,
+      1024
+    ],
+    "action_out_proj/kernel": [
+      1024,
+      32
+    ],
+    "time_mlp_in/kernel": [
+      1024,
+      1024
+    ],
+    "time_mlp_out/kernel": [
+      1024,
+      1024
+    ]
+  },
+  "official_files_stat_checked": 20,
+  "new_full_weight_hash_not_needed": true
+}

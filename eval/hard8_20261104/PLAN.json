@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "batch_id": "hard8_20261104_randomized_v1",
+  "status": "CANDIDATES_FROZEN_NOT_ACCEPTED_SCENES",
+  "tasks50": [
+    "beat_block_hammer",
+    "blocks_ranking_size",
+    "click_alarmclock",
+    "click_bell",
+    "handover_block",
+    "move_can_pot",
+    "move_pillbottle_pad",
+    "move_stapler_pad"
+  ],
+  "tasks8": [
+    "beat_block_hammer",
+    "blocks_ranking_size",
+    "click_alarmclock",
+    "click_bell",
+    "handover_block",
+    "move_can_pot",
+    "move_pillbottle_pad",
+    "move_stapler_pad"
+  ],
+  "cf_train_tasks16": [
+    "beat_block_hammer",
+    "blocks_ranking_size",
+    "click_alarmclock",
+    "click_bell",
+    "handover_block",
+    "move_can_pot",
+    "move_pillbottle_pad",
+    "move_stapler_pad"
+  ],
+  "cf_unseen_tasks8": [],
+  "variant_tasks6": [],
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "e0_noise_replicates": [
+    0,
+    1
+  ],
+  "e1_noise_replicates": [
+    0
+  ],
+  "candidates": {
+    "beat_block_hammer": {
+      "first_seed": 620000000,
+      "candidate_count": 1000,
+      "target_accepted": 20
+    },
+    "blocks_ranking_size": {
+      "first_seed": 620100000,
+      "candidate_count": 1000,
+      "target_accepted": 20
+    },
+    "click_alarmclock": {
+      "first_seed": 620200000,
+      "candidate_count": 1000,
+      "target_accepted": 20
+    },
+    "click_bell": {
+      "first_seed": 620300000,
+      "candidate_count": 1000,
+      "target_accepted": 20
+    },
+    "handover_block": {
+      "first_seed": 620400000,
+      "candidate_count": 1000,
+      "target_accepted": 20
+    },
+    "move_can_pot": {
+      "first_seed": 620500000,
+      "candidate_count": 1000,
+      "target_accepted": 20
+    },
+    "move_pillbottle_pad": {
+      "first_seed": 620600000,
+      "candidate_count": 1000,
+      "target_accepted": 20
+    },
+    "move_stapler_pad": {
+      "first_seed": 620700000,
+      "candidate_count": 1000,
+      "target_accepted": 20
+    }
+  },
+  "core_models": [
+    "fm42",
+    "bottleneck42"
+  ],
+  "preliminary_models": [
+    "fm42",
+    "bottleneck42"
+  ],
+  "e1_cases_per_model": 160,
+  "e0_scenes_per_model": 160,
+  "e0_scene_noise_pairs_per_model": 320,
+  "historical_exclusion": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/FORBIDDEN_SEEDS.json",
+  "historical_exclusion_sha256": "c73753604ba693569faab34f6b19a2e2716c600cb9605d0867cd76e85850d8c6",
+  "seed_reservation": "620000000..620700999 evaluation only; disjoint from scaleup 610000000..614900999 and training 2000000..2000049",
+  "scene_selection": "First20 stable original-expert successes per task under demo_randomized; no learned policy filtering",
+  "e0_support_rule": "Reuse unchanged step criteria; unsupported conditions separate; arm/object expert feasibility on same hard expert cache",
+  "clean_expert_reuse": false,
+  "hard_is_official_config": "demo_randomized",
+  "standard_instruction_type": "unseen",
+  "e0_step_caption_is_separate_from_standard_task_instruction": true,
+  "h20_shared_root": "/data/yandong_claude_xfer/fore_eae",
+  "default_scene_output": "/data/yandong_claude_xfer/fore_eae/validation/hard8_20261104_h20/fresh_scenes",
+  "environment_protocol": "robotwin2_demo_randomized_hard8_v1",
+  "task_config": "demo_randomized",
+  "task_config_sha256": "2c4637952d5c80b521e4d24a3f9f5257262abcd2f15933616b1e58d2430473c0",
+  "standard_instruction_source": "official demo_randomized eval_instruction=unseen",
+  "step_instruction_source": "step_captions from this randomized scene expert",
+  "source_workers_modified": false
+}
