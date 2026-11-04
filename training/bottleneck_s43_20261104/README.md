@@ -88,3 +88,32 @@ At04:25Z this repaired chain is **WAIT_GPU**, not training: all H20-4 GPUs are
 busy, including GPUs3/4/6/7 with newly appearing GPU PIDs1210293–1210296 and
 about16GB each. It will resume automatically when its four cards are free.
 No occupying process was interrupted. S1 and control have not started yet.
+
+## Automatic evaluation handoff (2026-11-04 04:29Z)
+
+`register_eval.py --watch` is a CPU-only request consumer, PID978296 on
+H20-4, started04:29:41Z. It currently reports `WAIT_CONTROL_COMPLETE`.
+It waits for both the native control `TERMINAL.json` (COMPLETE, exit0,
+step4000) and `eval_requests/control4000.json`; it does not admit a job just
+because a checkpoint request exists.
+
+After training finishes it appends nine new jobs to the existing CRAFT
+registry under its registration lock: fresh FM42, control_s42/4000 and
+control_s43/4000, each with E0 dev rep0/rep1 and screen2 E1. Batch ID:
+`h20_bottleneck_s43_confirmation_20261104`. Unique groups `bns43_fm42`,
+`bns43_control42`, `bns43_control43` preserve the original registry groups.
+The frozen experts, dev odd episodes1..19, screen2 episodes20..39, noise
+replicates and execute25 launcher are reused. Original jobs are unchanged.
+
+The original controller/runner, idle-GPU checks, GPU locks and supervisor
+perform all scheduling. If its prior finite batch has ended, the consumer
+archives the old state and resumes that same supervisor, retaining every
+completed job. No new scheduler or training arm is created. New result and
+temporary paths, including retry1/retry2, resolve to the shared NFS root.
+
+Runtime: `/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/eval_registration/`.
+Evidence: `EVAL_REGISTRATION_CPU.json` and `EVAL_REGISTRATION_DEPLOYMENT.json`.
+The CPU check verified no early/failed admission, the matched nine-job
+configuration, unchanged original jobs, unique baseline groups and
+idempotent append. Deployment readback confirmed the waiting PID was alive;
+no GPU operation or registry mutation occurred at deployment.

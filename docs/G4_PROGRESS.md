@@ -8598,3 +8598,13 @@ A100 10:08:19：AUX03 4386/9000，finite，8卡97–99%；FM约.0024。4000已�
 <!-- gpt-s43-provenance-repaired-wait-gpu-20261104 -->
 
 240份CF来源JSON（8,478,633字节）已补到共享/data，逐文件SHA一致；1627个segment全部CPU读取通过。原失败smoke目录保留，原配方独立retry已由supervisor54289/controller54644排队；04:25Z真实状态WAIT_GPU、0优化步。3/4/6/7卡已有其它进程，未终止任何作业，复用既有两套GPU锁等待空闲。supervisor失败状态现在明确写STOPPED_NEEDS_ATTENTION，防止再把旧RUNNING当实况。README与证据在training/bottleneck_s43_20261104。训练后dev请求的消费者另行补齐，复用现有评测调度器，不增加研究臂。
+
+
+## 2026-11-04 04:29Z / 北京12:29 — s43 完成后的自动评测接续已补齐
+
+<!-- gpt-bottleneck-s43-auto-eval-20261104-0429 -->
+
+- 原 `eval_requests/control4000.json` 只有生产者。新增最小 CPU 注册器 `training/bottleneck_s43_20261104/register_eval.py`，H20-4 等待 PID **978296**，当前 `WAIT_CONTROL_COMPLETE`；训练原 controller54644 当前 `WAIT_GPU`。此部署不启动 GPU、不改在跑训练/评测。
+- 只有 control 原生 `TERMINAL COMPLETE / exit0 / step4000` 与同名请求都到位，才向原 CRAFT registry 幂等追加新批次9个作业：s43/4000、s42/4000、同机新跑 FM42，各 E0 dev rep0/rep1 + screen2 E1。批次 `h20_bottleneck_s43_confirmation_20261104`，旧 job、原 fm42 三项、协议和 test 锁保持不变。
+- 继续复用原 controller/runner/监督器/GPU锁，无新调度框架；训练完成后原调度器只取空卡。新结果与临时缓存（含retry）都指向真实共享 `/data/yandong_claude_xfer/fore_eae`。
+- CPU局部验证通过：不提前准入、失败不准入、三个模型9项冻结配置匹配、旧作业不变、幂等；部署回读 PID存活。证据 `training/bottleneck_s43_20261104/EVAL_REGISTRATION_CPU.json`、`EVAL_REGISTRATION_DEPLOYMENT.json`；共享runtime在同目录 `eval_registration/`。
