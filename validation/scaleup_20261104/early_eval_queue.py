@@ -111,15 +111,14 @@ def acquire(gpu):
 
 
 def priority_pending():
-    """Yield new allocations to the already approved s43 confirmation batch."""
-    current = read(E/'eval/craft_h20_20261101/runtime/state.json').get('jobs', {})
-    jobs = read(E/'eval/craft_h20_20261101/REGISTRY.json').get('jobs', [])
-    selected = [j for j in jobs if j.get('batch_id') == 'h20_bottleneck_s43_confirmation_20261104']
-    pending = [j['name'] for j in selected if current.get(j['name'], {}).get('status') not in ('RUNNING', 'COMPLETE', 'FAILED')]
-    train = SHARED/'training/bottleneck_s43_20261104/runtime_h20'
-    if not selected and read(train/'jobs/control/TERMINAL.json').get('status') == 'COMPLETE':
-        pending.append('WAIT_S43_EVAL_REGISTRATION')
-    return pending
+    """Strict nine-job gate applies to scene generation and all early E0 jobs."""
+    path = str(HERE.parents[1]/'eval/craft_h20_20261101')
+    if path not in sys.path: sys.path.insert(0, path)
+    import s43_priority_20261104 as gate
+    decision = gate.inspect(root=E, shared=SHARED)
+    gate.publish(decision, shared=SHARED)
+    if decision['allow_low_priority']: return []
+    return [decision['phase'], *decision['unfinished_e0'], *decision['unfinished_e1']]
 
 
 class Campaign:

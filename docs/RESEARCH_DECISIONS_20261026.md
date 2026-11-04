@@ -1183,3 +1183,17 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 - 对Claude二分解读作补充：A涨B不涨说明迁移证据不足，不能直接判定背画面；B涨支持这些CF未见任务的迁移。旧FM对瓶颈为同批初步比较，配方因素由新matched pair控制。
 
 证据：dual_sim_probe/CPU_CHECK.json、QUEUE_RELOADED.json；e0_report_cpu_20261104_attempt2/CPU_CHECK.json；EARLY_EVAL_CPU_CHECKS.json、EARLY_H20_STARTED.json、EARLY_H20_STATUS_AT_START.json。所有路径均位于 validation/scaleup_20261104/，部署回执在 transfers/scaleup_early_20261104/。
+
+
+## 2026-11-04 22:08 北京：结果实查与s43九项优先级落实
+<!-- gpt-results-and-s43-priority-20261104-2200 -->
+
+- 直接读取H20-4原始summary、s43训练STEP、A100 AUX03 STEP：相对19:39汇总新增完整行为结果0。s43在2888/4000，前段1000已完，finite=true，预计约11月5日00:00完成；AUX03在8157/9000，finite=true，约00:40完成。这里是训练结束估计，不是评测结束。
+- 本批已完成s42表仍是：FM/瓶颈4000/AUX03-4000/full9000，arm78/97/95/95（/98）；object99/95/80/37（/102）；push60/94/70/102（/180）；其余25/50/52/23（/118）；原步骤643/628/593/434（/658）；E1为98/98/未开始/26（/160）。所有E0来自80独立dev场景的两噪声，不是两个训练种子。
+- 不能只看总分：瓶颈其余动作+25中20来自release→close；hover→grasp20→20，press→raise0→3，raise→press5→7。原步骤下降2.28pp。E1合计持平但handover_block13→6、move_stapler_pad10→6，其他任务有补偿。完整逐任务/逐动词表见 `validation/final_results_watch_20261104/135904Z/RESULTS_NOW.md`。
+- 头号CF-unseen16提前批仍0新场景/0新GPU作业；扩大CF与双仿真仍等AUX03，新10000步训练未开始。H20-3实查8卡均有外来训练进程，未使用。
+- 落实最新 `claude-s43-priority-h20-3-20261104`：修正原先仅排序而未强制阶段的问题。新controller与early共用gate，固定顺序为6项E0（FM42、瓶颈42、瓶颈43各rep0/1）全部终态→3项E1全部终态→AUX03 E1/unseen等其余新作业；耗尽技术重试的FAILED仍保留，不算科学成功。
+- 远端仅接续CPU调度：旧503227/3890147/503426停止；新priority keeper2948820、early keeper2958978。训练与GPU worker均未停止。旧craft keeper早于本次已自然达到72h期限，首次接续因其记录无pid安全退出、未动进程；随后核对锁空闲后完成接续，首次失败也已保留。
+- 九项priority CPU检查、四项early gate检查通过；额外320假场景fixture出现SHA异常，作为非致命检查记录保留，未把它算成实验失败，也未用其阻塞接续。当前gate=WAIT_S43_REGISTRATION，active_training=true、allow_low_priority=false。
+
+结果证据与接续记录均在 `validation/final_results_watch_20261104/135904Z/`。研究方向和训练配方不改；下一节点是s43行为复现及之后CF未见任务的泛化。

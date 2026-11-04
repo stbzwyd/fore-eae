@@ -60,11 +60,14 @@ def main():
         checks['both_locks_and_actual_memory_process_guard'] = True
         with patch.object(q, 'E', temp/'logical'), patch.object(q, 'SHARED', temp/'shared'):
             ev=q.E/'eval/craft_h20_20261101'
-            q.atomic(ev/'REGISTRY.json', {'jobs':[dict(name='s43',batch_id='h20_bottleneck_s43_confirmation_20261104')]})
-            assert q.priority_pending()==['s43']
-            q.atomic(ev/'runtime/state.json', {'jobs':{'s43':{'status':'RUNNING'}}})
+            assert q.priority_pending()[0]=='WAIT_S43_REGISTRATION'
+            import s43_priority_20261104 as gate
+            q.atomic(ev/'REGISTRY.json', {'jobs':[dict(name=n,batch_id=gate.BATCH) for n in gate.EXPECTED]})
+            q.atomic(ev/'runtime/state.json', {'jobs':{n:{'status':'RUNNING'} for n in gate.EXPECTED}})
+            assert q.priority_pending()[0]=='S43_E0'
+            q.atomic(ev/'runtime/state.json', {'jobs':{n:{'status':'COMPLETE'} for n in gate.EXPECTED}})
             assert q.priority_pending()==[]
-        checks['pending_s43_precedes_any_new_early_gpu_job'] = True
+        checks['all9_s43_terminal_before_any_new_early_gpu_job'] = True
         with patch.object(q, 'SHARED', temp):
             c=q.Campaign(temp/'campaign',temp/'models.json',[0,1])
             d=temp/'attempt'; d.mkdir()
