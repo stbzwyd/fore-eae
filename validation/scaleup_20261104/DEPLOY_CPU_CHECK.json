@@ -1,0 +1,34 @@
+{
+  "status": "PASS_CPU_ONLY",
+  "utc": "2026-11-04T11:01:09.158827+00:00",
+  "compiled_files": {
+    "training/scaleup_20261104/check_config.py": "de07eac4b1bde3fba287e0be497e1a16d361fb73231e72d8488628bebe85a601",
+    "training/scaleup_20261104/collect_cf.py": "492ad54210d5cd0abcb12ee9339eedb942e91bec56781d71fd2eda7b46bf1489",
+    "training/scaleup_20261104/finite_queue.py": "ea6117b8f3db8b8e2f7c3ca2e49891cbf755b1a44a285e5d3fce02216faaf119",
+    "training/scaleup_20261104/launch.py": "6cc8b835640c443e17b1d3735bd5b7693d99dfd023bb07d3be87cac4c7a17415",
+    "training/scaleup_20261104/pack_cf.py": "a8527cd6638747cfbcc8af3d38b445728023bea21a96beccef25d4fc229e54da",
+    "training/scaleup_20261104/push_pairs.py": "565919bb8fa3d5d2c54cec63f7482eedf7550d4c15cc4f7854f8de7d6232ec1e",
+    "training/scaleup_20261104/queue_data.py": "960d0e94fced2c7ff261d1693caf9c2e51c6147914ce2b37f8992efdc7ddb370",
+    "training/scaleup_20261104/scale_data.py": "e851c75dc6a82d3e17b1f00643885bda9e8542a5862b212690d6648cc4705b4d",
+    "training/scaleup_20261104/scale_model.py": "5e4f980034abe0db3e11e0824e6e5fbbb7ef6a5aa1a46e924c6767eb18537ae0",
+    "training/scaleup_20261104/serve_scale.py": "5443bfed587a826fbd4ab6b09014983170de07bc4cd1225fa959214ae9941792",
+    "training/scaleup_20261104/train_runner.py": "36679fbe0f5e6b5a2c6e9d356f1b5ae1bf4e93a171e8676a5395e3fbe233282b",
+    "validation/scaleup_20261104/analyze_e0.py": "274b3200cb150f2ab42f8b3511d4463a0c6bc24c83e1a6a5c6ff8e7b11a6a771",
+    "validation/scaleup_20261104/cf_feasibility_worker.py": "4c9784a82942215ae5d5166daed2c166757ceb44560e611cef454d77a05736f1",
+    "validation/scaleup_20261104/eval_queue.py": "f586f808bb6238906f60b8586231f9884d94bd1102c414462d0b739857e9f6c6",
+    "validation/scaleup_20261104/generate_eval_scenes.py": "d800cd5f91c344a9117abd49c25eb182e1708c9199346e7ea0b744d47fb004c2",
+    "validation/scaleup_20261104/launch_eval.py": "de3c078229bde07f1ff43088b8c4a8a908d265b63f1a95319c919a2224c6b04e",
+    "validation/scaleup_20261104/prepare_eval.py": "632c750d3345460d35195a1450f7d1e14e653e7e36440def02afc8cdebb64f32",
+    "validation/scaleup_20261104/report_campaign.py": "a148b59a014f99fce78598c45b52923ab444e9769fc6d455e8d087ca1488e9d0",
+    "validation/scaleup_20261104/run_variant_job.py": "7a0521b795016f8228732825bb36709444809b7111b4877fc9f8abfb3ba6ac3f",
+    "validation/scaleup_20261104/variant_prepare.py": "a60e9ecbb7ee3b217b4fc6d2aef3478f70cfcd36b7c4ebca18b032c409ae0e07",
+    "validation/scaleup_20261104/variant_worker.py": "6abc57029aad35e963fab9c9287a1dcd97202191a4f422b3db6cd6ea190c0803"
+  },
+  "checks": {
+    "training_watchdog_restart_cap": 3,
+    "data_scene_chunks": 160,
+    "data_scenes": 800,
+    "gpu_worker_not_started": true
+  },
+  "note": "Readiness, compiler and existing config checks; GPU smoke runs after current work completes."
+}

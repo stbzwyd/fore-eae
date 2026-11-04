@@ -1153,3 +1153,17 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 本次只更新结果，不改正在跑的配方，不增加研究方向。固定证据：REMOTE.json、AUX03_E0.json、AUX03_RELEASE_TRACE.json、S43_TIMING.json；A100快照在父目录A100_STATUS_20261104T092110Z.json。
 
 固定目录validation/final_results_watch_20261104/092101Z/。
+
+
+## 2026-11-04 19:05 北京：用户批准训练和评测同时扩大，三条等待链已启动
+<!-- gpt-scaleup-authorized-and-started-20261104 -->
+
+用户明确回答“训练和评测都扩大”，随后确认新场景和50任务评测规模。延续32技能+32状态query、FM-only主线；s43和AUX03继续，不把s43结果作为扩大准备的门槛。详细方案见 `docs/SCALEUP_20261104.md`。
+
+- 基础数据已经50任务2500轨迹。本次CF扩到16任务（原8+新增8），每任务50个固定私有seed尝试，共800；在3个已有push recipe任务追加最多150个候选。最终可行数等仿真，不提前称800条有效数据/150对成功。保留旧CF，75%标准/25%CF和CF内10.682% motion-pair帧权重保持不变。
+- 两条新臂是纯FM原前缀对照和32+32瓶颈，均从B0/30000起，s42，同数据/日程/优化器，各1000+9000步。旧FM带check辅助项的问题本批已消除；总5000只作进度/恢复，主比较固定总10000。
+- E1为50任务×20新场景=1000/模型；E0为24任务×20场×2噪声；变体为6任务×20场×原/换手=240/模型，并保留ctrl42参考、两种专家上限及三列判据。无CF的8任务仍属于基础数据，不称全新未见任务。
+- 已启动：数据supervisor1304725/controller1304732=WAIT_AUX03_COMPLETE；训练supervisor1333749/controller1333751=WAIT_DATA；评测supervisor1333750/controller1333752=WAIT_MODELS。三个均只在CPU等待；当前GPU仍归AUX03。复用GPU锁，现有作业不杀，drain在阶段间交接；失败保留并写回进度。
+- 实测旧CF 80场均值605秒/场，800场8卡理想约16.8小时。新增任务、push和打包计入后，数据准备预算24–48小时；两臂10000步合计约16–20小时（旧FM-only约3秒/步），不含后续大评测。按5场小批动态派发，减少复杂任务占单卡造成的拖尾。数据变多不等于每步成倍变慢，batch仍64。
+- CPU配置检查、数据队列六项模拟、训练watchdog有限重启和全部新文件编译通过。GPU仿真/冒烟还未发生，等待状态不能写成正式新训练已开始。
+- 证据：`validation/scaleup_20261104/STARTED.json`、`STATUS_AT_DEPLOY.json`、`HISTORICAL_TIME_ESTIMATE.json`、`DEPLOY_CPU_CHECK.json`。所有失败和既有结果保留，本轮没有新增研究方向。

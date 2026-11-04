@@ -1,0 +1,15 @@
+{
+  "status": "PASS_CPU_ONLY",
+  "checks": [
+    "No policy change before AUX completion",
+    "Drain handover and training lifecycle share exact owner",
+    "Failure cleanup cannot release a different owner",
+    "Existing durable runner records adopted, completed command never duplicated",
+    "Environment failure retries capped at three and each attempt retained",
+    "Non-environment failure retained and stops dependent stages"
+  ],
+  "gpu_queries": 0,
+  "gpu_locks_acquired": 0,
+  "real_scheduler_policy_modified": false,
+  "real_progress_modified": false
+}

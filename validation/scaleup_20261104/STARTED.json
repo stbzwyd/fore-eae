@@ -1,0 +1,50 @@
+{
+  "campaign": "scaleup_20261104",
+  "chains": {
+    "data": {
+      "owner": {
+        "pid": 1304725,
+        "start_ticks": 406857324
+      },
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/queue_data.py",
+        "--supervise"
+      ],
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/data_runtime/supervisor_launch.log",
+      "started_utc": "2026-11-04T10:02:33Z"
+    },
+    "train": {
+      "owner": {
+        "pid": 1333749,
+        "start_ticks": 407206570
+      },
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/finite_queue.py",
+        "--supervise"
+      ],
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/runtime/supervisor_launch.log",
+      "started_utc": "2026-11-04T11:00:45Z"
+    },
+    "eval": {
+      "owner": {
+        "pid": 1333750,
+        "start_ticks": 407206573
+      },
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/eval_queue.py",
+        "--supervise"
+      ],
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/runtime/supervisor_launch.log",
+      "started_utc": "2026-11-04T11:00:45Z"
+    }
+  }
+}

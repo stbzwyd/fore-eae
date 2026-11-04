@@ -1,0 +1,52 @@
+{
+  "status": "CPU_PREPARATION_PASS_NOT_GPU_TEST",
+  "plan_sha256": "e50786eb8735ad0119c1bbec281f5a93812a0c059033ff4fccfc2ef0bd6c191e",
+  "tasks50": 50,
+  "e0_tasks24": 24,
+  "annotation_episodes_per_e0_task": {
+    "beat_block_hammer": 50,
+    "blocks_ranking_size": 50,
+    "click_alarmclock": 50,
+    "click_bell": 50,
+    "handover_block": 50,
+    "move_can_pot": 50,
+    "move_pillbottle_pad": 50,
+    "move_stapler_pad": 50,
+    "blocks_ranking_rgb": 50,
+    "handover_mic": 50,
+    "place_mouse_pad": 50,
+    "place_object_basket": 50,
+    "place_container_plate": 50,
+    "place_can_basket": 50,
+    "stack_blocks_two": 50,
+    "place_object_scale": 50,
+    "adjust_bottle": 50,
+    "place_shoe": 50,
+    "place_object_stand": 50,
+    "stack_blocks_three": 50,
+    "stack_bowls_two": 50,
+    "shake_bottle": 50,
+    "rotate_qrcode": 50,
+    "move_playingcard_away": 50
+  },
+  "candidate_seeds": 50000,
+  "duplicate_candidates": 0,
+  "train_candidate_overlap": 0,
+  "compiled_files": [
+    "variant_worker.py",
+    "variant_prepare.py",
+    "prepare_eval.py",
+    "launch_eval.py",
+    "generate_eval_scenes.py",
+    "cf_feasibility_worker.py",
+    "analyze_e0.py"
+  ],
+  "gpu_launched": false,
+  "accepted_scenes_generated": 0,
+  "notes": [
+    "AST/compile and CPU schema checks only; expert simulation pending.",
+    "p90 requires B0 factual-step calibration on new tasks.",
+    "CF feasibility requires exact fixed new cache and new eval-only cf_expert run.",
+    "Motion judge retains existing five pairs; other verbs are coverage gaps."
+  ]
+}

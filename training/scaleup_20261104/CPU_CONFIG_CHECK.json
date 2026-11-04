@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-04T09:55:23.655401+00:00",
+  "cpu_only": true,
+  "gpu_started": false,
+  "data_status": "PENDING_DATA",
+  "config_diffs": {
+    "s1": [
+      {
+        "field": "exp_name",
+        "plain": "scaleup_20261104_plain_s1_s42",
+        "bottleneck": "scaleup_20261104_bottleneck_s1_s42"
+      },
+      {
+        "field": "model.scale_interface",
+        "plain": "raw_prefix",
+        "bottleneck": "bottleneck"
+      },
+      {
+        "field": "weight_loader.base_init",
+        "plain": null,
+        "bottleneck": true
+      },
+      {
+        "field": "weight_loader.query_mean_path",
+        "plain": null,
+        "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/query_init_mean.npy"
+      },
+      {
+        "field": "weight_loader.seed",
+        "plain": null,
+        "bottleneck": 42
+      }
+    ],
+    "main": [
+      {
+        "field": "exp_name",
+        "plain": "scaleup_20261104_plain_s42",
+        "bottleneck": "scaleup_20261104_bottleneck_s42"
+      },
+      {
+        "field": "model.scale_interface",
+        "plain": "raw_prefix",
+        "bottleneck": "bottleneck"
+      },
+      {
+        "field": "weight_loader.base_init",
+        "plain": null,
+        "bottleneck": false
+      },
+      {
+        "field": "weight_loader.params_path",
+        "plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s1_s42/1000/params",
+        "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s1_s42/1000/params"
+      },
+      {
+        "field": "weight_loader.query_mean_path",
+        "plain": null,
+        "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/query_init_mean.npy"
+      },
+      {
+        "field": "weight_loader.seed",
+        "plain": null,
+        "bottleneck": 42
+      }
+    ]
+  },
+  "forward": {
+    "status": "PASS",
+    "real_methods_executed": [
+      "PlainFMPi0.compute_loss_and_metrics",
+      "CraftPi0.compute_loss_and_metrics",
+      "PlainFMPi0.sample_and_check"
+    ],
+    "neural_operations": "tiny deterministic stubs; no 3B model allocation",
+    "checks": [
+      "populated check labels never execute check/auxiliary branch",
+      "ordinary prefix7 + action50, no appended check/query suffix",
+      "identical RNG, time, noise, preprocessing key and FM32D reduction",
+      "changing check labels does not change loss",
+      "candidate sampling uses ordinary actions and zero check metadata"
+    ],
+    "fm_loss": 5.299855709075928,
+    "exact_loss_diff": 0.0
+  },
+  "checkpoints_actual_updates": {
+    "s1": [
+      1000
+    ],
+    "main": [
+      4000,
+      9000
+    ],
+    "total": [
+      5000,
+      10000
+    ]
+  },
+  "primary_comparison_total_steps": 10000,
+  "optimizer_reset": "both load params-only at S1\u2192main",
+  "motion_sampling": {
+    "target": 0.10682367149758454,
+    "tested_frames": 82800,
+    "exact_full_cycle": true,
+    "max_partial_cycle_fraction_error": "1/partial_cycle_length",
+    "original_frames_all_covered": true,
+    "rgb_copied": false
+  },
+  "checks": [
+    "same B0/30000 body initialization",
+    "same data wrapper and caption distribution",
+    "same optimizer, LR, schedule, batch, EMA and total updates",
+    "new baseline is pure FM; no historical check-trained baseline substituted"
+  ]
+}
