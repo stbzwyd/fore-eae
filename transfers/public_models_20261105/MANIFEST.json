@@ -1,0 +1,147 @@
+{
+  "destination": "/data/yandong.wang/ckpt",
+  "min_free_bytes": 161061273600,
+  "models": [
+    {
+      "key": "xvla_robotwin_cotrain",
+      "name": "X-VLA RoboTwin official multitask cotrain",
+      "scope": "RoboTwin multitask; end-effector actions; requires X-VLA evaluation adapter",
+      "repo_id": "TianxingChen/RoboTwin2.0",
+      "repo_type": "dataset",
+      "revision": "a967b852afa21a9cbf19a198f7e653109042e87c",
+      "source": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/tree/a967b852afa21a9cbf19a198f7e653109042e87c/cotrain_ckpt/X_VLA",
+      "extract_archive": true,
+      "files": [
+        {
+          "path": "RoboTwin-cotrain-aloha_agilex-ee-0.tar.gz",
+          "url": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/resolve/a967b852afa21a9cbf19a198f7e653109042e87c/cotrain_ckpt/X_VLA/RoboTwin-cotrain-aloha_agilex-ee-0.tar.gz",
+          "size": 3208072678,
+          "sha256": "265ce96a90be8cf94c7acf0125f9321849c44e06faa6df337c142837823646c2"
+        }
+      ]
+    },
+    {
+      "key": "pi0_robotwin_adjust_bottle_sft",
+      "name": "RLinf Pi0 RoboTwin SFT adjust_bottle",
+      "scope": "SINGLE TASK adjust_bottle, demo_clean; not a 50-task multitask baseline",
+      "repo_id": "RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle",
+      "repo_type": "model",
+      "revision": "92684e50dca1a5f75adc8d332046c4cf4fa7a3d0",
+      "source": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle",
+      "recipe": "https://rlinf.readthedocs.io/en/latest/rst_source/examples/embodied/robotwin.html",
+      "extract_archive": false,
+      "files": [
+        {
+          "path": ".gitattributes",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/.gitattributes",
+          "size": 1519,
+          "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+        },
+        {
+          "path": "assets/arx/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/arx/norm_stats.json",
+          "size": 2796,
+          "git_blob_sha1": "7f1f571f952a139fa7eab8395f40f90e1da8f7a3"
+        },
+        {
+          "path": "assets/arx_mobile/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/arx_mobile/norm_stats.json",
+          "size": 2865,
+          "git_blob_sha1": "0a61494ceb89e56a438a63cb5ed1587c24bef408"
+        },
+        {
+          "path": "assets/droid/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/droid/norm_stats.json",
+          "size": 2413,
+          "git_blob_sha1": "a687348ac580efc2e49b97655a05c5bb148d7202"
+        },
+        {
+          "path": "assets/fibocom_mobile/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/fibocom_mobile/norm_stats.json",
+          "size": 2968,
+          "git_blob_sha1": "2fab3b3d9075ae2fa6e1aada22cebb765e145aef"
+        },
+        {
+          "path": "assets/franka/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/franka/norm_stats.json",
+          "size": 2424,
+          "git_blob_sha1": "5e2a96d72a240d9fcb9a5ab4712c89535f3dd98d"
+        },
+        {
+          "path": "assets/physical-intelligence/libero/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/physical-intelligence/libero/norm_stats.json",
+          "size": 4507,
+          "git_blob_sha1": "7e9c1cd512cfe9925a0b97e61d7839fc873fb0b3"
+        },
+        {
+          "path": "assets/trossen/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/trossen/norm_stats.json",
+          "size": 2797,
+          "git_blob_sha1": "d0ebcef3369d8b386dc1901c1ca8750ce7dcb017"
+        },
+        {
+          "path": "assets/trossen_mobile/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/trossen_mobile/norm_stats.json",
+          "size": 2867,
+          "git_blob_sha1": "95a88c0a621512ca333ccdc0a167760ef378a0da"
+        },
+        {
+          "path": "assets/ur5e/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/ur5e/norm_stats.json",
+          "size": 2354,
+          "git_blob_sha1": "d25853dd0941f2b08c98d07ca02baf2855c4e3f1"
+        },
+        {
+          "path": "assets/ur5e_dual/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/assets/ur5e_dual/norm_stats.json",
+          "size": 2806,
+          "git_blob_sha1": "a3216377e05f008eae29de1081e1b076b4055457"
+        },
+        {
+          "path": "config.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/config.json",
+          "size": 149,
+          "git_blob_sha1": "7e12b77b9cc65cc70c6564af5d8097db2ca201e6"
+        },
+        {
+          "path": "lerobot/metaworld_mt50/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/lerobot/metaworld_mt50/norm_stats.json",
+          "size": 1134,
+          "git_blob_sha1": "c354e34e31aef188c02abc6482774e77b74efdd5"
+        },
+        {
+          "path": "model-00001-of-00002.safetensors",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/model-00001-of-00002.safetensors",
+          "size": 4284226576,
+          "sha256": "a6b42e854e78dd59311d7d5121682b5af993778b1868f3210952494e7bab6ab1"
+        },
+        {
+          "path": "model-00002-of-00002.safetensors",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/model-00002-of-00002.safetensors",
+          "size": 3783369156,
+          "sha256": "3aea4cd15ae930c25d5ad87912f90bd61cc3f61748fee9e6e75fb01610209446"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/model.safetensors.index.json",
+          "size": 104893,
+          "git_blob_sha1": "e418233e51b4256ca540053c143487ef5a71ba7d"
+        },
+        {
+          "path": "physical-intelligence/libero/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/physical-intelligence/libero/norm_stats.json",
+          "size": 4507,
+          "git_blob_sha1": "7e9c1cd512cfe9925a0b97e61d7839fc873fb0b3"
+        },
+        {
+          "path": "physical-intelligence/robotwin/norm_stats.json",
+          "url": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle/resolve/92684e50dca1a5f75adc8d332046c4cf4fa7a3d0/physical-intelligence/robotwin/norm_stats.json",
+          "size": 5149,
+          "git_blob_sha1": "98e5eb00ff67424d67b9e8fc6117431018f462b1"
+        }
+      ]
+    }
+  ],
+  "pi05": "User already owns it; not downloaded again",
+  "pi0_multitask": "No Pi0 entry in official RoboTwin cotrain collection; verified publisher-specific single-task model clearly separated."
+}

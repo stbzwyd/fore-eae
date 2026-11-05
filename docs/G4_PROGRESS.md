@@ -9044,3 +9044,16 @@ s43相对FM：换手+20.41pp、抓→推+17.78pp、其余+15.25pp，三个场景
 两事件有限CPU watcher PID2784804已启动，M2/weighted均WAIT_CHECKPOINT，目前没有传输权重或登记GPU评测。训练完成后沿用256MiB分块+逐块/最终SHA中转，进入H20-4新批h20_small_pilots_20261105，FM42、匹配双路瓶颈、M2、weighted各E0两轮与E1一轮，共12项、基线只登记一次。新checkpoint、结果、持久attempt日志均落真实共享/data/yandong.wang下。
 
 H20现有code/pi05镜像偏旧，新服务使用现有已验收openpi_snapshot（与当前模型源码匹配）；CPU隔离导入通过，没有改冻结源码。启动器新增两条服务路由，重试沿job原输出父目录，老作业路径不变。H20CPU调度重载后AUX03取消仍有效、原rep1 runner未变，GPUworker未收到信号。8项轻量交接检查通过；部署和回读在training/small_pilots_20261105/handoff_runtime/。
+
+
+### 2026-11-05 11:22 北京：公开π0/X-VLA下载完成，当前任务表每5分钟刷新
+
+<!-- public-models-live-dashboard-20261105 -->
+
+- 按用户要求补齐π0和X-VLA，已有π0.5不重复下载。A100和H20各自共享的真实`/data/yandong.wang/ckpt`均完成，没有目录软链接、没有每节点重复下载；不占GPU。
+- X-VLA为RoboTwin官方cotrain多任务权重；π0为RLinf发布的adjust_bottle/demo_clean单任务SFT，不能当作50任务联合训练对照。固定版本与来源见`transfers/public_models_20261105/SOURCES.md`和`MANIFEST.json`。
+- 两集群全部文件通过固定版本哈希校验，X-VLA安全解包，safetensors头与长度检查通过。A100在03:21:58Z完成；H20更早完成。安装证据`INSTALL_PROOF.json`和`H20_INSTALL_PROOF.json`。这表示下载完整，不代表已经接入当前评测服务或跑过推理。
+- 新文件`task_runing.md`只展示当前实验、目的、机器/GPU、进度、估计结束时间，以及独立列出的等待/下载。不包含历史成功率；已完成任务自动移出，失联/过期数据单列。每轮只发1次H20只读查询，其余节点复用现有fleet状态，不产生额外GPU作业。
+- 后台监督PID2972374已运行；5项CPU检查通过；真实自动刷新11:08:23→11:13:24间隔300.948秒，随后11:18:24继续成功。证据`monitoring/task_running_20261105/TIMER_CHECK.json`；启动与恢复说明见同目录README。服务器文件持续刷新，GitHub是提交时快照，不每5分钟自动提交Git。
+- 11:13快照：当前训练0项、评测11项、A100-2数据采集8卡。AUX03/9000 E0第二轮40/80，近期速度预计今日13:00–14:30北京时间收尾；第一轮已完成。未启动的9000步E1及后续重试已取消，正在跑的第二轮自然完成。
+- 历史结果仍在`docs/RESULTS_LEDGER.md`和本日志；已发布总账614条，包含负结果和取消项。视频、rollout、权重等大文件仍在服务器，GitHub保存汇总和来源索引。
