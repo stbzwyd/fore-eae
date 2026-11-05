@@ -108,6 +108,9 @@ def main():
     p.add_argument('--smoke-steps', type=int, default=0)
     p.add_argument('--resume', action='store_true')
     a = p.parse_args()
+    hold = HERE/'TRAINING_HOLD.json'
+    if a.mode == 'train' and hold.exists() and json.loads(hold.read_text()).get('status') == 'WAIT_USER_DECISION':
+        raise RuntimeError('Expanded training waits for explicit user decision after P/C/S results: '+str(hold))
     manifest = json.loads(a.manifest.read_text())
     cfg = configure(a.arm, a.stage, fsdp_devices=a.fsdp_devices,
                     checkpoint_root=a.checkpoint_root)

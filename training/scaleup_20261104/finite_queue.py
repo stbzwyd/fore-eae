@@ -81,6 +81,10 @@ def data_ready():
     return d.get('status')=='READY' and d.get('cf_path')==manifest['cf_demos'],str(p)
 
 
+def training_held():
+    return read(HERE/'TRAINING_HOLD.json').get('status') == 'WAIT_USER_DECISION'
+
+
 def recover(label):
     directory=RUNTIME/'jobs'/label
     terminal=directory/'TERMINAL.json'
@@ -103,10 +107,10 @@ def recover(label):
 
 def acquire_nightly(gpus):
     """Only new GPU leases are time-gated; adopted trainers keep running."""
-    if not admission.allow_new_work():
+    if training_held() or not admission.allow_new_work():
         return None
     handles = core.acquire(gpus)
-    if handles is not None and not admission.allow_new_work():
+    if handles is not None and (training_held() or not admission.allow_new_work()):
         for handle in handles:
             handle.close()
         return None
@@ -129,6 +133,11 @@ def run():
                 raise RuntimeError('Existing failed attempt retained: '+str(terminal))
             checkpoint_events();continue
         while True:
+            if training_held():
+                ready,receipt=data_ready()
+                core.state('WAIT_USER_DECISION',job=label,data_ready=ready,ready_receipt=receipt,
+                           hold=str(HERE/'TRAINING_HOLD.json'))
+                time.sleep(30);continue
             ready,receipt=data_ready()
             if not ready:
                 core.state('WAIT_DATA',job=label,ready_receipt=receipt)
