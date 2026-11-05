@@ -112,7 +112,7 @@ def refresh(jobs):
 
 
 def run():
-    if HOST not in ('h20-1', 'h20-2', 'h20-3', 'h20-4'): raise RuntimeError('H20 node required')
+    if HOST not in ('h20-1', 'h20-2', 'h20-3', 'h20-4', 'a100-3'): raise RuntimeError('Authorized hard evaluation node required')
     os.umask(0); NODE.mkdir(parents=True, exist_ok=True)
     with lock(NODE/'queue.lock'):
         while True:
@@ -151,7 +151,7 @@ def run():
                         gpu = free[0]
                         try:
                             handles.append(lock(SHARED/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname()/f'gpu{gpu}.lock'))
-                            if HOST in ('h20-3', 'h20-4'):
+                            if HOST in ('h20-3', 'h20-4', 'a100-3'):
                                 for root in (ROOT/'validation', ROOT/'validation/recovery_20261026'):
                                     handles.append(lock(root/f'gpu{gpu}.lock'))
                         except BlockingIOError: free.pop(0); continue

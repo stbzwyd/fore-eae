@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "hard3_20261105_a100_b0_bn42",
+  "name": "hard三任务B0与瓶颈同机对比",
+  "status": "RUNNING",
+  "seed": "42",
+  "data_change": "复用H20冻结hard3场景与专家SHA，模型参数不变",
+  "train_machine_batch": "Existing B0/bottleneck42 checkpoints from A100",
+  "eval_machine": "a100-3",
+  "eval_batch": "hard3_20261105_a100_b0_bn42",
+  "eval_set_n": "3任务×20场×2模型；E1 120场，E0rep0 120场",
+  "whole": "八服务READY，初始场景未完成；未报成功率",
+  "verdict": "有空卡即启动，H20同组派工已关闭；总体方法比较，结构归因另报",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hard3_20261105/A100_POLICY_READY.json"
+  ],
+  "observed_utc": "2026-11-05T15:24:34.525917+00:00"
+}

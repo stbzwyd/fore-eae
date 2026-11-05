@@ -9773,3 +9773,16 @@ push_collect 为环境类故障，将进行第 1/3 次重试；保留前一尝�
 - 新hard3独立名字与输出/批次，原8任务72项与所有失败保留；DISPATCH_FOCUS仅允许新12项，已开原生作业自然收尾。B0权重是H20共享物理目录内robotwin2_clean50x50_seed42_50k/30000，不另传大权重。B0对瓶颈只能说明完整方法总体增益，不能单独归给结构；结构归因仍看FM/P/C/S。
 - hard repair1又暴露openpi_client路径未纳入冻结snapshot启动路径，前7项E1技术失败，无有效成绩。已在新serve wrapper添加现成共享openpi-client路径；CPU真实配置构造base与craft两路及websocket模块导入通过（不加载权重、不占GPU）。四节点仅重载hard CPU controller/supervisor，原生GPU作业保留，队列支持每轮重读manifest/focus，不再因代码改动重复杀控制器。
 - 扩大数据仍继续打包；扩大训练保持WAIT_USER_DECISION，等11月6日下午用户判断后再决定启动，数据到齐不自动开训。
+
+
+### 2026-11-05 23:22 北京：有空卡立即将hard三任务转A100-3
+<!-- gpt-hard3-start-a100-idle-20261105 -->
+- 用户要求hard有空卡先评测。23:14核查H20三任务12项均PENDING，H20无真空卡；A100-3 GPU2–5空，随后P E0两轮80/80完成，八卡全部释放。未等待H20排队，直接在A100-3启动hard比较。
+- H20端先将DISPATCH_FOCUS的12项新派工关闭，标a100-3负责，确保新三任务不双边重复。H20已启动的旧hard原生作业自然收尾。
+- 只搬3任务的冻结场景JSON和专家缓存，tar.gz 6,701,057字节、65文件，传输整包SHA及解压后逐文件SHA均一致；缓存manifest原字节保留，三任务20场的strict expert绑定通过，A100官方demo_randomized配置SHA与H20冻结面板相同。没有重新生成场景、没有转权重：B0和瓶颈参数复用A100已有原件。
+- A100独立batch hard3_20261105_a100_b0_bn42、独立输出a100_runtime/results，三个任务两模型全在同一A100-3评测，不与H20结果混报。23:20 CPU队列已启动八个实际评测进程：GPU0/1锤子B0/瓶颈E1，2/3排序B0/瓶颈E1，4/5罐子B0/瓶颈E1，6/7锤子B0/瓶颈E0；当时尚在模型初始化，0/20并非失败或成绩。后续空卡自动接剩余E0。
+- 通用hard launcher新增A100-3入口，使用本机物理数据根和原Vulkan配置，H20原路径不变；E0重试时复用完全相同的EXPERT_PANEL_BINDING，内容变化仍拒绝，不改冻结worker。A100独立有限重试supervisor继续使用真实GPU检查和原有锁。
+- 扩大训练继续WAIT_USER_DECISION，不因P完成、卡空或数据就绪自动开始；C/S训练不动。看板已接入A100 hard实际进程与进度。
+
+
+23:23进展：上述A100八个policy server均已写READY，实测每卡约8.6–9.0GB，暂无服务异常。此为模型就绪/仿真开始阶段，尚未完成首个场景，不是整组评测完成；A100_POLICY_READY.json保留具体名字、GPU和PID身份。

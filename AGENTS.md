@@ -154,3 +154,9 @@ S已显式分配A100-2 GPU0–3，与H20-1的C并行，H20不得重复领取S。
 
 <!-- user-hard-first-three-b0-vs-bottleneck-20261105 -->
 hard先集中3任务（beat_block_hammer、blocks_ranking_size、move_can_pot），比较官方π0.5经过RoboTwin标准数据微调的B0 30000步与瓶颈s42；B0不是加过CF+push的FM42。每任务20个同批冻结hard场景，先E1再E0 rep0，三模型旧8任务清单保留但未开不派，已开原生作业自然收尾。DISPATCH_FOCUS限定12项，扩展需要后续研究决定。B0对瓶颈是完整方法总体比较；结构单独归因沿用FM/P/C/S实验，不混为一个结论。
+
+
+## 2026-11-05 23:22 hard三任务就地评测分配
+
+<!-- user-hard3-use-free-a100-20261105 -->
+用户再次要求hard有空卡先测评，现将三任务B0/瓶颈s42整组明确分配A100-3，复用A100本地权重，H20冻结3任务输入已按SHA实体复制到validation/hard3_20261105/frozen_h20_inputs。H20 DISPATCH_FOCUS.names为空并标assigned_host=a100-3，不重复派三任务；原生已开旧hard作业保留收尾。新batch为hard3_20261105_a100_b0_bn42，所有新模型对比同A100-3同场景，原H20结果不混入。大训练用户hold不变，P结束后空卡可做已批准hard评测。

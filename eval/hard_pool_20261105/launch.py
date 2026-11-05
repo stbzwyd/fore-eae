@@ -13,7 +13,9 @@ def main():
  for fd in [int(x) for x in os.environ.get('CRAFT_LOCK_FDS','').split(',') if x]:
   inherited[Path(os.readlink('/proc/self/fd/'+str(fd))).resolve()]=fd
  p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpus',required=True);p.add_argument('--sims-per-gpu',type=int,default=1);a=p.parse_args();job=json.loads(a.job.read_text());gpus=[int(x) for x in a.gpus.split(',')];locks=[];owned={}
- if socket.gethostname() not in {admission.HOSTS[h] for h in ('h20-1','h20-2','h20-3','h20-4')} or not set(gpus)<=set(range(8)):raise ValueError('Authorized H20 node and physical GPU0–7 required')
+ a100=socket.gethostname()==admission.HOSTS['a100-3']
+ cluster_root=ROOT if a100 else Path('/data/yandong.wang/workspace/fore/h20_shared_20261104')
+ if socket.gethostname() not in {admission.HOSTS[h] for h in ('h20-1','h20-2','h20-3','h20-4','a100-3')} or not set(gpus)<=set(range(8)):raise ValueError('Authorized hard evaluation node and physical GPU0–7 required')
  while True:
   window=admission.decision()
   if not window['allowed'] and not inherited:
@@ -21,7 +23,7 @@ def main():
   try:
    for gpu in gpus:
 
-    for directory in [Path('/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/gpu_pool_20261104/host_gpu_locks')/socket.gethostname()]:
+    for directory in [cluster_root/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname()]:
      directory.mkdir(exist_ok=True,parents=True);path=(directory/('gpu'+str(gpu)+'.lock')).resolve();f=os.fdopen(os.dup(inherited[path]),'a') if path in inherited else path.open('a');locks.append(f);fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
   except BlockingIOError:
    for f in locks:f.close()
@@ -60,7 +62,11 @@ def main():
   import step_artifacts
   from e0_fixed_panel_contract_20261031 import copy_strict
   binding=job['expert_panel']
-  with (out/'EXPERT_PANEL_BINDING.json').open('x') as f:json.dump(binding,f,indent=2)
+  binding_path=out/'EXPERT_PANEL_BINDING.json'
+  if binding_path.exists():
+   if json.loads(binding_path.read_text())!=binding:raise ValueError('Expert binding changed during resume')
+  else:
+   with binding_path.open('x') as f:json.dump(binding,f,indent=2)
   def strict_copy(source,destination,tasks,episodes):
    if Path(source).resolve()!=Path(binding['root']).resolve():raise ValueError('Unexpected expert source')
    return copy_strict(binding,destination,tasks,episodes)
@@ -68,7 +74,7 @@ def main():
  clean=eae_launch.clean_environment
  eae_launch.clean_environment=lambda:dict(clean(),OMP_NUM_THREADS='8')
  sim_env=eae_launch.sim_environment
- eae_launch.sim_environment=lambda env,gpu:dict(sim_env(env,gpu),VK_ICD_FILENAMES='/etc/vulkan/icd.d/nvidia_icd.json')
+ eae_launch.sim_environment=lambda env,gpu:sim_env(env,gpu) if a100 else dict(sim_env(env,gpu),VK_ICD_FILENAMES='/etc/vulkan/icd.d/nvidia_icd.json')
  class Proxy:
   def __getattr__(self,name):return getattr(subprocess,name)
   def Popen(self,argv,*args,**kw):
