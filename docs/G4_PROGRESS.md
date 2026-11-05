@@ -9442,3 +9442,8 @@ H20-4 GPU0/2/5是CF未见任务的专家可行性检查（shake_bottle、stack_b
 ### 2026-11-05 18:54 北京：P完成、H20-1权限故障恢复
 <!-- gpt-h201-output-permission-recovery-20261105 -->
 P17:29完成5000步；中转57.2%，评测待权重验收。C原17:30启动被UID1017/1016输出目录权限挡住，不能称此前已开训；18:54已修复本项目arms/launch_receipts/JAX缓存的协作写权限，启动前技术失败原件保留并重排。C四卡smoke50当前进入数据初始化，实际GPU4–7已出现新计算进程，尚未通过50步。扩大数据650/800候选、0技术错误；A100-3空闲等扩大DATA_READY。完整记录validation/live_status_20261105_1051/REPORT.md与H201_RECOVERY.json。
+
+
+### 2026-11-05 18:56 北京：共享HF缓存锁权限补修
+<!-- gpt-h201-cache-lock-permission-20261105 -->
+18:54重试又遇到HF datasets缓存锁PermissionError，未产生训练STEP。仅对现有项目hf_datasets_cache的11个目录、9个.lock文件补协作写权限，不修改156GB数据内容；其余用户文件不动。三个启动前技术失败原件保留于H20 runtime_h20/history/dataset_cache_permission_20261105T105607Z后重排。18:56:08新C smoke50进程存活，GPU4–7已初始化CUDA、日志进入data_loader，STEP仍0，尚未声称50步或正式训练通过。证据validation/live_status_20261105_1051/CACHE_RECOVERY.json。
