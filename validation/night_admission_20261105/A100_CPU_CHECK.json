@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Daytime node never launches a GPU worker",
+    "Daytime fresh acquisition does not even create a GPU lease",
+    "Closing boundary releases a new lease; existing inherited lease continues",
+    "Matched training and data queues recheck after acquisition and release on closure",
+    "Recovery push stage waits without consuming retries or retaining daytime locks",
+    "Official-init and expanded evaluation reuse the guarded new-lease entry"
+  ],
+  "gpu_started": false,
+  "live_workers_stopped": false,
+  "policy": {
+    "allowed": false,
+    "reason": "WAIT_NIGHT_WINDOW",
+    "timezone": "Asia/Shanghai",
+    "window": "22:00–08:00",
+    "at_beijing": "2026-11-05T10:07:46.181247+08:00",
+    "next_open_beijing": "2026-11-05T22:00:00+08:00",
+    "next_boundary_beijing": "2026-11-05T22:00:00+08:00",
+    "seconds_until_open": 42733.818753,
+    "existing_work": "finish naturally; no preemption",
+    "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+  }
+}

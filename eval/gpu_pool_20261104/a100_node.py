@@ -16,6 +16,7 @@ import sys
 import time
 
 import common as c
+import admission
 
 COLLECTOR = c.E/'training/scaleup_20261104/collect_cf_multihost.py'
 RUNNER = c.E/'training/scaleup_20261104/train_runner.py'
@@ -50,6 +51,8 @@ def active_jobs():
 
 
 def launch(gpu, manifest_path):
+    if not admission.allow_new_work():
+        return None
     directory = c.runtime()/'jobs'/f'cf_gpu{gpu}_{time.time_ns()}'
     directory.mkdir(parents=True)
     command = ['/usr/bin/python3', '-u', '-B', str(COLLECTOR), '--gpus', str(gpu),
@@ -98,12 +101,15 @@ def run():
             collection = c.read(Path(c.read(collection_path)['results_path'])/'COLLECTION_STATUS.json')
             complete = ready.get('status') == 'READY' or (
                 c.read(runtime/'CF_COMPLETE.json').get('manifest_sha256') == collection_sha)
+            window = admission.decision()
             if (runtime/'PAUSE.json').exists():
                 phase = 'PAUSED_NEW_ALLOCATIONS'
             elif complete:
                 phase = 'IDLE_APPROVED_CF_COMPLETE'
             elif collection.get('status') == 'TECHNICAL_FAILURES':
                 phase = 'NEEDS_CF_ENVIRONMENT_REPAIR'
+            elif not window['allowed']:
+                phase = 'RUNNING_CF' if jobs else 'WAIT_NIGHT_WINDOW'
             elif not COLLECTOR.exists():
                 phase = 'WAIT_ADAPTER_DEPLOYMENT'
             else:
@@ -117,10 +123,13 @@ def run():
                         continue
                     # Collector obtains its lock and checks NVML again. This
                     # preliminary observation never grants permission to share.
-                    processes[gpu] = launch(gpu, collection_path)
+                    process = launch(gpu, collection_path)
+                    if process is None:
+                        break
+                    processes[gpu] = process
                     cooldown[gpu] = time.monotonic()+60
                     idle_since.pop(gpu, None)
-            state(phase, gpu=snapshot, active_jobs=jobs,
+            state(phase, gpu=snapshot, active_jobs=jobs, admission=window,
                   collection_manifest=str(collection_path), collection_manifest_sha256=collection_sha,
                   next_poll_seconds=POLL, pending_task='authorized scaleup fixed CF chunks',
                   no_dummy_gpu_reservations=True)

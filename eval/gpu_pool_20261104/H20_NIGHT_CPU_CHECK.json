@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-05T02:07:28.670505+00:00",
+  "checks": [
+    {
+      "name": "closed_window_blocks_pool_without_gpu_calls",
+      "status": "PASS"
+    },
+    {
+      "name": "08_boundary_releases_new_native_gpu_lease",
+      "status": "PASS"
+    },
+    {
+      "name": "native_craft_resource_selection_is_gated",
+      "status": "PASS"
+    },
+    {
+      "name": "native_launcher_waits_without_holding_gpu_locks",
+      "status": "PASS"
+    },
+    {
+      "name": "native_launcher_releases_locks_if_window_closes",
+      "status": "PASS"
+    },
+    {
+      "name": "existing_attempt_adopted_in_daytime_without_failure",
+      "status": "PASS"
+    }
+  ],
+  "check_count": 6,
+  "gpu_started": false,
+  "remote_operations": false,
+  "fixtures": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/cpu_checks/night_1793844447994393261"
+}

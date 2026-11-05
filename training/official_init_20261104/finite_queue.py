@@ -129,9 +129,11 @@ def run():
                     core.state(phase, **detail)
                     time.sleep(30)
                     continue
-                locks = core.acquire(list(range(8)))
+                locks = prior.acquire_nightly(list(range(8)))
                 if locks is None:
-                    core.state('WAIT_ALL8_FREE', job=label)
+                    window = prior.admission.decision()
+                    core.state('WAIT_ALL8_FREE' if window['allowed'] else 'WAIT_NIGHT_WINDOW',
+                               job=label, admission=window)
                     time.sleep(30)
                     continue
                 if not drain(True):

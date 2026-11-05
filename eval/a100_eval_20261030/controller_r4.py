@@ -2,6 +2,8 @@
 import argparse,datetime,fcntl,hashlib,json,os,socket,subprocess,sys,time,uuid
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];WORK=HERE/'runtime';RUNNER=HERE/'runner_r3.py';BATCH='a100_round2_20261030_v1';HOST='deepx-a100-40g-3'
+sys.path.insert(0,str(ROOT/'eval/gpu_pool_20261104'))
+import admission
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def read(p,default=None):
  try:return json.loads(Path(p).read_text())
@@ -38,6 +40,7 @@ def panels(job):
  return actual
 def gpus():
  raw=subprocess.check_output(['nvidia-smi','--query-gpu=index,uuid,memory.used','--format=csv,noheader,nounits'],text=True,timeout=20);rows={int(x.split(',')[0]):[s.strip() for s in x.split(',')] for x in raw.splitlines()};apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,gpu_uuid','--format=csv,noheader,nounits'],text=True,timeout=20);active={x.split(',')[-1].strip() for x in apps.splitlines() if x.strip()};free=[]
+ if not admission.allow_new_work():return [],rows
  for i in range(7):
   if rows[i][1] in active or int(rows[i][2])>256:continue
   with (ROOT/'validation/recovery_20261026'/('gpu'+str(i)+'.lock')).open('a') as f:
@@ -188,9 +191,9 @@ def run():
      summary=check(actual);rec.update(status='COMPLETE',finished_utc=now(),summary=summary,actual_name=actual['name'])
     except ValueError as e:error=str(e);rec.update(status='FAILED' if rec.get('attempt',0)>=2 else 'RETRY_PENDING',error=error,finished_utc=now())
     collect(d/'registry.json',actual,'TECHNICAL_FAILURE' if error else 'COMPLETE',d);atomic(d/'TERMINAL_R3.json',rec)
-   free,_=gpus();draining=drain_readback(state);e0_waiting=any(j['kind']=='e0' and state['jobs'].get(j['name'],{}).get('status') not in ['COMPLETE','FAILED'] for j in formal)
+   free,_=gpus();state['admission']=admission.decision();draining=drain_readback(state);e0_waiting=any(j['kind']=='e0' and state['jobs'].get(j['name'],{}).get('status') not in ['COMPLETE','FAILED'] for j in formal)
    for job in formal:
-    if not free or draining:break
+    if not free or draining or not admission.allow_new_work():break
     rec=state['jobs'].get(job['name'],{})
     if rec.get('status') in ['RUNNING','COMPLETE','FAILED']:continue
     hold=read(HERE/'TECHNICAL_HOLD_E0_20261031.json')

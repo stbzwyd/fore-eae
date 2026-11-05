@@ -2,16 +2,41 @@
 import argparse,fcntl,hashlib,json,os,socket,subprocess,sys,time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];EVAL=ROOT/'eval';sys.path.insert(0,str(EVAL))
+sys.path.insert(0,str(EVAL/'gpu_pool_20261104'))
+import admission as gpu_admission
 SERVERS={'craft':HERE/'serve_craft_isolated.py','plain':HERE/'serve_fm_isolated.py','cfg':EVAL/'explore_cfg_metadata_serve_20261027.py','bridgepos':ROOT/'training/exploration_round2_20261029/bridge_position_serve.py'}
+
+def acquire_in_window(gpus, wait_path):
+ """Wait without GPU locks; once admitted, this whole evaluation may finish."""
+ while True:
+  window=gpu_admission.decision()
+  if window['allowed']:
+   locks=[]
+   try:
+    for gpu in gpus:
+     for directory in [ROOT/'validation',ROOT/'validation/recovery_20261026']:
+      lock=directory/('gpu'+str(gpu)+'.lock');lock.parent.mkdir(exist_ok=True,parents=True)
+      f=lock.open('a');locks.append(f);fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    if gpu_admission.allow_new_work():return locks
+   except BaseException:
+    for f in locks:f.close()
+    raise
+   # A boundary crossed while acquiring the locks. Release them before the
+   # wait, so a waiting CPU launcher never reserves a daytime GPU.
+   for f in locks:f.close()
+   window=gpu_admission.decision()
+  wait_path.parent.mkdir(parents=True,exist_ok=True)
+  temp=wait_path.with_name(wait_path.name+'.'+str(os.getpid())+'.tmp')
+  temp.write_text(json.dumps(dict(phase='WAIT_NIGHT_WINDOW',time=time.time(),gpu_locks_held=False,**window),indent=2)+'\n');os.replace(temp,wait_path)
+  time.sleep(20)
+
 def ticks(pid):
  try:return int(Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()[19])
  except OSError:return None
 def main():
  p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpus',required=True);p.add_argument('--sims-per-gpu',type=int,default=1);a=p.parse_args();job=json.loads(a.job.read_text());gpus=[int(x) for x in a.gpus.split(',')];locks=[];owned={}
  if socket.gethostname()!='dsw-256313-7c5577578f-l44qk' or not set(gpus)<=set(range(8)):raise ValueError('H20-4 only, allocated idle GPUs0–7')
- for gpu in gpus:
-  for directory in [ROOT/'validation',ROOT/'validation/recovery_20261026']:
-   lock=directory/('gpu'+str(gpu)+'.lock');lock.parent.mkdir(exist_ok=True,parents=True);f=lock.open('a');fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)
+ locks=acquire_in_window(gpus,a.job.parent/'WAIT_NIGHT_WINDOW.json')
  raw=subprocess.check_output(['nvidia-smi','--query-gpu=index,uuid,memory.total,memory.used','--format=csv,noheader,nounits'],text=True,timeout=20);rows={int(x.split(',')[0]):[v.strip() for v in x.split(',')] for x in raw.splitlines()};selected={rows[i][1] for i in gpus};apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,gpu_uuid','--format=csv,noheader,nounits'],text=True,timeout=20)
  if any(x.split(',')[-1].strip() in selected for x in apps.splitlines() if x.strip()):raise ValueError('Selected GPU already has compute process; no signal')
  if any(int(rows[i][2])<70000 or int(rows[i][3])>256 for i in gpus):raise ValueError('Expected >=70GB idle cards; no oversubscription')

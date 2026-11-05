@@ -31,7 +31,10 @@ def attempt(job,gpu):
                 else:
                     if gpu is not None:
                         while not locks:
-                            locks=q.acquire([gpu]) or [];time.sleep(1 if locks else 20)
+                            locks=data.acquire_nightly([gpu]) or []
+                            if not locks:
+                                put(d/'WAIT_ADMISSION.json',data.admission.decision())
+                                time.sleep(20)
                     env=eae_launch.clean_environment()
                     if gpu is not None and job.get('sim'):env=eae_launch.sim_environment(env,gpu)
                     if gpu is None:env.update(CUDA_VISIBLE_DEVICES='',JAX_PLATFORM_NAME='cpu')
@@ -75,7 +78,8 @@ def batch(label,jobs,gpu=True):
         futures={pool.submit(lane,g):g for g in range(8 if gpu else 1)}
         while futures:
             done,_=concurrent.futures.wait(futures,timeout=20,return_when=concurrent.futures.FIRST_COMPLETED)
-            state('RUNNING',stage=label,queued=pending.qsize(),lanes=len(futures))
+            state('RUNNING',stage=label,queued=pending.qsize(),lanes=len(futures),
+                  admission=data.admission.decision())
             for f in done: rows.extend(f.result());del futures[f]
     put(RUNTIME/(label+'.json'),dict(utc=q.utc(),results=rows))
     return all(r['status']=='COMPLETE' for r in rows)

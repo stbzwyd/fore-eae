@@ -2,6 +2,8 @@
 import argparse,fcntl,hashlib,json,os,socket,subprocess,sys,time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];EVAL=ROOT/'eval';sys.path.insert(0,str(EVAL))
+sys.path.insert(0,str(EVAL/'gpu_pool_20261104'))
+import admission
 SERVERS={'plain':EVAL/'eae_serve.py','cfg':EVAL/'explore_cfg_metadata_serve_20261027.py','bridgepos':ROOT/'training/exploration_round2_20261029/bridge_position_serve.py'}
 def ticks(pid):
  try:return int(Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()[19])
@@ -9,8 +11,19 @@ def ticks(pid):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpus',required=True);p.add_argument('--sims-per-gpu',type=int,default=1);a=p.parse_args();job=json.loads(a.job.read_text());gpus=[int(x) for x in a.gpus.split(',')];locks=[];owned={}
  if socket.gethostname()!='deepx-a100-40g-3' or not set(gpus)<=set(range(7)):raise ValueError('A100-3 GPUs0–6 only; GPU7 reserved for private scene experts')
- for gpu in gpus:
-  lock=ROOT/'validation/recovery_20261026'/('gpu'+str(gpu)+'.lock');lock.parent.mkdir(exist_ok=True,parents=True);f=lock.open('a');fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)
+ while True:
+  window=admission.decision()
+  if not window['allowed']:
+   (a.job.parent/'WAIT_NIGHT_WINDOW.json').write_text(json.dumps(window,ensure_ascii=False)+'\n');time.sleep(20);continue
+  try:
+   for gpu in gpus:
+    lock=ROOT/'validation/recovery_20261026'/('gpu'+str(gpu)+'.lock');lock.parent.mkdir(exist_ok=True,parents=True);f=lock.open('a');locks.append(f);fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  except BlockingIOError:
+   for f in locks:f.close()
+   locks=[];time.sleep(20);continue
+  if admission.allow_new_work():break
+  for f in locks:f.close()
+  locks=[]
  raw=subprocess.check_output(['nvidia-smi','--query-gpu=index,uuid,memory.total,memory.used','--format=csv,noheader,nounits'],text=True,timeout=20);rows={int(x.split(',')[0]):[v.strip() for v in x.split(',')] for x in raw.splitlines()};selected={rows[i][1] for i in gpus};apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,gpu_uuid','--format=csv,noheader,nounits'],text=True,timeout=20)
  if any(x.split(',')[-1].strip() in selected for x in apps.splitlines() if x.strip()):raise ValueError('Selected GPU already has compute process; no signal')
  if any(int(rows[i][2])<70000 or int(rows[i][3])>256 for i in gpus):raise ValueError('Expected real80GB idle cards; no oversubscription')

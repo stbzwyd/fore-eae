@@ -8990,3 +8990,20 @@ s43相对FM：换手+20.41pp、抓→推+17.78pp、其余+15.25pp，三个场景
 - A100-3 scaleup drain已恢复，只阻止新增旧评测，正在跑的GPU评测不杀。A100-1若尚未重载节点CPU由主agent接续，任何他人GPU均不动。
 
 证据与代码入口：training/scaleup_20261104/recovery_20261105_tmp/（RECOVERY_PLAN、CPU_CHECK、SMOKE_FIRST_EXPERT_PASS、DEPLOYED_A1002、RECOVERY_STATUS）；recover_data_20261105.py；CF_RECOVERY_ACTIVE.json。
+
+
+### 2026-11-05 10:11 北京：CRAFT 自动执行
+
+扩大训练有限队列已启动；等合并 CF 的 DATA_READY 和 A100-3 全8卡空闲，不占用当前 AUX03 的卡。
+
+
+## 2026-11-05 10:13 北京：按用户确认改为夜间新派工
+<!-- gpt-night-gpu-admission-20261105 -->
+
+- 用户确认七台机器只在北京时间22:00–次日08:00新领取空卡。已运行的CF chunk、评测、训练阶段自然完成；08:00不杀进程，释放后下一项白天不再领取。CPU监控、中转、报告和打包不受限制。
+- 统一入口仍是eval/gpu_pool_20261104/fleet.py；新策略在admission_policy.json，时间判定admission.py。配置每次领取读取，缺失默认夜间、错误不放行；实际新GPU锁前后检查，防跨08:00竞态和CPU重启绕过。
+- A100节点/CF采集/恢复push/扩大数据与训练/扩大评测/官方初始化，以及A100旧评测、H20 craft/early/hard/scenes均接入。白天等待有心跳、不耗环境重试，空卡等待不再报30分钟故障。
+- 已部署七台，H20只同步代码到已有共享目录和旧兼容mirror，不复制数据。只重载确切本用户CPU控制器；没有向任何GPU worker发信号，原作业由新控制器收养。验收为7时区边界＋A1006项＋H20新6项及原10项调度检查，旧A100控制器白天资源选择检查通过。
+- 预计：s43 E1今天15–20点；AUX039000 E0今天13–15点，E1今晚22点起、明早6–10点；扩大数据按11月7–8日、扩大整套按11月12–15日预算。日期取决于夜间实际空卡与后续任务耗时；官方初始化队列在扩大链之后，未包含在其结束时间。
+
+证据：validation/night_admission_20261105/DEPLOYED_ALL_SEVEN.json、各主机RELOAD.json、H20_ETA_SNAPSHOT.json、ETA.md。

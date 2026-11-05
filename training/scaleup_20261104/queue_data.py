@@ -15,11 +15,14 @@ from pathlib import Path
 import signal
 import socket
 import subprocess
+import sys
 import time
 import traceback
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT/'eval/gpu_pool_20261104'))
+import admission
 RUNTIME = HERE / "data_runtime"
 PRIOR = ROOT / "training/craft_20261102_gpu_recovery/runtime/CURRENT.json"
 OWNER = "scaleup_20261104"
@@ -192,6 +195,17 @@ def run_stage(label, command, locks):
         progress(f"{label} 为环境类故障，将进行第 {attempt+1}/3 次重试；保留前一尝试。")
 
 
+def acquire_nightly(gpus):
+    if not admission.allow_new_work():
+        return None
+    handles = q.acquire(gpus)
+    if handles is not None and not admission.allow_new_work():
+        for handle in handles:
+            handle.close()
+        return None
+    return handles
+
+
 def run():
     if socket.gethostname() != "deepx-a100-40g-3":
         raise RuntimeError("Data queue is scoped to A100-3")
@@ -206,9 +220,11 @@ def run():
             if not prior_complete():
                 q.state("WAIT_AUX03_COMPLETE",prior=str(PRIOR),prior_phase=read(PRIOR).get("phase"))
             else:
-                handles = q.acquire(list(range(8)))
+                handles = acquire_nightly(list(range(8)))
                 if handles is None:
-                    q.state("WAIT_ALL8_FREE")
+                    window = admission.decision()
+                    q.state('WAIT_ALL8_FREE' if window['allowed'] else 'WAIT_NIGHT_WINDOW',
+                            admission=window)
             if handles is None:
                 time.sleep(20)
         try:
