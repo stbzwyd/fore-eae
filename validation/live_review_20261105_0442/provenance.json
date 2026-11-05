@@ -1,0 +1,370 @@
+{
+  "observed_utc": "2026-11-05T04:44:41.727963+00:00",
+  "mode": "READ_ONLY",
+  "cfg": {
+    "job": "a100r2add_20261031_e1_fm42cfg15_screen2",
+    "state": {
+      "status": "RUNNING",
+      "attempt": 0,
+      "attempt_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_screen2/attempt0",
+      "runner": {
+        "pid": 1641945,
+        "ticks": 410520219,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py",
+          "--attempt-dir",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_screen2/attempt0",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/a100r2add_20261031_e1_fm42cfg15_screen2/attempt0/job.json",
+          "--gpu",
+          "0",
+          "--sims",
+          "2"
+        ],
+        "state": "S",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runner_r3.py"
+      },
+      "gpu": 0,
+      "actual_name": "a100r2add_20261031_e1_fm42cfg15_screen2",
+      "primary_attempt_policy": "earliest valid native attempt, independent of score",
+      "extra_attempts": [],
+      "adopted_native_without_runner": false,
+      "started_utc": "2026-11-04T20:13:02.256135+00:00"
+    },
+    "registry_job": {
+      "batch_id": "a100_round2_20261030_v1",
+      "machine": "a100-3",
+      "name": "a100r2add_20261031_e1_fm42cfg15_screen2",
+      "kind": "e1",
+      "case": "fm42cfg15",
+      "training_seed": 42,
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+      "checkpoint_evidence": [
+        {
+          "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/training_evidence/fm42.json",
+          "sha256": "37b95484f3ae019815441c2f8889b7b2d45a73eb5e12735c47c6881c6571fae5"
+        }
+      ],
+      "replicate": 0,
+      "tasks": [
+        "beat_block_hammer",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "handover_block",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_stapler_pad"
+      ],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2add_20261031_e1_fm42cfg15_screen2",
+      "service": "cfg",
+      "guidance_scale": 1.5,
+      "panel": "screen2",
+      "smoke": false,
+      "max_retries": 3,
+      "port_base": 65370,
+      "duplicate_pending_remote": true,
+      "gpus_per_job": 1,
+      "OMP_NUM_THREADS": 8,
+      "panel_episode_count": 20,
+      "panel_ready_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/READY.json",
+      "schedule_group": 3,
+      "schedule_order": 1,
+      "authorization": "claude-check-20261030-1120-a100-batch"
+    },
+    "original_authorization": "claude-check-20261030-1120-a100-batch",
+    "stop_decision_marker": "claude-cfg-stop-20261101",
+    "explicitly_retained_jobs": [
+      "a100r2_20261030_e1_fm43cfg15_original",
+      "a100r2_20261030_e1_fm43cfg15_screen2",
+      "a100r2add_20261031_e1_fm42cfg15_original"
+    ],
+    "finding": "Current fm42 screen2 was NOT in retained list; remained queued and first launched after drain was disabled on data-preparation failure. It is not continuous execution of one of the three retained jobs.",
+    "drain_failure_utc": "2026-11-04T20:12:51.903799+00:00",
+    "drain_failure_source": "training/scaleup_20261104/queue_data_multihost.py:43",
+    "new_launch_utc": "2026-11-04T20:13:02.256135+00:00",
+    "policy_now": {
+      "defer_main_rest": true,
+      "reason": "CRAFT release and user nudge: no new A100 evaluations; preserve running jobs",
+      "reserved_gpu7": "variant expansion and root-managed acceptance; scheduler allocates GPUs0-6 only",
+      "training_drain": {
+        "enabled": true,
+        "training_started": false,
+        "owner": "scaleup_20261104",
+        "updated_utc": "2026-11-05T01:52:57.084449+00:00",
+        "scope": "Resume approved scale-up CF/push then matched training; existing evaluation workers finish naturally"
+      }
+    },
+    "recommended_minimal_change": "Block new attempts for service=cfg in launch loop via fresh scheduler policy, retaining running job completion monitoring. Do not use queue_disabled on running job because it excludes completion monitoring. Reload CPU controller only; no GPU signals."
+  },
+  "interpolation": {
+    "formula": "theta=(1-alpha)*theta_FM+alpha*theta_X",
+    "groups": {
+      "I1": "FM42 vs E4w0.1 s42",
+      "I2": "FM43 vs press43"
+    },
+    "alphas": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "six_checkpoint_cpu_generation_and_service_acceptance": "eval/interp_20261031/COMPLETION.json",
+    "actual_alpha_behavior_evals_started": 0,
+    "jobs": [
+      {
+        "name": "ainterp_20261031_e0_fm42_r0",
+        "case": "fm42",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "status": "RUNNING",
+        "started_utc": "2026-11-04T20:13:02.465637+00:00",
+        "gpu": 1,
+        "attempt": 0
+      },
+      {
+        "name": "ainterp_20261031_e1_fm42_r0",
+        "case": "fm42",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+        "status": "RUNNING",
+        "started_utc": "2026-11-04T20:13:02.973403+00:00",
+        "gpu": 2,
+        "attempt": 0
+      },
+      {
+        "name": "ainterp_20261031_e0_fm43_r0",
+        "case": "fm43",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "status": "RUNNING",
+        "started_utc": "2026-11-04T20:13:03.146399+00:00",
+        "gpu": 3,
+        "attempt": 0
+      },
+      {
+        "name": "ainterp_20261031_e1_fm43_r0",
+        "case": "fm43",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s43/5000",
+        "status": "FAILED",
+        "started_utc": "2026-11-04T20:18:59.861101+00:00",
+        "gpu": 4,
+        "attempt": 2
+      },
+      {
+        "name": "ainterp_20261031_e0_i1e4w01_r0",
+        "case": "i1e4w01",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_e4_swappref_s42/5000",
+        "status": "RUNNING",
+        "started_utc": "2026-11-04T20:13:03.633350+00:00",
+        "gpu": 5,
+        "attempt": 0
+      },
+      {
+        "name": "ainterp_20261031_e1_i1e4w01_r0",
+        "case": "i1e4w01",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_e4_swappref_s42/5000",
+        "status": "RUNNING",
+        "started_utc": "2026-11-04T20:13:03.976479+00:00",
+        "gpu": 6,
+        "attempt": 0
+      },
+      {
+        "name": "ainterp_20261031_e0_i2press43_r0",
+        "case": "i2press43",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261029_v2_push_press_s43/5000",
+        "status": "RUNNING",
+        "started_utc": "2026-11-04T20:21:37.314208+00:00",
+        "gpu": 4,
+        "attempt": 0
+      },
+      {
+        "name": "ainterp_20261031_e1_i2press43_r0",
+        "case": "i2press43",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261029_v2_push_press_s43/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e0_e4w002_r0",
+        "case": "e4w002",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_e4_swappref_w002_s42_20261029/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e1_e4w002_r0",
+        "case": "e4w002",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/explore_e4_swappref_w002_s42_20261029/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e0_i1a030_r0",
+        "case": "i1a030",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm42_e4w01_a030/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e1_i1a030_r0",
+        "case": "i1a030",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm42_e4w01_a030/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e0_i1a050_r0",
+        "case": "i1a050",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm42_e4w01_a050/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e1_i1a050_r0",
+        "case": "i1a050",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm42_e4w01_a050/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e0_i1a070_r0",
+        "case": "i1a070",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm42_e4w01_a070/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e1_i1a070_r0",
+        "case": "i1a070",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm42_e4w01_a070/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e0_i2a030_r0",
+        "case": "i2a030",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm43_press43_a030/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e1_i2a030_r0",
+        "case": "i2a030",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm43_press43_a030/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e0_i2a050_r0",
+        "case": "i2a050",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm43_press43_a050/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e1_i2a050_r0",
+        "case": "i2a050",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm43_press43_a050/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e0_i2a070_r0",
+        "case": "i2a070",
+        "kind": "e0",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm43_press43_a070/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      },
+      {
+        "name": "ainterp_20261031_e1_i2a070_r0",
+        "case": "i2a070",
+        "kind": "e1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/interp_fm43_press43_a070/5000",
+        "status": "NOT_STARTED",
+        "started_utc": null,
+        "gpu": null,
+        "attempt": null
+      }
+    ]
+  },
+  "evidence_paths": [
+    "docs/G4_PROGRESS.md:7150",
+    "docs/G4_PROGRESS.md:7522",
+    "docs/G4_PROGRESS.md:8913",
+    "training/craft_20261031/DRAIN_RECEIPT_20261101.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/state.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/queue_revision_cfg_stop_1793501455200710755.json"
+  ]
+}

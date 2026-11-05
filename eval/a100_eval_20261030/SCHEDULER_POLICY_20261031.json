@@ -5,8 +5,12 @@
   "training_drain": {
     "enabled": true,
     "training_started": false,
-    "owner": "craft_20261031",
-    "updated_utc": "2026-11-01T01:35:23.336943+00:00",
-    "scope": "CRAFT first; all pending evaluation entries remain registered for after CRAFT"
-  }
+    "owner": "scaleup_20261104",
+    "updated_utc": "2026-11-05T01:52:57.084449+00:00",
+    "scope": "Resume approved scale-up CF/push then matched training; existing evaluation workers finish naturally"
+  },
+  "blocked_new_services": [
+    "cfg"
+  ],
+  "blocked_new_services_reason": "claude-cfg-stop-20261101: close omitted pending CFG and future retries; live workers finish naturally"
 }

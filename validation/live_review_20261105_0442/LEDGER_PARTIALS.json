@@ -1,0 +1,51 @@
+[
+  {
+    "evaluation_id": "a100r2add_20261031_e1_fm42cfg15_screen2/partial_20261105T0447",
+    "name": "CFG1.5 screen2 同场景整任务部分结果",
+    "status": "PARTIAL",
+    "eval_machine": "A100-3",
+    "eval_batch": "a100_round2_screen2",
+    "seed": 42,
+    "data_change": "旧队列收尾，未新增训练",
+    "eval_set_n": "已共同完成139/160场",
+    "whole": "FM 93/139，方法88/139，差-3.60pp；13赢18输",
+    "verdict": "部分结果，按场景配对；CFG必须用screen2基线，不能使用旁边original160插值基线。E4是未混合端点。",
+    "observed_utc": "2026-11-05T04:47:01.664516+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_review_20261105_0442/a100_e1_now.json"
+    ]
+  },
+  {
+    "evaluation_id": "ainterp_20261031_e1_i1e4w01_r0/partial_20261105T0447",
+    "name": "E4 w0.1 original160 同场景整任务部分结果",
+    "status": "PARTIAL",
+    "eval_machine": "A100-3",
+    "eval_batch": "a100_interp_20261031_v1",
+    "seed": 42,
+    "data_change": "旧队列收尾，未新增训练",
+    "eval_set_n": "已共同完成118/160场",
+    "whole": "FM 84/118，方法58/118，差-22.03pp；5赢31输",
+    "verdict": "部分结果，按场景配对；CFG必须用screen2基线，不能使用旁边original160插值基线。E4是未混合端点。",
+    "observed_utc": "2026-11-05T04:47:01.664516+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_review_20261105_0442/a100_e1_now.json"
+    ]
+  },
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_e1_partial75_20261105T0444",
+    "name": "瓶颈s43确认批整任务共同75场",
+    "status": "PARTIAL",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "seed": "FM42 / 瓶颈42 / 瓶颈43",
+    "data_change": "固定新确认批，同场景协议",
+    "eval_set_n": "三模型共同完成75/160场，4个任务",
+    "whole": "FM49/75、瓶颈42为52/75、瓶颈43为47/75",
+    "verdict": "部分结果，不能给最终160场保持结论。s43排序2/20低于FM9/20，闹钟19/20高于FM14/20；任务间异质性保留。",
+    "observed_utc": "2026-11-05T04:44:07.128419+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_review_20261105_0442/H20_CURRENT.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_review_20261105_0442/H20_E1_PAIRED.json"
+    ]
+  }
+]

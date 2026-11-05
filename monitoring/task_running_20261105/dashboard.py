@@ -56,6 +56,8 @@ def esc(text):
 
 
 def purpose(name, kind=None):
+    if name == 'a100r2add_20261031_e1_fm42cfg15_screen2':
+        return '旧CFG队列遗漏启动（不属新主线）；检查指令引导的执行代价'
     if 'aux03_9000' in name:
         return 'CRAFT附加损失降权0.3的9000步收尾；已取消新增评测'
     if 'bns43_' in name:
@@ -77,6 +79,8 @@ def purpose(name, kind=None):
 
 def experiment_label(name, kind=None):
     panel = '步骤评测 E0' if kind == 'e0' else '整任务 E1' if kind == 'e1' else '评测'
+    if name == 'a100r2add_20261031_e1_fm42cfg15_screen2':
+        return 'FM s42 + CFG1.5 · '+panel+'（旧队列遗漏）'
     if 'aux03_9000' in name: return 'AUX03 /9000 · '+panel+' 第二轮'
     if 'bns43_' in name:
         model = '瓶颈 s43' if 'control43' in name else '瓶颈 s42' if 'control42' in name else 'FM s42'
@@ -170,9 +174,12 @@ def render(snapshot, now=None):
                 row['eta'] = '待恢复读取/核对进程'
                 uncertain.append(row)
     fleet = snapshot.get('fleet', {})
+    data_unknown_hosts = set()
     for host in ('a100-1', 'a100-2'):
         value = fleet.get('hosts', {}).get(host, {})
         fresh = value.get('status') == 'OK' and age(value.get('utc'), now) <= MAX_AGE
+        if not fresh:
+            data_unknown_hosts.add(host)
         active = value.get('current', {}).get('active_jobs', {})
         if active:
             cf = snapshot.get('cf', {})
@@ -231,14 +238,19 @@ def render(snapshot, now=None):
                    workload='data' if value.get('scene') else 'eval',
                    purpose=purpose_text, progress=value.get('phase'), started=beijing(value.get('utc')),
                    eta='待场景/评测进度', observed=beijing(remote.get('observed_utc')))
+        if value.get('scene') and not fresh:
+            data_unknown_hosts.add(host)
         (running if fresh else uncertain).append(row)
     training_count = sum(row.get('workload') == 'train' for row in running)
     eval_count = sum(row.get('workload') == 'eval' for row in running)
     data_cards = {(row['host'], gpu) for row in running if row.get('workload') == 'data'
                   for gpu in row['gpu'].split(',') if gpu.isdigit()}
+    data_summary = (f'数据采集已确认 {len(data_cards)} 张GPU；'
+                    + '、'.join(sorted(data_unknown_hosts))+' 的采集状态待确认'
+                    if data_unknown_hosts else f'数据采集使用 {len(data_cards)} 张GPU')
     lines = ['# 当前运行任务', '',
              f"更新时间：**{dt.datetime.fromtimestamp(now, BEIJING).strftime('%Y-%m-%d %H:%M:%S')}（北京）**。每5分钟自动刷新。",
-             '', f'已确认：**训练 {training_count} 项，评测 {eval_count} 项；数据采集使用 {len(data_cards)} 张GPU**。未核实项不计。',
+             '', f'已确认：**训练 {training_count} 项，评测 {eval_count} 项；{data_summary}**。未核实项不计，不能据此判断采集已停止。',
              '', '这里只记录当前工作、目的和进度；不汇总历史成功率。完成的任务自动移出。', '',
              '## 正在运行的实验', '',
              '| 机器 / GPU | 实验 | 要回答的问题或目的 | 当前进度 | 开始（北京） | 预计结束（北京） | 最近确认 |',

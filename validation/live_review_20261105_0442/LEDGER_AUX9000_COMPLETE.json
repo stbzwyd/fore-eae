@@ -1,0 +1,25 @@
+{
+  "evaluation_id": "craftdev_20261101_obj14_aux03_9000_e0_r0+r1",
+  "name": "CRAFT AUX03 /9000 两轮E0完成",
+  "status": "COMPLETE",
+  "eval_machine": "H20-4",
+  "eval_batch": "craftdev_20261101",
+  "seed": 42,
+  "data_change": "obj14辅助权重0.3；9000步checkpoint",
+  "train_machine_batch": "A100-3；craft_20261102_obj14_aux03_s42",
+  "eval_set_n": "80独立dev场景×2推理噪声；专家可行arm/object；剔除trivial",
+  "panels": {
+    "arm": "98/98",
+    "object": "86/102",
+    "push": "88/180",
+    "remaining": "46/118",
+    "step": "611/658"
+  },
+  "whole": "9000步E1已取消，未执行；4000步89/160不能代替",
+  "verdict": "同批FM/纯FM瓶颈/AUX：arm78/97/98，object99/95/86，push60/94/88，remaining25/50/46，step643/628/611。AUX按→抬7/18较瓶颈3/18局部改善，但整体未优于纯FM瓶颈；不再新增该臂评测。",
+  "observed_utc": "2026-11-05T04:45:51.854282+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_review_20261105_0442/AUX9000_BOTH.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_review_20261105_0442/read_aux9000_both.py"
+  ]
+}

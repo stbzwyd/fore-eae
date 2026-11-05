@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-05T04:45:24.584973+00:00",
+  "checks": [
+    "CFG new attempt blocked",
+    "plain unchanged",
+    "default policy preserves former behavior",
+    "running completion handling precedes launch-only guard",
+    "running jobs remain in formal/reconciliation list",
+    "training drain preserved exactly"
+  ],
+  "controller_sha256": "7871fbfe3c9d91bf19086b8a727b955127daf74e4ff24b7c32eb2b02b9af8963",
+  "policy": {
+    "defer_main_rest": true,
+    "reason": "CRAFT release and user nudge: no new A100 evaluations; preserve running jobs",
+    "reserved_gpu7": "variant expansion and root-managed acceptance; scheduler allocates GPUs0-6 only",
+    "training_drain": {
+      "enabled": true,
+      "training_started": false,
+      "owner": "scaleup_20261104",
+      "updated_utc": "2026-11-05T01:52:57.084449+00:00",
+      "scope": "Resume approved scale-up CF/push then matched training; existing evaluation workers finish naturally"
+    },
+    "blocked_new_services": [
+      "cfg"
+    ],
+    "blocked_new_services_reason": "claude-cfg-stop-20261101: close omitted pending CFG and future retries; live workers finish naturally"
+  }
+}

@@ -141,6 +141,9 @@ def queue_manifest():
  if hashlib.sha256(p.read_bytes()).hexdigest()!=pointer['sha256']:raise ValueError('Queue revision SHA mismatch')
  return read(p)
 def scheduler_policy():return read(HERE/'SCHEDULER_POLICY_20261031.json',{})
+def new_attempt_blocked(job,policy=None):
+ policy=scheduler_policy() if policy is None else policy
+ return job.get('service') in policy.get('blocked_new_services',[])
 def drain_readback(state):
  policy=scheduler_policy()
  if not policy.get('training_drain',{}).get('enabled'):return False
@@ -196,6 +199,8 @@ def run():
     if not free or draining or not admission.allow_new_work():break
     rec=state['jobs'].get(job['name'],{})
     if rec.get('status') in ['RUNNING','COMPLETE','FAILED']:continue
+    if new_attempt_blocked(job):
+     state.setdefault('waiting_errors',{})[job['name']]='NEW_ATTEMPTS_BLOCKED_BY_SERVICE_POLICY';continue
     hold=read(HERE/'TECHNICAL_HOLD_E0_20261031.json')
     if job['kind']=='e0' and hold.get('active') and not job.get('expert_panel'):
      state.setdefault('waiting_errors',{})[job['name']]='TECHNICAL_HOLD_E0_EXPERT_PAIRING';continue
