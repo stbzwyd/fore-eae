@@ -18,7 +18,7 @@ import subprocess
 import sys
 import time
 
-from collect_cf import ROOT, DEFAULT, atomic, read
+from collect_cf import ROOT, DEFAULT, atomic, read, short_scratch
 
 PUSH_TASKS = ("blocks_ranking_size", "handover_block", "move_can_pot")
 
@@ -56,7 +56,7 @@ def contract_module():
 
 
 def paths(manifest):
-    home = ROOT / "training/scaleup_20261104/push_data"
+    home = Path(manifest.get('push_data_path', ROOT / "training/scaleup_20261104/push_data"))
     return home, home / "plan.json", home / "validation.json"
 
 
@@ -191,9 +191,9 @@ def collect(args, manifest):
             shared_cache = home / "runtime" / "gpu_cache" / str(gpu)
             for name in ("numba", "matplotlib"):
                 (shared_cache / name).mkdir(parents=True, exist_ok=True)
-            scratch = runtime / ("tmp_" + attempt)
-            scratch.mkdir()
-            env.update(TMPDIR=str(scratch), NUMBA_CACHE_DIR=str(shared_cache / "numba"),
+            scratch = short_scratch(runtime / ("tmp_" + attempt))
+            env.update(TMPDIR=str(scratch), TMP=str(scratch), TEMP=str(scratch),
+                       NUMBA_CACHE_DIR=str(shared_cache / "numba"),
                        MPLCONFIGDIR=str(shared_cache / "matplotlib"))
             with log.open("a") as stream:
                 child = subprocess.Popen(command, cwd=ROOT / "eval", env=env,

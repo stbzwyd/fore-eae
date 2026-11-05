@@ -8862,3 +8862,131 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 ### 七机派工验收追加：2026-11-04 23:44 北京
 
 H20-1真实首场候选已通过：hard/demo_randomized click_bell，seed620300000，ACCEPTED，专家plan和goal均true，运行55秒，本次technical_errors=0。原始失败attempt保持归档。已写ENV_READY并于15:43:49Z启动node1567495/scene1568053，GPU0–3由常驻调度领取共享场景，4–7已有作业跳过。至此7台均已接入；A100-3原队列、H20-4 s43和所有外来训练均未停止。
+
+
+- 2026-11-04T16:20:35.303413+00:00 空卡待工告警：h20-1 GPU [0, 1, 2] 连续30分钟有已批准队列待处理但未派工；节点phase=RESIDENT，入口=ALREADY_RUNNING。见 gpu_pool_20261104/fleet/STATUS.json。
+
+
+### 2026-11-05 00:42 北京：CRAFT 自动执行
+
+CRAFT obj14 aux03/9000 完整保存；已写入现有H20中转outbox `training/craft_20261101_objective_fix/runtime/eval_requests/aux03_9000.json`。等待SHA校验和dev评测。
+
+
+### 2026-11-05 00:42 北京：CRAFT 自动执行
+
+CRAFT授权续跑已终结：full9000→control4000→AUX03；各臂真实状态见TERMINAL，H20 dev由扩展中转接续。
+
+
+### 2026-11-04T16:42:46.500683+00:00 扩大数据自动执行
+
+AUX03已完成且8卡均空闲；扩大数据链取得既有GPU锁，drain转交scaleup_20261104。
+
+
+### 2026-11-04T16:42:46.649844+00:00 扩大数据自动执行
+
+数据阶段 dual_sim_probe attempt0 启动，PID 1514277；日志 `training/scaleup_20261104/data_runtime/jobs/dual_sim_probe/attempt0/command.log`。
+
+
+### 2026-11-04T16:48:27.344595+00:00 扩大数据自动执行
+
+数据阶段 dual_sim_probe attempt0 COMPLETE，exit=0。
+
+
+### 2026-11-04T16:48:27.387050+00:00 扩大数据自动执行
+
+双仿真小样本测试已结束，正式CF采集使用每卡1进程；选择和失败原件见validation/scaleup_20261104/dual_sim_probe。
+
+
+### 2026-11-04T16:48:27.472739+00:00 扩大数据自动执行
+
+数据阶段 cf attempt0 启动，PID 1517940；日志 `training/scaleup_20261104/data_runtime/jobs/cf/attempt0/command.log`。
+
+
+### 2026-11-04T17:23:51.284407+00:00 扩大数据自动执行
+
+扩大数据控制器心跳超过20分钟，仅重启控制器并收养已有runner，不重复生成。
+
+
+- 2026-11-04T20:05:32.218506+00:00 空卡待工告警：a100-2 GPU [0, 1, 2, 3, 4, 5, 6, 7] 连续30分钟有已批准队列待处理但未派工；节点phase=RUNNING_CF，入口=ALREADY_RUNNING。见 gpu_pool_20261104/fleet/STATUS.json。
+
+
+### 2026-11-04T20:12:31.265550+00:00 扩大数据自动执行
+
+AUX03已完成且8卡均空闲；扩大数据链取得既有GPU锁，drain转交scaleup_20261104。
+
+
+### 2026-11-04T20:12:31.322799+00:00 扩大数据自动执行
+
+双仿真小样本测试已结束，正式CF采集使用每卡1进程；选择和失败原件见validation/scaleup_20261104/dual_sim_probe。
+
+
+### 2026-11-04T20:12:31.419093+00:00 扩大数据自动执行
+
+数据阶段 push_prepare attempt0 启动，PID 1641683；日志 `training/scaleup_20261104/data_runtime/jobs/push_prepare/attempt0/command.log`。
+
+
+### 2026-11-04T20:12:51.567599+00:00 扩大数据自动执行
+
+数据阶段 push_prepare attempt0 FAILED，exit=1。
+
+
+### 2026-11-04T20:12:51.903799+00:00 扩大数据自动执行
+
+扩大数据共享领取队列异常，原件保留：
+```
+Traceback (most recent call last):
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/queue_data_multihost.py", line 36, in main
+    return module.run()
+           ^^^^^^^^^^^^
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/queue_data.py", line 229, in run
+    run_stage(label,command,handles)
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/queue_data.py", line 189, in run_stage
+    raise RuntimeError(f"Data stage {label} stopped after attempt{attempt}: {result['postcondition']}; see {result['log']}")
+RuntimeError: Data stage push_prepare stopped after attempt0: OK; see /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/data_runtime/jobs/push_prepare/attempt0/command.log
+
+```
+
+
+## 2026-11-05 09:50 北京：瓶颈s43行为结果已出，跟随正信号复现
+<!-- gpt-s43-behavior-confirmation-20261105-0950 -->
+
+直接从H20-4当前原始E0逐行重算，冻结判据和过滤不变。新同批`h20_bottleneck_s43_confirmation_20261104`三模型、各两噪声E0全部完成，80独立dev场景；两噪声不当两个训练种子。
+
+|面板|同批FM42|瓶颈42 /4000|瓶颈43 /4000|
+|---|---:|---:|---:|
+|换手 /98|78|97|98|
+|换物体 /102|98|95|93|
+|抓→推 /180|63|96|95|
+|其余动作 /118|26|49|44|
+|原步骤 /658|640|632|624|
+|E1当前共同25场，未完|21|18|17|
+
+s43相对FM：换手+20.41pp、抓→推+17.78pp、其余+15.25pp，三个场景簇CI均不含0。纯FM瓶颈跟随改善已在第二个训练seed出现，不再称完全未验证。但换物体−4.90pp，原步骤−2.43pp（CI[−4.31,−0.50]pp）保留；新批整任务还没结束，不能以25共同场景下保持结论。FM42/瓶颈42/瓶颈43各自E1进度68/70/25（各目标160），新旧批不混。
+
+逐动词FM42/瓶颈42/瓶颈43：hover→grasp20/20/19（/20）；press→raise0/2/2（/18）；raise→press5/7/13（/60）；release→close1/20/10（/20）。release→close有明显seed差，s43的raise→press则更高。不能把其余动作总增益写成所有动词都掌握。
+
+旧批`craftdev_20261101`新增完整AUX03/4000 E1=89/160（11月5日08:22北京完成）；旧批FM和瓶颈均98/160，AUX03低5.625pp，单列旧批。AUX03/9000训练已完成且rep0已出、rep1在测，不能拿4000数字当9000。
+
+保持原研究主线：纯FM瓶颈有可复现的局部改善，后续看完整E1、CF-unseen与已批准扩大matched主比较。扩大配方尚未训练；既有FM与瓶颈配方仍有差别，当前不能把全部增益单独归给结构。没有因这批结果新增消融或切换研究方向。
+
+证据与完整表：`validation/live_status_20261105_0148/RESULTS_NOW.md`、`S43_E0_NOW.json`、`h20_4_live.txt`；报告脚本`read_s43_e0.py`保留源文件SHA。
+
+
+### AUX03 /9000 首轮E0补充（09:50北京快照）
+<!-- gpt-aux03-9000-rep0-20261105-0950 -->
+
+旧批craftdev同场景rep0，FM42/纯FM瓶颈4000/AUX039000：换手39/48/49（/49）、换物体50/47/43（/51）、抓→推29/49/47（/90）、其余13/25/24（/59）、原步骤321/317/305（/329）。rep0完整，整体两轮确认未完成，不能和主表双rep分子直接比较。
+
+逐动词hover→grasp10/10/8（/10）、press→raise0/2/4（/9）、raise→press3/3/2（/30）、release→close0/10/10（/10）。AUX03的push接近纯FM瓶颈，物体与原步骤依旧更低；press→raise局部4/9不覆盖其他损失。9000步E1尚无最终结果，不以4000步的89/160替代。原始`AUX9000_R0_NOW.json`及更新`RESULTS_NOW.md`。
+
+
+## 2026-11-05 09:55 北京：扩大采集短TMP故障修复与A100-2接续
+<!-- gpt-scaleup-shorttmp-recovery-20261105 -->
+
+- 实查AUX03已于00:42北京完成9000步，finite=true、fm_loss=0.0012273；A100-3当前7卡是已有旧评测，不是训练。扩大训练仍WAIT_DATA。
+- 原扩大CF记录虽然显示terminal800/800，实际800个都是技术异常，result.json=0、expert.pkl=0；统一根因是NVRTC明确报“temporary files directory too long”。这不是800个专家不可行场景，也不是已采齐数据。原目录、错误日志、旧COMPLETE记录均原样保留；push_prepare于04:12因无source expert退出。
+- 只改采集器/push的TMPDIR/TMP/TEMP为项目内短实体目录，增加技术错误与有效场景的完成判定，节点CF_COMPLETE与manifest SHA绑定，避免旧完成收据阻止恢复。4项CPU检查通过。原800(task,episode,seed)及训练配方逐项保持；新尝试目录scale16_s2000000_20261104_attempt2_shorttmp，旧失败不覆盖。
+- A100-2首场click_bell、seed2000000已存有效expert.pkl，首次烟测技术错误0，首chunk继续运行。新node supervisor2116697和独立续跑keeper2116698已启动；当前node=WAIT_IDLE_GPU，已登记活跃卡[]，首场缓存1、完整场景0、技术错误0。空卡按原锁/NVML规则填充；CF有效完成后，keeper在A100-2自动prepare→push→validate→pack，输出原已批准DATA_READY路径，A100-3现有训练队列自动接。没有把未完成采集说成已完成。
+- A100-3 scaleup drain已恢复，只阻止新增旧评测，正在跑的GPU评测不杀。A100-1若尚未重载节点CPU由主agent接续，任何他人GPU均不动。
+
+证据与代码入口：training/scaleup_20261104/recovery_20261105_tmp/（RECOVERY_PLAN、CPU_CHECK、SMOKE_FIRST_EXPERT_PASS、DEPLOYED_A1002、RECOVERY_STATUS）；recover_data_20261105.py；CF_RECOVERY_ACTIVE.json。

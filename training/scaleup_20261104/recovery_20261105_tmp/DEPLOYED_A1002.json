@@ -1,0 +1,63 @@
+{
+  "utc": "2026-11-05T01:55:02.411406+00:00",
+  "stopped_cpu_only": [
+    {
+      "owner": {
+        "pid": 1508664,
+        "start_ticks": 443873139
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/a100_node.py",
+        "--supervise"
+      ]
+    },
+    {
+      "owner": {
+        "pid": 1854328,
+        "start_ticks": 445489963
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/a100_node.py",
+        "--run"
+      ]
+    }
+  ],
+  "node_restart": {
+    "status": "STARTED_CPU_DISPATCHER",
+    "start": {
+      "owner": {
+        "pid": 2116697,
+        "start_ticks": 447727917
+      },
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/a100_node.py",
+        "--supervise"
+      ],
+      "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/gpu_pool_20261104/nodes/a100-2/supervisor_launch_1793843702346345946.log",
+      "utc": "2026-11-05T01:55:02.358479+00:00"
+    }
+  },
+  "continuation": {
+    "owner": {
+      "pid": 2116698,
+      "start_ticks": 447727922
+    },
+    "command": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/recover_data_20261105.py",
+      "--supervise"
+    ]
+  },
+  "existing_smoke_preserved": true
+}
