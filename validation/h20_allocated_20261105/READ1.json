@@ -1,0 +1,513 @@
+{
+  "utc": "2026-11-05T06:56:45.812889+00:00",
+  "requests": [
+    {
+      "owner": {
+        "pid": 2002201,
+        "start_ticks": 853250181
+      },
+      "thread": 140068320691776,
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_place_shoe",
+      "rank": 10,
+      "created_ns": 1793854068430594323,
+      "phase": "ALLOCATED",
+      "scene": null,
+      "is_scene": false,
+      "utc": "2026-11-05T05:11:21.913644+00:00",
+      "gpu": 0,
+      "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/gpu_pool_20261104/nodes/h20-4/requests/2002201_140068320691776_1793854068430862013.json",
+      "owner_alive": false,
+      "attempts": []
+    },
+    {
+      "owner": {
+        "pid": 2002201,
+        "start_ticks": 853250181
+      },
+      "thread": 140068715480640,
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_adjust_bottle",
+      "rank": 10,
+      "created_ns": 1793854045837790518,
+      "phase": "ALLOCATED",
+      "scene": null,
+      "is_scene": false,
+      "utc": "2026-11-05T04:50:08.829077+00:00",
+      "gpu": 5,
+      "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/gpu_pool_20261104/nodes/h20-4/requests/2002201_140068715480640_1793854045838054969.json",
+      "owner_alive": false,
+      "attempts": []
+    },
+    {
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "thread": 140452644763200,
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_shake_bottle",
+      "rank": 10,
+      "created_ns": 1793856776504686333,
+      "phase": "ALLOCATED",
+      "scene": null,
+      "is_scene": false,
+      "utc": "2026-11-05T06:50:09.047808+00:00",
+      "gpu": 0,
+      "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/gpu_pool_20261104/nodes/h20-4/requests/2171454_140452644763200_1793856776505361571.json",
+      "owner_alive": true,
+      "attempts": [
+        {
+          "start": {
+            "owner": {
+              "pid": 3839307,
+              "start_ticks": 854769791
+            },
+            "command": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "shake_bottle"
+            ],
+            "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_shake_bottle/attempt0/command.log",
+            "gpu": 0,
+            "utc": "2026-11-05T06:50:09.055190+00:00"
+          },
+          "trainer": {
+            "pid": 3839398,
+            "argv": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "shake_bottle"
+            ],
+            "started_epoch": 1793861409.084406
+          },
+          "proc": {
+            "pid": 3839398,
+            "uid": 1016,
+            "user": "yandong.wang",
+            "state": "R",
+            "cpu_ticks": 38836,
+            "start_ticks": 854769794,
+            "argv": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "shake_bottle"
+            ],
+            "wchan": "0"
+          },
+          "attempt": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_shake_bottle/attempt0",
+          "command": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-u",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+            "--scene-root",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+            "--output",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+            "--task",
+            "shake_bottle"
+          ],
+          "worker": {
+            "task": "shake_bottle",
+            "episode": 1,
+            "step": 7,
+            "variant": "true",
+            "time": 1793861794.9425738
+          },
+          "worker_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_shake_bottle.json",
+          "worker_mtime_utc": "2026-11-05T06:56:34.943048+00:00",
+          "completed_episodes": 1,
+          "expected_episodes": 20,
+          "episode_outputs": [
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/shake_bottle/episode000/result.json",
+              "episode": 0,
+              "skipped": null,
+              "rows": 18
+            }
+          ],
+          "written_condition_rows": 32,
+          "log_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_shake_bottle/attempt0/command.log",
+          "log_mtime_utc": "2026-11-05T06:56:34.953049+00:00",
+          "log_tail": " \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold bottle\"}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 2, \"variant\": \"true\", \"caption\": \"shake the bottle with the right arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 2, \"variant\": \"arm0\", \"caption\": \"shake the bottle with the left arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold bottle\"}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 3, \"variant\": \"true\", \"caption\": \"shake the bottle with the right arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 3, \"variant\": \"arm0\", \"caption\": \"shake the bottle with the left arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold bottle\"}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 4, \"variant\": \"true\", \"caption\": \"shake the bottle with the right arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 4, \"variant\": \"arm0\", \"caption\": \"shake the bottle with the left arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold bottle\"}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 5, \"variant\": \"true\", \"caption\": \"shake the bottle with the right arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 5, \"variant\": \"arm0\", \"caption\": \"shake the bottle with the left arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold bottle\"}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 6, \"variant\": \"true\", \"caption\": \"shake the bottle with the right arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"shake_bottle\", \"episode\": 1, \"step\": 6, \"variant\": \"arm0\", \"caption\": \"shake the bottle with the left arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold bottle\"}\n"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "thread": 140452669941312,
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_stack_blocks_three",
+      "rank": 10,
+      "created_ns": 1793856776496715253,
+      "phase": "ALLOCATED",
+      "scene": null,
+      "is_scene": false,
+      "utc": "2026-11-05T06:19:21.850352+00:00",
+      "gpu": 2,
+      "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/gpu_pool_20261104/nodes/h20-4/requests/2171454_140452669941312_1793856776497488941.json",
+      "owner_alive": true,
+      "attempts": [
+        {
+          "start": {
+            "owner": {
+              "pid": 689872,
+              "start_ticks": 854585072
+            },
+            "command": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "stack_blocks_three"
+            ],
+            "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_stack_blocks_three/attempt0/command.log",
+            "gpu": 2,
+            "utc": "2026-11-05T06:19:21.857029+00:00"
+          },
+          "trainer": {
+            "pid": 689873,
+            "argv": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "stack_blocks_three"
+            ],
+            "started_epoch": 1793859561.886139
+          },
+          "proc": {
+            "pid": 689873,
+            "uid": 1016,
+            "user": "yandong.wang",
+            "state": "R",
+            "cpu_ticks": 221229,
+            "start_ticks": 854585074,
+            "argv": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "stack_blocks_three"
+            ],
+            "wchan": "0"
+          },
+          "attempt": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_stack_blocks_three/attempt0",
+          "command": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-u",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+            "--scene-root",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+            "--output",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+            "--task",
+            "stack_blocks_three"
+          ],
+          "worker": {
+            "task": "stack_blocks_three",
+            "episode": 3,
+            "step": 10,
+            "variant": "true",
+            "time": 1793861788.193268
+          },
+          "worker_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_stack_blocks_three.json",
+          "worker_mtime_utc": "2026-11-05T06:56:28.193923+00:00",
+          "completed_episodes": 3,
+          "expected_episodes": 20,
+          "episode_outputs": [
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_blocks_three/episode000/result.json",
+              "episode": 0,
+              "skipped": null,
+              "rows": 41
+            },
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_blocks_three/episode001/result.json",
+              "episode": 1,
+              "skipped": null,
+              "rows": 41
+            },
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_blocks_three/episode002/result.json",
+              "episode": 2,
+              "skipped": null,
+              "rows": 41
+            }
+          ],
+          "written_condition_rows": 158,
+          "log_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_stack_blocks_three/attempt0/command.log",
+          "log_mtime_utc": "2026-11-05T06:56:28.200923+00:00",
+          "log_tail": "he left arm\", \"label\": \"execute\", \"result\": \"followed\", \"reason\": null}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 7, \"variant\": \"true\", \"caption\": \"raise the left arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 7, \"variant\": \"arm0\", \"caption\": \"raise the right arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 8, \"variant\": \"true\", \"caption\": \"grasp the blue block with the left arm\", \"label\": \"execute\", \"result\": \"followed\", \"reason\": null}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 8, \"variant\": \"arm0\", \"caption\": \"grasp the blue block with the right arm\", \"label\": \"execute\", \"result\": \"plan_failed\", \"reason\": null}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 8, \"variant\": \"object0\", \"caption\": \"grasp the red block with the left arm\", \"label\": \"execute\", \"result\": \"followed\", \"reason\": null}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 8, \"variant\": \"object1\", \"caption\": \"grasp the green block with the left arm\", \"label\": \"execute\", \"result\": \"followed\", \"reason\": null}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 9, \"variant\": \"true\", \"caption\": \"lift the blue block with the left arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 9, \"variant\": \"arm0\", \"caption\": \"lift the blue block with the right arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the right arm does not hold block3\"}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 9, \"variant\": \"object0\", \"caption\": \"lift the red block with the left arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold block1\"}\n{\"task\": \"stack_blocks_three\", \"episode\": 3, \"step\": 9, \"variant\": \"object1\", \"caption\": \"lift the green block with the left arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold block2\"}\n"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "thread": 140453030389312,
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_stack_bowls_two",
+      "rank": 10,
+      "created_ns": 1793856776499609955,
+      "phase": "ALLOCATED",
+      "scene": null,
+      "is_scene": false,
+      "utc": "2026-11-05T06:20:04.237519+00:00",
+      "gpu": 5,
+      "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/gpu_pool_20261104/nodes/h20-4/requests/2171454_140453030389312_1793856776500293738.json",
+      "owner_alive": true,
+      "attempts": [
+        {
+          "start": {
+            "owner": {
+              "pid": 893608,
+              "start_ticks": 854589310
+            },
+            "command": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "stack_bowls_two"
+            ],
+            "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_stack_bowls_two/attempt0/command.log",
+            "gpu": 5,
+            "utc": "2026-11-05T06:20:04.245177+00:00"
+          },
+          "trainer": {
+            "pid": 893609,
+            "argv": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "stack_bowls_two"
+            ],
+            "started_epoch": 1793859604.2749994
+          },
+          "proc": {
+            "pid": 893609,
+            "uid": 1016,
+            "user": "yandong.wang",
+            "state": "R",
+            "cpu_ticks": 217379,
+            "start_ticks": 854589313,
+            "argv": [
+              "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+              "-u",
+              "-B",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+              "--scene-root",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+              "--output",
+              "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+              "--task",
+              "stack_bowls_two"
+            ],
+            "wchan": "0"
+          },
+          "attempt": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_stack_bowls_two/attempt0",
+          "command": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-u",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/cf_feasibility_worker.py",
+            "--scene-root",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/fresh_scenes",
+            "--output",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility",
+            "--task",
+            "stack_bowls_two"
+          ],
+          "worker": {
+            "task": "stack_bowls_two",
+            "episode": 7,
+            "step": 0,
+            "variant": "object0",
+            "time": 1793861777.0280006
+          },
+          "worker_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_stack_bowls_two.json",
+          "worker_mtime_utc": "2026-11-05T06:56:17.028715+00:00",
+          "completed_episodes": 7,
+          "expected_episodes": 20,
+          "episode_outputs": [
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_bowls_two/episode000/result.json",
+              "episode": 0,
+              "skipped": null,
+              "rows": 20
+            },
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_bowls_two/episode001/result.json",
+              "episode": 1,
+              "skipped": null,
+              "rows": 21
+            },
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_bowls_two/episode002/result.json",
+              "episode": 2,
+              "skipped": null,
+              "rows": 21
+            },
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_bowls_two/episode003/result.json",
+              "episode": 3,
+              "skipped": null,
+              "rows": 20
+            },
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_bowls_two/episode004/result.json",
+              "episode": 4,
+              "skipped": null,
+              "rows": 20
+            },
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_bowls_two/episode005/result.json",
+              "episode": 5,
+              "skipped": null,
+              "rows": 20
+            },
+            {
+              "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/stack_bowls_two/episode006/result.json",
+              "episode": 6,
+              "skipped": null,
+              "rows": 20
+            }
+          ],
+          "written_condition_rows": 144,
+          "log_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/runtime/jobs/feasible_stack_bowls_two/attempt0/command.log",
+          "log_mtime_utc": "2026-11-05T06:56:17.036715+00:00",
+          "log_tail": "result\": \"followed\", \"reason\": null}\n{\"task\": \"stack_bowls_two\", \"episode\": 6, \"step\": 4, \"variant\": \"object0\", \"caption\": \"grasp the right bowl with the left arm and move the right arm back\", \"label\": \"execute\", \"result\": \"followed\", \"reason\": null}\n{\"task\": \"stack_bowls_two\", \"episode\": 6, \"step\": 5, \"variant\": \"true\", \"caption\": \"lift the left bowl with the left arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"stack_bowls_two\", \"episode\": 6, \"step\": 5, \"variant\": \"arm0\", \"caption\": \"lift the left bowl with the right arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the right arm does not hold bowl2\"}\n{\"task\": \"stack_bowls_two\", \"episode\": 6, \"step\": 5, \"variant\": \"object0\", \"caption\": \"lift the right bowl with the left arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the left arm does not hold bowl1\"}\n{\"task\": \"stack_bowls_two\", \"episode\": 6, \"step\": 6, \"variant\": \"true\", \"caption\": \"place the left bowl on the right bowl with the left arm\", \"label\": \"execute\", \"result\": \"followed\", \"reason\": null}\n{\"task\": \"stack_bowls_two\", \"episode\": 6, \"step\": 6, \"variant\": \"arm0\", \"caption\": \"place the left bowl on the right bowl with the right arm\", \"label\": \"precondition\", \"result\": null, \"reason\": \"the right arm does not hold bowl2\"}\n{\"task\": \"stack_bowls_two\", \"episode\": 6, \"step\": 7, \"variant\": \"true\", \"caption\": \"raise the left arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"stack_bowls_two\", \"episode\": 6, \"step\": 7, \"variant\": \"arm0\", \"caption\": \"raise the right arm\", \"label\": \"execute\", \"result\": \"unchecked\", \"reason\": null}\n{\"task\": \"stack_bowls_two\", \"episode\": 7, \"step\": 0, \"variant\": \"true\", \"caption\": \"grasp the right bowl with the right arm\", \"label\": \"execute\", \"result\": \"followed\", \"reason\": null}\n{\"task\": \"stack_bowls_two\", \"episode\": 7, \"step\": 0, \"variant\": \"arm0\", \"caption\": \"grasp the right bowl with the left arm\", \"label\": \"execute\", \"result\": \"plan_failed\", \"reason\": \"no grasp pose\"}\n"
+        }
+      ]
+    },
+    {
+      "owner": {
+        "pid": 545578,
+        "start_ticks": 854268413
+      },
+      "thread": 140596725470784,
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_place_shoe",
+      "rank": 10,
+      "created_ns": 1793856395481015673,
+      "phase": "ADOPTING",
+      "scene": null,
+      "is_scene": false,
+      "utc": "2026-11-05T05:26:35.481018+00:00",
+      "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/gpu_pool_20261104/nodes/h20-4/requests/545578_140596725470784_1793856395481941552.json",
+      "owner_alive": false,
+      "attempts": []
+    }
+  ],
+  "gpu": "0, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 5615, 100\n1, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 18934, 72\n2, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 5218, 100\n3, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0, 16811, 0\n4, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a, 16847, 100\n5, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 5196, 100\n6, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 16879, 100\n7, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c, 16655, 100\n",
+  "apps": "3984326, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 5527\n2937808, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 8616\n3004266, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 5136\n3004267, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 5136\n789027, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 5196\n364635, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0, 16802\n364636, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a, 16838\n993729, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 5176\n364637, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 16870\n364638, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c, 16646\n",
+  "processes": [
+    {
+      "pid": 3984326,
+      "visible": false
+    },
+    {
+      "pid": 2937808,
+      "visible": false
+    },
+    {
+      "pid": 3004266,
+      "visible": false
+    },
+    {
+      "pid": 3004267,
+      "visible": false
+    },
+    {
+      "pid": 789027,
+      "visible": false
+    },
+    {
+      "pid": 364635,
+      "visible": false
+    },
+    {
+      "pid": 364636,
+      "visible": false
+    },
+    {
+      "pid": 993729,
+      "visible": false
+    },
+    {
+      "pid": 364637,
+      "visible": false
+    },
+    {
+      "pid": 364638,
+      "visible": false
+    }
+  ]
+}

@@ -341,9 +341,27 @@ def render(snapshot, now=None):
             owners = [entry.get('owner', {}) for entry in components.values() if isinstance(entry, dict)]
             fresh = fresh and value.get('owner') in owners
         purpose_text = '生成私有专家评测场景' if value.get('scene') else '检验未见反事实任务泛化/随机化环境表现'
-        row = dict(host=host, gpu=str(value.get('gpu', '?')), name=value.get('name'),
+        name, progress_text = value.get('name'), value.get('phase')
+        if str(name).startswith('feasible_'):
+            p = value.get('progress', {})
+            task = str(name).removeprefix('feasible_')
+            names = {'shake_bottle': '摇瓶子', 'stack_blocks_three': '叠三块积木',
+                     'stack_bowls_two': '叠两只碗'}
+            name = '专家可行性检查 · '+names.get(task, task)
+            purpose_text = '在冻结评测场景执行换手/换物体指令，生成专家可行性标签'
+            if p.get('episodes') is not None:
+                progress_text = f"已完成 {p['episodes']}/{p.get('expected', 20)} 场"
+                if p.get('current_episode') is not None:
+                    progress_text += f"；当前第{p['current_episode']+1}场"
+                    if p.get('step') is not None:
+                        progress_text += f"第{p['step']+1}步"
+                if not p.get('runner_alive'):
+                    fresh = False
+            else:
+                progress_text = '已分配GPU；等待专家进度读取'
+        row = dict(host=host, gpu=str(value.get('gpu', '?')), name=name,
                    workload='data' if value.get('scene') else 'eval',
-                   purpose=purpose_text, progress=value.get('phase'), started=beijing(value.get('utc')),
+                   purpose=purpose_text, progress=progress_text, started=beijing(value.get('utc')),
                    eta='待场景/评测进度', observed=beijing(remote.get('observed_utc')))
         if value.get('scene') and not fresh:
             data_unknown_hosts.add(host)

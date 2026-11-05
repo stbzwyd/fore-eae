@@ -9373,3 +9373,13 @@ P 14:22:29已启动GPU0–3四卡50步冒烟（supervisor66659/controller66661/r
 最新结果：H20完整FM E1 106/160、瓶颈42为99/160；瓶颈43进行中，共同97场FM63/瓶颈42为63/瓶颈43为57。A100旧CFG新完整批101→95/160(−3.75pp)，不能概括每次都下降8–12pp；E4换手86→102/106(+15.09pp)，共同151场整任务105→76；press43按→抬0→8/18同时push79→67/180。全部面板/动词/配对CI见validation/live_status_20261105_0614/RESULTS_A100.md。
 
 扩大采集14:18已351/800候选、0技术error；只是已处理候选，不是最终合格示范数。数据准备与现有数据训练/评测并行，不成为小试验的等待条件。
+
+
+- 2026-11-05T06:39:49.915546+00:00 OLD_LINE_FINISHED_20261105: `ainterp_20261031_e1_i1e4w01_r0`, native=COMPLETE; result retained; no further old-line work.
+
+
+### 2026-11-05 15:00 北京：核实H20-4 ALLOCATED并补实际专家进度
+<!-- gpt-h204-allocated-progress-20261105 -->
+H20-4 GPU0/2/5是CF未见任务的专家可行性检查（shake_bottle、stack_blocks_three、stack_bowls_two），在冻结评测场景上回放原步骤并尝试换手/换物体，标签只用于评测支持，不是新模型行为成绩。14:56三项真实SIM进程state=R，GPU利用率均100%，日志/worker更新；15:00已完成场景3/20、4/20、7/20，当前第4场第1步、第5场第3步、第8场第8步。进度从14:56的1/3/7场前进，未卡住。GPU3为NVML PID364635，16811MiB，不在本项目请求清单且当前容器/proc不可见，用户/任务未确认，未操作。
+
+修复看板只显示ALLOCATED的问题：沿现有单次查询读取真实worker、场景完成数和durable runner；以中文任务名及场景/步骤代替内部枚举。已完成的旧CPU残留请求不再误列待读取，原记录保留。15项CPU检查通过，已手动刷新确认，未更改或重启任何GPU作业。证据validation/h20_allocated_20261105/READ1.json、READ2.json、STATUS.json。

@@ -85,6 +85,35 @@ def shared_blind_prompt(shared, host):
     return result
 
 
+def feasibility_progress(shared, request):
+    """Read the actual expert worker; ALLOCATED alone carries no progress."""
+    name = request.get('name', '')
+    campaign = {'early': 'scaleup_20261104_early_h20', 'hard': 'hard8_20261104_h20'}.get(
+        request.get('component'))
+    if not name.startswith('feasible_') or not campaign:
+        return {}
+    task = name.removeprefix('feasible_')
+    root = Path(shared)/'validation'/campaign
+    job = root/'runtime/jobs'/name
+    active = []
+    starts = sorted(job.glob('attempt*/STARTED.json'))
+    for path in starts:
+        if not (path.parent/'EXIT.json').exists() and alive(read(path).get('owner', {})):
+            active.append(path)
+    out = root/'cf_feasibility'
+    worker = read(out/f'worker_{task}.json')
+    done = sum(read(path).get('complete') is True
+               for path in (out/task).glob('episode*/result.json'))
+    stamp = worker.get('time')
+    return dict(task=task, episodes=done, expected=20,
+                current_episode=worker.get('episode'), step=worker.get('step'),
+                variant=worker.get('variant'), runner_alive=bool(active),
+                complete=worker.get('phase') == 'complete' or done == 20,
+                heartbeat_utc=dt.datetime.fromtimestamp(stamp, dt.timezone.utc).isoformat()
+                if isinstance(stamp, (int, float)) else None,
+                source=str(out/f'worker_{task}.json'))
+
+
 def collect(root, area, host):
     root = Path(root)
     def physical(value):
@@ -130,6 +159,12 @@ def collect(root, area, host):
             row = {key: value.get(key) for key in
                 ('host_key', 'component', 'name', 'phase', 'gpu', 'utc', 'owner', 'scene')}
             row['owner_alive_on_h204'] = alive(value.get('owner', {})) if row['host_key'] == host else None
+            if row['host_key'] == host:
+                row['progress'] = feasibility_progress(SHARED, row)
+                if (row['progress'].get('complete') and
+                        row['owner_alive_on_h204'] is False and
+                        not row['progress'].get('runner_alive')):
+                    continue  # Finished worker, stale CPU request retained on disk.
             result['pool_requests'].append(row)
         result['downloads'] = downloads(CANONICAL)
         result['pilots'] = shared_pilots(SHARED)
