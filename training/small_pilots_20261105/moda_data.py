@@ -71,44 +71,8 @@ def draw_frame(branch, other, rng):
 
 def install():
     from openpi.training import data_loader as dl
-    native = dl.CfDemoDataset
-
-    class ModACfDataset(native):
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            if self._episode_range is not None:
-                raise ValueError('ModA uses the whole unchanged CF pack')
-            self._branch_frames, self._other_frames, self.moda_stats = frame_plan(self._segments, self._state)
-            # Keep native identity map/length. Sampling support is the complete
-            # pack; unlike a truncated finite repetition index no tail is lost.
-            assert np.array_equal(self._frames, np.arange(len(self._state)))
-
-        def __getitem__(self, index):
-            # PyTorch seeds NumPy in each worker from its seed42 generator.
-            # Use that stream, preserving repeatable primary-frame draws.
-            frame = getattr(self, '_reference_frame', None)
-            if frame is None:
-                frame = draw_frame(self._branch_frames, self._other_frames, np.random)
-            return super().__getitem__(frame)
-
+    from moda_spawn_data import ModACfDataset, ModAStepDataset
     dl.CfDemoDataset = ModACfDataset
-    # The frozen CRAFT adapter may fetch an exact CF reference through the
-    # mixture dataset. Keep that random-access contract even though auxiliaries
-    # are off in this pilot; only the primary CF draw is reweighted.
-    prior_step = dl.StepCheckDataset
-
-    class ModAStepDataset(prior_step):
-        def _frame(self, rec, frame):
-            if rec['source'] != 'cf':
-                return super()._frame(rec, frame)
-            extra = self._raw._extra
-            previous = getattr(extra, '_reference_frame', None)
-            extra._reference_frame = int(frame)
-            try:
-                return super()._frame(rec, frame)
-            finally:
-                extra._reference_frame = previous
-
     dl.StepCheckDataset = ModAStepDataset
 
 
