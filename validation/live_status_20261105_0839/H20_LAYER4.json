@@ -1,0 +1,210 @@
+{
+  "utc": "2026-11-05T08:42:21.874158+00:00",
+  "current": {
+    "jobs": {
+      "blind_20261105_ctrl42_original_e1_r0": {
+        "status": "FAILED",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_ctrl42_original_e1_r0/attempt0",
+        "actual_out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_ctrl42_original_e1_r0",
+        "runner": {
+          "pid": 521740,
+          "ticks": 855421061,
+          "uid": 0,
+          "state": "R",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/runner.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_ctrl42_original_e1_r0/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        "gpu": 1,
+        "started_utc": "2026-11-05T08:38:41.754525+00:00",
+        "environment_retries": 0,
+        "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 47, in <module>\n    try: main()\n         ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 43, in main\n    native.main()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/launch_h204_r2.py\", line 113, in main\n    try:return eae_launch.main()\n               ^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py\", line 206, in main\n    raise RuntimeError(f'server GPU{gpu} exited {server.returncode}')\nRuntimeError: server GPU1 exited 1\n",
+        "finished_utc": "2026-11-05T08:39:01.799427+00:00"
+      },
+      "blind_20261105_ctrl42_empty_e1_r0": {
+        "status": "SKIPPED",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:01.802926+00:00"
+      },
+      "blind_20261105_ctrl42_wrong_e1_r0": {
+        "status": "SKIPPED",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:01.802943+00:00"
+      },
+      "blind_20261105_fm42_original_e1_r0": {
+        "status": "FAILED",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_fm42_original_e1_r0/attempt0",
+        "actual_out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_fm42_original_e1_r0",
+        "runner": {
+          "pid": 623640,
+          "ticks": 855423089,
+          "uid": 0,
+          "state": "R",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/runner.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_fm42_original_e1_r0/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        "gpu": 1,
+        "started_utc": "2026-11-05T08:39:02.027307+00:00",
+        "environment_retries": 0,
+        "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 47, in <module>\n    try: main()\n         ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 43, in main\n    native.main()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/launch_h204_r2.py\", line 113, in main\n    try:return eae_launch.main()\n               ^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py\", line 206, in main\n    raise RuntimeError(f'server GPU{gpu} exited {server.returncode}')\nRuntimeError: server GPU1 exited 1\n",
+        "finished_utc": "2026-11-05T08:39:22.070248+00:00"
+      },
+      "blind_20261105_fm42_empty_e1_r0": {
+        "status": "SKIPPED",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:22.073934+00:00"
+      },
+      "blind_20261105_fm42_wrong_e1_r0": {
+        "status": "SKIPPED",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:22.073941+00:00"
+      },
+      "blind_20261105_bottleneck42_original_e1_r0": {
+        "status": "FAILED",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_bottleneck42_original_e1_r0/attempt0",
+        "actual_out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck42_original_e1_r0",
+        "runner": {
+          "pid": 725652,
+          "ticks": 855425120,
+          "uid": 0,
+          "state": "R",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/runner.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_bottleneck42_original_e1_r0/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        "gpu": 1,
+        "started_utc": "2026-11-05T08:39:22.337302+00:00",
+        "environment_retries": 0,
+        "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 47, in <module>\n    try: main()\n         ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 43, in main\n    native.main()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/launch_h204_r2.py\", line 113, in main\n    try:return eae_launch.main()\n               ^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py\", line 206, in main\n    raise RuntimeError(f'server GPU{gpu} exited {server.returncode}')\nRuntimeError: server GPU1 exited 1\n",
+        "finished_utc": "2026-11-05T08:39:42.382433+00:00"
+      },
+      "blind_20261105_bottleneck42_empty_e1_r0": {
+        "status": "SKIPPED",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:42.385688+00:00"
+      },
+      "blind_20261105_bottleneck42_wrong_e1_r0": {
+        "status": "SKIPPED",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:42.385702+00:00"
+      },
+      "blind_20261105_bottleneck43_original_e1_r0": {
+        "status": "FAILED",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_bottleneck43_original_e1_r0/attempt0",
+        "actual_out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck43_original_e1_r0",
+        "runner": {
+          "pid": 809778,
+          "ticks": 855427146,
+          "uid": 0,
+          "state": "R",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/runner.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_bottleneck43_original_e1_r0/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        "gpu": 1,
+        "started_utc": "2026-11-05T08:39:42.604996+00:00",
+        "environment_retries": 0,
+        "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 47, in <module>\n    try: main()\n         ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 43, in main\n    native.main()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/launch_h204_r2.py\", line 113, in main\n    try:return eae_launch.main()\n               ^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py\", line 206, in main\n    raise RuntimeError(f'server GPU{gpu} exited {server.returncode}')\nRuntimeError: server GPU1 exited 1\n",
+        "finished_utc": "2026-11-05T08:40:02.649003+00:00"
+      },
+      "blind_20261105_bottleneck43_empty_e1_r0": {
+        "status": "SKIPPED",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:40:02.652664+00:00"
+      },
+      "blind_20261105_bottleneck43_wrong_e1_r0": {
+        "status": "SKIPPED",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:40:02.652675+00:00"
+      }
+    },
+    "pid": 2171428,
+    "utc": "2026-11-05T08:40:02.635789+00:00",
+    "machine": "h20-4",
+    "phase": "COMPLETE_WITH_FAILURES"
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "utc": "2026-11-05T08:39:53.381461+00:00",
+    "pid": 2171417,
+    "controller": {
+      "pid": 2171428,
+      "ticks": 854306364,
+      "uid": 0,
+      "state": "R",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/queue.py",
+        "--run"
+      ]
+    },
+    "restarts": 0
+  },
+  "ready": {},
+  "gates": {},
+  "h20_training": {
+    "phase": "WAIT_EXTERNAL_TRAINING",
+    "utc": "2026-11-05T08:42:20.501625+00:00",
+    "host": "h20-4",
+    "owner": {
+      "pid": 631135,
+      "start_ticks": 854583702
+    },
+    "lastheartbeat": "2026-11-05T08:42:20.501674+00:00",
+    "external_assignments": {
+      "p": {
+        "status": "ASSIGNED_EXTERNAL",
+        "arm": "p",
+        "assigned_host": "a100-3",
+        "utc": "2026-11-05T06:19:08.102022+00:00",
+        "reason": "User authorizes A100 training; existing A100 data and idle GPUs are available",
+        "source_training_name": "sep2x2_20261105_plain_s42",
+        "external_result_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/external_results/p.json",
+        "not_a_training_result": true
+      }
+    },
+    "arms": {
+      "p": {},
+      "c": {},
+      "moda": {},
+      "s": {}
+    },
+    "step": 0,
+    "child_alive": false
+  }
+}

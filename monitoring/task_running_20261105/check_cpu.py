@@ -65,6 +65,8 @@ remote['pilots'][0].update(phase='WAIT_NIGHT_WINDOW')
 assert '22:00–08:00' in str(d.shared_queue_rows(remote, now)[2])
 remote['pilots'][0].update(host='h20-4', phase='WAIT_FOUR_FREE_OR_OTHER_HOST')
 assert '全天派工' in str(d.shared_queue_rows(remote, now)[2])
+remote['pilots'][0].update(phase='WAIT_EXTERNAL_TRAINING')
+assert 'P正在A100-3训练' in str(d.shared_queue_rows(remote, now)[2])
 local = dict(observed_utc=fresh_utc, a100_pilots=[dict(host='a100-3', utc=fresh_utc,
     phase='RUNNING_smoke50', arm='p', stage='smoke50', gpus=[0,1,2,3], child_alive=True,
     step=3, total=50, started_utc='2026-11-05T02:59:00+00:00')])
@@ -153,6 +155,7 @@ receipt=dict(status='PASS',checks=['Completed jobs excluded; non-live process no
  'Layer4 resumed by latest user decision; historical pause guard exits without GPU or shared writes',
  'A100 assigned pilot is shown independently of the retired queue; four-card smoke/eight-card formal wait distinguished',
  'Expert feasibility requests show real completed scenes/current step instead of ALLOCATED',
- 'Finished feasibility workers with dead CPU request owners disappear from the current board; raw requests retained'],gpu_started=False,network_calls=0)
+ 'Finished feasibility workers with dead CPU request owners disappear from the current board; raw requests retained',
+ 'H20 external-training waits explicitly point to the live A100 P arm and the remaining C/ModA/S queue'],gpu_started=False,network_calls=0)
 (Path(__file__).resolve().parent/'CPU_CHECK.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print(json.dumps(receipt))

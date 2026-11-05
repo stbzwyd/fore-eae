@@ -9,6 +9,9 @@ import logging
 from pathlib import Path
 import sys
 
+from _runtime_imports import prepare
+prepare()
+
 import numpy as np
 from protocol import bind_scene, intervene, load_manifest
 
@@ -16,7 +19,12 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 
 
 def main():
-    checks=[];m=load_manifest(HERE/'MANIFEST.json');reg=json.loads((HERE/'REGISTRY.json').read_text())
+    checks=[]
+    import queue
+    assert hasattr(queue, 'Queue') and hasattr(queue, 'LifoQueue')
+    assert Path(queue.__file__).resolve() != (HERE/'queue.py').resolve()
+    checks.append('Scheduler queue.py cannot shadow stdlib Queue/LifoQueue in server, worker or launcher')
+    m=load_manifest(HERE/'MANIFEST.json');reg=json.loads((HERE/'REGISTRY.json').read_text())
     assert len(m['scenes'])==80 and len({(s['task'],s['episode']) for s in m['scenes']})==80
     assert len(reg['jobs'])==12 and all(len(j['tasks'])*len(j['episodes'])==80 for j in reg['jobs'])
     assert all(v['target_task']!=task and v['language'] for task,v in m['wrong_map'].items())

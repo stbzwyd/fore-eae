@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 import sys
 
+from _runtime_imports import prepare
+prepare()
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from protocol import bind_scene, intervene, load_manifest, scene_key, sha

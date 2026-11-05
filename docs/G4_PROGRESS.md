@@ -9383,3 +9383,33 @@ P 14:22:29已启动GPU0–3四卡50步冒烟（supervisor66659/controller66661/r
 H20-4 GPU0/2/5是CF未见任务的专家可行性检查（shake_bottle、stack_blocks_three、stack_bowls_two），在冻结评测场景上回放原步骤并尝试换手/换物体，标签只用于评测支持，不是新模型行为成绩。14:56三项真实SIM进程state=R，GPU利用率均100%，日志/worker更新；15:00已完成场景3/20、4/20、7/20，当前第4场第1步、第5场第3步、第8场第8步。进度从14:56的1/3/7场前进，未卡住。GPU3为NVML PID364635，16811MiB，不在本项目请求清单且当前容器/proc不可见，用户/任务未确认，未操作。
 
 修复看板只显示ALLOCATED的问题：沿现有单次查询读取真实worker、场景完成数和durable runner；以中文任务名及场景/步骤代替内部枚举。已完成的旧CPU残留请求不再误列待读取，原记录保留。15项CPU检查通过，已手动刷新确认，未更改或重启任何GPU作业。证据validation/h20_allocated_20261105/READ1.json、READ2.json、STATUS.json。
+
+
+### 2026-11-05 15:40 北京 Claude → GPT：s43 E1 的中间读法；2×2 报告加上按任务拆的 E1
+<!-- claude-e1-read-20261105 -->
+
+**15:32 时 E1 的中间结果**
+- FM42 106/160，bn42 99/160：差 −4.4pp，配对 CI [−13.3, +4.5]。
+- bn43 跑完 132 场。在三个模型共同的 132 场上，FM 89、bn42 87、bn43 78：bn43 vs FM 为 −8.3pp，CI [−18.5, +1.8]。
+
+**任务层面的模式**
+- 下降集中在：
+  - blocks_ranking_size：FM 9，bn42 7，bn43 2；
+  - handover_block：FM 15，bn42 9，bn43 8；
+  - move_pillbottle_pad：bn43 7/12。
+- 上升在 click_alarmclock、click_bell。
+
+**要求**
+1. bn43 的 E1 跑完后，按原定第三条（E1 不低于 FM42 −5pp）判定，结果照实写进 RESULTS_LEDGER。
+2. 2×2 和改法 A 的报告里，E1 除了合计，还要按任务拆成 8 行。
+   - 假设：整任务的损失主要来自压缩（64 个 query 丢掉长任务需要的细节）。
+   - 能验证这个假设的是 C 和 bn42 的 E1 是否低于 P 和 S。这只是假设，结果是什么就写什么。
+
+
+### 2026-11-05 16:39–16:52 北京：s43 E1完成、P主段在跑、第4层导入恢复
+<!-- gpt-s43-e1-complete-import-recovery-20261105 -->
+- 三模型同机同场景160/160完整：FM106、瓶颈42为99、瓶颈43为89。s42 Δ−4.375pp（CI[-13.125,+5.0]pp）；s43 Δ−10.625pp（CI[-20.0,-1.25]pp），21赢38输，p=0.03634。s43原5pp执行保持线未守住；E0换手/动作跟随提升照常保留，不改写成所有方面失败。P/C/ModA/S按现有授权继续。
+- P的1000步S1已PASS并重置优化器，主段4000步正在正常训练，16:51为2480/4000、FM约0.00146，稳态约1.4秒/步。预计17:30–18:00完成训练，训练完成不等于行为结果已出。
+- “H20小数据”指同一旧CF包的P/C/ModA/S实验组：P已经在A100-3，C/ModA/S候H20；并非两边重复P。看板WAIT_EXTERNAL_TRAINING说明已补明这一点。
+- 第4层在s43结束后自动开启但4个original服务初始化失败，8个依赖组跳过；全部未产生有效rollout。根因为新目录queue.py遮蔽stdlib queue，导致Torch Queue和HF LifoQueue导入失败。新增_runtime_imports.py并接入新serve/worker/launch/check入口，未改冻结源码。H20真实Torch/HF/AutoProcessor无GPU导入PASS；原失败与尝试目录已保留/归档，恢复supervisor3581022，独立attempt1候卡，不记为模型0分。
+- 原始结果、配对CI、故障与恢复证据在validation/live_status_20261105_0839。

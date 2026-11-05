@@ -210,7 +210,10 @@ def shared_queue_rows(remote, now, paused_queues=()):
         else:
             window = '全天派工' if host in ('h20-4', 'a100-2', 'a100-3') else '22:00–08:00（北京）派工'
             cards_needed = len(value.get('gpus') or []) or 4
-            waits.append([host+' '+name, phase, (stage+'；' if stage else '')+f'需同机{cards_needed}张空卡；'+window,
+            detail = (stage+'；' if stage else '')+f'需同机{cards_needed}张空卡；'+window
+            if phase == 'WAIT_EXTERNAL_TRAINING':
+                detail = 'P正在A100-3训练；此队列等P完成后接C→分岔帧加权→S；'+window
+            waits.append([host+' '+name, phase, detail,
                           beijing(value.get('utc'))])
     value = {} if 'blind_prompt' in paused_queues else remote.get('blind_prompt', {})
     phase = value.get('phase') or ''

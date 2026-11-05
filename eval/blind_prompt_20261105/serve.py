@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 import sys
 
+from _runtime_imports import prepare
+prepare()
+
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT/'eval'))
