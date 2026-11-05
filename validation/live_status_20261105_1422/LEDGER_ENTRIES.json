@@ -1,0 +1,35 @@
+[
+  {
+    "evaluation_id": "a100pilot_20261105_p_e1_r0",
+    "name": "P普通结构+瓶颈训练配方，整任务完成",
+    "status": "COMPLETE",
+    "seed": 42,
+    "eval_machine": "a100-3",
+    "eval_batch": "a100_pilots_20261105",
+    "train_machine_batch": "A100-3 / sep2x2_20261105_plain_s42",
+    "data_change": "旧CF25%，plain结构，fm_only；S1 1000+main4000，低LR与重置优化器配方",
+    "eval_set_n": "dev8 ×20=160场",
+    "whole": "98/160=61.25%",
+    "verdict": "E1完整；E0两轮仍部分，不据此下结构因果结论；先按用户授权复用H20参照看趋势",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_1422/P_E1_COMPLETE.json"
+    ],
+    "observed_utc": "2026-11-05T14:22:00+00:00"
+  },
+  {
+    "evaluation_id": "hard8_elastic_20261105_generation0",
+    "name": "hard72项部署依赖缺失，技术失败并已重排",
+    "status": "TECHNICAL_FAILED",
+    "seed": "FM42/bn42/bn43",
+    "eval_machine": "h20-4",
+    "eval_batch": "hard8_elastic_20261105",
+    "data_change": "冻结hard8场景不变；固定E0 contract和冻结OpenPI snapshot部署缺失",
+    "eval_set_n": "72作业，0有效完整rollout",
+    "whole": "不可作为模型成功率；全部FAILED为技术启动失败",
+    "verdict": "58缺失文件已补，54冻结源码SHA核对；旧失败保留，repair1新名新目录派工；尚未产生hard行为结论",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_1422/HARD_DEPENDENCY_REPAIR.json"
+    ],
+    "observed_utc": "2026-11-05T14:27:00+00:00"
+  }
+]
