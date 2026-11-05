@@ -31,6 +31,8 @@ original_check = qd.check_stage
 
 
 def check_stage(label):
+    if label == 'push_validate_numpy':
+        label = 'push_validate'
     if label == 'push_collect':
         result = qd.read(HOME/'push_data/COLLECTION_STATUS.json')
         return result.get('complete') is True, 'infrastructure_error: push collection incomplete'
@@ -102,7 +104,7 @@ def run():
                          '--gpus', ','.join(map(str, cards)), '--execute', *common], handles)
         finally:
             for h in handles: h.close()
-        qd.run_stage('push_validate', [qd.PY, '-u', '-B', str(HERE/'push_pairs.py'), 'validate', *common], [])
+        qd.run_stage('push_validate_numpy', [str(qd.SIM), '-u', '-B', str(HERE/'push_pairs.py'), 'validate', *common], [])
         qd.run_stage('pack', [str(qd.SIM), '-u', '-B', str(HERE/'pack_cf.py'), '--execute', *common], [])
         ready = Path(qd.read(MANIFEST)['combined_cf_path'])/'DATA_READY.json'
         qd.q.state('DATA_READY', ready_receipt=str(ready), original_attempts_preserved=True)
