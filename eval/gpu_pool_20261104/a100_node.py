@@ -7,6 +7,7 @@ its existing eight-card training/data scheduler.
 import argparse
 import datetime
 import fcntl
+import hashlib
 import os
 from pathlib import Path
 import signal
@@ -20,6 +21,13 @@ COLLECTOR = c.E/'training/scaleup_20261104/collect_cf_multihost.py'
 RUNNER = c.E/'training/scaleup_20261104/train_runner.py'
 MANIFEST = c.E/'training/scaleup_20261104/DATA_MANIFEST.json'
 POLL = 15
+RECOVERY = c.E/'training/scaleup_20261104/CF_RECOVERY_ACTIVE.json'
+
+
+def collection_manifest():
+    active = c.read(RECOVERY)
+    path = Path(active.get('manifest', c.E/'validation/scaleup_20261104/TRAIN_DATA_MANIFEST.json'))
+    return path, hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def state(phase, **kwargs):
@@ -41,11 +49,12 @@ def active_jobs():
     return active
 
 
-def launch(gpu):
+def launch(gpu, manifest_path):
     directory = c.runtime()/'jobs'/f'cf_gpu{gpu}_{time.time_ns()}'
     directory.mkdir(parents=True)
     command = ['/usr/bin/python3', '-u', '-B', str(COLLECTOR), '--gpus', str(gpu),
-               '--one-chunk', '--execute', '--receipt', str(directory/'COLLECTOR.json')]
+               '--one-chunk', '--execute', '--manifest', str(manifest_path),
+               '--receipt', str(directory/'COLLECTOR.json')]
     runner = ['/usr/bin/python3', '-u', '-B', str(RUNNER), '--directory', str(directory), '--', *command]
     env = dict(os.environ, OMP_NUM_THREADS='8', OPENBLAS_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
     env.pop('CUDA_VISIBLE_DEVICES', None)
@@ -66,6 +75,7 @@ def run():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         idle_since = {}; cooldown = {}; processes = {}; closed = set()
         while True:
+            collection_path, collection_sha = collection_manifest()
             for gpu, process in list(processes.items()):
                 if process.poll() is not None:
                     processes.pop(gpu); cooldown[gpu] = time.monotonic()+60
@@ -77,18 +87,23 @@ def run():
                     closed.add(str(path))
                     start = c.read(path.parent/'STARTED.json')
                     receipt = c.read(path.parent/'COLLECTOR.json')
-                    if receipt.get('global_complete'):
-                        c.atomic(runtime/'CF_COMPLETE.json', dict(utc=c.utc(), source=str(path.parent/'COLLECTOR.json')))
+                    if receipt.get('global_complete') and receipt.get('manifest_sha256') == collection_sha:
+                        c.atomic(runtime/'CF_COMPLETE.json', dict(utc=c.utc(), source=str(path.parent/'COLLECTOR.json'),
+                                  manifest_sha256=collection_sha))
                     if start.get('gpu') is not None:
                         cooldown[start['gpu']] = max(cooldown.get(start['gpu'], 0), time.monotonic()+60)
             snapshot = c.gpu_snapshot(); c.atomic(runtime/'GPU.json', snapshot)
             manifest = c.read(MANIFEST)
             ready = c.read(Path(manifest['cf_demos'])/'DATA_READY.json')
-            complete = ready.get('status') == 'READY' or (runtime/'CF_COMPLETE.json').exists()
+            collection = c.read(Path(c.read(collection_path)['results_path'])/'COLLECTION_STATUS.json')
+            complete = ready.get('status') == 'READY' or (
+                c.read(runtime/'CF_COMPLETE.json').get('manifest_sha256') == collection_sha)
             if (runtime/'PAUSE.json').exists():
                 phase = 'PAUSED_NEW_ALLOCATIONS'
             elif complete:
                 phase = 'IDLE_APPROVED_CF_COMPLETE'
+            elif collection.get('status') == 'TECHNICAL_FAILURES':
+                phase = 'NEEDS_CF_ENVIRONMENT_REPAIR'
             elif not COLLECTOR.exists():
                 phase = 'WAIT_ADAPTER_DEPLOYMENT'
             else:
@@ -102,10 +117,11 @@ def run():
                         continue
                     # Collector obtains its lock and checks NVML again. This
                     # preliminary observation never grants permission to share.
-                    processes[gpu] = launch(gpu)
+                    processes[gpu] = launch(gpu, collection_path)
                     cooldown[gpu] = time.monotonic()+60
                     idle_since.pop(gpu, None)
             state(phase, gpu=snapshot, active_jobs=jobs,
+                  collection_manifest=str(collection_path), collection_manifest_sha256=collection_sha,
                   next_poll_seconds=POLL, pending_task='authorized scaleup fixed CF chunks',
                   no_dummy_gpu_reservations=True)
             time.sleep(POLL)

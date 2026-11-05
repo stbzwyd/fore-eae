@@ -116,7 +116,9 @@ def check_stage(label):
     manifest = read(MANIFEST)
     if label == "cf":
         result = read(Path(manifest["results_path"])/"COLLECTION_STATUS.json")
-        return result.get("complete") is True, "infrastructure_error: CF collection incomplete"
+        valid = result.get("complete") is True and not result.get("technical_errors", 0)
+        valid = valid and not any(row.get("scene_errors", 0) for row in result.get("tasks", []))
+        return valid, "infrastructure_error: CF incomplete or technical scene failures"
     if label == "push_collect":
         result = read(HERE/"push_data/COLLECTION_STATUS.json")
         return result.get("complete") is True, "infrastructure_error: push collection incomplete"

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import os
 import queue
@@ -18,6 +19,13 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = ROOT / "validation/scaleup_20261104/TRAIN_DATA_MANIFEST.json"
+
+
+def short_scratch(identity):
+    """NVRTC rejects long TMPDIR names; keep real project storage and isolation."""
+    path = ROOT / "tmp/sim" / hashlib.sha256(str(identity).encode()).hexdigest()[:12]
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def read(path):
@@ -91,8 +99,9 @@ def task_run(task, gpu, manifest, manifest_path, episodes=None, lane=0):
     # caches. Reuse a cache only within a serial lane across its fixed chunks.
     for name in ("numba", "matplotlib", "cuda", "xdg", "torch"):
         (shared_cache / name).mkdir(parents=True, exist_ok=True)
-    env.update(TMPDIR=str(cache), NUMBA_CACHE_DIR=str(shared_cache / "numba"),
-               TMP=str(cache), TEMP=str(cache),
+    scratch = short_scratch(cache)
+    env.update(TMPDIR=str(scratch), NUMBA_CACHE_DIR=str(shared_cache / "numba"),
+               TMP=str(scratch), TEMP=str(scratch),
                MPLCONFIGDIR=str(shared_cache / "matplotlib"),
                CUDA_CACHE_PATH=str(shared_cache / "cuda"),
                XDG_CACHE_HOME=str(shared_cache / "xdg"),
@@ -124,8 +133,10 @@ def task_run(task, gpu, manifest, manifest_path, episodes=None, lane=0):
                         status="infrastructure_error", remaining=len(remaining), log=str(log_path))
         # cf_expert exits on an unexpected per-scene exception. Its preserved
         # execution_error.json makes that scene terminal; resume the others.
-    return dict(task=task, gpu=gpu, lane=lane, episodes=episodes, status="complete", expected=len(scenes),
-                scene_errors=sum((output/s["task"]/f"episode{s['episode']:03d}"/"execution_error.json").exists() for s in scenes))
+    scene_errors = sum((output/s["task"]/f"episode{s['episode']:03d}"/"execution_error.json").exists() for s in scenes)
+    return dict(task=task, gpu=gpu, lane=lane, episodes=episodes,
+                status="infrastructure_error" if scene_errors else "complete", expected=len(scenes),
+                scene_errors=scene_errors, log=str(log_path))
 
 
 def fixed_batches(manifest, tasks, chunk_scenes):

@@ -197,7 +197,12 @@ class Campaign:
     def counts(self):
         scenes = self.manifest['scene_attempts']
         done = sum(cf.terminal(self.output, s) for s in scenes)
-        return dict(expected=len(scenes), terminal=done, remaining=len(scenes)-done)
+        errors = sum((self.output/s['task']/f"episode{s['episode']:03d}"/'execution_error.json').exists()
+                     for s in scenes)
+        valid = sum((self.output/s['task']/f"episode{s['episode']:03d}"/'result.json').exists()
+                    for s in scenes)
+        return dict(expected=len(scenes), terminal=done, remaining=len(scenes)-done,
+                    valid_scene_results=valid, technical_errors=errors)
 
     def publish_complete(self):
         """A partial host must never replace the global receipt with success."""
@@ -207,7 +212,7 @@ class Campaign:
         with (self.pool/'SUMMARY.lock').open('a') as handle:
             fcntl.flock(handle, fcntl.LOCK_EX)
             prior = self.output/'COLLECTION_STATUS.json'
-            if prior.exists() and read(prior).get('complete') is True:
+            if prior.exists() and read(prior).get('complete') is True and not counts['technical_errors']:
                 return True
             if prior.exists():
                 archive = self.pool/f'previous_collection_status_{time.time_ns()}.json'
@@ -218,10 +223,12 @@ class Campaign:
                 errors = sum((self.output/task/f"episode{s['episode']:03d}"/'execution_error.json').exists()
                              for s in selected)
                 rows.append(dict(task=task, status='complete', expected=len(selected), scene_errors=errors))
-            atomic(prior, dict(campaign=self.manifest['campaign'], complete=True,
+            complete = not counts['technical_errors']
+            atomic(prior, dict(campaign=self.manifest['campaign'], complete=complete,
+                               status='COMPLETE' if complete else 'TECHNICAL_FAILURES',
                                tasks=rows, **counts, multihost=True, manifest_sha256=self.digest,
                                worker_records=str(self.pool/'runs'), completed_utc=utc()))
-        return True
+        return complete
 
 
 class Limit:
@@ -300,7 +307,7 @@ def run_claim(campaign, task, episodes, gpu, lane, host, claim, gpu_handle, lane
         if row.get('status') == 'complete' or not row['environment_failure']:
             break
     return dict(task=task, episodes=episodes, hostname=host, gpu=gpu, lane=lane,
-                status='complete' if campaign.finished(task, episodes) else 'failed', attempts=rows)
+                status='complete' if campaign.finished(task, episodes) and rows[-1]['status'] == 'complete' else 'failed', attempts=rows)
 
 
 def collect(campaign, tasks, gpu_handles, sims_per_gpu, max_chunks, wait_for_peers, runner,
@@ -404,7 +411,8 @@ def main():
     if args.receipt is not None and args.receipt.exists():
         raise FileExistsError('Keep the previous invocation receipt: '+str(args.receipt))
     def emit(status, **values):
-        receipt = dict(status=status, hostname=host, utc=utc(), **values)
+        receipt = dict(status=status, hostname=host, utc=utc(), manifest_sha256=campaign.digest,
+                       manifest=str(campaign.manifest_path), **values)
         if args.receipt is not None:
             atomic(args.receipt, receipt)
         print(json.dumps(receipt), flush=True)

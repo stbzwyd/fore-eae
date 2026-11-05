@@ -1,0 +1,145 @@
+[
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_fm42_e0_r0+r1",
+    "name": "FM s42（同批重评）",
+    "status": "COMPLETE",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "seed": 42,
+    "data_change": "既有FM42与32+32 query纯FM瓶颈；不改变E0判据",
+    "train_machine_batch": "A100-3；既有FM42/CRAFT纯FM对照",
+    "eval_set_n": "80独立dev场景×2推理噪声；专家可行arm/object；剔除trivial",
+    "panels": {
+      "arm": "78/98",
+      "object": "98/102",
+      "push": "63/180",
+      "remaining": "26/118",
+      "step": "640/658"
+    },
+    "whole": "新批E1未完成，另行登记部分配对统计",
+    "verdict": "s43跟随正信号复现；换物体与原步骤代价保留；整任务未定；扩大matched配方尚未训练",
+    "observed_utc": "2026-11-05T01:50:20.600511+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/S43_E0_NOW.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/read_s43_e0.py"
+    ]
+  },
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_fm42_e1_r0_partial_common25_20261105T0150",
+    "name": "FM s42（同批重评） E1部分配对",
+    "status": "PARTIAL",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "seed": 42,
+    "data_change": "同批screen2标准整任务",
+    "train_machine_batch": "A100-3；既有FM42/CRAFT纯FM对照",
+    "eval_set_n": "共同完成25场/预定160场，仅覆盖2任务",
+    "whole": "当前三模型共同25场 21/25；E1整体PARTIAL，不能当160场最终结果",
+    "verdict": "只记录部分结果；不做通过/失败或非劣判定",
+    "observed_utc": "2026-11-05T01:50:20.600511+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/S43_E0_NOW.json"
+    ]
+  },
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_control42_e0_r0+r1",
+    "name": "瓶颈纯 FM s42 /4000",
+    "status": "COMPLETE",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "seed": 42,
+    "data_change": "既有FM42与32+32 query纯FM瓶颈；不改变E0判据",
+    "train_machine_batch": "A100-3；既有FM42/CRAFT纯FM对照",
+    "eval_set_n": "80独立dev场景×2推理噪声；专家可行arm/object；剔除trivial",
+    "panels": {
+      "arm": "97/98",
+      "object": "95/102",
+      "push": "96/180",
+      "remaining": "49/118",
+      "step": "632/658"
+    },
+    "whole": "新批E1未完成，另行登记部分配对统计",
+    "verdict": "s43跟随正信号复现；换物体与原步骤代价保留；整任务未定；扩大matched配方尚未训练",
+    "observed_utc": "2026-11-05T01:50:20.600511+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/S43_E0_NOW.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/read_s43_e0.py"
+    ]
+  },
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_control42_e1_r0_partial_common25_20261105T0150",
+    "name": "瓶颈纯 FM s42 /4000 E1部分配对",
+    "status": "PARTIAL",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "seed": 42,
+    "data_change": "同批screen2标准整任务",
+    "train_machine_batch": "A100-3；既有FM42/CRAFT纯FM对照",
+    "eval_set_n": "共同完成25场/预定160场，仅覆盖2任务",
+    "whole": "当前三模型共同25场 18/25；E1整体PARTIAL，不能当160场最终结果",
+    "verdict": "只记录部分结果；不做通过/失败或非劣判定",
+    "observed_utc": "2026-11-05T01:50:20.600511+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/S43_E0_NOW.json"
+    ]
+  },
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_control43_e0_r0+r1",
+    "name": "瓶颈纯 FM s43 /4000",
+    "status": "COMPLETE",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "seed": 43,
+    "data_change": "既有FM42与32+32 query纯FM瓶颈；不改变E0判据",
+    "train_machine_batch": "H20-4；bottleneck_s43_20261104",
+    "eval_set_n": "80独立dev场景×2推理噪声；专家可行arm/object；剔除trivial",
+    "panels": {
+      "arm": "98/98",
+      "object": "93/102",
+      "push": "95/180",
+      "remaining": "44/118",
+      "step": "624/658"
+    },
+    "whole": "新批E1未完成，另行登记部分配对统计",
+    "verdict": "s43跟随正信号复现；换物体与原步骤代价保留；整任务未定；扩大matched配方尚未训练",
+    "observed_utc": "2026-11-05T01:50:20.600511+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/S43_E0_NOW.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/read_s43_e0.py"
+    ]
+  },
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_control43_e1_r0_partial_common25_20261105T0150",
+    "name": "瓶颈纯 FM s43 /4000 E1部分配对",
+    "status": "PARTIAL",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "seed": 43,
+    "data_change": "同批screen2标准整任务",
+    "train_machine_batch": "H20-4；bottleneck_s43_20261104",
+    "eval_set_n": "共同完成25场/预定160场，仅覆盖2任务",
+    "whole": "当前三模型共同25场 17/25；E1整体PARTIAL，不能当160场最终结果",
+    "verdict": "只记录部分结果；不做通过/失败或非劣判定",
+    "observed_utc": "2026-11-05T01:50:20.600511+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/S43_E0_NOW.json"
+    ]
+  },
+  {
+    "evaluation_id": "craftdev_20261101_obj14_aux03_4000_e1_r0",
+    "name": "CRAFT obj14 AUX03 /4000 标准整任务",
+    "status": "COMPLETE",
+    "eval_machine": "H20-4",
+    "eval_batch": "craftdev_20261101",
+    "seed": 42,
+    "data_change": "完整目标辅助权重0.3；4000步checkpoint",
+    "train_machine_batch": "A100-3；craft_20261102_obj14_aux03_s42",
+    "eval_set_n": "screen2 160场",
+    "whole": "89/160；同旧批FM98/160，纯FM瓶颈98/160；相对FM−5.625pp",
+    "verdict": "执行保持劣于纯FM瓶颈；旧批独立报告，不混入bnsdev新批",
+    "observed_utc": "2026-11-05T00:22:25.899445+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0148/h20_4_live.txt"
+    ]
+  }
+]
