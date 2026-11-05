@@ -1,0 +1,92 @@
+{
+  "utc": "2026-11-05T07:00:26.055722+00:00",
+  "jobs": [
+    {
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_shake_bottle",
+      "phase": "ALLOCATED",
+      "gpu": 0,
+      "utc": "2026-11-05T06:50:09.047808+00:00",
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "scene": null,
+      "owner_alive_on_h204": true,
+      "progress": {
+        "task": "shake_bottle",
+        "episodes": 3,
+        "expected": 20,
+        "current_episode": 3,
+        "step": 0,
+        "variant": "true",
+        "runner_alive": true,
+        "complete": false,
+        "heartbeat_utc": "2026-11-05T07:00:18.768534+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_shake_bottle.json"
+      }
+    },
+    {
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_stack_bowls_two",
+      "phase": "ALLOCATED",
+      "gpu": 5,
+      "utc": "2026-11-05T06:20:04.237519+00:00",
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "scene": null,
+      "owner_alive_on_h204": true,
+      "progress": {
+        "task": "stack_bowls_two",
+        "episodes": 7,
+        "expected": 20,
+        "current_episode": 7,
+        "step": 7,
+        "variant": "true",
+        "runner_alive": true,
+        "complete": false,
+        "heartbeat_utc": "2026-11-05T07:00:19.753925+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_stack_bowls_two.json"
+      }
+    },
+    {
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_stack_blocks_three",
+      "phase": "ALLOCATED",
+      "gpu": 2,
+      "utc": "2026-11-05T06:19:21.850352+00:00",
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "scene": null,
+      "owner_alive_on_h204": true,
+      "progress": {
+        "task": "stack_blocks_three",
+        "episodes": 4,
+        "expected": 20,
+        "current_episode": 4,
+        "step": 2,
+        "variant": "true",
+        "runner_alive": true,
+        "complete": false,
+        "heartbeat_utc": "2026-11-05T07:00:01.542871+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_stack_blocks_three.json"
+      }
+    }
+  ],
+  "gpu3": {
+    "observed_utc": "2026-11-05T06:56:45.812889+00:00",
+    "pid": 364635,
+    "memory_mib": 16811,
+    "visible_in_current_container": false,
+    "registered_in_project_pool": false,
+    "owner_and_workload": "UNCONFIRMED"
+  },
+  "mutations": "Only dashboard/probe text and progress reads changed; no GPU job signalled or restarted."
+}

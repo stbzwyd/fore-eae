@@ -1,0 +1,322 @@
+{
+  "host": "h20-4",
+  "observed_utc": "2026-11-05T07:00:26.055722+00:00",
+  "source": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101",
+  "heartbeat_utc": "2026-11-05T07:00:10.841894+00:00",
+  "jobs": [
+    {
+      "name": "bnsdev_20261104_bns43_control43_e1_r0",
+      "status": "RUNNING",
+      "gpu": 1,
+      "started_utc": "2026-11-05T00:22:26.102792+00:00",
+      "runner_alive": true,
+      "runner_pid": 3386347,
+      "out": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/bnsdev_20261104_bns43_control43_e1_r0",
+      "kind": "e1",
+      "model_group": "bns43_control43",
+      "batch_id": "h20_bottleneck_s43_confirmation_20261104",
+      "progress": {
+        "complete": false,
+        "episodes": 117,
+        "expected": 160,
+        "time": 1793862019.5546174
+      },
+      "summary_mtime_utc": "2026-11-05T07:00:19.555236+00:00"
+    }
+  ],
+  "campaigns": {
+    "early": {
+      "phase": "RUNNING",
+      "utc": "2026-11-05T07:00:18.806729+00:00",
+      "stage": "calibration_feasibility",
+      "queued": 5,
+      "lanes": 8
+    },
+    "hard": {
+      "phase": "RUNNING",
+      "utc": "2026-11-05T07:00:18.807521+00:00",
+      "stage": "calibration_feasibility",
+      "queued": 8,
+      "lanes": 8
+    }
+  },
+  "pool_requests": [
+    {
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_shake_bottle",
+      "phase": "ALLOCATED",
+      "gpu": 0,
+      "utc": "2026-11-05T06:50:09.047808+00:00",
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "scene": null,
+      "owner_alive_on_h204": true,
+      "progress": {
+        "task": "shake_bottle",
+        "episodes": 3,
+        "expected": 20,
+        "current_episode": 3,
+        "step": 0,
+        "variant": "true",
+        "runner_alive": true,
+        "complete": false,
+        "heartbeat_utc": "2026-11-05T07:00:18.768534+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_shake_bottle.json"
+      }
+    },
+    {
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_stack_bowls_two",
+      "phase": "ALLOCATED",
+      "gpu": 5,
+      "utc": "2026-11-05T06:20:04.237519+00:00",
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "scene": null,
+      "owner_alive_on_h204": true,
+      "progress": {
+        "task": "stack_bowls_two",
+        "episodes": 7,
+        "expected": 20,
+        "current_episode": 7,
+        "step": 7,
+        "variant": "true",
+        "runner_alive": true,
+        "complete": false,
+        "heartbeat_utc": "2026-11-05T07:00:19.753925+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_stack_bowls_two.json"
+      }
+    },
+    {
+      "host_key": "h20-4",
+      "component": "early",
+      "name": "feasible_stack_blocks_three",
+      "phase": "ALLOCATED",
+      "gpu": 2,
+      "utc": "2026-11-05T06:19:21.850352+00:00",
+      "owner": {
+        "pid": 2171454,
+        "start_ticks": 854306514
+      },
+      "scene": null,
+      "owner_alive_on_h204": true,
+      "progress": {
+        "task": "stack_blocks_three",
+        "episodes": 4,
+        "expected": 20,
+        "current_episode": 4,
+        "step": 2,
+        "variant": "true",
+        "runner_alive": true,
+        "complete": false,
+        "heartbeat_utc": "2026-11-05T07:00:01.542871+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104_early_h20/cf_feasibility/worker_stack_blocks_three.json"
+      }
+    }
+  ],
+  "downloads": {
+    "models": {
+      "xvla_robotwin_cotrain": {
+        "status": "COMPLETE",
+        "source": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/tree/a967b852afa21a9cbf19a198f7e653109042e87c/cotrain_ckpt/X_VLA",
+        "scope": "RoboTwin multitask; end-effector actions; requires X-VLA evaluation adapter",
+        "path": "/data/yandong.wang/ckpt/xvla_robotwin_cotrain",
+        "total_bytes": 3208072678,
+        "files": {
+          "RoboTwin-cotrain-aloha_agilex-ee-0.tar.gz": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 3208072678
+          }
+        },
+        "current_file": "RoboTwin-cotrain-aloha_agilex-ee-0.tar.gz",
+        "current_bytes": 3208072678,
+        "current_total": 3208072678,
+        "extracted": {
+          "status": "EXTRACTED",
+          "utc": "2026-11-05T03:01:35.134117+00:00",
+          "path": "/data/yandong.wang/ckpt/xvla_robotwin_cotrain/checkpoint",
+          "files": [
+            {
+              "path": "RoboTwin-cotrain-aloha_agilex-ee-0/ckpt-30000/config.json",
+              "bytes": 6428
+            },
+            {
+              "path": "RoboTwin-cotrain-aloha_agilex-ee-0/ckpt-30000/model.safetensors",
+              "bytes": 3519068172
+            },
+            {
+              "path": "RoboTwin-cotrain-aloha_agilex-ee-0/ckpt-30000/preprocessor_config.json",
+              "bytes": 766
+            },
+            {
+              "path": "RoboTwin-cotrain-aloha_agilex-ee-0/ckpt-30000/state.json",
+              "bytes": 22
+            },
+            {
+              "path": "RoboTwin-cotrain-aloha_agilex-ee-0/ckpt-30000/tokenizer.json",
+              "bytes": 1355863
+            },
+            {
+              "path": "RoboTwin-cotrain-aloha_agilex-ee-0/ckpt-30000/tokenizer_config.json",
+              "bytes": 34
+            },
+            {
+              "path": "RoboTwin-cotrain-aloha_agilex-ee-0/ckpt-30000/vocab.json",
+              "bytes": 1099884
+            }
+          ],
+          "total_bytes": 3521531169,
+          "directory_symlinks": false
+        },
+        "finished_utc": "2026-11-05T03:01:35.137606+00:00",
+        "verified": true,
+        "observed_utc": "2026-11-05T03:07:15.876913+00:00"
+      },
+      "pi0_robotwin_adjust_bottle_sft": {
+        "status": "COMPLETE",
+        "source": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle",
+        "scope": "SINGLE TASK adjust_bottle, demo_clean; not a 50-task multitask baseline",
+        "path": "/data/yandong.wang/ckpt/pi0_robotwin_adjust_bottle_sft",
+        "total_bytes": 8067741880,
+        "files": {
+          ".gitattributes": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 1519
+          },
+          "assets/arx/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2796
+          },
+          "assets/arx_mobile/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2865
+          },
+          "assets/droid/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2413
+          },
+          "assets/fibocom_mobile/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2968
+          },
+          "assets/franka/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2424
+          },
+          "assets/physical-intelligence/libero/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 4507
+          },
+          "assets/trossen/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2797
+          },
+          "assets/trossen_mobile/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2867
+          },
+          "assets/ur5e/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2354
+          },
+          "assets/ur5e_dual/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 2806
+          },
+          "config.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 149
+          },
+          "lerobot/metaworld_mt50/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 1134
+          },
+          "model-00001-of-00002.safetensors": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 4284226576
+          },
+          "model-00002-of-00002.safetensors": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 3783369156
+          },
+          "model.safetensors.index.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 104893
+          },
+          "physical-intelligence/libero/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 4507
+          },
+          "physical-intelligence/robotwin/norm_stats.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 5149
+          }
+        },
+        "current_file": "physical-intelligence/robotwin/norm_stats.json",
+        "current_bytes": 5149,
+        "current_total": 5149,
+        "finished_utc": "2026-11-05T03:07:15.869766+00:00",
+        "verified": true,
+        "observed_utc": "2026-11-05T03:07:15.876913+00:00"
+      }
+    }
+  },
+  "pilots": [
+    {
+      "phase": "WAIT_NIGHT_WINDOW",
+      "utc": "2026-11-05T07:00:08.118878+00:00",
+      "host": "h20-1",
+      "arm": null,
+      "stage": null,
+      "gpus": null,
+      "child_alive": false,
+      "step": 0,
+      "total": null
+    },
+    {
+      "phase": "WAIT_NIGHT_WINDOW",
+      "utc": "2026-11-05T07:00:11.258547+00:00",
+      "host": "h20-2",
+      "arm": null,
+      "stage": null,
+      "gpus": null,
+      "child_alive": false,
+      "step": 0,
+      "total": null
+    },
+    {
+      "phase": "WAIT_NIGHT_WINDOW",
+      "utc": "2026-11-05T07:00:14.795268+00:00",
+      "host": "h20-3",
+      "arm": null,
+      "stage": null,
+      "gpus": null,
+      "child_alive": false,
+      "step": 0,
+      "total": null
+    },
+    {
+      "phase": "WAIT_EXTERNAL_TRAINING",
+      "utc": "2026-11-05T07:00:11.638690+00:00",
+      "host": "h20-4",
+      "arm": null,
+      "stage": null,
+      "gpus": null,
+      "child_alive": false,
+      "step": 0,
+      "total": null
+    }
+  ],
+  "blind_prompt": {
+    "phase": "WAIT_BNS_E1",
+    "utc": "2026-11-05T07:00:02.409250+00:00",
+    "machine": "h20-4",
+    "jobs": []
+  }
+}

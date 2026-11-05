@@ -39,3 +39,6 @@ H20 小数据训练读取共享 `training/small_pilots_20261105/runtime_h20/node
 
 
 A100当前独立小数据入口读取`training/small_pilots_20261105/runtime_a100/nodes/*/CURRENT.json`，并核实本机真实子进程、阶段STEP/STARTED。它不受旧A100_RETIRED标记隐藏。四卡smoke与八卡正式阶段分别显示；step0表示初始化，不表示50步通过。H20的P外部分配等待不是训练完成。
+
+
+专家可行性检查不再只显示`ALLOCATED`：读取实际`worker_<task>.json`、已完成场景文件和活跃durable runner，显示已完成场景数、当前场景/步骤。已完成且CPU请求owner死亡的残留请求不再列入当前看板，原请求文件保留。读取沿用每轮一次H20查询，不新增SSH循环、不修改GPU调度。

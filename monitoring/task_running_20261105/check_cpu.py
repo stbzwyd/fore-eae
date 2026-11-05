@@ -2,6 +2,7 @@
 import datetime as dt
 import importlib.util
 import json
+import tempfile
 from pathlib import Path
 import dashboard as d
 
@@ -106,6 +107,39 @@ try:
     assert q.paused() and q.run() == 0 and q.supervise() == 0
 finally:
     q.read = original_read
+with tempfile.TemporaryDirectory(prefix='feasibility_fixture_', dir=d.HERE) as folder:
+    shared = Path(folder)
+    root = shared/'validation/scaleup_20261104_early_h20'
+    attempt = root/'runtime/jobs/feasible_shake_bottle/attempt0'
+    attempt.mkdir(parents=True)
+    (attempt/'STARTED.json').write_text(json.dumps({'owner': {'pid': 45}}))
+    output = root/'cf_feasibility'
+    episode = output/'shake_bottle/episode000'
+    episode.mkdir(parents=True)
+    (episode/'result.json').write_text(json.dumps({'complete': True}))
+    worker = output/'worker_shake_bottle.json'
+    worker.write_text(json.dumps(dict(episode=1, step=7, variant='arm0', time=now)))
+    previous_alive, previous_shared = d.probe.alive, d.probe.SHARED
+    try:
+        d.probe.alive = lambda who: who.get('pid') == 45
+        request = dict(name='feasible_shake_bottle', component='early', phase='ALLOCATED',
+                       host_key='h20-4', owner={'pid': 99}, gpu=0, utc=fresh_utc)
+        progress = d.probe.feasibility_progress(shared, request)
+        assert progress['episodes'] == 1 and progress['runner_alive'] and progress['step'] == 7
+        snapshot = dict(observed_utc=fresh_utc, native={'h20-4':dict(observed_utc=fresh_utc,
+            pool_requests=[dict(request, owner_alive_on_h204=True, progress=progress)])},
+            fleet={'hosts':{'h20-4':dict(status='OK',utc=fresh_utc)}})
+        rendered = d.render(snapshot, now)
+        assert '专家可行性检查 · 摇瓶子' in rendered and '已完成 1/20 场；当前第2场第8步' in rendered
+        (attempt/'EXIT.json').write_text(json.dumps({'returncode':0}))
+        worker.write_text(json.dumps(dict(phase='complete',time=now)))
+        request_dir=shared/'validation/gpu_pool_20261104/nodes/h20-4/requests'
+        request_dir.mkdir(parents=True)
+        (request_dir/'old.json').write_text(json.dumps(request))
+        d.probe.SHARED=shared
+        assert d.probe.collect(shared/'source', 'eval/missing', 'h20-4')['pool_requests'] == []
+    finally:
+        d.probe.alive, d.probe.SHARED = previous_alive, previous_shared
 receipt=dict(status='PASS',checks=['Completed jobs excluded; non-live process not called running',
  'Historical success metrics never rendered','Failed/stale source moves rows to unconfirmed',
  'Endpoint runs labelled as endpoints, not already interpolated weights',
@@ -117,6 +151,8 @@ receipt=dict(status='PASS',checks=['Completed jobs excluded; non-live process no
  'Layer4 waiting bindings, stale state and live original/empty/wrong jobs distinguished',
  'Cancelled/stopped downloads excluded and cancellation receipt overrides stale DOWNLOADING snapshot',
  'Layer4 resumed by latest user decision; historical pause guard exits without GPU or shared writes',
- 'A100 assigned pilot is shown independently of the retired queue; four-card smoke/eight-card formal wait distinguished'],gpu_started=False,network_calls=0)
+ 'A100 assigned pilot is shown independently of the retired queue; four-card smoke/eight-card formal wait distinguished',
+ 'Expert feasibility requests show real completed scenes/current step instead of ALLOCATED',
+ 'Finished feasibility workers with dead CPU request owners disappear from the current board; raw requests retained'],gpu_started=False,network_calls=0)
 (Path(__file__).resolve().parent/'CPU_CHECK.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print(json.dumps(receipt))
