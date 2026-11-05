@@ -29,6 +29,10 @@ paused = dict(mixed, host_modes=dict(mixed['host_modes'], **{'a100-3':'paused'})
 assert not a.decision(policy=paused, host_key='a100-3')['allowed']
 assert not a.decision(dt.datetime.fromisoformat("2026-11-05T12:00:00+08:00"),
                       policy=mixed, host_key='unknown')['allowed']
-print(json.dumps(dict(status="PASS", boundary_cases=len(cases), timezone="Asia/Shanghai",
+temporary = dict(mixed, temporary_windows={'h20-1':dict(start='2026-11-05T17:00:00+08:00', end='2026-11-05T22:00:00+08:00')})
+for stamp, expected in [('2026-11-05T16:59:59+08:00', False), ('2026-11-05T17:00:00+08:00', True), ('2026-11-06T12:00:00+08:00', False)]:
+    assert a.decision(dt.datetime.fromisoformat(stamp), policy=temporary, host_key='h20-1')['allowed'] is expected
+assert not a.decision(dt.datetime.fromisoformat('2026-11-05T18:00:00+08:00'), policy=temporary, host_key='h20-2')['allowed']
+print(json.dumps(dict(status="PASS", temporary_window_cases=4, boundary_cases=len(cases), timezone="Asia/Shanghai",
                      per_host_day_and_night_cases=14, pause_and_unknown_host=True,
                      invalid_config_denies_new_work=True, gpu_jobs_started=0), indent=2))
