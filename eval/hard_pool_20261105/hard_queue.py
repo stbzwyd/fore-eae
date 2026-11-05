@@ -121,6 +121,9 @@ def run():
             remaining = [j for j in jobs if statuses[j['name']]['status'] not in ('COMPLETE', 'FAILED')]
             write(WORK/'READY_PENDING.json', dict(utc=utc(), ready=bool(remaining), pending_jobs=len(remaining)))
             if not remaining:
+                write(NODE/'CURRENT.json', dict(utc=utc(), host=HOST, owner=identity(os.getpid()),
+                      phase='COMPLETE_WITH_FAILURES' if any(v['status']=='FAILED' for v in statuses.values()) else 'COMPLETE',
+                      jobs=statuses))
                 write(WORK/'ALL_TERMINAL.json', dict(utc=utc(), jobs=statuses)); return
             free = free_cards() if admission.decision(host_key=HOST)['allowed'] else []
             if not train_group_ready(free):
