@@ -1,0 +1,30 @@
+{
+  "status": "DEPLOYED_WAITING_AUTHORIZED_FREE_GPUS",
+  "utc": "2026-11-05T05:34:21.517558+00:00",
+  "sequence": [
+    "p",
+    "c",
+    "moda",
+    "s"
+  ],
+  "host_modes": {
+    "h20-4": "all_day",
+    "h20-1": "22:00-08:00 Beijing",
+    "h20-2": "22:00-08:00 Beijing",
+    "h20-3": "22:00-08:00 Beijing"
+  },
+  "ready_arms": [
+    "p",
+    "c",
+    "moda",
+    "s"
+  ],
+  "gpu_smoke_started": false,
+  "scaleup_data_dependency": false,
+  "old_a100_queue": "RETIRED",
+  "layer4": "CPU supervisor live; waits only s43 E1 and gives four-card training priority",
+  "runtime": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20",
+  "final_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/deployment_h20/FINAL_SOURCE_READY.json",
+  "live_state": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/deployment_h20/FINAL_LIVE_STATE.json",
+  "no_other_gpu_process_signalled": true
+}

@@ -1,5 +1,6 @@
 """Current-only filtering, source freshness and score omission; no GPU/network."""
 import datetime as dt
+import importlib.util
 import json
 from pathlib import Path
 import dashboard as d
@@ -47,11 +48,68 @@ assert '数据采集使用 0 张GPU' in text and '采集状态待确认' not in 
 cfg='a100r2add_20261031_e1_fm42cfg15_screen2'
 assert '旧CFG队列遗漏启动（不属新主线）' in d.purpose(cfg)
 assert '旧队列遗漏' in d.experiment_label(cfg,'e1')
+fresh_utc = '2026-11-05T03:00:00+00:00'
+remote = dict(observed_utc=fresh_utc, pilots=[dict(host='h20-1', utc=fresh_utc,
+    phase='RUNNING_main', arm='m2', stage='main', gpus=[0,1,2,3], child_alive=True,
+    step=120, total=4000, started_utc='2026-11-05T02:30:00+00:00')])
+running, uncertain, waits = d.shared_queue_rows(remote, now)
+assert len(running) == 1 and running[0]['host'] == 'h20-1' and not uncertain
+assert running[0]['gpu'] == '0,1,2,3' and running[0]['progress'] == '训练更新 120/4000 步'
+remote['pilots'][0]['utc'] = '2026-11-05T02:00:00+00:00'
+running, uncertain, waits = d.shared_queue_rows(remote, now)
+assert not running and len(uncertain) == 1
+remote['pilots'][0].update(utc=fresh_utc, child_alive=False)
+assert not d.shared_queue_rows(remote, now)[0]
+remote['pilots'][0].update(phase='WAIT_NIGHT_WINDOW')
+assert '22:00–08:00' in str(d.shared_queue_rows(remote, now)[2])
+remote['pilots'][0].update(host='h20-4', phase='WAIT_FOUR_FREE_OR_OTHER_HOST')
+assert '全天派工' in str(d.shared_queue_rows(remote, now)[2])
+assert d.retired_queue({'phase':'WAIT_FOUR_FREE'}, retired_marker=True)
+assert d.retired_queue({'phase':'MOVED_TO_H20'})
+sample['queues'] = {'RETIRED_PILOT':dict(phase='MOVED_TO_H20'),
+                    'RETIRED_MARKER':dict(phase='WAIT_FOUR_FREE',retired=True)}
+assert 'RETIRED_PILOT' not in d.render(sample, now) and 'RETIRED_MARKER' not in d.render(sample, now)
+remote = dict(observed_utc=fresh_utc, blind_prompt=dict(phase='WAIT_CHECKPOINT_BINDINGS',
+    utc=fresh_utc, machine='h20-4', jobs=[]))
+assert d.shared_queue_rows(remote, now)[2] and not d.shared_queue_rows(remote, now)[0]
+assert d.shared_queue_rows(remote, now, paused_queues=['blind_prompt']) == ([], [], [])
+remote['blind_prompt']['utc'] = '2026-11-05T02:00:00+00:00'
+assert d.shared_queue_rows(remote, now)[1] and not d.shared_queue_rows(remote, now)[2]
+remote['blind_prompt'].update(phase='EVALUATING',utc=fresh_utc,jobs=[dict(job('BLIND_RUNNING'),
+    model='ctrl42',condition='empty')])
+running, uncertain, waits = d.shared_queue_rows(remote, now)
+assert len(running) == 1 and 'ctrl42（无CF微调） / 空指令' in running[0]['name']
+assert 'success_rate' not in str(running)
+remote['connection_error'] = 'channel unavailable'
+assert not d.shared_queue_rows(remote, now)[0] and d.shared_queue_rows(remote, now)[1]
+remote['blind_prompt'].update(phase='PAUSED_BY_FOCUS_20261105')
+assert d.shared_queue_rows(remote, now) == ([], [], [])
+sample['downloads'] = {'a100':{'models':{'CANCELLED_STARVLA':{'status':'CANCELLED_BY_USER'},
+    'STOPPED_STARVLA':{'status':'STOPPED_BY_USER'}}}}
+assert 'CANCELLED_STARVLA' not in d.render(sample, now) and 'STOPPED_STARVLA' not in d.render(sample, now)
+sample['downloads']['h20'] = {'models':{'STALE_DOWNLOAD':{'status':'DOWNLOADING', 'observed_utc':fresh_utc}}}
+sample['cancelled_downloads'] = {'h20':['STALE_DOWNLOAD']}
+assert 'STALE_DOWNLOAD' not in d.render(sample, now)
+layer4 = d.E/'eval/blind_prompt_20261105/queue.py'
+spec = importlib.util.spec_from_file_location('_paused_layer4_cpu', layer4)
+q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+assert not q.paused()
+original_read = q.read
+try:
+    q.read = lambda p: {'status':'PAUSED_BY_FOCUS_20261105'} if Path(p).name=='PAUSED_BY_FOCUS_20261105.json' else {}
+    assert q.paused() and q.run() == 0 and q.supervise() == 0
+finally:
+    q.read = original_read
 receipt=dict(status='PASS',checks=['Completed jobs excluded; non-live process not called running',
  'Historical success metrics never rendered','Failed/stale source moves rows to unconfirmed',
  'Endpoint runs labelled as endpoints, not already interpolated weights',
  'Adopted live trainer is running; unverified trainer is not called idle',
  'Missing collection snapshots remain unknown while verified GPU counts are retained',
- 'Late FM42 CFG screen2 job identified as old-queue omission'],gpu_started=False,network_calls=0)
+ 'Late FM42 CFG screen2 job identified as old-queue omission',
+ 'Fresh node-authored pilot liveness accepted; stale/dead states unconfirmed; host windows displayed',
+ 'Retired or moved A100 pilot queues excluded',
+ 'Layer4 waiting bindings, stale state and live original/empty/wrong jobs distinguished',
+ 'Cancelled/stopped downloads excluded and cancellation receipt overrides stale DOWNLOADING snapshot',
+ 'Layer4 resumed by latest user decision; historical pause guard exits without GPU or shared writes'],gpu_started=False,network_calls=0)
 (Path(__file__).resolve().parent/'CPU_CHECK.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print(json.dumps(receipt))

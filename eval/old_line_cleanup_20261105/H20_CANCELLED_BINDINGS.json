@@ -1,0 +1,334 @@
+{
+  "utc": "2026-11-05T04:57:07.362699+00:00",
+  "policy": {
+    "model_groups": [
+      "fm42",
+      "obj14_aux03_4000",
+      "obj14_aux03_9000",
+      "obj14_control_4000",
+      "obj14_full_4000",
+      "obj14_full_9000"
+    ],
+    "names": [
+      "craftdev_20261101_fm42_e0_r0",
+      "craftdev_20261101_fm42_e0_r1",
+      "craftdev_20261101_fm42_e1_r0",
+      "craftdev_20261101_obj14_aux03_4000_e0_r0",
+      "craftdev_20261101_obj14_aux03_4000_e0_r1",
+      "craftdev_20261101_obj14_aux03_4000_e1_r0",
+      "craftdev_20261101_obj14_aux03_9000_e0_r0",
+      "craftdev_20261101_obj14_aux03_9000_e0_r1",
+      "craftdev_20261101_obj14_aux03_9000_e1_r0",
+      "craftdev_20261101_obj14_control_4000_e0_r0",
+      "craftdev_20261101_obj14_control_4000_e0_r1",
+      "craftdev_20261101_obj14_control_4000_e1_r0",
+      "craftdev_20261101_obj14_full_4000_e0_r0",
+      "craftdev_20261101_obj14_full_4000_e0_r1",
+      "craftdev_20261101_obj14_full_4000_e1_r0",
+      "craftdev_20261101_obj14_full_9000_e0_r0",
+      "craftdev_20261101_obj14_full_9000_e0_r1",
+      "craftdev_20261101_obj14_full_9000_e1_r0"
+    ],
+    "decision": "claude-cleanup-m2-moda-20261105",
+    "status": "CANCELLED_BY_DECISION_20261105",
+    "existing_attempts": "finish running naturally; preserve results",
+    "future_attempts": "No new original CRAFT attempt or retry; bns43 and new pilots remain allowed"
+  },
+  "bindings": {
+    "cf": {
+      "path": "/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026",
+      "exists": true,
+      "resolved": "/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026",
+      "symlink": false,
+      "children": [
+        "state.npy",
+        "sha256_manifest.json",
+        "summary.json",
+        "images.npy",
+        "DATA_READY.json",
+        "segments.json"
+      ],
+      "links": {}
+    },
+    "base": {
+      "path": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/lerobot",
+      "exists": true,
+      "resolved": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/lerobot",
+      "symlink": false,
+      "children": [
+        "fore"
+      ]
+    },
+    "hf_cache": {
+      "path": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/hf_datasets_cache",
+      "exists": true,
+      "resolved": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/hf_datasets_cache",
+      "symlink": false,
+      "children": [
+        "_data_yandong.wang_workspace_fore_v2_runs_20261020_eae_training_h20_public_base_20261026_hf_datasets_cache_parquet_default-de41d9d5ac7e6c2c_0.0.0_9c460aabd2aa27d1496e5e38d2060760561f0ac2cd6a110134eefa5b3f153b8d.lock",
+        "_data_yandong.wang_workspace_fore_v2_runs_20261020_eae_training_h20_public_base_20261026_hf_datasets_cache_parquet_default-a2065bb1a5725096_0.0.0_9c460aabd2aa27d1496e5e38d2060760561f0ac2cd6a110134eefa5b3f153b8d.lock",
+        "parquet",
+        "_data_yandong_claude_xfer_fore_eae_training_h20_public_base_20261026_hf_datasets_cache_parquet_default-c5ee2de068423d67_0.0.0_9c460aabd2aa27d1496e5e38d2060760561f0ac2cd6a110134eefa5b3f153b8d.lock"
+      ]
+    },
+    "b0": {
+      "path": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "exists": true,
+      "resolved": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "symlink": false,
+      "children": [
+        "assets",
+        "params"
+      ],
+      "links": {}
+    },
+    "snapshot": {
+      "path": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/openpi_snapshot",
+      "exists": true,
+      "resolved": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/openpi_snapshot",
+      "symlink": false,
+      "children": [
+        "SOURCE_SHA.json",
+        "src"
+      ]
+    },
+    "ctrl": {
+      "path": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+      "exists": true,
+      "resolved": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+      "symlink": false,
+      "children": [
+        "assets",
+        "params"
+      ],
+      "links": {}
+    }
+  },
+  "jobs": {
+    "craftdev_20261101_fm42_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 1,
+      "runner": null,
+      "finished_utc": "2026-11-01T06:04:50.564281+00:00"
+    },
+    "craftdev_20261101_fm42_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 2,
+      "runner": null,
+      "finished_utc": "2026-11-01T06:05:51.644053+00:00"
+    },
+    "craftdev_20261101_fm42_e1_r0": {
+      "status": "COMPLETE",
+      "gpu": 3,
+      "runner": null,
+      "finished_utc": "2026-11-01T10:22:35.670157+00:00"
+    },
+    "craftdev_20261101_obj14_full_4000_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 1,
+      "runner": null,
+      "finished_utc": "2026-11-02T22:25:37.870431+00:00"
+    },
+    "craftdev_20261101_obj14_full_4000_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 4,
+      "runner": null,
+      "finished_utc": "2026-11-02T22:22:55.390022+00:00"
+    },
+    "craftdev_20261101_obj14_full_4000_e1_r0": {
+      "status": "COMPLETE",
+      "gpu": 5,
+      "runner": null,
+      "finished_utc": "2026-11-03T05:06:29.371838+00:00"
+    },
+    "craftdev_20261101_obj14_full_9000_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 1,
+      "runner": null,
+      "finished_utc": "2026-11-03T18:15:10.433361+00:00"
+    },
+    "craftdev_20261101_obj14_full_9000_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 2,
+      "runner": null,
+      "finished_utc": "2026-11-03T18:13:47.416337+00:00"
+    },
+    "craftdev_20261101_obj14_control_4000_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 2,
+      "runner": null,
+      "finished_utc": "2026-11-03T21:34:26.269743+00:00"
+    },
+    "craftdev_20261101_obj14_control_4000_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 1,
+      "runner": null,
+      "finished_utc": "2026-11-03T21:35:48.812646+00:00"
+    },
+    "craftdev_20261101_obj14_full_9000_e1_r0": {
+      "status": "COMPLETE",
+      "gpu": 5,
+      "runner": null,
+      "finished_utc": "2026-11-04T05:25:22.862716+00:00"
+    },
+    "craftdev_20261101_obj14_control_4000_e1_r0": {
+      "status": "COMPLETE",
+      "gpu": 2,
+      "runner": null,
+      "finished_utc": "2026-11-04T05:17:36.333019+00:00"
+    },
+    "craftdev_20261101_obj14_aux03_4000_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 0,
+      "runner": null,
+      "finished_utc": "2026-11-04T06:48:59.284618+00:00"
+    },
+    "craftdev_20261101_obj14_aux03_4000_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 1,
+      "runner": null,
+      "finished_utc": "2026-11-04T06:46:57.513362+00:00"
+    },
+    "craftdev_20261101_obj14_aux03_4000_e1_r0": {
+      "status": "COMPLETE",
+      "gpu": 1,
+      "runner": null,
+      "finished_utc": "2026-11-05T00:22:25.899445+00:00"
+    },
+    "bnsdev_20261104_bns43_fm42_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 5,
+      "runner": null,
+      "finished_utc": "2026-11-04T19:05:33.420995+00:00"
+    },
+    "bnsdev_20261104_bns43_control42_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 0,
+      "runner": null,
+      "finished_utc": "2026-11-04T19:07:55.545870+00:00"
+    },
+    "bnsdev_20261104_bns43_control43_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 2,
+      "runner": null,
+      "finished_utc": "2026-11-04T19:08:36.902488+00:00"
+    },
+    "bnsdev_20261104_bns43_fm42_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 5,
+      "runner": null,
+      "finished_utc": "2026-11-04T22:12:34.554411+00:00"
+    },
+    "bnsdev_20261104_bns43_control42_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 0,
+      "runner": null,
+      "finished_utc": "2026-11-04T22:14:56.821665+00:00"
+    },
+    "bnsdev_20261104_bns43_control43_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 2,
+      "runner": null,
+      "finished_utc": "2026-11-04T22:16:19.050892+00:00"
+    },
+    "craftdev_20261101_obj14_aux03_9000_e0_r0": {
+      "status": "COMPLETE",
+      "gpu": 5,
+      "runner": null,
+      "finished_utc": "2026-11-05T01:28:20.328080+00:00"
+    },
+    "bnsdev_20261104_bns43_fm42_e1_r0": {
+      "status": "RUNNING",
+      "gpu": 0,
+      "runner": {
+        "pid": 2563352,
+        "ticks": 851686813,
+        "uid": 0,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+          "--attempt-dir",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/bnsdev_20261104_bns43_fm42_e1_r0/attempt0",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/bnsdev_20261104_bns43_fm42_e1_r0/attempt0/job.json",
+          "--gpu",
+          "0",
+          "--sims",
+          "2"
+        ],
+        "state": "S",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+        "native_without_runner": false
+      },
+      "finished_utc": null
+    },
+    "bnsdev_20261104_bns43_control42_e1_r0": {
+      "status": "RUNNING",
+      "gpu": 2,
+      "runner": {
+        "pid": 2563353,
+        "ticks": 851686813,
+        "uid": 0,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+          "--attempt-dir",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/bnsdev_20261104_bns43_control42_e1_r0/attempt0",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/bnsdev_20261104_bns43_control42_e1_r0/attempt0/job.json",
+          "--gpu",
+          "2",
+          "--sims",
+          "2"
+        ],
+        "state": "S",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+        "native_without_runner": false
+      },
+      "finished_utc": null
+    },
+    "bnsdev_20261104_bns43_control43_e1_r0": {
+      "status": "RUNNING",
+      "gpu": 1,
+      "runner": {
+        "pid": 3386347,
+        "ticks": 852443496,
+        "uid": 0,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+          "--attempt-dir",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/bnsdev_20261104_bns43_control43_e1_r0/attempt0",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runtime/attempts/bnsdev_20261104_bns43_control43_e1_r0/attempt0/job.json",
+          "--gpu",
+          "1",
+          "--sims",
+          "2"
+        ],
+        "state": "S",
+        "script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/runner_r2.py",
+        "native_without_runner": false
+      },
+      "finished_utc": null
+    },
+    "craftdev_20261101_obj14_aux03_9000_e0_r1": {
+      "status": "COMPLETE",
+      "gpu": 5,
+      "runner": null,
+      "finished_utc": "2026-11-05T04:44:23.555576+00:00"
+    },
+    "craftdev_20261101_obj14_aux03_9000_e1_r0": {
+      "status": "CANCELLED_BY_USER",
+      "gpu": null,
+      "runner": null,
+      "finished_utc": null
+    }
+  }
+}

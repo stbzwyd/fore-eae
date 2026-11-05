@@ -1,0 +1,143 @@
+{
+  "status": "CANCELLED_BY_USER",
+  "utc": "2026-11-05T05:10:16.517738+00:00",
+  "host": "deepx-a100-40g-3",
+  "reason": "User narrowed public models to pi0/pi05/X-VLA; stop extra StarVLA/Qwen download and adapter work",
+  "supervisor_before": {
+    "pid": 4138310,
+    "startticks": 413694886,
+    "started_epoch": 1793854928.86,
+    "ppid": 1,
+    "state": "S",
+    "cmd": [
+      "bash",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/starvla_public_20261105/run_retry.sh"
+    ]
+  },
+  "children_before": [
+    {
+      "pid": 4138313,
+      "startticks": 413694898,
+      "started_epoch": 1793854928.98,
+      "ppid": 4138310,
+      "state": "D",
+      "cmd": [
+        "python3",
+        "download_parallel.py"
+      ]
+    }
+  ],
+  "supervisor_after": null,
+  "children_after": [
+    {
+      "pid": 4138313,
+      "startticks": 413694898,
+      "started_epoch": 1793854928.98,
+      "ppid": 1,
+      "state": "D",
+      "cmd": []
+    }
+  ],
+  "files_deleted": false,
+  "gpu_started": false,
+  "data_preserved_at": [
+    "/data/yandong.wang/ckpt/starvla_qwen3_oft_robotwin2_all",
+    "/data/yandong.wang/ckpt/qwen3_vl_4b_instruct"
+  ],
+  "previous_download_state": {
+    "status": "CANCELLED_BY_USER",
+    "utc": "2026-11-05T05:09:34.582337+00:00",
+    "pid": 4138313,
+    "host": "deepx-a100-40g-3",
+    "destination": "/data/yandong.wang/ckpt",
+    "models": {
+      "starvla_qwen3_oft_robotwin2_all": {
+        "status": "COMPLETE",
+        "source": "https://huggingface.co/StarVLA/Qwen3-VL-OFT-RoboTwin2-All",
+        "scope": "50 RoboTwin2 tasks; 50 clean + 500 randomized demonstrations per task; 14D absolute joints; three cameras; requires new adapter, not yet GPU evaluated",
+        "path": "/data/yandong.wang/ckpt/starvla_qwen3_oft_robotwin2_all",
+        "total_bytes": 9785149504,
+        "files": {
+          ".gitattributes": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 1519
+          },
+          "README.md": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 7807
+          },
+          "checkpoints/steps_140000_pytorch_model.pt": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 9785133528
+          },
+          "config.yaml": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 1255
+          },
+          "dataset_statistics.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 5134
+          },
+          "summary.jsonl": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 261
+          }
+        },
+        "current_file": "summary.jsonl",
+        "current_bytes": 261,
+        "current_total": 261,
+        "workers": 4,
+        "transfer": "HTTP_RANGE",
+        "finished_utc": "2026-11-05T05:09:01.785247+00:00",
+        "verified": true
+      },
+      "qwen3_vl_4b_instruct": {
+        "status": "ASSEMBLING",
+        "source": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+        "scope": "Backbone and tokenizer dependency of the existing QwenOFT loader; not a robot policy",
+        "path": "/data/yandong.wang/ckpt/qwen3_vl_4b_instruct",
+        "total_bytes": 8887292732,
+        "files": {
+          ".gitattributes": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 1519
+          },
+          "README.md": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 7133
+          },
+          "chat_template.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 5502
+          },
+          "config.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 1505
+          },
+          "generation_config.json": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 269
+          },
+          "merges.txt": {
+            "status": "DOWNLOADED_VERIFIED",
+            "bytes": 1671839
+          }
+        },
+        "current_file": "model-00001-of-00002.safetensors",
+        "current_bytes": 4967229296,
+        "current_total": 4967229296,
+        "workers": 4,
+        "transfer": "HTTP_RANGE"
+      }
+    },
+    "gpu_started": false,
+    "cancelled_utc": "2026-11-05T05:10:16.517738+00:00",
+    "reason": "User narrowed public models to pi0/pi05/X-VLA; stop extra StarVLA/Qwen download and adapter work",
+    "preserved": true
+  },
+  "followup": {
+    "utc": "2026-11-05T05:10:53.190438+00:00",
+    "pid": 4138313,
+    "process_exists": false
+  }
+}

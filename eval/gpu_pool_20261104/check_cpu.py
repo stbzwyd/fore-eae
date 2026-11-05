@@ -104,6 +104,34 @@ def allocations():
         dispatch.LOCAL.request = None
 
 
+def executable_layer4_priority():
+    args = SimpleNamespace(host_key='h20-4')
+    with patch.object(dispatch,'SHARED',ROOT/'layer4'),patch.object(dispatch,'ARGS',args), \
+         patch.object(dispatch,'POOL',ROOT/'layer4_pool'),patch.object(dispatch,'craft_pending',return_value=[]), \
+         patch.object(dispatch,'pilot_training_pending',return_value=[]):
+        path=dispatch.SHARED/'eval/blind_prompt_20261105/runtime/READY_PENDING.json'
+        value=dict(machine='h20-4',utc=dispatch.utc(),ready=False,pending_jobs=1,eligible_jobs=['bound_original'],available_slots=1)
+        assert not dispatch.layer4_pending()
+        dispatch.atomic(path,value);assert not dispatch.layer4_pending()
+        for delta in ({'ready':True,'pending_jobs':0},{'ready':True,'available_slots':0},
+                      {'ready':True,'utc':'2000-01-01T00:00:00+00:00'}):
+            dispatch.atomic(path,dict(value,**delta));assert not dispatch.layer4_pending()
+        dispatch.atomic(path,dict(value,ready=True))
+        assert dispatch.pool_priority()[0]=='WAIT_READY_LAYER4'
+        with patch.object(dispatch,'pilot_training_pending',return_value=['WAIT_PILOT_FOUR_GPU_TRAINING']):
+            assert dispatch.pool_priority()[0]=='WAIT_PILOT_FOUR_GPU_TRAINING'
+        with patch.object(dispatch,'craft_pending',return_value=['s43_ready']):
+            assert dispatch.pool_priority()==['s43_ready']
+        with patch.object(dispatch,'ARGS',SimpleNamespace(host_key='h20-1')):
+            assert not dispatch.layer4_pending()
+        dispatch.LOCAL.request=dispatch.request_dir()/'request.json'
+        try:
+            with patch.object(dispatch,'host_acquire',side_effect=AssertionError('GPU acquisition must be bypassed')):
+                assert dispatch.acquire(0) is None
+        finally:
+            dispatch.LOCAL.request=None
+
+
 def eight_lanes():
     args = SimpleNamespace(host_key='h20-4', gpu_list=list(range(8)))
     class Campaign(dispatch.PoolMixin):
@@ -181,6 +209,7 @@ with patch.object(dispatch.gpu_admission, 'allow_new_work', return_value=True), 
     check('scene_yield_after_original_progress_not_on_technical_failure', candidate_boundary)
     check('shared_claim_protects_other_host_and_original_worker', claims)
     check('pause_and_ready_s43_win_environment_retry_requeues', allocations)
+    check('fresh_executable_layer4_yields_to_four_card_training_and_never_blocks_for_unbound_or_stale', executable_layer4_priority)
     check('eight_gpu_lanes_without_two_card_cap', eight_lanes)
     check('surviving_cpu_components_adopted_without_duplicate_launch', adopt_cpu_components)
     check('h20_1_2_host_scoped_locks_and_actual_gpu_checks', new_hosts_and_lock_scope)

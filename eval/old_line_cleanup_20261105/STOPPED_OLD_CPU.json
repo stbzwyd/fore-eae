@@ -1,0 +1,114 @@
+{
+  "utc": "2026-11-05T04:54:47.306530+00:00",
+  "processes": [
+    {
+      "before": {
+        "pid": 2771163,
+        "ticks": 412796816,
+        "uid": 1007,
+        "state": "S",
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/finite_queue.py",
+          "--supervise"
+        ]
+      },
+      "signal": "SIGTERM_CPU_ONLY"
+    },
+    {
+      "before": {
+        "pid": 2771184,
+        "ticks": 412796839,
+        "uid": 1007,
+        "state": "S",
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/finite_queue.py",
+          "--run"
+        ]
+      },
+      "signal": "SIGTERM_CPU_ONLY"
+    },
+    {
+      "before": {
+        "pid": 2784804,
+        "ticks": 412825412,
+        "uid": 1007,
+        "state": "S",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/handoff.py",
+          "--watch"
+        ]
+      },
+      "signal": "SIGTERM_CPU_ONLY"
+    },
+    {
+      "before": {
+        "pid": 2745441,
+        "ticks": 412750555,
+        "uid": 1007,
+        "state": "S",
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/four_tweaks_20261031/followup_watchdog_r3.py"
+        ]
+      },
+      "signal": "SIGTERM_CPU_ONLY"
+    },
+    {
+      "before": {
+        "pid": 2283066,
+        "ticks": 370154080,
+        "uid": 1007,
+        "state": "S",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/four_tweaks_20261031/followup_coordinator_r3.py"
+        ]
+      },
+      "signal": "SIGTERM_CPU_ONLY"
+    },
+    {
+      "before": {
+        "pid": 2257690,
+        "ticks": 370077982,
+        "uid": 1007,
+        "state": "S",
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/four_tweaks_20261031/report_pipeline.py"
+        ]
+      },
+      "signal": "SIGTERM_CPU_ONLY"
+    },
+    {
+      "before": {
+        "pid": 2275660,
+        "ticks": 370133240,
+        "uid": 1007,
+        "state": "S",
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/four_tweaks_20261031/report_rest480.py"
+        ]
+      },
+      "signal": "SIGTERM_CPU_ONLY"
+    }
+  ],
+  "gpu_signals": false
+}

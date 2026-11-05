@@ -162,6 +162,9 @@ def skip_dependent(arm, failed_stage):
 
 
 def run():
+    if (HERE/'A100_RETIRED.json').exists():
+        core.state('MOVED_TO_H20', reason='claude-cleanup-m2-moda-20261105')
+        return
     if socket.gethostname() != HOST:
         raise RuntimeError('Small pilot queue is restricted to A100-3')
     RUNTIME.mkdir(parents=True, exist_ok=True)
@@ -212,6 +215,8 @@ def run():
 
 def supervise(max_restarts=3):
     """Finite CPU-only restarts. Workers/leases survive and are adopted."""
+    if (HERE/'A100_RETIRED.json').exists():
+        return 'MOVED_TO_H20'
     RUNTIME.mkdir(parents=True, exist_ok=True)
     command = ['/usr/bin/python3', '-u', '-B', str(HERE/'finite_queue.py'), '--run']
     with (RUNTIME/'supervisor.lock').open('a') as lock:

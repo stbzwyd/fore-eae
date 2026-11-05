@@ -118,6 +118,35 @@ def night_pending():
     return [] if window['allowed'] else ['WAIT_NIGHT_WINDOW', window.get('next_open_beijing')]
 
 
+def pilot_training_pending():
+    """Let four cards become free together; do not reserve or stop a worker."""
+    if ARGS.host_key != 'h20-4': return []
+    path = SHARED/'training/small_pilots_20261105/runtime_h20/H204_GANG_REQUEST.json'
+    value = read(path)
+    if not value.get('ready') or not value.get('pending_arms'): return []
+    try:
+        stamp = datetime.datetime.fromisoformat(value['utc'].replace('Z', '+00:00')).timestamp()
+    except (KeyError, ValueError, TypeError): return []
+    if not -60 <= time.time()-stamp <= 600: return []
+    return ['WAIT_PILOT_FOUR_GPU_TRAINING', str(path)]
+
+
+def layer4_pending():
+    """Yield spare cards only to a fresh, bound and executable layer4 request."""
+    if ARGS.host_key != 'h20-4': return []
+    path = SHARED/'eval/blind_prompt_20261105/runtime/READY_PENDING.json'
+    value = read(path)
+    pending = value.get('pending_jobs', 0)
+    slots = value.get('available_slots', 0)
+    if (value.get('machine') != 'h20-4' or value.get('ready') is not True or
+            not isinstance(pending, int) or pending <= 0 or not isinstance(slots, int) or slots <= 0): return []
+    try:
+        stamp = datetime.datetime.fromisoformat(value['utc'].replace('Z', '+00:00')).timestamp()
+    except (KeyError, ValueError, TypeError): return []
+    if not -60 <= time.time()-stamp <= 180: return []
+    return ['WAIT_READY_LAYER4', str(path)]
+
+
 def request_value(job, component):
     is_scene = job['name'].startswith('scene_')
     # Existing-model unseen16 gets first allocation, hard8 can use any other
@@ -142,6 +171,7 @@ def waiting_requests():
 def pool_priority():
     if pause_pending(): return pause_pending()
     if night_pending(): return night_pending()
+    if pilot_training_pending(): return pilot_training_pending()
     path = getattr(LOCAL, 'request', None)
     if path is not None:
         row = read(path)
@@ -149,7 +179,7 @@ def pool_priority():
         # previous GPU/scene locks have already been closed in finally.
         if row.get('phase') in {'ALLOCATED', 'ADOPTING'}:
             row.update(phase='WAITING', utc=utc()); atomic(path, row)
-    return craft_pending()
+    return craft_pending() or layer4_pending()
 
 
 def scene_lock(scene):
@@ -235,7 +265,7 @@ def acquire(gpu):
     with mutex.open('a') as guard:
         fcntl.flock(guard, fcntl.LOCK_EX)
         if pause_pending() or not gpu_admission.allow_new_work(): return None
-        if craft_pending(): return None
+        if craft_pending() or pilot_training_pending() or layer4_pending(): return None
         waiting = waiting_requests()
         # A task owned on another node cannot hold up independent candidates.
         claim = None; winner = None
@@ -368,11 +398,17 @@ def install_campaign(component):
     return Campaign
 
 
+def hard_addition_pending():
+    return ((HARD/'MODEL_REGISTRY_BN43_20261105.json').is_file() and
+            not (ARGS.hard_root/'bn43_20261105/ALL_TERMINAL.json').exists())
+
+
 def run_campaign(component):
     root = ARGS.early_root if component == 'early' else ARGS.hard_root
     models = ARGS.early_models if component == 'early' else ARGS.hard_models
     campaign = install_campaign(component)(root, models, ARGS.gpu_list)
-    if read(campaign.runtime/'CURRENT.json').get('phase') in base.TERMINAL: return 0
+    if (read(campaign.runtime/'CURRENT.json').get('phase') in base.TERMINAL and
+            not (component == 'hard' and hard_addition_pending())): return 0
     atomic(root/'POOL_ADOPTION_20261104.json', dict(utc=utc(), source_entry=str(Path(__file__)),
         host_key=ARGS.host_key, max_gpu_cards=len(ARGS.gpu_list), old_two_card_limit_superseded=True,
         original_models_and_batch_unchanged=True, ready_s43_first=True))
@@ -393,6 +429,7 @@ def run_craft():
         old_reconcile(state, rows)
         apply_craft_cancellations(rows, state.setdefault('jobs', {}))
         high, ordinary = select_craft(rows, state.get('jobs', {}))
+        if pilot_training_pending(): ordinary = []
         rows[:] = [dict(j, schedule_priority=[0, *j.get('schedule_priority', [])]) for j in high]
         rows += [dict(j, schedule_priority=[1, *j.get('schedule_priority', [])]) for j in ordinary]
         state['pool_ready_priority'] = dict(ready_s43=[j['name'] for j in high],
@@ -506,6 +543,9 @@ def supervise():
             atomic(directory/f'adopted_components_{time.time_ns()}.json',
                    dict(utc=utc(), components=owners, gpu_workers_untouched=True))
         while True:
+            if 'hard' in done and hard_addition_pending():
+                done.remove('hard')
+                retries.pop('hard', None)
             for component in components:
                 child = children.get(component)
                 if child is not None and child.poll() is None:

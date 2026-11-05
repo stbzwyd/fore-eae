@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-05T05:30:27.486218+00:00",
+  "checks": [
+    "80 fixed screen2 scenes, 12 jobs/960 rollouts, no fixed point in wrong-task permutation",
+    "only request.lang changes; original request identity and environment scene/proprioception/noise preserved",
+    "actual accepted pi0.5 transforms preserve explicit empty text and retain serialized state",
+    "queue waits only for s43 E1; a fresh ready four-GPU training request takes precedence, a stale request does not",
+    "same-model empty/wrong conditions cannot precede a completed original condition",
+    "dispatcher signal counts only executable original-first jobs; missing bindings/gates never block the pool",
+    "all new scripts compile; frozen simulator/launcher sources unmodified"
+  ],
+  "gpu_first_chunk_identity": "PENDING_REAL_FIRST_ORIGINAL_JOB",
+  "gpu_started": false,
+  "frozen_sources": {
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py": "c68b59ec7078023ec7e7fa7c4fccbcc7b37fcd9d969133c2fdc3c595b07c0049",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py": "8a1e878562333fa74211fefeefd8bc606c2c390793a4db9cd9d39f6ff006a464",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_eval.py": "c5dc6785962efb1bef0f52a8eb66cee62ad78dc7e5ded1a0445a0669b7a60101"
+  },
+  "manifest_sha256": "760a3a72d34f19c14d2ee7ddd29326ce67bf446b71f32f9381fc820e305ffdc7"
+}

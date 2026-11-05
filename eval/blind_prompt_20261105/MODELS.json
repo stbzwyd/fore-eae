@@ -1,0 +1,45 @@
+{
+  "fm42": {
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+    "checkpoint_layout": "params_assets_verified",
+    "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+    "checkpoint_evidence": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.json",
+        "sha256": "3b0bd1e0806d58b6a18d6cfcabfe13efec178422e0ad572d2d488961d65944be"
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exploration_handoff_20261027/checkpoints/motiona100_20261027_v2_push_s42.manifest.json",
+        "sha256": "1d99d6634b035cb8294636a33e7d1f57799c959d7b900c692698da86b65c4da4"
+      }
+    ],
+    "service": "plain",
+    "training_seed": 42
+  },
+  "bottleneck42": {
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+    "checkpoint_layout": "native",
+    "checkpoint_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/craft_tuning_20261103/staging/obj14_control_4000/VERIFIED.json",
+    "checkpoint_evidence": [],
+    "service": "craft",
+    "training_seed": 42
+  },
+  "bottleneck43": {
+    "checkpoint": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/craft_20261104_obj14_fmonly_s43/4000",
+    "checkpoint_layout": "native",
+    "checkpoint_receipt": "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/eval_registration/checkpoint_s43.json",
+    "checkpoint_evidence": [],
+    "service": "craft",
+    "training_seed": 43
+  },
+  "ctrl42": {
+    "status": "WAIT_EXISTING_SHARED_CHECKPOINT_RECEIPT",
+    "checkpoint": "",
+    "checkpoint_layout": "params_assets_verified",
+    "checkpoint_receipt": "",
+    "checkpoint_evidence": [],
+    "service": "plain",
+    "training_seed": 42,
+    "description": "s3B_ctrl_5k_g8/5000: B0-adapted no-CF control, not raw official pretrained pi0.5"
+  }
+}

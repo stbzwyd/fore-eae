@@ -1,0 +1,18 @@
+{
+  "evaluation_id": "cleanup-old-line-pending-20261105",
+  "name": "用户撤销未启动旧线评测与C/D训练",
+  "status": "CANCELLED_BY_DECISION_20261105",
+  "eval_machine": "A100-3 / H20-4",
+  "eval_batch": "old_line_cleanup_20261105",
+  "seed": "existing recipes",
+  "data_change": "无新科学结果；仅撤销后续调度",
+  "eval_set_n": "A100旧注册记录35项禁用，含早先已禁用；H20旧未运行1项",
+  "whole": "未执行项不记为0；已完成、在跑、技术失败全保留",
+  "verdict": "A100新评测永久退役；在跑6项+此前完成FM E1保留，finite watcher按OLD_LINE_FINISHED入账。旧A100小试验转H20，不取消研究目标。",
+  "observed_utc": "2026-11-05T05:01:22.247246+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/old_line_cleanup_20261105/A100_CANCELLED.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/old_line_cleanup_20261105/H20_CANCELLED.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/old_line_cleanup_20261105/STOPPED_OLD_CPU.json"
+  ]
+}

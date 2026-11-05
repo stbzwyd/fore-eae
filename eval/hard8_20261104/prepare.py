@@ -59,6 +59,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('prepare')
+    addition = sub.add_parser('append-bn43')
+    addition.add_argument('--root', type=Path, required=True)
     job = sub.add_parser('jobs')
     job.add_argument('--scene-root', type=Path, required=True)
     job.add_argument('--output', type=Path, required=True)
@@ -69,6 +71,10 @@ def main():
     job.add_argument('--tasks')
     job.add_argument('--e0-only', action='store_true')
     args = parser.parse_args()
+    if args.command == 'append-bn43':
+        from append_bn43 import prepare as append
+        print(json.dumps(append(args.root), indent=2))
+        return
     return prepare() if args.command == 'prepare' else jobs(args)
 
 

@@ -1,5 +1,13 @@
 # Hard dev8 队列与报告入口
 
+2026-11-05 增量：已批准加入瓶颈s43，沿用原hard场景、机器、批次和噪声重复，不新增场景、不重跑FM42或瓶颈42。新增 `MODEL_REGISTRY_BN43_20261105.json` 只引用已存在的H20共享权重；`append_bn43.py` 从冻结的瓶颈42作业复制出s43独立作业，输出在 `bn43_20261105/`。原 `MODEL_REGISTRY.json`、`paired/JOBS.json` 和旧报告不覆盖。
+
+三模型合并索引为 `paired_with_bn43_20261105/JOBS.json`，仅引用原两模型的作业路径。新报告用 `report.py --include-bn43` 写到 `reports/with_bn43_20261105/`；E0两次噪声分别报，E1按三模型共同有效场景配对，缺失场景单列。各模型标准E1期望仍为160场。当前实体输出根为 `/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/hard8_20261104_h20/`；下面旧部署说明中的旧共享落点只作历史记录。
+
+已终态的旧hard队列也可只运行新增部分：`h20_dispatch.py` 检测sidecar且新增 `ALL_TERMINAL.json` 尚未产生时恢复CPU控制器，`Campaign.run()`直接进入s43增量，不重复生成场景或分配旧baseline。所有新增GPU分配继续经过原空卡锁与优先级检查。终态标记出现后不再重复派发；准备失败保留失败记录，不循环生成新attempt。
+
+本次部署除改过的 `campaign_queue.py`、`prepare.py`、`report.py` 外还需 `append_bn43.py`、`MODEL_REGISTRY_BN43_20261105.json` 与新的 `eval/gpu_pool_20261104/h20_dispatch.py`。CPU核验为 `check_queue_cpu.py`，覆盖原任务不变、三模型共同交集、已完成队列仅接新增工作。
+
 入口名为 `campaign_queue.py`，避免 `queue.py` 遮蔽 Python 标准库。默认执行只打印计划，不启动 GPU。
 
 计划：官方 `demo_randomized`，原 dev8，每任务 20 个新专家合格场景（160 场）；FM42 与瓶颈42各 E0 rep0/rep1、E1 rep0。B0 step 校准和 arm/object 专家可行性也从本批 hard 场景生成，不复用 clean cache。E0 两次噪声分别报告，不当作独立训练 seed 或把 160 场变成 320 独立场景。

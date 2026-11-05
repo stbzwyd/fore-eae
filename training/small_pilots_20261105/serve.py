@@ -8,13 +8,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT/'training'))
 import eae_config
-eae_config.prepare_imports()
 # H20's old code/pi05 mirror predates the accepted evaluation snapshot. Use
 # exactly the same OpenPI source as the FM/split-query comparison services.
 snapshot = ROOT/'eval/craft_h20_20261101/openpi_snapshot'
-if snapshot.is_dir():
+if (HERE/'openpi_source').is_dir():
+    eae_config.POLICY = HERE/'openpi_source'
+elif snapshot.is_dir():
     eae_config.POLICY = snapshot
-    eae_config.prepare_imports()
+eae_config.prepare_imports()
 sys.path.insert(0, str(ROOT/'training/loss_variants'))
 from craft_model_20261031 import add_craft_to_train_config, install_observation_adapter
 from pilot_model import CompressionOnlyConfig
@@ -25,19 +26,35 @@ def install(arm):
     def build(*args, **kwargs):
         native, cfg = original(*args, **kwargs)
         cfg = add_craft_to_train_config(cfg, base_init=False, craft_fm_only=True)
-        if arm == 'm2':
+        cfg=dataclasses.replace(cfg,model=dataclasses.replace(cfg.model,ck_nce_w=0.,ck_progress_w=0.,ck_done_w=0.,ck_pc_w=0.))
+        if arm in ('m2','c'):
             cfg = dataclasses.replace(cfg, model=CompressionOnlyConfig(**dataclasses.asdict(cfg.model)))
+        elif arm=='p':
+            sys.path.insert(0,str(ROOT/'training/scaleup_20261104'))
+            from scale_model import ScaleModelConfig
+            cfg=dataclasses.replace(cfg,model=ScaleModelConfig(**dataclasses.asdict(cfg.model),scale_interface='raw_prefix'))
+        elif arm=='s':
+            sys.path.insert(0,str(ROOT/'training/sep2x2_20261105'))
+            from seponly_model import SeparationOnlyConfig,SeparationDataFactory
+            cfg=dataclasses.replace(cfg,model=SeparationOnlyConfig(**dataclasses.asdict(cfg.model)),data=SeparationDataFactory(cfg.data))
         from openpi.training import config as upstream
         upstream._CONFIGS_DICT[eae_config.CONFIG_NAME] = cfg
         return native, cfg
     eae_config.build_config = build
     install_observation_adapter()
+    if arm=='s':
+        from seponly_model import install_observation_adapter as install_sep
+        install_sep()
 
 
 def main():
     p = argparse.ArgumentParser(add_help=False)
     p.add_argument('--arm', choices=['m2', 'weighted'], required=True)
     a, rest = p.parse_known_args()
+    if '--checkpoint' in rest:
+        cp=rest[rest.index('--checkpoint')+1]
+        for short,long in [('p','plain'),('c','componly'),('s','seponly')]:
+            if 'sep2x2_20261105_'+long+'_s42/' in cp:a.arm=short
     install(a.arm)
     sys.path.insert(0, str(ROOT/'eval'))
     import eae_serve

@@ -1,0 +1,117 @@
+{
+  "status": "OLD_LINE_FINISHED_20261105",
+  "utc": "2026-11-05T04:59:31.493433+00:00",
+  "name": "ainterp_20261031_e1_fm42_r0",
+  "native_status": "COMPLETE",
+  "job": {
+    "batch_id": "a100_interp_20261031_v1",
+    "machine": "a100-3",
+    "name": "ainterp_20261031_e1_fm42_r0",
+    "kind": "e1",
+    "case": "fm42",
+    "training_seed": 42,
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+    "checkpoint_evidence": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000/_CHECKPOINT_METADATA",
+        "sha256": "4dbda7045975998f44a16d11a4d54f192626d52c23812a3fe3f4c7092a3338d1"
+      }
+    ],
+    "replicate": 0,
+    "tasks": [
+      "beat_block_hammer",
+      "blocks_ranking_size",
+      "click_alarmclock",
+      "click_bell",
+      "handover_block",
+      "move_can_pot",
+      "move_pillbottle_pad",
+      "move_stapler_pad"
+    ],
+    "episodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/ainterp_20261031_e1_fm42_r0",
+    "service": "plain",
+    "guidance_scale": 1.0,
+    "panel": "original",
+    "smoke": false,
+    "max_retries": 3,
+    "port_base": 60010,
+    "duplicate_pending_remote": false,
+    "gpus_per_job": 1,
+    "OMP_NUM_THREADS": 8,
+    "schedule_group": 10,
+    "panel_episode_count": 20,
+    "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels",
+    "panel_ready_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/READY.json",
+    "panel_ready_sha256": "62b7cd4b53f95fdf09e7176fc8d2c08e8eb5115e8de5d76010c975fc512a03b4"
+  },
+  "summary": {
+    "name": "ainterp_20261031_e1_fm42_r0",
+    "complete": true,
+    "episodes": 160,
+    "expected": 160,
+    "successes": 108,
+    "success_rate": 0.675,
+    "calls": 2129,
+    "aborts": 0,
+    "abort_rate_per_call": 0.0,
+    "tasks": {
+      "beat_block_hammer": {
+        "done": 20,
+        "successes": 18
+      },
+      "blocks_ranking_size": {
+        "done": 20,
+        "successes": 9
+      },
+      "click_alarmclock": {
+        "done": 20,
+        "successes": 14
+      },
+      "click_bell": {
+        "done": 20,
+        "successes": 13
+      },
+      "handover_block": {
+        "done": 20,
+        "successes": 15
+      },
+      "move_can_pot": {
+        "done": 20,
+        "successes": 16
+      },
+      "move_pillbottle_pad": {
+        "done": 20,
+        "successes": 18
+      },
+      "move_stapler_pad": {
+        "done": 20,
+        "successes": 5
+      }
+    },
+    "time": 1793854472.3357103
+  },
+  "attempt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/a100_eval_20261030/runtime/attempts/ainterp_20261031_e1_fm42_r0/attempt0",
+  "new_attempts_cancelled": true
+}

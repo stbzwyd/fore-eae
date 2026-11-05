@@ -1,0 +1,52 @@
+{
+  "name": "public_starvla_qwenoft_robotwin2_all_140k",
+  "status": "CANCELLED_BY_USER",
+  "model": "StarVLA/Qwen3-VL-OFT-RoboTwin2-All",
+  "training_seed": 42,
+  "priority": "after_m2_moda_pilots_and_layer4_existing_models",
+  "gpu_smoke_required": true,
+  "new_environment_required": false,
+  "python": "/data/yandong.wang/workspace/shared/envs/starvla-a100/bin/python",
+  "server_script": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/public_models_20261105/serve_starvla_qwenoft.py",
+  "server_args": [
+    "--mode",
+    "serve",
+    "--port",
+    "{scheduler_port}",
+    "--ready",
+    "{job_ready_json}"
+  ],
+  "checkpoint": "/data/yandong.wang/ckpt/starvla_qwen3_oft_robotwin2_all/checkpoints/steps_140000_pytorch_model.pt",
+  "backbone": "/data/yandong.wang/ckpt/qwen3_vl_4b_instruct",
+  "worker_compatibility": {
+    "eval/step_eval.py": "infer-only; no candidates/check/score",
+    "eval/eae_run.py": "fixed arm, execute50; no foresight; no score",
+    "eval/eae_launch.py": "requires independent launcher or registry integration; not modified"
+  },
+  "e0_spec_template": {
+    "variant": "base",
+    "execute": 50,
+    "model_family": "qwenoft",
+    "deterministic": true,
+    "noise_used": false
+  },
+  "layer4": {
+    "conditions": [
+      "original",
+      "empty",
+      "wrong_task"
+    ],
+    "explicit_empty_preserved": true,
+    "task_instruction_only_removed": true,
+    "model_action_prediction_suffix_preserved": true
+  },
+  "load_validation_pending": [
+    "strict policy state_dict restoration with current local framework",
+    "1 scene physical output sanity in the frozen official simulator",
+    "H20 existing environment package/implementation parity"
+  ],
+  "readiness": "registration does not enqueue a GPU task",
+  "disabled": true,
+  "scope_closed_utc": "2026-11-05T05:10:53.190438+00:00",
+  "reason": "User only requests pi0/pi05/X-VLA; no StarVLA download, adapter work or GPU evaluation"
+}
