@@ -1,6 +1,7 @@
 """Finite pilot-to-evaluation handoff. Checkpoints are already shared; no transfer."""
 from pathlib import Path
 import argparse,copy, datetime, fcntl, json, os, socket, subprocess, time, traceback,signal
+import external_assignment as external
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 SHARED=Path('/data/yandong.wang/workspace/fore/h20_shared_20261104')
 WORK=SHARED/'training/small_pilots_20261105/runtime_h20'
@@ -58,6 +59,8 @@ def register(arm,event):
     with (WORK/'eval/keeper_ensure.log').open('a') as out:
         subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
 def once():
+    external.sync_results(WORK, {arm:('moda_20261105_branchw_s42' if arm=='moda' else
+        'sep2x2_20261105_'+{'p':'plain','c':'componly','s':'seponly'}[arm]+'_s42') for arm in MODELS})
     registry=read(REG/'REGISTRY.json');state=read(REG/'runtime/state.json').get('jobs',{})
     gate=[j['name'] for j in registry.get('jobs',[]) if j['name'].startswith('bnsdev_20261104_bns43_') and j['kind']=='e1']
     gate_open=bool(gate) and all(state.get(n,{}).get('status') in TERMINAL for n in gate)
@@ -65,7 +68,9 @@ def once():
     for arm in MODELS:
         done=read(WORK/'arms'/arm/'TERMINAL.json');event=read(WORK/'eval_requests'/f'{arm}.json')
         if done.get('status')=='FAILED':outcomes[arm]='SKIPPED_TRAINING_FAILED';continue
-        if not event:outcomes[arm]='WAIT_TRAINING';continue
+        if not event:
+            outcomes[arm]='WAIT_EXTERNAL_CHECKPOINT' if done.get('external') and done.get('status')=='COMPLETE' else 'WAIT_TRAINING'
+            continue
         if not gate_open:outcomes[arm]='WAIT_S43_E1';continue
         if not (WORK/'eval'/f'{arm}_REGISTERED.json').exists():register(arm,event)
         registered.extend(read(WORK/'eval'/f'{arm}_REGISTERED.json')['jobs'])

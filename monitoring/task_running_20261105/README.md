@@ -36,3 +36,6 @@ H20 小数据训练读取共享 `training/small_pilots_20261105/runtime_h20/node
 采集节点快照缺失或过期时，顶部保留已确认的GPU数，并列出采集状态待确认的机器；“未核实到采集”不能写成“采集已停止”。FM42 CFG screen2的旧队列遗漏启动单独标明，不能作为新主线或原定保留收尾任务展示。
 
 本程序不派发、停止、重启 GPU 作业，不修改实验结果，不自动提交 Git。历史实验继续查看 `docs/RESULTS_LEDGER.md` 和 `docs/G4_PROGRESS.md`。Git 中的 `task_runing.md` 是提交时的快照，服务器上的同名文件持续刷新。
+
+
+A100当前独立小数据入口读取`training/small_pilots_20261105/runtime_a100/nodes/*/CURRENT.json`，并核实本机真实子进程、阶段STEP/STARTED。它不受旧A100_RETIRED标记隐藏。四卡smoke与八卡正式阶段分别显示；step0表示初始化，不表示50步通过。H20的P外部分配等待不是训练完成。

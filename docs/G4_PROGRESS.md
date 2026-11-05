@@ -9352,3 +9352,24 @@ H20现有code/pi05镜像偏旧，新服务使用现有已验收openpi_snapshot�
 
 
 - 2026-11-05T05:36:20.642560+00:00 OLD_LINE_FINISHED_20261105: `ainterp_20261031_e0_i1e4w01_r0`, native=COMPLETE; result retained; no further old-line work.
+
+
+- 2026-11-05T05:40:22.664023+00:00 OLD_LINE_FINISHED_20261105: `ainterp_20261031_e0_i2press43_r0`, native=COMPLETE; result retained; no further old-line work.
+
+
+- 2026-11-05T05:51:58.087513+00:00 OLD_LINE_FINISHED_20261105: `a100r2add_20261031_e1_fm42cfg15_screen2`, native=COMPLETE; result retained; no further old-line work.
+
+
+- 2026-11-05T06:03:33.165408+00:00 空卡待工告警：h20-4 GPU [2, 5] 连续30分钟有已批准队列待处理但未派工；节点phase=RESIDENT，入口=ALREADY_RUNNING。见 gpu_pool_20261104/fleet/STATUS.json。
+
+
+### 2026-11-05 14:22 北京：启用A100现成数据训练，P四卡冒烟已启动
+<!-- gpt-a100-p-now-enabled-20261105 -->
+
+用户指出A100有机器/数据也能训练。之前仅H20是资源划分与入口硬编码，并非模型/数据限制；按本轮最新授权解除A100-3空等扩大数据的限制。已把P唯一分配A100-3，四个H20队列加载external assignment保护：P不在H20重复训，C只等真实外部完成，P权重未传完不假记评测就绪。
+
+P 14:22:29已启动GPU0–3四卡50步冒烟（supervisor66659/controller66661/runner66675，step0为初始化），GPU6旧E4继续自然完成。正式S1/main用8卡、总1000+4000步、batch64/seed42/原LR schedule/check损失0。现有旧CF、base、B0直接复用，无复制大数据；新stage检查扩大DATA_READY优先，在跑stage不杀。真实启动与配置在training/small_pilots_20261105/A100_STARTED.json、A100_INSPECT_P*.json；新runtime_a100独立于已退休旧入口。
+
+最新结果：H20完整FM E1 106/160、瓶颈42为99/160；瓶颈43进行中，共同97场FM63/瓶颈42为63/瓶颈43为57。A100旧CFG新完整批101→95/160(−3.75pp)，不能概括每次都下降8–12pp；E4换手86→102/106(+15.09pp)，共同151场整任务105→76；press43按→抬0→8/18同时push79→67/180。全部面板/动词/配对CI见validation/live_status_20261105_0614/RESULTS_A100.md。
+
+扩大采集14:18已351/800候选、0技术error；只是已处理候选，不是最终合格示范数。数据准备与现有数据训练/评测并行，不成为小试验的等待条件。

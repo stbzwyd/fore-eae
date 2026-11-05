@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 import traceback
+import external_assignment as external
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -54,6 +55,7 @@ def refresh_gang():
     pending = []
     for arm in ARMS:
         if arm_terminal(arm): continue
+        if external.assigned_elsewhere(WORK, arm, HOST): continue
         if not all(arm_terminal(a) for a in ARMS[:ARMS.index(arm)]):continue
         if arm=='s' and not (WORK/'S_READY.json').exists():continue
         try: claim = lock_file(WORK/'claims'/f'{arm}.lock')
@@ -199,6 +201,7 @@ def run():
     NODE.mkdir(parents=True, exist_ok=True)
     with lock_file(NODE/'queue.lock'):
         while not all(arm_terminal(a) for a in ARMS):
+            external.sync_results(WORK, NAMES)
             if not (WORK/'DEPLOY_READY.json').exists():
                 state('WAIT_ENVIRONMENT_DEPLOYMENT'); time.sleep(20); continue
             if not (WORK/'input_copy/b0_COMPLETE.json').exists():
@@ -209,12 +212,14 @@ def run():
             allocated = False
             for arm in ARMS:
                 if arm_terminal(arm): continue
+                if external.assigned_elsewhere(WORK, arm, HOST): continue
                 if not all(arm_terminal(a) for a in ARMS[:ARMS.index(arm)]):continue
                 if arm=='s' and not (WORK/'S_READY.json').exists():continue
                 try: claim = lock_file(WORK/'claims'/f'{arm}.lock')
                 except BlockingIOError: continue
                 try:
                     if arm_terminal(arm): continue
+                    if external.assigned_elsewhere(WORK, arm, HOST): continue
                     allocation = acquire_gpus()
                     if allocation is None: continue
                     allocated = True
@@ -223,7 +228,10 @@ def run():
                 finally:
                     claim.close()
             if not allocated:
-                state('WAIT_FOUR_FREE_OR_OTHER_HOST', arms={a:read(WORK/'arms'/a/'OWNER.json') for a in ARMS})
+                pending = {a:external.assignment(WORK, a) for a in ARMS
+                           if not arm_terminal(a) and external.assigned_elsewhere(WORK, a, HOST)}
+                state('WAIT_EXTERNAL_TRAINING' if pending else 'WAIT_FOUR_FREE_OR_OTHER_HOST',
+                      external_assignments=pending, arms={a:read(WORK/'arms'/a/'OWNER.json') for a in ARMS})
                 time.sleep(20)
         state('TRAINING_TERMINAL', arms={a:read(WORK/'arms'/a/'TERMINAL.json') for a in ARMS})
         refresh_gang()

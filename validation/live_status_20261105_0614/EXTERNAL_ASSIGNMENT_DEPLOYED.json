@@ -1,0 +1,378 @@
+{
+  "h20-4": {
+    "status": "EXTERNAL_P_ASSIGNED_AND_CPU_RELOADED",
+    "host": "h20-4",
+    "utc": "2026-11-05T06:19:10.120575+00:00",
+    "assignment": {
+      "status": "ASSIGNED_EXTERNAL",
+      "arm": "p",
+      "assigned_host": "a100-3",
+      "utc": "2026-11-05T06:19:08.102022+00:00",
+      "reason": "User authorizes A100 training; existing A100 data and idle GPUs are available",
+      "source_training_name": "sep2x2_20261105_plain_s42",
+      "external_result_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/external_results/p.json",
+      "not_a_training_result": true
+    },
+    "stopped_cpu": [
+      {
+        "pid": 2020557,
+        "start_ticks": 854302486,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+          "--supervise"
+        ]
+      },
+      {
+        "pid": 2171419,
+        "start_ticks": 854306360,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_eval.py",
+          "--supervise"
+        ]
+      },
+      {
+        "pid": 420021,
+        "start_ticks": 854264377,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_eval.py"
+        ]
+      },
+      {
+        "pid": 2021064,
+        "start_ticks": 854302491,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+          "--run"
+        ]
+      }
+    ],
+    "started_cpu": [
+      {
+        "pid": 630612,
+        "script": "h20_queue.py",
+        "identity": {
+          "pid": 630612,
+          "start_ticks": 854583698,
+          "argv": [
+            "/usr/bin/python3",
+            "-u",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+            "--supervise"
+          ]
+        },
+        "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/nodes/h20-4/h20_queue.py.external_1793859548115081425.log"
+      },
+      {
+        "pid": 630643,
+        "script": "h20_eval.py",
+        "identity": {
+          "pid": 630643,
+          "start_ticks": 854583698,
+          "argv": [
+            "/usr/bin/python3",
+            "-u",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_eval.py",
+            "--supervise"
+          ]
+        },
+        "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/nodes/h20-4/h20_eval.py.external_1793859548117395217.log"
+      }
+    ],
+    "node_current": {
+      "phase": "WAIT_EXTERNAL_TRAINING",
+      "utc": "2026-11-05T06:19:08.212751+00:00",
+      "host": "h20-4",
+      "owner": {
+        "pid": 631135,
+        "start_ticks": 854583702
+      },
+      "lastheartbeat": "2026-11-05T06:19:08.212794+00:00",
+      "external_assignments": {
+        "p": {
+          "status": "ASSIGNED_EXTERNAL",
+          "arm": "p",
+          "assigned_host": "a100-3",
+          "utc": "2026-11-05T06:19:08.102022+00:00",
+          "reason": "User authorizes A100 training; existing A100 data and idle GPUs are available",
+          "source_training_name": "sep2x2_20261105_plain_s42",
+          "external_result_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/external_results/p.json",
+          "not_a_training_result": true
+        }
+      },
+      "arms": {
+        "p": {},
+        "c": {},
+        "moda": {},
+        "s": {}
+      },
+      "step": 0,
+      "child_alive": false
+    },
+    "gpu_processes_signalled": false
+  },
+  "h20-1": {
+    "status": "EXTERNAL_P_ASSIGNED_AND_CPU_RELOADED",
+    "host": "h20-1",
+    "utc": "2026-11-05T06:19:46.415718+00:00",
+    "assignment": {
+      "status": "ASSIGNED_EXTERNAL",
+      "arm": "p",
+      "assigned_host": "a100-3",
+      "utc": "2026-11-05T06:19:08.102022+00:00",
+      "reason": "User authorizes A100 training; existing A100 data and idle GPUs are available",
+      "source_training_name": "sep2x2_20261105_plain_s42",
+      "external_result_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/external_results/p.json",
+      "not_a_training_result": true
+    },
+    "stopped_cpu": [
+      {
+        "pid": 376076,
+        "start_ticks": 787359309,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+          "--supervise"
+        ]
+      },
+      {
+        "pid": 376257,
+        "start_ticks": 787359314,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+          "--run"
+        ]
+      }
+    ],
+    "started_cpu": [
+      {
+        "pid": 647280,
+        "script": "h20_queue.py",
+        "identity": {
+          "pid": 647280,
+          "start_ticks": 787643976,
+          "argv": [
+            "/usr/bin/python3",
+            "-u",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+            "--supervise"
+          ]
+        },
+        "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/nodes/h20-1/h20_queue.py.external_1793859584411716745.log"
+      }
+    ],
+    "node_current": {
+      "phase": "WAIT_NIGHT_WINDOW",
+      "utc": "2026-11-05T06:19:44.502546+00:00",
+      "host": "h20-1",
+      "owner": {
+        "pid": 647431,
+        "start_ticks": 787643981
+      },
+      "lastheartbeat": "2026-11-05T06:19:44.502583+00:00",
+      "admission": {
+        "allowed": false,
+        "reason": "WAIT_NIGHT_WINDOW",
+        "host_key": "h20-1",
+        "mode": "night",
+        "timezone": "Asia/Shanghai",
+        "window": "22:00\u201308:00",
+        "at_beijing": "2026-11-05T14:19:44.502272+08:00",
+        "next_open_beijing": "2026-11-05T22:00:00+08:00",
+        "next_boundary_beijing": "2026-11-05T22:00:00+08:00",
+        "seconds_until_open": 27615.497728,
+        "existing_work": "finish naturally; no preemption",
+        "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+      },
+      "step": 0,
+      "child_alive": false
+    },
+    "gpu_processes_signalled": false
+  },
+  "h20-2": {
+    "status": "EXTERNAL_P_ASSIGNED_AND_CPU_RELOADED",
+    "host": "h20-2",
+    "utc": "2026-11-05T06:19:49.649298+00:00",
+    "assignment": {
+      "status": "ASSIGNED_EXTERNAL",
+      "arm": "p",
+      "assigned_host": "a100-3",
+      "utc": "2026-11-05T06:19:08.102022+00:00",
+      "reason": "User authorizes A100 training; existing A100 data and idle GPUs are available",
+      "source_training_name": "sep2x2_20261105_plain_s42",
+      "external_result_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/external_results/p.json",
+      "not_a_training_result": true
+    },
+    "stopped_cpu": [
+      {
+        "pid": 824407,
+        "start_ticks": 854284599,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+          "--supervise"
+        ]
+      },
+      {
+        "pid": 824438,
+        "start_ticks": 854284603,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+          "--run"
+        ]
+      }
+    ],
+    "started_cpu": [
+      {
+        "pid": 1771915,
+        "script": "h20_queue.py",
+        "identity": {
+          "pid": 1771915,
+          "start_ticks": 854569403,
+          "argv": [
+            "/usr/bin/python3",
+            "-u",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+            "--supervise"
+          ]
+        },
+        "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/nodes/h20-2/h20_queue.py.external_1793859587645178460.log"
+      }
+    ],
+    "node_current": {
+      "phase": "WAIT_NIGHT_WINDOW",
+      "utc": "2026-11-05T06:19:47.744245+00:00",
+      "host": "h20-2",
+      "owner": {
+        "pid": 1771916,
+        "start_ticks": 854569408
+      },
+      "lastheartbeat": "2026-11-05T06:19:47.744289+00:00",
+      "admission": {
+        "allowed": false,
+        "reason": "WAIT_NIGHT_WINDOW",
+        "host_key": "h20-2",
+        "mode": "night",
+        "timezone": "Asia/Shanghai",
+        "window": "22:00\u201308:00",
+        "at_beijing": "2026-11-05T14:19:47.743956+08:00",
+        "next_open_beijing": "2026-11-05T22:00:00+08:00",
+        "next_boundary_beijing": "2026-11-05T22:00:00+08:00",
+        "seconds_until_open": 27612.256044,
+        "existing_work": "finish naturally; no preemption",
+        "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+      },
+      "step": 0,
+      "child_alive": false
+    },
+    "gpu_processes_signalled": false
+  },
+  "h20-3": {
+    "status": "EXTERNAL_P_ASSIGNED_AND_CPU_RELOADED",
+    "host": "h20-3",
+    "utc": "2026-11-05T06:19:53.080793+00:00",
+    "assignment": {
+      "status": "ASSIGNED_EXTERNAL",
+      "arm": "p",
+      "assigned_host": "a100-3",
+      "utc": "2026-11-05T06:19:08.102022+00:00",
+      "reason": "User authorizes A100 training; existing A100 data and idle GPUs are available",
+      "source_training_name": "sep2x2_20261105_plain_s42",
+      "external_result_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/external_results/p.json",
+      "not_a_training_result": true
+    },
+    "stopped_cpu": [
+      {
+        "pid": 1069571,
+        "start_ticks": 854305623,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+          "--supervise"
+        ]
+      },
+      {
+        "pid": 1070568,
+        "start_ticks": 854305628,
+        "argv": [
+          "/usr/bin/python3",
+          "-u",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+          "--run"
+        ]
+      }
+    ],
+    "started_cpu": [
+      {
+        "pid": 876237,
+        "script": "h20_queue.py",
+        "identity": {
+          "pid": 876237,
+          "start_ticks": 854590590,
+          "argv": [
+            "/usr/bin/python3",
+            "-u",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/h20_queue.py",
+            "--supervise"
+          ]
+        },
+        "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/nodes/h20-3/h20_queue.py.external_1793859591077149988.log"
+      }
+    ],
+    "node_current": {
+      "phase": "WAIT_NIGHT_WINDOW",
+      "utc": "2026-11-05T06:19:51.179856+00:00",
+      "host": "h20-3",
+      "owner": {
+        "pid": 877191,
+        "start_ticks": 854590595
+      },
+      "lastheartbeat": "2026-11-05T06:19:51.179907+00:00",
+      "admission": {
+        "allowed": false,
+        "reason": "WAIT_NIGHT_WINDOW",
+        "host_key": "h20-3",
+        "mode": "night",
+        "timezone": "Asia/Shanghai",
+        "window": "22:00\u201308:00",
+        "at_beijing": "2026-11-05T14:19:51.179403+08:00",
+        "next_open_beijing": "2026-11-05T22:00:00+08:00",
+        "next_boundary_beijing": "2026-11-05T22:00:00+08:00",
+        "seconds_until_open": 27608.820597,
+        "existing_work": "finish naturally; no preemption",
+        "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+      },
+      "step": 0,
+      "child_alive": false
+    },
+    "gpu_processes_signalled": false
+  }
+}

@@ -1,0 +1,103 @@
+[
+  {
+    "observed_utc": "2026-11-05T06:25:22.486720+00:00",
+    "eval_machine": "A100-3",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/RESULTS_A100.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/RESULTS_A100.md"
+    ],
+    "evaluation_id": "ainterp_20261031_e0_i1e4w01_r0/final_behavior",
+    "name": "E4 w0.1完整E0同批配对",
+    "status": "COMPLETE",
+    "seed": 42,
+    "data_change": "偏好损失w0.1；相对同机FM42",
+    "train_machine_batch": "A100-3 / explore E4 seed42",
+    "eval_batch": "ainterp_20261031_original",
+    "eval_set_n": "160/160共同场景；冻结E0判据",
+    "panels": {
+      "arm": "FM86/106 → E4 102/106",
+      "object": "91/97 → 92/97",
+      "push": "56/180 → 59/180",
+      "remaining": "31/118 → 33/118",
+      "step": "633/658 → 628/658"
+    },
+    "whole": "E1另报；此项为步骤评测",
+    "verdict": "换手+15.09pp(17赢1输)，其他面板幅度小；不能代替整任务保持。"
+  },
+  {
+    "observed_utc": "2026-11-05T06:25:22.486720+00:00",
+    "eval_machine": "A100-3",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/RESULTS_A100.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/RESULTS_A100.md"
+    ],
+    "evaluation_id": "ainterp_20261031_e0_i2press43_r0/final_behavior",
+    "name": "press seed43完整E0同批配对",
+    "status": "COMPLETE",
+    "seed": 43,
+    "data_change": "加入press→raise示范；相对FM43",
+    "train_machine_batch": "A100-3 / press seed43",
+    "eval_batch": "ainterp_20261031_original",
+    "eval_set_n": "160/160共同场景",
+    "panels": {
+      "arm": "91/106 → 95/106",
+      "object": "89/97 → 94/97",
+      "push": "79/180 → 67/180",
+      "remaining": "31/118 → 39/118",
+      "step": "624/658 → 620/658"
+    },
+    "whole": "press→raise 0/18→8/18；raise→press 11/60→9/60",
+    "verdict": "目标动作学会；push下降6.67pp，配对CI[-13.11,-0.56]pp，同时报告收益和代价。"
+  },
+  {
+    "observed_utc": "2026-11-05T06:25:22.486720+00:00",
+    "eval_machine": "A100-3",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/RESULTS_A100.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/RESULTS_A100.md"
+    ],
+    "evaluation_id": "a100r2add_20261031_e1_fm42cfg15_screen2/final_paired",
+    "name": "CFG1.5 screen2完整同场景配对",
+    "status": "COMPLETE",
+    "seed": 42,
+    "data_change": "FM42推理CFG1.5；screen2 episodes20–39",
+    "eval_batch": "a100r2_20261030_screen2",
+    "eval_set_n": "160共同场景",
+    "whole": "FM101/160 → CFG95/160；16赢22输；Δ−3.75pp，95%CI[-11.25,+3.75]pp",
+    "verdict": "本批点估计下降小于5pp，不能沿用每次均下降8–12pp的概括；旧线收尾决定不变。"
+  },
+  {
+    "observed_utc": "2026-11-05T06:25:22.486720+00:00",
+    "eval_machine": "A100-3",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/RESULTS_A100.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/RESULTS_A100.md"
+    ],
+    "evaluation_id": "ainterp_20261031_e1_i1e4w01_r0/partial151",
+    "name": "E4 w0.1整任务共同151场",
+    "status": "PARTIAL",
+    "seed": 42,
+    "data_change": "同批FM42 vs E4 w0.1",
+    "eval_batch": "ainterp_20261031_original",
+    "eval_set_n": "共同151/160",
+    "whole": "FM105/151 → E4 76/151；5赢34输；Δ−19.21pp，95%CI[-26.49,-11.92]pp",
+    "verdict": "尚未完成；未跑场景不补0。跟随收益伴随执行代价。"
+  },
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_e1/partial97_061542",
+    "name": "瓶颈双seed E1最新共同97场",
+    "status": "PARTIAL",
+    "seed": "FM42 / bottleneck42 / bottleneck43",
+    "data_change": "纯FM瓶颈同机确认",
+    "train_machine_batch": "历史B0后训练",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "eval_set_n": "共同97/160；FM与bn42各已完成160",
+    "whole": "全量FM106/160，bn42 99/160；共同97场FM63，bn42 63，bn43 57",
+    "verdict": "s43未完成，不能用57/97与完整106/160作直接比较；同共同场景s43少6个。",
+    "observed_utc": "2026-11-05T06:15:42.676056+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/H20_SNAPSHOT_061542.json"
+    ]
+  }
+]
