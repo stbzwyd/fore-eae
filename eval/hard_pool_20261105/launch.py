@@ -87,7 +87,7 @@ def main():
    try:os.kill(pid,sig)
    except ProcessLookupError:pass
  eae_launch.subprocess=Proxy();eae_launch.os=OsProxy()
- args=['--name',job['name'],'--checkpoint',job['checkpoint'],'--variant','check','--arm','step' if job['kind']=='e0' else 'fixed','--execute','25','--tasks',','.join(job['tasks']),'--episodes',','.join(map(str,job['episodes'])),'--gpus',a.gpus,'--sims-per-gpu',str(a.sims_per_gpu),'--replicate',str(job['replicate']),'--port-base',str(job['port_base']),'--max-retries',str(job.get('max_retries',3))]
+ args=['--name',job['name'],'--checkpoint',job['checkpoint'],'--variant',job.get('variant','check'),'--arm','step' if job['kind']=='e0' else 'fixed','--execute','25','--tasks',','.join(job['tasks']),'--episodes',','.join(map(str,job['episodes'])),'--gpus',a.gpus,'--sims-per-gpu',str(a.sims_per_gpu),'--replicate',str(job['replicate']),'--port-base',str(job['port_base']),'--max-retries',str(job.get('max_retries',3))]
  if job['kind']=='e0':args+=['--expert-source',str(job['expert_panel']['root'])]
  if job.get('scene_panel'):args+=['--scene-panel',job['scene_panel']]
  sys.argv=[str(EVAL/'eae_launch.py'),*args]

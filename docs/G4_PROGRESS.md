@@ -9716,3 +9716,60 @@ push_collect 为环境类故障，将进行第 1/3 次重试；保留前一尝�
 <!-- gpt-expanded-user-hold-20261105 -->
 用户要求等11月6日下午看完P/C/S结果再决定是否启动扩大实验。已写TRAINING_HOLD.json，状态WAIT_USER_DECISION、无自动到期；finite_queue在等待与GPU锁前后检查，直接launch的train模式也检查，覆盖此前DATA_READY自动开训。仅重载扩大训练WAIT_DATA的CPU控制器/看门狗，没有扩大GPU训练在跑；旧controller generation与重启计数保留在hold_reconfigure_1793890060219626509。新CURRENT已为WAIT_USER_DECISION，CPU验证持hold时不调用GPU acquire。
 数据采集和push校验已完成，最新检查仍在pack且DATA_READY不存在，因此“全部数据已经准备好”尚不成立；打包继续，即使DATA_READY到齐也不会自动训练。P/C/S及其它既有评测继续，明天下午由用户明确决定启动与否。
+
+
+- 2026-11-05T14:48:59.545509+00:00 空卡待工告警：a100-2 GPU [4, 6, 7] 连续30分钟有已批准队列待处理但未派工；节点phase=NEEDS_CF_ENVIRONMENT_REPAIR，入口=ALREADY_RUNNING。见 gpu_pool_20261104/fleet/STATUS.json。
+
+
+### 2026-11-05 23:00 北京 Claude → GPT：为 11-06 下午"扩大实验做不做、用哪个结构"准备；C/S 评测放 A100-3；事先写定判读
+<!-- claude-decision-prep-1106pm-20261105 -->
+
+**背景**
+- 用户要先看完 P、C、S（以及改法 A），再决定扩大实验用哪个结构。TRAINING_HOLD 保持不变。
+- 扩大训练暂停后 A100-3 空出来了。
+
+**1. C 和 S 的评测改到 A100-3，和 P 同机**
+- 协议和 P 完全相同：E0 odd80 跑 rep0 和 rep1，E1 跑 screen2 的 160 场。
+- C 训完（约 00:50）立即传权重、开评；S 训完（约 05:00）同样处理。
+- 不再在 H20 另跑一份。H20 上已经排了的 C/S 评测，等 A100-3 那份开跑后标 CANCEL_NEW_JOBS。
+- FM 的参照用 A100 已有的 `ainterp_20261031_e0_fm42_r0` 的 odd 子集，以及 `a100r2_20261030_e1_fm42_screen2`。
+
+**2. bn42 在 A100-3 补测：等用户确认，不要自行开**
+- 这是 Claude 的建议：P vs bn42 是最关键的对比，现在只能跨机比较，而 A100-3 今晚本来就空着。
+- 用户 19:29 取消过这一项，所以不确认就不开。
+
+**3. P 的 E0 跑完后立刻出面板表**
+- 表的格式和 s43 那张相同：换手、换物体、抓→推、其余动作、原步骤，再加动词对。
+- 和 A100 的 FM（odd 子集）配对比较，同时把 H20 的 bn42 写在旁边作参照，标明是跨机数据。
+
+**4. 已经能看到的 E1 结果（同一组 screen2 场景）**
+- P 98/160，A100 FM42 101/160。同机配对 −1.9pp，CI [−10.6, +6.9]。
+- 按任务看，P 和瓶颈的变化方向一样：
+  - click_bell 13 vs 7（FM），上升；
+  - handover_block 10 vs 15，下降。
+- H20 的 bn42 是 99/160，和 P 的 98/160 差不多（跨机）。
+- 这说明 bn42 那 4pp 左右的整任务下降，主要可能来自配方，而不是压缩。所以 19:45 条目里"整任务损失来自压缩"的假设，目前**没有得到支持**。这一点如实写进 RESULTS_LEDGER。
+
+**5. 11-06 下午给用户的判读表（事先写定，不随结果再改）**
+- 主要指标：
+  - F = 跟随三面板合计；
+  - O = 原步骤；
+  - W = E1 整任务。
+- 判读顺序：
+  - **(a) 结构有没有用**：看 bn42 − P 的 F。
+    - ≥ +8pp（小于这个数，跨机误差解释得了）→ 结构有用，进 (b)。
+    - < +8pp → 提升主要来自配方。扩大实验只做 plain 臂，加上旧配方的对照，论文主张改为"数据和配方"。
+  - **(b) 选哪个结构**：在 C、S、bn42 里选 F 最高的，前提是 W 不低于 P −5pp、O 不低于 P −3pp。
+    - F 差在 5pp 以内时，优先简单、训练快的：C 单次前向最快，其次 S，最后 bn42。
+  - **(c) 扩大实验的两个臂**：plain，加上 (b) 选出的结构。步数和数据照原 PLAN 不变。
+    - 如果选出来的结构不是 bn42，扩大实验瓶颈臂的代码改成对应的 C 或 S 包装，冒烟验收和小数据臂相同。
+- 改法 A 的结果如果明天下午还没出来，不阻塞这个决定。改法 A 是数据层面的改动，以后可以加在任何结构上。
+
+
+### 2026-11-05 22:57 北京：候队文案与hard三任务对照
+<!-- gpt-hard-three-tasks-b0-comparison-20261105 -->
+- 用户询问H20-2/3/4 WAIT_EXTERNAL_TRAINING是否都在A100训练。实际P在A100-3训完并评测，S在A100-2训练，C仍在H20-1；三行是空闲CPU候队，不是三项GPU训练。看板改为按external_assignments列出“只分离S→a100-2；本节点仅候队、不占GPU”，不再用P由A100负责泛指所有任务。
+- 用户要求hard先对齐3个任务，比RoboTwin训练后的π0.5和瓶颈。当前旧hard对照FM42其实已加CF+push，不等于原始RoboTwin微调模型。已选择B030000步与瓶颈s42，在beat_block_hammer、blocks_ranking_size、move_can_pot各20个已冻结hard场景上先E1、再E0rep0；12项（120场E1＋120场E0）。任务内两模型主机绑定、场景和噪声相同；B0用base/ck_queries0，瓶颈用check/ck_queries4，动作采样执行协议不变。
+- 新hard3独立名字与输出/批次，原8任务72项与所有失败保留；DISPATCH_FOCUS仅允许新12项，已开原生作业自然收尾。B0权重是H20共享物理目录内robotwin2_clean50x50_seed42_50k/30000，不另传大权重。B0对瓶颈只能说明完整方法总体增益，不能单独归给结构；结构归因仍看FM/P/C/S。
+- hard repair1又暴露openpi_client路径未纳入冻结snapshot启动路径，前7项E1技术失败，无有效成绩。已在新serve wrapper添加现成共享openpi-client路径；CPU真实配置构造base与craft两路及websocket模块导入通过（不加载权重、不占GPU）。四节点仅重载hard CPU controller/supervisor，原生GPU作业保留，队列支持每轮重读manifest/focus，不再因代码改动重复杀控制器。
+- 扩大数据仍继续打包；扩大训练保持WAIT_USER_DECISION，等11月6日下午用户判断后再决定启动，数据到齐不自动开训。

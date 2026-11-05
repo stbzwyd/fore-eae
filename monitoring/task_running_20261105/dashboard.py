@@ -242,7 +242,9 @@ def shared_queue_rows(remote, now, paused_queues=()):
             cards_needed = len(value.get('gpus') or []) or 4
             detail = (stage+'；' if stage else '')+f'需同机{cards_needed}张空卡；'+window
             if phase == 'WAIT_EXTERNAL_TRAINING':
-                detail = 'P由A100负责；C和S可并行，S先于分岔帧加权；'+window
+                targets = '; '.join(arm_names.get(a,a)+'→'+v.get('assigned_host','其它节点')
+                    for a,v in (value.get('external_assignments') or {}).items())
+                detail = '外部分配：'+(targets or '已有任务在其它节点执行')+'；本节点仅候队、不占GPU；ModA在S后；'+window
             waits.append([host+' '+name, phase, detail,
                           beijing(value.get('utc'))])
     value = {} if 'blind_prompt' in paused_queues else remote.get('blind_prompt', {})
@@ -357,15 +359,17 @@ def render(snapshot, now=None):
     hard = remote.get('hard_pool', {})
     for job in hard.get('jobs', []):
         row = dict(host=job['host'], gpu=str(job.get('gpu', '?')), name=job['name'], workload='eval',
-            purpose='hard随机化：同一任务的FM/bn42/bn43绑定同机，固定同批场景',
+            purpose=('hard三任务：同批场景比较B0与瓶颈s42' if job['name'].startswith('hard3_') else
+                     '旧hard作业收尾：同一任务模型绑定同机，固定同批场景'),
             progress=f"{job.get('progress', {}).get('episodes') or 0}/{job.get('progress', {}).get('expected') or 20} 场",
             started=beijing(job.get('started_utc')), eta='按实际进度更新', observed=beijing(job.get('utc')))
         fresh = (not remote.get('connection_error') and age(remote.get('observed_utc'), now) <= MAX_AGE
                  and age(job.get('utc'), now) <= MAX_AGE)
         (running if fresh else uncertain).append(row)
     if hard.get('ready', {}).get('pending_jobs'):
-        waits.append(['H20 hard多机池', '空卡即派工；四卡齐备优先S',
-            f"剩余 {hard['ready']['pending_jobs']} 项；任务内三模型同机；未完成的专家标定另列",
+        label = 'H20 hard三任务 B0/瓶颈' if hard.get('focus', {}).get('enabled') else 'H20 hard多机池'
+        waits.append([label, '空卡即派工；四卡齐备优先训练',
+            f"剩余 {hard['ready']['pending_jobs']} 项；任务内对照同机；未完成的专家标定另列",
             beijing(hard['ready'].get('utc'))])
     local_running, local_uncertain, local_waits = shared_queue_rows(
         dict(observed_utc=snapshot.get('observed_utc'), pilots=snapshot.get('a100_pilots', [])), now)
