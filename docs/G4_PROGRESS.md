@@ -9492,3 +9492,83 @@ P17:29完成5000步；中转57.2%，评测待权重验收。C原17:30启动被UI
 - ModA独立错误是DataLoader spawn不能pickle局部ModAStepDataset，并非全部都是权限问题。将原类实现移到模块顶层moda_spawn_data，采样、数据比例、引用帧和损失不变；10万次采样0.332、参考随机访问、pickle回环及真实H20模块类型pickle检查通过。原失败已归档后重排，不影响C在跑模型。
 - 数据continuation原来push_collect强等A100-2全部8卡、会被外来GPU5挡住。现按获得的实际空卡列表执行既有push采集，场景/候选与训练batch不改；空卡不足则等，不碰外来任务。CPU检查跳过GPU5与无空卡/关闭时段分支通过。仅重载WAIT_VALID_CF的CPU keeper，采集GPU worker不动。
 - 完整结果与安排评议：validation/live_review_20261105_1145/REVIEW.md。优先变体整任务/未见CF/hard、S先于ModA是本次研究建议，尚未据此自动取消空错队列或重排训练。实际仍C→ModA→S，扩大数据独立继续。
+
+
+### 2026-11-05 19:57 北京：CRAFT 自动执行
+
+训练控制器心跳超过1200秒；仅重启控制器，保留并收养durable trainer。
+
+
+### 2026-11-05 19:57 北京：CRAFT 自动执行
+
+训练控制器已退出，执行第3/3次恢复；已完成/失败训练不重跑。
+
+
+### 2026-11-05 19:57 北京：CRAFT 自动执行
+
+扩大训练有限队列已启动；等合并 CF 的 DATA_READY 和 A100-3 全8卡空闲，不占用当前 AUX03 的卡。
+
+
+### 2026-11-05T12:34:31.129792+00:00 扩大数据自动执行
+
+扩大数据技术恢复暂停，错误原件保留：
+```
+Traceback (most recent call last):
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/recover_data_20261105.py", line 134, in <module>
+    try: run()
+         ^^^^^
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/recover_data_20261105.py", line 74, in run
+    raise RuntimeError('CF technical failures retained; not expert infeasibility: '+str(result_path))
+RuntimeError: CF technical failures retained; not expert infeasibility: /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/scale16_s2000000_20261104_attempt2_shorttmp/COLLECTION_STATUS.json
+
+```
+
+
+### 2026-11-05 20:35 北京：执行S提前、并行与hard空卡派工
+<!-- gpt-s-priority-hard-pool-deployed-20261105 -->
+
+- 已将H20小数据队列改为P→C/S→ModA。C与S不互等；ModA须等S实际入场或已终结，不能仅凭陈旧STARTED收据越过S。四节点CPU队列已重载；原C durable runner PID3838418/start_ticks789616466保留，无模型重启。20:32实测C在H20-1 GPU4–7，S1第720/1000步，finite=true，FM0.004205；随后main4000更新。S_READY=true、四卡请求仅S，尚无S训练进程。
+- 新hard空卡池已部署H20-1/2/3/4，并有各节点心跳。冻结72项：8任务×3模型×E1rep0/E0rep0/E0rep1；同一任务三个模型绑定首次实际分配的主机与同批场景，不同任务可跨节点。四卡齐备优先给小训练，剩余单卡可跑hard。仍遵守全天/夜间准入及他人进程隔离。20:32四节点72项均PENDING，无hard rollout结果；H20-4实测8卡有进程，H20-2/3在等22:00夜间准入。
+- 更正19:45决策中的事实判断：8任务hard场景齐了，但B0标定0/8完成，CF可行性也未全部完成；不能写“专家标定齐了”。已有冻结场景的模型rollout先独立运行；依赖标签的最终统计等标定齐后补，不把原始rollout当专家可行子集结论。
+- 发现FM42权重只在H20-4私有目录。本轮仅复制这12,440,172,726字节/16文件到共享/data规范checkpoint目录，20:21全部回读SHA256通过，原件不动，收据在共享hard工作目录fm_copy/COMPLETE.json。bn42/bn43复用已有共享真实文件；没有重拷数百GB数据。
+- hard和小训练优先于新增第4层派工，正在跑的第4层作业保留。CPU重载暴露旧状态记录uid=0、实际进程uid=1016及不同代码根路径导致误判；按当前用户+PID起始时间+精确argv重新接管，旧误判和ALL_TERMINAL已归档，原生GPU进程未杀。
+- P已在A100-3本地评测，H20三个同名重复评测已列入CANCEL_NEW_JOBS，不能因权重传完再开重复。bn42按用户要求先引用H20既有结果，差异大再复测。
+- 20:32本地看板：P E0两轮各16/80，E1 48/160；扩大候选779/800（这不是DATA_READY，剩余push采集、验证打包后才开扩大训练）。看板仍每5分钟刷新并加入hard池；训练耗时1.4秒/步是P实测，不推广成扩大瓶颈也只需4小时。
+- CPU验证：S并行/优先、防陈旧S收据、hard任务主机绑定、11项原资源池检查及看板检查通过。新代码不改冻结模型/训练/评测worker。实现和收据见eval/hard_pool_20261105、validation/s_priority_hard_20261105。
+
+
+### 2026-11-05T12:42:28.140501+00:00 扩大数据自动执行
+
+扩大采集800候选均已处理；19个原任务专家无法产生抓取pose，原错误保留、不作CF可行性负标签；继续打包其余有效演示。
+
+
+### 2026-11-05T12:42:28.227471+00:00 扩大数据自动执行
+
+数据阶段 push_prepare attempt0 启动，PID 3362113；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_prepare/attempt0/command.log`。
+
+
+### 2026-11-05T12:42:48.446860+00:00 扩大数据自动执行
+
+数据阶段 push_prepare attempt0 COMPLETE，exit=0。
+
+
+### 2026-11-05T12:42:50.162408+00:00 扩大数据自动执行
+
+数据阶段 push_collect attempt0 启动，PID 3362405；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_collect/attempt0/command.log`。
+
+
+### 2026-11-05 20:43 北京：S已在A100-2启动，扩大采集分类修复
+<!-- gpt-s-a1002-parallel-c-and-cf-classification-20261105 -->
+- 20:36新快照A100-2释放7张真空卡，GPU5为外来进程不碰。已将S从H20候卡改为显式外部分配A100-2，先核查共享S claim无在跑stage后写ASSIGNED_EXTERNAL，再配置A100按臂分配（P仍A100-3）。20:41:52 S在GPU0–3启动smoke50，durable runner PID3361125/start_ticks451608927；step0是初始化，未宣称50步通过。通过后同4卡S1 1000+main4000，配方和batch不变。C继续H20-1 GPU4–7。
+- CPU inspect冷启动100秒超时，作为工程诊断保留，不当科学失败、不挡已批准冒烟。A100-2按实际空卡锁执行；扩大8卡训练仍A100-3优先，不能用扩大数据优先级把A100-2的S无故挡住。S完成收据桥只发布真实terminal，不复制P固定传输、不伪造checkpoint_ready。ModA仍排S后，不会抢先。
+- 扩大采集20:34已处理800/800，781个有result，19个execution_error均为原任务专家play_once→grasp_actor无法产生target_pose；涉及place_container_plate14、place_object_basket3、place_can_basket2。原TECHNICAL_FAILURES报告和错误文件保留，新增逐文件SHA分类BASE_EXPERT_NO_GRASP_POSE，不写CF can_follow=false，不换seed、不补造成功结果。只允许这个精确错误签名继续打包有效示范，未知错误仍单列。
+- 数据continuation已按此恢复，PID3362054，仅后续push采集/校验/打包；不重跑781个有效场景。原来“19个技术错误要补采”的即时说法由这条更正：确定是原任务专家规划失败后，保留失败样本并排除示范，避免同一失败seed无意义重试。DATA_READY仍未完成。
+- 第4层恢复接管后ctrl原指令80/80完成，另外3个原指令runner仍在；空/错未开，暂让给hard/四卡训练。修复了部署门槛引用旧逻辑路径：改读H20真实已完成的bns43 E1 summary（160/160），未新增重复评测。
+
+
+### 2026-11-05T12:46:09.531324+00:00 扩大数据自动执行
+
+扩大采集800候选均已处理；19个原任务专家无法产生抓取pose，原错误保留、不作CF可行性负标签；继续打包其余有效演示。
+
+
+20:47补充：push阶段20:43已经进入collect。核对新旧GPU锁目录后，将A100小试验同时接入旧CF锁；数据恢复显式避开本机已验证存活的S卡组。首次push分配列表含0–3时，在原生GPU任务开始前按精确PID停本数据launcher并保留attempt0；新attempt只获取S以外空卡，不动S、不碰GPU5外来进程。第4层误判已恢复为1个原指令COMPLETE、3个原指令RUNNING，空/错待派工；当前并无hard模型结果。

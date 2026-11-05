@@ -85,6 +85,24 @@ def shared_blind_prompt(shared, host):
     return result
 
 
+def shared_hard_pool(shared):
+    work = Path(shared)/'validation/hard8_20261104_h20/elastic_20261105'
+    manifest = read(work/'MANIFEST.json')
+    lookup = {j['name']: j for j in manifest.get('jobs', [])}
+    result = dict(ready=read(work/'READY_PENDING.json'), nodes=[], jobs=[])
+    for path in sorted((work/'nodes').glob('h20-*/CURRENT.json')):
+        value = read(path)
+        result['nodes'].append({k:value.get(k) for k in ('host','utc','phase')})
+        for name, rec in value.get('jobs', {}).items():
+            if rec.get('status') != 'RUNNING' or rec.get('machine') != value.get('host'):
+                continue
+            job = lookup.get(name, {})
+            summary = read(Path(job['out'])/'summary.json') if job.get('out') else {}
+            result['jobs'].append(dict(rec, name=name, host=value.get('host'), utc=value.get('utc'),
+                kind=job.get('kind'), progress={k:summary.get(k) for k in ('episodes','expected','complete')}))
+    return result
+
+
 def feasibility_progress(shared, request):
     """Read the actual expert worker; ALLOCATED alone carries no progress."""
     name = request.get('name', '')
@@ -169,6 +187,7 @@ def collect(root, area, host):
         result['downloads'] = downloads(CANONICAL)
         result['pilots'] = shared_pilots(SHARED)
         result['blind_prompt'] = shared_blind_prompt(SHARED, host)
+        result['hard_pool'] = shared_hard_pool(SHARED)
     return result
 
 

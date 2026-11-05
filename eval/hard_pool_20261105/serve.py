@@ -1,0 +1,13 @@
+"""Original isolated FM/bottleneck services using physical shared assets."""
+from pathlib import Path
+import sys,argparse
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'training'))
+sys.path.insert(0,str(ROOT/'eval/craft_h20_20261101'))
+import eae_config
+from isolated_boot import run
+if __name__=='__main__':
+ p=argparse.ArgumentParser(add_help=False);p.add_argument('--hard-service',choices=['plain','craft'],required=True)
+ a,rest=p.parse_known_args();sys.argv=[sys.argv[0],*rest]
+ eae_config.CONTROL=Path('/data/yandong.wang/workspace/fore/h20_shared_20261104')
+ run(craft=a.hard_service=='craft')

@@ -66,7 +66,7 @@ assert '22:00–08:00' in str(d.shared_queue_rows(remote, now)[2])
 remote['pilots'][0].update(host='h20-4', phase='WAIT_FOUR_FREE_OR_OTHER_HOST')
 assert '全天派工' in str(d.shared_queue_rows(remote, now)[2])
 remote['pilots'][0].update(phase='WAIT_EXTERNAL_TRAINING')
-assert 'P正在A100-3训练' in str(d.shared_queue_rows(remote, now)[2])
+assert 'C和S可并行' in str(d.shared_queue_rows(remote, now)[2])
 local = dict(observed_utc=fresh_utc, a100_pilots=[dict(host='a100-3', utc=fresh_utc,
     phase='RUNNING_smoke50', arm='p', stage='smoke50', gpus=[0,1,2,3], child_alive=True,
     step=3, total=50, started_utc='2026-11-05T02:59:00+00:00')])

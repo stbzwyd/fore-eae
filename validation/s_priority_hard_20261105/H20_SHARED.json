@@ -1,0 +1,270 @@
+{
+  "utc": "2026-11-05T12:32:55.785858+00:00",
+  "hostname": "dsw-256313-7c5577578f-l44qk",
+  "manifest_jobs": 72,
+  "hard_ready": {
+    "utc": "2026-11-05T12:32:44.605087+00:00",
+    "ready": true,
+    "pending_jobs": 72
+  },
+  "gang": {
+    "ready": true,
+    "pending_arms": [
+      "s"
+    ],
+    "gpu_count": 4,
+    "utc": "2026-11-05T12:32:42.896341+00:00",
+    "reason": "Approved small pilots; allow current evals to finish",
+    "owner_host": "h20-4"
+  },
+  "copy": {
+    "status": "PASS",
+    "source": "/home/yandong.wang/a100root/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+    "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+    "files": 16,
+    "total_bytes": 12440172726,
+    "all_files_SHA_verified": true,
+    "physical_copy": true,
+    "utc": "2026-11-05T12:21:01.519418+00:00"
+  },
+  "S_ready": {
+    "status": "PASS",
+    "utc": "2026-11-05T05:27:25.036358+00:00",
+    "checks": [
+      "Real SentencePiece offsets preserve original IDs, exclude state/template/padding, handle empty/Unicode/delimiter text",
+      "Production 3B shape tree exactly equals native Pi0: zero new parameters, no query leaves",
+      "Native CRAFT then S observation conversion retains state-only tokens and exact instruction mask",
+      "Real tiny dual-expert Gemma: changed instruction leaves state KV bitwise unchanged and changes instruction KV; RoPE follows longer prefix",
+      "Masked KV cannot affect real action output; FM gradients finite; sampling and first-candidate API identical"
+    ],
+    "tokenizer_cases": [
+      {
+        "prompt": "grasp the red block with the left arm",
+        "selected_tokens": 8
+      },
+      {
+        "prompt": "push_block\nwith right arm",
+        "selected_tokens": 5
+      },
+      {
+        "prompt": "",
+        "selected_tokens": 0
+      },
+      {
+        "prompt": "Task: grasp the cube, State: is text inside this instruction",
+        "selected_tokens": 13
+      },
+      {
+        "prompt": "\u62ff\u8d77\u84dd\u8272\u65b9\u5757",
+        "selected_tokens": 5
+      }
+    ],
+    "parameter_leaves": 54,
+    "new_parameters": 0,
+    "state_instruction_change_max_abs": 0.0,
+    "instruction_change_max_abs": 2.453125,
+    "gpu_smoke": "PENDING",
+    "speed": "PENDING_REAL_GPU_STEPS",
+    "gpu_started": false,
+    "sources": {
+      "seponly_model.py": "d6669974137d10c63e621606dd390b5d89c38612ee54f30f5321682596e84960",
+      "check_s_cpu.py": "d2e6a36ecbb115a5da15226003864756c8a19ea8e16fda78ef230842f42f7116"
+    }
+  },
+  "C_step": {
+    "step": 720,
+    "finite": true,
+    "metrics": {
+      "fm_loss": 0.004205396864563227,
+      "grad_norm": 0.03618350252509117,
+      "loss": 0.004205396864563227,
+      "param_norm": 1806.843505859375
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-05T12:32:30.892282+00:00"
+  },
+  "pilots": {
+    "h20-4": {
+      "phase": "WAIT_FOUR_FREE_OR_OTHER_HOST",
+      "utc": "2026-11-05T12:32:43.103444+00:00",
+      "host": "h20-4",
+      "owner": {
+        "pid": 609752,
+        "start_ticks": 856786690
+      },
+      "lastheartbeat": "2026-11-05T12:32:43.103506+00:00",
+      "external_assignments": {},
+      "arms": {
+        "p": {},
+        "c": {
+          "host": "h20-1",
+          "owner": {
+            "pid": 1778765,
+            "start_ticks": 789569771
+          },
+          "utc": "2026-11-05T11:40:43.057694+00:00"
+        },
+        "s": {},
+        "moda": {}
+      },
+      "step": 0,
+      "child_alive": false
+    },
+    "h20-1": {
+      "phase": "ADOPTING_s1",
+      "utc": "2026-11-05T12:32:36.299142+00:00",
+      "host": "h20-1",
+      "owner": {
+        "pid": 1258905,
+        "start_ticks": 789843100
+      },
+      "lastheartbeat": "2026-11-05T12:32:36.299178+00:00",
+      "arm": "c",
+      "stage": "s1",
+      "gpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "total": 1000,
+      "step_file": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/arms/c/jobs/s1/STEP.json",
+      "child": {
+        "pid": 3838418,
+        "start_ticks": 789616466
+      },
+      "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/arms/c/jobs/s1/train_1793879309314777566.log",
+      "step": 720,
+      "child_alive": true
+    },
+    "h20-2": {
+      "phase": "WAIT_NIGHT_WINDOW",
+      "utc": "2026-11-05T12:32:37.052600+00:00",
+      "host": "h20-2",
+      "owner": {
+        "pid": 677463,
+        "start_ticks": 856768283
+      },
+      "lastheartbeat": "2026-11-05T12:32:37.052641+00:00",
+      "admission": {
+        "allowed": false,
+        "reason": "WAIT_NIGHT_WINDOW",
+        "host_key": "h20-2",
+        "mode": "night",
+        "timezone": "Asia/Shanghai",
+        "window": "22:00\u201308:00",
+        "at_beijing": "2026-11-05T20:32:37.052340+08:00",
+        "next_open_beijing": "2026-11-05T22:00:00+08:00",
+        "next_boundary_beijing": "2026-11-05T22:00:00+08:00",
+        "seconds_until_open": 5242.94766,
+        "existing_work": "finish naturally; no preemption",
+        "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+      },
+      "step": 0,
+      "child_alive": false
+    },
+    "h20-3": {
+      "phase": "WAIT_NIGHT_WINDOW",
+      "utc": "2026-11-05T12:32:37.909013+00:00",
+      "host": "h20-3",
+      "owner": {
+        "pid": 3417403,
+        "start_ticks": 856789205
+      },
+      "lastheartbeat": "2026-11-05T12:32:37.909061+00:00",
+      "admission": {
+        "allowed": false,
+        "reason": "WAIT_NIGHT_WINDOW",
+        "host_key": "h20-3",
+        "mode": "night",
+        "timezone": "Asia/Shanghai",
+        "window": "22:00\u201308:00",
+        "at_beijing": "2026-11-05T20:32:37.908701+08:00",
+        "next_open_beijing": "2026-11-05T22:00:00+08:00",
+        "next_boundary_beijing": "2026-11-05T22:00:00+08:00",
+        "seconds_until_open": 5242.091299,
+        "existing_work": "finish naturally; no preemption",
+        "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+      },
+      "step": 0,
+      "child_alive": false
+    }
+  },
+  "hard_nodes": {
+    "h20-4": {
+      "utc": "2026-11-05T12:32:44.102849+00:00",
+      "host": "h20-4",
+      "owner": {
+        "pid": 612035,
+        "start_ticks": 856786769
+      },
+      "phase": "RUNNING_OR_WAITING",
+      "counts": {
+        "PENDING": 72
+      },
+      "active": {}
+    },
+    "h20-1": {
+      "utc": "2026-11-05T12:32:44.801059+00:00",
+      "host": "h20-1",
+      "owner": {
+        "pid": 1286105,
+        "start_ticks": 789843496
+      },
+      "phase": "RUNNING_OR_WAITING",
+      "counts": {
+        "PENDING": 72
+      },
+      "active": {}
+    },
+    "h20-2": {
+      "utc": "2026-11-05T12:32:41.150950+00:00",
+      "host": "h20-2",
+      "owner": {
+        "pid": 678790,
+        "start_ticks": 856768680
+      },
+      "phase": "WAIT_NIGHT_WINDOW",
+      "counts": {
+        "PENDING": 72
+      },
+      "active": {}
+    },
+    "h20-3": {
+      "utc": "2026-11-05T12:32:42.075021+00:00",
+      "host": "h20-3",
+      "owner": {
+        "pid": 3484833,
+        "start_ticks": 856789615
+      },
+      "phase": "WAIT_NIGHT_WINDOW",
+      "counts": {
+        "PENDING": 72
+      },
+      "active": {}
+    }
+  },
+  "blind": {
+    "jobs": {},
+    "pid": 1551478,
+    "utc": "2026-11-05T12:30:54.332935+00:00",
+    "machine": "h20-4",
+    "phase": "COMPLETE_WITH_FAILURES",
+    "failure_archive": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/history/stdlib_queue_shadow_20261105T085039Z"
+  },
+  "gpu": "0, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 19041, 100\n1, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 13776, 78\n2, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 17140, 100\n3, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0, 16811, 28\n4, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a, 16847, 48\n5, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 18934, 100\n6, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 17013, 82\n7, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c, 16787, 74\n",
+  "apps": "396890, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 8624\n457735, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 5141\n457736, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 5141\n3231229, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 8610\n3283854, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 5136\n3726179, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 8610\n3743959, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 5136\n3743960, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 3348\n364635, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0, 16802\n364636, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a, 16838\n3789233, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 8616\n3871761, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 5136\n3871760, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 5136\n364637, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 17004\n364638, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c, 16778\n"
+}
