@@ -115,19 +115,27 @@ def run():
     if HOST not in ('h20-1', 'h20-2', 'h20-3', 'h20-4'): raise RuntimeError('H20 node required')
     os.umask(0); NODE.mkdir(parents=True, exist_ok=True)
     with lock(NODE/'queue.lock'):
-        jobs = read(WORK/'MANIFEST.json')['jobs']
         while True:
+            jobs = read(WORK/'MANIFEST.json')['jobs']
+            focus = read(WORK/'DISPATCH_FOCUS.json')
+            allowed = set(focus['names']) if focus.get('enabled') else None
             statuses = refresh(jobs)
             remaining = [j for j in jobs if statuses[j['name']]['status'] not in ('COMPLETE', 'FAILED')]
-            write(WORK/'READY_PENDING.json', dict(utc=utc(), ready=bool(remaining), pending_jobs=len(remaining)))
+            selected = [j for j in remaining if allowed is None or j['name'] in allowed]
+            write(WORK/'READY_PENDING.json', dict(utc=utc(), ready=bool(selected), pending_jobs=len(selected)))
             if not remaining:
                 write(NODE/'CURRENT.json', dict(utc=utc(), host=HOST, owner=identity(os.getpid()),
                       phase='COMPLETE_WITH_FAILURES' if any(v['status']=='FAILED' for v in statuses.values()) else 'COMPLETE',
                       jobs=statuses))
                 write(WORK/'ALL_TERMINAL.json', dict(utc=utc(), jobs=statuses)); return
+            if allowed is not None and not selected:
+                write(NODE/'CURRENT.json', dict(utc=utc(),host=HOST,owner=identity(os.getpid()),
+                      phase='WAIT_FOCUSED_PANEL_REVIEW',jobs=statuses,focus=focus))
+                time.sleep(20);continue
             free = free_cards() if admission.decision(host_key=HOST)['allowed'] else []
             if not train_group_ready(free):
                 for job in jobs:
+                    if allowed is not None and job['name'] not in allowed: continue
                     rec = statuses[job['name']]
                     if not free or rec['status'] != 'PENDING': continue
                     group = WORK/'groups'/job['task']

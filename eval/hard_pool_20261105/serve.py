@@ -4,6 +4,7 @@ import sys,argparse
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'training'))
 sys.path.insert(0,str(ROOT/'eval/craft_h20_20261101'))
+sys.path.insert(0,str(ROOT/'training/small_pilots_20261105/openpi_source/packages/openpi-client/src'))
 import eae_config
 from isolated_boot import run
 if __name__=='__main__':

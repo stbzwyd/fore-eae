@@ -1,0 +1,88 @@
+{
+  "plan": {
+    "tasks": [
+      "beat_block_hammer",
+      "blocks_ranking_size",
+      "move_can_pot"
+    ],
+    "models": [
+      "b0",
+      "bottleneck42"
+    ],
+    "episodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "jobs": [
+      "hard3_20261105_beat_block_hammer_b0_e1r0",
+      "hard3_20261105_beat_block_hammer_bottleneck42_e1r0",
+      "hard3_20261105_blocks_ranking_size_b0_e1r0",
+      "hard3_20261105_blocks_ranking_size_bottleneck42_e1r0",
+      "hard3_20261105_move_can_pot_b0_e1r0",
+      "hard3_20261105_move_can_pot_bottleneck42_e1r0",
+      "hard3_20261105_beat_block_hammer_b0_e0r0",
+      "hard3_20261105_beat_block_hammer_bottleneck42_e0r0",
+      "hard3_20261105_blocks_ranking_size_b0_e0r0",
+      "hard3_20261105_blocks_ranking_size_bottleneck42_e0r0",
+      "hard3_20261105_move_can_pot_b0_e0r0",
+      "hard3_20261105_move_can_pot_bottleneck42_e0r0"
+    ],
+    "full_e1_scenes": 120,
+    "full_e0_scenes": 120,
+    "noise_replicate": 0,
+    "baseline": "B0 pi0.5 RoboTwin clean50x50 30000 steps, no CF",
+    "hold_other_new_hard_jobs": true,
+    "old_results_and_live_workers_preserved": true,
+    "source_manifest_before": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/hard8_20261104_h20/elastic_20261105/MANIFEST_before_hard3_1793890503546797251.json",
+    "b0_checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+    "created_utc": "2026-11-05T14:55:03.560749+00:00"
+  },
+  "focus": {
+    "enabled": true,
+    "names": [
+      "hard3_20261105_beat_block_hammer_b0_e1r0",
+      "hard3_20261105_beat_block_hammer_bottleneck42_e1r0",
+      "hard3_20261105_blocks_ranking_size_b0_e1r0",
+      "hard3_20261105_blocks_ranking_size_bottleneck42_e1r0",
+      "hard3_20261105_move_can_pot_b0_e1r0",
+      "hard3_20261105_move_can_pot_bottleneck42_e1r0",
+      "hard3_20261105_beat_block_hammer_b0_e0r0",
+      "hard3_20261105_beat_block_hammer_bottleneck42_e0r0",
+      "hard3_20261105_blocks_ranking_size_b0_e0r0",
+      "hard3_20261105_blocks_ranking_size_bottleneck42_e0r0",
+      "hard3_20261105_move_can_pot_b0_e0r0",
+      "hard3_20261105_move_can_pot_bottleneck42_e0r0"
+    ],
+    "tasks": [
+      "beat_block_hammer",
+      "blocks_ranking_size",
+      "move_can_pot"
+    ],
+    "models": [
+      "b0",
+      "bottleneck42"
+    ],
+    "reason": "User: align three hard tasks first; compare RoboTwin fine-tuned pi0.5 B0 vs bottleneck42",
+    "utc": "2026-11-05T14:57:17.551311+00:00",
+    "old_native_workers": "finish naturally; no new other hard jobs"
+  },
+  "server_cpu": "{\"status\": \"PASS\", \"configs\": [{\"variant\": \"base\", \"ck_queries\": 0}, {\"variant\": \"check\", \"ck_queries\": 4}], \"weights_loaded\": false}\n"
+}

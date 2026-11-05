@@ -148,3 +148,9 @@ S已显式分配A100-2 GPU0–3，与H20-1的C并行，H20不得重复领取S。
 
 <!-- user-hold-expanded-until-pcs-decision-20261105 -->
 用户要求先等11月6日下午P/C/S结果判断后，再决定是否启动扩大训练。覆盖此前DATA_READY后自动开训授权。扩大FM/瓶颈包括冒烟均由training/scaleup_20261104/TRAINING_HOLD.json阻止新启动；只能在用户明确放行后解除，没有按时间自动到期。现有P/C/S训练评测、hard、数据校验打包继续，已有数据/失败记录保留。
+
+
+## 2026-11-05 22:57 用户更新：hard先对齐3任务，B0对瓶颈
+
+<!-- user-hard-first-three-b0-vs-bottleneck-20261105 -->
+hard先集中3任务（beat_block_hammer、blocks_ranking_size、move_can_pot），比较官方π0.5经过RoboTwin标准数据微调的B0 30000步与瓶颈s42；B0不是加过CF+push的FM42。每任务20个同批冻结hard场景，先E1再E0 rep0，三模型旧8任务清单保留但未开不派，已开原生作业自然收尾。DISPATCH_FOCUS限定12项，扩展需要后续研究决定。B0对瓶颈是完整方法总体比较；结构单独归因沿用FM/P/C/S实验，不混为一个结论。

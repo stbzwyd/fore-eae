@@ -53,7 +53,7 @@ def shared_pilots(shared):
         if not value:
             continue
         row = {key: value.get(key) for key in
-               ('phase', 'utc', 'host', 'arm', 'stage', 'gpus', 'child_alive', 'step', 'total')}
+               ('phase', 'utc', 'host', 'arm', 'stage', 'gpus', 'child_alive', 'step', 'total', 'external_assignments')}
         row['host'] = row['host'] or path.parent.name
         arm, stage = row['arm'], row['stage']
         if arm and stage and '/' not in arm and '/' not in stage:
@@ -89,7 +89,7 @@ def shared_hard_pool(shared):
     work = Path(shared)/'validation/hard8_20261104_h20/elastic_20261105'
     manifest = read(work/'MANIFEST.json')
     lookup = {j['name']: j for j in manifest.get('jobs', [])}
-    result = dict(ready=read(work/'READY_PENDING.json'), nodes=[], jobs=[])
+    result = dict(ready=read(work/'READY_PENDING.json'), focus=read(work/'DISPATCH_FOCUS.json'), nodes=[], jobs=[])
     for path in sorted((work/'nodes').glob('h20-*/CURRENT.json')):
         value = read(path)
         result['nodes'].append({k:value.get(k) for k in ('host','utc','phase')})
