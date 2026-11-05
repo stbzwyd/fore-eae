@@ -160,3 +160,9 @@ hard先集中3任务（beat_block_hammer、blocks_ranking_size、move_can_pot）
 
 <!-- user-hard3-use-free-a100-20261105 -->
 用户再次要求hard有空卡先测评，现将三任务B0/瓶颈s42整组明确分配A100-3，复用A100本地权重，H20冻结3任务输入已按SHA实体复制到validation/hard3_20261105/frozen_h20_inputs。H20 DISPATCH_FOCUS.names为空并标assigned_host=a100-3，不重复派三任务；原生已开旧hard作业保留收尾。新batch为hard3_20261105_a100_b0_bn42，所有新模型对比同A100-3同场景，原H20结果不混入。大训练用户hold不变，P结束后空卡可做已批准hard评测。
+
+
+## 2026-11-05 23:37 最新：A100补测bn42一轮E0和E1
+
+<!-- user-bn42-confirm-one-e0-e1-any-a100-20261105 -->
+用户重新要求A100有空卡即补测瓶颈s42：只先E0 rep0一轮与E1，跑完看情况再决定E0 rep1。此条覆盖先前取消A100 bn42补测、只复用H20的安排，但不恢复旧已取消run。已分配A100-2真空GPU4/6跑E0（80场、每卡1SIM），GPU7跑E1（160场、同卡2SIM）；S继续0–3，GPU5外来进程不碰，hard继续A100-3。新batch bn42confirm_20261105_a100，固定clean专家/场景/噪声与P一致、执行机器批次明确；第二轮E0未注册，SECOND_E0_DEFERRED标记待用户看结果决定。

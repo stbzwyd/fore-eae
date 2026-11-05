@@ -1,0 +1,86 @@
+{
+  "utc": "2026-11-05T15:38:49.797110+00:00",
+  "host": "a100-2",
+  "owner": {
+    "pid": 3575143,
+    "start_ticks": 452656254
+  },
+  "phase": "RUNNING_OR_WAITING",
+  "jobs": {
+    "bn42confirm_20261105_e0_r0": {
+      "status": "RUNNING",
+      "machine": "a100-2",
+      "gpu": "4,6",
+      "owner": {
+        "pid": 3575152,
+        "start_ticks": 452656343
+      },
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/runtime/results/bn42confirm_20261105_e0_r0",
+      "summary": {
+        "name": "bn42confirm_20261105_e0_r0",
+        "complete": false,
+        "episodes": 0,
+        "expected": 80,
+        "successes": 0,
+        "conditions": {},
+        "time": 1793893119.5840926
+      }
+    },
+    "bn42confirm_20261105_e1_r0": {
+      "status": "RUNNING",
+      "machine": "a100-2",
+      "gpu": 7,
+      "owner": {
+        "pid": 3575158,
+        "start_ticks": 452656381
+      },
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/runtime/results/bn42confirm_20261105_e1_r0",
+      "summary": {
+        "name": "bn42confirm_20261105_e1_r0",
+        "complete": false,
+        "episodes": 0,
+        "expected": 160,
+        "successes": 0,
+        "success_rate": 0.0,
+        "calls": 0,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 0,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 0,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 0,
+            "successes": 0
+          },
+          "click_bell": {
+            "done": 0,
+            "successes": 0
+          },
+          "handover_block": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_can_pot": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_pillbottle_pad": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1793893108.848622
+      }
+    }
+  }
+}

@@ -112,7 +112,7 @@ def refresh(jobs):
 
 
 def run():
-    if HOST not in ('h20-1', 'h20-2', 'h20-3', 'h20-4', 'a100-3'): raise RuntimeError('Authorized hard evaluation node required')
+    if HOST not in ('h20-1', 'h20-2', 'h20-3', 'h20-4', 'a100-1', 'a100-2', 'a100-3'): raise RuntimeError('Authorized evaluation node required')
     os.umask(0); NODE.mkdir(parents=True, exist_ok=True)
     with lock(NODE/'queue.lock'):
         while True:
@@ -138,6 +138,9 @@ def run():
                     if allowed is not None and job['name'] not in allowed: continue
                     rec = statuses[job['name']]
                     if not free or rec['status'] != 'PENDING': continue
+                    count = int(job.get('gpu_count', 1))
+                    if count < 1 or count > 8: raise ValueError('Invalid requested GPU count')
+                    if len(free) < count: continue
                     group = WORK/'groups'/job['task']
                     try: group_lock = lock(group/'allocation.lock')
                     except BlockingIOError: continue
@@ -148,27 +151,32 @@ def run():
                         try: handles.append(lock(WORK/'jobs'/job['name']/'job.lock'))
                         except BlockingIOError: continue
                         if refresh([job])[job['name']]['status'] != 'PENDING': continue
-                        gpu = free[0]
+                        cards = free[:count]
+                        gpu = cards[0] if count == 1 else ','.join(map(str,cards))
                         try:
-                            handles.append(lock(SHARED/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname()/f'gpu{gpu}.lock'))
-                            if HOST in ('h20-3', 'h20-4', 'a100-3'):
-                                for root in (ROOT/'validation', ROOT/'validation/recovery_20261026'):
-                                    handles.append(lock(root/f'gpu{gpu}.lock'))
+                            for card in cards:
+                                handles.append(lock(SHARED/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname()/f'gpu{card}.lock'))
+                                if HOST in ('h20-3', 'h20-4', 'a100-3'):
+                                    for root in (ROOT/'validation', ROOT/'validation/recovery_20261026'):
+                                        handles.append(lock(root/f'gpu{card}.lock'))
+                                elif HOST in ('a100-1','a100-2'):
+                                    handles.append(lock(ROOT/'validation/a100_pool_20261104/locks'/socket.gethostname()/f'gpu{card}.lock'))
                         except BlockingIOError: free.pop(0); continue
-                        if gpu not in free_cards() or not admission.decision(host_key=HOST)['allowed']: continue
+                        if not set(cards).issubset(free_cards()) or not admission.decision(host_key=HOST)['allowed']: continue
                         if not bound: write(group/'HOST.json', dict(host=HOST, hostname=socket.gethostname(), utc=utc(), all_three_models_same_host=True))
                         attempt = rec['attempt']; directory = WORK/'jobs'/job['name']/('attempt'+str(attempt)); directory.mkdir(parents=True, exist_ok=True)
                         actual = dict(job, machine=HOST, resume_existing_output=attempt > 0, gpu=gpu,
                                       port_base=job['port_base']+attempt*1000)
                         descriptor = directory/'job.json'; write(descriptor, actual)
-                        command = [str(PY), '-u', '-B', str(HERE/'launch.py'), '--job', str(descriptor), '--gpus', str(gpu)]
+                        command = [str(PY), '-u', '-B', str(HERE/'launch.py'), '--job', str(descriptor), '--gpus', str(gpu),
+                                   '--sims-per-gpu',str(job.get('sims_per_gpu',1))]
                         runner = ['/usr/bin/python3', '-B', str(ROOT/'training/scaleup_20261104/train_runner.py'), '--directory', str(directory), '--', *command]
                         env = dict(os.environ, CRAFT_LOCK_FDS=','.join(str(h.fileno()) for h in handles[1:]))
                         with (directory/'native.log').open('a') as log:
                             child = subprocess.Popen(runner, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=log,
                                 stderr=subprocess.STDOUT, pass_fds=tuple(h.fileno() for h in handles[1:]), start_new_session=True)
                         write(directory/'STARTED.json', dict(host=HOST, gpu=gpu, owner=identity(child.pid), out=job['out'], utc=utc(), command=command))
-                        free.pop(0)
+                        del free[:count]
                     finally:
                         for handle in handles: handle.close()
             write(NODE/'CURRENT.json', dict(utc=utc(), host=HOST, owner=identity(os.getpid()),

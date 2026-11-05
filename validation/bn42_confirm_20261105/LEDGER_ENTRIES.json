@@ -1,0 +1,38 @@
+[
+  {
+    "evaluation_id": "bn42confirm_20261105_e0_r0",
+    "name": "bn42标准补测 e0",
+    "status": "RUNNING",
+    "seed": 42,
+    "eval_machine": "a100-2",
+    "eval_batch": "bn42confirm_20261105_a100",
+    "train_machine_batch": "A100-3 / craft_20261101_obj14_fmonly_s42/4000",
+    "data_change": "模型不变；固定P同面板rep0补测，E0第二轮暂不注册",
+    "eval_set_n": "80场odd1–19",
+    "whole": "初始化；完整成绩未出",
+    "verdict": "用户重新授权A100空卡补测；旧取消与部分结果保留；rep1待结果后决定",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/STARTED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/SECOND_E0_DEFERRED.json"
+    ],
+    "observed_utc": "2026-11-05T15:39:30.582313+00:00"
+  },
+  {
+    "evaluation_id": "bn42confirm_20261105_e1_r0",
+    "name": "bn42标准补测 e1",
+    "status": "RUNNING",
+    "seed": 42,
+    "eval_machine": "a100-2",
+    "eval_batch": "bn42confirm_20261105_a100",
+    "train_machine_batch": "A100-3 / craft_20261101_obj14_fmonly_s42/4000",
+    "data_change": "模型不变；固定P同面板rep0补测，E0第二轮暂不注册",
+    "eval_set_n": "160场screen2 20–39",
+    "whole": "初始化；完整成绩未出",
+    "verdict": "用户重新授权A100空卡补测；旧取消与部分结果保留；rep1待结果后决定",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/STARTED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/SECOND_E0_DEFERRED.json"
+    ],
+    "observed_utc": "2026-11-05T15:39:30.582313+00:00"
+  }
+]
