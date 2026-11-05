@@ -22,6 +22,8 @@ import sys
 import threading
 import time
 
+import admission as gpu_admission
+
 HERE = Path(__file__).resolve().parent
 E = Path(os.environ.get('FORE_POOL_SOURCE_E', str(HERE.parents[1]))).resolve()
 SCALE = E/'validation/scaleup_20261104'
@@ -92,6 +94,12 @@ def pause_pending():
     return ['PAUSED_NEW_ALLOCATIONS', str(path)] if path.exists() else []
 
 
+def night_pending():
+    """A closed allocation window is an ordinary wait, never a job failure."""
+    window = gpu_admission.decision()
+    return [] if window['allowed'] else ['WAIT_NIGHT_WINDOW', window.get('next_open_beijing')]
+
+
 def request_value(job, component):
     is_scene = job['name'].startswith('scene_')
     # Existing-model unseen16 gets first allocation, hard8 can use any other
@@ -115,6 +123,7 @@ def waiting_requests():
 
 def pool_priority():
     if pause_pending(): return pause_pending()
+    if night_pending(): return night_pending()
     path = getattr(LOCAL, 'request', None)
     if path is not None:
         row = read(path)
@@ -166,7 +175,15 @@ def host_gpu_lock_dirs(host_key, hostname):
 
 
 def host_acquire(gpu):
-    if ARGS.host_key == 'h20-4': return ORIGINAL_ACQUIRE(gpu)
+    if not gpu_admission.allow_new_work(): return None
+    if ARGS.host_key == 'h20-4':
+        handles = ORIGINAL_ACQUIRE(gpu)
+        # Resource inspection can straddle 08:00. Never retain a fresh lease
+        # once the window closes; pre-existing worker leases are not revisited.
+        if handles and not gpu_admission.allow_new_work():
+            for handle in handles: handle.close()
+            return None
+        return handles
     handles = []
     try:
         for directory in host_gpu_lock_dirs(ARGS.host_key, socket.gethostname()):
@@ -180,6 +197,8 @@ def host_acquire(gpu):
                                        '--format=csv,noheader,nounits'], text=True, timeout=20)
         if int(row[2]) > 256 or any(r.split(',')[0].strip() == row[1] for r in apps.splitlines() if r.strip()):
             raise BlockingIOError('GPU occupied; no process stopped')
+        if not gpu_admission.allow_new_work():
+            raise BlockingIOError('Night allocation window closed before lease completed')
         return handles
     except BlockingIOError:
         for handle in handles: handle.close()
@@ -191,13 +210,13 @@ def host_acquire(gpu):
 
 def acquire(gpu):
     """Serialize assignment, then retain original GPU locks through the worker."""
-    if pause_pending(): return None
+    if pause_pending() or not gpu_admission.allow_new_work(): return None
     path = getattr(LOCAL, 'request', None)
     if path is None: return host_acquire(gpu)
     mutex = node_dir()/'allocation.lock'; mutex.parent.mkdir(parents=True, exist_ok=True)
     with mutex.open('a') as guard:
         fcntl.flock(guard, fcntl.LOCK_EX)
-        if pause_pending(): return None
+        if pause_pending() or not gpu_admission.allow_new_work(): return None
         if craft_pending(): return None
         waiting = waiting_requests()
         # A task owned on another node cannot hold up independent candidates.
@@ -264,7 +283,8 @@ class PoolMixin:
             while futures:
                 done, _ = concurrent.futures.wait(futures, timeout=10, return_when=concurrent.futures.FIRST_COMPLETED)
                 self.state('RUNNING', stage=label, queued=pending.qsize(), lanes=len(futures),
-                           max_gpus=len(ARGS.gpu_list), pool_dispatch=True, host_key=ARGS.host_key)
+                           max_gpus=len(ARGS.gpu_list), pool_dispatch=True, host_key=ARGS.host_key,
+                           allocation_window=gpu_admission.decision())
                 for future in done: rows.extend(future.result()); futures.remove(future)
         atomic(self.runtime/(label+'.json'), dict(utc=utc(), results=rows, pool_dispatch=True))
         self.failures.extend(row for row in rows if row['status'] != 'COMPLETE')
@@ -359,6 +379,9 @@ def run_craft():
         state['pool_ready_priority'] = dict(ready_s43=[j['name'] for j in high],
             ordinary_ready=[j['name'] for j in ordinary], no_wait_for_unregistered_checkpoint=True)
     def resources(state):
+        window = gpu_admission.decision()
+        state['pool_allocation_window'] = dict(utc=utc(), **window)
+        if not window['allowed']: return []
         if pause_pending():
             state['pool_pause'] = dict(utc=utc(), path=str(node_dir()/'PAUSE.json'), existing_workers_preserved=True)
             return []
@@ -493,7 +516,8 @@ def supervise():
                              adopted=isinstance(child, AdoptedChild)) for key, child in children.items()}
             atomic(directory/'CURRENT.json', dict(phase='RESIDENT', utc=utc(), owner=base.identity(os.getpid()),
                 host_key=ARGS.host_key, components=rows, completed=sorted(done), retries=retries,
-                ready_s43=craft_pending(), max_gpus=len(ARGS.gpu_list), no_gpu_preemption=True))
+                ready_s43=craft_pending(), max_gpus=len(ARGS.gpu_list), no_gpu_preemption=True,
+                allocation_window=gpu_admission.decision()))
             time.sleep(15)
 
 
@@ -516,7 +540,8 @@ def main():
             priority='ready s43 E0 > ready s43 E1 after six E0 terminal > unseen16 > hard8',
             missing_checkpoint_blocks_pool=False, scene_only_hosts=['h20-1', 'h20-2', 'h20-3'],
             source_e=str(E), shared_root=str(SHARED), runtime=str(node_dir()),
-            host_scoped_gpu_locks=ARGS.host_key != 'h20-4', existing_workers_untouched=True), indent=2)); return 0
+            host_scoped_gpu_locks=ARGS.host_key != 'h20-4', existing_workers_untouched=True,
+            allocation_window=gpu_admission.decision()), indent=2)); return 0
     if not socket.gethostname().startswith(HOSTS[ARGS.host_key]): raise RuntimeError('Wrong node for host-key')
     for path in (ARGS.early_root, ARGS.hard_root): path.resolve().relative_to(SHARED)
     if ARGS.host_key != 'h20-4' and ARGS.component not in (None, 'scenes'):

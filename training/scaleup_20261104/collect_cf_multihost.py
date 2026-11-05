@@ -25,6 +25,8 @@ import types
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT/'eval/gpu_pool_20261104'))
+import admission
 DEFAULT = ROOT / 'validation/scaleup_20261104/TRAIN_DATA_MANIFEST.json'
 HOSTS = {'deepx-a100-40g-1', 'deepx-a100-40g-2', 'deepx-a100-40g-3'}
 PRIMARY = 'deepx-a100-40g-3'
@@ -115,13 +117,15 @@ def acquire_gpu(host, gpu, inherited, idle_check=gpu_idle):
         except BaseException:
             handle.close()
             raise
+    if not admission.allow_new_work():
+        return None
     if host == PRIMARY:
         raise RuntimeError('A100-3 CF joins through queue_data_multihost with its existing 8 GPU leases')
     path.parent.mkdir(parents=True, exist_ok=True)
     handle = path.open('a')
     try:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if not idle_check(gpu):
+        if not admission.allow_new_work() or not idle_check(gpu):
             handle.close()
             return None
         return handle
@@ -436,7 +440,9 @@ def main():
             if handle is not None:
                 gpu_handles[gpu] = stack.enter_context(handle)
         if not gpu_handles:
-            emit('SKIPPED', reason='NO_IDLE_GPU', claimed_chunks=0, global_complete=False)
+            window = admission.decision()
+            emit('SKIPPED', reason='NO_IDLE_GPU' if window['allowed'] else 'WAIT_NIGHT_WINDOW',
+                 admission=window, claimed_chunks=0, global_complete=False)
             return 0
         directory = campaign.pool/'runs'/host/f'{time.time_ns()}_pid{os.getpid()}'
         directory.mkdir(parents=True, exist_ok=False)

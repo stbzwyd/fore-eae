@@ -40,6 +40,8 @@ qd.check_stage = check_stage
 
 
 def acquire():
+    if not cf.admission.allow_new_work():
+        return None
     handles = []
     try:
         for gpu in range(8):
@@ -48,6 +50,9 @@ def acquire():
                 for held in handles: held.close()
                 return None
             handles.append(h)
+        if not cf.admission.allow_new_work():
+            for h in handles: h.close()
+            return None
         return handles
     except BaseException:
         for h in handles: h.close()
@@ -76,7 +81,9 @@ def run():
         while handles is None:
             handles = acquire()
             if handles is None:
-                qd.q.state('WAIT_A1002_ALL8_FREE_FOR_PUSH')
+                window = cf.admission.decision()
+                qd.q.state('WAIT_A1002_ALL8_FREE_FOR_PUSH' if window['allowed'] else 'WAIT_NIGHT_WINDOW',
+                           admission=window)
                 time.sleep(20)
         try:
             qd.run_stage('push_collect', [qd.PY, '-u', '-B', str(HERE/'push_pairs.py'), 'collect',

@@ -173,16 +173,19 @@ def scene_waiters_expose_unclaimed_tasks():
         assert pool.lane_width([dict(name='report')], False) == 1
 
 
-check('ready_only_s43_priority_and_e0_before_e1', scheduling)
-check('missing_checkpoint_does_not_launch_policy', readiness)
-check('scene_yield_after_original_progress_not_on_technical_failure', candidate_boundary)
-check('shared_claim_protects_other_host_and_original_worker', claims)
-check('pause_and_ready_s43_win_environment_retry_requeues', allocations)
-check('eight_gpu_lanes_without_two_card_cap', eight_lanes)
-check('surviving_cpu_components_adopted_without_duplicate_launch', adopt_cpu_components)
-check('h20_1_2_host_scoped_locks_and_actual_gpu_checks', new_hosts_and_lock_scope)
-check('configurable_source_e_and_shared_runtime_plan', configurable_source_and_shared)
-check('scene_cpu_waiters_not_limited_to_first_eight_tasks', scene_waiters_expose_unclaimed_tasks)
+# Existing allocation checks run at a fixed open-window clock.
+with patch.object(dispatch.gpu_admission, 'allow_new_work', return_value=True), \
+     patch.object(dispatch.gpu_admission, 'decision', return_value=dict(allowed=True, reason='CPU_OPEN_WINDOW')):
+    check('ready_only_s43_priority_and_e0_before_e1', scheduling)
+    check('missing_checkpoint_does_not_launch_policy', readiness)
+    check('scene_yield_after_original_progress_not_on_technical_failure', candidate_boundary)
+    check('shared_claim_protects_other_host_and_original_worker', claims)
+    check('pause_and_ready_s43_win_environment_retry_requeues', allocations)
+    check('eight_gpu_lanes_without_two_card_cap', eight_lanes)
+    check('surviving_cpu_components_adopted_without_duplicate_launch', adopt_cpu_components)
+    check('h20_1_2_host_scoped_locks_and_actual_gpu_checks', new_hosts_and_lock_scope)
+    check('configurable_source_e_and_shared_runtime_plan', configurable_source_and_shared)
+    check('scene_cpu_waiters_not_limited_to_first_eight_tasks', scene_waiters_expose_unclaimed_tasks)
 result = dict(status='PASS', checks=checks, check_count=len(checks), gpu_started=False,
               remote_operations=False, utc=dispatch.utc(), fixtures=str(ROOT))
 dispatch.atomic(HERE/'CPU_CHECK.json', result)

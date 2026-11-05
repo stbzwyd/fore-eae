@@ -13,10 +13,13 @@ from pathlib import Path
 import socket
 import signal
 import subprocess
+import sys
 import time
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+sys.path.insert(0, str(ROOT/'eval/gpu_pool_20261104'))
+import admission
 RUNTIME=HERE/'runtime'
 spec=importlib.util.spec_from_file_location('scale_existing_queue',ROOT/'training/craft_20261031/craft_queue.py')
 core=importlib.util.module_from_spec(spec)
@@ -98,6 +101,18 @@ def recover(label):
         finished_utc=core.utc()))
 
 
+def acquire_nightly(gpus):
+    """Only new GPU leases are time-gated; adopted trainers keep running."""
+    if not admission.allow_new_work():
+        return None
+    handles = core.acquire(gpus)
+    if handles is not None and not admission.allow_new_work():
+        for handle in handles:
+            handle.close()
+        return None
+    return handles
+
+
 def run():
     if socket.gethostname()!='deepx-a100-40g-3':
         raise ValueError('This finite queue is scoped to A100-3 only')
@@ -118,9 +133,11 @@ def run():
             if not ready:
                 core.state('WAIT_DATA',job=label,ready_receipt=receipt)
                 time.sleep(30);continue
-            locks=core.acquire(list(range(8)))
+            locks=acquire_nightly(list(range(8)))
             if locks is None:
-                core.state('WAIT_ALL8_FREE',job=label)
+                window=admission.decision()
+                core.state('WAIT_ALL8_FREE' if window['allowed'] else 'WAIT_NIGHT_WINDOW',
+                           job=label, admission=window)
                 time.sleep(30);continue
             break
         try:

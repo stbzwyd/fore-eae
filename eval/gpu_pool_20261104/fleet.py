@@ -16,6 +16,7 @@ import sys
 import time
 
 import common as c
+import admission
 
 ROOT = c.E/'validation/gpu_pool_20261104/fleet'
 ENDPOINTS = ['h20-4', 'h20-3', 'h20-1', 'h20-2', 'a100-1', 'a100-2', 'a100-3']
@@ -44,6 +45,10 @@ def inspect(key, ensure=True):
 
 
 def record_idle_alerts(state):
+    # Daytime idleness is requested behavior, not a failed scheduler.
+    if not admission.allow_new_work():
+        c.atomic(ROOT/'IDLE_PENDING.json', {})
+        return
     prior = c.read(ROOT/'IDLE_PENDING.json'); seen = {}; now = time.time()
     for key, value in state['hosts'].items():
         if value.get('status') != 'OK' or not value.get('gpu', {}).get('idle_gpu_indices'): continue
@@ -68,7 +73,7 @@ def record_idle_alerts(state):
 
 
 def once(ensure=True):
-    state = dict(utc=c.utc(), owner=c.identity(os.getpid()), hosts={},
+    state = dict(utc=c.utc(), owner=c.identity(os.getpid()), hosts={}, admission=admission.decision(),
                  policy='Real free cards, approved work only; retain existing training and paired comparison assignment')
     for key in ENDPOINTS:
         state['hosts'][key] = inspect(key, ensure)
