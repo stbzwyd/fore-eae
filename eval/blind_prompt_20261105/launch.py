@@ -7,6 +7,9 @@ from pathlib import Path
 import subprocess
 import sys
 
+from _runtime_imports import prepare
+prepare()
+
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 PHYSICAL=Path('/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results')

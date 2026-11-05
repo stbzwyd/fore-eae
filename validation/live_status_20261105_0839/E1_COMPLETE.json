@@ -1,0 +1,140 @@
+{
+  "status": "COMPLETE",
+  "utc": "2026-11-05T08:39:54.636461+00:00",
+  "models": [
+    "bnsdev_20261104_bns43_fm42_e1_r0",
+    "bnsdev_20261104_bns43_control42_e1_r0",
+    "bnsdev_20261104_bns43_control43_e1_r0"
+  ],
+  "paired": {
+    "n": 160,
+    "n_scenes": 160,
+    "means": [
+      0.6625,
+      0.61875,
+      0.55625
+    ],
+    "ci95": [
+      [
+        0.5875,
+        0.73125
+      ],
+      [
+        0.54375,
+        0.69375
+      ],
+      [
+        0.48125,
+        0.6375
+      ]
+    ],
+    "delta_vs_first": [
+      0.0,
+      -0.043749999999999956,
+      -0.10624999999999996
+    ],
+    "delta_ci95": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.13124999999999998,
+        0.04999999999999993
+      ],
+      [
+        -0.19999999999999996,
+        -0.012500000000000067
+      ]
+    ],
+    "wins_losses": [
+      [
+        0,
+        0
+      ],
+      [
+        23,
+        30
+      ],
+      [
+        21,
+        38
+      ]
+    ],
+    "sign_p": [
+      1.0,
+      0.4101027163746913,
+      0.036343179957053884
+    ]
+  },
+  "by_task": {
+    "beat_block_hammer": {
+      "n": 20,
+      "successes": {
+        "bnsdev_20261104_bns43_fm42_e1_r0": 18,
+        "bnsdev_20261104_bns43_control42_e1_r0": 17,
+        "bnsdev_20261104_bns43_control43_e1_r0": 16
+      }
+    },
+    "blocks_ranking_size": {
+      "n": 20,
+      "successes": {
+        "bnsdev_20261104_bns43_fm42_e1_r0": 9,
+        "bnsdev_20261104_bns43_control42_e1_r0": 7,
+        "bnsdev_20261104_bns43_control43_e1_r0": 2
+      }
+    },
+    "click_alarmclock": {
+      "n": 20,
+      "successes": {
+        "bnsdev_20261104_bns43_fm42_e1_r0": 14,
+        "bnsdev_20261104_bns43_control42_e1_r0": 18,
+        "bnsdev_20261104_bns43_control43_e1_r0": 19
+      }
+    },
+    "click_bell": {
+      "n": 20,
+      "successes": {
+        "bnsdev_20261104_bns43_fm42_e1_r0": 8,
+        "bnsdev_20261104_bns43_control42_e1_r0": 13,
+        "bnsdev_20261104_bns43_control43_e1_r0": 12
+      }
+    },
+    "handover_block": {
+      "n": 20,
+      "successes": {
+        "bnsdev_20261104_bns43_fm42_e1_r0": 15,
+        "bnsdev_20261104_bns43_control42_e1_r0": 9,
+        "bnsdev_20261104_bns43_control43_e1_r0": 8
+      }
+    },
+    "move_can_pot": {
+      "n": 20,
+      "successes": {
+        "bnsdev_20261104_bns43_fm42_e1_r0": 14,
+        "bnsdev_20261104_bns43_control42_e1_r0": 14,
+        "bnsdev_20261104_bns43_control43_e1_r0": 14
+      }
+    },
+    "move_pillbottle_pad": {
+      "n": 20,
+      "successes": {
+        "bnsdev_20261104_bns43_fm42_e1_r0": 18,
+        "bnsdev_20261104_bns43_control42_e1_r0": 15,
+        "bnsdev_20261104_bns43_control43_e1_r0": 13
+      }
+    },
+    "move_stapler_pad": {
+      "n": 20,
+      "successes": {
+        "bnsdev_20261104_bns43_fm42_e1_r0": 10,
+        "bnsdev_20261104_bns43_control42_e1_r0": 6,
+        "bnsdev_20261104_bns43_control43_e1_r0": 5
+      }
+    }
+  },
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0614/H20_20261105_0839.json"
+  ],
+  "interpretation": "s42 -4.375pp; s43 -10.625pp. Steps following improves in completed E0; original whole-task preservation threshold is not met by s43."
+}

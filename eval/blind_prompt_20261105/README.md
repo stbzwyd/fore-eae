@@ -43,3 +43,8 @@ CPU检查：
 `report.py`逐场匹配后报告原/空/错成功数，空/原和错/原比值，并按任务拆分。基线成功数为0时比值记未定义。未完成或技术失败不记成失败场景0分。
 
 预先列出的80%保留率和10pp下降作为该面板的语言依赖诊断阈值；它们不单独证明记忆或正确执行了错误指令。高空/错成功可以由场景先验支持，低错指令成功也可能包含分布外干扰。这里是诊断层，方法主指标仍是给定正确细粒度指令时的跟随及执行保持。
+
+
+## 2026-11-05 首次实际启动后的导入修复
+
+本目录的`queue.py`曾遮蔽Python标准库同名模块，导致Torch/HF在4个模型的original启动时失败，8个依赖条件跳过；没有有效rollout，不能计模型0分。新`_runtime_imports.py`在serve/worker/launch/check入口先加载真正的stdlib Queue/LifoQueue。H20真实Torch/HF/AutoProcessor导入已通过；原attempt0及全局失败状态保留在runtime/history，恢复后使用独立attempt1。取卡仍遵守原优先级与锁，不打断已有GPU任务。

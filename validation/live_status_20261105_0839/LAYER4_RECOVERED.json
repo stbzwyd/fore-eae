@@ -1,0 +1,176 @@
+{
+  "status": "RECOVERED_AND_STARTED",
+  "utc": "2026-11-05T08:50:41.343999+00:00",
+  "pid": 3581022,
+  "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/supervisor_importfix_20261105T085039Z.log",
+  "archive": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/history/stdlib_queue_shadow_20261105T085039Z",
+  "state": {
+    "jobs": {
+      "blind_20261105_ctrl42_original_e1_r0": {
+        "status": "RETRY_ENVIRONMENT",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_ctrl42_original_e1_r0/attempt0",
+        "actual_out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_ctrl42_original_e1_r0",
+        "runner": {
+          "pid": 521740,
+          "ticks": 855421061,
+          "uid": 0,
+          "state": "R",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/runner.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_ctrl42_original_e1_r0/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        "gpu": 1,
+        "started_utc": "2026-11-05T08:38:41.754525+00:00",
+        "environment_retries": 1,
+        "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 47, in <module>\n    try: main()\n         ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 43, in main\n    native.main()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/launch_h204_r2.py\", line 113, in main\n    try:return eae_launch.main()\n               ^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py\", line 206, in main\n    raise RuntimeError(f'server GPU{gpu} exited {server.returncode}')\nRuntimeError: server GPU1 exited 1\n",
+        "finished_utc": "2026-11-05T08:39:01.799427+00:00",
+        "recovery_reason": "Fixed local queue.py shadowing stdlib queue; real Torch/HF imports verified"
+      },
+      "blind_20261105_ctrl42_empty_e1_r0": {
+        "status": "WAIT_MATCHED_ORIGINAL",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:01.802926+00:00",
+        "recovery_reason": "Paired original restored after import fix"
+      },
+      "blind_20261105_ctrl42_wrong_e1_r0": {
+        "status": "WAIT_MATCHED_ORIGINAL",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:01.802943+00:00",
+        "recovery_reason": "Paired original restored after import fix"
+      },
+      "blind_20261105_fm42_original_e1_r0": {
+        "status": "RETRY_ENVIRONMENT",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_fm42_original_e1_r0/attempt0",
+        "actual_out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_fm42_original_e1_r0",
+        "runner": {
+          "pid": 623640,
+          "ticks": 855423089,
+          "uid": 0,
+          "state": "R",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/runner.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_fm42_original_e1_r0/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        "gpu": 1,
+        "started_utc": "2026-11-05T08:39:02.027307+00:00",
+        "environment_retries": 1,
+        "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 47, in <module>\n    try: main()\n         ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 43, in main\n    native.main()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/launch_h204_r2.py\", line 113, in main\n    try:return eae_launch.main()\n               ^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py\", line 206, in main\n    raise RuntimeError(f'server GPU{gpu} exited {server.returncode}')\nRuntimeError: server GPU1 exited 1\n",
+        "finished_utc": "2026-11-05T08:39:22.070248+00:00",
+        "recovery_reason": "Fixed local queue.py shadowing stdlib queue; real Torch/HF imports verified"
+      },
+      "blind_20261105_fm42_empty_e1_r0": {
+        "status": "WAIT_MATCHED_ORIGINAL",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:22.073934+00:00",
+        "recovery_reason": "Paired original restored after import fix"
+      },
+      "blind_20261105_fm42_wrong_e1_r0": {
+        "status": "WAIT_MATCHED_ORIGINAL",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:22.073941+00:00",
+        "recovery_reason": "Paired original restored after import fix"
+      },
+      "blind_20261105_bottleneck42_original_e1_r0": {
+        "status": "RETRY_ENVIRONMENT",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_bottleneck42_original_e1_r0/attempt0",
+        "actual_out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck42_original_e1_r0",
+        "runner": {
+          "pid": 725652,
+          "ticks": 855425120,
+          "uid": 0,
+          "state": "R",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/runner.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_bottleneck42_original_e1_r0/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        "gpu": 1,
+        "started_utc": "2026-11-05T08:39:22.337302+00:00",
+        "environment_retries": 1,
+        "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 47, in <module>\n    try: main()\n         ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 43, in main\n    native.main()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/launch_h204_r2.py\", line 113, in main\n    try:return eae_launch.main()\n               ^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py\", line 206, in main\n    raise RuntimeError(f'server GPU{gpu} exited {server.returncode}')\nRuntimeError: server GPU1 exited 1\n",
+        "finished_utc": "2026-11-05T08:39:42.382433+00:00",
+        "recovery_reason": "Fixed local queue.py shadowing stdlib queue; real Torch/HF imports verified"
+      },
+      "blind_20261105_bottleneck42_empty_e1_r0": {
+        "status": "WAIT_MATCHED_ORIGINAL",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:42.385688+00:00",
+        "recovery_reason": "Paired original restored after import fix"
+      },
+      "blind_20261105_bottleneck42_wrong_e1_r0": {
+        "status": "WAIT_MATCHED_ORIGINAL",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:39:42.385702+00:00",
+        "recovery_reason": "Paired original restored after import fix"
+      },
+      "blind_20261105_bottleneck43_original_e1_r0": {
+        "status": "RETRY_ENVIRONMENT",
+        "attempt": 0,
+        "attempt_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_bottleneck43_original_e1_r0/attempt0",
+        "actual_out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck43_original_e1_r0",
+        "runner": {
+          "pid": 809778,
+          "ticks": 855427146,
+          "uid": 0,
+          "state": "R",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/runner.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/attempts/blind_20261105_bottleneck43_original_e1_r0/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        "gpu": 1,
+        "started_utc": "2026-11-05T08:39:42.604996+00:00",
+        "environment_retries": 1,
+        "error": "Traceback (most recent call last):\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 47, in <module>\n    try: main()\n         ^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/launch.py\", line 43, in main\n    native.main()\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/craft_h20_20261101/launch_h204_r2.py\", line 113, in main\n    try:return eae_launch.main()\n               ^^^^^^^^^^^^^^^^^\n  File \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py\", line 206, in main\n    raise RuntimeError(f'server GPU{gpu} exited {server.returncode}')\nRuntimeError: server GPU1 exited 1\n",
+        "finished_utc": "2026-11-05T08:40:02.649003+00:00",
+        "recovery_reason": "Fixed local queue.py shadowing stdlib queue; real Torch/HF imports verified"
+      },
+      "blind_20261105_bottleneck43_empty_e1_r0": {
+        "status": "WAIT_MATCHED_ORIGINAL",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:40:02.652664+00:00",
+        "recovery_reason": "Paired original restored after import fix"
+      },
+      "blind_20261105_bottleneck43_wrong_e1_r0": {
+        "status": "WAIT_MATCHED_ORIGINAL",
+        "reason": "Matched original condition failed; other models continue",
+        "utc": "2026-11-05T08:40:02.652675+00:00",
+        "recovery_reason": "Paired original restored after import fix"
+      }
+    },
+    "pid": 3581023,
+    "utc": "2026-11-05T08:50:39.629777+00:00",
+    "machine": "h20-4",
+    "phase": "WAIT_FREE_GPU",
+    "failure_archive": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/blind_prompt_20261105/runtime/history/stdlib_queue_shadow_20261105T085039Z"
+  }
+}

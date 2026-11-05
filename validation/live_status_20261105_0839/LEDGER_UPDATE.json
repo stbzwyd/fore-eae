@@ -1,0 +1,39 @@
+[
+  {
+    "evaluation_id": "bnsdev_20261104_bns43_e1/final160",
+    "name": "瓶颈双seed E1全部完成160场",
+    "status": "COMPLETE",
+    "seed": "FM42 / bottleneck42 / bottleneck43",
+    "data_change": "纯FM瓶颈，同机同场景确认",
+    "train_machine_batch": "原B0后seed42/43；同配方P控制尚在训练",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_bottleneck_s43_confirmation_20261104",
+    "eval_set_n": "三模型共同160/160场",
+    "whole": "FM106/160；瓶颈42 99/160，Δ−4.375pp CI[-13.125,+5.0]pp，23赢30输；瓶颈43 89/160，Δ−10.625pp CI[-20.0,-1.25]pp，21赢38输，p=0.03634",
+    "verdict": "s43未守住原5pp执行保持线；E0两个seed跟随提升仍保留，继续已批准P/C/ModA/S来厘清配方与结构。",
+    "observed_utc": "2026-11-05T08:39:54.636461+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0839/H20_E1_SOURCE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0839/E1_COMPLETE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0839/E1_COMPLETE.md"
+    ]
+  },
+  {
+    "evaluation_id": "blind_prompt_20261105/attempt0_import_failure",
+    "name": "第4层首轮服务导入故障及恢复",
+    "status": "TECHNICAL_FAILURE_RECOVERED",
+    "seed": "ctrl42 / FM42 / bottleneck42 / bottleneck43",
+    "data_change": "原/空/错指令评测；未变更协议/模型",
+    "eval_machine": "H20-4",
+    "eval_batch": "h20_blind_prompt_20261105_v1",
+    "eval_set_n": "4个original服务初始化失败，8个依赖组SKIPPED；无有效rollout",
+    "whole": "不计模型失败率或0分；本地queue.py遮蔽Python标准库queue导致Torch/HF导入失败",
+    "verdict": "失败原件已归档，attempt0保留；新entrypoints显式加载stdlib queue，H20真实Torch/HF/AutoProcessor CPU导入PASS；队列恢复独立attempt重试，目前WAIT_FREE_GPU。",
+    "observed_utc": "2026-11-05T08:55:27.764411+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0839/LAYER4_FAILURE_LOGS.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0839/LAYER4_REAL_IMPORT_CHECK.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_status_20261105_0839/LAYER4_RECOVERED.json"
+    ]
+  }
+]
