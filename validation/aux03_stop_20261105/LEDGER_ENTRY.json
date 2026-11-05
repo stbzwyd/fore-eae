@@ -1,0 +1,18 @@
+{
+  "evaluation_id": "craftdev_20261101_obj14_aux03_9000_e1_r0",
+  "name": "AUX03/9000 not-started E1 cancelled by user",
+  "status": "CANCELLED_BEFORE_START",
+  "seed": 42,
+  "data_change": "No new training; cancel pending evaluation only",
+  "train_machine_batch": "a100-3 / craft obj14 AUX03",
+  "eval_machine": "h20-4",
+  "eval_batch": "craftdev_20261101",
+  "eval_set_n": "0 executed; planned160",
+  "whole": "未测；用户取消，不能记为0/160",
+  "verdict": "E0rep0 complete andrep1 alreadyrunning are retained; allfutureAUX9000 newjobs/retries blocked",
+  "observed_utc": "2026-11-05T02:32:01.076955+00:00",
+  "sources": [
+    "validation/aux03_stop_20261105/VERIFIED.json",
+    "eval/craft_h20_20261101/CANCEL_NEW_JOBS.json"
+  ]
+}

@@ -70,11 +70,21 @@ def drop_gate():
   if not s.get('complete') or s.get('episodes')!=160:return False
  return True
 
+def attempt_job(job,attempt):
+ actual=dict(job)
+ if attempt:
+  name=job['name']+'_retry'+str(attempt)
+  actual.update(name=name,out=str(Path(job['out']).parent/name))
+ return actual
+
+def attempts_root(job):
+ return Path(job.get('attempts_root',WORK/'attempts'))
+
 def reconcile(state,jobs):
  processes=snapshot_processes()
  for canonical in jobs:
   valid=[]
-  for folder in sorted((WORK/'attempts'/canonical['name']).glob('attempt*'),key=lambda p:int(p.name[7:])):
+  for folder in sorted((attempts_root(canonical)/canonical['name']).glob('attempt*'),key=lambda p:int(p.name[7:])):
    if not (folder/'job.json').is_file():continue
    actual=read(folder/'job.json');exitv=read(folder/'EXIT.json');v=live(folder,processes);summary=None
    if exitv.get('returncode')==0:
@@ -114,15 +124,14 @@ def run():
     rec=state['jobs'].get(job['name'],{})
     if rec.get('status') in ('RUNNING','COMPLETE','FAILED'):continue
     if job.get('wait_original_drop15') and not drop_gate():state.setdefault('waiting',{})[job['name']]='WAIT_ORIGINAL_DROP15_E0_E1_COMPLETE';continue
-    attempt=rec.get('attempt',-1)+1;folder=WORK/'attempts'/job['name']/('attempt'+str(attempt))
+    attempt=rec.get('attempt',-1)+1;folder=attempts_root(job)/job['name']/('attempt'+str(attempt))
     if folder.exists():
      # A crash before a durable state update is preserved; exact live adoption
      # above prevents spawning another copy of a still-running native process.
      reason=dict(status='CRASH_INTERRUPTED',utc=now(),attempt=attempt,reason='No valid live process/native completion found for existing attempt directory')
      if not (folder/'CRASH_INTERRUPTED.json').exists():atomic(folder/'CRASH_INTERRUPTED.json',reason)
      state['jobs'][job['name']]=dict(status='FAILED' if attempt>=state.get('retry_limit_index',{}).get(job['name'],2) else 'RETRY_PENDING',attempt=attempt,attempt_dir=str(folder));continue
-    folder.mkdir(parents=True);actual=dict(job)
-    if attempt:actual.update(name=job['name']+'_retry'+str(attempt),out=str(ROOT/'eval/results'/(job['name']+'_retry'+str(attempt))))
+    folder.mkdir(parents=True);actual=attempt_job(job,attempt)
     atomic(folder/'job.json',actual);atomic(folder/'registry.json',dict(batch_id=actual['batch_id'],machine=actual['machine'],jobs=[actual]));gpu=free.pop(0)
     cmd=['setsid','nohup','/usr/bin/python3','-B','-u',str(RUNNER),'--attempt-dir',str(folder),'--job',str(folder/'job.json'),'--gpu',str(gpu),'--sims','2']
     with (folder/'runner.log').open('x') as out:child=subprocess.Popen(cmd,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=out,stderr=subprocess.STDOUT,env=dict(os.environ,OMP_NUM_THREADS='8'))

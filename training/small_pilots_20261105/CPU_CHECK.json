@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Both pilots match frozen small-data bottleneck recipe; only architecture or CF weights differ",
+    "Only executed14D matched-start divergence weights anchors; padding cannot trigger weighting",
+    "Real CF pack: all82800 frames retained, standard/CF mixture unchanged at75/25",
+    "Real tiny Gemma M2: one64-query encoding, instruction reaches both halves, FM gradients finite to both"
+  ],
+  "gpu_started": false,
+  "m2_instruction_cache_diffs": [
+    0.44921875,
+    0.439453125
+  ],
+  "m2_query_gradient_norms": {
+    "craft_skill": 0.26386991143226624,
+    "craft_state": 0.2530856728553772
+  },
+  "frame_weights": {
+    "raw_frames": 82800,
+    "weighted_frame_slots": 87837,
+    "boosted_frames": 5037,
+    "boosted_segments": 841,
+    "weight_inside": 2,
+    "weight_outside": 1,
+    "cf_fraction": 0.25,
+    "executed_dimensions": 14,
+    "horizon": 50,
+    "threshold": 0.02,
+    "start_atol": 1e-05,
+    "rejected_start_pairs": 0,
+    "no_divergence_pairs": 0,
+    "boosted_by_kind": {
+      "true": 2204,
+      "arm": 628,
+      "object": 1208,
+      "motion": 997
+    },
+    "all_frames_retained": true,
+    "gap_deleted": 0,
+    "cf_demos": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z",
+    "segment_sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28",
+    "state_shape": [
+      82800,
+      14
+    ],
+    "status": "PREPARED_CPU_ONLY",
+    "gpu_started": false
+  },
+  "recipes": {
+    "s1": {
+      "m2": {
+        "exp_name": "small_20261105_m2_s1_s42",
+        "seed": 42,
+        "batch_size": 64,
+        "num_train_steps": 1000,
+        "lr_schedule": {
+          "warmup_steps": 200,
+          "peak_lr": 2.5e-05,
+          "decay_steps": 1000,
+          "decay_lr": 2.5e-05
+        },
+        "weight_loader": {
+          "params_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params",
+          "base_init": true,
+          "seed": 42,
+          "query_mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/query_init_mean.npy"
+        },
+        "ema_decay": 0.99,
+        "fsdp_devices": 8
+      },
+      "weighted": {
+        "exp_name": "small_20261105_weighted_s1_s42",
+        "seed": 42,
+        "batch_size": 64,
+        "num_train_steps": 1000,
+        "lr_schedule": {
+          "warmup_steps": 200,
+          "peak_lr": 2.5e-05,
+          "decay_steps": 1000,
+          "decay_lr": 2.5e-05
+        },
+        "weight_loader": {
+          "params_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params",
+          "base_init": true,
+          "seed": 42,
+          "query_mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/query_init_mean.npy"
+        },
+        "ema_decay": 0.99,
+        "fsdp_devices": 8
+      }
+    },
+    "main": {
+      "m2": {
+        "exp_name": "small_20261105_m2_main_s42",
+        "seed": 42,
+        "batch_size": 64,
+        "num_train_steps": 4000,
+        "lr_schedule": {
+          "warmup_steps": 200,
+          "peak_lr": 2.5e-05,
+          "decay_steps": 9000,
+          "decay_lr": 1e-06
+        },
+        "weight_loader": {
+          "params_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/small_20261105_m2_s1_s42/1000/params",
+          "base_init": false,
+          "seed": 42,
+          "query_mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/query_init_mean.npy"
+        },
+        "ema_decay": 0.99,
+        "fsdp_devices": 8
+      },
+      "weighted": {
+        "exp_name": "small_20261105_weighted_main_s42",
+        "seed": 42,
+        "batch_size": 64,
+        "num_train_steps": 4000,
+        "lr_schedule": {
+          "warmup_steps": 200,
+          "peak_lr": 2.5e-05,
+          "decay_steps": 9000,
+          "decay_lr": 1e-06
+        },
+        "weight_loader": {
+          "params_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/small_20261105_weighted_s1_s42/1000/params",
+          "base_init": false,
+          "seed": 42,
+          "query_mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/query_init_mean.npy"
+        },
+        "ema_decay": 0.99,
+        "fsdp_devices": 8
+      }
+    }
+  }
+}

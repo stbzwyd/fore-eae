@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": [
+    "ready expanded training gets priority, completed training releases it",
+    "priority changes after GPU acquisition release all leases",
+    "closed per-host policy never touches GPUs",
+    "smoke requires exact updates and finite metrics",
+    "training failure skips only that arm, not the other arm",
+    "durable exit is adopted without launching another trainer",
+    "only accepted formal main4000 emits an evaluation request"
+  ],
+  "gpu_started": false,
+  "processes_signalled": false,
+  "utc": "2026-11-05T02:26:31.157523+00:00"
+}

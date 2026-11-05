@@ -1,0 +1,42 @@
+{
+  "status": "CPU_QUEUE_RUNNING",
+  "current": {
+    "phase": "WAIT_ALL8_FREE",
+    "utc": "2026-11-05T02:34:29.487890+00:00",
+    "owner": {
+      "pid": 2771184,
+      "start_ticks": 412796839
+    },
+    "job": "m2_smoke50",
+    "admission": {
+      "allowed": true,
+      "reason": "ALLOWED_ALL_DAY",
+      "host_key": "a100-3",
+      "mode": "all_day",
+      "timezone": "Asia/Shanghai",
+      "window": "\u5168\u5929",
+      "at_beijing": "2026-11-05T10:34:29.478383+08:00",
+      "next_open_beijing": null,
+      "next_boundary_beijing": null,
+      "seconds_until_open": 0,
+      "existing_work": "finish naturally; no preemption",
+      "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+    }
+  },
+  "supervisor": {
+    "owner": {
+      "pid": 2771163,
+      "start_ticks": 412796816
+    },
+    "command": [
+      "/usr/bin/python3",
+      "-u",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/finite_queue.py",
+      "--supervise"
+    ],
+    "utc": "2026-11-05T02:32:28.225992+00:00",
+    "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/runtime/supervisor_1793845948214018651.log"
+  },
+  "gpu_training_started": false
+}
