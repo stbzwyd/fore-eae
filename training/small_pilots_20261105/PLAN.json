@@ -1,0 +1,43 @@
+{
+  "authorization": "user 2026-11-05: small-data M2 and branch-frame weighting",
+  "training_seed": 42,
+  "arms": [
+    "m2",
+    "weighted"
+  ],
+  "stages": [
+    {
+      "stage": "smoke",
+      "steps": 50,
+      "discard_optimizer_and_weights": true
+    },
+    {
+      "stage": "s1",
+      "steps": 1000
+    },
+    {
+      "stage": "main",
+      "steps": 4000,
+      "lr_decay_steps": 9000
+    }
+  ],
+  "batch_size": 64,
+  "fsdp_devices": 8,
+  "cf_fraction": 0.25,
+  "base_fraction": 0.75,
+  "cf_demos": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z",
+  "matched_existing_baseline": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+  "serve": "training/small_pilots_20261105/serve.py",
+  "serve_arm_argument": "--arm m2|weighted",
+  "eval": [
+    "E0 same machine/batch existing bottleneck baseline + both pilots; frozen panel rules, two noise repeats",
+    "E1 same machine/batch, same fixed160 scenes",
+    "report arm/object/grasp-to-push/remainingverbs/originalstep/fulltask; no testset checkpointselection"
+  ],
+  "large_scale_priority": "next fresh GPU allocation yields to ready expanded-data mainline; live pilot stage finishes",
+  "resource_rule": "central admission.py latest user host exceptions; no override from this plan",
+  "expected_runtime": "each1000+4000 about4\u20135h on8A100 from earlier bottle4000=3.74h; M2 speed measured by smoke, no assumed2x",
+  "status": "READY_FOR_SMOKE50",
+  "gpu_started": false,
+  "cpu_checks": "PASS"
+}

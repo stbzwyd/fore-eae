@@ -68,12 +68,30 @@ def ready(job):
     return receipt.get('status') == 'PASS' and receipt.get('verified') is True
 
 
+def cancelled_craft(job):
+    """Persistent user cancellation applies only to future attempts."""
+    policy = read(CRAFT/'CANCEL_NEW_JOBS.json')
+    return (job.get('model_group') in policy.get('model_groups', []) or
+            job.get('name') in policy.get('names', []))
+
+
+def apply_craft_cancellations(jobs, states):
+    for job in jobs:
+        rec = states.get(job['name'], {})
+        if cancelled_craft(job) and rec.get('status') not in {'COMPLETE', 'RUNNING', 'FAILED', 'CANCELLED_BY_USER'}:
+            states[job['name']] = dict(rec, status='CANCELLED_BY_USER', cancelled_utc=utc(),
+                reason='User stopped future AUX03/9000 evaluations; existing results and live attempt retained',
+                cancellation_policy=str(CRAFT/'CANCEL_NEW_JOBS.json'))
+
+
 def select_craft(jobs, states, is_ready=ready):
     """No registration/checkpoint gate on independent jobs. E1 still follows E0."""
     by_name = {j['name']: j for j in jobs}
     e0_done = all(states.get(name, {}).get('status') in s43.TERMINAL for name in s43.E0)
     eligible_s43 = s43.E1 if e0_done else s43.E0
-    def pending(name): return states.get(name, {}).get('status') not in {'COMPLETE', 'FAILED', 'RUNNING'}
+    def pending(name):
+        return (states.get(name, {}).get('status') not in {'COMPLETE', 'FAILED', 'RUNNING', 'CANCELLED_BY_USER'}
+                and not cancelled_craft(by_name[name]))
     high = [by_name[n] for n in eligible_s43 if n in by_name and pending(n) and is_ready(by_name[n])]
     ordinary = [j for j in jobs if j['name'] not in s43.EXPECTED and pending(j['name']) and is_ready(j)]
     return high, ordinary
@@ -373,6 +391,7 @@ def run_craft():
         return list(rows), dict(phase, selection_complete=False)
     def reconcile(state, rows):
         old_reconcile(state, rows)
+        apply_craft_cancellations(rows, state.setdefault('jobs', {}))
         high, ordinary = select_craft(rows, state.get('jobs', {}))
         rows[:] = [dict(j, schedule_priority=[0, *j.get('schedule_priority', [])]) for j in high]
         rows += [dict(j, schedule_priority=[1, *j.get('schedule_priority', [])]) for j in ordinary]

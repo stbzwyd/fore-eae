@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "hosts": {
+    "h20-4": {
+      "allowed": true,
+      "mode": "all_day",
+      "gpu_workers_signalled": false
+    },
+    "h20-3": {
+      "allowed": false,
+      "mode": "night",
+      "gpu_workers_signalled": false
+    },
+    "h20-2": {
+      "allowed": false,
+      "mode": "night",
+      "gpu_workers_signalled": false
+    },
+    "h20-1": {
+      "allowed": false,
+      "mode": "night",
+      "gpu_workers_signalled": false
+    },
+    "a100-3": {
+      "allowed": true,
+      "mode": "all_day",
+      "gpu_workers_signalled": false
+    },
+    "a100-2": {
+      "allowed": true,
+      "mode": "all_day",
+      "gpu_workers_signalled": false
+    },
+    "a100-1": {
+      "allowed": false,
+      "mode": "night",
+      "gpu_workers_signalled": false
+    }
+  }
+}

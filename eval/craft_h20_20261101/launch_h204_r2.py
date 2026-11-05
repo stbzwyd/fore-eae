@@ -5,6 +5,18 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];EVAL=ROOT/'eval';sys.p
 sys.path.insert(0,str(EVAL/'gpu_pool_20261104'))
 import admission as gpu_admission
 SERVERS={'craft':HERE/'serve_craft_isolated.py','plain':HERE/'serve_fm_isolated.py','cfg':EVAL/'explore_cfg_metadata_serve_20261027.py','bridgepos':ROOT/'training/exploration_round2_20261029/bridge_position_serve.py'}
+SERVERS.update({key:ROOT/'training/small_pilots_20261105/serve.py' for key in ('smallpilot_m2','smallpilot_weighted')})
+SERVICE_ARGS={'smallpilot_m2':['--arm','m2'],'smallpilot_weighted':['--arm','weighted']}
+
+def route_small_pilot_outputs(job, launcher):
+ if not job.get('small_pilot'):return
+ physical=Path('/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results')
+ if Path(job['out'])!=physical/job['name']:raise ValueError('Pilot output must be the canonical physical shared directory')
+ source=launcher.HERE
+ class LaunchRoot(os.PathLike):
+  def __fspath__(self):return os.fspath(source)
+  def __truediv__(self,name):return physical if name=='results' else source/name
+ launcher.HERE=LaunchRoot()
 
 def acquire_in_window(gpus, wait_path):
  """Wait without GPU locks; once admitted, this whole evaluation may finish."""
@@ -61,6 +73,7 @@ def main():
  out=Path(job['out']);out.mkdir(exist_ok=True,parents=True);receipt=out/'BATCH_LAUNCH.json';meta=dict(batch_id=job['batch_id'],machine='h20-4',hostname=socket.gethostname(),job=job,gpus=gpus,sims_per_gpu=a.sims_per_gpu,selected_gpu_rows={i:rows[i] for i in gpus},compute_apps_before=apps,OMP_NUM_THREADS='8',job_sha256=hashlib.sha256(a.job.read_bytes()).hexdigest(),worker_unchanged=True,noise_replicate=job['replicate'],started_epoch=time.time(),pid=os.getpid(),start_ticks=ticks(os.getpid()))
  with receipt.open('x') as f:json.dump(meta,f,indent=2)
  import eae_launch
+ route_small_pilot_outputs(job,eae_launch)
  if job['kind']=='e0':
   import step_artifacts
   from e0_fixed_panel_contract_20261031 import copy_strict
@@ -80,6 +93,7 @@ def main():
    argv=list(argv)
    if str(EVAL/'eae_serve.py') in argv:
     argv[argv.index(str(EVAL/'eae_serve.py'))]=str(SERVERS[job['service']])
+    argv+=SERVICE_ARGS.get(job['service'],[])
     if job['service']=='cfg':argv+=['--guidance-scale',str(job['guidance_scale'])]
    if job['kind']=='e0':argv=[str(HERE/'step_eval_fixed_panel_20261031.py') if str(x)==str(EVAL/'step_eval.py') else x for x in argv]
    kw['pass_fds']=tuple(f.fileno() for f in locks);child=subprocess.Popen(argv,*args,**kw);owned[child.pid]=ticks(child.pid);return child

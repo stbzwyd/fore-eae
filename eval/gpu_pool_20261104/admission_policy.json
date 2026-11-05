@@ -2,7 +2,16 @@
   "timezone": "Asia/Shanghai",
   "start": "22:00",
   "end": "08:00",
+  "host_modes": {
+    "a100-1": "night",
+    "a100-2": "all_day",
+    "a100-3": "all_day",
+    "h20-1": "night",
+    "h20-2": "night",
+    "h20-3": "night",
+    "h20-4": "all_day"
+  },
   "scope": "new GPU allocations on A100-1/2/3 and H20-1/2/3/4",
   "existing_work": "finish naturally; do not kill at 08:00",
-  "authorized_by": "user confirmation 2026-11-05"
+  "authorized_by": "user update 2026-11-05: A100-2/3 and H20-4 all day; other hosts22–08 Beijing"
 }

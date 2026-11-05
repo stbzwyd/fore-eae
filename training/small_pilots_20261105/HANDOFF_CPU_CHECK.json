@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": [
+    "No checkpoint event means no transfer or registration",
+    "Both pilots transfer with per-chunk and final SHA verification",
+    "Corrupt gateway bytes rejected and retained",
+    "Idempotent registration gives 12 same-host same-batch jobs; baselines only once",
+    "Original registry bookkeeping and jobs unchanged; new weights/results physically shared",
+    "Physical output routing retains frozen worker/cwd paths",
+    "Retries stay in their original parent directory for old and new batches",
+    "Pilot-specific server arms explicit, existing services unchanged"
+  ],
+  "gpu_started": false,
+  "network_calls": false
+}

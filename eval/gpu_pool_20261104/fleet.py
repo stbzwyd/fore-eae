@@ -46,11 +46,9 @@ def inspect(key, ensure=True):
 
 def record_idle_alerts(state):
     # Daytime idleness is requested behavior, not a failed scheduler.
-    if not admission.allow_new_work():
-        c.atomic(ROOT/'IDLE_PENDING.json', {})
-        return
     prior = c.read(ROOT/'IDLE_PENDING.json'); seen = {}; now = time.time()
     for key, value in state['hosts'].items():
+        if not admission.decision(host_key=key)['allowed']: continue
         if value.get('status') != 'OK' or not value.get('gpu', {}).get('idle_gpu_indices'): continue
         current = value.get('current', {}); phase = current.get('phase')
         pending = ((key in {'a100-1', 'a100-2'} and phase not in {'IDLE_APPROVED_CF_COMPLETE', 'PAUSED_NEW_ALLOCATIONS'})

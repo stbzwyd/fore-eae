@@ -1,0 +1,26 @@
+{
+  "status": "RUNNING_CPU_WAIT_CHECKPOINT",
+  "pid": 2784804,
+  "start_ticks": 412825412,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-u",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/handoff.py",
+    "--watch"
+  ],
+  "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/handoff_runtime/watch_1793846234172162045.log",
+  "state": {
+    "status": "WAIT_OR_RETRY",
+    "utc": "2026-11-05T02:37:14.422285+00:00",
+    "arms": {
+      "m2": "WAIT_CHECKPOINT",
+      "weighted": "WAIT_CHECKPOINT"
+    },
+    "gpu_started": false,
+    "new_authentication": false
+  },
+  "events_at_start": 0,
+  "gpu_started": false,
+  "weights_transferred": false
+}

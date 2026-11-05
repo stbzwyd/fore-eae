@@ -9007,3 +9007,40 @@ s43相对FM：换手+20.41pp、抓→推+17.78pp、其余+15.25pp，三个场景
 - 预计：s43 E1今天15–20点；AUX039000 E0今天13–15点，E1今晚22点起、明早6–10点；扩大数据按11月7–8日、扩大整套按11月12–15日预算。日期取决于夜间实际空卡与后续任务耗时；官方初始化队列在扩大链之后，未包含在其结束时间。
 
 证据：validation/night_admission_20261105/DEPLOYED_ALL_SEVEN.json、各主机RELOAD.json、H20_ETA_SNAPSHOT.json、ETA.md。
+
+
+### 2026-11-05 10:24 北京：CRAFT 自动执行
+
+扩大训练有限队列已启动；等合并 CF 的 DATA_READY 和 A100-3 全8卡空闲，不占用当前 AUX03 的卡。
+
+
+## 2026-11-05 10:26 北京：用户更新机器时段，停止AUX03/9000未启动后续
+<!-- gpt-host-hours-and-aux-stop-20261105 -->
+
+- 用户最新授权A100-2/3与H20-4全天新派工；A100-1、H20-1/2/3保留22:00–08:00。只领取真空卡，已运行作业不杀。已部署/重载七台CPU控制器，GPU worker未收到信号，逐机回读三台ALLOWED_ALL_DAY、四台WAIT_NIGHT_WINDOW。
+- 时段函数现在按hostname解析host_modes，中央空卡告警也按目标机器判断。7个时区边界、14个机器×时段、暂停/未知主机检查通过，未启动GPU测试。用户入口eval/gpu_pool_20261104/status.py；常驻入口fleet.py --supervise。
+- AUX03/9000 E0 r0已经完成80场；r1在09:29开跑、10:25为14/80，保留运行。未启动E1及后续/重试取消，使用CANCEL_NEW_JOBS.json按model_group阻止登记和派发；H20实际新控制器3232433读回取消规则，原r1 runner保留。所有已有结果/权重保留。
+- 用户同意在现有小数据集提前试M2只压缩与改法A分岔帧加权；独立新文件实现中，不等待大数据。沿用小数据瓶颈B0→S1 1000→main4000、s42、CF25%，各只改一个因素；扩大主比较的数据就绪后优先，未完成的pilot当前阶段自然结束。具体配置和正式就绪状态另追加。
+
+证据：validation/host_modes_20261105/*RELOAD.json；validation/aux03_stop_20261105/VERIFIED.json。
+
+
+## 2026-11-05 10:34 北京：小数据M2与分岔帧加权已实现、进入自动队列
+<!-- gpt-small-pilots-ready-20261105 -->
+
+- 用户已批准利用扩大数据准备期先试第3/4项。新目录training/small_pilots_20261105，复用B0、原82800帧CF包、标准75%/CF25%、s42、batch64。每臂smoke50→S1 1000→main4000（主段保持原9000步LR曲线），与已有纯FM双路瓶颈同初始化/数据/预算，不拿FM42的不同配方做结构唯一归因。
+- M2保留32+32参数及相同初始化，将64query在编码前合并，全部看含指令的前缀；只有一次VLM前缀编码，沿用缓存query编码，不声称整个服务只调用一次LLM或必然快一倍。
+- 加权只看14执行维度；首次target差异>0.02的分岔所在50步块，其采样起点权重2，其余1。82800帧全部保留，5037起点加权、841段有窗口，无GAP删除，每个起点用自己轨迹的真实观测。后续状态不假定相同。
+- 4项模型/配方/实包CPU检查通过：tinyGemma两组query都响应指令、FM梯度有限；7项队列检查通过。初次测试JSON元组/列表表达差异已修正，旧日志保留，未调整模型或阈值。
+- 已启动finite_queue.py --supervise，监督PID2771163，实际阶段WAIT_ALL8_FREE、下一项m2_smoke50；尚未训练。真正8卡空闲后自动冒烟/训练，扩大数据就绪时在新阶段领取前让扩大训练优先。有效更新数和checkpoint到齐才发评测事件；某臂失败保留并跳过其依赖阶段，另一臂继续。
+- 每臂预计约4–5小时有效训练，M2速度以实际冒烟为准；改法是否进入大数据取决于小试验行为结果，不自动扩展更多消融。
+- RoboTwin公开多任务Pi_05权重已核实：TianxingChen/RoboTwin2.0/cotrain_ckpt/Pi_05，12.4GB。它是从公开base适配RoboTwin的权重，和已批准“官方base初始化”问题不同；保留该臂，公开checkpoint作为外部基线候选。来源与接入注意事项在docs/PILOTS_AND_GPU_POOL_20261105.md。
+
+实现与检查：training/small_pilots_20261105/PLAN.json、CPU_CHECK.json、QUEUE_CPU_CHECK.json、FRAME_WEIGHT_PLAN.json、DEPLOYED_QUEUE.json。
+
+
+### 2026-11-05 10:37 北京：小试验H20交接已接通
+
+两事件有限CPU watcher PID2784804已启动，M2/weighted均WAIT_CHECKPOINT，目前没有传输权重或登记GPU评测。训练完成后沿用256MiB分块+逐块/最终SHA中转，进入H20-4新批h20_small_pilots_20261105，FM42、匹配双路瓶颈、M2、weighted各E0两轮与E1一轮，共12项、基线只登记一次。新checkpoint、结果、持久attempt日志均落真实共享/data/yandong.wang下。
+
+H20现有code/pi05镜像偏旧，新服务使用现有已验收openpi_snapshot（与当前模型源码匹配）；CPU隔离导入通过，没有改冻结源码。启动器新增两条服务路由，重试沿job原输出父目录，老作业路径不变。H20CPU调度重载后AUX03取消仍有效、原rep1 runner未变，GPUworker未收到信号。8项轻量交接检查通过；部署和回读在training/small_pilots_20261105/handoff_runtime/。
