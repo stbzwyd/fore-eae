@@ -90,7 +90,7 @@ def shared_hard_pool(shared, work=None):
     manifest = read(work/'MANIFEST.json')
     lookup = {j['name']: j for j in manifest.get('jobs', [])}
     result = dict(ready=read(work/'READY_PENDING.json'), focus=read(work/'DISPATCH_FOCUS.json'), nodes=[], jobs=[])
-    for path in sorted((work/'nodes').glob('h20-*/CURRENT.json')):
+    for path in sorted((work/'nodes').glob('*/CURRENT.json')):
         value = read(path)
         result['nodes'].append({k:value.get(k) for k in ('host','utc','phase')})
         for name, rec in value.get('jobs', {}).items():

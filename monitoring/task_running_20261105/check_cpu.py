@@ -142,6 +142,14 @@ with tempfile.TemporaryDirectory(prefix='feasibility_fixture_', dir=d.HERE) as f
         assert d.probe.collect(shared/'source', 'eval/missing', 'h20-4')['pool_requests'] == []
     finally:
         d.probe.alive, d.probe.SHARED = previous_alive, previous_shared
+
+# A100 node receipts must be read as well as H20; otherwise live GPU jobs vanish.
+with tempfile.TemporaryDirectory() as directory:
+    root=Path(directory);node=root/'nodes/a100-2';node.mkdir(parents=True)
+    (node/'CURRENT.json').write_text(json.dumps(dict(host='a100-2',utc=fresh_utc,jobs={
+        'bn_live':dict(status='RUNNING',machine='a100-2',gpu='4,6')})))
+    assert len(d.probe.shared_hard_pool(root,root)['jobs'])==1
+
 receipt=dict(status='PASS',checks=['Completed jobs excluded; non-live process not called running',
  'Historical success metrics never rendered','Failed/stale source moves rows to unconfirmed',
  'Endpoint runs labelled as endpoints, not already interpolated weights',

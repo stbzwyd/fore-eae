@@ -1,0 +1,29 @@
+[
+  {
+    "evaluation_id": "blind_prompt_namespace_failure_20261106",
+    "name": "空错指令namespace执行失败归档",
+    "status": "TECHNICAL_FAILURE_ARCHIVED",
+    "eval_machine": "h20-4",
+    "eval_batch": "blind_20261105",
+    "eval_set_n": "8项失败；4项原指令已完成保留",
+    "data_change": "兼容namespace缺失导致checkpoint或场景路径不可见",
+    "verdict": "无有效科研成绩；旧attempt不覆盖；恢复入口后独立重试",
+    "sources": [
+      "validation/health_20261106_0008/HEALTH.json"
+    ]
+  },
+  {
+    "evaluation_id": "health_recovery_20261106_0008",
+    "name": "队列健康检查和空错指令恢复",
+    "status": "RUNNING",
+    "eval_machine": "A100-2/A100-3/H20-1/H20-4",
+    "eval_batch": "health_20261106_0008",
+    "eval_set_n": "C/S训练、hard、bn42和空错指令支线",
+    "data_change": "看板接受A100节点；空错runner恢复namespace并持共享GPU锁",
+    "verdict": "C/S finite；评测继续；空指令已执行首场；扩大训练用户hold保留",
+    "sources": [
+      "validation/health_20261106_0008/HEALTH.json",
+      "validation/health_20261106_0008/REPORT.md"
+    ]
+  }
+]
