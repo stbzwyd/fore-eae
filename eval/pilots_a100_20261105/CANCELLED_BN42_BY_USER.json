@@ -1,0 +1,143 @@
+{
+  "utc": "2026-11-05T11:30:48.427743+00:00",
+  "cancelled": {
+    "a100pilot_20261105_bn42_e0_r0": {
+      "status": "CANCELLED",
+      "cancelled_by_user": true,
+      "utc": "2026-11-05T11:29:08.526628+00:00",
+      "reason": "User directs reuse H20 s42 results first; repeat only if a large discrepancy affects the conclusion",
+      "existing_partial_summary": {
+        "name": "a100pilot_20261105_bn42_e0_r0",
+        "complete": false,
+        "episodes": 4,
+        "expected": 80,
+        "successes": 41,
+        "conditions": {
+          "task": {
+            "rollouts": 12,
+            "successes": 12
+          },
+          "step": {
+            "rollouts": 12,
+            "successes": 12
+          },
+          "arm": {
+            "rollouts": 12,
+            "successes": 8
+          },
+          "object": {
+            "rollouts": 8,
+            "successes": 4
+          },
+          "motion": {
+            "rollouts": 12,
+            "successes": 5
+          }
+        },
+        "time": 1793878137.0832074
+      },
+      "preserved_out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_bn42_e0_r0",
+      "reference_machine": "h20-4"
+    },
+    "a100pilot_20261105_bn42_e0_r1": {
+      "status": "CANCELLED",
+      "cancelled_by_user": true,
+      "utc": "2026-11-05T11:29:08.526628+00:00",
+      "reason": "User directs reuse H20 s42 results first; repeat only if a large discrepancy affects the conclusion",
+      "existing_partial_summary": {
+        "name": "a100pilot_20261105_bn42_e0_r1",
+        "complete": false,
+        "episodes": 4,
+        "expected": 80,
+        "successes": 41,
+        "conditions": {
+          "task": {
+            "rollouts": 12,
+            "successes": 12
+          },
+          "step": {
+            "rollouts": 12,
+            "successes": 12
+          },
+          "arm": {
+            "rollouts": 12,
+            "successes": 8
+          },
+          "object": {
+            "rollouts": 8,
+            "successes": 4
+          },
+          "motion": {
+            "rollouts": 12,
+            "successes": 5
+          }
+        },
+        "time": 1793878136.9495277
+      },
+      "preserved_out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_bn42_e0_r1",
+      "reference_machine": "h20-4"
+    },
+    "a100pilot_20261105_bn42_e1_r0": {
+      "status": "CANCELLED",
+      "cancelled_by_user": true,
+      "utc": "2026-11-05T11:29:08.526628+00:00",
+      "reason": "User directs reuse H20 s42 results first; repeat only if a large discrepancy affects the conclusion",
+      "existing_partial_summary": {
+        "name": "a100pilot_20261105_bn42_e1_r0",
+        "complete": false,
+        "episodes": 10,
+        "expected": 160,
+        "successes": 8,
+        "success_rate": 0.8,
+        "calls": 77,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 8
+          },
+          "blocks_ranking_size": {
+            "done": 0,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 0,
+            "successes": 0
+          },
+          "click_bell": {
+            "done": 0,
+            "successes": 0
+          },
+          "handover_block": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_can_pot": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_pillbottle_pad": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1793878144.413066
+      },
+      "preserved_out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_bn42_e1_r0",
+      "reference_machine": "h20-4"
+    }
+  },
+  "reuse_h20_first": true,
+  "p_e1_new_gpus": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "p_completed_scenes_preserved": true
+}

@@ -237,11 +237,12 @@
       ],
       "wait_original_drop15": false,
       "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels",
-      "gpu": 2,
+      "gpu": "2,3,4,5",
       "test_locked": true,
       "comparison_protocol": "same A100-3 batch, frozen scenes, paired noise",
       "total_training_updates": 5000,
-      "requires": "a100pilot_20261105_p_smoke_e0"
+      "requires": "a100pilot_20261105_p_smoke_e0",
+      "resume_existing_output": true
     },
     {
       "name": "a100pilot_20261105_bn42_e0_r0",
@@ -565,5 +566,6 @@
     }
   ],
   "frozen_workers_unchanged": true,
-  "existing_h20_training_unchanged": true
+  "existing_h20_training_unchanged": true,
+  "reference_policy": "Reuse existing H20 bn42 first, retain machine labels; rerun only if a large discrepancy affects the scientific decision"
 }
