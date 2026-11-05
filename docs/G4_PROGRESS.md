@@ -9603,3 +9603,116 @@ push_collect 为环境类故障，将进行第 1/3 次重试；保留前一尝�
 - 第4层原指令ctrl42 53/80、FM42 50/80已完整；bn42与bn43仍在跑，空/错暂未有完整结果，因此不能据此回答空指令依赖。
 - hard查出部署错误：72项全部启动技术失败，无有效rollout。E0缺e0_fixed_panel_contract_20261031模块，E1缺隔离OpenPI snapshot的SOURCE_SHA及源码；前次仅上线队列，没有发现执行依赖漏发，这是本次补上的缺口。将缺失固定contract/worker按A100原件复制，H20旧镜像已有snapshot的54个源码逐个SHA校验后实体复制到规范共享source，共补58文件，不改冻结源码。修复运行结束后CURRENT未写最终状态导致看板残留RUNNING。
 - 旧hard原结果、全部4次失败attempt保留。技术失败控制清单归档technical_failure_generation_1793888744593652532，新一代任务名加_repair1、独立输出/批次，场景、噪声、模型参数和评测协议不变，四节点重新派工。现在仍不能报hard模型成绩。
+
+
+### 2026-11-05T14:30:43.352462+00:00 扩大数据自动执行
+
+数据阶段 push_collect attempt1 COMPLETE，exit=0。
+
+
+### 2026-11-05T14:30:43.469141+00:00 扩大数据自动执行
+
+数据阶段 push_validate attempt0 启动，PID 3525106；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_validate/attempt0/command.log`。
+
+
+### 2026-11-05T14:31:03.611665+00:00 扩大数据自动执行
+
+数据阶段 push_validate attempt0 FAILED，exit=1。
+
+
+### 2026-11-05T14:31:03.646512+00:00 扩大数据自动执行
+
+push_validate 为环境类故障，将进行第 1/3 次重试；保留前一尝试。
+
+
+### 2026-11-05T14:31:03.722941+00:00 扩大数据自动执行
+
+数据阶段 push_validate attempt1 启动，PID 3525348；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_validate/attempt1/command.log`。
+
+
+### 2026-11-05T14:31:23.871647+00:00 扩大数据自动执行
+
+数据阶段 push_validate attempt1 FAILED，exit=1。
+
+
+### 2026-11-05T14:31:23.905993+00:00 扩大数据自动执行
+
+push_validate 为环境类故障，将进行第 2/3 次重试；保留前一尝试。
+
+
+### 2026-11-05T14:31:23.978179+00:00 扩大数据自动执行
+
+数据阶段 push_validate attempt2 启动，PID 3525605；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_validate/attempt2/command.log`。
+
+
+### 2026-11-05T14:31:44.129917+00:00 扩大数据自动执行
+
+数据阶段 push_validate attempt2 FAILED，exit=1。
+
+
+### 2026-11-05T14:31:44.163259+00:00 扩大数据自动执行
+
+push_validate 为环境类故障，将进行第 3/3 次重试；保留前一尝试。
+
+
+### 2026-11-05T14:31:44.241227+00:00 扩大数据自动执行
+
+数据阶段 push_validate attempt3 启动，PID 3525864；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_validate/attempt3/command.log`。
+
+
+### 2026-11-05T14:32:04.387322+00:00 扩大数据自动执行
+
+数据阶段 push_validate attempt3 FAILED，exit=1。
+
+
+### 2026-11-05T14:32:04.491072+00:00 扩大数据自动执行
+
+扩大数据技术恢复暂停，错误原件保留：
+```
+Traceback (most recent call last):
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/recover_data_20261105.py", line 145, in <module>
+    try: run()
+         ^^^^^
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/recover_data_20261105.py", line 105, in run
+    qd.run_stage('push_validate', [qd.PY, '-u', '-B', str(HERE/'push_pairs.py'), 'validate', *common], [])
+  File "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/queue_data.py", line 194, in run_stage
+    raise RuntimeError(f"Data stage {label} stopped after attempt{attempt}: {result['postcondition']}; see {result['log']}")
+RuntimeError: Data stage push_validate stopped after attempt3: OK; see /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_validate/attempt3/command.log
+
+```
+
+
+### 2026-11-05T14:37:46.317571+00:00 扩大数据自动执行
+
+扩大采集800候选均已处理；19个原任务专家无法产生抓取pose，原错误保留、不作CF可行性负标签；继续打包其余有效演示。
+
+
+### 2026-11-05T14:37:47.247823+00:00 扩大数据自动执行
+
+push_collect 为环境类故障，将进行第 1/3 次重试；保留前一尝试。
+
+
+### 2026-11-05T14:37:47.379064+00:00 扩大数据自动执行
+
+数据阶段 push_validate_numpy attempt0 启动，PID 3530343；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_validate_numpy/attempt0/command.log`。
+
+
+### 2026-11-05T14:38:47.587106+00:00 扩大数据自动执行
+
+数据阶段 push_validate_numpy attempt0 COMPLETE，exit=0。
+
+
+### 2026-11-05T14:38:47.672903+00:00 扩大数据自动执行
+
+数据阶段 pack attempt0 启动，PID 3531080；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/pack/attempt0/command.log`。
+
+
+### 2026-11-05 22:47 北京：CRAFT 自动执行
+
+扩大训练有限队列已启动；等合并 CF 的 DATA_READY 和 A100-3 全8卡空闲，不占用当前 AUX03 的卡。
+
+
+### 2026-11-05 22:48 北京：用户要求扩大训练等待明天下午判断
+<!-- gpt-expanded-user-hold-20261105 -->
+用户要求等11月6日下午看完P/C/S结果再决定是否启动扩大实验。已写TRAINING_HOLD.json，状态WAIT_USER_DECISION、无自动到期；finite_queue在等待与GPU锁前后检查，直接launch的train模式也检查，覆盖此前DATA_READY自动开训。仅重载扩大训练WAIT_DATA的CPU控制器/看门狗，没有扩大GPU训练在跑；旧controller generation与重启计数保留在hold_reconfigure_1793890060219626509。新CURRENT已为WAIT_USER_DECISION，CPU验证持hold时不调用GPU acquire。
+数据采集和push校验已完成，最新检查仍在pack且DATA_READY不存在，因此“全部数据已经准备好”尚不成立；打包继续，即使DATA_READY到齐也不会自动训练。P/C/S及其它既有评测继续，明天下午由用户明确决定启动与否。
