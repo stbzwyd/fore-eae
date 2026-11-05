@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "actual completion publishes before checkpoint and does not fabricate eval",
+    "inherited 256MiB SHA transport copies params/assets to physical shared destination",
+    "verified promotion publishes checkpoint-ready and EVAL_READY",
+    "reconnect preserves verified checkpoint and resumes idempotently"
+  ],
+  "gpu_started": false,
+  "network_calls": 0
+}

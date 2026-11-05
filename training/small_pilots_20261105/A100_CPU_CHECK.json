@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Real CPU P config matches seed/batch/FM-only; A100 inputs exist and CF hash equals H20/bn42",
+    "Real 8-card main config retains 4000 updates of the 9000-step LR schedule and identical global batch/seed",
+    "GPU work requires verified external assignment; unassigned arms cannot start",
+    "Expanded data-ready has priority at each new stage; incomplete data does not block pilots",
+    "Live state merges stage fields safely and never calls CPU waiting training"
+  ],
+  "gpu_started": false,
+  "cf_segments_sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28"
+}

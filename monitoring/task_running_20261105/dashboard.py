@@ -153,7 +153,20 @@ def collect():
         cf = dict(completed_candidates=len(list(root.glob('*/*/result.json'))),
                   technical_errors=len(list(root.glob('*/*/error.json'))), total=800,
                   source=str(root), observed_utc=utc())
+    a100_pilots = []
+    for path in (E/'training/small_pilots_20261105/runtime_a100/nodes').glob('*/CURRENT.json'):
+        value = read(path)
+        if value:
+            value['child_alive'] = probe.alive(value.get('child', {}))
+            metric = read(value.get('step_file', path.parent/'missing.json'))
+            value['step'] = metric.get('step', value.get('step', 0))
+            arm, stage = value.get('arm'), value.get('stage')
+            if arm and stage:
+                started = read(E/'training/small_pilots_20261105/runtime_a100/arms'/arm/'jobs'/stage/'STARTED.json')
+                value['started_utc'] = started.get('started_utc')
+            a100_pilots.append(value)
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote},
+                a100_pilots=a100_pilots,
                 queues=queues, cf=cf,
                 paused_queues=['blind_prompt'] if read(E/'eval/blind_prompt_20261105/PAUSED_BY_FOCUS_20261105.json').get(
                     'status') == 'PAUSED_BY_FOCUS_20261105' else [],
@@ -195,8 +208,9 @@ def shared_queue_rows(remote, now, paused_queues=()):
             uncertain.append(dict(host=host, name=name, observed=beijing(value.get('utc')),
                 eta=('节点心跳过期/连接失败；最后状态 ' if not fresh else '控制器状态 ')+phase))
         else:
-            window = '全天派工' if host == 'h20-4' else '22:00–08:00（北京）派工'
-            waits.append([host+' '+name, phase, (stage+'；' if stage else '')+'需同机4张空卡；'+window,
+            window = '全天派工' if host in ('h20-4', 'a100-2', 'a100-3') else '22:00–08:00（北京）派工'
+            cards_needed = len(value.get('gpus') or []) or 4
+            waits.append([host+' '+name, phase, (stage+'；' if stage else '')+f'需同机{cards_needed}张空卡；'+window,
                           beijing(value.get('utc'))])
     value = {} if 'blind_prompt' in paused_queues else remote.get('blind_prompt', {})
     phase = value.get('phase') or ''
@@ -301,6 +315,11 @@ def render(snapshot, now=None):
     running.extend(shared_running)
     uncertain.extend(shared_uncertain)
     waits.extend(shared_waits)
+    local_running, local_uncertain, local_waits = shared_queue_rows(
+        dict(observed_utc=snapshot.get('observed_utc'), pilots=snapshot.get('a100_pilots', [])), now)
+    running.extend(local_running)
+    uncertain.extend(local_uncertain)
+    waits.extend(local_waits)
     for kind, value in remote.get('campaigns', {}).items():
         phase = value.get('phase', '')
         if phase and phase not in ('COMPLETE', 'COMPLETE_WITH_ERRORS', 'FAILED'):

@@ -1,5 +1,9 @@
 # H20 小数据试验，2026-11-05
 
+**14:15 后按用户要求接入 A100：P 显式分配 A100-3，C→ModA→S 保留 H20。** H20 共享 `runtime_h20/external_assignments/p.json` 只记录分配，不代表训练完成。四个 H20 CPU 队列均已重载并在领取 arm 锁后复查该分配，防止跨集群重复训练；外部 P 不请求 H20 四卡 gang。
+
+A100 真实训练终态通过 `runtime_h20/external_results/p.json` 返回：`status` 为 COMPLETE/FAILED，`source_host=a100-3`，并携带同状态的完整 `source_terminal` 原件。该真实终态允许后续独立臂继续。P 的评测另等 checkpoint 按既有校验流程传到 H20 实体共享目录；`checkpoint_ready=true` 且原生 metadata 存在后才生成 EVAL_READY。未传完显示 WAIT_EXTERNAL_CHECKPOINT，不记成训练失败或评测0分。完成回执的字段合同和5项CPU检查见 `validation/live_status_20261105_0614/EXTERNAL_ASSIGNMENT_CPU.json`，四节点部署回执见同目录 `EXTERNAL_ASSIGNMENT_DEPLOYED.json`。
+
 **当前用户最终安排：P → C → ModA → S；空/错指令评测在s43 E1后可开始。** 13:40 曾暂停 ModA 和第4层，之后用户明确恢复；历史暂停记录保留，`RESUMED_BY_USER_20261105.json` 为当前授权。额外 StarVLA/Qwen 下载已取消并按用户要求删除，不影响已有 π0/π0.5/X-VLA。
 
 前三臂名字 `sep2x2_20261105_{plain,componly,seponly}_s42`，ModA 为 `moda_20261105_branchw_s42`，arm键为p/c/s/moda。三臂构成 plain、只压缩、只分离，已有bn42是分离+压缩第四格。ModA仅改变CF帧采样。
@@ -32,3 +36,10 @@ ModA逐一复现cmdchan的14维分岔判据：第一处最大关节差值超过0
 H20-4的`h20_eval.py`是有限CPU watcher：等瓶颈s43的E1终态，再注册两臂及FM42/瓶颈42同批参照，各E0两次和E1一次，共12项；checkpoint已共享，无额外中转。所有评测终态后写`runtime_h20/eval/ALL_TERMINAL.json`供第4层测试读取。检查头未训练，不用于候选排序。
 
 旧A100 CURRENT和handoff STATE已经归档并标记MOVED_TO_H20；A100_RETIRED.json使旧监督入口直接退出。原冻结模型、训练器和评测文件均未修改。
+
+
+## A100 P 自动返回 H20
+
+`a100_handoff.py --arm p --supervise` 已启动有限CPU监督器，等 `runtime_a100/arms/p/OUTBOUND_EXTERNAL_RESULT.json`，不占GPU，也不影响训练开始。真实COMPLETE/FAILED终态先发送H20以解除后续独立臂等待；成功时再用原CRAFT的256MiB逐块SHA中转，保留断点和坏块隔离，传params、assets及原生checkpoint metadata。四次失败后留NEEDS_ATTENTION，不新登录。全部文件SHA验证并晋升H20规范共享路径后，才将checkpoint_ready设true；`h20_eval.py`负责原三项评测注册。
+
+CPU端到端检查见A100_HANDOFF_CPU_CHECK.json；接收端部署、ping及CPU监督PID回执见 `validation/live_status_20261105_0614/A100_HANDOFF_*.json`。
