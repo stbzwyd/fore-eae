@@ -9413,3 +9413,24 @@ H20-4 GPU0/2/5是CF未见任务的专家可行性检查（shake_bottle、stack_b
 - “H20小数据”指同一旧CF包的P/C/ModA/S实验组：P已经在A100-3，C/ModA/S候H20；并非两边重复P。看板WAIT_EXTERNAL_TRAINING说明已补明这一点。
 - 第4层在s43结束后自动开启但4个original服务初始化失败，8个依赖组跳过；全部未产生有效rollout。根因为新目录queue.py遮蔽stdlib queue，导致Torch Queue和HF LifoQueue导入失败。新增_runtime_imports.py并接入新serve/worker/launch/check入口，未改冻结源码。H20真实Torch/HF/AutoProcessor无GPU导入PASS；原失败与尝试目录已保留/归档，恢复supervisor3581022，独立attempt1候卡，不记为模型0分。
 - 原始结果、配对CI、故障与恢复证据在validation/live_status_20261105_0839。
+
+
+### 2026-11-05 17:04 北京：CRAFT 自动执行
+
+训练控制器心跳超过1200秒；仅重启控制器，保留并收养durable trainer。
+
+
+### 2026-11-05 17:04 北京：CRAFT 自动执行
+
+训练控制器已退出，执行第3/3次恢复；已完成/失败训练不重跑。
+
+
+## GPT 临时资源派工 2026-11-05T09:26:07.949579+00:00
+
+<!-- gpt-temporary-h201-backfill-20261105 -->
+用户要求“A100-2以及H20-1有空卡则临时安排”。本次视为H20-1当日临时时段授权，长期host_modes仍为night；temporary_windows仅2026-11-05现在至北京时间22:00有效，之后回到原22–08规则，不扩至H20-2/3或A100-1。真正空卡、锁后复查、他人任务不动规则保持。
+
+- A100-2：空出的GPU2已被既有CF采集调度器自动接续，实际进程3017129；0/1/2/3/4/6/7为采集，GPU5他人任务保留。
+- H20-1：GPU4–7实测无计算进程、显存0MiB。重载仅处于WAIT_NIGHT_WINDOW的CPU训练控制器，未停止任何GPU任务；等待P真实完成收据后接C→ModA→S，不重复P。
+- admission新增带日期、带时区、自动到期的临时窗口；常规时段、到期、其他主机隔离CPU检查通过。
+- P在本条检查时main3940/4000、finite=true；后续是否开训以H20节点CURRENT/实际GPU进程为准。

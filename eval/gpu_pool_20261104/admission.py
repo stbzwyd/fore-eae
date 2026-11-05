@@ -48,6 +48,20 @@ def decision(now=None, *, policy=None, host_key=None):
                                               for key, value in modes.items()):
             raise ValueError("Unknown host or invalid per-host mode")
         mode = modes.get(host_key, "night")
+        temporary = policy.get("temporary_windows", {}).get(host_key)
+        if mode == "night" and temporary:
+            opening = dt.datetime.fromisoformat(temporary["start"])
+            closing = dt.datetime.fromisoformat(temporary["end"])
+            if opening.tzinfo is None or closing.tzinfo is None or closing <= opening:
+                raise ValueError("Temporary admission requires bounded timezone-aware dates")
+            if opening <= now < closing:
+                return dict(allowed=True, reason="ALLOWED_TEMPORARY_USER_WINDOW",
+                            host_key=host_key, mode=mode, timezone="Asia/Shanghai",
+                            window=f"临时至{closing.astimezone(BEIJING).isoformat()}",
+                            at_beijing=local.isoformat(), next_open_beijing=None,
+                            next_boundary_beijing=closing.astimezone(BEIJING).isoformat(),
+                            seconds_until_open=0, authorized_by=temporary.get("authorized_by"),
+                            existing_work="finish naturally; no preemption", policy_path=str(POLICY_PATH))
         if mode in {"all_day", "paused"}:
             allowed = mode == "all_day"
             return dict(allowed=allowed, reason="ALLOWED_ALL_DAY" if allowed else "PAUSED_NEW_ALLOCATIONS",
