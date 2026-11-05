@@ -43,6 +43,11 @@ def main():
   from round2_eval_launch_20261029 import server_ready
   if not server_ready('bridgepos'):raise ValueError('Frozen bridge position server not READY')
  out=Path(job['out']);out.mkdir(exist_ok=True,parents=True);receipt=out/'BATCH_LAUNCH.json';meta=dict(batch_id=job['batch_id'],machine='a100-3',hostname=socket.gethostname(),job=job,gpus=gpus,sims_per_gpu=a.sims_per_gpu,selected_gpu_rows={i:rows[i] for i in gpus},compute_apps_before=apps,OMP_NUM_THREADS='8',job_sha256=hashlib.sha256(a.job.read_bytes()).hexdigest(),worker_unchanged=True,noise_replicate=job['replicate'],started_epoch=time.time(),pid=os.getpid(),start_ticks=ticks(os.getpid()))
+ if receipt.exists() and job.get('resume_existing_output'):
+  previous=json.loads(receipt.read_text())
+  for key in ('name','checkpoint','kind','replicate','tasks','episodes'):
+   if previous['job'][key]!=job[key]:raise ValueError('Resume changed evaluation protocol: '+key)
+  receipt=out/('BATCH_GPU_REALLOCATION_'+str(time.time_ns())+'.json')
  with receipt.open('x') as f:json.dump(meta,f,indent=2)
  import eae_launch
  if job['kind']=='e0':

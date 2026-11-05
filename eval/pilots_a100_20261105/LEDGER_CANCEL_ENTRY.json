@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "a100pilot_20261105_bn42_cancelled_by_user",
+  "name": "停止A100瓶颈s42三项补测，先复用H20结果",
+  "status": "CANCELLED_BY_USER",
+  "seed": 42,
+  "eval_machine": "a100-3",
+  "eval_batch": "a100_pilots_20261105",
+  "train_machine_batch": "A100-3 / existing bn42",
+  "data_change": "原瓶颈s42不变；取消重复评测",
+  "eval_set_n": "E0 rep0=4/80场，rep1=4/80场；E1=10/160场，均为部分",
+  "whole": "部分结果保留，不用于完整成功率结论",
+  "verdict": "用户要求先看已有H20结果，差异大再复测；未因技术错误或模型性能取消",
+  "sources": [
+    "eval/pilots_a100_20261105/CANCELLED_BN42_BY_USER.json"
+  ],
+  "observed_utc": "2026-11-05T11:30:48.427743+00:00"
+}

@@ -81,8 +81,9 @@ def run():
                     directory.mkdir(parents=True, exist_ok=True)
                     actual = dict(job)
                     if attempt:
-                        actual['name'] += '_retry'+str(attempt)
-                        actual['out'] = str(ROOT/'eval/results'/actual['name'])
+                        if not actual.get('resume_existing_output'):
+                            actual['name'] += '_retry'+str(attempt)
+                            actual['out'] = str(ROOT/'eval/results'/actual['name'])
                         actual['port_base'] += attempt*100
                     descriptor = directory/'job.json'; write(descriptor, actual)
                     command = [str(PY), '-u', '-B', str(HERE/'launch.py'), '--job', str(descriptor),
