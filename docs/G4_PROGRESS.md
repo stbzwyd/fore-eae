@@ -9447,3 +9447,12 @@ P17:29完成5000步；中转57.2%，评测待权重验收。C原17:30启动被UI
 ### 2026-11-05 18:56 北京：共享HF缓存锁权限补修
 <!-- gpt-h201-cache-lock-permission-20261105 -->
 18:54重试又遇到HF datasets缓存锁PermissionError，未产生训练STEP。仅对现有项目hf_datasets_cache的11个目录、9个.lock文件补协作写权限，不修改156GB数据内容；其余用户文件不动。三个启动前技术失败原件保留于H20 runtime_h20/history/dataset_cache_permission_20261105T105607Z后重排。18:56:08新C smoke50进程存活，GPU4–7已初始化CUDA、日志进入data_loader，STEP仍0，尚未声称50步或正式训练通过。证据validation/live_status_20261105_1051/CACHE_RECOVERY.json。
+
+
+### 2026-11-05 19:05 北京：P直接在A100评测；复用已有参照
+<!-- gpt-local-p-eval-reuse-reference-20261105 -->
+用户明确空A100直接评P，并强调谁有卡谁训练/评测，提高利用率。P不再等待H20权重中转。新批次a100_pilots_20261105：P E0 odd80×rep0/1、E1 screen2 160；匹配瓶颈s42同协议三项补在A100（此前只有H20匹配结果），H20与A100不混算。新文件适配成熟launcher和固定专家worker，冻结step_eval/eae_launch/eae_run/pi0/train不变。P单场click_bell ep1技术冒烟后接正式评测，参照项并行初始化；GPU锁后复查，当前使用本机真空卡，H20 C不动。
+
+后续用户质疑为何重跑旧参照，经核对A100旧FM已有a interp固定专家E0和screen2 E1，撤回本次FM两个重复服务：a100pilot_20261105_fm42_e0_r0/e1_r0标REUSED_EXISTING，原尝试日志保留，无有效rollout。引用ainterp_20261031_e0_fm42_r0的odd子集及a100r2_20261030_e1_fm42_screen2；明确为不同执行批次参照，不把“同批”理解为每次无条件重跑。P对瓶颈的核心结构比较仍同机同批。
+
+代码/队列在eval/pilots_a100_20261105；看板已接入。扩大数据继续采集，不因尚未DATA_READY而阻塞现成模型评测，也不为了新报告重复已完成旧线。

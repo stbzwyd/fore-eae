@@ -1,0 +1,86 @@
+{
+  "utc": "2026-11-05T11:07:39.430244+00:00",
+  "services": {
+    "p_smoke_e0": {
+      "ready": true,
+      "metadata": {
+        "ready": true,
+        "pid": 214614,
+        "metadata": {
+          "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/sep2x2_20261105_plain_s42/4000",
+          "variant": "check",
+          "foresight": false,
+          "offsets": [],
+          "mlp": null,
+          "horizon": 50,
+          "denoise_steps": 10,
+          "check": false,
+          "visible_gpu": "0",
+          "trained_check_head": false,
+          "small_pilot_arm": "p",
+          "training_objective": "FM_only"
+        }
+      },
+      "scene_results": 0
+    },
+    "bn42_e0_r0": {
+      "ready": true,
+      "metadata": {
+        "ready": true,
+        "pid": 214730,
+        "metadata": {
+          "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+          "variant": "check",
+          "foresight": false,
+          "offsets": [],
+          "mlp": null,
+          "horizon": 50,
+          "denoise_steps": 10,
+          "check": true,
+          "visible_gpu": "3"
+        }
+      },
+      "scene_results": 0
+    },
+    "bn42_e0_r1": {
+      "ready": true,
+      "metadata": {
+        "ready": true,
+        "pid": 214728,
+        "metadata": {
+          "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+          "variant": "check",
+          "foresight": false,
+          "offsets": [],
+          "mlp": null,
+          "horizon": 50,
+          "denoise_steps": 10,
+          "check": true,
+          "visible_gpu": "4"
+        }
+      },
+      "scene_results": 0
+    },
+    "bn42_e1_r0": {
+      "ready": true,
+      "metadata": {
+        "ready": true,
+        "pid": 214612,
+        "metadata": {
+          "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+          "variant": "check",
+          "foresight": false,
+          "offsets": [],
+          "mlp": null,
+          "horizon": 50,
+          "denoise_steps": 10,
+          "check": true,
+          "visible_gpu": "5"
+        }
+      },
+      "scene_results": 0
+    }
+  },
+  "p_smoke_passed": false,
+  "no_training_change": true
+}

@@ -56,6 +56,8 @@ def esc(text):
 
 
 def purpose(name, kind=None):
+    if name.startswith('a100pilot_20261105_'):
+        return '本地P与同配方瓶颈/旧FM同批比较：检查步骤跟随与整任务保持'
     if name == 'a100r2add_20261031_e1_fm42cfg15_screen2':
         return '旧CFG队列遗漏启动（不属新主线）；检查指令引导的执行代价'
     if 'aux03_9000' in name:
@@ -79,6 +81,9 @@ def purpose(name, kind=None):
 
 def experiment_label(name, kind=None):
     panel = '步骤评测 E0' if kind == 'e0' else '整任务 E1' if kind == 'e1' else '评测'
+    if name.startswith('a100pilot_20261105_'):
+        model = 'P普通结构' if '_p_' in name else '瓶颈s42' if '_bn42_' in name else '旧FM s42'
+        return model+' · '+panel+('（单场冒烟）' if 'smoke' in name else '（A100同批）')
     if name == 'a100r2add_20261031_e1_fm42cfg15_screen2':
         return 'FM s42 + CFG1.5 · '+panel+'（旧队列遗漏）'
     if 'aux03_9000' in name: return 'AUX03 /9000 · '+panel+' 第二轮'
@@ -129,6 +134,21 @@ def retired_queue(current, retired_marker=False):
 def collect():
     fleet = read(E/'validation/gpu_pool_20261104/fleet/STATUS.json')
     local = probe.collect(E, 'eval/a100_eval_20261030', 'a100-3')
+    pilot_root = E/'eval/pilots_a100_20261105'
+    pilot_state = read(pilot_root/'runtime/CURRENT.json')
+    pilot_manifest = {j['name']:j for j in read(pilot_root/'MANIFEST.json').get('jobs', [])}
+    for name, value in pilot_state.get('jobs', {}).items():
+        if value.get('status') not in ('RUNNING', 'STARTING'):
+            continue
+        job = pilot_manifest[name]
+        attempt = pilot_root/'runtime/jobs'/name/('attempt'+str(value.get('attempt', 0)))
+        started = read(attempt/'STARTED.json')
+        progress = read(Path(started.get('out', job['out']))/'summary.json')
+        progress.setdefault('episodes', 0)
+        progress.setdefault('expected', len(job['tasks'])*len(job['episodes']))
+        local.setdefault('jobs', []).append(dict(name=name, kind=job['kind'], status='RUNNING',
+            gpu=job['gpu'], runner_alive=probe.alive(started.get('owner', {})),
+            started_utc=started.get('utc'), progress=progress))
     remote = get_remote()
     queues = {}
     for label, rel in [('小数据M2/分岔帧加权', 'training/small_pilots_20261105/runtime'),
