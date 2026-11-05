@@ -1,0 +1,18 @@
+{
+  "evaluation_id": "h20_small_pilots_20261105/lowdim_and_moda_spawn_recovery",
+  "name": "小数据C/S读取权限与ModA spawn故障修复",
+  "status": "TECHNICAL_RETRY_RUNNING",
+  "eval_machine": "h20-1",
+  "eval_batch": "small_pilots_20261105",
+  "seed": 42,
+  "data_change": "仅修复读取权限、dataset类序列化；采样数学和配方不变",
+  "eval_set_n": "C smoke50已执行50/50，原生收尾；正式5000步尚未完成",
+  "whole": "无新行为结果",
+  "verdict": "C数值finite，3.4–3.6s/步；ModA真实H20 pickle通过，等C后训练；历史故障不记科研负结果",
+  "sources": [
+    "validation/live_review_20261105_1145/REVIEW.md",
+    "validation/live_review_20261105_1145/H20_C_FINAL_READ.json",
+    "validation/live_review_20261105_1145/MODA_SPAWN_CPU.json"
+  ],
+  "observed_utc": "2026-11-05T11:49:39.325543+00:00"
+}

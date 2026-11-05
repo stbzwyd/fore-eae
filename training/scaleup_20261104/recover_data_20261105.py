@@ -42,18 +42,18 @@ qd.check_stage = check_stage
 def acquire():
     if not cf.admission.allow_new_work():
         return None
-    handles = []
+    handles, cards = [], []
     try:
         for gpu in range(8):
             h = cf.acquire_gpu(socket.gethostname(), gpu, {})
             if h is None:
-                for held in handles: held.close()
-                return None
+                continue
             handles.append(h)
+            cards.append(gpu)
         if not cf.admission.allow_new_work():
             for h in handles: h.close()
             return None
-        return handles
+        return (cards, handles) if cards else None
     except BaseException:
         for h in handles: h.close()
         raise
@@ -77,17 +77,18 @@ def run():
             time.sleep(20)
         common = ['--manifest', str(MANIFEST)]
         qd.run_stage('push_prepare', [qd.PY, '-u', '-B', str(HERE/'push_pairs.py'), 'prepare', *common], [])
-        handles = None
-        while handles is None:
-            handles = acquire()
-            if handles is None:
+        allocation = None
+        while allocation is None:
+            allocation = acquire()
+            if allocation is None:
                 window = cf.admission.decision()
-                qd.q.state('WAIT_A1002_ALL8_FREE_FOR_PUSH' if window['allowed'] else 'WAIT_NIGHT_WINDOW',
+                qd.q.state('WAIT_A1002_IDLE_GPUS_FOR_PUSH' if window['allowed'] else 'WAIT_NIGHT_WINDOW',
                            admission=window)
                 time.sleep(20)
+        cards, handles = allocation
         try:
             qd.run_stage('push_collect', [qd.PY, '-u', '-B', str(HERE/'push_pairs.py'), 'collect',
-                         '--gpus', '0,1,2,3,4,5,6,7', '--execute', *common], handles)
+                         '--gpus', ','.join(map(str, cards)), '--execute', *common], handles)
         finally:
             for h in handles: h.close()
         qd.run_stage('push_validate', [qd.PY, '-u', '-B', str(HERE/'push_pairs.py'), 'validate', *common], [])

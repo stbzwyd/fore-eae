@@ -1,0 +1,328 @@
+{
+  "utc": "2026-11-05T11:47:06.132614+00:00",
+  "host": "a100-3",
+  "batch": "a100_pilots_20261105",
+  "owner": {
+    "pid": 272864,
+    "start_ticks": 416018730
+  },
+  "jobs": {
+    "a100pilot_20261105_p_smoke_e0": {
+      "status": "COMPLETE",
+      "utc": "2026-11-05T11:11:26.198900+00:00",
+      "attempt": 0,
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_p_smoke_e0",
+      "gpu": 0,
+      "summary": {
+        "name": "a100pilot_20261105_p_smoke_e0",
+        "complete": true,
+        "episodes": 1,
+        "expected": 1,
+        "successes": 10,
+        "conditions": {
+          "task": {
+            "rollouts": 3,
+            "successes": 3
+          },
+          "step": {
+            "rollouts": 3,
+            "successes": 3
+          },
+          "arm": {
+            "rollouts": 3,
+            "successes": 2
+          },
+          "motion": {
+            "rollouts": 3,
+            "successes": 2
+          }
+        },
+        "time": 1793877077.483222
+      }
+    },
+    "a100pilot_20261105_p_e0_r0": {
+      "status": "RUNNING",
+      "gpu": "0,6",
+      "attempt": 0,
+      "owner": {
+        "pid": 228374,
+        "start_ticks": 415910626
+      },
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_p_e0_r0",
+      "summary": {
+        "name": "a100pilot_20261105_p_e0_r0",
+        "complete": false,
+        "episodes": 10,
+        "expected": 80,
+        "successes": 98,
+        "conditions": {
+          "task": {
+            "rollouts": 30,
+            "successes": 28
+          },
+          "step": {
+            "rollouts": 30,
+            "successes": 30
+          },
+          "arm": {
+            "rollouts": 30,
+            "successes": 20
+          },
+          "object": {
+            "rollouts": 20,
+            "successes": 10
+          },
+          "motion": {
+            "rollouts": 30,
+            "successes": 10
+          }
+        },
+        "time": 1793879200.2112584
+      }
+    },
+    "a100pilot_20261105_p_e0_r1": {
+      "status": "RUNNING",
+      "gpu": "1,7",
+      "attempt": 0,
+      "owner": {
+        "pid": 228379,
+        "start_ticks": 415910640
+      },
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_p_e0_r1",
+      "summary": {
+        "name": "a100pilot_20261105_p_e0_r1",
+        "complete": false,
+        "episodes": 10,
+        "expected": 80,
+        "successes": 97,
+        "conditions": {
+          "task": {
+            "rollouts": 30,
+            "successes": 27
+          },
+          "step": {
+            "rollouts": 30,
+            "successes": 30
+          },
+          "arm": {
+            "rollouts": 30,
+            "successes": 20
+          },
+          "object": {
+            "rollouts": 20,
+            "successes": 10
+          },
+          "motion": {
+            "rollouts": 30,
+            "successes": 10
+          }
+        },
+        "time": 1793879200.273246
+      }
+    },
+    "a100pilot_20261105_p_e1_r0": {
+      "status": "RUNNING",
+      "gpu": "2,3,4,5",
+      "attempt": 1,
+      "owner": {
+        "pid": 272865,
+        "start_ticks": 416018770
+      },
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_p_e1_r0",
+      "summary": {
+        "name": "a100pilot_20261105_p_e1_r0",
+        "complete": false,
+        "episodes": 20,
+        "expected": 160,
+        "successes": 13,
+        "success_rate": 0.65,
+        "calls": 192,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 13
+          },
+          "blocks_ranking_size": {
+            "done": 0,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 0,
+            "successes": 0
+          },
+          "click_bell": {
+            "done": 0,
+            "successes": 0
+          },
+          "handover_block": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_can_pot": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_pillbottle_pad": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1793879199.2895746
+      }
+    },
+    "a100pilot_20261105_bn42_e0_r0": {
+      "status": "CANCELLED",
+      "cancelled_by_user": true,
+      "utc": "2026-11-05T11:29:08.526628+00:00",
+      "reason": "User directs reuse H20 s42 results first; repeat only if a large discrepancy affects the conclusion",
+      "existing_partial_summary": {
+        "name": "a100pilot_20261105_bn42_e0_r0",
+        "complete": false,
+        "episodes": 4,
+        "expected": 80,
+        "successes": 41,
+        "conditions": {
+          "task": {
+            "rollouts": 12,
+            "successes": 12
+          },
+          "step": {
+            "rollouts": 12,
+            "successes": 12
+          },
+          "arm": {
+            "rollouts": 12,
+            "successes": 8
+          },
+          "object": {
+            "rollouts": 8,
+            "successes": 4
+          },
+          "motion": {
+            "rollouts": 12,
+            "successes": 5
+          }
+        },
+        "time": 1793878137.0832074
+      },
+      "preserved_out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_bn42_e0_r0",
+      "reference_machine": "h20-4"
+    },
+    "a100pilot_20261105_bn42_e0_r1": {
+      "status": "CANCELLED",
+      "cancelled_by_user": true,
+      "utc": "2026-11-05T11:29:08.526628+00:00",
+      "reason": "User directs reuse H20 s42 results first; repeat only if a large discrepancy affects the conclusion",
+      "existing_partial_summary": {
+        "name": "a100pilot_20261105_bn42_e0_r1",
+        "complete": false,
+        "episodes": 4,
+        "expected": 80,
+        "successes": 41,
+        "conditions": {
+          "task": {
+            "rollouts": 12,
+            "successes": 12
+          },
+          "step": {
+            "rollouts": 12,
+            "successes": 12
+          },
+          "arm": {
+            "rollouts": 12,
+            "successes": 8
+          },
+          "object": {
+            "rollouts": 8,
+            "successes": 4
+          },
+          "motion": {
+            "rollouts": 12,
+            "successes": 5
+          }
+        },
+        "time": 1793878136.9495277
+      },
+      "preserved_out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_bn42_e0_r1",
+      "reference_machine": "h20-4"
+    },
+    "a100pilot_20261105_bn42_e1_r0": {
+      "status": "CANCELLED",
+      "cancelled_by_user": true,
+      "utc": "2026-11-05T11:29:08.526628+00:00",
+      "reason": "User directs reuse H20 s42 results first; repeat only if a large discrepancy affects the conclusion",
+      "existing_partial_summary": {
+        "name": "a100pilot_20261105_bn42_e1_r0",
+        "complete": false,
+        "episodes": 10,
+        "expected": 160,
+        "successes": 8,
+        "success_rate": 0.8,
+        "calls": 77,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 8
+          },
+          "blocks_ranking_size": {
+            "done": 0,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 0,
+            "successes": 0
+          },
+          "click_bell": {
+            "done": 0,
+            "successes": 0
+          },
+          "handover_block": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_can_pot": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_pillbottle_pad": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1793878144.413066
+      },
+      "preserved_out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_bn42_e1_r0",
+      "reference_machine": "h20-4"
+    },
+    "a100pilot_20261105_fm42_e0_r0": {
+      "status": "REUSED_EXISTING",
+      "utc": "2026-11-05T11:04:44.646979+00:00",
+      "reason": "Existing A100 result under matching protocol; do not repeat old FM for a new execution batch",
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/ainterp_20261031_e0_fm42_r0",
+      "e0_subset": "odd episodes1\u201319",
+      "cross_batch_reference": true,
+      "attempt_retained": true
+    },
+    "a100pilot_20261105_fm42_e1_r0": {
+      "status": "REUSED_EXISTING",
+      "utc": "2026-11-05T11:04:44.785191+00:00",
+      "reason": "Existing A100 result under matching protocol; do not repeat old FM for a new execution batch",
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100r2_20261030_e1_fm42_screen2",
+      "e0_subset": null,
+      "cross_batch_reference": true,
+      "attempt_retained": true
+    }
+  }
+}

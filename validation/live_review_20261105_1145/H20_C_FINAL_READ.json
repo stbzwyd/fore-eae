@@ -1,0 +1,105 @@
+{
+  "nodes/h20-1/CURRENT.json": {
+    "phase": "RUNNING_smoke50",
+    "utc": "2026-11-05T11:47:48.864841+00:00",
+    "host": "h20-1",
+    "owner": {
+      "pid": 1778765,
+      "start_ticks": 789569771
+    },
+    "lastheartbeat": "2026-11-05T11:47:48.864882+00:00",
+    "arm": "c",
+    "stage": "smoke50",
+    "gpus": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "total": 50,
+    "step_file": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/arms/c/jobs/smoke50/STEP.json",
+    "child": {
+      "pid": 1787859,
+      "start_ticks": 789569841
+    },
+    "log": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/small_pilots_20261105/runtime_h20/arms/c/jobs/smoke50/train_1793878843064144595.log",
+    "cards": {
+      "0": [
+        "0",
+        "GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b",
+        "143771",
+        "16848"
+      ],
+      "1": [
+        "1",
+        "GPU-67f27c47-d1b8-777b-b0ec-e3e8408812e2",
+        "143771",
+        "16800"
+      ],
+      "2": [
+        "2",
+        "GPU-eebffde6-98ec-ae1f-5698-482431481e8a",
+        "143771",
+        "16620"
+      ],
+      "3": [
+        "3",
+        "GPU-082b1e5d-fc57-1351-516d-150192f94815",
+        "143771",
+        "16854"
+      ],
+      "4": [
+        "4",
+        "GPU-ceb728b7-36b4-8eda-1422-1808715847a6",
+        "143771",
+        "68241"
+      ],
+      "5": [
+        "5",
+        "GPU-f72bb766-9ed1-f36c-7223-26fdcb095a95",
+        "143771",
+        "68237"
+      ],
+      "6": [
+        "6",
+        "GPU-f6f027ad-ca30-0282-40bd-4ed2bbea6865",
+        "143771",
+        "68237"
+      ],
+      "7": [
+        "7",
+        "GPU-0dfb1006-932b-0d23-4fa4-85f489cc3784",
+        "143771",
+        "68237"
+      ]
+    },
+    "compute_apps": "1379398, GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b\n1379399, GPU-67f27c47-d1b8-777b-b0ec-e3e8408812e2\n1379400, GPU-eebffde6-98ec-ae1f-5698-482431481e8a\n1379401, GPU-082b1e5d-fc57-1351-516d-150192f94815\n447050, GPU-ceb728b7-36b4-8eda-1422-1808715847a6\n447050, GPU-f72bb766-9ed1-f36c-7223-26fdcb095a95\n447050, GPU-f6f027ad-ca30-0282-40bd-4ed2bbea6865\n447050, GPU-0dfb1006-932b-0d23-4fa4-85f489cc3784\n",
+    "step": 50,
+    "child_alive": true
+  },
+  "arms/c/jobs/smoke50/STEP.json": {
+    "step": 50,
+    "finite": true,
+    "metrics": {
+      "fm_loss": 0.03228576108813286,
+      "grad_norm": 0.313433438539505,
+      "loss": 0.03228576108813286,
+      "param_norm": 1806.6536865234375
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-05T11:47:19.431007+00:00"
+  }
+}

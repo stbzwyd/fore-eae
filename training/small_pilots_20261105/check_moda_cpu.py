@@ -1,6 +1,6 @@
 """Behavioral sampling contracts on the actual frozen CF pack; no GPU."""
 from pathlib import Path
-import json,sys,types,numpy as np
+import json,sys,types,pickle,numpy as np
 import moda_data as m
 HERE=Path(__file__).resolve().parent
 CF=Path(json.loads((HERE/'MODA_FRAME_PLAN.json').read_text())['cf_demos'])
@@ -24,9 +24,13 @@ class StepMock:
 dl.CfDemoDataset=CFMock;dl.StepCheckDataset=StepMock
 package=types.ModuleType('openpi');training=types.ModuleType('openpi.training');training.data_loader=dl;package.training=training
 sys.modules.update({'openpi':package,'openpi.training':training,'openpi.training.data_loader':dl})
+craft_stub=types.ModuleType('craft_data_20261031');craft_stub.CraftDataset=StepMock
+sys.modules['craft_data_20261031']=craft_stub
 m.install();dataset=dl.CfDemoDataset();step=dl.StepCheckDataset();step._raw=types.SimpleNamespace(_extra=dataset)
 for f in (0,200, len(dataset._state)-1):assert step._frame({'source':'cf'},f)==f
 assert getattr(dataset,'_reference_frame',None) is None
+assert '<locals>' not in type(dataset).__qualname__ and '<locals>' not in type(step).__qualname__
+assert type(pickle.loads(pickle.dumps(step))) is type(step)
 stats.update(status='PASS',empirical_100k_branch_fraction=fraction,seed42_repeated_primary_draws_identical=True,
     reference_random_access_preserved=True,all_frames_preserved=True)
 (HERE/'MODA_CPU_CHECK.json').write_text(json.dumps(stats,indent=2)+'\n');print(json.dumps(stats))
