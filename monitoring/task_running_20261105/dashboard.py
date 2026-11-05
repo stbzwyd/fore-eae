@@ -186,7 +186,16 @@ def collect():
                 started = read(E/'training/small_pilots_20261105/runtime_a100/arms'/arm/'jobs'/stage/'STARTED.json')
                 value['started_utc'] = started.get('started_utc')
             a100_pilots.append(value)
-    return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote},
+    recovery_root = E/'training/scaleup_20261104/recovery_20261105_tmp/runtime'
+    recovery = read(recovery_root/'CURRENT.json')
+    if recovery.get('stage') == 'push_collect':
+        folder = recovery_root/'jobs/push_collect'/('attempt'+str(recovery.get('attempt', 0)))
+        receipt = read(folder/'STARTED.json')
+        command = receipt.get('command', [])
+        recovery['gpus'] = command[command.index('--gpus')+1] if '--gpus' in command else '?'
+        recovery['started_utc'] = receipt.get('started_utc')
+        recovery['exit_recorded'] = (folder/'EXIT.json').exists()
+    return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
                 a100_pilots=a100_pilots,
                 queues=queues, cf=cf,
                 paused_queues=['blind_prompt'] if read(E/'eval/blind_prompt_20261105/PAUSED_BY_FOCUS_20261105.json').get(
@@ -294,6 +303,12 @@ def render(snapshot, now=None):
                 row['eta'] = '待恢复读取/核对进程'
                 uncertain.append(row)
     fleet = snapshot.get('fleet', {})
+    push = snapshot.get('push_recovery', {})
+    if (push.get('phase') == 'RUNNING' and push.get('stage') == 'push_collect'
+            and not push.get('exit_recorded') and age(push.get('utc'), now) <= MAX_AGE):
+        running.append(dict(host='a100-2', gpu=push.get('gpus', '?'), name='扩大抓→推配对采集',
+            workload='data', purpose='扩充私有动作反事实示范，与S四卡训练隔离', progress='按冻结计划采集，已有完整pair复用',
+            started=beijing(push.get('started_utc')), eta='待实际pair进度', observed=beijing(push.get('utc'))))
     data_unknown_hosts = set()
     for host in ('a100-1', 'a100-2'):
         value = fleet.get('hosts', {}).get(host, {})

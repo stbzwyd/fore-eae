@@ -9572,3 +9572,21 @@ RuntimeError: CF technical failures retained; not expert infeasibility: /data/ya
 
 
 20:47补充：push阶段20:43已经进入collect。核对新旧GPU锁目录后，将A100小试验同时接入旧CF锁；数据恢复显式避开本机已验证存活的S卡组。首次push分配列表含0–3时，在原生GPU任务开始前按精确PID停本数据launcher并保留attempt0；新attempt只获取S以外空卡，不动S、不碰GPU5外来进程。第4层误判已恢复为1个原指令COMPLETE、3个原指令RUNNING，空/错待派工；当前并无hard模型结果。
+
+
+### 2026-11-05T12:48:12.238802+00:00 扩大数据自动执行
+
+扩大采集800候选均已处理；19个原任务专家无法产生抓取pose，原错误保留、不作CF可行性负标签；继续打包其余有效演示。
+
+
+### 2026-11-05T12:48:13.060111+00:00 扩大数据自动执行
+
+push_collect 为环境类故障，将进行第 1/3 次重试；保留前一尝试。
+
+
+### 2026-11-05T12:48:13.137966+00:00 扩大数据自动执行
+
+数据阶段 push_collect attempt1 启动，PID 3369235；日志 `training/scaleup_20261104/recovery_20261105_tmp/runtime/jobs/push_collect/attempt1/command.log`。
+
+
+20:49实际核对更正：首次push parent退出后7个原生worker仍存活，短暂和S共享GPU0–3；已按精确manifest/worker-task/本用户PID停掉这7个孤儿，全部中断pair目录移入push_data/interrupted_legacy_lock_1793882887743305117保留。新push attempt1于20:48:13仅用GPU4,6,7，S用0–3不重启，外来GPU5不碰。旧attempt0与真实中断时间均保留，不将其写成“GPU原生任务开始前已停”。看板增加此push采集和跨A100节点自身心跳识别。
