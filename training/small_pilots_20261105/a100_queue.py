@@ -53,11 +53,16 @@ q.progress = progress
 
 def assigned(arm):
     value = read(ASSIGNMENT)
+    if arm in value.get('per_arm', {}):
+        target = value['per_arm'][arm]
+        return target.get('host') == HOST and target.get('remote_pause_verified') is True
     return (value.get('status') == 'ASSIGNED' and arm in value.get('arms', [])
         and value.get('host') == HOST and value.get('remote_pause_verified') is True)
 
 
 def scale_priority():
+    if HOST != 'a100-3':
+        return False  # Expanded eight-card training is assigned to A100-3.
     scale = ROOT/'training/scaleup_20261104'
     manifest = read(scale/'DATA_MANIFEST.json')
     if not manifest.get('cf_demos'):
@@ -71,6 +76,7 @@ def lease(cards):
     if not admission.decision(host_key=HOST)['allowed'] or scale_priority():return None
     directories = [ROOT/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname()]
     if HOST == 'a100-3':directories.append(ROOT/'validation/recovery_20261026')
+    else:directories.append(ROOT/'validation/a100_pool_20261104/locks'/socket.gethostname())
     handles = []
     try:
         for directory in directories:
@@ -137,6 +143,8 @@ def outbound(arm, terminal):
             checkpoint=str(checkpoint(arm)), name=NAMES[arm], training_seed=42,
             total_updates=5000, stage_updates=4000, source_host=HOST,
             service='smallpilot_weighted', checkpoint_transfer_required=True, utc=q.utc()))
+    if arm != 'p':
+        return  # Non-P models evaluate locally; P's fixed transfer validates P only.
     with (WORK/'arms'/arm/'handoff_ensure.log').open('a') as out:
         subprocess.Popen(['/usr/bin/python3', '-u', '-B', str(HERE/'a100_handoff.py'), '--arm', arm],
             stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)

@@ -57,7 +57,7 @@ def esc(text):
 
 def purpose(name, kind=None):
     if name.startswith('a100pilot_20261105_'):
-        return '本地P与同配方瓶颈/旧FM同批比较：检查步骤跟随与整任务保持'
+        return 'P本地评测：先与H20既有瓶颈/旧FM结果对照，差异大再复测'
     if name == 'a100r2add_20261031_e1_fm42cfg15_screen2':
         return '旧CFG队列遗漏启动（不属新主线）；检查指令引导的执行代价'
     if 'aux03_9000' in name:
@@ -177,7 +177,8 @@ def collect():
     for path in (E/'training/small_pilots_20261105/runtime_a100/nodes').glob('*/CURRENT.json'):
         value = read(path)
         if value:
-            value['child_alive'] = probe.alive(value.get('child', {}))
+            if value.get('host') == 'a100-3':
+                value['child_alive'] = probe.alive(value.get('child', {}))
             metric = read(value.get('step_file', path.parent/'missing.json'))
             value['step'] = metric.get('step', value.get('step', 0))
             arm, stage = value.get('arm'), value.get('stage')
@@ -185,7 +186,16 @@ def collect():
                 started = read(E/'training/small_pilots_20261105/runtime_a100/arms'/arm/'jobs'/stage/'STARTED.json')
                 value['started_utc'] = started.get('started_utc')
             a100_pilots.append(value)
-    return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote},
+    recovery_root = E/'training/scaleup_20261104/recovery_20261105_tmp/runtime'
+    recovery = read(recovery_root/'CURRENT.json')
+    if recovery.get('stage') == 'push_collect':
+        folder = recovery_root/'jobs/push_collect'/('attempt'+str(recovery.get('attempt', 0)))
+        receipt = read(folder/'STARTED.json')
+        command = receipt.get('command', [])
+        recovery['gpus'] = command[command.index('--gpus')+1] if '--gpus' in command else '?'
+        recovery['started_utc'] = receipt.get('started_utc')
+        recovery['exit_recorded'] = (folder/'EXIT.json').exists()
+    return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
                 a100_pilots=a100_pilots,
                 queues=queues, cf=cf,
                 paused_queues=['blind_prompt'] if read(E/'eval/blind_prompt_20261105/PAUSED_BY_FOCUS_20261105.json').get(
@@ -232,7 +242,7 @@ def shared_queue_rows(remote, now, paused_queues=()):
             cards_needed = len(value.get('gpus') or []) or 4
             detail = (stage+'；' if stage else '')+f'需同机{cards_needed}张空卡；'+window
             if phase == 'WAIT_EXTERNAL_TRAINING':
-                detail = 'P正在A100-3训练；此队列等P完成后接C→分岔帧加权→S；'+window
+                detail = 'P由A100负责；C和S可并行，S先于分岔帧加权；'+window
             waits.append([host+' '+name, phase, detail,
                           beijing(value.get('utc'))])
     value = {} if 'blind_prompt' in paused_queues else remote.get('blind_prompt', {})
@@ -293,6 +303,12 @@ def render(snapshot, now=None):
                 row['eta'] = '待恢复读取/核对进程'
                 uncertain.append(row)
     fleet = snapshot.get('fleet', {})
+    push = snapshot.get('push_recovery', {})
+    if (push.get('phase') == 'RUNNING' and push.get('stage') == 'push_collect'
+            and not push.get('exit_recorded') and age(push.get('utc'), now) <= MAX_AGE):
+        running.append(dict(host='a100-2', gpu=push.get('gpus', '?'), name='扩大抓→推配对采集',
+            workload='data', purpose='扩充私有动作反事实示范，与S四卡训练隔离', progress='按冻结计划采集，已有完整pair复用',
+            started=beijing(push.get('started_utc')), eta='待实际pair进度', observed=beijing(push.get('utc'))))
     data_unknown_hosts = set()
     for host in ('a100-1', 'a100-2'):
         value = fleet.get('hosts', {}).get(host, {})
@@ -338,6 +354,19 @@ def render(snapshot, now=None):
     running.extend(shared_running)
     uncertain.extend(shared_uncertain)
     waits.extend(shared_waits)
+    hard = remote.get('hard_pool', {})
+    for job in hard.get('jobs', []):
+        row = dict(host=job['host'], gpu=str(job.get('gpu', '?')), name=job['name'], workload='eval',
+            purpose='hard随机化：同一任务的FM/bn42/bn43绑定同机，固定同批场景',
+            progress=f"{job.get('progress', {}).get('episodes') or 0}/{job.get('progress', {}).get('expected') or 20} 场",
+            started=beijing(job.get('started_utc')), eta='按实际进度更新', observed=beijing(job.get('utc')))
+        fresh = (not remote.get('connection_error') and age(remote.get('observed_utc'), now) <= MAX_AGE
+                 and age(job.get('utc'), now) <= MAX_AGE)
+        (running if fresh else uncertain).append(row)
+    if hard.get('ready', {}).get('pending_jobs'):
+        waits.append(['H20 hard多机池', '空卡即派工；四卡齐备优先S',
+            f"剩余 {hard['ready']['pending_jobs']} 项；任务内三模型同机；未完成的专家标定另列",
+            beijing(hard['ready'].get('utc'))])
     local_running, local_uncertain, local_waits = shared_queue_rows(
         dict(observed_utc=snapshot.get('observed_utc'), pilots=snapshot.get('a100_pilots', [])), now)
     running.extend(local_running)

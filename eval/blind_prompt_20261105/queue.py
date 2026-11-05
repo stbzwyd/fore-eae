@@ -18,6 +18,8 @@ WORK=SHARED/'eval/blind_prompt_20261105/runtime'
 REGISTRY=WORK.parent/'REGISTRY_READY.json'
 sys.path.insert(0,str(ROOT/'eval/gpu_pool_20261104'))
 import admission
+sys.path.insert(0,str(ROOT/'eval/hard_pool_20261105'))
+from priority import pending as hard_work_pending
 
 
 def utc():return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -33,7 +35,8 @@ def identity(pid):
     except OSError:return None
 def alive(v):
     w=identity(v['pid']) if v else None
-    return bool(w and w['state']!='Z' and all(w[k]==v[k] for k in ('ticks','uid','argv')))
+    return bool(w and w['state']!='Z' and w['uid']==os.getuid()
+                and all(w[k]==v[k] for k in ('ticks','argv')))
 
 
 def paused():
@@ -107,12 +110,13 @@ def adopt(state, jobs):
         if v and v['uid']==os.getuid() and v['state']!='Z':processes.append(v)
     for job in jobs:
         rec=state['jobs'].get(job['name'],{})
-        if rec.get('status') in ('COMPLETE','FAILED','SKIPPED') or (rec.get('status')=='RUNNING' and alive(rec.get('runner'))):continue
+        if rec.get('status')=='COMPLETE' or (rec.get('status')=='RUNNING' and alive(rec.get('runner'))):continue
         for folder in sorted((WORK/'attempts'/job['name']).glob('attempt*'),key=lambda p:int(p.name[7:])):
             actual=read(folder/'job.json')
             if not actual:continue
             live=next((v for v in processes if str(folder/'job.json') in v['argv'] and
-                       any(str(HERE/n) in v['argv'] for n in ('runner.py','launch.py'))),None)
+                       any(any(arg.endswith('/eval/blind_prompt_20261105/'+n) for arg in v['argv'])
+                           for n in ('runner.py','launch.py'))),None)
             summary=None if live else completed(actual)
             if live:
                 gpu_flag='--gpu' if '--gpu' in live['argv'] else '--gpus'
@@ -170,14 +174,14 @@ def run():
             allowed,reason=gates()
             window=admission.decision(host_key='h20-4')
             gang=training_gang_ready()
-            if not allowed or not window['allowed'] or gang:
-                state.update(phase=reason if not allowed else window['reason'] if not window['allowed'] else 'WAIT_PILOT_FOUR_GPU_TRAINING')
+            if not allowed or not window['allowed'] or gang or hard_work_pending():
+                state.update(phase=reason if not allowed else window['reason'] if not window['allowed'] else 'WAIT_PILOT_FOUR_GPU_TRAINING' if gang else 'WAIT_HARD_PRIORITY')
                 atomic(WORK/'CURRENT.json',state);publish_ready(state,jobs,False,state['phase']);time.sleep(30);continue
             publish_ready(state,jobs,True,'READY_AFTER_S43_E1')
             free=free_cards();running=sum(r.get('status')=='RUNNING' for r in state['jobs'].values())
             for job in sorted(jobs,key=lambda x:x['priority']):
                 if not free or running>=4:break
-                if training_gang_ready():break
+                if training_gang_ready() or hard_work_pending():break
                 rec=state['jobs'].get(job['name'],{})
                 if rec.get('status') in ('RUNNING','COMPLETE','FAILED','SKIPPED'):continue
                 if not condition_ready(job,state,jobs):continue

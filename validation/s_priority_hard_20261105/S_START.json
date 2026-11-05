@@ -1,0 +1,31 @@
+{
+  "status": "RUNNING",
+  "started_utc": "2026-11-05T12:41:52.455694+00:00",
+  "owner": {
+    "pid": 3361125,
+    "start_ticks": 451608927
+  },
+  "command": [
+    "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+    "-u",
+    "-B",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/a100_exec/launch.py",
+    "--mode",
+    "train",
+    "--arm",
+    "s",
+    "--stage",
+    "s1",
+    "--fsdp-devices",
+    "4",
+    "--smoke-steps",
+    "50"
+  ],
+  "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/runtime_a100/arms/s/jobs/smoke50/train_1793882512442523669.log",
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

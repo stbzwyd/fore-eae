@@ -27,7 +27,7 @@ q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
 q.ROOT = SHARED
 q.HERE = HERE/'h20_exec'
 q.PY = Path('/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python')
-ARMS = ('p', 'c', 'moda', 's')
+ARMS = ('p', 'c', 's', 'moda')
 NAMES = {arm:'sep2x2_20261105_'+label+'_s42' for arm,label in [('p','plain'),('c','componly'),('s','seponly')]}
 NAMES['moda']='moda_20261105_branchw_s42'
 STAGES = ('smoke50', 's1', 'main')
@@ -51,12 +51,52 @@ q.state = state
 CURRENT_JOB = {}
 
 
+def inflight_stage(arm):
+    if arm_terminal(arm):
+        return False
+    for stage in STAGES:
+        directory = WORK/'arms'/arm/'jobs'/stage
+        if (directory/'STARTED.json').exists() and not (directory/'EXIT.json').exists() and not (directory/'TERMINAL.json').exists():
+            return True
+    return False
+
+
+def eligible(arm):
+    owner = read(WORK/'arms'/arm/'OWNER.json')
+    if owner.get('host') and owner['host'] != HOST and inflight_stage(arm):
+        return False
+    if arm == 'p':
+        return True
+    if not arm_terminal('p'):
+        return False
+    if arm != 'moda' or arm_terminal('s'):
+        return True
+    # ModA follows admission of S; it need not wait for S to finish.
+    return bool(read(WORK/'arms/s/OWNER.json').get('host') and inflight_stage('s'))
+
+
+def inflight_owned_stage():
+    """Adopt the surviving durable trainer after a CPU-only queue upgrade."""
+    for arm in ARMS:
+        if read(WORK/'arms'/arm/'OWNER.json').get('host') != HOST:
+            continue
+        for stage in STAGES:
+            directory = WORK/'arms'/arm/'jobs'/stage
+            started = read(directory/'STARTED.json')
+            if not started or (directory/'EXIT.json').exists():
+                continue
+            if q.alive(started.get('owner', {})):
+                return arm, stage, started, directory
+    return None
+
+
 def refresh_gang():
     pending = []
     for arm in ARMS:
         if arm_terminal(arm): continue
+        if inflight_stage(arm): continue
         if external.assigned_elsewhere(WORK, arm, HOST): continue
-        if not all(arm_terminal(a) for a in ARMS[:ARMS.index(arm)]):continue
+        if not eligible(arm):continue
         if arm=='s' and not (WORK/'S_READY.json').exists():continue
         try: claim = lock_file(WORK/'claims'/f'{arm}.lock')
         except BlockingIOError: continue
@@ -202,6 +242,16 @@ def run():
     with lock_file(NODE/'queue.lock'):
         while not all(arm_terminal(a) for a in ARMS):
             external.sync_results(WORK, NAMES)
+            inflight = inflight_owned_stage()
+            if inflight:
+                arm, stage, started, directory = inflight
+                CURRENT_JOB.update(arm=arm, stage=stage, gpus=started['gpus'], total=STEPS[stage],
+                    step_file=str(directory/'STEP.json'))
+                state('ADOPTING_'+stage, child=started['owner'], log=started['log'])
+                refresh_gang()
+                time.sleep(20)
+                continue
+            CURRENT_JOB.clear()
             if not (WORK/'DEPLOY_READY.json').exists():
                 state('WAIT_ENVIRONMENT_DEPLOYMENT'); time.sleep(20); continue
             if not (WORK/'input_copy/b0_COMPLETE.json').exists():
@@ -213,12 +263,13 @@ def run():
             for arm in ARMS:
                 if arm_terminal(arm): continue
                 if external.assigned_elsewhere(WORK, arm, HOST): continue
-                if not all(arm_terminal(a) for a in ARMS[:ARMS.index(arm)]):continue
+                if not eligible(arm):continue
                 if arm=='s' and not (WORK/'S_READY.json').exists():continue
                 try: claim = lock_file(WORK/'claims'/f'{arm}.lock')
                 except BlockingIOError: continue
                 try:
                     if arm_terminal(arm): continue
+                    if not eligible(arm): continue
                     if external.assigned_elsewhere(WORK, arm, HOST): continue
                     allocation = acquire_gpus()
                     if allocation is None: continue

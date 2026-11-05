@@ -23,5 +23,24 @@
     6,
     7
   ],
-  "expanded_priority_at_stage_boundary": true
+  "expanded_priority_at_stage_boundary": true,
+  "per_arm": {
+    "s": {
+      "host": "a100-2",
+      "remote_pause_verified": true,
+      "reason": "User approved C/S parallel; real group0-3 idle",
+      "smoke_gpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "formal_gpus": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  }
 }

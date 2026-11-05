@@ -18,6 +18,7 @@ import traceback
 
 import queue_data as qd
 import collect_cf_multihost as cf
+from classify_cf_scene_failures_20261105 import classify
 
 HERE = Path(__file__).resolve().parent
 HOME = HERE/'recovery_20261105_tmp'
@@ -43,8 +44,12 @@ def acquire():
     if not cf.admission.allow_new_work():
         return None
     handles, cards = [], []
+    pilot = qd.read(qd.ROOT/'training/small_pilots_20261105/runtime_a100/nodes/a100-2/CURRENT.json')
+    reserved = set(pilot.get('gpus', [])) if qd.q.alive(pilot.get('child', {})) else set()
     try:
         for gpu in range(8):
+            if gpu in reserved:
+                continue
             h = cf.acquire_gpu(socket.gethostname(), gpu, {})
             if h is None:
                 continue
@@ -71,7 +76,13 @@ def run():
         while True:
             result = qd.read(result_path)
             if result.get('status') == 'TECHNICAL_FAILURES':
-                raise RuntimeError('CF technical failures retained; not expert infeasibility: '+str(result_path))
+                classification = classify(qd.read(MANIFEST), qd.read)
+                qd.q.atomic(HOME/'BASE_EXPERT_FAILURES.json', classification)
+                if (result.get('remaining') == 0 and classification['complete']
+                        and classification['base_expert_failures'] == result.get('technical_errors')):
+                    qd.progress(f"扩大采集800候选均已处理；{classification['base_expert_failures']}个原任务专家无法产生抓取pose，原错误保留、不作CF可行性负标签；继续打包其余有效演示。")
+                    break
+                raise RuntimeError('Unresolved CF technical failures retained: '+str(result_path))
             if result.get('complete') and not result.get('technical_errors', 0): break
             qd.q.state('WAIT_VALID_CF', manifest=str(MANIFEST), source=str(result_path))
             time.sleep(20)

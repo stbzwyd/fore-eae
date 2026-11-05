@@ -1,0 +1,78 @@
+{
+  "arm": "s",
+  "stage": "smoke50",
+  "runner_label": "smoke50",
+  "total": 50,
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "step_file": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/runtime_a100/arms/s/jobs/smoke50/STEP.json",
+  "child": {
+    "pid": 3361125,
+    "start_ticks": 451608927
+  },
+  "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/small_pilots_20261105/runtime_a100/arms/s/jobs/smoke50/train_1793882512442523669.log",
+  "cards": {
+    "0": [
+      "0",
+      "GPU-e99889c2-b241-b7a2-1c7b-ec63b19e1b80",
+      "81920",
+      "0"
+    ],
+    "1": [
+      "1",
+      "GPU-5fb05925-b8ca-0963-9a20-14d325f52de9",
+      "81920",
+      "0"
+    ],
+    "2": [
+      "2",
+      "GPU-a4f70150-5d03-def8-bbd0-51137f1fa8d3",
+      "81920",
+      "0"
+    ],
+    "3": [
+      "3",
+      "GPU-79390dce-3257-01e1-1faa-f16010ab2cb9",
+      "81920",
+      "0"
+    ],
+    "4": [
+      "4",
+      "GPU-a415628b-efe0-02d6-8825-ecd9ceff9df0",
+      "81920",
+      "0"
+    ],
+    "5": [
+      "5",
+      "GPU-40d7739a-fde4-33b2-c061-d1c41e726dfb",
+      "81920",
+      "8656"
+    ],
+    "6": [
+      "6",
+      "GPU-e2a54b8c-54f4-8306-6b1e-d740aa150dde",
+      "81920",
+      "0"
+    ],
+    "7": [
+      "7",
+      "GPU-72bf4a24-823e-7680-95eb-87c175d194e8",
+      "81920",
+      "0"
+    ]
+  },
+  "compute_apps": "3250318, GPU-40d7739a-fde4-33b2-c061-d1c41e726dfb\n",
+  "child_alive": true,
+  "phase": "RUNNING_smoke50",
+  "utc": "2026-11-05T12:42:53.333720+00:00",
+  "host": "a100-2",
+  "owner": {
+    "pid": 3361101,
+    "start_ticks": 451608881
+  },
+  "step": 0
+}

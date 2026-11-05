@@ -39,6 +39,8 @@ for path in (SCALE, CRAFT, E/'eval'):
     if str(path) not in sys.path: sys.path.insert(0, str(path))
 import early_eval_queue as base
 import s43_priority_20261104 as s43
+sys.path.insert(0,str(E/'eval/hard_pool_20261105'))
+from priority import pending as hard_work_pending
 
 # New wrappers may be deployed separately from the source E tree. These are
 # process-local constants only; no frozen source or model manifest is edited.
@@ -179,7 +181,7 @@ def pool_priority():
         # previous GPU/scene locks have already been closed in finally.
         if row.get('phase') in {'ALLOCATED', 'ADOPTING'}:
             row.update(phase='WAITING', utc=utc()); atomic(path, row)
-    return craft_pending() or layer4_pending()
+    return craft_pending() or (['WAIT_HARD_PRIORITY'] if hard_work_pending() else []) or layer4_pending()
 
 
 def scene_lock(scene):
@@ -265,7 +267,7 @@ def acquire(gpu):
     with mutex.open('a') as guard:
         fcntl.flock(guard, fcntl.LOCK_EX)
         if pause_pending() or not gpu_admission.allow_new_work(): return None
-        if craft_pending() or pilot_training_pending() or layer4_pending(): return None
+        if craft_pending() or pilot_training_pending() or hard_work_pending() or layer4_pending(): return None
         waiting = waiting_requests()
         # A task owned on another node cannot hold up independent candidates.
         claim = None; winner = None
@@ -429,7 +431,7 @@ def run_craft():
         old_reconcile(state, rows)
         apply_craft_cancellations(rows, state.setdefault('jobs', {}))
         high, ordinary = select_craft(rows, state.get('jobs', {}))
-        if pilot_training_pending(): ordinary = []
+        if pilot_training_pending() or hard_work_pending(): ordinary = []
         rows[:] = [dict(j, schedule_priority=[0, *j.get('schedule_priority', [])]) for j in high]
         rows += [dict(j, schedule_priority=[1, *j.get('schedule_priority', [])]) for j in ordinary]
         state['pool_ready_priority'] = dict(ready_s43=[j['name'] for j in high],
