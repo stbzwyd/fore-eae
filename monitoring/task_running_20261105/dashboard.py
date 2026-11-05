@@ -1,0 +1,335 @@
+"""Five-minute current-work board. No historical scores and no GPU mutations."""
+import argparse
+import datetime as dt
+import fcntl
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+E = HERE.parents[1]
+RUNTIME = HERE/'runtime'
+BOARD = E/'task_runing.md'
+BEIJING = dt.timezone(dt.timedelta(hours=8))
+INTERVAL = 300
+MAX_AGE = 600
+sys.path.insert(0, str(E/'eval/gpu_pool_20261104'))
+import admission
+import probe
+
+
+def utc():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def read(path):
+    return probe.read(path)
+
+
+def atomic(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name+f'.{os.getpid()}.partial')
+    temp.write_text(value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, indent=2)+'\n')
+    temp.replace(path)
+
+
+def beijing(stamp):
+    try:
+        return dt.datetime.fromisoformat(stamp).astimezone(BEIJING).strftime('%m-%d %H:%M')
+    except (TypeError, ValueError):
+        return '未记录'
+
+
+def age(stamp, now):
+    try:
+        return max(0, now-dt.datetime.fromisoformat(stamp).timestamp())
+    except (TypeError, ValueError):
+        return float('inf')
+
+
+def esc(text):
+    return str(text).replace('|', '\\|').replace('\n', ' ')
+
+
+def purpose(name, kind=None):
+    if 'aux03_9000' in name:
+        return 'CRAFT附加损失降权0.3的9000步收尾；已取消新增评测'
+    if 'bns43_' in name:
+        if 'fm42' in name: return 'FM s42同批基线：为瓶颈训练种子确认提供整任务参照'
+        if 'control42' in name: return '瓶颈s42同批复测：对照第一训练种子的整任务执行'
+        return '瓶颈s43确认：检查第二训练种子的跟随改善能否保持整任务执行'
+    if name.startswith('smallpilot_'):
+        return '小数据M2/分岔帧加权与同批基线比较：看压缩是否足够、加权是否有额外收益'
+    if 'i1e4w01' in name:
+        return 'E4(w0.1)端点复测：给模型插值建立同批步骤/整任务参照'
+    if 'i2press43' in name:
+        return 'press s43端点复测：给模型插值建立同批步骤参照'
+    if name.startswith('ainterp_'):
+        return 'FM基线复测：给模型插值建立同机同批参照'
+    if 'cfg' in name:
+        return '已有CFG整任务对照收尾：检查强化指令引导的执行代价'
+    return '已登记'+('步骤跟随评测' if kind == 'e0' else '整任务评测' if kind == 'e1' else '实验')
+
+
+def experiment_label(name, kind=None):
+    panel = '步骤评测 E0' if kind == 'e0' else '整任务 E1' if kind == 'e1' else '评测'
+    if 'aux03_9000' in name: return 'AUX03 /9000 · '+panel+' 第二轮'
+    if 'bns43_' in name:
+        model = '瓶颈 s43' if 'control43' in name else '瓶颈 s42' if 'control42' in name else 'FM s42'
+        return model+' · '+panel+'（s43确认批）'
+    if 'i1e4w01' in name: return 'E4 w0.1端点 · '+panel
+    if 'i2press43' in name: return 'press s43端点 · '+panel
+    if name.startswith('ainterp_'): return ('FM s43' if 'fm43' in name else 'FM s42')+' · '+panel+'（插值基线）'
+    if 'cfg15' in name: return 'FM s42 + CFG1.5 · '+panel+'（screen2）'
+    return name
+
+
+def eta(job, now):
+    p = job.get('progress', {})
+    done, total = p.get('episodes'), p.get('expected')
+    if not isinstance(done, int) or not isinstance(total, int) or done < 5 or done >= total:
+        return '待更多进度'
+    elapsed = age(job.get('started_utc'), now)
+    if not 60 < elapsed < 7*86400:
+        return '待更多进度'
+    seconds = elapsed/done*(total-done)
+    return '约'+dt.datetime.fromtimestamp(now+seconds, BEIJING).strftime('%m-%d %H:%M')+'（均速外推）'
+
+
+def get_remote():
+    code = (HERE/'probe.py').read_text()
+    command = ['python3', '-c', code, '--root', '/home/yandong.wang/a100root'+str(E),
+               '--area', 'eval/craft_h20_20261101', '--host', 'h20-4']
+    argv = ['/home/yandong.wang/.local/bin/fore-remote', 'h20-4', '--purpose', 'status',
+            '--command', shlex.join(command)]
+    try:
+        result = subprocess.run(argv, capture_output=True, text=True, timeout=45)
+        if result.returncode:
+            raise RuntimeError(result.stderr[-800:])
+        value = json.loads(result.stdout)
+        atomic(RUNTIME/'LAST_H20.json', value)
+        return value
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+        value = read(RUNTIME/'LAST_H20.json')
+        return dict(value, connection_error=str(error), failed_at_utc=utc())
+
+
+def collect():
+    fleet = read(E/'validation/gpu_pool_20261104/fleet/STATUS.json')
+    local = probe.collect(E, 'eval/a100_eval_20261030', 'a100-3')
+    remote = get_remote()
+    queues = {}
+    for label, rel in [('小数据M2/分岔帧加权', 'training/small_pilots_20261105/runtime'),
+                       ('扩大FM与瓶颈训练', 'training/scaleup_20261104/runtime'),
+                       ('官方π0.5 base初始化训练', 'training/official_init_20261104/runtime'),
+                       ('扩大50任务评测', 'validation/scaleup_20261104/runtime'),
+                       ('扩充push配对/打包', 'training/scaleup_20261104/recovery_runtime')]:
+        current = read(E/rel/'CURRENT.json')
+        if current:
+            current['source'] = str(E/rel/'CURRENT.json')
+            current['verified_child_alive'] = probe.alive(current.get('child', {}))
+            queues[label] = current
+    active = read(E/'training/scaleup_20261104/CF_RECOVERY_ACTIVE.json')
+    manifest = read(active.get('manifest', E/'validation/scaleup_20261104/TRAIN_DATA_MANIFEST.json'))
+    cf = {}
+    if manifest.get('results_path'):
+        root = Path(manifest['results_path'])
+        cf = dict(completed_candidates=len(list(root.glob('*/*/result.json'))),
+                  technical_errors=len(list(root.glob('*/*/error.json'))), total=800,
+                  source=str(root), observed_utc=utc())
+    return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote},
+                queues=queues, cf=cf,
+                downloads={'a100':read(E/'transfers/public_models_20261105/STATE.json'),
+                           'h20':remote.get('downloads', {})})
+
+
+def render(snapshot, now=None):
+    now = time.time() if now is None else now
+    running, uncertain, waits = [], [], []
+    coverage = {}
+    for host, native in snapshot.get('native', {}).items():
+        fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')
+        coverage[host] = ('实时读取' if fresh else '读取失败/过期；不能确认任务仍在运行')
+        for job in native.get('jobs', []):
+            p = job.get('progress', {})
+            if job.get('status') != 'RUNNING' or p.get('complete') is True:
+                continue
+            row = dict(host=host, gpu=str(job.get('gpu', '?')), name=experiment_label(job['name'], job.get('kind')),
+                       workload='eval',
+                       purpose=purpose(job['name'], job.get('kind')),
+                       progress=f"{p.get('episodes', '?')}/{p.get('expected', '?')} 场",
+                       started=beijing(job.get('started_utc')), eta=eta(job, now),
+                       observed=beijing(native.get('observed_utc')))
+            if fresh and job.get('runner_alive') is True:
+                running.append(row)
+            else:
+                row['eta'] = '待恢复读取/核对进程'
+                uncertain.append(row)
+    fleet = snapshot.get('fleet', {})
+    for host in ('a100-1', 'a100-2'):
+        value = fleet.get('hosts', {}).get(host, {})
+        fresh = value.get('status') == 'OK' and age(value.get('utc'), now) <= MAX_AGE
+        active = value.get('current', {}).get('active_jobs', {})
+        if active:
+            cf = snapshot.get('cf', {})
+            row = dict(host=host, gpu=','.join(sorted(active, key=int)), name='扩大16任务反事实数据采集',
+                       workload='data',
+                       purpose='为扩大FM/瓶颈匹配训练生成私有同起点反事实示范',
+                       progress=f"全局候选完成 {cf.get('completed_candidates', '?')}/{cf.get('total', '?')}；本机 {len(active)} 个分片在跑",
+                       started=beijing(min([v.get('utc', '') for v in active.values()])), eta='任务耗时不同，暂不外推',
+                       observed=beijing(value.get('utc')))
+            (running if fresh else uncertain).append(row)
+    for label, current in snapshot.get('queues', {}).items():
+        phase = current.get('phase', '')
+        if phase.startswith(('RUNNING', 'ADOPTING_')) and current.get('verified_child_alive'):
+            root = Path(current['source']).parent
+            job = current.get('job', phase.removeprefix('RUNNING_').removeprefix('ADOPTING_'))
+            metrics_name = ('bottleneck_'+job if 'official_init' in str(root) else job)
+            if metrics_name.endswith('_smoke50'):
+                metrics_name = metrics_name.removesuffix('_smoke50')+'_s1_smoke50'
+            value = read(root/'metrics'/metrics_name/'STEP.json')
+            receipt = read(root/'jobs'/job/'STARTED.json')
+            total = 50 if 'smoke50' in job else 1000 if job.endswith('s1') else 4000 if 'small_pilots' in str(root) else 9000
+            finish = eta(dict(progress={'episodes':value.get('step'), 'expected':total},
+                              started_utc=receipt.get('started_utc')), now)
+            running.append(dict(host='a100-3', gpu=','.join(map(str,receipt.get('gpus',range(8)))), name=label+' / '+job,
+                workload='train',
+                purpose='比较细粒度指令跟随与原任务执行保持', progress=f"训练更新 {value.get('step', '?')}/{total} 步",
+                started=beijing(receipt.get('started_utc')), eta=finish, observed=beijing(current.get('utc'))))
+        elif phase.startswith('WAIT_'):
+            waits.append([label, phase, current.get('job', current.get('stage', '')), beijing(current.get('utc'))])
+        elif phase.startswith(('RUNNING', 'ADOPTING_')) or phase == 'RECOVERABLE_CONTROLLER':
+            uncertain.append(dict(host='a100-3', name=label, observed=beijing(current.get('utc')),
+                                  eta='控制器 '+phase+'；训练子进程未核实'))
+    remote = snapshot.get('native', {}).get('h20-4', {})
+    for kind, value in remote.get('campaigns', {}).items():
+        phase = value.get('phase', '')
+        if phase and phase not in ('COMPLETE', 'COMPLETE_WITH_ERRORS', 'FAILED'):
+            allocated = any(row.get('component') == kind for row in remote.get('pool_requests', []))
+            if not allocated:
+                waits.append(['H20 '+('CF未见任务评测' if kind == 'early' else 'hard8随机化评测'),
+                              '等空卡/高优先评测收尾（控制器RUNNING）' if phase == 'RUNNING' else phase,
+                              value.get('stage', ''), beijing(value.get('utc'))])
+    for value in remote.get('pool_requests', []):
+        if value.get('phase') not in ('ALLOCATED', 'ADOPTING'):
+            continue
+        host = value.get('host_key')
+        observed = fleet.get('hosts', {}).get(host, {})
+        fresh = (not remote.get('connection_error') and age(remote.get('observed_utc'), now) <= MAX_AGE
+                 and observed.get('status') == 'OK' and age(observed.get('utc'), now) <= MAX_AGE)
+        if host == 'h20-4': fresh = fresh and value.get('owner_alive_on_h204') is True
+        else:
+            components = observed.get('current', {}).get('components', {})
+            owners = [entry.get('owner', {}) for entry in components.values() if isinstance(entry, dict)]
+            fresh = fresh and value.get('owner') in owners
+        purpose_text = '生成私有专家评测场景' if value.get('scene') else '检验未见反事实任务泛化/随机化环境表现'
+        row = dict(host=host, gpu=str(value.get('gpu', '?')), name=value.get('name'),
+                   workload='data' if value.get('scene') else 'eval',
+                   purpose=purpose_text, progress=value.get('phase'), started=beijing(value.get('utc')),
+                   eta='待场景/评测进度', observed=beijing(remote.get('observed_utc')))
+        (running if fresh else uncertain).append(row)
+    training_count = sum(row.get('workload') == 'train' for row in running)
+    eval_count = sum(row.get('workload') == 'eval' for row in running)
+    data_cards = {(row['host'], gpu) for row in running if row.get('workload') == 'data'
+                  for gpu in row['gpu'].split(',') if gpu.isdigit()}
+    lines = ['# 当前运行任务', '',
+             f"更新时间：**{dt.datetime.fromtimestamp(now, BEIJING).strftime('%Y-%m-%d %H:%M:%S')}（北京）**。每5分钟自动刷新。",
+             '', f'已确认：**训练 {training_count} 项，评测 {eval_count} 项；数据采集使用 {len(data_cards)} 张GPU**。未核实项不计。',
+             '', '这里只记录当前工作、目的和进度；不汇总历史成功率。完成的任务自动移出。', '',
+             '## 正在运行的实验', '',
+             '| 机器 / GPU | 实验 | 要回答的问题或目的 | 当前进度 | 开始（北京） | 预计结束（北京） | 最近确认 |',
+             '|---|---|---|---|---|---|---|']
+    for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
+        lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
+            row['progress'], row['started'], row['eta'], row['observed']])+' |')
+    if not running:
+        lines.append('| — | 当前没有核实到正在运行的实验 | — | — | — | — | — |')
+    if uncertain:
+        lines += ['', '## 待读取确认', '', '以下不是已确认仍在运行的任务；连接失败或进程状态未核实。', '',
+                  '| 机器 | 实验 | 最后确认 | 原因 |', '|---|---|---|---|']
+        for row in uncertain:
+            lines.append('| '+' | '.join(esc(v) for v in [row['host'],row['name'],row['observed'],row['eta']])+' |')
+    if waits:
+        lines += ['', '## 等待中的队列（没有因此占GPU）', '',
+                  '| 项目 | 等待状态 | 下一阶段 | 心跳（北京） |', '|---|---|---|---|']
+        for row in waits:
+            lines.append('| '+' | '.join(esc(v) for v in row)+' |')
+    download_rows = []
+    for cluster, value in snapshot.get('downloads', {}).items():
+        for name, model in value.get('models', {}).items():
+            status = model.get('status', '')
+            if status in ('COMPLETE', 'FAILED', ''): continue
+            if age(value.get('utc'), now) > MAX_AGE or (cluster == 'h20' and remote.get('connection_error')):
+                status = '未确认；最后状态 '+status
+            done, total = model.get('current_bytes'), model.get('current_total')
+            progress = f'{done/1e9:.2f}/{total/1e9:.2f} GB（当前文件）' if isinstance(done,(int,float)) and isinstance(total,(int,float)) else status
+            download_rows.append([cluster, name, status, progress, '公开模型对照准备；CPU/网络，不占GPU', beijing(value.get('utc'))])
+    if download_rows:
+        lines += ['', '## 正在进行的模型下载', '', '| 集群 | 模型 | 状态 | 进度 | 目的 | 心跳（北京） |', '|---|---|---|---|---|---|']
+        for row in download_rows:lines.append('| '+' | '.join(esc(v) for v in row)+' |')
+    lines += ['', '## 七台机器的读取状态', '', '| 机器 | 新作业时段（北京） | 空卡快照 | 最近读取（北京） | 读取状态 |', '|---|---|---|---|---|']
+    for host in admission.HOSTS:
+        value = fleet.get('hosts', {}).get(host, {})
+        fresh = value.get('status') == 'OK' and age(value.get('utc'), now) <= MAX_AGE
+        idle = value.get('gpu', {}).get('idle_gpu_indices')
+        mode = admission.decision(host_key=host).get('mode')
+        text = coverage.get(host, '节点快照正常' if fresh else '过期/连接失败，不能判断空卡')
+        lines.append('| '+' | '.join(esc(v) for v in [host, '全天' if mode=='all_day' else '22:00–08:00',
+            (','.join(map(str,idle)) or '无') if fresh and idle is not None else '未知', beijing(value.get('utc')),text])+' |')
+    lines += ['', '空卡仅指没有GPU计算进程且显存≤256MiB；低利用率不等于空闲。均速结束时间只作排期参考，后续任务复杂度可能改变耗时。', '',
+              '历史记录：[实验总账](https://github.com/stbzwyd/fore-eae/blob/main/docs/RESULTS_LEDGER.md) · [运行与决策日志](https://github.com/stbzwyd/fore-eae/blob/main/docs/G4_PROGRESS.md)。', '',
+              '生成器：`monitoring/task_running_20261105/dashboard.py`。本文件不是启动/停止任务的控制文件。', '']
+    return '\n'.join(lines)
+
+
+def once():
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    with (RUNTIME/'render.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        value = collect()
+        atomic(RUNTIME/'SNAPSHOT.json', value)
+        atomic(BOARD, render(value))
+        old = read(RUNTIME/'REFRESH.json')
+        receipt = dict(status='REFRESHED', utc=utc(), sequence=old.get('sequence', 0)+1,
+                       path=str(BOARD), interval_seconds=INTERVAL, pid=os.getpid(),
+                       remote_calls_per_refresh=1, gpu_jobs_started=0)
+        atomic(RUNTIME/'REFRESH.json', receipt)
+        with (RUNTIME/'REFRESHES.jsonl').open('a') as stream:
+            stream.write(json.dumps(receipt)+'\n')
+        return receipt
+
+
+def supervise():
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    with (RUNTIME/'supervisor.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+        while True:
+            began = time.monotonic()
+            log = RUNTIME/'refresh.log'
+            with log.open('a') as stream:
+                process = subprocess.Popen([sys.executable, '-B', '-u', str(Path(__file__)), '--once'],
+                    cwd=E, stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT)
+                try: rc = process.wait(timeout=240)
+                except subprocess.TimeoutExpired:
+                    process.terminate()
+                    try: process.wait(timeout=10)
+                    except subprocess.TimeoutExpired: process.kill(); process.wait()
+                    rc = 124
+            atomic(RUNTIME/'SUPERVISOR.json', dict(status='WAIT_NEXT_REFRESH', utc=utc(),
+                pid=os.getpid(), last_returncode=rc, interval_seconds=INTERVAL,
+                next_refresh_beijing=(dt.datetime.now(BEIJING)+dt.timedelta(seconds=max(1,INTERVAL-(time.monotonic()-began)))).isoformat()))
+            time.sleep(max(1, INTERVAL-(time.monotonic()-began)))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--once', action='store_true')
+    mode.add_argument('--supervise', action='store_true')
+    args = parser.parse_args()
+    if args.once: print(json.dumps(once()))
+    else: supervise()

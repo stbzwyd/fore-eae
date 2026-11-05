@@ -1,0 +1,51 @@
+{
+  "status": "VERIFIED",
+  "utc": "2026-11-05T03:07:44.871901+00:00",
+  "host": "dsw-256313-7c5577578f-l44qk",
+  "root": "/data/yandong.wang/ckpt",
+  "models": [
+    {
+      "key": "xvla_robotwin_cotrain",
+      "source": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/tree/a967b852afa21a9cbf19a198f7e653109042e87c/cotrain_ckpt/X_VLA",
+      "scope": "RoboTwin multitask; end-effector actions; requires X-VLA evaluation adapter",
+      "revision": "a967b852afa21a9cbf19a198f7e653109042e87c",
+      "path": "/data/yandong.wang/ckpt/xvla_robotwin_cotrain",
+      "expected_files_verified": 1,
+      "source_download_bytes": 3208072678,
+      "physical_files": true,
+      "safetensors": [
+        {
+          "path": "/data/yandong.wang/ckpt/xvla_robotwin_cotrain/checkpoint/RoboTwin-cotrain-aloha_agilex-ee-0/ckpt-30000/model.safetensors",
+          "bytes": 3519068172,
+          "tensor_count": 903,
+          "header_valid": true
+        }
+      ]
+    },
+    {
+      "key": "pi0_robotwin_adjust_bottle_sft",
+      "source": "https://huggingface.co/RLinf/RLinf-Pi0-RoboTwin-SFT-adjust_bottle",
+      "scope": "SINGLE TASK adjust_bottle, demo_clean; not a 50-task multitask baseline",
+      "revision": "92684e50dca1a5f75adc8d332046c4cf4fa7a3d0",
+      "path": "/data/yandong.wang/ckpt/pi0_robotwin_adjust_bottle_sft",
+      "expected_files_verified": 18,
+      "source_download_bytes": 8067741880,
+      "physical_files": true,
+      "safetensors": [
+        {
+          "path": "/data/yandong.wang/ckpt/pi0_robotwin_adjust_bottle_sft/model-00001-of-00002.safetensors",
+          "bytes": 4284226576,
+          "tensor_count": 213,
+          "header_valid": true
+        },
+        {
+          "path": "/data/yandong.wang/ckpt/pi0_robotwin_adjust_bottle_sft/model-00002-of-00002.safetensors",
+          "bytes": 3783369156,
+          "tensor_count": 573,
+          "header_valid": true
+        }
+      ]
+    }
+  ],
+  "gpu_used": false
+}
