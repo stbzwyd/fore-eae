@@ -85,8 +85,8 @@ def shared_blind_prompt(shared, host):
     return result
 
 
-def shared_hard_pool(shared):
-    work = Path(shared)/'validation/hard8_20261104_h20/elastic_20261105'
+def shared_hard_pool(shared, work=None):
+    work = Path(work) if work is not None else Path(shared)/'validation/hard8_20261104_h20/elastic_20261105'
     manifest = read(work/'MANIFEST.json')
     lookup = {j['name']: j for j in manifest.get('jobs', [])}
     result = dict(ready=read(work/'READY_PENDING.json'), focus=read(work/'DISPATCH_FOCUS.json'), nodes=[], jobs=[])
