@@ -9786,3 +9786,11 @@ push_collect 为环境类故障，将进行第 1/3 次重试；保留前一尝�
 
 
 23:23进展：上述A100八个policy server均已写READY，实测每卡约8.6–9.0GB，暂无服务异常。此为模型就绪/仿真开始阶段，尚未完成首个场景，不是整组评测完成；A100_POLICY_READY.json保留具体名字、GPU和PID身份。
+
+
+### 2026-11-05 23:37 北京：bn42补测在A100-2启动
+<!-- gpt-bn42-one-e0-e1-confirmation-a1002-20261105 -->
+用户先说A100-3，随后明确改为A100哪里空就测bn42一轮E0＋E1，结果出来再决定补第二轮E0。现场查询A100-1八卡外来训练，A100-3八卡hard，A100-2 GPU0–3为S、5外来，4/6/7真空。已在A100-2启动两个独立作业：bn42confirm_20261105_e0_r0用4,6、E0 80场每卡1SIM；bn42confirm_20261105_e1_r0用7、E1 160场同卡2SIM。原有S/hard和他人进程不动。
+使用P补测同一组标准clean专家面板（SHA2b0bce9f...、奇数episode1–19）、E1 screen2场景20–39、相同每场每call噪声合同/execute25；eae_run.noise明确按scene_seed/episode/call生成，SIM并发不改变每场噪声。实际机器a100-2与P的a100-3分别标注。此项不是hard测试，generic launcher只在task_config=demo_randomized时装hard runtime，标准评测保持原worker。
+旧a100pilot_bn42取消收据、4/80与10/160部分结果保留原路径，不覆盖、不伪造恢复完成；新名字/独立输出及batch。第二轮E0没有注册，SECOND_E0_DEFERRED.json要求等本次完成并看结果后再决定。运行看板新增独立bn42补测来源。
+通用领取器支持明确GPU数并同时持A100 canonical与旧CF GPU锁，锁后查NVML；本次E0两卡、E1一卡已实际dispatch，23:37均RUNNING、0场属初始化，不当完整结果。部署入口eval/bn42_confirm_20261105/controller.py，计划及状态validation/bn42_confirm_20261105。扩大训练WAIT_USER_DECISION不变。

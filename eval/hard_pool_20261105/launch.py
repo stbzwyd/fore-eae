@@ -13,9 +13,9 @@ def main():
  for fd in [int(x) for x in os.environ.get('CRAFT_LOCK_FDS','').split(',') if x]:
   inherited[Path(os.readlink('/proc/self/fd/'+str(fd))).resolve()]=fd
  p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpus',required=True);p.add_argument('--sims-per-gpu',type=int,default=1);a=p.parse_args();job=json.loads(a.job.read_text());gpus=[int(x) for x in a.gpus.split(',')];locks=[];owned={}
- a100=socket.gethostname()==admission.HOSTS['a100-3']
+ a100=socket.gethostname() in {admission.HOSTS[h] for h in ('a100-1','a100-2','a100-3')}
  cluster_root=ROOT if a100 else Path('/data/yandong.wang/workspace/fore/h20_shared_20261104')
- if socket.gethostname() not in {admission.HOSTS[h] for h in ('h20-1','h20-2','h20-3','h20-4','a100-3')} or not set(gpus)<=set(range(8)):raise ValueError('Authorized hard evaluation node and physical GPU0–7 required')
+ if socket.gethostname() not in {admission.HOSTS[h] for h in ('h20-1','h20-2','h20-3','h20-4','a100-1','a100-2','a100-3')} or not set(gpus)<=set(range(8)):raise ValueError('Authorized evaluation node and physical GPU0–7 required')
  while True:
   window=admission.decision()
   if not window['allowed'] and not inherited:
@@ -82,7 +82,10 @@ def main():
    if str(EVAL/'eae_serve.py') in argv:
     argv[argv.index(str(EVAL/'eae_serve.py'))]=str(HERE/'serve.py');argv+=['--hard-service',job['service']]
     if job['service']=='cfg':argv+=['--guidance-scale',str(job['guidance_scale'])]
-   argv=[str(HERE/'worker.py') if str(x) in (str(EVAL/'step_eval.py'),str(EVAL/'eae_run.py')) else x for x in argv]
+   if job.get('task_config')=='demo_randomized':
+    argv=[str(HERE/'worker.py') if str(x) in (str(EVAL/'step_eval.py'),str(EVAL/'eae_run.py')) else x for x in argv]
+   elif job['kind']=='e0':
+    argv=[str(EVAL/'a100_eval_20261030/step_eval_fixed_panel_20261031.py') if str(x)==str(EVAL/'step_eval.py') else x for x in argv]
    kw['pass_fds']=tuple(f.fileno() for f in locks);child=subprocess.Popen(argv,*args,**kw);owned[child.pid]=ticks(child.pid);return child
  class OsProxy:
   def __getattr__(self,name):return getattr(os,name)

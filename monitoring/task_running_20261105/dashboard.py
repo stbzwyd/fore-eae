@@ -197,6 +197,7 @@ def collect():
         recovery['exit_recorded'] = (folder/'EXIT.json').exists()
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
                 a100_hard_pool=probe.shared_hard_pool(E,E/'validation/hard3_20261105/a100_runtime'),
+                bn42_confirmation=probe.shared_hard_pool(E,E/'validation/bn42_confirm_20261105/runtime'),
                 a100_pilots=a100_pilots,
                 queues=queues, cf=cf,
                 paused_queues=['blind_prompt'] if read(E/'eval/blind_prompt_20261105/PAUSED_BY_FOCUS_20261105.json').get(
@@ -357,10 +358,12 @@ def render(snapshot, now=None):
     running.extend(shared_running)
     uncertain.extend(shared_uncertain)
     waits.extend(shared_waits)
-    for location, hard in [('H20',remote.get('hard_pool', {})),('A100',snapshot.get('a100_hard_pool', {}))]:
+    for location, panel, hard in [('H20','hard',remote.get('hard_pool', {})),
+            ('A100','hard',snapshot.get('a100_hard_pool', {})),('A100','bn42',snapshot.get('bn42_confirmation', {}))]:
         for job in hard.get('jobs', []):
             row = dict(host=job['host'], gpu=str(job.get('gpu', '?')), name=job['name'], workload='eval',
-                purpose=('hard三任务：同批场景比较B0与瓶颈s42' if job['name'].startswith('hard3_') else
+                purpose=('bn42补测：一轮标准E0及E1，固定面板/噪声与P匹配' if panel=='bn42' else
+                         'hard三任务：同批场景比较B0与瓶颈s42' if job['name'].startswith('hard3_') else
                          '旧hard作业收尾：同一任务模型绑定同机，固定同批场景'),
                 progress=f"{job.get('progress', {}).get('episodes') or 0}/{job.get('progress', {}).get('expected') or 20} 场",
                 started=beijing(job.get('started_utc')), eta='按实际进度更新', observed=beijing(job.get('utc')))
@@ -369,7 +372,8 @@ def render(snapshot, now=None):
             fresh = transport_fresh and age(job.get('utc'), now)<=MAX_AGE
             (running if fresh else uncertain).append(row)
         if hard.get('ready', {}).get('pending_jobs'):
-            label = location+(' hard三任务 B0/瓶颈' if hard.get('focus', {}).get('enabled') else ' hard多机池')
+            label = location+(' bn42补测 E0一轮＋E1' if panel=='bn42' else
+                ' hard三任务 B0/瓶颈' if hard.get('focus', {}).get('enabled') else ' hard多机池')
             waits.append([label, '空卡即派工；四卡齐备优先训练',
                 f"剩余 {hard['ready']['pending_jobs']} 项；任务内对照同机；未完成的专家标定另列",
                 beijing(hard['ready'].get('utc'))])
