@@ -21,6 +21,8 @@ E=HERE.parents[1]
 SCALE=E/'validation/scaleup_20261104'
 sys.path.insert(0,str(SCALE))
 import early_eval_queue as base
+sys.path.insert(0,str(HERE))
+import append_bn43 as addition
 
 ROOT=base.SHARED/'validation/hard8_20261104_h20'
 EARLY=base.SHARED/'validation/scaleup_20261104_early_h20'
@@ -28,6 +30,7 @@ MODELS=['fm42','bottleneck42']
 read=base.read
 atomic=base.atomic
 S43_PENDING=base.priority_pending
+bn43_pending=addition.pending
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -109,11 +112,37 @@ class Campaign(base.Campaign):
                              summary=str(Path(spec['out'])/'summary.json')))
         return jobs
 
+    def run_bn43_addition(self):
+        if not bn43_pending(self.root):return
+        if not (self.root/'paired/JOBS.json').exists():
+            atomic(self.root/addition.ADDITION/'ALL_TERMINAL.json',dict(status='SKIPPED_NO_FROZEN_PAIRED_JOBS',
+                utc=base.utc(),scene_generation_not_restarted=True))
+            return
+        if not self.cpu('prepare_bn43_20261105',self.command('prepare.py','append-bn43','--root',self.root)):
+            atomic(self.root/addition.ADDITION/'ALL_TERMINAL.json',dict(status='PREPARATION_FAILED',
+                utc=base.utc(),failures=self.failures))
+            return
+        index=self.root/addition.ADDITION/'JOBS.json'
+        self.batch('bn43_e0_20261105',self.model_jobs(index,'e0'))
+        for rep in (0,1):
+            self.cpu(f'report_e0_bn43_20261105_r{rep}',self.command('report.py','e0','--root',self.root,
+                '--replicate',rep,'--include-bn43',sim=True))
+        self.batch('bn43_e1_20261105',self.model_jobs(index,'e1'))
+        self.cpu('report_e1_bn43_20261105',self.command('report.py','e1','--root',self.root,'--include-bn43',sim=True))
+        atomic(self.root/addition.ADDITION/'ALL_TERMINAL.json',dict(status='COMPLETE_WITH_ERRORS' if self.failures else 'COMPLETE',
+            utc=base.utc(),failures=self.failures,original_jobs_reused_unchanged=True))
+
     def run(self):
         if socket.gethostname()!=base.HOST:raise RuntimeError('Hard8 is H20-4 only')
         self.runtime.mkdir(parents=True,exist_ok=True)
         lock=(self.runtime/'queue.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if read(self.runtime/'CURRENT.json').get('phase') in base.TERMINAL:return
+        if read(self.runtime/'CURRENT.json').get('phase') in base.TERMINAL:
+            if not bn43_pending(self.root):return
+            self.await_priority()
+            self.run_bn43_addition()
+            self.state('COMPLETE_WITH_ERRORS' if self.failures else 'COMPLETE',failures=self.failures,
+                addition_only=True,original_jobs_not_restarted=True)
+            return
         self.await_priority()
         from prepare_eval import write
         plan=read(HERE/'PLAN.json');tasks=plan['tasks50']
@@ -157,6 +186,7 @@ class Campaign(base.Campaign):
                 self.cpu(f'report_e0_r{rep}',self.command('report.py','e0','--root',self.root,'--replicate',rep,sim=True))
             self.batch('paired_e1',self.model_jobs(prepared['paired'],'e1'))
             self.cpu('report_e1',self.command('report.py','e1','--root',self.root,sim=True))
+        self.run_bn43_addition()
         self.state('COMPLETE_WITH_ERRORS' if self.failures else 'COMPLETE',failures=self.failures,
             requested_tasks=8,complete_scene_tasks=len(available),results_preserved=True)
 
@@ -166,7 +196,7 @@ def supervise(a):
     root=base.shared_root(a.root);runtime=root/'runtime';runtime.mkdir(parents=True,exist_ok=True)
     lock=(runtime/'supervisor.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     for retry in range(4):
-        if read(runtime/'CURRENT.json').get('phase') in base.TERMINAL:return
+        if read(runtime/'CURRENT.json').get('phase') in base.TERMINAL and not bn43_pending(root):return
         with (runtime/f'controller_{retry}_{time.time_ns()}.log').open('x') as stream:
             child=subprocess.Popen([base.PY,'-u','-B',str(Path(__file__)),'--run','--root',str(root),
                 '--models',str(a.models),'--gpus',a.gpus],stdin=subprocess.DEVNULL,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
@@ -190,7 +220,8 @@ def main():
     if not gpus or len(gpus)!=len(set(gpus)) or not set(gpus)<=set(range(8)):p.error('Use unique physical GPU indices 0..7')
     if not(a.run or a.supervise):
         print(json.dumps(dict(status='PLAN_ONLY',host=base.HOST,task_config='demo_randomized',tasks=read(HERE/'PLAN.json').get('tasks50'),
-            scene_count=160,policy_e0_jobs=32,policy_e1_jobs=16,b0_jobs=8,cf_jobs=8,max_gpus=2,
+            scene_count=160,policy_e0_jobs=48,policy_e1_jobs=24,b0_jobs=8,cf_jobs=8,max_gpus=2,
+            models=MODELS+['bottleneck43'],bn43_additional_jobs=24,original_jobs_preserved=True,
             output=str(a.root),priority='s43 nine terminal -> early unseen16 has two active GPUs or is terminal -> spare GPUs for hard8',gpu_started=False),indent=2));return
     if not a.models:p.error('--models required')
     if socket.gethostname()!=base.HOST:raise RuntimeError('H20-4 only; no files written on other hosts')

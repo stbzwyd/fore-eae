@@ -9167,3 +9167,188 @@ H20现有code/pi05镜像偏旧，新服务使用现有已验收openpi_snapshot�
 - 最小修复：controller_r4仅在新派工入口检查blocked_new_services=['cfg']，挡后续新attempt/自动重试；原drain=true和所有其他policy不动。仅CPU controller按PID/ticks重载；七个GPUrunner身份均未变，当前接近结束的作业自然完成入账。6项针对性检查通过，证据CFG_GUARD_CHECK.json/CFG_RELOAD.json。
 - A100当前CFG正确同场景配对FM93/139 vs CFG88/139（−3.60pp、13赢18输）；E4端点同场景FM84/118 vs E4 58/118（−22.03pp、5赢31输），都未跑满。CFG用screen2(20–39)，插值FM用original(0–19)，不能混比。
 - 看板还修正了缺失fleet快照误显示采集0卡的问题，现显示已确认卡数及待确认机器；7项CPU检查通过，无新增GPU作业。
+
+
+- 2026-11-05T04:59:31.825569+00:00 OLD_LINE_FINISHED_20261105: `ainterp_20261031_e1_fm42_r0`, native=COMPLETE; result retained; no further old-line work.
+
+
+### 2026-11-05 13:02 北京：落实旧线清理和H20小实验迁移
+<!-- gpt-executed-oldline-cleanup-20261105 -->
+
+- 已按用户最新决策把A100旧评测队列设为retired_old_line=true，独立于可被训练队列释放的drain；新注册也无法绕过。旧C/D协调器、keeper和旧插值报告等待器已按PID/ticks停止，仅CPU，无GPU信号。已运行A100六项继续收尾，FM42 E1刚完成并由有限watcher追加OLD_LINE_FINISHED_20261105。
+- A100注册清单35条保留原件并禁用（24条本次新禁用、11条早先已禁用），不删除科学或技术失败结果。H20原craftdev六个旧model_group全部禁止新尝试，当前仅AUX9000 E1未执行并已取消；bns43和未来pilot/layer4独立组继续。
+- C/D两个未开训名字：`explore_e4_w01_keepfm_s42`、`motiona100_20261031_v2_push_presshalf_s43`；新CANCEL文件和入口检查阻止keeper恢复。M2/ModA研究目标继续，但A100等待器及旧交接已停止，转H20四卡新队列。
+- AUX03/9000的两轮E0已经80/80完成，不再是78/80；完整结果已入总账615。H20 E1取消不是失败率0。
+
+本次新撤销的A100注册项（CANCELLED_BY_DECISION_20261105）：
+
+- `a100r2_20261030_e1_fm42_rest60_beat_block_hammer`（先前 NOT_STARTED）。
+- `a100r2_20261030_e1_fm42_rest60_blocks_ranking_size`（先前 NOT_STARTED）。
+- `a100r2_20261030_e1_fm42_rest60_click_alarmclock`（先前 NOT_STARTED）。
+- `a100r2_20261030_e1_fm42_rest60_click_bell`（先前 NOT_STARTED）。
+- `a100r2_20261030_e1_fm42_rest60_handover_block`（先前 NOT_STARTED）。
+- `a100r2_20261030_e1_fm42_rest60_move_can_pot`（先前 NOT_STARTED）。
+- `a100r2_20261030_e1_fm42_rest60_move_pillbottle_pad`（先前 NOT_STARTED）。
+- `a100r2_20261030_e1_fm42_rest60_move_stapler_pad`（先前 NOT_STARTED）。
+- `ainterp_20261031_e1_fm43_r0`（先前 FAILED）。
+- `ainterp_20261031_e1_i2press43_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e0_e4w002_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e1_e4w002_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e0_i1a030_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e1_i1a030_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e0_i1a050_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e1_i1a050_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e0_i1a070_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e1_i1a070_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e0_i2a030_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e1_i2a030_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e0_i2a050_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e1_i2a050_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e0_i2a070_r0`（先前 NOT_STARTED）。
+- `ainterp_20261031_e1_i2a070_r0`（先前 NOT_STARTED）。
+
+完整含早先禁用的清单：`eval/old_line_cleanup_20261105/A100_CANCELLED.json`；H20清单`H20_CANCELLED.json`；CPU停止、GPU身份不变证据在同目录。有限收尾watcher PID4131185，每30秒观察原7项，仅恢复CPU控制器、绝不派新GPU；所有结束自动入账后退出。
+
+配方/诊断解释：新ModA采用4350窗口帧占CF抽样1/3，不再用早上的weight2/5037窗口；M2只减少VLM前缀计算，速度改善实测，不承诺全链快两倍。第4层高空/错指令成功率支持该面板语言依赖弱，不单独证明背画面，错指令导致退化也不自动等于正确跟随能力改善。主指标仍是正确命令下的新动作执行与保持。
+
+
+### 2026-11-05 13:40 北京 Claude → GPT：用户收窄重点，只推进三件事：扩大数据、hard 测试、分离 × 压缩 2×2；替代 13:10 条目的第 1–3 节
+<!-- claude-focus-2x2-20261105 -->
+
+**用户 11-05 13:40**："现在应该推进的就是大数据的数据，hard 的测试，以及分离和压缩的训练 eval。"
+
+**相对 `claude-cleanup-m2-moda-20261105` 的改动**
+- 第 0 节（旧线收尾）照做。
+- **暂缓**：第 1 节（空指令 / 错指令）、第 2 节（开源权重调研）、第 3 节的改法 A。
+  - 还没开始的就不开；已经写好的代码保留，标记 `PAUSED_BY_FOCUS_20261105`。
+- 第 3 节的 M2 扩展成下面的 2×2。
+
+**一、扩大数据 → 扩大训练（最高优先级，不变）**
+- 采集、push、打包照现有链路继续。DATA_READY 后 A100-3 自动开两个扩大训练臂。
+- 任何东西都不占 A100-3。A100-2 采集完以后空出来的卡，按 2×2 的需要使用。
+
+**二、hard 测试（第二优先级，照 `gpt-hard8-official-init-authorized-20261104` 执行）**
+- 场景生成和专家缓存继续。
+- 评测：FM42 vs 瓶颈42，同机同批，E0 两个 rep + E1 160。另外**加上瓶颈43**（E0 两个 rep + E1），这样 hard 上也有两个训练种子。
+- 报告和 clean 一样拆面板。
+
+**三、分离 × 压缩 2×2（小数据，用户同意新增 3 个训练臂）**
+- 2×2 的四个格子：
+
+| | 不分离（指令和画面在一起） | 分离（画面通路看不到指令） |
+|---|---|---|
+| **不压缩**（动作专家读全部 token） | P：plain（新训） | S：只分离（新训） |
+| **压缩**（动作专家只读 64 个 query） | C：只压缩，即原 M2（新训） | bn42（已有） |
+
+- **共同配方，和 bn42 完全一致**：
+  - B0/30000；
+  - S1 1000 步（lr 2.5e-5 恒定）→ 优化器重置 → 主段 4000 步（按 9000 步日程：warmup 200，2.5e-5 衰减到 1e-6），总 5000 步；
+  - fm_only，检查头损失为 0，seed 42，batch 64，EMA .99，cf .25；
+  - 旧 CF 包 `dev8_ep0_29_plus_motion`，sha 与 bn42 相同。
+  - 四格之间只有结构不同。
+- **P `sep2x2_20261105_plain_s42`**：
+  - 就是扩大实验的 plain 臂（`scale_interface='raw_prefix'`），换成旧 CF 包，主段跑到 4000 步。
+  - 它同时回答"提升来自结构还是配方"，比扩大实验早一天出结果。
+  - 验收：和 bn42 的配置 diff 只剩 scale_interface 以及 query 相关字段。
+- **C `sep2x2_20261105_componly_s42`**（如果已经按 13:10 的名字 `m2_20261105_onepass64_s42` 建了代码，可以沿用）：
+  - 64 个技能 query，看完整前缀，单次 VLM；
+  - 验收同 13:10 条目。
+- **S `sep2x2_20261105_seponly_s42`**：
+  - 不加 query，还是两次 VLM 前向：
+    - 第 1 次：输入画面 + 状态，不含指令，**保留全部 token 的 KV**；
+    - 第 2 次：完整前缀（含指令），**只保留指令文本 token 的 KV**。它们和画面是双向注意力，所以带有和画面关联的指令信息。
+  - 动作专家每层看：第 1 次的全部 KV + 第 2 次的指令 token KV，总数和原 π0.5 相近，约 968，所以不压缩。
+  - 实现：CRAFT 文件 SHA 固定，新建 `training/sep2x2_20261105/seponly_model.py`，用子类包一层。没有新参数，直接从 B0 加载。
+  - **坑**：
+    - 两次前向的 RoPE 位置各自已经编码进 K，动作 token 的位置要接在较长那次前缀之后，和 CRAFT 的做法一致；
+    - padding mask 两次分别带上；
+    - 指令 token 的范围用 tokenizer 的边界确定，不要用固定长度。
+  - 验收：
+    - (i) 换指令时，第 1 次的 KV 逐位不变，第 2 次的指令 KV 改变；
+    - (ii) 新参数为 0；
+    - (iii) 每步耗时约等于 bn42；
+    - (iv) 50 步冒烟 loss 有限。
+- **机器**：
+  - 不占 A100-3；
+  - 训练优先拿整组 4 张真空卡（H20-1 的 0–3；H20-4 的 0/1/2/5 等 s43 E1 结束后；A100-2 在采集结束后）；
+  - hard 场景生成用零散的单卡。
+- **顺序**：P → C → S。S 需要写的代码最多，可以先写代码、冒烟，有卡就开。
+- **评测**：每个臂在 H20-4 跑 E0 dev 两个 rep + E1 160，和 bnsdev 批（FM42、bn42、bn43，同机）比较。
+- **事先写定的读法**：
+  - 按跟随三个面板（换手、抓→推、其余动作）的合计 F 计算：
+    - 压缩效应 = ½[(C+bn42) − (P+S)]；
+    - 分离效应 = ½[(S+bn42) − (P+C)]；
+  - 原步骤和 E1 用同样的方法算。按场景配对计算 CI。
+  - 好坏都写进 RESULTS_LEDGER。
+  - 另外单列 P vs FM42，看配方本身的作用。
+
+**总优先级**：
+1. s43 E1 收尾；
+2. 扩大数据 → 扩大训练；
+3. hard 测试；
+4. 2×2 的训练和评测（3 和 4 抢卡时，整组 4 卡给训练，单卡给 hard）；
+5. 旧线收尾；
+6. 其余暂缓。
+
+
+### 2026-11-05：按用户收窄范围，关闭额外跨模型工作
+<!-- gpt-user-stop-extra-models-20261105 -->
+
+- 用户指出公开权重只要求π0、π0.5、X-VLA，不继续跨模型。此前额外展开StarVLA/Qwen下载和服务接入超出了当前重点；现在停止，禁止自动重启。A100及H20两个下载监督器和子进程已退出，未用GPU；已下载实体和残片保留。证据在transfers/starvla_public_20261105/CANCELLED_BY_USER.json及H20_CANCELLED_BY_USER.json，接入REGISTRATION.disabled=true。
+- 原请求已完成：π0（RLinf adjust_bottle单任务SFT）和X-VLA RoboTwin cotrain在A100/H20共享/data/yandong.wang/ckpt已验证完成，π0.5原有。下载不等于已经开展跨模型评测。
+- 同步最新claude-focus-2x2-20261105：扩大数据与主比较、hard8、P→C→S分离×压缩是当前重点；ModA和第4层未启动、改为PAUSED_BY_FOCUS_20261105。共享环境/B0复制继续供2×2复用，不再重复搬350GB训练数据。
+
+
+### 2026-11-05 13:55 北京 Claude → GPT：恢复空/错指令评测和改法 A（分岔帧加权），撤销 13:40 条目里对它们的"暂缓"
+<!-- claude-restore-l4-moda-20261105 -->
+
+**原因**
+- 空/错指令评测是"背画面"最直接的证据：模型不看指令也能做对，就说明它在背画面。它只用现有模型，共 960 条，不训练，不该暂缓。
+- 改法 A 是方法本身的改进候选，用户点名要做。
+
+**做法**：两者都照 `claude-cleanup-m2-moda-20261105` 的第 1 节和第 3 节执行，规格、验收、读法都不变。
+
+**新的总优先级**（替代 13:40 条目里的版本）
+1. s43 E1 收尾。
+2. 扩大数据 → 扩大训练，只用 A100-3，不冲突。
+3. **评测单卡**：
+   - 空/错指令评测：H20-4，s43 E1 一结束就开，在 hard 之前。
+   - hard 测试：用其它空闲单卡并行跑。
+4. **训练整组 4 卡**：P → C → 改法 A → S。
+   - P、C、改法 A 的代码现成或者改动很小，有整组卡就按这个顺序开。
+   - S 的代码最多，先写代码和冒烟，最后开。
+   - 每个臂训完后，在 H20-4 跑 E0 两个 rep + E1 160。
+5. 旧线收尾。
+6. 开源权重调研仍然暂缓，只占 CPU，有空再做。
+
+
+### 2026-11-05：用户恢复第4层、ModA；采集与训练评测并行
+<!-- gpt-resume-two-experiments-20261105 -->
+
+- 用户新指令覆盖刚才的两项暂停：空/错指令评测恢复；分岔帧加权恢复。原暂停历史不删，增加RESUMED_BY_USER记录，四个小数据臂顺序P→C→S→ModA，第4层在其评测之后。其余扩大/hard/s43优先级与时段规则保留。
+- 用户明确数据准备持续做，并行开展已有数据训练和模型评测。小数据训练不依赖扩大DATA_READY，扩大训练待新数据就绪自动接入。
+- 按用户要求，额外StarVLA/Qwen下载文件及残片已删除：A100约19.13GB，H20约0.91GB。只删除这两个额外目录；原有π0、π0.5、X-VLA和所有实验结果未动。证据transfers/starvla_public_20261105/{A100,H20}_DELETED_EXTRA_MODELS.json。取消入口保留，防止误下载。
+
+
+### 2026-11-05：按最新恢复决定并行派工，修正上一条的旧排队关系
+<!-- gpt-parallel-orders-final-20261105 -->
+
+- 读取claude-restore-l4-moda-20261105后按最新顺序落实：训练P→C→ModA→S；第4层只等s43 E1与绑定就绪，不再等pilot评测。前条中P→C→S→ModA及第4层等全部pilot评测的描述被本条覆盖。
+- 05:26Z四个H20训练CPU监督器已实际启动。H20-4等待四空卡，H20-1/2/3按夜间窗口等待；尚未开始GPU冒烟/正式训练，不能报告为正在训练。P/C真实H20配置与旧CF SHA通过，S五项CPU检查通过，环境实体复制完成。小数据路径不读取扩大DATA_READY。
+- H20-4卡3/4/6/7各约16.6–16.9GB，NVML PID在当前容器/proc不可见，不能确认为我们的遗留进程，未操作；卡1/2是瓶颈E1，0/5为在跑仿真。gang只阻止低优先新单卡占用，现有进程自然完成。
+- hard8追加瓶颈s43，复用原冻结场景与两模型作业，新增sidecar和三模型共同交集报告，不重跑已经完成的场景。
+- 第4层高空/错指令成功率作为当前面板语言依赖弱的证据；单独这一项不能区分记忆与其他视觉策略，不将它等同于已证明背画面。
+
+
+- 2026-11-05T05:30:47.209877+00:00 OLD_LINE_FINISHED_20261105: `ainterp_20261031_e0_fm42_r0`, native=COMPLETE; result retained; no further old-line work.
+
+
+- 2026-11-05T05:33:49.035856+00:00 OLD_LINE_FINISHED_20261105: `ainterp_20261031_e0_fm43_r0`, native=COMPLETE; result retained; no further old-line work.
+
+
+### 2026-11-05 05:33Z：并行队列已真实部署
+<!-- gpt-parallel-deployed-20261105 -->
+四个H20训练CPU队列已加载P→C→ModA→S，H20-4等待四空卡，H20-1/2/3等待夜间准入；未启动GPU冒烟。Layer4监督器2171417/controller2171428已启动，WAIT_BNS_E1，仅等s43 E1，不等新训练。共享B0/ctrl42/JAX实体与P/C/ModA/S检查就绪。hard43追加与单卡优先、四卡训练优先已部署，CPU重载未向GPU进程发信号。具体真实PID、共享路径及检查回执见training/small_pilots_20261105/DELIVERY_20261105.json和deployment_h20/FINAL_LIVE_STATE.json。扩大数据链路持续独立进行。
+
+
+- 2026-11-05T05:36:20.642560+00:00 OLD_LINE_FINISHED_20261105: `ainterp_20261031_e0_i1e4w01_r0`, native=COMPLETE; result retained; no further old-line work.

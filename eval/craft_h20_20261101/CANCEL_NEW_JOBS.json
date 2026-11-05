@@ -1,7 +1,34 @@
 {
-  "model_groups": ["obj14_aux03_9000"],
-  "names": [],
-  "decision": "User requested 2026-11-05: stop AUX03/9000 evaluations that have not started because the existing evidence is poor",
-  "existing_attempts": "Complete running attempts naturally; retain all completed and partial results",
-  "future_attempts": "No new E0 repeat, retry, E1 or additional evaluation for this model group"
+  "model_groups": [
+    "fm42",
+    "obj14_aux03_4000",
+    "obj14_aux03_9000",
+    "obj14_control_4000",
+    "obj14_full_4000",
+    "obj14_full_9000"
+  ],
+  "names": [
+    "craftdev_20261101_fm42_e0_r0",
+    "craftdev_20261101_fm42_e0_r1",
+    "craftdev_20261101_fm42_e1_r0",
+    "craftdev_20261101_obj14_aux03_4000_e0_r0",
+    "craftdev_20261101_obj14_aux03_4000_e0_r1",
+    "craftdev_20261101_obj14_aux03_4000_e1_r0",
+    "craftdev_20261101_obj14_aux03_9000_e0_r0",
+    "craftdev_20261101_obj14_aux03_9000_e0_r1",
+    "craftdev_20261101_obj14_aux03_9000_e1_r0",
+    "craftdev_20261101_obj14_control_4000_e0_r0",
+    "craftdev_20261101_obj14_control_4000_e0_r1",
+    "craftdev_20261101_obj14_control_4000_e1_r0",
+    "craftdev_20261101_obj14_full_4000_e0_r0",
+    "craftdev_20261101_obj14_full_4000_e0_r1",
+    "craftdev_20261101_obj14_full_4000_e1_r0",
+    "craftdev_20261101_obj14_full_9000_e0_r0",
+    "craftdev_20261101_obj14_full_9000_e0_r1",
+    "craftdev_20261101_obj14_full_9000_e1_r0"
+  ],
+  "decision": "claude-cleanup-m2-moda-20261105",
+  "status": "CANCELLED_BY_DECISION_20261105",
+  "existing_attempts": "finish running naturally; preserve results",
+  "future_attempts": "No new original CRAFT attempt or retry; bns43 and new pilots remain allowed"
 }

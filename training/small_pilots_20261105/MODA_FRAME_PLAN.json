@@ -1,0 +1,45 @@
+{
+  "branch_segments": 841,
+  "branch_frames": 4350,
+  "other_frames": 78450,
+  "raw_frames": 82800,
+  "branch_share": 0.3333333333333333,
+  "cf_fraction": 0.25,
+  "gap_deleted": 0,
+  "all_frames_have_positive_probability": true,
+  "executed_dimensions": 14,
+  "threshold": 0.02,
+  "window_min": 4,
+  "window_max": 16,
+  "branch_frames_by_kind": {
+    "true": 1856,
+    "arm": 628,
+    "object": 1246,
+    "motion": 620
+  },
+  "window_hist": {
+    "4": 584,
+    "5": 119,
+    "6": 33,
+    "7": 21,
+    "8": 18,
+    "13": 2,
+    "16": 40,
+    "15": 2,
+    "14": 4,
+    "10": 2,
+    "11": 4,
+    "9": 10,
+    "12": 2
+  },
+  "cf_demos": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z",
+  "segment_sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28",
+  "state_shape": [
+    82800,
+    14
+  ],
+  "source_rule": "training/cmdchan_20261103/cmdchan_data.py branch_windows",
+  "empirical_100k_branch_fraction": 0.332,
+  "empirical_100k_cf_fraction": 0.25103,
+  "status": "PASS"
+}

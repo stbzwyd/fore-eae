@@ -143,7 +143,7 @@ def queue_manifest():
 def scheduler_policy():return read(HERE/'SCHEDULER_POLICY_20261031.json',{})
 def new_attempt_blocked(job,policy=None):
  policy=scheduler_policy() if policy is None else policy
- return job.get('service') in policy.get('blocked_new_services',[])
+ return bool(policy.get('retired_old_line')) or job.get('service') in policy.get('blocked_new_services',[])
 def drain_readback(state):
  policy=scheduler_policy()
  if not policy.get('training_drain',{}).get('enabled'):return False

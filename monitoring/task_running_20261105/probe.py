@@ -23,6 +23,68 @@ def alive(who):
         return False
 
 
+def downloads(root):
+    result = {'models': {}}
+    for name in ('public_models_20261105', 'starvla_public_20261105'):
+        state = read(Path(root)/'transfers'/name/'STATE.json')
+        for key, model in state.get('models', {}).items():
+            result['models'][key] = dict(model, observed_utc=state.get('utc'))
+    return result
+
+
+def download_cancellations(root):
+    directory = Path(root)/'transfers/starvla_public_20261105'
+    receipt = read(directory/'H20_CANCELLED_BY_USER.json')
+    if receipt.get('user_cancelled_extra_models') is not True:
+        return {}
+    names = set(receipt.get('download_state', {}).get('models', {}))
+    state = read(directory/'STATE.json')
+    if state.get('status') == 'CANCELLED_BY_USER':
+        names.update(state.get('models', {}))
+    return {'h20': sorted(names)}
+
+
+def shared_pilots(shared):
+    """Node-authored liveness works across hosts; never inspect remote /proc."""
+    runtime = Path(shared)/'training/small_pilots_20261105/runtime_h20'
+    rows = []
+    for path in sorted((runtime/'nodes').glob('h20-*/CURRENT.json')):
+        value = read(path)
+        if not value:
+            continue
+        row = {key: value.get(key) for key in
+               ('phase', 'utc', 'host', 'arm', 'stage', 'gpus', 'child_alive', 'step', 'total')}
+        row['host'] = row['host'] or path.parent.name
+        arm, stage = row['arm'], row['stage']
+        if arm and stage and '/' not in arm and '/' not in stage:
+            directory = runtime/'arms'/arm/'jobs'/stage
+            metric = read(directory/'STEP.json')
+            row['step'] = metric.get('step', row['step'])
+            row['started_utc'] = read(directory/'STARTED.json').get('started_utc')
+        rows.append(row)
+    return rows
+
+
+def shared_blind_prompt(shared, host):
+    root = Path(shared)/'eval/blind_prompt_20261105'
+    current = read(root/'runtime/CURRENT.json')
+    result = {key: current.get(key) for key in ('phase', 'utc', 'machine')}
+    registry = read(root/'REGISTRY_READY.json')
+    lookup = {job['name']: job for job in registry.get('jobs', [])}
+    result['jobs'] = []
+    for name, value in current.get('jobs', {}).items():
+        if value.get('status') != 'RUNNING':
+            continue
+        job = lookup.get(name, {})
+        out = value.get('actual_out') or job.get('out')
+        summary = read(Path(out)/'summary.json') if out else {}
+        result['jobs'].append(dict(name=name, model=job.get('model'), condition=job.get('condition'),
+            gpu=value.get('gpu'), status=value.get('status'), started_utc=value.get('started_utc'),
+            runner_alive=alive(value.get('runner') or {}) if current.get('machine') == host else None,
+            progress={key: summary.get(key) for key in ('complete', 'episodes', 'expected')}))
+    return result
+
+
 def collect(root, area, host):
     root = Path(root)
     def physical(value):
@@ -69,7 +131,9 @@ def collect(root, area, host):
                 ('host_key', 'component', 'name', 'phase', 'gpu', 'utc', 'owner', 'scene')}
             row['owner_alive_on_h204'] = alive(value.get('owner', {})) if row['host_key'] == host else None
             result['pool_requests'].append(row)
-        result['downloads'] = read(CANONICAL/'transfers/public_models_20261105/STATE.json')
+        result['downloads'] = downloads(CANONICAL)
+        result['pilots'] = shared_pilots(SHARED)
+        result['blind_prompt'] = shared_blind_prompt(SHARED, host)
     return result
 
 

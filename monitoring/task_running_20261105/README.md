@@ -21,9 +21,15 @@ python3 -B monitoring/task_running_20261105/check_cpu.py
 数据来源：
 
 - A100-3 原评测调度状态、实际作业描述和当前 summary；检查 PID 与进程启动时刻。
-- H20-4 每轮一次 `fore-remote --purpose status` 只读查询；复用已认证连接，不重登。读取原评测调度、共享目录里的 early/hard 调度及 GPU 分配、公开权重下载状态。
+- H20-4 每轮一次 `fore-remote --purpose status` 只读查询；复用已认证连接，不重登。读取原评测调度、共享目录里的 early/hard 调度及 GPU 分配、公开权重下载状态，以及 H20 四卡小数据训练和第4层评测队列。
 - 其余机器复用 `validation/gpu_pool_20261104/fleet/STATUS.json`，不额外建立 SSH 查询。CF 采集统计已返回的候选数量，非有效示范数量。
 - A100 训练等待状态与模型下载状态直接读本地记录。
+
+H20 小数据训练读取共享 `training/small_pilots_20261105/runtime_h20/nodes/h20-*/CURRENT.json`，补读对应 `arms/<arm>/jobs/<stage>/STEP.json` 和启动时间。只有节点自产的 `child_alive=true`、节点心跳与本轮查询均未过期时才记为运行；不通过 H20-4 的 `/proc` 判断另一台机器的进程。等待行分别标明 H20-4 全天派工，H20-1/2/3 北京22:00–08:00派工。旧 A100 小数据队列有 `A100_RETIRED.json` 或状态为 `MOVED_TO_H20` 就不再展示。
+
+第4层的只读接口读取共享 `eval/blind_prompt_20261105/runtime/CURRENT.json`：ctrl42 是无CF微调对照，原/空/错指令各80场。最新 `claude-restore-l4-moda-20261105` 规定第4层只等s43整任务，优先hard，不等P/C/ModA/S评测；已就绪的四卡训练仍优先。此前暂停记录已归档。等待权重绑定不等于正在占卡；过期绑定/等待快照移入待确认，真正的 `PAUSED_*` 不展示为待开跑。
+
+已取消或停止的额外模型下载不展示。A100保存的 `transfers/starvla_public_20261105/H20_CANCELLED_BY_USER.json` 优先于H20的旧快照，避免已停止的下载在下一次刷新时再次显示为 `DOWNLOADING`；不删除已有模型文件。
 
 每行展示最近确认时间。来源超过 10 分钟或连接失败时，旧作业移入“待读取确认”，不把旧状态当作当前运行或空闲。结束时间只按已完成场景的均速估算；各任务复杂度不同，可能变化。
 

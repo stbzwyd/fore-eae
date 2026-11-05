@@ -122,6 +122,10 @@ def get_remote():
         return dict(value, connection_error=str(error), failed_at_utc=utc())
 
 
+def retired_queue(current, retired_marker=False):
+    return retired_marker or current.get('phase') == 'MOVED_TO_H20'
+
+
 def collect():
     fleet = read(E/'validation/gpu_pool_20261104/fleet/STATUS.json')
     local = probe.collect(E, 'eval/a100_eval_20261030', 'a100-3')
@@ -133,6 +137,10 @@ def collect():
                        ('扩大50任务评测', 'validation/scaleup_20261104/runtime'),
                        ('扩充push配对/打包', 'training/scaleup_20261104/recovery_runtime')]:
         current = read(E/rel/'CURRENT.json')
+        retired = ('small_pilots_20261105' in rel and
+                   (E/'training/small_pilots_20261105/A100_RETIRED.json').exists())
+        if retired_queue(current, retired):
+            continue
         if current:
             current['source'] = str(E/rel/'CURRENT.json')
             current['verified_child_alive'] = probe.alive(current.get('child', {}))
@@ -147,8 +155,82 @@ def collect():
                   source=str(root), observed_utc=utc())
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote},
                 queues=queues, cf=cf,
-                downloads={'a100':read(E/'transfers/public_models_20261105/STATE.json'),
+                paused_queues=['blind_prompt'] if read(E/'eval/blind_prompt_20261105/PAUSED_BY_FOCUS_20261105.json').get(
+                    'status') == 'PAUSED_BY_FOCUS_20261105' else [],
+                cancelled_downloads=probe.download_cancellations(E),
+                downloads={'a100':probe.downloads(E),
                            'h20':remote.get('downloads', {})})
+
+
+def shared_queue_rows(remote, now, paused_queues=()):
+    running, uncertain, waits = [], [], []
+    transport_fresh = (not remote.get('connection_error') and
+                       age(remote.get('observed_utc'), now) <= MAX_AGE)
+    arm_names = {'m2': 'M2只压缩', 'moda': '改法A分岔帧加权',
+                 'plain': 'P普通结构', 'seponly': 'S只分离', 'componly': 'C只压缩',
+                 'p': 'P普通结构', 'c': 'C只压缩', 's': 'S只分离'}
+    objectives = {'m2': '检验64个query压缩是否足够：全部可看指令、单次VLM',
+                  'moda': '检验分岔窗口占CF抽样1/3能否改善细粒度跟随'}
+    for value in remote.get('pilots', []):
+        phase = value.get('phase') or ''
+        if (not phase or phase in ('TRAINING_TERMINAL', 'COMPLETE', 'FAILED') or
+                phase.startswith(('PAUSED_', 'CANCELLED_', 'STOPPED_'))):
+            continue
+        host, arm, stage = value.get('host', 'H20'), value.get('arm'), value.get('stage') or ''
+        name = '小数据 '+arm_names.get(arm, arm or '训练队列')+(' / '+stage if stage else '')
+        fresh = transport_fresh and age(value.get('utc'), now) <= MAX_AGE
+        if phase.startswith(('RUNNING_', 'ADOPTING_')):
+            total = value.get('total') or {'smoke50': 50, 's1': 1000, 'main': 4000}.get(stage, '?')
+            row = dict(host=host, gpu=','.join(map(str, value.get('gpus') or ['?'])), name=name,
+                workload='train', purpose=objectives.get(arm, '同配方小数据比较结构与细粒度指令跟随'),
+                progress=f"训练更新 {value.get('step', '?')}/{total} 步", started=beijing(value.get('started_utc')),
+                eta=eta(dict(progress={'episodes':value.get('step'), 'expected':total},
+                             started_utc=value.get('started_utc')), now), observed=beijing(value.get('utc')))
+            if fresh and value.get('child_alive') is True:
+                running.append(row)
+            else:
+                row['eta'] = '节点心跳过期/连接失败' if not fresh else '节点未确认训练子进程存活'
+                uncertain.append(row)
+        elif not fresh or not phase.startswith('WAIT_'):
+            uncertain.append(dict(host=host, name=name, observed=beijing(value.get('utc')),
+                eta=('节点心跳过期/连接失败；最后状态 ' if not fresh else '控制器状态 ')+phase))
+        else:
+            window = '全天派工' if host == 'h20-4' else '22:00–08:00（北京）派工'
+            waits.append([host+' '+name, phase, (stage+'；' if stage else '')+'需同机4张空卡；'+window,
+                          beijing(value.get('utc'))])
+    value = {} if 'blind_prompt' in paused_queues else remote.get('blind_prompt', {})
+    phase = value.get('phase') or ''
+    if (phase and phase not in ('COMPLETE', 'COMPLETE_WITH_FAILURES', 'FAILED') and
+            not phase.startswith(('PAUSED_', 'CANCELLED_', 'STOPPED_'))):
+        host = value.get('machine') or 'h20-4'
+        fresh = transport_fresh and age(value.get('utc'), now) <= MAX_AGE
+        active = []
+        for job in value.get('jobs', []):
+            p = job.get('progress', {})
+            if job.get('status') != 'RUNNING' or p.get('complete') is True:
+                continue
+            active.append(job)
+            model = {'ctrl42':'ctrl42（无CF微调）', 'fm42':'FM42', 'bn42':'瓶颈s42',
+                     'bn43':'瓶颈s43'}.get(job.get('model'), job.get('model') or job['name'])
+            condition = {'original':'原指令', 'empty':'空指令', 'wrong':'错指令'}.get(
+                job.get('condition'), job.get('condition') or '')
+            row = dict(host=host, gpu=str(job.get('gpu', '?')), name='第4层 '+model+' / '+condition,
+                workload='eval', purpose='同模型、同场景比较原/空/错指令下的整任务执行，测语言依赖',
+                progress=f"{p.get('episodes', '?')}/{p.get('expected') or 80} 场",
+                started=beijing(job.get('started_utc')), eta=eta(job, now), observed=beijing(value.get('utc')))
+            if fresh and job.get('runner_alive') is True:
+                running.append(row)
+            else:
+                row['eta'] = '队列心跳过期/连接失败' if not fresh else '评测子进程未核实'
+                uncertain.append(row)
+        if not active:
+            if fresh and phase.startswith('WAIT_'):
+                waits.append(['H20-4 第4层原/空/错指令评测', phase,
+                              's43整任务之后、优先hard；已就绪四卡训练优先；4模型×3指令×80场', beijing(value.get('utc'))])
+            else:
+                uncertain.append(dict(host=host, name='第4层原/空/错指令评测',
+                    observed=beijing(value.get('utc')), eta=('队列心跳过期/连接失败；' if not fresh else '')+'最后状态 '+phase))
+    return running, uncertain, waits
 
 
 def render(snapshot, now=None):
@@ -191,6 +273,8 @@ def render(snapshot, now=None):
                        observed=beijing(value.get('utc')))
             (running if fresh else uncertain).append(row)
     for label, current in snapshot.get('queues', {}).items():
+        if retired_queue(current, current.get('retired', False)):
+            continue
         phase = current.get('phase', '')
         if phase.startswith(('RUNNING', 'ADOPTING_')) and current.get('verified_child_alive'):
             root = Path(current['source']).parent
@@ -213,6 +297,10 @@ def render(snapshot, now=None):
             uncertain.append(dict(host='a100-3', name=label, observed=beijing(current.get('utc')),
                                   eta='控制器 '+phase+'；训练子进程未核实'))
     remote = snapshot.get('native', {}).get('h20-4', {})
+    shared_running, shared_uncertain, shared_waits = shared_queue_rows(remote, now, snapshot.get('paused_queues', []))
+    running.extend(shared_running)
+    uncertain.extend(shared_uncertain)
+    waits.extend(shared_waits)
     for kind, value in remote.get('campaigns', {}).items():
         phase = value.get('phase', '')
         if phase and phase not in ('COMPLETE', 'COMPLETE_WITH_ERRORS', 'FAILED'):
@@ -273,13 +361,16 @@ def render(snapshot, now=None):
     download_rows = []
     for cluster, value in snapshot.get('downloads', {}).items():
         for name, model in value.get('models', {}).items():
+            if name in snapshot.get('cancelled_downloads', {}).get(cluster, []):
+                continue
             status = model.get('status', '')
-            if status in ('COMPLETE', 'FAILED', ''): continue
-            if age(value.get('utc'), now) > MAX_AGE or (cluster == 'h20' and remote.get('connection_error')):
+            if status in ('COMPLETE', 'FAILED', '') or status.startswith(('CANCELLED', 'STOPPED')): continue
+            observed_utc = model.get('observed_utc', value.get('utc'))
+            if age(observed_utc, now) > MAX_AGE or (cluster == 'h20' and remote.get('connection_error')):
                 status = '未确认；最后状态 '+status
             done, total = model.get('current_bytes'), model.get('current_total')
             progress = f'{done/1e9:.2f}/{total/1e9:.2f} GB（当前文件）' if isinstance(done,(int,float)) and isinstance(total,(int,float)) else status
-            download_rows.append([cluster, name, status, progress, '公开模型对照准备；CPU/网络，不占GPU', beijing(value.get('utc'))])
+            download_rows.append([cluster, name, status, progress, '公开模型对照准备；CPU/网络，不占GPU', beijing(observed_utc)])
     if download_rows:
         lines += ['', '## 正在进行的模型下载', '', '| 集群 | 模型 | 状态 | 进度 | 目的 | 心跳（北京） |', '|---|---|---|---|---|---|']
         for row in download_rows:lines.append('| '+' | '.join(esc(v) for v in row)+' |')

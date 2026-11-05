@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-05T05:27:25.036358+00:00",
+  "checks": [
+    "Real SentencePiece offsets preserve original IDs, exclude state/template/padding, handle empty/Unicode/delimiter text",
+    "Production 3B shape tree exactly equals native Pi0: zero new parameters, no query leaves",
+    "Native CRAFT then S observation conversion retains state-only tokens and exact instruction mask",
+    "Real tiny dual-expert Gemma: changed instruction leaves state KV bitwise unchanged and changes instruction KV; RoPE follows longer prefix",
+    "Masked KV cannot affect real action output; FM gradients finite; sampling and first-candidate API identical"
+  ],
+  "tokenizer_cases": [
+    {
+      "prompt": "grasp the red block with the left arm",
+      "selected_tokens": 8
+    },
+    {
+      "prompt": "push_block\nwith right arm",
+      "selected_tokens": 5
+    },
+    {
+      "prompt": "",
+      "selected_tokens": 0
+    },
+    {
+      "prompt": "Task: grasp the cube, State: is text inside this instruction",
+      "selected_tokens": 13
+    },
+    {
+      "prompt": "\u62ff\u8d77\u84dd\u8272\u65b9\u5757",
+      "selected_tokens": 5
+    }
+  ],
+  "parameter_leaves": 54,
+  "new_parameters": 0,
+  "state_instruction_change_max_abs": 0.0,
+  "instruction_change_max_abs": 2.453125,
+  "gpu_smoke": "PENDING",
+  "speed": "PENDING_REAL_GPU_STEPS",
+  "gpu_started": false,
+  "sources": {
+    "seponly_model.py": "d6669974137d10c63e621606dd390b5d89c38612ee54f30f5321682596e84960",
+    "check_s_cpu.py": "d2e6a36ecbb115a5da15226003864756c8a19ea8e16fda78ef230842f42f7116"
+  }
+}

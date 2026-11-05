@@ -1,0 +1,12 @@
+{
+  "bottleneck43": {
+    "checkpoint": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/craft_20261104_obj14_fmonly_s43/4000",
+    "checkpoint_receipt": "/data/yandong_claude_xfer/fore_eae/training/bottleneck_s43_20261104/eval_registration/checkpoint_s43.json",
+    "checkpoint_layout": "native",
+    "service": "craft",
+    "training_seed": 43,
+    "binding_source": "existing bns43_control43 H20 job; eval/old_line_cleanup_20261105/H20_BEFORE.json",
+    "cf_exposure_equivalent_to": "bottleneck42",
+    "recipe_source": "training/bottleneck_s43_20261104/launch.py"
+  }
+}

@@ -2,6 +2,7 @@
 import argparse
 from contextlib import redirect_stdout
 import importlib.util
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -15,6 +16,7 @@ sys.path.insert(0,str(HERE))
 import campaign_queue as q
 import report as report
 import worker as worker
+import append_bn43
 
 
 def load_launcher():
@@ -109,8 +111,8 @@ def main():
         for mi,model in enumerate(q.MODELS):
             dest=temp/'e1fixture'/model
             jobpath=temp/'e1jobs'/(model+'.json')
-            q.atomic(jobpath,dict(kind='e1',case=model,machine='h20-4',batch_id='hard_cpu',scene_manifest_sha256='fixture',
-                tasks=tasks,episodes=list(range(20)),out=str(dest)))
+            q.atomic(jobpath,dict(name=f'hard_cpu_e1_{model}_task_r0',kind='e1',case=model,machine='h20-4',batch_id='hard_cpu',scene_manifest_sha256='fixture',
+                tasks=tasks,episodes=list(range(20)),replicate=0,out=str(dest)))
             jobs.append({'job':str(jobpath)})
             for ep in (0,1):
                 q.atomic(dest/tasks[0]/f'episode{ep:03d}'/'result.json',dict(complete=True,seed=620000000+ep,success=ep==0 or mi==1))
@@ -121,6 +123,42 @@ def main():
         assert summary['paired']['n']==summary['paired']['n_scenes']==2
         assert summary['paired']['delta_vs_first']['bottleneck42']==.5
         checks['e1_expected160_pairing_and_missing_not_zero']=True
+        frozen = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in
+                  [temp/'paired/JOBS.json',temp/'reports/e1/REPORT.json',*[Path(j['job']) for j in jobs]]}
+        addition=append_bn43.prepare(temp)
+        assert addition['added_jobs']==1
+        combined=q.read(temp/append_bn43.COMBINED/'JOBS.json')['jobs']
+        assert combined[:len(jobs)]==jobs and len(combined)==len(jobs)+1
+        new=q.read(combined[-1]['job']);old=q.read(jobs[-1]['job'])
+        changed={'name','case','checkpoint','service','out','port_base','checkpoint_receipt','checkpoint_layout','training_seed'}
+        assert {k:v for k,v in new.items() if k not in changed} == {k:v for k,v in old.items() if k not in changed}
+        assert new['case']=='bottleneck43' and new['replicate']==0 and new['training_seed']==43
+        q.atomic(Path(new['out'])/tasks[0]/'episode000/result.json',dict(complete=True,seed=620000000,success=True))
+        with redirect_stdout(io.StringIO()):report.e1(argparse.Namespace(root=temp,include_bn43=True))
+        triple=q.read(temp/'reports/with_bn43_20261105/e1/REPORT.json')
+        assert triple['models']==['fm42','bottleneck42','bottleneck43'] and triple['paired']['n']==1
+        assert triple['totals']['bottleneck43']['expected']==160 and triple['totals']['bottleneck43']['completed']==1
+        assert all(hashlib.sha256(p.read_bytes()).hexdigest()==digest for p,digest in frozen.items())
+        assert append_bn43.prepare(temp)==addition  # Idempotent, preserving all frozen files.
+        checks['bn43_sidecar_reuses_frozen_jobs_and_reports_three_model_common_intersection']=True
+        with patch.object(q.base,'SHARED',temp):
+            c=q.Campaign(temp/'terminal_campaign',temp/'models.json',[0,1])
+            q.atomic(c.runtime/'CURRENT.json',dict(phase='COMPLETE'))
+            actions=[]
+            with patch.object(q.socket,'gethostname',lambda:q.base.HOST), \
+                 patch.object(c,'await_priority',lambda:actions.append('priority')), \
+                 patch.object(c,'run_bn43_addition',lambda:actions.append('addition')):
+                c.run()
+            assert actions==['priority','addition']
+        checks['completed_campaign_runs_only_addition_not_scenes_or_baselines']=True
+        pooldir=q.E/'eval/gpu_pool_20261104';sys.path.insert(0,str(pooldir))
+        poolspec=importlib.util.spec_from_file_location('_hard8_pool_cpu',pooldir/'h20_dispatch.py')
+        pool=importlib.util.module_from_spec(poolspec);poolspec.loader.exec_module(pool)
+        pool.ARGS=SimpleNamespace(hard_root=temp)
+        assert pool.hard_addition_pending()
+        q.atomic(temp/append_bn43.ADDITION/'ALL_TERMINAL.json',dict(status='COMPLETE'))
+        assert not pool.hard_addition_pending() and not append_bn43.pending(temp)
+        checks['pool_addition_readiness_closes_after_finite_terminal_receipt']=True
     value=dict(status='PASS',checks=checks,gpu_started=False,remote_calls=False,
                e0_replicates_reported_separately_not_independent_training_seeds=True)
     q.atomic(HERE/'QUEUE_CPU_CHECK.json',value)
