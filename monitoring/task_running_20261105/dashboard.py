@@ -209,6 +209,11 @@ def collect():
                     supervisor=read(E/'training/bn42_continue_20261106/runtime/SUPERVISOR.json'),
                     step=read(E/'training/bn42_continue_20261106/runtime/STEP.json'),
                     exit=read(E/'training/bn42_continue_20261106/runtime/EXIT.json')),
+                cf_extra26=dict(nodes=[read(p) for p in (E/'validation/cf_expand26_20261106/runtime').glob('*/CURRENT.json')],
+                    probe=read(E/'validation/cf_expand26_20261106/PROBE_STATUS.json'),
+                    bulk=read(E/'validation/cf_expand26_20261106/BULK_STATUS.json'),
+                    ready=read(E/'validation/cf_expand26_20261106/PACK_READY.json'),
+                    failure=read(E/'validation/cf_expand26_20261106/PACK_FAILURE.json')),
                 queues=queues, cf=cf,
                 paused_queues=['blind_prompt'] if read(E/'eval/blind_prompt_20261105/PAUSED_BY_FOCUS_20261105.json').get(
                     'status') == 'PAUSED_BY_FOCUS_20261105' else [],
@@ -393,6 +398,23 @@ def render(snapshot, now=None):
     running.extend(local_running)
     uncertain.extend(local_uncertain)
     waits.extend(local_waits)
+    extra=snapshot.get('cf_extra26',{})
+    extra_pack=bool(extra.get('bulk') and extra['bulk'].get('terminal',-1)>=extra['bulk'].get('expected',1))
+    if extra_pack and not extra.get('ready'):
+        waits.append(['CF26补采','打包失败待处理' if extra.get('failure') else '采集结束，CPU打包/收尾','原数据包不改，独立输出新包',beijing(extra.get('bulk',{}).get('utc'))])
+    for node in extra.get('nodes',[]):
+        if extra.get('ready') or extra_pack:continue
+        host={'deepx-a100-40g-1':'a100-1','deepx-a100-40g-2':'a100-2'}.get(node.get('host'),node.get('host'))
+        gpu=node.get('active_gpu_workers',[]);phase=node.get('phase','')
+        counts=extra.get('probe' if phase=='PROBE' else 'bulk',{})
+        if gpu:
+            row=dict(host=host,gpu=','.join(map(str,gpu)),name='剩余26任务CF补采 / '+phase,workload='data',
+                purpose='23任务各50次新私有场景尝试，先5场反馈；8任务继续留出',
+                progress=f"{counts.get('terminal',0)}/{counts.get('expected','?')} 场，专家成功CF {counts.get('positive_cf',0)} 条",
+                started='独立新种子4500000+',eta='按首批实测更新',observed=beijing(node.get('utc')))
+            (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
+        else:
+            waits.append([str(host)+' CF26补采',node.get('status','待核实'),phase,beijing(node.get('utc'))])
     continuation=snapshot.get('bn42_continuation',{})
     current=continuation.get('current',{});supervisor=continuation.get('supervisor',{});step=continuation.get('step',{})
     if current and not continuation.get('exit'):
