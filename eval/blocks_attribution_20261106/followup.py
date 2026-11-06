@@ -8,7 +8,7 @@ with (W/'followup.lock').open('a') as guard:
   if not (W/'RECONSTRUCTION_EXIT.json').exists():time.sleep(300);continue
   subprocess.run(['/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python','-B',str(H/'report.py')])
   latest=json.loads((W/'LATEST.json').read_text());rows=json.loads(Path(latest['report']).read_text())['rows'];pending=json.loads((W/'REPLAY_PENDING.json').read_text());sources={r['source'] for r in pending['rows']}
-  pending['rows'] += [r for r in rows if r['model']=='P' and r['environment']=='hard' and r['source'] not in sources]
+  pending['rows'] += [r for r in rows if r['source'] not in sources]
   (W/'REPLAY_PENDING.json').write_text(json.dumps(pending,indent=2)+'\n');missing=[]
   for r in pending['rows']:
    key=hashlib.sha256(r['source'].encode()).hexdigest()[:20]

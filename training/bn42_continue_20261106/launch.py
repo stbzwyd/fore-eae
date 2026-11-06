@@ -38,12 +38,9 @@ def main():
         captured={};checkpoints=trainer._checkpoints
         original_init_state=trainer.init_train_state
         def init_state(*a,**kw):
+            if 'preloaded' in captured:return captured['preloaded'],captured['state_shardings']
             state,shardings=original_init_state(*a,**kw)
             captured['state_shardings']=shardings
-            if kw.get('resume'):
-                state=jax.tree.map(lambda value,layout:
-                    jax.ShapeDtypeStruct(value.shape,value.dtype,sharding=layout)
-                    if isinstance(value,jax.ShapeDtypeStruct) else value,state,shardings)
             return state,shardings
         trainer.init_train_state=init_state
         initialize=checkpoints.initialize_checkpoint_dir;restore=checkpoints.restore_state
@@ -52,23 +49,31 @@ def main():
             manager,resuming=initialize(*a,**kw);assert resuming
             captured['manager']=manager;return manager,resuming
         def restore_actual(*a,**kw):
+            if 'preloaded' in captured:return captured['preloaded']
             import orbax.checkpoint as ocp
             from orbax.checkpoint import checkpoint_utils
+            from openpi.shared import array_typing as at
             manager,shape=a[:2]
             requested=kw.get('step',a[3] if len(a)>3 else None)
-            train_shape,param_shape=checkpoints._split_params(shape)
-            train_layout,param_layout=checkpoints._split_params(captured['state_shardings'])
-            restored=manager.restore(requested,args=ocp.args.Composite(
-                train_state=ocp.args.PyTreeRestore(item=train_shape,
-                    restore_args=checkpoint_utils.construct_restore_args(train_shape,train_layout)),
-                params=ocp.args.PyTreeRestore(item={'params':param_shape},
-                    restore_args=checkpoint_utils.construct_restore_args({'params':param_shape},{'params':param_layout}))))
-            state=checkpoints._merge_params(restored['train_state'],restored['params'])
+            with at.disable_typechecking():
+                train_shape,param_shape=checkpoints._split_params(shape)
+                train_layout,param_layout=checkpoints._split_params(captured['state_shardings'])
+                restored=manager.restore(requested,args=ocp.args.Composite(
+                    train_state=ocp.args.PyTreeRestore(item=train_shape,
+                        restore_args=checkpoint_utils.construct_restore_args(train_shape,train_layout)),
+                    params=ocp.args.PyTreeRestore(item={'params':param_shape},
+                        restore_args=checkpoint_utils.construct_restore_args({'params':param_shape},{'params':param_layout}))))
+                state=checkpoints._merge_params(restored['train_state'],restored['params'])
             step=int(jax.device_get(state.step));assert 4000<=step<=9000,step
             (HERE/'runtime/RESTORED.json').write_text(json.dumps(dict(step=step,
                 optimizer_restored=True,ema_restored=True,device_count=jax.device_count()))+'\n')
             return state
         def loader(*a,**kw):
+            # Same native seed/init_rng/mesh; only move I/O before expensive loader setup.
+            if 'preloaded' not in captured:
+                _,init_rng=jax.random.split(jax.random.key(cfg.seed))
+                shape,_=init_state(cfg,init_rng,kw['sharding'].mesh,resume=True)
+                captured['preloaded']=restore_actual(captured['manager'],shape,None)
             value=create_loader(*a,**kw);captured['loader']=value;return value
         checkpoints.initialize_checkpoint_dir=init;checkpoints.restore_state=restore_actual
         trainer._data_loader.create_data_loader=loader
