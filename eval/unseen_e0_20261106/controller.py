@@ -33,6 +33,7 @@ def static_jobs():
 
 def prepare_task(t):
  root=W/'scenes'/t
+ if (root/'IMPORTING.json').exists():return []
  if not read(root/'runtime'/t/'COMPLETE.json').get('complete'):return []
  if not (root/'MANIFEST.json').exists():
   r=subprocess.run([str(SIM),'-B',str(S/'generate_eval_scenes.py'),'freeze','--root',str(root),'--tasks',t],capture_output=True,text=True)
@@ -81,6 +82,8 @@ def prepare_variant(t,root):
 def refreshed(j):
  base=W/'jobs'/j['name'];term=read(base/'TERMINAL.json')
  if term:return term
+ if j['kind']=='scene' and read(base/'EXTERNAL_ASSIGNMENT.json').get('status')=='ASSIGNED_H20':
+  return dict(status='WAIT_EXTERNAL_SCENES',host='h20_pool',task=j['task'])
  for attempt in range(RETRIES+1):
   d=base/('attempt'+str(attempt));ex=read(d/'EXIT.json');started=read(d/'STARTED.json')
   if ex:

@@ -408,6 +408,16 @@ def render(snapshot, now=None):
     running.extend(local_running)
     uncertain.extend(local_uncertain)
     waits.extend(local_waits)
+    backfill_seen=set()
+    for node in remote.get('scene_backfill',[]):
+        for name,job in node.get('jobs',{}).items():
+            if job.get('status')!='RUNNING' or job.get('host')!=node.get('host') or name in backfill_seen:continue
+            backfill_seen.add(name)
+            row=dict(host=job['host'],gpu=str(job.get('gpu','?')),name='评测场景 / '+name,workload='data',
+                purpose='新增8任务/连续换手6任务的专家场景，回传A100供主线模型评测',
+                progress=f"专家成功场景 {job.get('accepted',0)}/20；拒绝 {job.get('rejected',0)}",
+                started='H20空卡补位',eta='完成即校验回传',observed=beijing(node.get('utc')))
+            (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
     unseen=snapshot.get('unseen_e0',{})
     seen_jobs=set()
     for node in unseen.get('nodes',[]):
