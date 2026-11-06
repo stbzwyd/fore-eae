@@ -1,20 +1,89 @@
 {
   "expected": 115,
-  "terminal": 4,
-  "technical_errors": 0,
-  "expert_scene_failures": 2,
-  "positive_cf": 2,
+  "terminal": 36,
+  "technical_errors": 2,
+  "expert_scene_failures": 6,
+  "positive_cf": 24,
   "by_task": {
     "place_phone_stand": {
-      "scenes": 4,
-      "true:followed": 4,
-      "arm:followed": 1,
-      "positive_cf": 2,
+      "scenes": 5,
+      "true:followed": 6,
+      "arm:followed": 2,
+      "positive_cf": 4,
       "object:plan_failed": 1,
-      "arm:precondition": 2,
+      "arm:precondition": 3,
       "arm:plan_failed": 1,
-      "object:followed": 1
+      "object:followed": 2
+    },
+    "place_empty_cup": {
+      "scenes": 5,
+      "true:unchecked": 15,
+      "arm:unchecked": 8,
+      "true:followed": 10,
+      "arm:plan_failed": 7,
+      "object:plan_failed": 5,
+      "arm:precondition": 10,
+      "object:precondition": 5
+    },
+    "place_fan": {
+      "scenes": 5,
+      "true:followed": 10,
+      "arm:plan_failed": 2,
+      "object:followed": 5,
+      "positive_cf": 8,
+      "true:unchecked": 5,
+      "arm:precondition": 10,
+      "object:precondition": 5,
+      "arm:followed": 3
+    },
+    "hanging_mug": {
+      "scenes": 5,
+      "true:followed": 16,
+      "arm:plan_failed": 3,
+      "object:plan_failed": 8,
+      "true:unchecked": 16,
+      "arm:precondition": 16,
+      "object:precondition": 12,
+      "arm:unchecked": 8,
+      "arm:followed": 1,
+      "positive_cf": 1
+    },
+    "stamp_seal": {
+      "scenes": 5,
+      "true:followed": 8,
+      "arm:plan_failed": 2,
+      "object:error": 4,
+      "true:unchecked": 4,
+      "arm:precondition": 8,
+      "object:precondition": 4,
+      "arm:followed": 2,
+      "positive_cf": 2
+    },
+    "place_a2b_left": {
+      "scenes": 5,
+      "true:followed": 6,
+      "arm:followed": 3,
+      "positive_cf": 5,
+      "object:followed": 2,
+      "true:unchecked": 3,
+      "arm:precondition": 6,
+      "object:precondition": 3,
+      "object:not_followed": 1
+    },
+    "place_a2b_right": {
+      "scenes": 4,
+      "true:followed": 8,
+      "arm:plan_failed": 4,
+      "object:followed": 4,
+      "positive_cf": 4,
+      "true:unchecked": 4,
+      "arm:precondition": 8,
+      "object:precondition": 4,
+      "technical_errors": 1
+    },
+    "shake_bottle_horizontally": {
+      "technical_errors": 1
     }
   },
-  "utc": "2026-11-06T05:45:30.568064+00:00"
+  "utc": "2026-11-06T07:05:44.875655+00:00"
 }

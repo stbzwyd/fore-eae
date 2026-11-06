@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "small_structure_four_models_20261106_rep0_1505",
+  "name": "P/bn42/C/S正式六面板与S完整E1",
+  "status": "E0_COMPLETE_C_E1_PARTIAL",
+  "training_seed": 42,
+  "eval_machine": "P/S A100-3; bn42 A100-2; C H20-4",
+  "eval_batch": "Existing labeled batches, matched scene/noise rep0 reused per user instruction",
+  "eval_n": "80 scenes E0 per model; E1 P/bn42/S160; C114 snapshot",
+  "changes": "Identical small-data recipe; plain, separation+compression, compression only, separation only",
+  "whole_task": "P98/160; bn42 91/160; S90/160; C76/114 PARTIAL",
+  "verdict": "bn42 motion77/149 vsP63; C61; S48. Only full bottleneck positive on motion in this trainingseed/rep0. Hard P7/bn11/B017 per60; not all loss due architecture.",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261106_1500/FOUR_MODELS_E0.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261106_1500/REPORT.md",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/pilots_a100_20261105/runtime/CURRENT.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/runtime/nodes/a100-2/CURRENT.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hard3_20261105/a100_runtime/nodes/a100-3/CURRENT.json"
+  ]
+}

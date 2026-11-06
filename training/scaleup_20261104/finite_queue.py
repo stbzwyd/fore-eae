@@ -28,7 +28,7 @@ core.HERE=HERE; core.RUNTIME=RUNTIME
 NAMES={a:f'scaleup_20261104_{label}_s42' for a,label in [('fm','plain'),('bottleneck','bottleneck')]}
 JOBS=[(f'{arm}_{stage}', ['--arm',arm,'--stage','s1' if stage=='smoke50' else stage,
                         *(['--smoke-steps','50'] if stage=='smoke50' else [])])
-      for arm in NAMES for stage in ('smoke50','s1','main')]
+      for arm in ('bottleneck', 'fm') for stage in ('smoke50','s1','main')]
 EVAL_RUNTIME=ROOT/'validation/scaleup_20261104/runtime'
 TERMINAL_PHASES={'TRAINING_COMPLETE','FAILED','NEEDS_ATTENTION','EVAL_HANDOFF_ACCEPTED','HANDOFF_TIMEOUT'}
 
@@ -81,8 +81,16 @@ def data_ready():
     return d.get('status')=='READY' and d.get('cf_path')==manifest['cf_demos'],str(p)
 
 
-def training_held():
-    return read(HERE/'TRAINING_HOLD.json').get('status') == 'WAIT_USER_DECISION'
+def training_held(arm=None):
+    decision = read(HERE/'TRAINING_HOLD.json')
+    if decision.get('status') == 'WAIT_USER_DECISION':
+        return True
+    if decision.get('status') == 'BOTTLENECK_RELEASED_PLAIN_DEFERRED':
+        if arm == 'bottleneck':
+            return False
+        # User approved plain after the bottleneck, without changing its recipe.
+        return read(RUNTIME/'jobs/bottleneck_main/TERMINAL.json').get('status') != 'COMPLETE'
+    return False
 
 
 def recover(label):
@@ -105,12 +113,12 @@ def recover(label):
         finished_utc=core.utc()))
 
 
-def acquire_nightly(gpus):
+def acquire_nightly(gpus, arm=None):
     """Only new GPU leases are time-gated; adopted trainers keep running."""
-    if training_held() or not admission.allow_new_work():
+    if training_held(arm) or not admission.allow_new_work():
         return None
     handles = core.acquire(gpus)
-    if handles is not None and (training_held() or not admission.allow_new_work()):
+    if handles is not None and (training_held(arm) or not admission.allow_new_work()):
         for handle in handles:
             handle.close()
         return None
@@ -125,6 +133,7 @@ def run():
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     core.progress('扩大训练有限队列已启动；等合并 CF 的 DATA_READY 和 A100-3 全8卡空闲，不占用当前 AUX03 的卡。')
     for label,args in JOBS:
+        arm = args[args.index('--arm')+1]
         recover(label)
         terminal=RUNTIME/'jobs'/label/'TERMINAL.json'
         if terminal.exists():
@@ -133,7 +142,7 @@ def run():
                 raise RuntimeError('Existing failed attempt retained: '+str(terminal))
             checkpoint_events();continue
         while True:
-            if training_held():
+            if training_held(arm):
                 ready,receipt=data_ready()
                 core.state('WAIT_USER_DECISION',job=label,data_ready=ready,ready_receipt=receipt,
                            hold=str(HERE/'TRAINING_HOLD.json'))
@@ -142,7 +151,7 @@ def run():
             if not ready:
                 core.state('WAIT_DATA',job=label,ready_receipt=receipt)
                 time.sleep(30);continue
-            locks=acquire_nightly(list(range(8)))
+            locks=acquire_nightly(list(range(8)), arm)
             if locks is None:
                 window=admission.decision()
                 core.state('WAIT_ALL8_FREE' if window['allowed'] else 'WAIT_NIGHT_WINDOW',
