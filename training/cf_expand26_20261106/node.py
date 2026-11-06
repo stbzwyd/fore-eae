@@ -40,12 +40,12 @@ def next_phase():
  if s['terminal']<s['expected']:return 'PROBE',probe
  bulk=W/'BULK_MANIFEST.json'
  if not bulk.exists():
-  base=read(probe);tasks=[t for t in base['tasks'] if s['by_task'].get(t,{}).get('positive_cf',0)>0]
+  base=read(probe);tasks=list(base['tasks'])
   oldscenes={t:[r for r in base['scene_attempts'] if r['task']==t][0] for t in tasks}
   scenes=[dict(task=t,episode=ep,seed=oldscenes[t]['seed']+ep) for t in tasks for ep in range(5,50)]
   full=dict(base,campaign='cf_expand26_20261106_bulk',tasks=tasks,scene_attempts=scenes,results_path=str(E/'eval/results/cf_expand26_20261106_bulk'),created_utc=now(),pilot_manifest=str(probe),tasks_without_positive_yet=[t for t in base['tasks'] if t not in tasks])
   put(bulk,full)
-  with (E/'docs/G4_PROGRESS.md').open('a') as f:f.write('\n\n### '+now()+' CF26私有试采完成\n有已执行成功换命令示范的任务='+str(len(tasks))+'，接着采固定剩余45场/任务；未找到正例的任务不判成物理不可行。详情validation/cf_expand26_20261106/PROBE_STATUS.json。\n')
+  with (E/'docs/G4_PROGRESS.md').open('a') as f:f.write('\n\n### '+now()+' CF26私有试采完成\n继续采集具有现成recipe的任务='+str(len(tasks))+'，接着采固定剩余45场/任务；前5场无正例不淘汰；只将实际成功的示范打包。详情validation/cf_expand26_20261106/PROBE_STATUS.json。\n')
  s=status(bulk);put(W/'BULK_STATUS.json',s)
  if s['terminal']<s['expected']:return 'BULK',bulk
  return 'PACK',None

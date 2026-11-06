@@ -409,7 +409,7 @@ def render(snapshot, now=None):
         counts=extra.get('probe' if phase=='PROBE' else 'bulk',{})
         if gpu:
             row=dict(host=host,gpu=','.join(map(str,gpu)),name='剩余26任务CF补采 / '+phase,workload='data',
-                purpose='先验证23任务换手/换物体候选，再对成功任务补至50私有场景；8任务继续留出',
+                purpose='23任务各50次新私有场景尝试，先5场反馈；8任务继续留出',
                 progress=f"{counts.get('terminal',0)}/{counts.get('expected','?')} 场，专家成功CF {counts.get('positive_cf',0)} 条",
                 started='独立新种子4500000+',eta='按首批实测更新',observed=beijing(node.get('utc')))
             (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
