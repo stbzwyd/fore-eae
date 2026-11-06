@@ -8,8 +8,14 @@ sys.path.insert(0,str(ROOT/'training/small_pilots_20261105/openpi_source/package
 import eae_config
 from isolated_boot import run
 if __name__=='__main__':
- p=argparse.ArgumentParser(add_help=False);p.add_argument('--hard-service',choices=['plain','craft'],required=True)
+ p=argparse.ArgumentParser(add_help=False);p.add_argument('--hard-service',choices=['plain','craft','pilot'],required=True)
  a,rest=p.parse_known_args();sys.argv=[sys.argv[0],*rest]
  if not socket.gethostname().startswith('deepx-a100-'):
   eae_config.CONTROL=Path('/data/yandong.wang/workspace/fore/h20_shared_20261104')
- run(craft=a.hard_service=='craft')
+ if a.hard_service=='pilot':
+  sys.path.insert(0,str(ROOT/'training/small_pilots_20261105'))
+  from serve import main as pilot_main
+  sys.argv[1:1]=['--arm','m2']
+  pilot_main()
+ else:
+  run(craft=a.hard_service=='craft')

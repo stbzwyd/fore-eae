@@ -1,0 +1,40 @@
+{
+  "status": "COMPLETE",
+  "role": "FM42",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/motiona100_20261027_v2_push_s42/5000",
+  "n": 160,
+  "metrics": {
+    "empty_l2": {
+      "p10": 0.09181064419830785,
+      "p25": 0.33125975377113426,
+      "median": 0.6897296921114568,
+      "p75": 2.6667034177229367,
+      "p90": 4.526352697921103
+    },
+    "wrong_l2": {
+      "p10": 0.2048908242985199,
+      "p25": 0.4638526281145182,
+      "median": 1.1498799496026084,
+      "p75": 3.7655662390866125,
+      "p90": 5.807973094735104
+    },
+    "empty_rms": {
+      "p10": 0.0034701161751051098,
+      "p25": 0.012520441826327312,
+      "median": 0.026069331959772332,
+      "p75": 0.1007919151951555,
+      "p90": 0.17108005121236441
+    },
+    "wrong_rms": {
+      "p10": 0.007744145243041625,
+      "p25": 0.017531981413924896,
+      "median": 0.043461376917542656,
+      "p75": 0.1423250259137709,
+      "p90": 0.21952074900033236
+    }
+  },
+  "source_type": "existing standard-task expert replay cache; NOT saved policy E1 rollouts",
+  "source_caveat": "No existing raw E1 camera observation archives found. This auxiliary panel is explicitly separate from requested E1-rollout panel; tasks with fewer than20 cached frames retain their actual sample count, without duplicates; no simulation is launched.",
+  "trained": false,
+  "simulator_started": false
+}

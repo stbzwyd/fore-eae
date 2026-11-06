@@ -86,6 +86,8 @@ def main():
     argv=[str(HERE/'worker.py') if str(x) in (str(EVAL/'step_eval.py'),str(EVAL/'eae_run.py')) else x for x in argv]
    elif job['kind']=='e0':
     argv=[str(EVAL/'a100_eval_20261030/step_eval_fixed_panel_20261031.py') if str(x)==str(EVAL/'step_eval.py') else x for x in argv]
+   elif job.get('observe_inputs'):
+    argv=[str(EVAL/'bn42_continue_20261106/worker.py') if str(x)==str(EVAL/'eae_run.py') else x for x in argv]
    kw['pass_fds']=tuple(f.fileno() for f in locks);child=subprocess.Popen(argv,*args,**kw);owned[child.pid]=ticks(child.pid);return child
  class OsProxy:
   def __getattr__(self,name):return getattr(os,name)

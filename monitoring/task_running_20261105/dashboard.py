@@ -199,6 +199,10 @@ def collect():
                 a100_hard_pool=probe.shared_hard_pool(E,E/'validation/hard3_20261105/a100_runtime'),
                 bn42_confirmation=probe.shared_hard_pool(E,E/'validation/bn42_confirm_20261105/runtime'),
                 a100_pilots=a100_pilots,
+                bn42_continuation=dict(current=read(E/'training/bn42_continue_20261106/runtime/CURRENT.json'),
+                    supervisor=read(E/'training/bn42_continue_20261106/runtime/SUPERVISOR.json'),
+                    step=read(E/'training/bn42_continue_20261106/runtime/STEP.json'),
+                    exit=read(E/'training/bn42_continue_20261106/runtime/EXIT.json')),
                 queues=queues, cf=cf,
                 paused_queues=['blind_prompt'] if read(E/'eval/blind_prompt_20261105/PAUSED_BY_FOCUS_20261105.json').get(
                     'status') == 'PAUSED_BY_FOCUS_20261105' else [],
@@ -382,6 +386,15 @@ def render(snapshot, now=None):
     running.extend(local_running)
     uncertain.extend(local_uncertain)
     waits.extend(local_waits)
+    continuation=snapshot.get('bn42_continuation',{})
+    current=continuation.get('current',{});supervisor=continuation.get('supervisor',{});step=continuation.get('step',{})
+    if current and not continuation.get('exit'):
+        fresh=age(supervisor.get('utc'),now)<=MAX_AGE and supervisor.get('status')=='ADOPTED_RUNNING'
+        if step.get('step'):
+            row=dict(host='a100-2',gpu='0,1,2,3',name='bn42续训 / 4000→9000',workload='train',purpose='检验训练步数不足；配方、优化器与EMA延续',progress=f"训练更新 {step['step']}/9000 步",started='4000步断点恢复',eta='按实际速度更新',observed=beijing(current.get('utc')))
+            (running if fresh else uncertain).append(row)
+        else:
+            waits.append(['A100-2 GPU0–3 bn42续训','恢复初始化' if fresh else '待核实训练子进程','原9000步日程；数据加载/完整状态恢复，尚无新更新',beijing(current.get('utc'))])
     for kind, value in remote.get('campaigns', {}).items():
         phase = value.get('phase', '')
         if phase and phase not in ('COMPLETE', 'COMPLETE_WITH_ERRORS', 'FAILED'):

@@ -1,0 +1,40 @@
+{
+  "status": "COMPLETE",
+  "role": "bn43",
+  "checkpoint": "/data/yandong_claude_xfer/fore_eae/checkpoints/pi05_aloha_full_base/craft_20261104_obj14_fmonly_s43/4000",
+  "n": 160,
+  "metrics": {
+    "empty_l2": {
+      "p10": 0.062198917383787466,
+      "p25": 0.4115842228137967,
+      "median": 1.135606428442668,
+      "p75": 4.021447412912693,
+      "p90": 7.230809663937832
+    },
+    "wrong_l2": {
+      "p10": 0.1831553138989167,
+      "p25": 0.4154516646508776,
+      "median": 0.9964855889517505,
+      "p75": 3.795325615102297,
+      "p90": 5.783760615870599
+    },
+    "empty_rms": {
+      "p10": 0.0023508981030707695,
+      "p25": 0.015556421387472902,
+      "median": 0.04292188852722237,
+      "p75": 0.15199642521558662,
+      "p90": 0.27329891640602905
+    },
+    "wrong_rms": {
+      "p10": 0.006922620169664364,
+      "p25": 0.015702596949057512,
+      "median": 0.037663615048943784,
+      "p75": 0.1434498246010561,
+      "p90": 0.21860560331890544
+    }
+  },
+  "source_type": "existing standard-task expert replay cache; NOT saved policy E1 rollouts",
+  "source_caveat": "No existing raw E1 camera observation archives found. This auxiliary panel is explicitly separate from requested E1-rollout panel; tasks with fewer than20 cached frames retain their actual sample count, without duplicates; no simulation is launched.",
+  "trained": false,
+  "simulator_started": false
+}
