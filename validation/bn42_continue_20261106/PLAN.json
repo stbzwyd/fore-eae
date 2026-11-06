@@ -1,0 +1,25 @@
+{
+  "authorized": "user20261106 + claude-bn9000-blocks-20261106",
+  "source_checkpoint": "craft_20261101_obj14_fmonly_s42/4000",
+  "experiment": "bnext_20261106_fmonly_s42_to9000",
+  "steps": [
+    6000,
+    8000,
+    9000
+  ],
+  "eval_6000": [
+    "E1 screen2 160",
+    "hard3 E1 60"
+  ],
+  "eval_9000": [
+    "E0 odd80 noise0",
+    "E0 odd80 noise1",
+    "E1 screen2 160",
+    "hard3 E1 60"
+  ],
+  "pass_if": {
+    "W_or_hard_delta_pp_at_least": 5,
+    "F_drop_pp_at_most": 3
+  },
+  "expanded_training_hold_unchanged": true
+}

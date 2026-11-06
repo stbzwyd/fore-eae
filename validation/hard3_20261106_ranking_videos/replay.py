@@ -10,7 +10,7 @@ SOURCE=E/'validation/hard3_20261105/a100_runtime/results'
 def save(path,value):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(value,indent=2)+'\n');tmp.replace(path)
 
-def worker(model,gpu):
+def worker(model,gpu,episode=0):
     import numpy as np
     sys.path.insert(0,str(E/'eval/hard8_20261104'))
     from runtime import install_runtime,OFFICIAL
@@ -19,9 +19,9 @@ def worker(model,gpu):
     from run_native import load_runtime
     from physical_trace_official import PhysicalTrace
     _,video,official=load_runtime('HARD-RANKING-SAVED-ACTIONS-VIDEO')
-    src=SOURCE/('hard3_20261105_blocks_ranking_size_'+model+'_e1r0_a100')/'blocks_ranking_size/episode000'
+    src=SOURCE/('hard3_20261105_blocks_ranking_size_'+model+'_e1r0_a100')/'blocks_ranking_size'/f'episode{episode:03d}'
     row=json.loads((src/'result.json').read_text())
-    out=HERE/('scene000_'+model+('_success' if row['success'] else '_failure'))
+    out=HERE/(f'scene{episode:03d}_'+model+('_success' if row['success'] else '_failure'))
     out.mkdir(exist_ok=False)
     commands=np.load(src/'trajectory.npz',allow_pickle=False)['commands']
     taskargs,_=official.load_task_args(dict(task_name=row['task'],task_config='demo_randomized',policy_name='EAE',ckpt_setting='eae'))
@@ -41,7 +41,9 @@ def worker(model,gpu):
         trace.save(out)
         original=np.load(src/'physical_trajectory.npz',allow_pickle=False)['physics_qpos']
         replayed=np.load(out/'physical_trajectory.npz',allow_pickle=False)['physics_qpos']
-        result=dict(source=str(src),seed=row['seed'],original_success=row['success'],replay_success=bool(env.eval_success),
+        sys.path.insert(0,str(E/'eval'))
+        from ranking_diagnostics_20261106 import describe
+        result=dict(source=str(src),seed=row['seed'],original_success=row['success'],replay_success=bool(env.eval_success),ranking_diagnostics=describe(env),
             success_matches=bool(env.eval_success)==bool(row['success']),original_commands=len(commands),replayed_commands=count,
             final_arm_qpos_max_abs_diff=float(np.abs(original[-1]-replayed[-1]).max()),policy_calls=0,
             source_commands_sha256=hashlib.sha256((src/'trajectory.npz').read_bytes()).hexdigest(),video=str(out/'evaluation.mp4'))
@@ -51,8 +53,8 @@ def worker(model,gpu):
         official.safe_close_env(env,clear_cache=True)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--worker',choices=['b0','bottleneck42']);p.add_argument('--gpu',type=int);a=p.parse_args()
-    if a.worker:return worker(a.worker,a.gpu)
+    p=argparse.ArgumentParser();p.add_argument('--worker',choices=['b0','bottleneck42']);p.add_argument('--gpu',type=int);p.add_argument('--episode',type=int,default=0);a=p.parse_args()
+    if a.worker:return worker(a.worker,a.gpu,a.episode)
     sys.path[:0]=[str(E/'eval'),str(E/'eval/gpu_pool_20261104')]
     import admission,eae_launch
     assert admission.allow_new_work()

@@ -1,0 +1,50 @@
+{
+  "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hard3_20261105/a100_runtime/results/hard3_20261105_blocks_ranking_size_bottleneck42_e1r0_a100/blocks_ranking_size/episode010",
+  "seed": 620100011,
+  "original_success": false,
+  "replay_success": false,
+  "ranking_diagnostics": {
+    "block_xyz_large_medium_small": [
+      [
+        0.08778399974107742,
+        -0.04149759188294411,
+        0.7552716732025146
+      ],
+      [
+        -0.08518317341804504,
+        -0.23369430005550385,
+        0.7517267465591431
+      ],
+      [
+        0.03524653986096382,
+        -0.2237134873867035,
+        0.7448438405990601
+      ]
+    ],
+    "order_correct": false,
+    "adjacent_abs_dx": [
+      0.17296717315912247,
+      0.12042971327900887
+    ],
+    "adjacent_abs_dy": [
+      0.19219670817255974,
+      0.009980812668800354
+    ],
+    "spacing_ok": false,
+    "row_alignment_ok": false,
+    "grippers_open": [
+      false,
+      true
+    ],
+    "predicate_reconstructed": false,
+    "predicate_official_now": false,
+    "criteria": "Official strict x order, abs(dx)<.13, abs(dy)<.03, both grippers >.8"
+  },
+  "success_matches": true,
+  "original_commands": 1200,
+  "replayed_commands": 1200,
+  "final_arm_qpos_max_abs_diff": 0.0,
+  "policy_calls": 0,
+  "source_commands_sha256": "671635b8b9b8711e14758b86578d34a931f8bb2ddbdd75e2b59e9ccea28a0e98",
+  "video": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hard3_20261106_ranking_videos/scene010_bottleneck42_failure/evaluation.mp4"
+}

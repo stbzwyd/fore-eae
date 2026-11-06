@@ -10,6 +10,8 @@ def main():
  check_panels(spec['scene_panel'],spec['tasks'])
  install_runtime(Path(spec['out'])/'hard_runtime')
  sys.path.insert(0,str(ROOT/'eval'))
+ from ranking_diagnostics_20261106 import install as install_ranking_diagnostics
+ install_ranking_diagnostics()
  if spec['arm']=='step':
   sys.path.insert(0,str(ROOT/'eval/a100_eval_20261030'))
   from step_eval_fixed_panel_20261031 import main as run
