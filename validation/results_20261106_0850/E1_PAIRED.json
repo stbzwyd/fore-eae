@@ -1,0 +1,212 @@
+{
+  "bn42_partial_vs_P": {
+    "progress": {
+      "P": 160,
+      "bn42": 139
+    },
+    "paired": {
+      "n": 139,
+      "n_scenes": 139,
+      "means": [
+        0.6546762589928058,
+        0.6187050359712231
+      ],
+      "ci95": [
+        [
+          0.5755395683453237,
+          0.7338129496402878
+        ],
+        [
+          0.5323741007194245,
+          0.697841726618705
+        ]
+      ],
+      "delta_vs_first": [
+        0.0,
+        -0.03597122302158273
+      ],
+      "delta_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.1294964028776978,
+          0.05755395683453235
+        ]
+      ],
+      "wins_losses": [
+        [
+          0,
+          0
+        ],
+        [
+          19,
+          24
+        ]
+      ],
+      "sign_p": [
+        1.0,
+        0.542384011856484
+      ]
+    }
+  },
+  "hard3_e1": {
+    "by_run": {
+      "hard3_20261105_beat_block_hammer_b0_e1r0_a100": {
+        "name": "hard3_20261105_beat_block_hammer_b0_e1r0_a100",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 7,
+        "success_rate": 0.35,
+        "calls": 271,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 7
+          }
+        },
+        "time": 1793896876.2189088
+      },
+      "hard3_20261105_beat_block_hammer_bottleneck42_e1r0_a100": {
+        "name": "hard3_20261105_beat_block_hammer_bottleneck42_e1r0_a100",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 7,
+        "success_rate": 0.35,
+        "calls": 247,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 7
+          }
+        },
+        "time": 1793896487.4257672
+      },
+      "hard3_20261105_blocks_ranking_size_b0_e1r0_a100": {
+        "name": "hard3_20261105_blocks_ranking_size_b0_e1r0_a100",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 8,
+        "success_rate": 0.4,
+        "calls": 749,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 8
+          }
+        },
+        "time": 1793903531.4222739
+      },
+      "hard3_20261105_blocks_ranking_size_bottleneck42_e1r0_a100": {
+        "name": "hard3_20261105_blocks_ranking_size_bottleneck42_e1r0_a100",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 1,
+        "success_rate": 0.05,
+        "calls": 932,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 1
+          }
+        },
+        "time": 1793906605.3217864
+      },
+      "hard3_20261105_move_can_pot_b0_e1r0_a100": {
+        "name": "hard3_20261105_move_can_pot_b0_e1r0_a100",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 2,
+        "success_rate": 0.1,
+        "calls": 301,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "move_can_pot": {
+            "done": 20,
+            "successes": 2
+          }
+        },
+        "time": 1793898174.7081356
+      },
+      "hard3_20261105_move_can_pot_bottleneck42_e1r0_a100": {
+        "name": "hard3_20261105_move_can_pot_bottleneck42_e1r0_a100",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 3,
+        "success_rate": 0.15,
+        "calls": 292,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "move_can_pot": {
+            "done": 20,
+            "successes": 3
+          }
+        },
+        "time": 1793898132.0301728
+      }
+    },
+    "paired": {
+      "n": 60,
+      "n_scenes": 60,
+      "means": [
+        0.2833333333333333,
+        0.18333333333333332
+      ],
+      "ci95": [
+        [
+          0.16666666666666666,
+          0.4
+        ],
+        [
+          0.08333333333333333,
+          0.2833333333333333
+        ]
+      ],
+      "delta_vs_first": [
+        0.0,
+        -0.1
+      ],
+      "delta_ci95": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.25,
+          0.033333333333333354
+        ]
+      ],
+      "wins_losses": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          13
+        ]
+      ],
+      "sign_p": [
+        1.0,
+        0.26317596435546875
+      ]
+    }
+  }
+}

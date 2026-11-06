@@ -43,6 +43,7 @@ def install(arm):
     eae_config.build_config = build
     install_observation_adapter()
     if arm=='s':
+        sys.path.insert(0,str(ROOT/'training/sep2x2_20261105'))
         from seponly_model import install_observation_adapter as install_sep
         install_sep()
 
