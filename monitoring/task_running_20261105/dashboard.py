@@ -56,6 +56,10 @@ def esc(text):
 
 
 def purpose(name, kind=None):
+    if name.startswith('a100pilot_20261106_s_'):
+        return 'S只分离：检验分开语言与状态、保留完整信息能否同时改善跟随和执行'
+    if name.startswith('sep2x2dev_20261105_c_'):
+        return 'C只压缩：区分64个query压缩与语言/状态分离各自的作用'
     if name.startswith('a100pilot_20261105_'):
         return 'P本地评测：先与H20既有瓶颈/旧FM结果对照，差异大再复测'
     if name == 'a100r2add_20261031_e1_fm42cfg15_screen2':
@@ -81,6 +85,8 @@ def purpose(name, kind=None):
 
 def experiment_label(name, kind=None):
     panel = '步骤评测 E0' if kind == 'e0' else '整任务 E1' if kind == 'e1' else '评测'
+    if name.startswith('a100pilot_20261106_s_'): return 'S只分离 · '+panel
+    if name.startswith('sep2x2dev_20261105_c_'): return 'C只压缩 · '+panel
     if name.startswith('a100pilot_20261105_'):
         model = 'P普通结构' if '_p_' in name else '瓶颈s42' if '_bn42_' in name else '旧FM s42'
         return model+' · '+panel+('（单场冒烟）' if 'smoke' in name else '（A100同批）')
@@ -367,6 +373,7 @@ def render(snapshot, now=None):
         for job in hard.get('jobs', []):
             row = dict(host=job['host'], gpu=str(job.get('gpu', '?')), name=job['name'], workload='eval',
                 purpose=('bn42补测：一轮标准E0及E1，固定面板/噪声与P匹配' if panel=='bn42' else
+                         'P补测hard三任务：与B0/bn42相同冻结场景及协议' if job['name'].startswith('hard3p_') else
                          'hard三任务：同批场景比较B0与瓶颈s42' if job['name'].startswith('hard3_') else
                          '旧hard作业收尾：同一任务模型绑定同机，固定同批场景'),
                 progress=f"{job.get('progress', {}).get('episodes') or 0}/{job.get('progress', {}).get('expected') or 20} 场",
