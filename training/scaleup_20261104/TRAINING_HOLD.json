@@ -1,7 +1,9 @@
 {
-  "status": "WAIT_USER_DECISION",
-  "utc": "2026-11-05T14:46:58.031973+00:00",
-  "reason": "User: wait for tomorrow afternoon C/S/P evaluation judgment before deciding whether to launch expanded training",
-  "release": "Only explicit user decision; no automatic expiry",
-  "scope": "Expanded FM/bottleneck training including smoke; existing P/C/S and evaluations/data packing continue"
+  "status": "BOTTLENECK_RELEASED_PLAIN_DEFERRED",
+  "utc": "2026-11-06T07:02:00.447788+00:00",
+  "decision_marker": "claude-scale-bn42-first-20261106",
+  "bottleneck": "RELEASED",
+  "plain": "after bottleneck_main COMPLETE; same recipe",
+  "previous": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/runtime/bn_first_release_20261106T070159Z/PREVIOUS_TRAINING_HOLD.json",
+  "data_unchanged": true
 }
