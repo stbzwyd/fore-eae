@@ -112,12 +112,31 @@ def main():
     if a.mode == 'train' and hold.exists() and json.loads(hold.read_text()).get('status') == 'WAIT_USER_DECISION':
         raise RuntimeError('Expanded training waits for explicit user decision after P/C/S results: '+str(hold))
     manifest = json.loads(a.manifest.read_text())
+    h20_bound = None
+    if socket.gethostname().startswith('dsw-'):
+        # Reuse the already running H20 pilots' physical data/source binding.
+        # Only paths change; model, schedule, mixture, seed and budget do not.
+        global _NATIVE
+        pilot = ROOT/'training/small_pilots_20261105'
+        sys.path.insert(0, str(pilot))
+        import h20_launch as h20_bootstrap
+        h20_bound = h20_bootstrap.bindings()
+        _, _NATIVE = h20_bootstrap.bootstrap(h20_bound)
+        if a.checkpoint_root is None:
+            a.checkpoint_root = Path('/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints')
+        manifest = dict(manifest, steps_dir=h20_bound['steps_dir'], lowdim=h20_bound['lowdim'])
     cfg = configure(a.arm, a.stage, fsdp_devices=a.fsdp_devices,
                     checkpoint_root=a.checkpoint_root)
+    if h20_bound is not None:
+        cfg = dataclasses.replace(cfg, assets_base_dir=h20_bound['assets'])
     cfg = dataclasses.replace(cfg, resume=a.resume)
     if a.mode == 'train':
-        if socket.gethostname() != 'deepx-a100-40g-3':
-            raise ValueError('This scale-up training launcher is scoped to A100-3')
+        if socket.gethostname() not in {
+            'deepx-a100-40g-1', 'deepx-a100-40g-2', 'deepx-a100-40g-3',
+            'dsw-256308-895bf55d5-cv7pl', 'dsw-256309-594799c9bb-hrf9t',
+            'dsw-256310-866b558db4-kvnfm', 'dsw-256313-7c5577578f-l44qk',
+        }:
+            raise ValueError('Scale-up training requires an authorized A100/H20 node')
         # Missing files cannot be trained; this is not an extra research gate.
         ready_path = Path(manifest['cf_demos'])/'DATA_READY.json'
         if not ready_path.exists():

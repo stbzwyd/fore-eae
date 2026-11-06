@@ -11,7 +11,7 @@ def main():
  command=[str(eae_launch.SIM),'-B','-u',str(HERE/'variant_worker.py'),'--manifest',str(a.manifest),'--output-root',str(a.output_root),'--phase',a.phase,'--model',a.model]
  try:
   if a.phase=='policy':
-   model=spec['models'][a.model];stamp=str(time.time_ns());ready=a.output_root/(a.model+'_'+stamp+'_READY.json');log=a.output_root/(a.model+'_'+stamp+'_server.log');server_log=log.open('x');scale=model.get('service')=='scale';script=E/'training/scaleup_20261104/serve_scale.py' if scale else E/'eval/craft_h20_20261101/serve_fm_isolated.py'
+   model=spec['models'][a.model];stamp=str(time.time_ns());ready=a.output_root/(a.model+'_'+stamp+'_READY.json');log=a.output_root/(a.model+'_'+stamp+'_server.log');server_log=log.open('x');scale=model.get('service')=='scale';script=E/'training/scaleup_20261104/serve_scale.py' if scale else E/'eval/craft_h20_20261101'/('serve_craft_isolated.py' if model.get('service')=='craft' else 'serve_fm_isolated.py')
    serve=[str(eae_launch.JAX),'-B','-u',str(script),'--checkpoint',model['checkpoint'],'--variant','check','--port',str(a.port),'--ready',str(ready)]
    if scale:serve+=['--interface',model['interface']]
    server=subprocess.Popen(serve,stdout=server_log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,env=dict(env,CUDA_VISIBLE_DEVICES=str(a.gpu),JAX_PLATFORMS='cuda',XLA_PYTHON_CLIENT_PREALLOCATE='false'),pass_fds=fds);pinned=identity(server.pid);deadline=time.monotonic()+3600

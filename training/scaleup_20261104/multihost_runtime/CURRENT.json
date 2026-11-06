@@ -1,0 +1,1002 @@
+{
+  "utc": "2026-11-06T09:05:46.635565+00:00",
+  "status": "RUNNING_OR_WAIT_DATA_READY_EIGHT_GPUS",
+  "assignments": {
+    "bottleneck": {},
+    "fm": {}
+  },
+  "arms": {
+    "bottleneck": {},
+    "fm": {}
+  },
+  "hosts": {
+    "a100-1": {
+      "status": "OK",
+      "utc": "2026-11-06T09:05:46.269998+00:00",
+      "hostname": "deepx-a100-40g-1",
+      "host_key": "a100-1",
+      "cards": [
+        {
+          "index": 0,
+          "uuid": "GPU-bf593cde-2a81-22a8-1efc-889452a4caf1",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 49566,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-bf593cde-2a81-22a8-1efc-889452a4caf1",
+              "pid": "4186203",
+              "memory_mb": "49556"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-dd22de7f-04c1-e9c0-3ace-17fb56ab2218",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 49816,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-dd22de7f-04c1-e9c0-3ace-17fb56ab2218",
+              "pid": "4186204",
+              "memory_mb": "49806"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-31f4d8cc-4689-01ba-a15c-1c0b3a383d64",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 49816,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-31f4d8cc-4689-01ba-a15c-1c0b3a383d64",
+              "pid": "4186205",
+              "memory_mb": "49806"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-f59c04cc-ec9c-925d-529e-4ae8bdd694b9",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 49816,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-f59c04cc-ec9c-925d-529e-4ae8bdd694b9",
+              "pid": "4186206",
+              "memory_mb": "49806"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-f4376d1b-6558-5c8d-7424-73b465d5d2ae",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 49816,
+          "utilization": 99,
+          "compute_processes": [
+            {
+              "uuid": "GPU-f4376d1b-6558-5c8d-7424-73b465d5d2ae",
+              "pid": "4186207",
+              "memory_mb": "49806"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-463834c0-ef09-069b-95df-b5df2d70da1c",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 49816,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-463834c0-ef09-069b-95df-b5df2d70da1c",
+              "pid": "4186208",
+              "memory_mb": "49806"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-a79557c7-aac0-3ae3-76c9-24ca48ea8a97",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 49816,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-a79557c7-aac0-3ae3-76c9-24ca48ea8a97",
+              "pid": "4186209",
+              "memory_mb": "49806"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-5793345e-857e-3e49-8990-73b36f8648ee",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 49528,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-5793345e-857e-3e49-8990-73b36f8648ee",
+              "pid": "4186210",
+              "memory_mb": "49518"
+            }
+          ],
+          "idle": false
+        }
+      ],
+      "idle_gpu_indices": [],
+      "idle_rule": "no NVML compute apps AND used memory <=256MiB; utilization alone is never sufficient",
+      "data_ready": true,
+      "arms": {
+        "fm": {},
+        "bottleneck": {}
+      }
+    },
+    "a100-2": {
+      "status": "OK",
+      "utc": "2026-11-06T09:05:46.009986+00:00",
+      "hostname": "deepx-a100-40g-2",
+      "host_key": "a100-2",
+      "cards": [
+        {
+          "index": 0,
+          "uuid": "GPU-e99889c2-b241-b7a2-1c7b-ec63b19e1b80",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 63273,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-e99889c2-b241-b7a2-1c7b-ec63b19e1b80",
+              "pid": "245422",
+              "memory_mb": "63208"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-5fb05925-b8ca-0963-9a20-14d325f52de9",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 63225,
+          "utilization": 99,
+          "compute_processes": [
+            {
+              "uuid": "GPU-5fb05925-b8ca-0963-9a20-14d325f52de9",
+              "pid": "245422",
+              "memory_mb": "63206"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-a4f70150-5d03-def8-bbd0-51137f1fa8d3",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 63225,
+          "utilization": 99,
+          "compute_processes": [
+            {
+              "uuid": "GPU-a4f70150-5d03-def8-bbd0-51137f1fa8d3",
+              "pid": "245422",
+              "memory_mb": "63206"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-79390dce-3257-01e1-1faa-f16010ab2cb9",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 63225,
+          "utilization": 99,
+          "compute_processes": [
+            {
+              "uuid": "GPU-79390dce-3257-01e1-1faa-f16010ab2cb9",
+              "pid": "245422",
+              "memory_mb": "63206"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-a415628b-efe0-02d6-8825-ecd9ceff9df0",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 3636,
+          "utilization": 3,
+          "compute_processes": [
+            {
+              "uuid": "GPU-a415628b-efe0-02d6-8825-ecd9ceff9df0",
+              "pid": "497529",
+              "memory_mb": "5290"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-40d7739a-fde4-33b2-c061-d1c41e726dfb",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 8656,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-40d7739a-fde4-33b2-c061-d1c41e726dfb",
+              "pid": "3250318",
+              "memory_mb": "8642"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-e2a54b8c-54f4-8306-6b1e-d740aa150dde",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 9612,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-e2a54b8c-54f4-8306-6b1e-d740aa150dde",
+              "pid": "520955",
+              "memory_mb": "8768"
+            },
+            {
+              "uuid": "GPU-e2a54b8c-54f4-8306-6b1e-d740aa150dde",
+              "pid": "523344",
+              "memory_mb": "806"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-72bf4a24-823e-7680-95eb-87c175d194e8",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 6014,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-72bf4a24-823e-7680-95eb-87c175d194e8",
+              "pid": "493547",
+              "memory_mb": "5994"
+            }
+          ],
+          "idle": false
+        }
+      ],
+      "idle_gpu_indices": [],
+      "idle_rule": "no NVML compute apps AND used memory <=256MiB; utilization alone is never sufficient",
+      "data_ready": true,
+      "arms": {
+        "fm": {},
+        "bottleneck": {}
+      }
+    },
+    "a100-3": {
+      "status": "OK",
+      "utc": "2026-11-06T09:05:45.243413+00:00",
+      "hostname": "deepx-a100-40g-3",
+      "host_key": "a100-3",
+      "cards": [
+        {
+          "index": 0,
+          "uuid": "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 19506,
+          "utilization": 87,
+          "compute_processes": [
+            {
+              "uuid": "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+              "pid": "2758579",
+              "memory_mb": "8640"
+            },
+            {
+              "uuid": "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+              "pid": "2761324",
+              "memory_mb": "5349"
+            },
+            {
+              "uuid": "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+              "pid": "2761323",
+              "memory_mb": "5347"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-38657441-775e-5c15-393d-3ad035227f36",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 6060,
+          "utilization": 93,
+          "compute_processes": [
+            {
+              "uuid": "GPU-38657441-775e-5c15-393d-3ad035227f36",
+              "pid": "2841037",
+              "memory_mb": "6040"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 14526,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+              "pid": "2758589",
+              "memory_mb": "8640"
+            },
+            {
+              "uuid": "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+              "pid": "2761328",
+              "memory_mb": "5856"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 5516,
+          "utilization": 86,
+          "compute_processes": [
+            {
+              "uuid": "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+              "pid": "2842258",
+              "memory_mb": "5496"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 3132,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+              "pid": "2840446",
+              "memory_mb": "3112"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 5406,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+              "pid": "2842262",
+              "memory_mb": "5386"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 3532,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+              "pid": "2846205",
+              "memory_mb": "3504"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+          "name": "NVIDIA A100-SXM4-80GB",
+          "total_mb": 81920,
+          "used_mb": 6358,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+              "pid": "2840078",
+              "memory_mb": "6338"
+            }
+          ],
+          "idle": false
+        }
+      ],
+      "idle_gpu_indices": [],
+      "idle_rule": "no NVML compute apps AND used memory <=256MiB; utilization alone is never sufficient",
+      "data_ready": true,
+      "arms": {
+        "fm": {},
+        "bottleneck": {}
+      }
+    },
+    "h20-3": {
+      "status": "OK",
+      "utc": "2026-11-06T09:05:46.091921+00:00",
+      "hostname": "dsw-256310-866b558db4-kvnfm",
+      "host_key": "h20-3",
+      "cards": [
+        {
+          "index": 0,
+          "uuid": "GPU-794acbd7-6502-3004-bd43-ee56646a4e03",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 0,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-a225c950-246f-d294-4fab-a8975061ed63",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 0,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-8be52983-2fb1-0279-fa01-c794d65a9374",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 0,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-9caafdc3-e69a-7092-719f-f5b0915c9269",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 0,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-44814071-042b-1301-03e5-613a1530aaa1",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 0,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 0,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 0,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 0,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        }
+      ],
+      "idle_gpu_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "idle_rule": "no NVML compute apps AND used memory <=256MiB; utilization alone is never sufficient",
+      "data_ready": false,
+      "arms": {
+        "fm": {},
+        "bottleneck": {}
+      }
+    },
+    "h20-4": {
+      "status": "OK",
+      "utc": "2026-11-06T09:05:45.890699+00:00",
+      "hostname": "dsw-256313-7c5577578f-l44qk",
+      "host_key": "h20-4",
+      "cards": [
+        {
+          "index": 0,
+          "uuid": "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 3911,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+              "pid": "743458",
+              "memory_mb": "3837"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 3884,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+              "pid": "743562",
+              "memory_mb": "3849"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 13814,
+          "utilization": 54,
+          "compute_processes": [
+            {
+              "uuid": "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+              "pid": "3856567",
+              "memory_mb": "8648"
+            },
+            {
+              "uuid": "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+              "pid": "3946684",
+              "memory_mb": "5136"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 16811,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+              "pid": "364635",
+              "memory_mb": "16802"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 16847,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+              "pid": "364636",
+              "memory_mb": "16838"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 8427,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+              "pid": "640248",
+              "memory_mb": "2168"
+            },
+            {
+              "uuid": "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+              "pid": "447013",
+              "memory_mb": "2130"
+            },
+            {
+              "uuid": "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+              "pid": "1287016",
+              "memory_mb": "4108"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 23221,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+              "pid": "364637",
+              "memory_mb": "17004"
+            },
+            {
+              "uuid": "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+              "pid": "4113592",
+              "memory_mb": "2070"
+            },
+            {
+              "uuid": "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+              "pid": "1949063",
+              "memory_mb": "4126"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 16789,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+              "pid": "364638",
+              "memory_mb": "16778"
+            }
+          ],
+          "idle": false
+        }
+      ],
+      "idle_gpu_indices": [],
+      "idle_rule": "no NVML compute apps AND used memory <=256MiB; utilization alone is never sufficient",
+      "data_ready": false,
+      "arms": {
+        "fm": {},
+        "bottleneck": {}
+      }
+    },
+    "h20-1": {
+      "status": "OK",
+      "utc": "2026-11-06T09:05:46.173362+00:00",
+      "hostname": "dsw-256308-895bf55d5-cv7pl",
+      "host_key": "h20-1",
+      "cards": [
+        {
+          "index": 0,
+          "uuid": "GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 10437,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b",
+              "pid": "2955014",
+              "memory_mb": "4126"
+            },
+            {
+              "uuid": "GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b",
+              "pid": "3077429",
+              "memory_mb": "2218"
+            },
+            {
+              "uuid": "GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b",
+              "pid": "1172744",
+              "memory_mb": "4021"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-67f27c47-d1b8-777b-b0ec-e3e8408812e2",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 1,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-eebffde6-98ec-ae1f-5698-482431481e8a",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 1,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-082b1e5d-fc57-1351-516d-150192f94815",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 1,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-ceb728b7-36b4-8eda-1422-1808715847a6",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 2896,
+          "utilization": 0,
+          "compute_processes": [
+            {
+              "uuid": "GPU-ceb728b7-36b4-8eda-1422-1808715847a6",
+              "pid": "1266559",
+              "memory_mb": "2861"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-f72bb766-9ed1-f36c-7223-26fdcb095a95",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 1,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-f6f027ad-ca30-0282-40bd-4ed2bbea6865",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 1,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-0dfb1006-932b-0d23-4fa4-85f489cc3784",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 1,
+          "utilization": 0,
+          "compute_processes": [],
+          "idle": true
+        }
+      ],
+      "idle_gpu_indices": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "idle_rule": "no NVML compute apps AND used memory <=256MiB; utilization alone is never sufficient",
+      "data_ready": false,
+      "arms": {
+        "fm": {},
+        "bottleneck": {}
+      }
+    },
+    "h20-2": {
+      "status": "OK",
+      "utc": "2026-11-06T09:05:46.121871+00:00",
+      "hostname": "dsw-256309-594799c9bb-hrf9t",
+      "host_key": "h20-2",
+      "cards": [
+        {
+          "index": 0,
+          "uuid": "GPU-b52e2e93-dafd-8f4c-7735-7b127b51b3bd",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 76527,
+          "utilization": 95,
+          "compute_processes": [
+            {
+              "uuid": "GPU-b52e2e93-dafd-8f4c-7735-7b127b51b3bd",
+              "pid": "3596635",
+              "memory_mb": "76518"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-847af004-73ae-ce52-0dbb-a8b47e0aec1d",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 76431,
+          "utilization": 95,
+          "compute_processes": [
+            {
+              "uuid": "GPU-847af004-73ae-ce52-0dbb-a8b47e0aec1d",
+              "pid": "3596636",
+              "memory_mb": "76422"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-17783254-5aca-8948-177f-dc1c6018cdfb",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 76527,
+          "utilization": 95,
+          "compute_processes": [
+            {
+              "uuid": "GPU-17783254-5aca-8948-177f-dc1c6018cdfb",
+              "pid": "3596637",
+              "memory_mb": "76518"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-5b40ac1d-f007-55bb-8cbe-977552ad1a01",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 76527,
+          "utilization": 95,
+          "compute_processes": [
+            {
+              "uuid": "GPU-5b40ac1d-f007-55bb-8cbe-977552ad1a01",
+              "pid": "3596638",
+              "memory_mb": "76518"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-74c5cd39-cafc-b910-77a0-e57c17db064c",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 76527,
+          "utilization": 95,
+          "compute_processes": [
+            {
+              "uuid": "GPU-74c5cd39-cafc-b910-77a0-e57c17db064c",
+              "pid": "3596639",
+              "memory_mb": "76518"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 76528,
+          "utilization": 94,
+          "compute_processes": [
+            {
+              "uuid": "GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2",
+              "pid": "3596640",
+              "memory_mb": "76518"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-942e4bf4-7773-612a-58e6-5efed4059151",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 76527,
+          "utilization": 100,
+          "compute_processes": [
+            {
+              "uuid": "GPU-942e4bf4-7773-612a-58e6-5efed4059151",
+              "pid": "3596641",
+              "memory_mb": "76518"
+            }
+          ],
+          "idle": false
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-f4628414-89a4-bd2d-b2aa-af3f84a63798",
+          "name": "NVIDIA H20-3e",
+          "total_mb": 143771,
+          "used_mb": 76048,
+          "utilization": 95,
+          "compute_processes": [
+            {
+              "uuid": "GPU-f4628414-89a4-bd2d-b2aa-af3f84a63798",
+              "pid": "3596642",
+              "memory_mb": "76038"
+            }
+          ],
+          "idle": false
+        }
+      ],
+      "idle_gpu_indices": [],
+      "idle_rule": "no NVML compute apps AND used memory <=256MiB; utilization alone is never sufficient",
+      "data_ready": false,
+      "arms": {
+        "fm": {},
+        "bottleneck": {}
+      }
+    }
+  }
+}

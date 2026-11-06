@@ -1,23 +1,5 @@
 {
-  "phase": "WAIT_ALL8_FREE",
-  "utc": "2026-11-06T07:05:31.655494+00:00",
-  "owner": {
-    "pid": 2783191,
-    "start_ticks": 423054063
-  },
-  "job": "bottleneck_smoke50",
-  "admission": {
-    "allowed": true,
-    "reason": "ALLOWED_ALL_DAY",
-    "host_key": "a100-3",
-    "mode": "all_day",
-    "timezone": "Asia/Shanghai",
-    "window": "\u5168\u5929",
-    "at_beijing": "2026-11-06T15:05:31.645908+08:00",
-    "next_open_beijing": null,
-    "next_boundary_beijing": null,
-    "seconds_until_open": 0,
-    "existing_work": "finish naturally; no preemption",
-    "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
-  }
+  "phase": "MOVED_TO_MULTIHOST",
+  "utc": "2026-11-06T08:48:20.944197+00:00",
+  "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/multihost_runtime/CURRENT.json"
 }

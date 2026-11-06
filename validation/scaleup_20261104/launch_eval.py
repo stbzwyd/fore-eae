@@ -6,9 +6,9 @@ HERE=Path(__file__).resolve().parent;E=HERE.parents[1];EV=E/'eval';sys.path[:0]=
 def main():
  p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpu',type=int,required=True);p.add_argument('--plan',action='store_true');a=p.parse_args();job=json.loads(a.job.read_text());out=Path(job['out']).resolve();host=socket.gethostname()
  if a.plan:print(json.dumps({'status':'PLAN','job':str(a.job),'output':str(out),'gpu':a.gpu,'gpu_started':False}));return
- allowed={'deepx-a100-40g-3','dsw-256310-866b558db4-kvnfm','dsw-256313-7c5577578f-l44qk'}
+ allowed={'deepx-a100-40g-1','deepx-a100-40g-2','deepx-a100-40g-3','dsw-256310-866b558db4-kvnfm','dsw-256313-7c5577578f-l44qk'}
  if host not in allowed:raise ValueError('Host not in authorized A100-3/H20-3/4 set: '+host)
- if host.startswith('dsw-') and not str(out).startswith('/data/yandong_claude_xfer/fore_eae/'):raise ValueError('H20 output must be on approved shared /data root')
+ if host.startswith('dsw-') and not str(out).startswith(('/data/yandong_claude_xfer/fore_eae/','/data/yandong.wang/workspace/fore/h20_shared_20261104/')):raise ValueError('H20 output must be on approved shared /data root')
  locks=[]
  inherited=[int(x)for x in os.environ.get('SCALE_EVAL_LOCK_FDS','').split(',')if x]
  if inherited:
@@ -32,6 +32,7 @@ def main():
  assert (view/'results'/job['name']).resolve()==out
  scripts={'eae_run.py':EV/'eae_run.py','step_eval.py':EV/'step_eval.py'}
  scripts['eae_serve.py']=(E/'training/scaleup_20261104/serve_scale.py') if job['service']=='scale' else EV/'craft_h20_20261101'/('serve_craft_isolated.py' if job['service']=='craft' else 'serve_fm_isolated.py')
+ if job['service']=='pilot':scripts['eae_serve.py']=E/'training/small_pilots_20261105/serve.py'
  for name,source in scripts.items():
   target=view/name
   if target.exists():assert target.resolve()==source.resolve()
@@ -45,6 +46,7 @@ def main():
   def Popen(self,argv,*args,**kw):
    argv=list(argv)
    if str(view/'eae_serve.py') in argv and job['service']=='scale':argv+=['--interface',job['interface']]
+   if str(view/'eae_serve.py') in argv and job['service']=='pilot':argv+=['--arm','m2']
    kw['pass_fds']=tuple(f.fileno()for f in locks);return subprocess.Popen(argv,*args,**kw)
  eae_launch.subprocess=Proxy()
  out.mkdir(parents=True,exist_ok=True);receipt=out/'SCALE_LAUNCH.json';value=dict(job=job,job_sha256=hashlib.sha256(a.job.read_bytes()).hexdigest(),hostname=host,gpu=a.gpu,source_paths={k:str(v)for k,v in scripts.items()},shared_output=str(out),source_workers_modified=False)

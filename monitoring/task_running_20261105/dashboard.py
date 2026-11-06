@@ -134,7 +134,7 @@ def get_remote():
 
 
 def retired_queue(current, retired_marker=False):
-    return retired_marker or current.get('phase') == 'MOVED_TO_H20'
+    return retired_marker or current.get('phase') in {'MOVED_TO_H20','MOVED_TO_MULTIHOST'}
 
 
 def collect():
@@ -202,8 +202,14 @@ def collect():
         recovery['started_utc'] = receipt.get('started_utc')
         recovery['exit_recorded'] = (folder/'EXIT.json').exists()
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
+                unseen_e0=dict(nodes=[read(p) for p in (E/'validation/unseen_e0_20261106/nodes').glob('*/CURRENT.json')],
+                    progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
+                scale_multihost=read(E/'training/scaleup_20261104/multihost_runtime/CURRENT.json'),
+                scale_data_transfer=read(E/'transfers/scaleup_cf_20261106/CURRENT.json'),
                 a100_hard_pool=probe.shared_hard_pool(E,E/'validation/hard3_20261105/a100_runtime'),
                 bn42_confirmation=probe.shared_hard_pool(E,E/'validation/bn42_confirm_20261105/runtime'),
+                continuation_evaluation=probe.shared_hard_pool(E,E/'validation/bn42_continue_20261106/eval_runtime'),
+                blank_pcs=probe.shared_hard_pool(E,E/'validation/blank_pcs_20261106'),
                 a100_pilots=a100_pilots,
                 bn42_continuation=dict(current=read(E/'training/bn42_continue_20261106/runtime/CURRENT.json'),
                     supervisor=read(E/'training/bn42_continue_20261106/runtime/SUPERVISOR.json'),
@@ -374,7 +380,9 @@ def render(snapshot, now=None):
     uncertain.extend(shared_uncertain)
     waits.extend(shared_waits)
     for location, panel, hard in [('H20','hard',remote.get('hard_pool', {})),
-            ('A100','hard',snapshot.get('a100_hard_pool', {})),('A100','bn42',snapshot.get('bn42_confirmation', {}))]:
+            ('A100','hard',snapshot.get('a100_hard_pool', {})),('A100','bn42',snapshot.get('bn42_confirmation', {})),
+            ('A100','continuation',snapshot.get('continuation_evaluation',{})),
+            ('A100','blank',snapshot.get('blank_pcs',{})),('H20','blank',remote.get('blank_pcs',{}))]:
         for job in hard.get('jobs', []):
             row = dict(host=job['host'], gpu=str(job.get('gpu', '?')), name=job['name'], workload='eval',
                 purpose=('bn42补测：一轮标准E0及E1，固定面板/噪声与P匹配' if panel=='bn42' else
@@ -385,6 +393,8 @@ def render(snapshot, now=None):
                 started=beijing(job.get('started_utc')), eta='按实际进度更新', observed=beijing(job.get('utc')))
             transport_fresh = (age(snapshot.get('observed_utc'),now)<=MAX_AGE if location=='A100' else
                 not remote.get('connection_error') and age(remote.get('observed_utc'), now)<=MAX_AGE)
+            if panel=='blank':row['purpose']='支撑：P/C/S原指令与空指令的语言依赖；只用original/empty'
+            if panel=='continuation':row['purpose']='支撑：bn42续训6000/9000的原执行与hard趋势'
             fresh = transport_fresh and age(job.get('utc'), now)<=MAX_AGE
             (running if fresh else uncertain).append(row)
         if hard.get('ready', {}).get('pending_jobs'):
@@ -398,6 +408,37 @@ def render(snapshot, now=None):
     running.extend(local_running)
     uncertain.extend(local_uncertain)
     waits.extend(local_waits)
+    unseen=snapshot.get('unseen_e0',{})
+    seen_jobs=set()
+    for node in unseen.get('nodes',[]):
+        for name,job in node.get('jobs',{}).items():
+            if job.get('status')!='RUNNING' or job.get('host')!=node.get('host') or name in seen_jobs:continue
+            seen_jobs.add(name)
+            if name.startswith('scene_'):
+                task=name.removeprefix('scene_');p=unseen.get('progress',{}).get('tasks',{}).get(task,{})
+                progress=f"专家成功场景 {p.get('accepted',0)}/20；拒绝 {p.get('rejected',0)}"
+                label='CF-unseen8 / 场景 '+task
+            elif name.startswith('feasibility_'):
+                progress='按相同专家缓存核实可行性';label='CF-unseen8 / 专家反事实 '+name.removeprefix('feasibility_')
+            else:
+                p=job.get('summary') or {};progress=f"{p.get('episodes',0)}/{p.get('expected',20)} 场"
+                label='CF-unseen8 / '+name.removeprefix('unseen1106_')
+            row=dict(host=job.get('host'),gpu=str(job.get('gpu')),name=label,workload='data' if name.startswith('scene_') else 'eval',
+                purpose='头号证据：未教过换命令的8任务上，B0/P/瓶颈的指令跟随迁移',progress=progress,
+                started='新冻结评测种子610000000+',eta='按任务完成自动接模型评测',observed=beijing(node.get('utc')))
+            (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
+    multi=snapshot.get('scale_multihost',{})
+    for arm,assignment in multi.get('assignments',{}).items():
+        state=multi.get('arms',{}).get(arm,{})
+        phase=state.get('phase','')
+        if assignment and phase.startswith(('RUNNING','ADOPTING')):
+            running.append(dict(host=assignment.get('host'),gpu='0,1,2,3,4,5,6,7',name='扩大训练 / '+arm,workload='train',
+                purpose='342866帧相同数据：普通FM与完整瓶颈主比较',progress=phase,started=beijing(assignment.get('utc')),eta='按实测速度更新',observed=beijing(state.get('utc'))))
+        elif not assignment:
+            waits.append(['扩大训练 / '+arm,'等待数据就绪的整机8张真空卡','两臂允许不同机器并行；不是等待用户批准',beijing(multi.get('utc'))])
+    transfer=snapshot.get('scale_data_transfer',{})
+    if transfer.get('status')=='SENDING':
+        waits.append(['扩大CF包→H20共享/data','压缩传输中',f"已校验 {transfer.get('verified_bytes',0)/1e9:.2f}/{transfer.get('total_bytes',1)/1e9:.2f} GB原始数据",beijing(transfer.get('utc'))])
     extra=snapshot.get('cf_extra26',{})
     extra_pack=bool(extra.get('bulk') and extra['bulk'].get('terminal',-1)>=extra['bulk'].get('expected',1))
     if extra_pack and not extra.get('ready'):
@@ -406,6 +447,8 @@ def render(snapshot, now=None):
         if extra.get('ready') or extra_pack:continue
         host={'deepx-a100-40g-1':'a100-1','deepx-a100-40g-2':'a100-2'}.get(node.get('host'),node.get('host'))
         gpu=node.get('active_gpu_workers',[]);phase=node.get('phase','')
+        occupied={int(g) for row in running if row.get('host')==host for g in str(row.get('gpu','')).split(',') if g.isdigit()}
+        gpu=[g for g in gpu if g not in occupied]
         counts=extra.get('probe' if phase=='PROBE' else 'bulk',{})
         if gpu:
             row=dict(host=host,gpu=','.join(map(str,gpu)),name='剩余26任务CF补采 / '+phase,workload='data',
@@ -414,7 +457,7 @@ def render(snapshot, now=None):
                 started='独立新种子4500000+',eta='按首批实测更新',observed=beijing(node.get('utc')))
             (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
         else:
-            waits.append([str(host)+' CF26补采',node.get('status','待核实'),phase,beijing(node.get('utc'))])
+            waits.append([str(host)+' CF26补采','准备中/候卡（队列继续）' if node.get('active_gpu_workers') else node.get('status','待核实'),phase,beijing(node.get('utc'))])
     continuation=snapshot.get('bn42_continuation',{})
     current=continuation.get('current',{});supervisor=continuation.get('supervisor',{});step=continuation.get('step',{})
     if current and not continuation.get('exit'):
