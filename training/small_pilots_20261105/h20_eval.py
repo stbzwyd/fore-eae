@@ -36,7 +36,8 @@ def register(arm,event):
     cp=Path(event['checkpoint'])
     for n in ['_CHECKPOINT_METADATA','params/_METADATA']:
         if not (cp/n).exists():raise FileNotFoundError(cp/n)
-    receipt=WORK/'eval'/f'{arm}_CHECKPOINT.json';atomic(receipt,dict(status='NATIVE_COMPLETE',checkpoint=str(cp),event=event,utc=now()))
+    files=[dict(path=str(p.relative_to(cp)),size=p.stat().st_size,mtime_ns=p.stat().st_mtime_ns) for p in sorted(cp.rglob('*')) if p.is_file()]
+    receipt=WORK/'eval'/f'{arm}_CHECKPOINT.json';atomic(receipt,dict(status='PASS',verified=True,checkpoint=str(cp),checkpoint_dir=str(cp),files=files,verification='Completed native checkpoint metadata and immutable file stat inventory; original training event retained',event=event,utc=now()))
     with (REG/'registration.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX);registry=read(REG/'REGISTRY.json');templates=read(REG/'TEMPLATES.json')
         models={}

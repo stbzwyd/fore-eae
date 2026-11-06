@@ -1,0 +1,619 @@
+{
+  "c_jobs": {
+    "sep2x2dev_20261105_c_e0_r0": {
+      "status": "FAILED",
+      "gpu": 2,
+      "attempt": 2,
+      "error": "Native exit missing/nonzero after both runner and launcher exited: {'returncode': 1, 'child_pid': 1496198, 'finished_epoch': 1793926417.8255365}"
+    },
+    "sep2x2dev_20261105_c_e0_r1": {
+      "status": "RUNNING",
+      "gpu": 2,
+      "attempt": 0,
+      "error": null
+    }
+  },
+  "language": {
+    "blind_20261105_ctrl42_original_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_ctrl42_original_e1_r0_retry1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 53,
+        "success_rate": 0.6625,
+        "calls": 1011,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 9
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 6
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 6
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 2
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 10
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 7
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 9
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 4
+          }
+        },
+        "time": 1793881979.6281393
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_ctrl42_original_e1_r0_retry1"
+    },
+    "blind_20261105_ctrl42_empty_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_ctrl42_empty_e1_r0_retry2",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 50,
+        "success_rate": 0.625,
+        "calls": 1116,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 3
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 2
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 10
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 10
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 7
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 2
+          }
+        },
+        "time": 1793907104.056838
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_ctrl42_empty_e1_r0_retry2"
+    },
+    "blind_20261105_ctrl42_wrong_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_ctrl42_wrong_e1_r0_retry5",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 35,
+        "success_rate": 0.4375,
+        "calls": 1370,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 6
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 10
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 2
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 9
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 0
+          }
+        },
+        "time": 1793922735.8772764
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_ctrl42_wrong_e1_r0_retry5"
+    },
+    "blind_20261105_fm42_original_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_fm42_original_e1_r0_retry1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 50,
+        "success_rate": 0.625,
+        "calls": 1139,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 9
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 4
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 9
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 3
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 7
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 6
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 9
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 3
+          }
+        },
+        "time": 1793883717.653845
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_fm42_original_e1_r0_retry1"
+    },
+    "blind_20261105_fm42_empty_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_fm42_empty_e1_r0_retry2",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 45,
+        "success_rate": 0.5625,
+        "calls": 1200,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 2
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 10
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 10
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 6
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 7
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 2
+          }
+        },
+        "time": 1793910582.96728
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_fm42_empty_e1_r0_retry2"
+    },
+    "blind_20261105_fm42_wrong_e1_r0": {
+      "status": "RUNNING",
+      "summary": {
+        "name": "blind_20261105_fm42_wrong_e1_r0_retry1",
+        "complete": false,
+        "episodes": 70,
+        "expected": 80,
+        "successes": 26,
+        "success_rate": 0.37142857142857144,
+        "calls": 1338,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 6
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 9
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 0
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 5
+          },
+          "move_pillbottle_pad": {
+            "done": 9,
+            "successes": 6
+          },
+          "move_stapler_pad": {
+            "done": 1,
+            "successes": 0
+          }
+        },
+        "time": 1793926437.4754357
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_fm42_wrong_e1_r0_retry1"
+    },
+    "blind_20261105_bottleneck42_original_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_bottleneck42_original_e1_r0_retry1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 49,
+        "success_rate": 0.6125,
+        "calls": 1181,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 9
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 3
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 9
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 5
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 4
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 7
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 4
+          }
+        },
+        "time": 1793889664.5491476
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck42_original_e1_r0_retry1"
+    },
+    "blind_20261105_bottleneck42_empty_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_bottleneck42_empty_e1_r0_retry1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 29,
+        "success_rate": 0.3625,
+        "calls": 1494,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 9
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 10
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 0
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 5
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 5
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 0
+          }
+        },
+        "time": 1793914237.8129056
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck42_empty_e1_r0_retry1"
+    },
+    "blind_20261105_bottleneck42_wrong_e1_r0": {
+      "status": "RUNNING",
+      "summary": {
+        "name": "blind_20261105_bottleneck42_wrong_e1_r0_retry4",
+        "complete": false,
+        "episodes": 47,
+        "expected": 80,
+        "successes": 16,
+        "success_rate": 0.3404255319148936,
+        "calls": 995,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 7
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 9
+          },
+          "handover_block": {
+            "done": 7,
+            "successes": 0
+          },
+          "move_can_pot": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_pillbottle_pad": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1793926415.692846
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck42_wrong_e1_r0_retry4"
+    },
+    "blind_20261105_bottleneck43_original_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_bottleneck43_original_e1_r0_retry1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 48,
+        "success_rate": 0.6,
+        "calls": 1209,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 7
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 1
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 10
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 6
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 5
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 7
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 4
+          }
+        },
+        "time": 1793893762.566081
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck43_original_e1_r0_retry1"
+    },
+    "blind_20261105_bottleneck43_empty_e1_r0": {
+      "status": "COMPLETE",
+      "summary": {
+        "name": "blind_20261105_bottleneck43_empty_e1_r0_retry1",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 28,
+        "success_rate": 0.35,
+        "calls": 1487,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 1
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 6
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 9
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 1
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 6
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 4
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 1
+          }
+        },
+        "time": 1793916736.0579884
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck43_empty_e1_r0_retry1"
+    },
+    "blind_20261105_bottleneck43_wrong_e1_r0": {
+      "status": "RUNNING",
+      "summary": {
+        "name": "blind_20261105_bottleneck43_wrong_e1_r0_retry1",
+        "complete": false,
+        "episodes": 42,
+        "expected": 80,
+        "successes": 15,
+        "success_rate": 0.35714285714285715,
+        "calls": 829,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 9
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 5
+          },
+          "handover_block": {
+            "done": 2,
+            "successes": 1
+          },
+          "move_can_pot": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_pillbottle_pad": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1793926416.2261837
+      },
+      "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/eval/results/blind_20261105_bottleneck43_wrong_e1_r0_retry1"
+    }
+  },
+  "observed_utc": "2026-11-06T00:54:03.536321+00:00"
+}
