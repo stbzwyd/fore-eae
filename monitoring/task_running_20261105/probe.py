@@ -188,6 +188,7 @@ def collect(root, area, host):
         result['pilots'] = shared_pilots(SHARED)
         result['blind_prompt'] = shared_blind_prompt(SHARED, host)
         result['hard_pool'] = shared_hard_pool(SHARED)
+        result['blank_pcs'] = shared_hard_pool(SHARED, SHARED/'validation/blank_pcs_20261106')
     return result
 
 

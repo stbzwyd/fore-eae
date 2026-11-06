@@ -21,6 +21,7 @@ ROOT=HERE.parents[1]
 sys.path.insert(0, str(ROOT/'eval/gpu_pool_20261104'))
 import admission
 RUNTIME=HERE/'runtime'
+SELECTED_ARM=None
 spec=importlib.util.spec_from_file_location('scale_existing_queue',ROOT/'training/craft_20261031/craft_queue.py')
 core=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(core)
@@ -30,16 +31,22 @@ JOBS=[(f'{arm}_{stage}', ['--arm',arm,'--stage','s1' if stage=='smoke50' else st
                         *(['--smoke-steps','50'] if stage=='smoke50' else [])])
       for arm in ('bottleneck', 'fm') for stage in ('smoke50','s1','main')]
 EVAL_RUNTIME=ROOT/'validation/scaleup_20261104/runtime'
-TERMINAL_PHASES={'TRAINING_COMPLETE','FAILED','NEEDS_ATTENTION','EVAL_HANDOFF_ACCEPTED','HANDOFF_TIMEOUT'}
+TERMINAL_PHASES={'TRAINING_COMPLETE','ARM_COMPLETE','FAILED','NEEDS_ATTENTION','EVAL_HANDOFF_ACCEPTED','HANDOFF_TIMEOUT'}
 
 
 def read(path):
     return json.loads(Path(path).read_text()) if Path(path).exists() else {}
 
 
+def checkpoint_base():
+    if socket.gethostname().startswith('dsw-'):
+        return Path('/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base')
+    return ROOT/'checkpoints/pi05_aloha_full_base'
+
+
 def checkpoint_events():
     for arm,name in NAMES.items():
-        cp=ROOT/'checkpoints/pi05_aloha_full_base'/name/'9000'
+        cp=checkpoint_base()/name/'9000'
         path=RUNTIME/'eval_requests'/f'{arm}_10000_EVAL_READY.json'
         if ((cp/'_CHECKPOINT_METADATA').exists() and (cp/'params/_METADATA').exists()
                 and not path.exists()):
@@ -126,7 +133,7 @@ def acquire_nightly(gpus, arm=None):
 
 
 def run():
-    if socket.gethostname()!='deepx-a100-40g-3':
+    if SELECTED_ARM is None and socket.gethostname()!='deepx-a100-40g-3':
         raise ValueError('This finite queue is scoped to A100-3 only')
     RUNTIME.mkdir(parents=True,exist_ok=True)
     lock=(RUNTIME/'queue.lock').open('a')
@@ -159,14 +166,22 @@ def run():
                 time.sleep(30);continue
             break
         try:
-            from queue_data import drain
-            drain(True, enabled=True)
+            if SELECTED_ARM is None:
+                from queue_data import drain
+                drain(True, enabled=True)
             result=core.run_child(label,args,list(range(8)),locks)
         finally:
             for handle in locks:handle.close()
         if result['status']!='COMPLETE':
             raise RuntimeError('Trainer failed; retained logs and stopped dependent stages: '+label)
         checkpoint_events()
+    if SELECTED_ARM is not None:
+        checkpoint_events()
+        core.state('ARM_COMPLETE',arm=SELECTED_ARM,hostname=socket.gethostname(),
+                   checkpoint=str(checkpoint_base()/NAMES[SELECTED_ARM]/'9000'),
+                   total_steps=10000,other_arm_does_not_block_evaluation=True)
+        core.progress(f'扩大训练独立臂 {SELECTED_ARM} 完成，总10000步；最终checkpoint就绪，可单独评测，不等待另一训练臂。')
+        return
     ready=aggregate_eval_ready()
     from queue_data import drain
     drain(False, enabled=True)
@@ -186,6 +201,8 @@ def active_owned_training():
 
 
 def release_drain():
+    if SELECTED_ARM is not None:
+        return False
     from queue_data import drain
     return drain(False, enabled=False)
 
@@ -205,7 +222,8 @@ def stop_owned_training():
 
 def watchdog_loop(command=None, *, poll_seconds=20, stale_seconds=1200, max_restarts=3):
     """Restart ONLY the controller. Durable runner/trainers are adopted by run()."""
-    command=command or ['/usr/bin/python3','-u','-B',str(HERE/'finite_queue.py'),'--run']
+    command=command or ['/usr/bin/python3','-u','-B',str(HERE/'finite_queue.py'),'--run',
+                       *(['--arm',SELECTED_ARM] if SELECTED_ARM is not None else [])]
     RUNTIME.mkdir(parents=True,exist_ok=True)
     with (RUNTIME/'supervisor.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -299,10 +317,39 @@ def supervise():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
+    p.add_argument('--arm',choices=['fm','bottleneck'],help='One whole arm bound to one idle eight-GPU host')
     modes=p.add_mutually_exclusive_group()
     modes.add_argument('--run',action='store_true')
     modes.add_argument('--supervise',action='store_true')
     a=p.parse_args()
+    if a.arm:
+        SELECTED_ARM=a.arm
+        RUNTIME=HERE/'runtime/arms'/a.arm
+        core.RUNTIME=RUNTIME
+        JOBS=[j for j in JOBS if j[1][j[1].index('--arm')+1]==a.arm]
+        def host_acquire(gpus):
+            handles=[]
+            try:
+                paths=[ROOT/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname()/f'gpu{g}.lock' for g in gpus]
+                if socket.gethostname()=='deepx-a100-40g-3':
+                    paths += [ROOT/'validation/recovery_20261026'/f'gpu{g}.lock' for g in gpus]
+                elif socket.gethostname().startswith('deepx-a100-'):
+                    paths += [ROOT/'validation/a100_pool_20261104/locks'/socket.gethostname()/f'gpu{g}.lock' for g in gpus]
+                for path in paths:
+                    path.parent.mkdir(parents=True,exist_ok=True)
+                    handle=path.open('a');handles.append(handle)
+                    fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                cards,busy,_=core.gpu_snapshot()
+                if any(cards[g][1] in busy or int(cards[g][3])>256 or int(cards[g][2])<70000 for g in gpus):
+                    raise BlockingIOError('GPU occupied or too small')
+                return handles
+            except BlockingIOError:
+                for handle in handles:handle.close()
+                return None
+            except Exception:
+                for handle in handles:handle.close()
+                raise
+        core.acquire=host_acquire
     if a.supervise:
         supervise()
     elif not a.run:

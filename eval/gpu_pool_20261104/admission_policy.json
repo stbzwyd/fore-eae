@@ -3,22 +3,16 @@
   "start": "22:00",
   "end": "08:00",
   "host_modes": {
-    "a100-1": "night",
+    "a100-1": "all_day",
     "a100-2": "all_day",
     "a100-3": "all_day",
-    "h20-1": "night",
-    "h20-2": "night",
-    "h20-3": "night",
+    "h20-1": "all_day",
+    "h20-2": "all_day",
+    "h20-3": "all_day",
     "h20-4": "all_day"
   },
   "scope": "new GPU allocations on A100-1/2/3 and H20-1/2/3/4",
   "existing_work": "finish naturally; do not kill at 08:00",
-  "authorized_by": "user update 2026-11-05: A100-2/3 and H20-4 all day; other hosts22–08 Beijing",
-  "temporary_windows": {
-    "h20-1": {
-      "start": "2026-11-05T09:24:38.878621+00:00",
-      "end": "2026-11-05T22:00:00+08:00",
-      "authorized_by": "user: A100-2以及H20-1有空卡则临时安排现有作业，2026-11-05"
-    }
-  }
+  "authorized_by": "user / claude-unseen-e0-now-20261106: all seven hosts all day, genuine idle GPUs only",
+  "temporary_windows": {}
 }
