@@ -1,0 +1,18 @@
+{
+  "evaluation_id": "h20_scene_backfill_20261106",
+  "name": "H20空卡补位：新增8任务＋连续换手6任务专家场景",
+  "status": "RUNNING",
+  "eval_machine": "h20-1,h20-3；模型评测仍A100",
+  "eval_batch": "20261106 frozen scaleup EVAL_PLAN",
+  "eval_set_n": "14任务×20=280目标；本次快照196已接收，8任务完成，7任务140场已回传",
+  "seed": "冻结评测种子；不进训练",
+  "data_change": "只补评测场景，不改342866帧训练数据/跟随判据",
+  "whole": "未产生新的模型行为结论",
+  "verdict": "真实空GPU运行；逐文件SHA回传已验证7任务；修复重复启动，保留原SIM和失败日志",
+  "observed_utc": "2026-11-06T09:43:22.815409+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/h20_scene_backfill_20261106/VERIFIED_FLEET.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/h20_scene_backfill_20261106/MANIFEST.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/h20_scene_backfill_20261106/LIVE_WORKER_ADOPTION.json"
+  ]
+}

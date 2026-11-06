@@ -9,6 +9,15 @@ def main():
   sys.argv=[str(S/'launch_eval.py'),'--job',str(a.job),'--gpu',str(a.gpu)]
   import launch_eval;return launch_eval.main()
  R=E.parents[2]/'benchmarks/RoboTwin2';sys.path[:0]=[str(R),str(R/'scripts')];os.chdir(R)
+ if os.environ.get('FORE_SCENE_LOG_DIR'):
+  import logging
+  original=logging.FileHandler
+  class SharedSceneLog(original):
+   def __init__(self,filename,*args,**kw):
+    if str(filename)=='/tmp/robosuite.log' or 'checkpoint030000_all50/logs/' in str(filename):
+     target=Path(os.environ['FORE_SCENE_LOG_DIR']);target.mkdir(exist_ok=True,parents=True);filename=target/Path(filename).name
+    super().__init__(filename,*args,**kw)
+  logging.FileHandler=SharedSceneLog
  if a.kind=='scene':
   import generate_eval_scenes as g
   return g.worker(argparse.Namespace(root=a.scene_root,task=a.task))

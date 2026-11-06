@@ -1,0 +1,1418 @@
+{
+  "h20-1": {
+    "gpu": "0, 10508 MiB, 0 %\n1, 1830 MiB, 53 %\n2, 1854 MiB, 1 %\n3, 2098 MiB, 2 %\n4, 2896 MiB, 0 %\n5, 1242 MiB, 77 %\n6, 2576 MiB, 85 %\n7, 1 MiB, 0 %\n",
+    "apps": "2955014, GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b, 4126 MiB\n3077429, GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b, 2218 MiB\n1172744, GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b, 4021 MiB\n2206084, GPU-67f27c47-d1b8-777b-b0ec-e3e8408812e2, 1810 MiB\n2196712, GPU-eebffde6-98ec-ae1f-5698-482431481e8a, 1838 MiB\n2206091, GPU-082b1e5d-fc57-1351-516d-150192f94815, 2296 MiB\n1266559, GPU-ceb728b7-36b4-8eda-1422-1808715847a6, 2861 MiB\n2206107, GPU-f72bb766-9ed1-f36c-7223-26fdcb095a95, 1226 MiB\n2186747, GPU-f6f027ad-ca30-0282-40bd-4ed2bbea6865, 2556 MiB\n",
+    "nodes": {
+      "h20-1": {
+        "utc": "2026-11-06T09:42:01.206064+00:00",
+        "host": "h20-1",
+        "owner": {
+          "pid": 1500556,
+          "start_ticks": 797489909
+        },
+        "jobs": {
+          "added8_blocks_ranking_rgb": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/blocks_ranking_rgb",
+            "task": "blocks_ranking_rgb",
+            "utc": 1793958042.6345663,
+            "validated_original_exit": true
+          },
+          "added8_handover_mic": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/handover_mic",
+            "task": "handover_mic",
+            "utc": 1793958042.6406705,
+            "validated_original_exit": true
+          },
+          "added8_place_mouse_pad": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_mouse_pad",
+            "task": "place_mouse_pad",
+            "utc": 1793958042.6469555,
+            "validated_original_exit": true
+          },
+          "added8_place_object_basket": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_basket",
+            "task": "place_object_basket",
+            "utc": 1793958042.6534467,
+            "validated_original_exit": true
+          },
+          "added8_place_container_plate": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_container_plate",
+            "task": "place_container_plate",
+            "utc": 1793958042.66101,
+            "validated_original_exit": true
+          },
+          "added8_place_can_basket": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 6,
+            "accepted": 19,
+            "rejected": 10,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_can_basket",
+            "task": "place_can_basket"
+          },
+          "added8_stack_blocks_two": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/stack_blocks_two",
+            "task": "stack_blocks_two",
+            "utc": 1793958042.6689107,
+            "validated_original_exit": true
+          },
+          "added8_place_object_scale": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_scale",
+            "task": "place_object_scale",
+            "utc": 1793958042.6753006,
+            "validated_original_exit": true
+          },
+          "variant6_beat_block_hammer": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 2,
+            "accepted": 18,
+            "rejected": 13,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/beat_block_hammer",
+            "task": "beat_block_hammer"
+          },
+          "variant6_click_alarmclock": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_alarmclock",
+            "task": "click_alarmclock"
+          },
+          "variant6_click_bell": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 0,
+            "accepted": 5,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_bell",
+            "task": "click_bell"
+          },
+          "variant6_move_can_pot": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 3,
+            "accepted": 0,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_can_pot",
+            "task": "move_can_pot"
+          },
+          "variant6_move_pillbottle_pad": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_pillbottle_pad",
+            "task": "move_pillbottle_pad"
+          },
+          "variant6_move_stapler_pad": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 5,
+            "accepted": 3,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_stapler_pad",
+            "task": "move_stapler_pad"
+          }
+        },
+        "phase": "RUNNING_SCENE_BACKFILL",
+        "models_evaluated_here": false
+      },
+      "h20-3": {
+        "utc": "2026-11-06T09:42:02.207958+00:00",
+        "host": "h20-3",
+        "owner": {
+          "pid": 182109,
+          "start_ticks": 864435985
+        },
+        "jobs": {
+          "added8_blocks_ranking_rgb": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/blocks_ranking_rgb",
+            "task": "blocks_ranking_rgb",
+            "utc": 1793958042.6345663,
+            "validated_original_exit": true
+          },
+          "added8_handover_mic": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/handover_mic",
+            "task": "handover_mic",
+            "utc": 1793958042.6406705,
+            "validated_original_exit": true
+          },
+          "added8_place_mouse_pad": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_mouse_pad",
+            "task": "place_mouse_pad",
+            "utc": 1793958042.6469555,
+            "validated_original_exit": true
+          },
+          "added8_place_object_basket": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_basket",
+            "task": "place_object_basket",
+            "utc": 1793958042.6534467,
+            "validated_original_exit": true
+          },
+          "added8_place_container_plate": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_container_plate",
+            "task": "place_container_plate",
+            "utc": 1793958042.66101,
+            "validated_original_exit": true
+          },
+          "added8_place_can_basket": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 6,
+            "accepted": 19,
+            "rejected": 10,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_can_basket",
+            "task": "place_can_basket"
+          },
+          "added8_stack_blocks_two": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/stack_blocks_two",
+            "task": "stack_blocks_two",
+            "utc": 1793958042.6689107,
+            "validated_original_exit": true
+          },
+          "added8_place_object_scale": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_scale",
+            "task": "place_object_scale",
+            "utc": 1793958042.6753006,
+            "validated_original_exit": true
+          },
+          "variant6_beat_block_hammer": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 2,
+            "accepted": 18,
+            "rejected": 13,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/beat_block_hammer",
+            "task": "beat_block_hammer"
+          },
+          "variant6_click_alarmclock": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_alarmclock",
+            "task": "click_alarmclock"
+          },
+          "variant6_click_bell": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 0,
+            "accepted": 5,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_bell",
+            "task": "click_bell"
+          },
+          "variant6_move_can_pot": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 3,
+            "accepted": 0,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_can_pot",
+            "task": "move_can_pot"
+          },
+          "variant6_move_pillbottle_pad": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_pillbottle_pad",
+            "task": "move_pillbottle_pad"
+          },
+          "variant6_move_stapler_pad": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 5,
+            "accepted": 3,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_stapler_pad",
+            "task": "move_stapler_pad"
+          }
+        },
+        "phase": "RUNNING_SCENE_BACKFILL",
+        "models_evaluated_here": false
+      }
+    },
+    "tasks": [
+      {
+        "name": "added8_blocks_ranking_rgb",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_handover_mic",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_mouse_pad",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_object_basket",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_container_plate",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_can_basket",
+        "accepted": 19,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "added8_stack_blocks_two",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_object_scale",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_beat_block_hammer",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_click_alarmclock",
+        "accepted": 3,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_click_bell",
+        "accepted": 6,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_can_pot",
+        "accepted": 1,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_pillbottle_pad",
+        "accepted": 3,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_stapler_pad",
+        "accepted": 4,
+        "complete": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "h20-2": {
+    "gpu": "0, 76527 MiB, 100 %\n1, 76431 MiB, 99 %\n2, 76527 MiB, 99 %\n3, 76527 MiB, 79 %\n4, 76527 MiB, 100 %\n5, 76528 MiB, 94 %\n6, 76527 MiB, 99 %\n7, 76048 MiB, 99 %\n",
+    "apps": "3596635, GPU-b52e2e93-dafd-8f4c-7735-7b127b51b3bd, 76518 MiB\n3596636, GPU-847af004-73ae-ce52-0dbb-a8b47e0aec1d, 76422 MiB\n3596637, GPU-17783254-5aca-8948-177f-dc1c6018cdfb, 76518 MiB\n3596638, GPU-5b40ac1d-f007-55bb-8cbe-977552ad1a01, 76518 MiB\n3596639, GPU-74c5cd39-cafc-b910-77a0-e57c17db064c, 76518 MiB\n3596640, GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2, 76518 MiB\n3596641, GPU-942e4bf4-7773-612a-58e6-5efed4059151, 76518 MiB\n3596642, GPU-f4628414-89a4-bd2d-b2aa-af3f84a63798, 76038 MiB\n",
+    "nodes": {
+      "h20-1": {
+        "utc": "2026-11-06T09:42:01.206064+00:00",
+        "host": "h20-1",
+        "owner": {
+          "pid": 1500556,
+          "start_ticks": 797489909
+        },
+        "jobs": {
+          "added8_blocks_ranking_rgb": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/blocks_ranking_rgb",
+            "task": "blocks_ranking_rgb",
+            "utc": 1793958042.6345663,
+            "validated_original_exit": true
+          },
+          "added8_handover_mic": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/handover_mic",
+            "task": "handover_mic",
+            "utc": 1793958042.6406705,
+            "validated_original_exit": true
+          },
+          "added8_place_mouse_pad": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_mouse_pad",
+            "task": "place_mouse_pad",
+            "utc": 1793958042.6469555,
+            "validated_original_exit": true
+          },
+          "added8_place_object_basket": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_basket",
+            "task": "place_object_basket",
+            "utc": 1793958042.6534467,
+            "validated_original_exit": true
+          },
+          "added8_place_container_plate": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_container_plate",
+            "task": "place_container_plate",
+            "utc": 1793958042.66101,
+            "validated_original_exit": true
+          },
+          "added8_place_can_basket": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 6,
+            "accepted": 19,
+            "rejected": 10,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_can_basket",
+            "task": "place_can_basket"
+          },
+          "added8_stack_blocks_two": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/stack_blocks_two",
+            "task": "stack_blocks_two",
+            "utc": 1793958042.6689107,
+            "validated_original_exit": true
+          },
+          "added8_place_object_scale": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_scale",
+            "task": "place_object_scale",
+            "utc": 1793958042.6753006,
+            "validated_original_exit": true
+          },
+          "variant6_beat_block_hammer": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 2,
+            "accepted": 18,
+            "rejected": 13,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/beat_block_hammer",
+            "task": "beat_block_hammer"
+          },
+          "variant6_click_alarmclock": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_alarmclock",
+            "task": "click_alarmclock"
+          },
+          "variant6_click_bell": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 0,
+            "accepted": 5,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_bell",
+            "task": "click_bell"
+          },
+          "variant6_move_can_pot": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 3,
+            "accepted": 0,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_can_pot",
+            "task": "move_can_pot"
+          },
+          "variant6_move_pillbottle_pad": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_pillbottle_pad",
+            "task": "move_pillbottle_pad"
+          },
+          "variant6_move_stapler_pad": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 5,
+            "accepted": 3,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_stapler_pad",
+            "task": "move_stapler_pad"
+          }
+        },
+        "phase": "RUNNING_SCENE_BACKFILL",
+        "models_evaluated_here": false
+      },
+      "h20-3": {
+        "utc": "2026-11-06T09:42:02.207958+00:00",
+        "host": "h20-3",
+        "owner": {
+          "pid": 182109,
+          "start_ticks": 864435985
+        },
+        "jobs": {
+          "added8_blocks_ranking_rgb": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/blocks_ranking_rgb",
+            "task": "blocks_ranking_rgb",
+            "utc": 1793958042.6345663,
+            "validated_original_exit": true
+          },
+          "added8_handover_mic": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/handover_mic",
+            "task": "handover_mic",
+            "utc": 1793958042.6406705,
+            "validated_original_exit": true
+          },
+          "added8_place_mouse_pad": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_mouse_pad",
+            "task": "place_mouse_pad",
+            "utc": 1793958042.6469555,
+            "validated_original_exit": true
+          },
+          "added8_place_object_basket": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_basket",
+            "task": "place_object_basket",
+            "utc": 1793958042.6534467,
+            "validated_original_exit": true
+          },
+          "added8_place_container_plate": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_container_plate",
+            "task": "place_container_plate",
+            "utc": 1793958042.66101,
+            "validated_original_exit": true
+          },
+          "added8_place_can_basket": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 6,
+            "accepted": 19,
+            "rejected": 10,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_can_basket",
+            "task": "place_can_basket"
+          },
+          "added8_stack_blocks_two": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/stack_blocks_two",
+            "task": "stack_blocks_two",
+            "utc": 1793958042.6689107,
+            "validated_original_exit": true
+          },
+          "added8_place_object_scale": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_scale",
+            "task": "place_object_scale",
+            "utc": 1793958042.6753006,
+            "validated_original_exit": true
+          },
+          "variant6_beat_block_hammer": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 2,
+            "accepted": 18,
+            "rejected": 13,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/beat_block_hammer",
+            "task": "beat_block_hammer"
+          },
+          "variant6_click_alarmclock": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_alarmclock",
+            "task": "click_alarmclock"
+          },
+          "variant6_click_bell": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 0,
+            "accepted": 5,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_bell",
+            "task": "click_bell"
+          },
+          "variant6_move_can_pot": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 3,
+            "accepted": 0,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_can_pot",
+            "task": "move_can_pot"
+          },
+          "variant6_move_pillbottle_pad": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_pillbottle_pad",
+            "task": "move_pillbottle_pad"
+          },
+          "variant6_move_stapler_pad": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 5,
+            "accepted": 3,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_stapler_pad",
+            "task": "move_stapler_pad"
+          }
+        },
+        "phase": "RUNNING_SCENE_BACKFILL",
+        "models_evaluated_here": false
+      }
+    },
+    "tasks": [
+      {
+        "name": "added8_blocks_ranking_rgb",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_handover_mic",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_mouse_pad",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_object_basket",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_container_plate",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_can_basket",
+        "accepted": 19,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "added8_stack_blocks_two",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_object_scale",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_beat_block_hammer",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_click_alarmclock",
+        "accepted": 3,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_click_bell",
+        "accepted": 6,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_can_pot",
+        "accepted": 1,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_pillbottle_pad",
+        "accepted": 3,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_stapler_pad",
+        "accepted": 4,
+        "complete": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "h20-3": {
+    "gpu": "0, 1304 MiB, 22 %\n1, 2556 MiB, 75 %\n2, 2534 MiB, 0 %\n3, 1 MiB, 0 %\n4, 1 MiB, 0 %\n5, 1296 MiB, 4 %\n6, 1 MiB, 0 %\n7, 1 MiB, 0 %\n",
+    "apps": "919402, GPU-794acbd7-6502-3004-bd43-ee56646a4e03, 1235 MiB\n919431, GPU-a225c950-246f-d294-4fab-a8975061ed63, 2536 MiB\n910503, GPU-8be52983-2fb1-0279-fa01-c794d65a9374, 2486 MiB\n900486, GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f, 1280 MiB\n",
+    "nodes": {
+      "h20-1": {
+        "utc": "2026-11-06T09:42:01.206064+00:00",
+        "host": "h20-1",
+        "owner": {
+          "pid": 1500556,
+          "start_ticks": 797489909
+        },
+        "jobs": {
+          "added8_blocks_ranking_rgb": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/blocks_ranking_rgb",
+            "task": "blocks_ranking_rgb",
+            "utc": 1793958042.6345663,
+            "validated_original_exit": true
+          },
+          "added8_handover_mic": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/handover_mic",
+            "task": "handover_mic",
+            "utc": 1793958042.6406705,
+            "validated_original_exit": true
+          },
+          "added8_place_mouse_pad": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_mouse_pad",
+            "task": "place_mouse_pad",
+            "utc": 1793958042.6469555,
+            "validated_original_exit": true
+          },
+          "added8_place_object_basket": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_basket",
+            "task": "place_object_basket",
+            "utc": 1793958042.6534467,
+            "validated_original_exit": true
+          },
+          "added8_place_container_plate": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_container_plate",
+            "task": "place_container_plate",
+            "utc": 1793958042.66101,
+            "validated_original_exit": true
+          },
+          "added8_place_can_basket": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 6,
+            "accepted": 19,
+            "rejected": 10,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_can_basket",
+            "task": "place_can_basket"
+          },
+          "added8_stack_blocks_two": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/stack_blocks_two",
+            "task": "stack_blocks_two",
+            "utc": 1793958042.6689107,
+            "validated_original_exit": true
+          },
+          "added8_place_object_scale": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_scale",
+            "task": "place_object_scale",
+            "utc": 1793958042.6753006,
+            "validated_original_exit": true
+          },
+          "variant6_beat_block_hammer": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 2,
+            "accepted": 18,
+            "rejected": 13,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/beat_block_hammer",
+            "task": "beat_block_hammer"
+          },
+          "variant6_click_alarmclock": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_alarmclock",
+            "task": "click_alarmclock"
+          },
+          "variant6_click_bell": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 0,
+            "accepted": 5,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_bell",
+            "task": "click_bell"
+          },
+          "variant6_move_can_pot": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 3,
+            "accepted": 0,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_can_pot",
+            "task": "move_can_pot"
+          },
+          "variant6_move_pillbottle_pad": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_pillbottle_pad",
+            "task": "move_pillbottle_pad"
+          },
+          "variant6_move_stapler_pad": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 5,
+            "accepted": 3,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_stapler_pad",
+            "task": "move_stapler_pad"
+          }
+        },
+        "phase": "RUNNING_SCENE_BACKFILL",
+        "models_evaluated_here": false
+      },
+      "h20-3": {
+        "utc": "2026-11-06T09:42:02.207958+00:00",
+        "host": "h20-3",
+        "owner": {
+          "pid": 182109,
+          "start_ticks": 864435985
+        },
+        "jobs": {
+          "added8_blocks_ranking_rgb": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/blocks_ranking_rgb",
+            "task": "blocks_ranking_rgb",
+            "utc": 1793958042.6345663,
+            "validated_original_exit": true
+          },
+          "added8_handover_mic": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/handover_mic",
+            "task": "handover_mic",
+            "utc": 1793958042.6406705,
+            "validated_original_exit": true
+          },
+          "added8_place_mouse_pad": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_mouse_pad",
+            "task": "place_mouse_pad",
+            "utc": 1793958042.6469555,
+            "validated_original_exit": true
+          },
+          "added8_place_object_basket": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_basket",
+            "task": "place_object_basket",
+            "utc": 1793958042.6534467,
+            "validated_original_exit": true
+          },
+          "added8_place_container_plate": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_container_plate",
+            "task": "place_container_plate",
+            "utc": 1793958042.66101,
+            "validated_original_exit": true
+          },
+          "added8_place_can_basket": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 6,
+            "accepted": 19,
+            "rejected": 10,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_can_basket",
+            "task": "place_can_basket"
+          },
+          "added8_stack_blocks_two": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/stack_blocks_two",
+            "task": "stack_blocks_two",
+            "utc": 1793958042.6689107,
+            "validated_original_exit": true
+          },
+          "added8_place_object_scale": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_scale",
+            "task": "place_object_scale",
+            "utc": 1793958042.6753006,
+            "validated_original_exit": true
+          },
+          "variant6_beat_block_hammer": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 2,
+            "accepted": 18,
+            "rejected": 13,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/beat_block_hammer",
+            "task": "beat_block_hammer"
+          },
+          "variant6_click_alarmclock": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_alarmclock",
+            "task": "click_alarmclock"
+          },
+          "variant6_click_bell": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 0,
+            "accepted": 5,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_bell",
+            "task": "click_bell"
+          },
+          "variant6_move_can_pot": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 3,
+            "accepted": 0,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_can_pot",
+            "task": "move_can_pot"
+          },
+          "variant6_move_pillbottle_pad": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_pillbottle_pad",
+            "task": "move_pillbottle_pad"
+          },
+          "variant6_move_stapler_pad": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 5,
+            "accepted": 3,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_stapler_pad",
+            "task": "move_stapler_pad"
+          }
+        },
+        "phase": "RUNNING_SCENE_BACKFILL",
+        "models_evaluated_here": false
+      }
+    },
+    "tasks": [
+      {
+        "name": "added8_blocks_ranking_rgb",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_handover_mic",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_mouse_pad",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_object_basket",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_container_plate",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_can_basket",
+        "accepted": 19,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "added8_stack_blocks_two",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_object_scale",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_beat_block_hammer",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_click_alarmclock",
+        "accepted": 3,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_click_bell",
+        "accepted": 6,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_can_pot",
+        "accepted": 1,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_pillbottle_pad",
+        "accepted": 3,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_stapler_pad",
+        "accepted": 4,
+        "complete": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "h20-4": {
+    "gpu": "0, 3911 MiB, 0 %\n1, 3884 MiB, 0 %\n2, 13814 MiB, 100 %\n3, 16811 MiB, 81 %\n4, 16847 MiB, 49 %\n5, 8427 MiB, 0 %\n6, 23221 MiB, 77 %\n7, 16789 MiB, 65 %\n",
+    "apps": "743458, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 3837 MiB\n743562, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 3849 MiB\n3856567, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 8648 MiB\n3946684, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 5136 MiB\n364635, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0, 16802 MiB\n364636, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a, 16838 MiB\n640248, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 2168 MiB\n447013, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 2130 MiB\n1287016, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 4108 MiB\n364637, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 17004 MiB\n4113592, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 2070 MiB\n1949063, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 4126 MiB\n364638, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c, 16778 MiB\n",
+    "nodes": {
+      "h20-1": {
+        "utc": "2026-11-06T09:42:01.206064+00:00",
+        "host": "h20-1",
+        "owner": {
+          "pid": 1500556,
+          "start_ticks": 797489909
+        },
+        "jobs": {
+          "added8_blocks_ranking_rgb": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/blocks_ranking_rgb",
+            "task": "blocks_ranking_rgb",
+            "utc": 1793958042.6345663,
+            "validated_original_exit": true
+          },
+          "added8_handover_mic": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/handover_mic",
+            "task": "handover_mic",
+            "utc": 1793958042.6406705,
+            "validated_original_exit": true
+          },
+          "added8_place_mouse_pad": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_mouse_pad",
+            "task": "place_mouse_pad",
+            "utc": 1793958042.6469555,
+            "validated_original_exit": true
+          },
+          "added8_place_object_basket": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_basket",
+            "task": "place_object_basket",
+            "utc": 1793958042.6534467,
+            "validated_original_exit": true
+          },
+          "added8_place_container_plate": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_container_plate",
+            "task": "place_container_plate",
+            "utc": 1793958042.66101,
+            "validated_original_exit": true
+          },
+          "added8_place_can_basket": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 6,
+            "accepted": 19,
+            "rejected": 10,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_can_basket",
+            "task": "place_can_basket"
+          },
+          "added8_stack_blocks_two": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/stack_blocks_two",
+            "task": "stack_blocks_two",
+            "utc": 1793958042.6689107,
+            "validated_original_exit": true
+          },
+          "added8_place_object_scale": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_scale",
+            "task": "place_object_scale",
+            "utc": 1793958042.6753006,
+            "validated_original_exit": true
+          },
+          "variant6_beat_block_hammer": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 2,
+            "accepted": 18,
+            "rejected": 13,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/beat_block_hammer",
+            "task": "beat_block_hammer"
+          },
+          "variant6_click_alarmclock": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_alarmclock",
+            "task": "click_alarmclock"
+          },
+          "variant6_click_bell": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 0,
+            "accepted": 5,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_bell",
+            "task": "click_bell"
+          },
+          "variant6_move_can_pot": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 3,
+            "accepted": 0,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_can_pot",
+            "task": "move_can_pot"
+          },
+          "variant6_move_pillbottle_pad": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_pillbottle_pad",
+            "task": "move_pillbottle_pad"
+          },
+          "variant6_move_stapler_pad": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 5,
+            "accepted": 3,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_stapler_pad",
+            "task": "move_stapler_pad"
+          }
+        },
+        "phase": "RUNNING_SCENE_BACKFILL",
+        "models_evaluated_here": false
+      },
+      "h20-3": {
+        "utc": "2026-11-06T09:42:02.207958+00:00",
+        "host": "h20-3",
+        "owner": {
+          "pid": 182109,
+          "start_ticks": 864435985
+        },
+        "jobs": {
+          "added8_blocks_ranking_rgb": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/blocks_ranking_rgb",
+            "task": "blocks_ranking_rgb",
+            "utc": 1793958042.6345663,
+            "validated_original_exit": true
+          },
+          "added8_handover_mic": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/handover_mic",
+            "task": "handover_mic",
+            "utc": 1793958042.6406705,
+            "validated_original_exit": true
+          },
+          "added8_place_mouse_pad": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_mouse_pad",
+            "task": "place_mouse_pad",
+            "utc": 1793958042.6469555,
+            "validated_original_exit": true
+          },
+          "added8_place_object_basket": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_basket",
+            "task": "place_object_basket",
+            "utc": 1793958042.6534467,
+            "validated_original_exit": true
+          },
+          "added8_place_container_plate": {
+            "status": "COMPLETE",
+            "host": "h20-1",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_container_plate",
+            "task": "place_container_plate",
+            "utc": 1793958042.66101,
+            "validated_original_exit": true
+          },
+          "added8_place_can_basket": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 6,
+            "accepted": 19,
+            "rejected": 10,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_can_basket",
+            "task": "place_can_basket"
+          },
+          "added8_stack_blocks_two": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/stack_blocks_two",
+            "task": "stack_blocks_two",
+            "utc": 1793958042.6689107,
+            "validated_original_exit": true
+          },
+          "added8_place_object_scale": {
+            "status": "COMPLETE",
+            "host": "h20-3",
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/added8/place_object_scale",
+            "task": "place_object_scale",
+            "utc": 1793958042.6753006,
+            "validated_original_exit": true
+          },
+          "variant6_beat_block_hammer": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 2,
+            "accepted": 18,
+            "rejected": 13,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/beat_block_hammer",
+            "task": "beat_block_hammer"
+          },
+          "variant6_click_alarmclock": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_alarmclock",
+            "task": "click_alarmclock"
+          },
+          "variant6_click_bell": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 0,
+            "accepted": 5,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/click_bell",
+            "task": "click_bell"
+          },
+          "variant6_move_can_pot": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 3,
+            "accepted": 0,
+            "rejected": 1,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_can_pot",
+            "task": "move_can_pot"
+          },
+          "variant6_move_pillbottle_pad": {
+            "status": "RUNNING",
+            "host": "h20-3",
+            "gpu": 1,
+            "accepted": 2,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_pillbottle_pad",
+            "task": "move_pillbottle_pad"
+          },
+          "variant6_move_stapler_pad": {
+            "status": "RUNNING",
+            "host": "h20-1",
+            "gpu": 5,
+            "accepted": 3,
+            "rejected": 0,
+            "root": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106/scenes/variant6/move_stapler_pad",
+            "task": "move_stapler_pad"
+          }
+        },
+        "phase": "RUNNING_SCENE_BACKFILL",
+        "models_evaluated_here": false
+      }
+    },
+    "tasks": [
+      {
+        "name": "added8_blocks_ranking_rgb",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_handover_mic",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_mouse_pad",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_object_basket",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_container_plate",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_can_basket",
+        "accepted": 19,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "added8_stack_blocks_two",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "added8_place_object_scale",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_beat_block_hammer",
+        "accepted": 20,
+        "complete": true,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_click_alarmclock",
+        "accepted": 3,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_click_bell",
+        "accepted": 6,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_can_pot",
+        "accepted": 1,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_pillbottle_pad",
+        "accepted": 3,
+        "complete": false,
+        "attempts": 1
+      },
+      {
+        "name": "variant6_move_stapler_pad",
+        "accepted": 4,
+        "complete": false,
+        "attempts": 1
+      }
+    ]
+  }
+}

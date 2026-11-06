@@ -189,6 +189,7 @@ def collect(root, area, host):
         result['blind_prompt'] = shared_blind_prompt(SHARED, host)
         result['hard_pool'] = shared_hard_pool(SHARED)
         result['blank_pcs'] = shared_hard_pool(SHARED, SHARED/'validation/blank_pcs_20261106')
+        result['scene_backfill'] = [read(p) for p in (SHARED/'validation/h20_scene_backfill_20261106/nodes').glob('*/CURRENT.json')]
     return result
 
 

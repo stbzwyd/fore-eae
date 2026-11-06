@@ -10320,3 +10320,15 @@ hard三任务全部完成（A100-3，同冻结场景，每任务20）：B0锤子
 P/S原空指令及同机bn42参照在A100-2按头号E0之后排；C原空指令在H20-4已实际开跑，只测original/empty。C原E1已完成102/160，来源C_E1_FINAL160.json。bn42续训、6000评测、26任务补采继续。
 
 真实技术记录：支持清单首个CPU汇总使用by_task而实际字段tasks，已修复，无GPU实验受影响；启动时NFS目录可见性导致一次CPU控制器FileExistsError，看门狗恢复，durable workers保留。新增启动器将全局job锁和GPU锁一起传给runner/子进程，并兼容原A100采集锁命名，避免跨主机重复领取；不改任何跟随判据或冻结worker。
+
+
+### 2026-11-06 17:43 北京 GPT执行：H20真空卡补位，推进已批准评测场景
+<!-- gpt-h20-scene-backfill-20261106 -->
+
+用户指出H20大量空卡，实查H20-1最初空6卡、H20-3空8卡，H20-2是他人训练，不碰；H20-4已有作业。H20新扩大CF包未齐，暂不能开扩大训练，先用闲卡并行生成已批准的新增8任务和连续换手6任务专家场景，共14×20=280；模型比较仍在A100，场景冻结种子沿用EVAL_PLAN。
+
+实测快照VERIFIED_FLEET.json：196/280已接收，8任务完成；7任务140场已逐文件SHA核验回传A100，原远端metadata保留。每任务只有attempt0，剩余场景已在H20-1/3运行。新产物实体保存在H20共享/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/h20_scene_backfill_20261106，不写home镜像。看板已纳入此队列，每5分钟更新。
+
+真实故障与修复：初版依赖NFS flock与跨节点本地/proc判活，发生同任务跨机重复启动；专家worker任务锁挡住重复写，但控制metadata host被覆盖。仅暂停CPU控制器，原SIM未杀。已存LIVE_WORKER_ADOPTION，归还原runner身份、归档错误EXIT/STARTED；改为任务固定assigned_host＋每attempt O_EXCL LAUNCH_LEASE防重复。原7个完成任务已用COMPLETE＋原runner EXIT=0确认，回传闭环已实际成功。错误原日志和权重/场景均保留。
+
+入口：eval/h20_scene_backfill_20261106/node.py（H20两节点watchdog），import_scenes.py（A100 CPU自动核验回传）；源代码/metadata与模型cache分开，Git不提交大缓存。没有新增研究方向，没有重开已取消旧线。
