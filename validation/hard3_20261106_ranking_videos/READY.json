@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-06T01:40:15.432754+00:00",
+  "rows": [
+    {
+      "replay_result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hard3_20261106_ranking_videos/scene000_bottleneck42_failure/replay_result.json",
+      "video": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hard3_20261106_ranking_videos/scene000_bottleneck42_failure/evaluation.mp4",
+      "video_sha256": "45ff5922a1e7866c6da36eaa927421864a12c4cb97d815c59b0125190771ab0f",
+      "original_success": false,
+      "replay_success": false,
+      "final_arm_qpos_max_abs_diff": 0.0,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 320,
+            "height": 240,
+            "nb_frames": "1200"
+          }
+        ],
+        "format": {
+          "duration": "120.000000",
+          "size": "972784"
+        }
+      }
+    },
+    {
+      "replay_result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hard3_20261106_ranking_videos/scene000_b0_success/replay_result.json",
+      "video": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hard3_20261106_ranking_videos/scene000_b0_success/evaluation.mp4",
+      "video_sha256": "aeaf3aa4a2529ad4e3f233c7e933cf7da9beb6cdea83f96c2d499a2f0903db3a",
+      "original_success": true,
+      "replay_success": true,
+      "final_arm_qpos_max_abs_diff": 0.0,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 320,
+            "height": 240,
+            "nb_frames": "904"
+          }
+        ],
+        "format": {
+          "duration": "90.400000",
+          "size": "842496"
+        }
+      }
+    }
+  ]
+}
