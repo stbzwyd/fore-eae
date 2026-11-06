@@ -1,0 +1,1136 @@
+{
+  "utc": "2026-11-06T05:23:53.216988+00:00",
+  "scope": "Remaining26, excluding existingCFtrain16 and frozenCF-unseen8",
+  "heldout_tasks": [
+    "adjust_bottle",
+    "place_shoe",
+    "place_object_stand",
+    "stack_blocks_three",
+    "stack_bowls_two",
+    "shake_bottle",
+    "rotate_qrcode",
+    "move_playingcard_away"
+  ],
+  "tasks": [
+    {
+      "task": "dump_bin_bigbin",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/dump_bin_bigbin.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 316,
+        "arm_supported_checked": 50,
+        "object_text_candidates": 166,
+        "object_supported_checked": 72,
+        "motion_text_candidates": 316
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the right arm does not hold deskbin": 50,
+        "object:precondition:the left arm does not hold dustbin": 50,
+        "arm:unsupported:raw Action step": 150,
+        "arm:precondition:the left arm does not hold deskbin": 44,
+        "object:precondition:the right arm does not hold dustbin": 44,
+        "arm:no_semantic_checker:raise": 22
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the trash bin with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the dustbin with the left arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the trash bin with the left arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the dustbin with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "grab_roller",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/grab_roller.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "motion_text_candidates": 200
+      },
+      "ready_for_private_probe": false,
+      "state": "NEEDS_RECIPE_OR_CHECKER",
+      "reasons": {},
+      "examples": [],
+      "annotation_errors": []
+    },
+    {
+      "task": "hanging_mug",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/hanging_mug.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 350,
+        "arm_supported_checked": 50,
+        "object_text_candidates": 250,
+        "object_supported_checked": 100,
+        "motion_text_candidates": 350
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the right arm does not hold mug": 100,
+        "object:precondition:the left arm does not hold rack": 100,
+        "arm:no_semantic_checker:raise": 100,
+        "arm:precondition:the left arm does not hold mug": 100,
+        "object:precondition:the right arm does not hold rack": 50
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the mug with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the rack with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 4,
+          "kind": "object",
+          "caption": "move the left arm back and grasp the rack with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the mug with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "lift_pot",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/lift_pot.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "motion_text_candidates": 300
+      },
+      "ready_for_private_probe": false,
+      "state": "NEEDS_RECIPE_OR_CHECKER",
+      "reasons": {},
+      "examples": [],
+      "annotation_errors": []
+    },
+    {
+      "task": "open_laptop",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/open_laptop.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 231,
+        "arm_supported_checked": 50,
+        "motion_text_candidates": 231
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:no_semantic_checker:open_part": 181
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the laptop lid with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the laptop lid with the left arm"
+        },
+        {
+          "episode": 2,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the laptop lid with the left arm"
+        },
+        {
+          "episode": 3,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the laptop lid with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "open_microwave",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/open_microwave.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 649,
+        "arm_supported_checked": 52,
+        "motion_text_candidates": 649
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:no_semantic_checker:open_part": 595,
+        "arm:precondition:the right arm does not hold microwave": 1,
+        "arm:no_semantic_checker:raise": 1
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the microwave door with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the microwave door with the right arm"
+        },
+        {
+          "episode": 2,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the microwave door with the right arm"
+        },
+        {
+          "episode": 3,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the microwave door with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/pick_diverse_bottles.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "object_text_candidates": 300,
+        "object_supported_checked": 100,
+        "motion_text_candidates": 200
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "object:precondition:the left arm does not hold bottle2": 100,
+        "object:precondition:the right arm does not hold bottle1": 100
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the right bottle with both arms"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left bottle with both arms"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the right bottle with both arms"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left bottle with both arms"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "pick_dual_bottles",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/pick_dual_bottles.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "object_text_candidates": 300,
+        "object_supported_checked": 100,
+        "motion_text_candidates": 200
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "object:precondition:the left arm does not hold bottle2": 100,
+        "object:precondition:the right arm does not hold bottle1": 100
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the right bottle with both arms"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left bottle with both arms"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the right bottle with both arms"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left bottle with both arms"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_a2b_left",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_a2b_left.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 135,
+        "arm_supported_checked": 45,
+        "object_text_candidates": 90,
+        "object_supported_checked": 45,
+        "motion_text_candidates": 135
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the left arm does not hold object": 48,
+        "object:precondition:the right arm does not hold target_object": 24,
+        "arm:precondition:the right arm does not hold object": 42,
+        "object:precondition:the left arm does not hold target_object": 21
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the toy car with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the phone with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the playing cards with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the soap with the left arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_a2b_right",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_a2b_right.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 141,
+        "arm_supported_checked": 47,
+        "object_text_candidates": 94,
+        "object_supported_checked": 47,
+        "motion_text_candidates": 141
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the left arm does not hold object": 60,
+        "object:precondition:the right arm does not hold target_object": 30,
+        "arm:precondition:the right arm does not hold object": 34,
+        "object:precondition:the left arm does not hold target_object": 17
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the stapler with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the wooden block with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the mouse with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the stapler with the left arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_bread_basket",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_bread_basket.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "object_text_candidates": 182,
+        "object_supported_checked": 91,
+        "motion_text_candidates": 336,
+        "arm_text_candidates": 196
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "object:precondition:the left arm does not hold breadbasket": 41,
+        "object:precondition:the right arm does not hold breadbasket": 50,
+        "arm:unsupported:unnamed object": 196
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the bread basket with the left arm and grasp the right bread with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left bread with the left arm and grasp the bread basket with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the bread basket with the left arm and grasp the right bread with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left bread with the left arm and grasp the bread basket with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_bread_skillet",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_bread_skillet.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "object_text_candidates": 250,
+        "object_supported_checked": 100,
+        "motion_text_candidates": 300,
+        "arm_text_candidates": 100
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "object:precondition:the left arm does not hold bread": 52,
+        "object:precondition:the right arm does not hold skillet": 26,
+        "arm:precondition:the right arm does not hold skillet": 26,
+        "arm:precondition:the left arm does not hold bread": 26,
+        "object:precondition:the right arm does not hold bread": 48,
+        "object:precondition:the left arm does not hold skillet": 24,
+        "arm:precondition:the left arm does not hold skillet": 24,
+        "arm:precondition:the right arm does not hold bread": 24
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the bread with both arms"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the skillet with both arms"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the bread with both arms"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the skillet with both arms"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_burger_fries",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_burger_fries.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "object_text_candidates": 600,
+        "object_supported_checked": 300,
+        "motion_text_candidates": 400,
+        "arm_text_candidates": 150
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "object:precondition:the left arm does not hold tray": 50,
+        "object:precondition:the left arm does not hold frenchfries": 100,
+        "object:precondition:the right arm does not hold tray": 50,
+        "object:precondition:the right arm does not hold hamburg": 100,
+        "arm:precondition:the right arm does not hold hamburg": 50,
+        "arm:no_semantic_checker:raise": 100
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the tray with the left arm and grasp the french fries with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the french fries with both arms"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the hamburger with the left arm and grasp the tray with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the hamburger with both arms"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_cans_plasticbox.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "object_text_candidates": 600,
+        "object_supported_checked": 300,
+        "motion_text_candidates": 400,
+        "arm_text_candidates": 200
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "object:precondition:the left arm does not hold plasticbox": 50,
+        "object:precondition:the left arm does not hold object2": 100,
+        "object:precondition:the right arm does not hold plasticbox": 50,
+        "object:precondition:the right arm does not hold object1": 100,
+        "arm:precondition:the right arm does not hold object1": 50,
+        "arm:no_semantic_checker:raise": 100,
+        "arm:no_semantic_checker:retract": 50
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the plastic box with the left arm and grasp the right can with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the right can with both arms"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left can with the left arm and grasp the plastic box with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left can with both arms"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_dual_shoes",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_dual_shoes.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "object_text_candidates": 700,
+        "object_supported_checked": 200,
+        "motion_text_candidates": 350
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "object:precondition:the left arm does not hold shoe_box": 50,
+        "object:precondition:the left arm does not hold right_shoe": 50,
+        "object:precondition:the right arm does not hold shoe_box": 50,
+        "object:precondition:the right arm does not hold left_shoe": 50,
+        "object:unsupported:step is not one frame per primitive": 300
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the shoe box with the left arm and grasp the right shoe with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the right shoe with both arms"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left shoe with the left arm and grasp the shoe box with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left shoe with both arms"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_empty_cup",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_empty_cup.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 250,
+        "motion_text_candidates": 250,
+        "arm_supported_checked": 50,
+        "object_text_candidates": 100,
+        "object_supported_checked": 50
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:no_semantic_checker:preshape": 50,
+        "arm:precondition:the left arm does not hold cup": 54,
+        "object:precondition:the right arm does not hold coaster": 27,
+        "arm:no_semantic_checker:raise": 50,
+        "arm:precondition:the right arm does not hold cup": 46,
+        "object:precondition:the left arm does not hold coaster": 23
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 1,
+          "kind": "arm",
+          "caption": "grasp the cup with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 1,
+          "kind": "object",
+          "caption": "grasp the coaster with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 1,
+          "kind": "arm",
+          "caption": "grasp the cup with the left arm"
+        },
+        {
+          "episode": 1,
+          "step": 1,
+          "kind": "object",
+          "caption": "grasp the coaster with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_fan",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_fan.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 150,
+        "arm_supported_checked": 50,
+        "object_text_candidates": 100,
+        "object_supported_checked": 50,
+        "motion_text_candidates": 150
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the left arm does not hold fan": 54,
+        "object:precondition:the right arm does not hold pad": 27,
+        "arm:precondition:the right arm does not hold fan": 46,
+        "object:precondition:the left arm does not hold pad": 23
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the fan with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the pad with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the fan with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the pad with the left arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "place_phone_stand",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/place_phone_stand.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 100,
+        "arm_supported_checked": 50,
+        "object_text_candidates": 50,
+        "object_supported_checked": 50,
+        "motion_text_candidates": 100
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the right arm does not hold phone": 29,
+        "arm:precondition:the left arm does not hold phone": 21
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the phone with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the phone stand with the left arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the phone with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the phone stand with the left arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "press_stapler",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/press_stapler.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 150,
+        "arm_supported_checked": 50,
+        "motion_text_candidates": 150
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:no_semantic_checker:close": 50,
+        "arm:precondition:the left arm is not at stapler": 28,
+        "arm:precondition:the right arm is not at stapler": 22
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "move the left gripper above the stapler"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "move the right gripper above the stapler"
+        },
+        {
+          "episode": 2,
+          "step": 0,
+          "kind": "arm",
+          "caption": "move the right gripper above the stapler"
+        },
+        {
+          "episode": 3,
+          "step": 0,
+          "kind": "arm",
+          "caption": "move the right gripper above the stapler"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/put_bottles_dustbin.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 687,
+        "object_text_candidates": 711,
+        "object_supported_checked": 237,
+        "motion_text_candidates": 774
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:unsupported:unnamed object": 624,
+        "object:precondition:the left arm does not hold dustbin": 213,
+        "arm:unsupported:raw Action step": 63,
+        "object:precondition:the right arm does not hold dustbin": 261
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the dustbin with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 4,
+          "kind": "object",
+          "caption": "grasp the dustbin with the right arm and move the left arm back"
+        },
+        {
+          "episode": 0,
+          "step": 7,
+          "kind": "object",
+          "caption": "grasp the dustbin with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 11,
+          "kind": "object",
+          "caption": "grasp the dustbin with the right arm and move the left arm back"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "put_object_cabinet",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/put_object_cabinet.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 360,
+        "arm_supported_checked": 90,
+        "object_text_candidates": 315,
+        "object_supported_checked": 90,
+        "motion_text_candidates": 360
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the left arm does not hold cabinet": 180,
+        "object:precondition:the right arm does not hold object": 180,
+        "arm:precondition:the right arm does not hold object": 90,
+        "object:precondition:the left arm does not hold cabinet": 45
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the Rubik's cube with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the cabinet drawer with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 1,
+          "kind": "arm",
+          "caption": "grasp the cabinet drawer with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 1,
+          "kind": "object",
+          "caption": "grasp the Rubik's cube with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "scan_object",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/scan_object.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "object_text_candidates": 250,
+        "object_supported_checked": 100,
+        "motion_text_candidates": 250,
+        "arm_text_candidates": 100
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "object:precondition:the right arm does not hold object": 20,
+        "object:precondition:the left arm does not hold scanner": 40,
+        "arm:precondition:the right arm does not hold object": 20,
+        "arm:precondition:the left arm does not hold scanner": 20,
+        "object:precondition:the left arm does not hold object": 30,
+        "object:precondition:the right arm does not hold scanner": 60,
+        "arm:precondition:the left arm does not hold object": 30,
+        "arm:precondition:the right arm does not hold scanner": 30
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the tea box with both arms"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the scanner with both arms"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the tea box with both arms"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the scanner with both arms"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "shake_bottle_horizontally",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/shake_bottle_horizontally.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 500,
+        "arm_supported_checked": 50,
+        "motion_text_candidates": 500
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the right arm does not hold bottle": 225,
+        "arm:precondition:the left arm does not hold bottle": 225
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the bottle with the right arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the bottle with the left arm"
+        },
+        {
+          "episode": 2,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the bottle with the left arm"
+        },
+        {
+          "episode": 3,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the bottle with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "stack_bowls_three",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/stack_bowls_three.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 531,
+        "arm_supported_checked": 81,
+        "object_text_candidates": 900,
+        "object_supported_checked": 418,
+        "motion_text_candidates": 568
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the left arm does not hold bowl1": 50,
+        "object:precondition:the right arm does not hold bowl2": 67,
+        "object:precondition:the right arm does not hold bowl3": 111,
+        "arm:no_semantic_checker:raise": 150,
+        "arm:precondition:the left arm does not hold bowl2": 64,
+        "object:precondition:the right arm does not hold bowl1": 75,
+        "arm:precondition:the left arm does not hold bowl3": 44,
+        "arm:precondition:the right arm does not hold bowl1": 50,
+        "object:precondition:the left arm does not hold bowl2": 69,
+        "object:precondition:the left arm does not hold bowl3": 86,
+        "arm:precondition:the right arm does not hold bowl3": 56,
+        "object:precondition:the left arm does not hold bowl1": 74,
+        "arm:precondition:the right arm does not hold bowl2": 36
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the right bowl with the left arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the left bowl with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the middle bowl with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 2,
+          "kind": "object",
+          "caption": "place the right bowl next to the middle bowl with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "stamp_seal",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/stamp_seal.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 150,
+        "arm_supported_checked": 50,
+        "object_text_candidates": 100,
+        "object_supported_checked": 50,
+        "motion_text_candidates": 150
+      },
+      "ready_for_private_probe": true,
+      "state": "SUPPORTED_CANDIDATE_NOT_YET_FEASIBLE",
+      "reasons": {
+        "arm:precondition:the right arm does not hold seal": 42,
+        "object:precondition:the left arm does not hold target": 21,
+        "arm:precondition:the left arm does not hold seal": 58,
+        "object:precondition:the right arm does not hold target": 29
+      },
+      "examples": [
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the seal with the right arm"
+        },
+        {
+          "episode": 0,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the pad with the left arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "arm",
+          "caption": "grasp the seal with the left arm"
+        },
+        {
+          "episode": 1,
+          "step": 0,
+          "kind": "object",
+          "caption": "grasp the pad with the right arm"
+        }
+      ],
+      "annotation_errors": []
+    },
+    {
+      "task": "turn_switch",
+      "annotation": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50/turn_switch.json",
+      "training_annotation_episodes": 50,
+      "counts": {
+        "arm_text_candidates": 100,
+        "motion_text_candidates": 100
+      },
+      "ready_for_private_probe": false,
+      "state": "NEEDS_RECIPE_OR_CHECKER",
+      "reasons": {
+        "arm:no_semantic_checker:close": 50,
+        "arm:precondition:the right arm is not at switch": 26,
+        "arm:precondition:the left arm is not at switch": 24
+      },
+      "examples": [],
+      "annotation_errors": []
+    }
+  ],
+  "note": "Static eligibility only. No feasibility or follow label until private-scene expert execution. Motion text candidates are not motion demonstrations; current generic expert only collects arm/object."
+}
