@@ -204,6 +204,8 @@ def collect():
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
                 unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
                     progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
+                p_continuation=read(E/'training/p_continue_20261107/runtime/CURRENT.json'),
+                p_benchmarks=[read(p) for p in (E/'validation/p_continue_20261107/nodes').glob('*/CURRENT.json')],
                 scale_multihost=read(E/'training/scaleup_20261104/multihost_runtime/CURRENT.json'),
                 scale_data_transfer=read(E/'transfers/scaleup_cf_20261106/CURRENT.json'),
                 a100_hard_pool=probe.shared_hard_pool(E,E/'validation/hard3_20261105/a100_runtime'),
@@ -437,6 +439,22 @@ def render(snapshot, now=None):
             row=dict(host=job.get('host'),gpu=str(job.get('gpu')),name=label,workload='data' if name.startswith('scene_') else 'eval',
                 purpose=('新增CF任务对旧模型也是未见CF任务；B0/P/瓶颈迁移比较' if node.get('cohort')=='added8' else '头号证据：未教过换命令的8任务上，B0/P/瓶颈的指令跟随迁移'),progress=progress,
                 started='新冻结评测种子610000000+',eta='按任务完成自动接模型评测',observed=beijing(node.get('utc')))
+            (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
+    pcont=snapshot.get('p_continuation',{})
+    if pcont:
+        if pcont.get('phase')=='RUNNING_P4000_TO9000':
+            row=dict(host=pcont.get('host'),gpu=','.join(map(str,pcont.get('gpus',[]))),name='P普通结构续训 / 4000→9000',workload='train',
+                purpose='同数据同步数对照：区分训练更充分与瓶颈结构收益',progress=f"{pcont.get('step',4000)}/9000更新",started='完整参数/优化器/EMA恢复',eta='开始更新后按实测速度估计',observed=beijing(pcont.get('utc')))
+            (running if age(pcont.get('utc'),now)<=MAX_AGE else uncertain).append(row)
+        elif pcont.get('phase','').startswith('WAIT_'):
+            waits.append(['P普通结构4000→9000',pcont['phase'],'A100-2四张真空卡；已保留空卡文件锁 '+str(pcont.get('reserved_idle_gpus',[])),beijing(pcont.get('utc'))])
+    for node in snapshot.get('p_benchmarks',[]):
+        if node.get('phase')=='WAIT_P9000_TRAINING':
+            waits.append(['P9000同步数基准','WAIT_P9000_TRAINING','完成后自动接E0/E1/hard/CF-unseen/连续换手；复用4000结果',beijing(node.get('utc'))])
+        for name,job in node.get('jobs',{}).items():
+            if job.get('status')!='RUNNING':continue
+            ss=job.get('summary') or {}
+            row=dict(host=node['host'],gpu=str(job.get('gpu')),name=name,workload='eval',purpose='P9000与瓶颈9000的同步数比较；现有冻结协议',progress=f"{ss.get('episodes',ss.get('cases',0))}/{ss.get('expected','?')}场",started='P9000完成后自动开测',eta='按实际进度更新',observed=beijing(node.get('utc')))
             (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
     multi=snapshot.get('scale_multihost',{})
     for arm,assignment in multi.get('assignments',{}).items():

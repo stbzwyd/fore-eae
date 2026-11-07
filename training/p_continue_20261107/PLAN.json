@@ -1,0 +1,23 @@
+{
+  "authorized_by": "user20261107: continue ordinary P to9000 and evaluate current benchmarks",
+  "source_checkpoint": "sep2x2_20261105_plain_s42/4000",
+  "experiment": "pnext_20261107_plain_s42_to9000",
+  "source_recipe": "training/small_pilots_20261105/a100_launch.py p main",
+  "seed": 42,
+  "main_steps": {"start":4000,"end":9000,"additional":5000},
+  "prior_s1_steps": 1000,
+  "data": "unchanged old CF dev8 plus motion,75%standard/25%CF; no expanded data",
+  "resume": "raw params + optimizer moments/count + EMA; learning-rate schedule continues",
+  "schedule": {"warmup_steps":200,"peak_lr":0.000025,"decay_steps":9000,"decay_lr":0.000001},
+  "batch_size":64,
+  "host":"a100-2",
+  "fsdp_devices":4,
+  "save_steps":[6000,8000,9000],
+  "resource_rule":"only truly idle cards; incremental CPU file leases for four-card group; existing experiments finish naturally",
+  "evaluate":["old dev E0 odd80 noise0+noise1","standard E1 frozen160","hard3 frozen60","CF-unseen8 frozen160 noise0+noise1 for P9000 and bn9000","continuous variant6 original/swapped for P9000 and bn9000"],
+  "reuse":"P4000,bn4000,bn9000 existing completed traces; do not retrain or rerun those baselines",
+  "research_question":"How much of observed execution recovery is training duration rather than bottleneck architecture?",
+  "readout":"Compare P4000->P9000 with bn4000->bn9000; then P9000 vs bn9000 on following, original execution and unseen tasks. Preserve any losses and motion-specific tradeoffs.",
+  "expanded_mainline_unchanged":true,
+  "no_new_hyperparameters_or_threshold_gates":true
+}

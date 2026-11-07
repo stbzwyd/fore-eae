@@ -1,0 +1,47 @@
+{
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+  "service": "craft",
+  "interface": "raw_prefix",
+  "variant": "check",
+  "name": "pnext1107_bn9000_shake_bottle_r1",
+  "kind": "e0",
+  "case": "bn9000",
+  "tasks": [
+    "shake_bottle"
+  ],
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "replicate": 1,
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/held8/pnext1107_bn9000_shake_bottle_r1",
+  "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/shake_bottle/panels",
+  "expert_panel": {
+    "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/shake_bottle/expert",
+    "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/shake_bottle/expert/MANIFEST.json",
+    "manifest_sha256": "97f4b35dd95b40043a7c21f06182db68048512dc5d740614f78dcb281b033786"
+  },
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/shake_bottle/MANIFEST.json",
+  "scene_manifest_sha256": "b48e2a0891c12699385e8cb5b637850723ffe6a9eda5da6da14650298e160e14",
+  "batch_id": "pnext_20261107_held8_same_frozen160",
+  "machine": "a100-2",
+  "port_base": 47130
+}
