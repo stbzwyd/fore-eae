@@ -1,0 +1,118 @@
+[
+  {
+    "evaluation_id": "unseen8_20261106_final_r0",
+    "name": "CF-unseen8完整160场：B0/P/bn4000",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster",
+    "eval_batch": "unseen1106 noise rep0",
+    "seed": "training42；noise replicate 0",
+    "eval_set_n": "8任务160场；面板分母各异",
+    "data_change": "旧8任务CF训练，评测8任务没有CF示范",
+    "panels": {
+      "arm": {
+        "B0": 1,
+        "P": 60,
+        "bn42": 44
+      },
+      "object_endpoint": {
+        "B0": 13,
+        "P": 33,
+        "bn42": 27
+      },
+      "grasp_push": {
+        "B0": 12,
+        "P": 85,
+        "bn42": 105
+      },
+      "remaining_motion": {
+        "B0": 0,
+        "P": 0,
+        "bn42": 0
+      },
+      "step": {
+        "B0": 644,
+        "P": 669,
+        "bn42": 662
+      }
+    },
+    "whole": "不是整任务；E0步骤跟随",
+    "verdict": "bn42相对P：push提升、换手/物体下降，剩余motion全0；不能写全面泛化",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261107_1000/HELD8_R0.json"
+    ],
+    "observed_utc": "2026-11-07T01:58:27.283754+00:00"
+  },
+  {
+    "evaluation_id": "unseen8_20261106_final_r1",
+    "name": "CF-unseen8完整160场：B0/P/bn4000",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster",
+    "eval_batch": "unseen1106 noise rep1",
+    "seed": "training42；noise replicate 1",
+    "eval_set_n": "8任务160场；面板分母各异",
+    "data_change": "旧8任务CF训练，评测8任务没有CF示范",
+    "panels": {
+      "arm": {
+        "B0": 1,
+        "P": 61,
+        "bn42": 44
+      },
+      "object_endpoint": {
+        "B0": 13,
+        "P": 32,
+        "bn42": 27
+      },
+      "grasp_push": {
+        "B0": 10,
+        "P": 85,
+        "bn42": 110
+      },
+      "remaining_motion": {
+        "B0": 0,
+        "P": 0,
+        "bn42": 0
+      },
+      "step": {
+        "B0": 646,
+        "P": 669,
+        "bn42": 659
+      }
+    },
+    "whole": "不是整任务；E0步骤跟随",
+    "verdict": "bn42相对P：push提升、换手/物体下降，剩余motion全0；不能写全面泛化",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261107_1000/HELD8_R1.json"
+    ],
+    "observed_utc": "2026-11-07T01:58:27.283770+00:00"
+  },
+  {
+    "evaluation_id": "bn42_continue_20261106_e1_hard_final",
+    "name": "bn42续训6000/9000标准E1与hard3完成",
+    "status": "COMPLETE",
+    "eval_machine": "A100-2:4000/9000;A100-3:6000",
+    "eval_batch": "frozen clean screen2 + hard3",
+    "seed": "42",
+    "eval_set_n": "各160 clean＋各60 hard",
+    "whole": "clean4000/6000/9000=91/113/124；同机hard4000/9000=13/7，6000=10",
+    "verdict": "支持原执行存在训练不足；不支持hard同步改善；步骤面板见单独报告",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261107_1000/BN_CONTINUATION_E1_HARD.json"
+    ],
+    "observed_utc": "2026-11-07T01:58:27.283772+00:00"
+  },
+  {
+    "evaluation_id": "blankpcs1106_C_final80",
+    "name": "C只压缩原指令/空指令同批80场",
+    "status": "COMPLETE",
+    "eval_machine": "h20-4",
+    "eval_batch": "blankpcs1106_C",
+    "seed": "42",
+    "eval_set_n": "80匹配场景×两指令",
+    "whole": "原48/80；空33/80；−18.75pp",
+    "verdict": "支持C执行受语言输入影响，不等价于替代命令跟随成功",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261107_1000/C_BLANK.json"
+    ],
+    "observed_utc": "2026-11-07T01:58:27.283774+00:00"
+  }
+]
