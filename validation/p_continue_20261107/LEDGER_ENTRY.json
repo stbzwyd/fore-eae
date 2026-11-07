@@ -1,0 +1,21 @@
+{
+  "evaluation_id": "p_continue_20261107_registered",
+  "name": "普通结构P4000→9000及同步数核心benchmarks",
+  "status": "QUEUED_WAIT_IDLE_GPUS",
+  "eval_machine": "planned A100-2",
+  "eval_batch": "pnext_20261107_matched_small",
+  "seed": "42",
+  "data_change": "原小数据/75%base25%CF不变，仅延长4000→9000；raw optimizer EMA restore",
+  "train_machine_batch": "A100-2 four idle cards; batch64; same cosine schedule",
+  "eval_set_n": "core E0noise0/1,E1screen2,hard3;P9000+bn9000 held8/variant6;50 jobs",
+  "whole": "No new GPU training result yet; CPU preparation and source copy complete",
+  "verdict": "Direct matched-budget control for better fitting vs architecture; existing large-data experiment unchanged; no new threshold gates",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/p_continue_20261107/PLAN.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/p_continue_20261107/CONFIG.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/CPU_CHECK.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/REGISTERED_STATE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/MANIFEST.json"
+  ],
+  "observed_utc": "2026-11-07T02:28:27.805840+00:00"
+}

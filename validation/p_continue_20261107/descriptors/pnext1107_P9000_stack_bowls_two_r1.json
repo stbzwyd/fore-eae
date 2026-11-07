@@ -1,0 +1,47 @@
+{
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+  "service": "scale",
+  "interface": "raw_prefix",
+  "variant": "check",
+  "name": "pnext1107_P9000_stack_bowls_two_r1",
+  "kind": "e0",
+  "case": "P9000",
+  "tasks": [
+    "stack_bowls_two"
+  ],
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "replicate": 1,
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/held8/pnext1107_P9000_stack_bowls_two_r1",
+  "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/stack_bowls_two/panels",
+  "expert_panel": {
+    "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/stack_bowls_two/expert",
+    "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/stack_bowls_two/expert/MANIFEST.json",
+    "manifest_sha256": "4809f923358a4f92a9af555f293cb5a5e5ef739cadda0b1a2c247ac1951e82ea"
+  },
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/stack_bowls_two/MANIFEST.json",
+  "scene_manifest_sha256": "c6e9bcd661ff3f138c1d4eaea979f7442ff20b1c11d93e1c0fa6eb2ef6b1c65a",
+  "batch_id": "pnext_20261107_held8_same_frozen160",
+  "machine": "a100-2",
+  "port_base": 46430
+}

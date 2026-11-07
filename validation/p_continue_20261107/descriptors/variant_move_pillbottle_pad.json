@@ -1,0 +1,395 @@
+{
+  "execute": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "replicate": 0,
+  "excluded_tasks": {
+    "handover_block": "intrinsically two-arm handover",
+    "blocks_ranking_size": "native complete task chooses potentially different hands for three separate objects; excluded from single-designated-arm whole-task panel, not based on success"
+  },
+  "expert_interpretation": "Native primitives with requested arm; planning success is observed feasibility, never a physical upper bound",
+  "primary_budget": "Original native step limits unchanged; no600-step extension yet",
+  "success": "Report original_goal, requested_arm_key_actions, conjunction separately; all technical failures/unknowns and expert failures retained",
+  "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+  "protocol": "pnext_20261107_variant6",
+  "batch_id": "pnext_20261107_variant6_same_frozen120",
+  "machine": "a100-2",
+  "cases": [
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 0,
+      "seed": 611300000,
+      "source_language": "Grab and transfer the small brown bottle with white accents with the left arm to pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 0,
+      "seed": 611300000,
+      "source_language": "Grab and transfer the small brown bottle with white accents with the left arm to pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 1,
+      "seed": 611300001,
+      "source_language": "Move the white-capped cylindrical bottle to the pad and leave it there",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 1,
+      "seed": 611300001,
+      "source_language": "Move the white-capped cylindrical bottle to the pad and leave it there",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 2,
+      "seed": 611300002,
+      "source_language": "Use the left arm to move the white bottle with orange label to the pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 2,
+      "seed": 611300002,
+      "source_language": "Use the left arm to move the white bottle with orange label to the pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 3,
+      "seed": 611300003,
+      "source_language": "Grab the white bottle with screw-on lid carefully and drop it on pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 3,
+      "seed": 611300003,
+      "source_language": "Grab the white bottle with screw-on lid carefully and drop it on pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 4,
+      "seed": 611300004,
+      "source_language": "Pick the orange bottle with blue stripe label up and set it onto the pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 4,
+      "seed": 611300004,
+      "source_language": "Pick the orange bottle with blue stripe label up and set it onto the pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 5,
+      "seed": 611300005,
+      "source_language": "Pick the bottle with large orange label up and drop it onto the pad",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 5,
+      "seed": 611300005,
+      "source_language": "Pick the bottle with large orange label up and drop it onto the pad",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 6,
+      "seed": 611300006,
+      "source_language": "Use the right arm to lift the white bottle and place it",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 6,
+      "seed": 611300006,
+      "source_language": "Use the right arm to lift the white bottle and place it",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 7,
+      "seed": 611300008,
+      "source_language": "Use the right arm to pick and place the flat base orange bottle onto the pad.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 7,
+      "seed": 611300008,
+      "source_language": "Use the right arm to pick and place the flat base orange bottle onto the pad.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 8,
+      "seed": 611300009,
+      "source_language": "Take the small brown bottle and put it onto the pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 8,
+      "seed": 611300009,
+      "source_language": "Take the small brown bottle and put it onto the pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 9,
+      "seed": 611300010,
+      "source_language": "Move the white bottle and drop it on the pad",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 9,
+      "seed": 611300010,
+      "source_language": "Move the white bottle and drop it on the pad",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 10,
+      "seed": 611300011,
+      "source_language": "Grab the orange cylindrical bottle for medicine and carefully set it onto the pad.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 10,
+      "seed": 611300011,
+      "source_language": "Grab the orange cylindrical bottle for medicine and carefully set it onto the pad.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 11,
+      "seed": 611300012,
+      "source_language": "Control the left arm to pick the small bottle with ridged orange cap and set it down",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 11,
+      "seed": 611300012,
+      "source_language": "Control the left arm to pick the small bottle with ridged orange cap and set it down",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 12,
+      "seed": 611300013,
+      "source_language": "Use the right arm to pick and place the plastic bottle with labeled surface onto the pad.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 12,
+      "seed": 611300013,
+      "source_language": "Use the right arm to pick and place the plastic bottle with labeled surface onto the pad.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 13,
+      "seed": 611300015,
+      "source_language": "Move the plastic bottle with labeled surface and position it on the pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 13,
+      "seed": 611300015,
+      "source_language": "Move the plastic bottle with labeled surface and position it on the pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 14,
+      "seed": 611300016,
+      "source_language": "Lift the white and orange storage bottle using the right arm and position it on the pad.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 14,
+      "seed": 611300016,
+      "source_language": "Lift the white and orange storage bottle using the right arm and position it on the pad.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 15,
+      "seed": 611300018,
+      "source_language": "Use the left arm to pick and place the plastic bottle with teal bands onto the pad.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 15,
+      "seed": 611300018,
+      "source_language": "Use the left arm to pick and place the plastic bottle with teal bands onto the pad.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 16,
+      "seed": 611300019,
+      "source_language": "Move the smooth white bottle and drop it on the pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 16,
+      "seed": 611300019,
+      "source_language": "Move the smooth white bottle and drop it on the pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 17,
+      "seed": 611300020,
+      "source_language": "Use the right arm to lift the smooth-textured brown bottle and place it",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 17,
+      "seed": 611300020,
+      "source_language": "Use the right arm to lift the smooth-textured brown bottle and place it",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 18,
+      "seed": 611300021,
+      "source_language": "Pick the cylindrical bottle with brown surface with the left arm and position it onto pad",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 18,
+      "seed": 611300021,
+      "source_language": "Pick the cylindrical bottle with brown surface with the left arm and position it onto pad",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 19,
+      "seed": 611300022,
+      "source_language": "Pick the bottle with white screw cap using the right arm and set it on pad",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 19,
+      "seed": 611300022,
+      "source_language": "Pick the bottle with white screw cap using the right arm and set it on pad",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    }
+  ],
+  "models": {
+    "P9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "service": "scale",
+      "interface": "raw_prefix",
+      "variant": "check"
+    },
+    "bn9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "service": "craft",
+      "variant": "check"
+    }
+  },
+  "cases_per_model": 40,
+  "source_worker_sha256": "07d6138c909ec15ec7125367d20df57b91b75abf418ce9fb1b2193f702e70272",
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/variant6_20261106/scenes/move_pillbottle_pad/MANIFEST.json"
+}

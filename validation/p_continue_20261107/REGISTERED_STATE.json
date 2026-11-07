@@ -1,0 +1,46 @@
+{
+  "utc": "2026-11-07T02:28:27.805840+00:00",
+  "training": {
+    "phase": "WAIT_FOUR_IDLE_GPUS",
+    "host": "a100-2",
+    "utc": "2026-11-07T02:28:25.828145+00:00",
+    "owner": {
+      "pid": 3188771,
+      "start_ticks": 465201175
+    },
+    "step": 4000,
+    "total": 9000,
+    "metrics": null,
+    "gpus": [],
+    "reserved_idle_gpus": [],
+    "note": "CPU file leases only; existing GPU workers untouched"
+  },
+  "training_watch": {
+    "utc": "2026-11-07T02:28:15.076608+00:00",
+    "pid": 3188771,
+    "controller_failures": 0
+  },
+  "eval_watch": {
+    "utc": "2026-11-07T02:28:15.176305+00:00",
+    "pid": 3188772,
+    "retry": 0
+  },
+  "cpu_check": {
+    "status": "PASS",
+    "gpu_used": false,
+    "raw_prefix_selected_for_new_checkpoint_name": true,
+    "matched_frozen_held8_scene_binding": true,
+    "preserved_schedule_batch_and_resume": true,
+    "jobs": 50
+  },
+  "source_ready": {
+    "status": "READY",
+    "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/sep2x2_20261105_plain_s42/4000",
+    "destination": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/4000",
+    "files": 41,
+    "bytes": 44779791474,
+    "copy": "cp -a --reflink=auto; actual directory/files, no directory symlinks",
+    "raw_params_optimizer_ema_preserved": true,
+    "utc": "2026-11-07T02:26:31.556817+00:00"
+  }
+}

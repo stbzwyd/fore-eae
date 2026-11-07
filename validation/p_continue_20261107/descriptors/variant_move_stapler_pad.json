@@ -1,0 +1,395 @@
+{
+  "execute": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "replicate": 0,
+  "excluded_tasks": {
+    "handover_block": "intrinsically two-arm handover",
+    "blocks_ranking_size": "native complete task chooses potentially different hands for three separate objects; excluded from single-designated-arm whole-task panel, not based on success"
+  },
+  "expert_interpretation": "Native primitives with requested arm; planning success is observed feasibility, never a physical upper bound",
+  "primary_budget": "Original native step limits unchanged; no600-step extension yet",
+  "success": "Report original_goal, requested_arm_key_actions, conjunction separately; all technical failures/unknowns and expert failures retained",
+  "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+  "protocol": "pnext_20261107_variant6",
+  "batch_id": "pnext_20261107_variant6_same_frozen120",
+  "machine": "a100-2",
+  "cases": [
+    {
+      "task": "move_stapler_pad",
+      "episode": 0,
+      "seed": 611500000,
+      "source_language": "Use the left arm to place the small red stapler onto the Black mat",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 0,
+      "seed": 611500000,
+      "source_language": "Use the left arm to place the small red stapler onto the Black mat",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 1,
+      "seed": 611500001,
+      "source_language": "Shift the plastic and metal stapler manually to the Red mat",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 1,
+      "seed": 611500001,
+      "source_language": "Shift the plastic and metal stapler manually to the Red mat",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 2,
+      "seed": 611500002,
+      "source_language": "Stick the compact stapler onto the Yellow colored mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 2,
+      "seed": 611500002,
+      "source_language": "Stick the compact stapler onto the Yellow colored mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 3,
+      "seed": 611500003,
+      "source_language": "Drop the modern design stapler carefully on the Magenta mat",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 3,
+      "seed": 611500003,
+      "source_language": "Drop the modern design stapler carefully on the Magenta mat",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 4,
+      "seed": 611500004,
+      "source_language": "Pick the manual stapler with black base using the right arm and move it to Cyan mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 4,
+      "seed": 611500004,
+      "source_language": "Pick the manual stapler with black base using the right arm and move it to Cyan mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 5,
+      "seed": 611500005,
+      "source_language": "Stick the red stapler for binding papers onto the Magenta colored mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 5,
+      "seed": 611500005,
+      "source_language": "Stick the red stapler for binding papers onto the Magenta colored mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 6,
+      "seed": 611500006,
+      "source_language": "Grab the stapler with rounded edges using the right arm and set it on Blue mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 6,
+      "seed": 611500006,
+      "source_language": "Grab the stapler with rounded edges using the right arm and set it on Blue mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 7,
+      "seed": 611500007,
+      "source_language": "Stick the black stapler for joining pages onto the Magenta colored mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 7,
+      "seed": 611500007,
+      "source_language": "Stick the black stapler for joining pages onto the Magenta colored mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 8,
+      "seed": 611500008,
+      "source_language": "Grab the red top black bottom stapler using the left arm and shift it to Red",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 8,
+      "seed": 611500008,
+      "source_language": "Grab the red top black bottom stapler using the left arm and shift it to Red",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 9,
+      "seed": 611500009,
+      "source_language": "Move the compact bright blue stapler with the right arm to the Magenta mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 9,
+      "seed": 611500009,
+      "source_language": "Move the compact bright blue stapler with the right arm to the Magenta mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 10,
+      "seed": 611500010,
+      "source_language": "Slide the stapler with smooth blue finish to the Yellow colored mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 10,
+      "seed": 611500010,
+      "source_language": "Slide the stapler with smooth blue finish to the Yellow colored mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 11,
+      "seed": 611500011,
+      "source_language": "Carry the red stapler to the Yellow colored mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 11,
+      "seed": 611500011,
+      "source_language": "Carry the red stapler to the Yellow colored mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 12,
+      "seed": 611500012,
+      "source_language": "Move the modern design stapler to the Red mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 12,
+      "seed": 611500012,
+      "source_language": "Move the modern design stapler to the Red mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 13,
+      "seed": 611500013,
+      "source_language": "Use the left arm to grab the red stapler with black base and place it on Yellow mat",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 13,
+      "seed": 611500013,
+      "source_language": "Use the left arm to grab the red stapler with black base and place it on Yellow mat",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 14,
+      "seed": 611500014,
+      "source_language": "the right arm places the modern design stapler on the Magenta mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 14,
+      "seed": 611500014,
+      "source_language": "the right arm places the modern design stapler on the Magenta mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 15,
+      "seed": 611500016,
+      "source_language": "Set the handheld blue and silver stapler onto the Cyan colored mat.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 15,
+      "seed": 611500016,
+      "source_language": "Set the handheld blue and silver stapler onto the Cyan colored mat.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 16,
+      "seed": 611500017,
+      "source_language": "Stick the curved black stapler onto the Black colored mat.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 16,
+      "seed": 611500017,
+      "source_language": "Stick the curved black stapler onto the Black colored mat.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 17,
+      "seed": 611500018,
+      "source_language": "Set the desk stapler with red body down on the Blue mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 17,
+      "seed": 611500018,
+      "source_language": "Set the desk stapler with red body down on the Blue mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 18,
+      "seed": 611500019,
+      "source_language": "Using the right arm, set the stapler with silver staple tray on the Red colored mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 18,
+      "seed": 611500019,
+      "source_language": "Using the right arm, set the stapler with silver staple tray on the Red colored mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 19,
+      "seed": 611500020,
+      "source_language": "Pick up the black stapler for joining pages and place it on Red mat",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 19,
+      "seed": 611500020,
+      "source_language": "Pick up the black stapler for joining pages and place it on Red mat",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    }
+  ],
+  "models": {
+    "P9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "service": "scale",
+      "interface": "raw_prefix",
+      "variant": "check"
+    },
+    "bn9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "service": "craft",
+      "variant": "check"
+    }
+  },
+  "cases_per_model": 40,
+  "source_worker_sha256": "07d6138c909ec15ec7125367d20df57b91b75abf418ce9fb1b2193f702e70272",
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/variant6_20261106/scenes/move_stapler_pad/MANIFEST.json"
+}

@@ -1,0 +1,47 @@
+{
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+  "service": "craft",
+  "interface": "raw_prefix",
+  "variant": "check",
+  "name": "pnext1107_bn9000_place_object_stand_r0",
+  "kind": "e0",
+  "case": "bn9000",
+  "tasks": [
+    "place_object_stand"
+  ],
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "replicate": 0,
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/held8/pnext1107_bn9000_place_object_stand_r0",
+  "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/place_object_stand/panels",
+  "expert_panel": {
+    "root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/place_object_stand/expert",
+    "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/place_object_stand/expert/MANIFEST.json",
+    "manifest_sha256": "8e42dfb2c8ca85884c281e4cb325ba303f4f9c6c0700ae0ec6bc926c85af9904"
+  },
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/scenes/place_object_stand/MANIFEST.json",
+  "scene_manifest_sha256": "f58ae9d7dbd873d6b62d7ae256eb57d431cb524b8b44580e2fedc3afd2c9439f",
+  "batch_id": "pnext_20261107_held8_same_frozen160",
+  "machine": "a100-2",
+  "port_base": 45300
+}
