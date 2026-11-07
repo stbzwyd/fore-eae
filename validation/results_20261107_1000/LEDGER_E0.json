@@ -1,0 +1,15 @@
+{
+  "evaluation_id": "bn42_continue_20261106_e0_final_two_noise",
+  "name": "bn9000旧dev步骤E0两轮重算完成",
+  "status": "COMPLETE",
+  "eval_machine": "A100-2",
+  "eval_batch": "bnext_20261106_9000_e0_noise0_noise1",
+  "seed": "training42；two noise reps",
+  "eval_set_n": "每轮80场：arm49/object51/push90/remaining59/step329",
+  "whole": "完整原生rollout完成，步骤六面板；不是整任务",
+  "verdict": "object及原步骤改善；push52→42/41；remaining25→29/26；不把两次评测噪声当两次训练复现",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261107_1000/BN9000_E0.json"
+  ],
+  "observed_utc": "2026-11-07T01:59:10.668623+00:00"
+}

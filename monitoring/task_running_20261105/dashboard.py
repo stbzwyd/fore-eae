@@ -202,7 +202,7 @@ def collect():
         recovery['started_utc'] = receipt.get('started_utc')
         recovery['exit_recorded'] = (folder/'EXIT.json').exists()
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
-                unseen_e0=dict(nodes=[read(p) for p in (E/'validation/unseen_e0_20261106/nodes').glob('*/CURRENT.json')],
+                unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
                     progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
                 scale_multihost=read(E/'training/scaleup_20261104/multihost_runtime/CURRENT.json'),
                 scale_data_transfer=read(E/'transfers/scaleup_cf_20261106/CURRENT.json'),
@@ -421,20 +421,21 @@ def render(snapshot, now=None):
     unseen=snapshot.get('unseen_e0',{})
     seen_jobs=set()
     for node in unseen.get('nodes',[]):
+        cohort_label='新增8任务' if node.get('cohort')=='added8' else 'CF-unseen8'
         for name,job in node.get('jobs',{}).items():
             if job.get('status')!='RUNNING' or job.get('host')!=node.get('host') or name in seen_jobs:continue
             seen_jobs.add(name)
             if name.startswith('scene_'):
                 task=name.removeprefix('scene_');p=unseen.get('progress',{}).get('tasks',{}).get(task,{})
                 progress=f"专家成功场景 {p.get('accepted',0)}/20；拒绝 {p.get('rejected',0)}"
-                label='CF-unseen8 / 场景 '+task
+                label=cohort_label+' / 场景 '+task
             elif name.startswith('feasibility_'):
-                progress='按相同专家缓存核实可行性';label='CF-unseen8 / 专家反事实 '+name.removeprefix('feasibility_')
+                progress='按相同专家缓存核实可行性';label=cohort_label+' / 专家反事实 '+name.removeprefix('feasibility_')
             else:
                 p=job.get('summary') or {};progress=f"{p.get('episodes',0)}/{p.get('expected',20)} 场"
-                label='CF-unseen8 / '+name.removeprefix('unseen1106_')
+                label=cohort_label+' / '+name.removeprefix('unseen1106_')
             row=dict(host=job.get('host'),gpu=str(job.get('gpu')),name=label,workload='data' if name.startswith('scene_') else 'eval',
-                purpose='头号证据：未教过换命令的8任务上，B0/P/瓶颈的指令跟随迁移',progress=progress,
+                purpose=('新增CF任务对旧模型也是未见CF任务；B0/P/瓶颈迁移比较' if node.get('cohort')=='added8' else '头号证据：未教过换命令的8任务上，B0/P/瓶颈的指令跟随迁移'),progress=progress,
                 started='新冻结评测种子610000000+',eta='按任务完成自动接模型评测',observed=beijing(node.get('utc')))
             (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
     multi=snapshot.get('scale_multihost',{})
