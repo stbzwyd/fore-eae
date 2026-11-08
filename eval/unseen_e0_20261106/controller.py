@@ -152,8 +152,13 @@ def run():
    if COHORT!='held8':
     primary=read(E/'validation/unseen_e0_20261106/nodes'/HOST/'CURRENT.json')
     if any(v.get('status')=='PENDING' for v in primary.get('jobs',{}).values()):free=[]
-   # Dedicated eight-card training queues get first opportunity on a fully free host.
-   if len(free)==8 and read(E/'training/scaleup_20261104/MULTIHOST_RELEASE.json').get('status')=='RELEASED':free=[]
+   # Reserve only an unassigned arm or this host's still-active training arm.
+   # A plain arm already bound to H20 must not idle every free A100 forever.
+   training=E/'training/scaleup_20261104'
+   if len(free)==8 and read(training/'MULTIHOST_RELEASE.json').get('status')=='RELEASED':
+    assignments={a:read(training/'multihost_runtime'/(a+'_HOST.json')) for a in ['fm','bottleneck']}
+    phases=read(training/'multihost_runtime/CURRENT.json').get('arms',{})
+    if any(not v or (v.get('host')==HOST and phases.get(a,{}).get('phase') not in ['ARM_COMPLETE','FAILED','NEEDS_ATTENTION']) for a,v in assignments.items()):free=[]
    for j in sorted(jobs,key=lambda j:j['priority']):
     state=states[j['name']]
     if not free:break

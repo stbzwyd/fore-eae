@@ -454,15 +454,20 @@ def render(snapshot, now=None):
         for name,job in node.get('jobs',{}).items():
             if job.get('status')!='RUNNING':continue
             ss=job.get('summary') or {}
-            row=dict(host=node['host'],gpu=str(job.get('gpu')),name=name,workload='eval',purpose=('扩大瓶颈原执行约束：已有core160同场景' if name.startswith('expandedbn_') else 'P9000与瓶颈9000的同步数比较；现有冻结协议'),progress=f"{ss.get('episodes',ss.get('cases',0))}/{ss.get('expected','?')}场",started='P9000完成后自动开测',eta='按实际进度更新',observed=beijing(node.get('utc')))
+            purpose=('扩大瓶颈hard三任务执行约束' if '_hard_' in name else '扩大瓶颈旧dev步骤跟随' if '_e0_' in name else '扩大瓶颈原执行约束：已有core160同场景') if name.startswith('expandedbn_') else 'P9000与瓶颈9000的同步数比较；现有冻结协议'
+            row=dict(host=node['host'],gpu=str(job.get('gpu')),name=name,workload='eval',purpose=purpose,progress=f"{ss.get('episodes',ss.get('cases',0))}/{ss.get('expected','?')}场",started='模型就绪后自动开测',eta='按实际进度更新',observed=beijing(node.get('utc')))
             (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
     multi=snapshot.get('scale_multihost',{})
     for arm,assignment in multi.get('assignments',{}).items():
         state=multi.get('arms',{}).get(arm,{})
         phase=state.get('phase','')
         if assignment and phase.startswith(('RUNNING','ADOPTING')):
+            metric=state.get('training_metrics',{})
+            target=50 if 'smoke' in phase else 1000 if phase.endswith('_s1') else 9000
+            step=metric.get('step')
+            progress=(f"{phase} · {step}/{target}步" if step is not None else phase+' · 初始化/编译，尚无step记录')
             running.append(dict(host=assignment.get('host'),gpu='0,1,2,3,4,5,6,7',name='扩大训练 / '+arm,workload='train',
-                purpose='342866帧相同数据：普通FM与完整瓶颈主比较',progress=phase,started=beijing(assignment.get('utc')),eta='按实测速度更新',observed=beijing(state.get('utc'))))
+                purpose='342866帧相同数据：普通FM与完整瓶颈主比较',progress=progress,started=beijing(state.get('stage_started_utc',assignment.get('utc'))),eta='按实测速度更新',observed=beijing(state.get('utc'))))
         elif not assignment:
             waits.append(['扩大训练 / '+arm,'等待数据就绪的整机8张真空卡','两臂允许不同机器并行；不是等待用户批准',beijing(multi.get('utc'))])
         elif phase and phase!='ARM_COMPLETE':

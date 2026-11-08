@@ -1,0 +1,58 @@
+[
+  {
+    "evaluation_id": "scaleup_plain_h203_s1_20261108",
+    "name": "扩大普通结构恢复后正式S1已更新",
+    "status": "RUNNING",
+    "eval_machine": "h20-3",
+    "eval_batch": "scaleup_20261104_plain_s42",
+    "seed": 42,
+    "data_change": "同342866帧CF、75/25、S1 1000+main9000；补齐原seed来源，不改配方",
+    "train_machine_batch": "h20-3 / scaleup_20261104_plain_s42",
+    "eval_set_n": "50步smoke完成，正式S1固定快照50/1000",
+    "whole": "尚无plain行为评测",
+    "verdict": "958来源记录补齐；两把控制锁无持有者，不删除锁inode；smoke finite通过且正式更新，失败记录保留",
+    "observed_utc": "2026-11-08T14:07:28.187234+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_2200/PLAIN_TRAINING_LIVE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/unblock_plain_20261108.py"
+    ]
+  },
+  {
+    "evaluation_id": "p9000_bn9000_held8_partial_20261108_2200",
+    "name": "P9000/bn9000 held8新增五任务第二轮匹配",
+    "status": "PARTIAL_MATCHED_TASKS",
+    "seed": 42,
+    "eval_machine": "a100-2",
+    "eval_batch": "pnext_20261107_matched_small",
+    "eval_set_n": "rep1五任务100场；rep0四任务80场另存",
+    "panels": {
+      "arm": "25 vs16 /28",
+      "object": "30 vs29 /78",
+      "push": "44 vs65 /160",
+      "remaining": "0 vs0 /60",
+      "step": "539 vs537 /540"
+    },
+    "whole": "未全8任务；不混合两轮覆盖",
+    "verdict": "普通P换手更高，瓶颈push更高；两轮噪声非训练seed",
+    "observed_utc": "2026-11-08T14:13:28.509294+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_2200/HELD8_PARTIAL_R0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_2200/HELD8_PARTIAL_R1.json"
+    ]
+  },
+  {
+    "evaluation_id": "core_e1_partial5_20261108_2200",
+    "name": "五模型core E1共同五任务100场",
+    "status": "PARTIAL_MATCHED_TASKS",
+    "seed": 42,
+    "eval_machine": "a100-2 and existing A100 baselines",
+    "eval_batch": "Frozen core160 shared100 subset / execution batches explicitly retained",
+    "eval_set_n": "5任务100场，非完整160",
+    "whole": "P4000 61；bn4000 57；P9000 58；bn9000 79；expanded_bn75 /100",
+    "verdict": "部分同场景对照，不作完整160结果；不同数据预算不直接结构归因",
+    "observed_utc": "2026-11-08T14:13:28.509334+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_2200/E1_MATCHED_PARTIAL.json"
+    ]
+  }
+]
