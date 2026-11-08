@@ -1,0 +1,220 @@
+[
+  {
+    "evaluation_id": "expanded_bn_20261108_held8_r0",
+    "name": "扩大瓶颈完整HELD8两轮读数",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster",
+    "eval_batch": "HELD8 frozen160 noise0",
+    "seed": "training42,noise0",
+    "eval_set_n": "8任务160场",
+    "panels": {
+      "arm": {
+        "B0": 1,
+        "P": 60,
+        "bn42": 44,
+        "expanded_bn": 73
+      },
+      "object_endpoint": {
+        "B0": 13,
+        "P": 33,
+        "bn42": 27,
+        "expanded_bn": 49
+      },
+      "grasp_push": {
+        "B0": 12,
+        "P": 85,
+        "bn42": 105,
+        "expanded_bn": 80
+      },
+      "step": {
+        "B0": 644,
+        "P": 669,
+        "bn42": 662,
+        "expanded_bn": 660
+      }
+    },
+    "whole": "E0; not standard whole-task success",
+    "data_change": "扩大CF包342866帧＋S11000/main9000;旧模型数据/步数不同",
+    "verdict": "held8:arm73/73,object49/48;added8:release-close53/60 two reps;matched large plain not yet trained",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/HELD8_R0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/HELD8_MOTION_R0.json"
+    ],
+    "observed_utc": "2026-11-08T07:10:10.362479+00:00"
+  },
+  {
+    "evaluation_id": "expanded_bn_20261108_held8_r1",
+    "name": "扩大瓶颈完整HELD8两轮读数",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster",
+    "eval_batch": "HELD8 frozen160 noise1",
+    "seed": "training42,noise1",
+    "eval_set_n": "8任务160场",
+    "panels": {
+      "arm": {
+        "B0": 1,
+        "P": 61,
+        "bn42": 44,
+        "expanded_bn": 73
+      },
+      "object_endpoint": {
+        "B0": 13,
+        "P": 32,
+        "bn42": 27,
+        "expanded_bn": 48
+      },
+      "grasp_push": {
+        "B0": 10,
+        "P": 85,
+        "bn42": 110,
+        "expanded_bn": 88
+      },
+      "step": {
+        "B0": 646,
+        "P": 669,
+        "bn42": 659,
+        "expanded_bn": 663
+      }
+    },
+    "whole": "E0; not standard whole-task success",
+    "data_change": "扩大CF包342866帧＋S11000/main9000;旧模型数据/步数不同",
+    "verdict": "held8:arm73/73,object49/48;added8:release-close53/60 two reps;matched large plain not yet trained",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/HELD8_R1.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/HELD8_MOTION_R1.json"
+    ],
+    "observed_utc": "2026-11-08T07:10:10.362479+00:00"
+  },
+  {
+    "evaluation_id": "expanded_bn_20261108_added8_r0",
+    "name": "扩大瓶颈完整ADDED8两轮读数",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster",
+    "eval_batch": "ADDED8 frozen160 noise0",
+    "seed": "training42,noise0",
+    "eval_set_n": "8任务160场",
+    "panels": {
+      "arm": {
+        "B0": 9,
+        "P": 36,
+        "bn42": 38,
+        "expanded_bn": 74
+      },
+      "object_endpoint": {
+        "B0": 14,
+        "P": 39,
+        "bn42": 34,
+        "expanded_bn": 88
+      },
+      "grasp_push": {
+        "B0": 10,
+        "P": 95,
+        "bn42": 89,
+        "expanded_bn": 101
+      },
+      "step": {
+        "B0": 853,
+        "P": 874,
+        "bn42": 873,
+        "expanded_bn": 871
+      }
+    },
+    "whole": "E0; not standard whole-task success",
+    "data_change": "扩大CF包342866帧＋S11000/main9000;旧模型数据/步数不同",
+    "verdict": "held8:arm73/73,object49/48;added8:release-close53/60 two reps;matched large plain not yet trained",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/ADDED8_R0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/ADDED8_MOTION_R0.json"
+    ],
+    "observed_utc": "2026-11-08T07:10:10.362479+00:00"
+  },
+  {
+    "evaluation_id": "expanded_bn_20261108_added8_r1",
+    "name": "扩大瓶颈完整ADDED8两轮读数",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster",
+    "eval_batch": "ADDED8 frozen160 noise1",
+    "seed": "training42,noise1",
+    "eval_set_n": "8任务160场",
+    "panels": {
+      "arm": {
+        "B0": 9,
+        "P": 36,
+        "bn42": 38,
+        "expanded_bn": 73
+      },
+      "object_endpoint": {
+        "B0": 14,
+        "P": 39,
+        "bn42": 32,
+        "expanded_bn": 87
+      },
+      "grasp_push": {
+        "B0": 6,
+        "P": 81,
+        "bn42": 84,
+        "expanded_bn": 103
+      },
+      "step": {
+        "B0": 853,
+        "P": 873,
+        "bn42": 860,
+        "expanded_bn": 868
+      }
+    },
+    "whole": "E0; not standard whole-task success",
+    "data_change": "扩大CF包342866帧＋S11000/main9000;旧模型数据/步数不同",
+    "verdict": "held8:arm73/73,object49/48;added8:release-close53/60 two reps;matched large plain not yet trained",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/ADDED8_R1.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/ADDED8_MOTION_R1.json"
+    ],
+    "observed_utc": "2026-11-08T07:10:10.362479+00:00"
+  },
+  {
+    "evaluation_id": "p9000_20261108_held8_partial3",
+    "name": "P9000与bn9000同预算held8前3任务",
+    "status": "PARTIAL_MATCHED_TASKS",
+    "eval_machine": "A100-2",
+    "eval_batch": "pnext1107 frozen held8",
+    "seed": "42",
+    "eval_set_n": "3任务60场×two noise",
+    "whole": "P9000 full E1 unavailable due environment failure; not0success",
+    "verdict": "push13/16 vs31/30 per60;arm19/19 vs10/11 per21;step180/180 both;not full8 task result",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/P9000_HELD8_PARTIAL_R0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/P9000_HELD8_PARTIAL_R1.json"
+    ],
+    "observed_utc": "2026-11-08T07:10:10.362479+00:00"
+  },
+  {
+    "evaluation_id": "variant6_20261108_matched4",
+    "name": "连续换手变体匹配4任务子集",
+    "status": "PARTIAL_TASK_PANEL_COMPLETE",
+    "eval_machine": "A100 cluster",
+    "eval_batch": "variant6 frozen new scenes",
+    "seed": "42",
+    "eval_set_n": "4/6任务,原/换各80",
+    "whole": "换手联合成功ctrl0/P8/bn15 per80；原手ctrl66/P55/bn46 per80；专家换手参考35/80",
+    "verdict": "Partial end-to-end following gain with original-command cost;2 tasks technically incomplete, not model failures",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/VARIANT_MATCHED4.json"
+    ],
+    "observed_utc": "2026-11-08T07:10:10.362479+00:00"
+  },
+  {
+    "evaluation_id": "p9000_and_fm_recovery_20261108",
+    "name": "P9000评测模块导入和H20输入部署故障恢复",
+    "status": "TECHNICAL_RECOVERY_NOT_MODEL_RESULT",
+    "eval_machine": "A100-2;H20-3",
+    "eval_batch": "20261108recovery",
+    "whole": "6 old P9000 core jobs requeued;largeBN coreE1 added;largeFM waiting canonical physical input copy",
+    "verdict": "Preserve all original failures; no zero-success interpretation;CPU handlers and source deployment fixed",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/RECOVERY_20261108.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_20261108/H20_DEPLOY.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/recovery_20261108/P9000_NFS_LOCAL_REQUEUE.json"
+    ],
+    "observed_utc": "2026-11-08T07:10:10.362479+00:00"
+  }
+]

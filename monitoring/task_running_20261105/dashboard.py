@@ -454,7 +454,7 @@ def render(snapshot, now=None):
         for name,job in node.get('jobs',{}).items():
             if job.get('status')!='RUNNING':continue
             ss=job.get('summary') or {}
-            row=dict(host=node['host'],gpu=str(job.get('gpu')),name=name,workload='eval',purpose='P9000与瓶颈9000的同步数比较；现有冻结协议',progress=f"{ss.get('episodes',ss.get('cases',0))}/{ss.get('expected','?')}场",started='P9000完成后自动开测',eta='按实际进度更新',observed=beijing(node.get('utc')))
+            row=dict(host=node['host'],gpu=str(job.get('gpu')),name=name,workload='eval',purpose=('扩大瓶颈原执行约束：已有core160同场景' if name.startswith('expandedbn_') else 'P9000与瓶颈9000的同步数比较；现有冻结协议'),progress=f"{ss.get('episodes',ss.get('cases',0))}/{ss.get('expected','?')}场",started='P9000完成后自动开测',eta='按实际进度更新',observed=beijing(node.get('utc')))
             (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
     multi=snapshot.get('scale_multihost',{})
     for arm,assignment in multi.get('assignments',{}).items():
@@ -465,8 +465,10 @@ def render(snapshot, now=None):
                 purpose='342866帧相同数据：普通FM与完整瓶颈主比较',progress=phase,started=beijing(assignment.get('utc')),eta='按实测速度更新',observed=beijing(state.get('utc'))))
         elif not assignment:
             waits.append(['扩大训练 / '+arm,'等待数据就绪的整机8张真空卡','两臂允许不同机器并行；不是等待用户批准',beijing(multi.get('utc'))])
+        elif phase and phase!='ARM_COMPLETE':
+            waits.append(['扩大训练 / '+arm+' @ '+assignment.get('host','?'),phase,'补齐规范共享盘输入后自动启动；实际训练状态另列',beijing(state.get('utc'))])
     transfer=snapshot.get('scale_data_transfer',{})
-    if transfer.get('status')=='SENDING':
+    if transfer.get('status')=='SENDING' and read(E/'transfers/scaleup_cf_20261106/READY.json').get('status') not in ['COMPLETE','ALL_FILES_VERIFIED']:
         waits.append(['扩大CF包→H20共享/data','压缩传输中',f"已校验 {transfer.get('verified_bytes',0)/1e9:.2f}/{transfer.get('total_bytes',1)/1e9:.2f} GB原始数据",beijing(transfer.get('utc'))])
     extra=snapshot.get('cf_extra26',{})
     extra_pack=bool(extra.get('bulk') and extra['bulk'].get('terminal',-1)>=extra['bulk'].get('expected',1))

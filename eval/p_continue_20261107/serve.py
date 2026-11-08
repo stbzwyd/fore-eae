@@ -5,7 +5,7 @@ E=Path(__file__).resolve().parents[2]
 def main():
  p=argparse.ArgumentParser(add_help=False);p.add_argument('--hard-service',choices=['pilot','craft','plain'],required=True);a,rest=p.parse_known_args()
  if a.hard_service=='pilot':
-  target=E/'training/scaleup_20261104/serve_scale.py';sys.argv=[str(target),*rest,'--interface','raw_prefix'];runpy.run_path(str(target),run_name='__main__')
+  target=E/'training/scaleup_20261104/serve_scale.py';sys.path.insert(0,str(target.parent));sys.argv=[str(target),*rest,'--interface','raw_prefix'];runpy.run_path(str(target),run_name='__main__')
  else:
   sys.path.insert(0,str(E/'training'));sys.path.insert(0,str(E/'eval/craft_h20_20261101'))
   from isolated_boot import run

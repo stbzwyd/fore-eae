@@ -26,6 +26,15 @@ spec=importlib.util.spec_from_file_location('scale_existing_queue',ROOT/'trainin
 core=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(core)
 core.HERE=HERE; core.RUNTIME=RUNTIME
+if socket.gethostname().startswith('dsw-'):
+    def shared_progress(message):
+        journal=Path('/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_20261104')
+        journal.mkdir(parents=True,exist_ok=True)
+        with (journal/'events.lock').open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            with (journal/'EVENTS.jsonl').open('a') as out:out.write(json.dumps(dict(utc=core.utc(),host=socket.gethostname(),message=message),ensure_ascii=False)+'\n')
+    core.progress=shared_progress
+
 NAMES={a:f'scaleup_20261104_{label}_s42' for a,label in [('fm','plain'),('bottleneck','bottleneck')]}
 JOBS=[(f'{arm}_{stage}', ['--arm',arm,'--stage','s1' if stage=='smoke50' else stage,
                         *(['--smoke-steps','50'] if stage=='smoke50' else [])])
@@ -330,7 +339,8 @@ if __name__=='__main__':
         def host_acquire(gpus):
             handles=[]
             try:
-                paths=[ROOT/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname()/f'gpu{g}.lock' for g in gpus]
+                lock_root=Path('/data/yandong.wang/workspace/fore/h20_shared_20261104') if socket.gethostname().startswith('dsw-') else ROOT
+                paths=[lock_root/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname()/f'gpu{g}.lock' for g in gpus]
                 if socket.gethostname()=='deepx-a100-40g-3':
                     paths += [ROOT/'validation/recovery_20261026'/f'gpu{g}.lock' for g in gpus]
                 elif socket.gethostname().startswith('deepx-a100-'):

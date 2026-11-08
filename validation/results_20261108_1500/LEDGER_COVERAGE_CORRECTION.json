@@ -1,0 +1,18 @@
+{
+  "evaluation_id": "p9000_20261108_held8_partial_coverage_correction",
+  "name": "更正动态读取时两轮覆盖：r0四任务、r1三任务",
+  "status": "PARTIAL_MATCHED_TASKS_CORRECTION",
+  "eval_machine": "A100-2",
+  "eval_batch": "pnext1107 frozen held8",
+  "seed": "42",
+  "eval_set_n": "r0:4任务80场;r1:3任务60场",
+  "whole": "E0 partial;P9000 core E1 still pending",
+  "verdict": "r0 P/bn:push29/51 per120,arm21/13 per25,object27/21 per61,step400/399 per400;r1:push16/30 per60,arm19/11 per21;original sourceJSON retained unchanged",
+  "correction_of": "p9000_20261108_held8_partial3",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/P9000_HELD8_PARTIAL_R0.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/P9000_HELD8_PARTIAL_R1.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/REPORT.md"
+  ],
+  "observed_utc": "2026-11-08T07:11:03.311707+00:00"
+}
