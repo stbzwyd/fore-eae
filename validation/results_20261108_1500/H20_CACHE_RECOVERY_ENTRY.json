@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "scaleup_h20_fm_copying_cache_recovery_20261108",
+  "name": "扩大普通FM数据加载技术恢复",
+  "status": "TECHNICAL_FAILURE_RECOVERY_RUNNING",
+  "eval_machine": "h20-3",
+  "eval_batch": "scaleup_20261104_plain_s42",
+  "seed": 42,
+  "data_change": "移出并保留复制残片和坏派生Arrow缓存；原2500份parquet、数据比例、损失与时间戳检查不变",
+  "eval_set_n": "原始549787帧；坏目录缓存550118帧；新显式构建549787帧/0边界错误",
+  "whole": "尚无正式plain训练结果；等待重建恢复",
+  "verdict": "技术失败不作为模型负结果。观察到残片被当作第2501份parquet；恢复脚本与全部失败保留",
+  "observed_utc": "2026-11-08T07:37:27.159158+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/REPORT.md",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/recover_h20_arrow_cache_20261108.py"
+  ]
+}
