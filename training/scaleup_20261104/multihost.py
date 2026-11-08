@@ -13,7 +13,27 @@ def capture(host,code,timeout=35):
  if r.returncode:raise RuntimeError(r.stderr[-1200:])
  return json.loads(r.stdout)
 def snapshot(host):
- code="import json,socket,sys;from pathlib import Path;E=Path("+repr(str(E))+");sys.path.insert(0,str(E/'eval/gpu_pool_20261104'));import common as c;r=c.gpu_snapshot();p=E/'training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1/DATA_READY.json';r['data_ready']=p.exists() and json.loads(p.read_text()).get('status')=='READY';r['arms']={a:json.loads(q.read_text()) if q.exists() else {} for a in ['fm','bottleneck'] for q in [E/'training/scaleup_20261104/runtime/arms'/a/'CURRENT.json']};print(json.dumps(r))"
+ code="""import json,socket,sys
+from pathlib import Path
+E=Path("""+repr(str(E))+""")
+sys.path.insert(0,str(E/'eval/gpu_pool_20261104'))
+import common as c
+r=c.gpu_snapshot()
+p=E/'training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1/DATA_READY.json'
+r['data_ready']=p.exists() and json.loads(p.read_text()).get('status')=='READY'
+r['arms']={}
+for arm in ['fm','bottleneck']:
+ q=E/'training/scaleup_20261104/runtime/arms'/arm/'CURRENT.json'
+ d=json.loads(q.read_text()) if q.exists() else {}
+ phase=d.get('phase','')
+ label=phase.removeprefix('RUNNING_').removeprefix('ADOPTING_')
+ receipt=E/'training/scaleup_20261104/runtime/arms'/arm/'jobs'/label/'STARTED.json'
+ if receipt.is_file():d['stage_started_utc']=json.loads(receipt.read_text()).get('started_utc')
+ if label==arm+'_smoke50':label=arm+'_s1_smoke50'
+ metric=E/'training/scaleup_20261104/runtime/metrics'/label/'STEP.json'
+ if metric.is_file():d['training_metrics']=json.loads(metric.read_text())
+ r['arms'][arm]=d
+print(json.dumps(r))"""
  try:return dict(status='OK',**capture(host,code))
  except Exception as ex:return dict(status='UNREACHABLE',error=repr(ex),utc=now())
 def run():
@@ -39,6 +59,17 @@ def run():
      receipt=dict(host=host,arm=arm,utc=now(),command=cmd,launch=result,recipe='Frozen342866 pack, S1 1000 + main9000, seed42 batch64 FSDP8');put(W/(arm+'_HOST.json'),receipt);assignments[arm]=receipt;claimed.add(host);break
    phases={a:(state.get(v.get('host'),{}).get('arms',{}).get(a,{}) if v else {}) for a,v in assignments.items()}
    put(W/'CURRENT.json',dict(utc=now(),status='RUNNING_OR_WAIT_DATA_READY_EIGHT_GPUS',assignments=assignments,arms=phases,hosts=state))
-   if all(v.get('phase') in ['ARM_COMPLETE','FAILED','NEEDS_ATTENTION'] for v in phases.values()):return
+   for arm,phase in phases.items():
+    if phase.get('phase') not in ['FAILED','NEEDS_ATTENTION']:continue
+    alert=W/(arm+'_NEEDS_ATTENTION.json')
+    if read(alert).get('failed_utc')!=phase.get('utc'):
+     put(alert,dict(utc=now(),failed_utc=phase.get('utc'),host=assignments[arm].get('host'),state=phase,
+         reason='Trainer stopped; retain failure, do not silently treat supervisor presence as training'))
+     guard=W/'progress_append.lock'
+     with guard.open('a') as lock:
+      fcntl.flock(lock,fcntl.LOCK_EX)
+      with (E/'docs/G4_PROGRESS.md').open('a') as out:
+       out.write('\n扩大训练停止告警 '+now()+'：'+arm+' @ '+str(assignments[arm].get('host'))+' '+str(phase.get('error',phase.get('phase')))+'；失败原件保留，等待具体故障修复。\n')
+   if all(v.get('phase')=='ARM_COMPLETE' for v in phases.values()):return
    time.sleep(30)
 if __name__=='__main__':run()
