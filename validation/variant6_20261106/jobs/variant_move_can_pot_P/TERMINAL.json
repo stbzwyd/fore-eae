@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETE",
+  "host": "a100-1",
+  "summary": {
+    "status": "COMPLETE",
+    "schedule_finished": true,
+    "valid_complete": true,
+    "measurement_complete": true,
+    "complete": true,
+    "cases": 40,
+    "expected": 40,
+    "outcomes": {
+      "success": 16,
+      "execution_failed": 24,
+      "plan_failed": 0,
+      "technical_error": 0,
+      "attribution_unknown": 0
+    },
+    "manifest_sha256": "c5ddd211fca0d0eb8dd31d9fe053a0facfda878098dee7628fd4d6fe8b36891a",
+    "utc": "2026-11-08T02:36:37.416624+00:00",
+    "phase": "policy",
+    "model": "P",
+    "all_fixed_cases_retained": true
+  },
+  "recovered_from_verified_complete_output": {
+    "recovered_utc": "2026-11-08T14:26:01.716497+00:00",
+    "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/variant6_20261106/results/move_can_pot/P/validation/craft_variant_r4_20261101/P/summary.json",
+    "sha256": "886a424facdb9d8e755bcdcf794ec96647956b6941bdde0e21c3118f2a5dc544",
+    "cases": 40
+  }
+}

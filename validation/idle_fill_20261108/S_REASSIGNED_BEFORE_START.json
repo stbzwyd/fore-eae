@@ -1,0 +1,53 @@
+{
+  "jobs": [
+    {
+      "name": "idle1108_blank_S_original",
+      "kind": "blank",
+      "assigned_host": "a100-1",
+      "priority": [
+        6,
+        1,
+        0
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1108_blank_S_original/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1108_blank_S_original.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blank_pcs_20261106/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1108_blank_S_original.json",
+        "--gpus",
+        "{gpu}"
+      ],
+      "idle_fill_addon": true
+    },
+    {
+      "name": "idle1108_blank_S_empty",
+      "kind": "blank",
+      "assigned_host": "a100-1",
+      "priority": [
+        6,
+        1,
+        1
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1108_blank_S_empty/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1108_blank_S_empty.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blank_pcs_20261106/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1108_blank_S_empty.json",
+        "--gpus",
+        "{gpu}"
+      ],
+      "idle_fill_addon": true
+    }
+  ],
+  "from_host": "a100-1",
+  "to_host": "h20-2",
+  "reason": "H20-2 idle cards; copy only S params/assets, add same-host ctrl42 pair"
+}

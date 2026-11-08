@@ -384,7 +384,8 @@ def render(snapshot, now=None):
     for location, panel, hard in [('H20','hard',remote.get('hard_pool', {})),
             ('A100','hard',snapshot.get('a100_hard_pool', {})),('A100','bn42',snapshot.get('bn42_confirmation', {})),
             ('A100','continuation',snapshot.get('continuation_evaluation',{})),
-            ('A100','blank',snapshot.get('blank_pcs',{})),('H20','blank',remote.get('blank_pcs',{}))]:
+            ('A100','blank',snapshot.get('blank_pcs',{})),('H20','blank',remote.get('blank_pcs',{})),
+            ('H20','idle_blank',remote.get('idle_fill',{})),('H20','idle_blank',remote.get('idle_fill2',{}))]:
         for job in hard.get('jobs', []):
             row = dict(host=job['host'], gpu=str(job.get('gpu', '?')), name=job['name'], workload='eval',
                 purpose=('bn42补测：一轮标准E0及E1，固定面板/噪声与P匹配' if panel=='bn42' else
@@ -396,6 +397,7 @@ def render(snapshot, now=None):
             transport_fresh = (age(snapshot.get('observed_utc'),now)<=MAX_AGE if location=='A100' else
                 not remote.get('connection_error') and age(remote.get('observed_utc'), now)<=MAX_AGE)
             if panel=='blank':row['purpose']='支撑：P/C/S原指令与空指令的语言依赖；只用original/empty'
+            if panel=='idle_blank':row['purpose']='原指令/空指令80场配对；同机ctrl42参照'
             if panel=='continuation':row['purpose']='支撑：bn42续训6000/9000的原执行与hard趋势'
             fresh = transport_fresh and age(job.get('utc'), now)<=MAX_AGE
             (running if fresh else uncertain).append(row)
@@ -454,8 +456,16 @@ def render(snapshot, now=None):
         for name,job in node.get('jobs',{}).items():
             if job.get('status')!='RUNNING':continue
             ss=job.get('summary') or {}
-            purpose=('扩大瓶颈hard三任务执行约束' if '_hard_' in name else '扩大瓶颈旧dev步骤跟随' if '_e0_' in name else '扩大瓶颈原执行约束：已有core160同场景') if name.startswith('expandedbn_') else 'P9000与瓶颈9000的同步数比较；现有冻结协议'
-            row=dict(host=node['host'],gpu=str(job.get('gpu')),name=name,workload='eval',purpose=purpose,progress=f"{ss.get('episodes',ss.get('cases',0))}/{ss.get('expected','?')}场",started='模型就绪后自动开测',eta='按实际进度更新',observed=beijing(node.get('utc')))
+            if '_variant_' in name and not ss.get('complete'):
+                definitions=read(E/'validation/p_continue_20261107/MANIFEST.json').get('jobs',[])
+                definition=next((j for j in definitions if j['name']==name),{})
+                if definition.get('summary'):
+                    heartbeat=read(Path(definition['summary']).parent/'heartbeat.json')
+                    if heartbeat:ss=dict(ss,cases=heartbeat.get('completed',0),expected=40)
+            eval_purpose=('扩大瓶颈hard三任务执行约束' if '_hard_' in name else '扩大瓶颈旧dev步骤跟随' if '_e0_' in name else '扩大瓶颈原执行约束：已有core160同场景') if name.startswith('expandedbn_') else 'P9000与瓶颈9000的同步数比较；现有冻结协议'
+            if name.startswith('idle1108_blank_'):eval_purpose='原指令/空指令80场配对；同机ctrl42参照'
+            if '_variant_' in name:eval_purpose='连续换手六任务：任务完成、指定手、两者满足分列'
+            row=dict(host=node['host'],gpu=str(job.get('gpu')),name=name,workload='eval',purpose=eval_purpose,progress=f"{ss.get('episodes',ss.get('cases',0))}/{ss.get('expected','?')}场",started='模型就绪后自动开测',eta='按实际进度更新',observed=beijing(node.get('utc')))
             (running if age(node.get('utc'),now)<=MAX_AGE else uncertain).append(row)
     multi=snapshot.get('scale_multihost',{})
     for arm,assignment in multi.get('assignments',{}).items():

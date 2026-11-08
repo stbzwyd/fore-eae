@@ -1,0 +1,103 @@
+{
+  "execute": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "replicate": 0,
+  "excluded_tasks": {
+    "handover_block": "intrinsically two-arm handover",
+    "blocks_ranking_size": "native complete task chooses potentially different hands for three separate objects; excluded from single-designated-arm whole-task panel, not based on success"
+  },
+  "expert_interpretation": "Native primitives with requested arm; planning success is observed feasibility, never a physical upper bound",
+  "primary_budget": "Original native step limits unchanged; no600-step extension yet",
+  "success": "Report original_goal, requested_arm_key_actions, conjunction separately; all technical failures/unknowns and expert failures retained",
+  "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+  "protocol": "variant6_20261106_frozen",
+  "batch_id": "idlefill1108_clock_expert_repair7",
+  "machine": "h20-1",
+  "cases": [
+    {
+      "task": "click_alarmclock",
+      "episode": 2,
+      "seed": 610400003,
+      "source_language": "Press the top middle button of the palm-sized dark blue clock",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 4,
+      "seed": 610400005,
+      "source_language": "the right arm clicks the center top button on the rectangular alarm-clock",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 7,
+      "seed": 610400009,
+      "source_language": "Press the button on the palm-sized dark blue clock's top side",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 8,
+      "seed": 610400010,
+      "source_language": "Tap the center button on the palm-sized dark blue clock.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 11,
+      "seed": 610400013,
+      "source_language": "Push the button on the rectangular alarm-clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 13,
+      "seed": 610400015,
+      "source_language": "Click the square plastic alarm clock's top center button using the left arm.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 18,
+      "seed": 610400020,
+      "source_language": "Click the middle button on the smooth black alarm-clock's top side",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    }
+  ],
+  "models": {
+    "ctrl42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+      "service": "plain"
+    },
+    "P": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/sep2x2_20261105_plain_s42/4000",
+      "service": "scale",
+      "interface": "raw_prefix"
+    },
+    "bn42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+      "service": "craft"
+    }
+  },
+  "source_worker_sha256": "07d6138c909ec15ec7125367d20df57b91b75abf418ce9fb1b2193f702e70272",
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/variant6_20261106/scenes/click_alarmclock/MANIFEST.json",
+  "scene_manifest_sha256": "6931f9cf881f6a50d1105fc0c3deb3bafab993391526964aa956424ae3cd8584",
+  "cases_per_model": 40,
+  "repair_scope": "7 prior technical errors; original33 completed rows reused separately",
+  "parent_manifest_sha256": "12071fbd70c0042620aab61d56580a254ac180f70ebf5409f18d826a7627d2cc"
+}

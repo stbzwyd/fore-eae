@@ -1,0 +1,36 @@
+[
+  {
+    "evaluation_id": "idlefill_20261108_variant_blank_dispatch",
+    "name": "空卡补派变体与空指令；原plain不中断",
+    "status": "RUNNING",
+    "seed": 42,
+    "eval_machine": "a100-1 + h20-1；每模型两指令条件同机",
+    "eval_batch": "idlefill_20261108_variant_frozen6 / idlefill1108_h201_blank80 / idlefill_20261108_a1001_blank80",
+    "eval_set_n": "新三模型各6任务×40变体场景；7种模型原/空各80场，ctrl两机参照",
+    "whole": "A1001八项变体运行；H201六项空指令运行；A100新模型空指令已排队",
+    "verdict": "plain held8先于新低优先领取；旧失败保留；未改成功判据",
+    "observed_utc": "2026-11-08T14:39:27.312653+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/REGISTERED_A100.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/H20_MANIFEST.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/H20_DEPLOYED_LIVE.json"
+    ]
+  },
+  {
+    "evaluation_id": "variant6_20261106_baselines_recovered_complete",
+    "name": "六任务连续换手旧对照补齐",
+    "status": "COMPLETE_WITH_DOCUMENTED_EXPERT_REPAIR",
+    "seed": 42,
+    "eval_machine": "原A100策略结果复用；clock专家7场H20-1修复",
+    "eval_batch": "variant6_20261106_frozen + idlefill1108_clock_expert_repair7",
+    "eval_set_n": "每模型原手120、换手120",
+    "whole": "换手联合 ctrl0/P15/bn22 /120；原手联合 ctrl102/P91/bn78 /120；专家39/120换手、119/120原手",
+    "verdict": "旧move_can P有完整有效结果，错误terminal归档更正；clock缺抓取pose只修规划失败分类；专家为流程参考",
+    "observed_utc": "2026-11-08T14:39:27.312813+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/VARIANT_MATCHED6_BASELINES.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/H20_DEPLOYED_LIVE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/MOVE_CAN_P_RECOVERY.json"
+    ]
+  }
+]

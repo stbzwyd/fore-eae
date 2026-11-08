@@ -1,0 +1,65 @@
+{
+  "models": {
+    "expert": {
+      "standard": {
+        "n": 120,
+        "task_completed": 119,
+        "requested_arm": 119,
+        "both": 119
+      },
+      "swap": {
+        "n": 120,
+        "task_completed": 39,
+        "requested_arm": 43,
+        "both": 39
+      }
+    },
+    "ctrl42": {
+      "standard": {
+        "n": 120,
+        "task_completed": 102,
+        "requested_arm": 115,
+        "both": 102
+      },
+      "swap": {
+        "n": 120,
+        "task_completed": 100,
+        "requested_arm": 0,
+        "both": 0
+      }
+    },
+    "P": {
+      "standard": {
+        "n": 120,
+        "task_completed": 91,
+        "requested_arm": 107,
+        "both": 91
+      },
+      "swap": {
+        "n": 120,
+        "task_completed": 20,
+        "requested_arm": 37,
+        "both": 15
+      }
+    },
+    "bn42": {
+      "standard": {
+        "n": 120,
+        "task_completed": 78,
+        "requested_arm": 101,
+        "both": 78
+      },
+      "swap": {
+        "n": 120,
+        "task_completed": 30,
+        "requested_arm": 41,
+        "both": 22
+      }
+    }
+  },
+  "tasks": 6,
+  "cases_per_condition": 120,
+  "reused_existing_policy_results": true,
+  "expert_repair_mixed_machine": "original33 clock rows A100; 7 replanned H20-1; no original sources overwritten",
+  "repair_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/H20_DEPLOYED_LIVE.json"
+}

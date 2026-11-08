@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "idlefill_20261108_S_blank_reassigned_before_start",
+  "name": "S空指令移交H20-2及同机ctrl参照",
+  "status": "TRANSFER_RUNNING_EVAL_REGISTERED",
+  "seed": 42,
+  "eval_machine": "h20-2",
+  "eval_batch": "idlefill1108_h202_blank80",
+  "eval_set_n": "S、ctrl42各original/empty80场",
+  "data_change": "不改模型；只将现有S参数/assets写H20共享/data，旧A100未启动描述符保留",
+  "whole": "S权重传输中，SHA完成自动开四项；无GPU占位",
+  "verdict": "更正679分配位置；A1001其他8项空指令继续排变体后；plain held8优先不变",
+  "correction_of": "679",
+  "observed_utc": "2026-11-08T14:46:51.516258+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/S_REASSIGNED_BEFORE_START.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/idle_fill_20261108/H20_2_MANIFEST.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/idle_fill_20261108/S_CURRENT.json"
+  ]
+}
