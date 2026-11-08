@@ -7,9 +7,9 @@ spec=importlib.util.spec_from_file_location('pnext_server_route',H/'serve.py');m
 args=['serve.py','--hard-service','pilot','--checkpoint','/unknown/new_name/9000','--port','1234','--ready','/cpu_only']
 with mock.patch.object(sys,'argv',args),mock.patch.object(m.runpy,'run_path') as runner:
  m.main();assert runner.call_args.args[0]==str(E/'training/scaleup_20261104/serve_scale.py');assert sys.argv[-2:]==['--interface','raw_prefix'];assert '--hard-service' not in sys.argv;assert str(E/'training/scaleup_20261104') in sys.path
-jobs=json.loads((W/'MANIFEST.json').read_text())['jobs'];assert len([j for j in jobs if not j.get('mainline_expanded')])==50
+jobs=json.loads((W/'MANIFEST.json').read_text())['jobs'];assert len([j for j in jobs if not j.get('mainline_expanded') and not j.get('idle_fill_addon')])==50
 assert sum(x['kind']=='held8' for x in jobs)==32
-assert sum(x['kind']=='variant' for x in jobs)==12
+assert sum(x['kind']=='variant' and not x.get('idle_fill_addon') for x in jobs)==12
 original=json.loads((E/'validation/unseen_e0_20261106/descriptors/unseen1106_P_adjust_bottle_r0.json').read_text())
 new=json.loads(Path(next(x['descriptor'] for x in jobs if x['kind']=='held8' and x['model']=='P9000' and x['task']=='adjust_bottle' and x['replicate']==0)).read_text())
 for key in ['tasks','episodes','expert_panel','scene_panel','scene_manifest_sha256']:assert original[key]==new[key]

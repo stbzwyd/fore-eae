@@ -6,7 +6,7 @@ HERE=Path(__file__).resolve().parent;E=HERE.parents[1];EV=E/'eval';sys.path[:0]=
 def main():
  p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpu',type=int,required=True);p.add_argument('--plan',action='store_true');a=p.parse_args();job=json.loads(a.job.read_text());out=Path(job['out']).resolve();host=socket.gethostname()
  if a.plan:print(json.dumps({'status':'PLAN','job':str(a.job),'output':str(out),'gpu':a.gpu,'gpu_started':False}));return
- allowed={'deepx-a100-40g-1','deepx-a100-40g-2','deepx-a100-40g-3','dsw-256310-866b558db4-kvnfm','dsw-256313-7c5577578f-l44qk'}
+ allowed={'deepx-a100-40g-1','deepx-a100-40g-2','deepx-a100-40g-3','dsw-256308-895bf55d5-cv7pl','dsw-256309-594799c9bb-hrf9t','dsw-256310-866b558db4-kvnfm','dsw-256313-7c5577578f-l44qk'}
  if host not in allowed:raise ValueError('Host not in authorized A100-3/H20-3/4 set: '+host)
  if host.startswith('dsw-') and not str(out).startswith(('/data/yandong_claude_xfer/fore_eae/','/data/yandong.wang/workspace/fore/h20_shared_20261104/')):raise ValueError('H20 output must be on approved shared /data root')
  locks=[]

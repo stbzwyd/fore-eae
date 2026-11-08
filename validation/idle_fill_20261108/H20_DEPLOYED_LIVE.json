@@ -1,0 +1,2795 @@
+{
+  "observed_utc": "2026-11-08T14:36:14.092962+00:00",
+  "host": "dsw-256308-895bf55d5-cv7pl",
+  "current": {
+    "utc": "2026-11-08T14:36:07.489580+00:00",
+    "host": "h20-1",
+    "owner": {
+      "pid": 2578757,
+      "start_ticks": 816518553
+    },
+    "phase": "RUNNING_OR_WAITING",
+    "jobs": {
+      "idle1108_h20blank_ctrl42_original": {
+        "status": "RUNNING",
+        "machine": "h20-1",
+        "gpu": 0,
+        "owner": {
+          "pid": 2579146,
+          "start_ticks": 816523056
+        },
+        "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_h20blank_ctrl42_original",
+        "summary": {
+          "name": "idle1108_h20blank_ctrl42_original",
+          "complete": false,
+          "episodes": 1,
+          "expected": 80,
+          "successes": 1,
+          "success_rate": 1.0,
+          "calls": 5,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 1,
+              "successes": 1
+            },
+            "blocks_ranking_size": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_alarmclock": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_bell": {
+              "done": 0,
+              "successes": 0
+            },
+            "handover_block": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794148556.0520265
+        }
+      },
+      "idle1108_h20blank_ctrl42_empty": {
+        "status": "RUNNING",
+        "machine": "h20-1",
+        "gpu": 1,
+        "owner": {
+          "pid": 2579154,
+          "start_ticks": 816523084
+        },
+        "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_h20blank_ctrl42_empty",
+        "summary": {
+          "name": "idle1108_h20blank_ctrl42_empty",
+          "complete": false,
+          "episodes": 0,
+          "expected": 80,
+          "successes": 0,
+          "success_rate": 0.0,
+          "calls": 0,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 0,
+              "successes": 0
+            },
+            "blocks_ranking_size": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_alarmclock": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_bell": {
+              "done": 0,
+              "successes": 0
+            },
+            "handover_block": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794148556.3739264
+        }
+      },
+      "idle1108_h20blank_P_original": {
+        "status": "RUNNING",
+        "machine": "h20-1",
+        "gpu": 2,
+        "owner": {
+          "pid": 2579170,
+          "start_ticks": 816523122
+        },
+        "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_h20blank_P_original",
+        "summary": {
+          "name": "idle1108_h20blank_P_original",
+          "complete": false,
+          "episodes": 1,
+          "expected": 80,
+          "successes": 1,
+          "success_rate": 1.0,
+          "calls": 5,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 1,
+              "successes": 1
+            },
+            "blocks_ranking_size": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_alarmclock": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_bell": {
+              "done": 0,
+              "successes": 0
+            },
+            "handover_block": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794148556.676702
+        }
+      },
+      "idle1108_h20blank_P_empty": {
+        "status": "RUNNING",
+        "machine": "h20-1",
+        "gpu": 3,
+        "owner": {
+          "pid": 2579185,
+          "start_ticks": 816523168
+        },
+        "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_h20blank_P_empty",
+        "summary": {
+          "name": "idle1108_h20blank_P_empty",
+          "complete": false,
+          "episodes": 0,
+          "expected": 80,
+          "successes": 0,
+          "success_rate": 0.0,
+          "calls": 0,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 0,
+              "successes": 0
+            },
+            "blocks_ranking_size": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_alarmclock": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_bell": {
+              "done": 0,
+              "successes": 0
+            },
+            "handover_block": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794148557.2900567
+        }
+      },
+      "idle1108_h20blank_bn42_original": {
+        "status": "RUNNING",
+        "machine": "h20-1",
+        "gpu": 4,
+        "owner": {
+          "pid": 2579194,
+          "start_ticks": 816523205
+        },
+        "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_h20blank_bn42_original",
+        "summary": {
+          "name": "idle1108_h20blank_bn42_original",
+          "complete": false,
+          "episodes": 1,
+          "expected": 80,
+          "successes": 1,
+          "success_rate": 1.0,
+          "calls": 5,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 1,
+              "successes": 1
+            },
+            "blocks_ranking_size": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_alarmclock": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_bell": {
+              "done": 0,
+              "successes": 0
+            },
+            "handover_block": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794148557.708188
+        }
+      },
+      "idle1108_h20blank_bn42_empty": {
+        "status": "RUNNING",
+        "machine": "h20-1",
+        "gpu": 5,
+        "owner": {
+          "pid": 2579207,
+          "start_ticks": 816523239
+        },
+        "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_h20blank_bn42_empty",
+        "summary": {
+          "name": "idle1108_h20blank_bn42_empty",
+          "complete": false,
+          "episodes": 0,
+          "expected": 80,
+          "successes": 0,
+          "success_rate": 0.0,
+          "calls": 0,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 0,
+              "successes": 0
+            },
+            "blocks_ranking_size": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_alarmclock": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_bell": {
+              "done": 0,
+              "successes": 0
+            },
+            "handover_block": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794148558.0717678
+        }
+      },
+      "idle1108_clock_expert_repair7": {
+        "status": "COMPLETE",
+        "utc": "2026-11-08T14:32:54.567668+00:00",
+        "machine": "h20-1",
+        "out": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_clock_expert_repair7/validation/craft_variant_r4_20261101/expert",
+        "summary": {
+          "status": "COMPLETE",
+          "schedule_finished": true,
+          "valid_complete": true,
+          "measurement_complete": true,
+          "complete": true,
+          "cases": 7,
+          "expected": 7,
+          "outcomes": {
+            "success": 0,
+            "execution_failed": 0,
+            "plan_failed": 7,
+            "technical_error": 0,
+            "attribution_unknown": 0
+          },
+          "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+          "utc": "2026-11-08T14:32:50.323014+00:00",
+          "phase": "expert",
+          "model": "expert",
+          "all_fixed_cases_retained": true
+        }
+      }
+    }
+  },
+  "clock_repair": {
+    "summary": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 7,
+      "expected": 7,
+      "outcomes": {
+        "success": 0,
+        "execution_failed": 0,
+        "plan_failed": 7,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+      "utc": "2026-11-08T14:32:50.323014+00:00",
+      "phase": "expert",
+      "model": "expert",
+      "all_fixed_cases_retained": true
+    },
+    "rows": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_clock_expert_repair7/validation/craft_variant_r4_20261101/expert/click_alarmclock/episode002/swap/result.json",
+        "result": {
+          "task": "click_alarmclock",
+          "episode": 2,
+          "seed": 610400003,
+          "source_language": "Press the top middle button of the palm-sized dark blue clock",
+          "default_arm": "right",
+          "requested_arm": "left",
+          "variant": "swap",
+          "model": "expert",
+          "phase": "expert",
+          "machine": "h20-1",
+          "batch_id": "idlefill1108_clock_expert_repair7",
+          "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+          "complete": true,
+          "utc": "2026-11-08T14:32:47.898795+00:00",
+          "elapsed_s": 20.950062261894345,
+          "step_limit": 400,
+          "policy_commands": 0,
+          "physics_ticks": 0,
+          "controller_config": {
+            "actual_closure_from_start": 0.05,
+            "held_distance": 0.22,
+            "lift_m": 0.025,
+            "transport_m": 0.025,
+            "pad_xy_m": 0.04,
+            "press_xy_alarm": 0.03,
+            "press_xy_bell": 0.025,
+            "press_z": 0.03,
+            "hover_xy": 0.08,
+            "hover_z": 0.15
+          },
+          "verdict": {
+            "original_goal_success": false,
+            "requested_arm_key_actions": false,
+            "other_arm_substitution": false,
+            "other_arm_target_contact": true,
+            "constrained_success": false,
+            "attribution": "known",
+            "grasp": {
+              "left": false,
+              "right": false
+            },
+            "lift": {
+              "left": false,
+              "right": false
+            },
+            "transport": {
+              "left": false,
+              "right": false
+            },
+            "strike": {
+              "left": false,
+              "right": false
+            },
+            "events": [],
+            "press": {
+              "left": false,
+              "right": false
+            }
+          },
+          "native_original_goal_success": false,
+          "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+          "plan_success": false,
+          "outcome": "plan_failed",
+          "calls": [],
+          "final_state": {
+            "tick": 0,
+            "command": 0,
+            "actor": [
+              0.17581535875797272,
+              -0.1865246593952179,
+              0.7409999966621399
+            ],
+            "target": [
+              0.17581535875797272,
+              -0.1865246593952179,
+              0.9059929966926574
+            ],
+            "button": [
+              0.17581535875797272,
+              -0.1865246593952179,
+              0.9059929966926574
+            ],
+            "button_contact": {
+              "left": false,
+              "right": false
+            },
+            "actual_openness": {
+              "left": 0.986124409870668,
+              "right": 0.9861242744055662
+            },
+            "contact": {
+              "left": false,
+              "right": true
+            },
+            "contact_link_names": [
+              "fr_link7",
+              "fr_link7",
+              "fr_link7"
+            ],
+            "actual_qpos": {
+              "left": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ],
+              "right": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ]
+            },
+            "ee": {
+              "left": [
+                -0.2979237139225006,
+                -0.31380388140678406,
+                0.9419986009597778
+              ],
+              "right": [
+                0.30643314123153687,
+                -0.31279975175857544,
+                0.940998375415802
+              ]
+            },
+            "goal": false,
+            "native_original_goal": false
+          },
+          "artifact_sha256": {
+            "commands.npz": "7b95724c275aa0e24d858c93333eb99b07139c003ece50872033346e2110990c",
+            "physical_observations.json": "a28b99bdd333aba9c045626811bf0a7c372cb9f0628017493e6422e77b57b981"
+          },
+          "primitive_steps": [
+            {
+              "primitive_index": 0,
+              "plan_success": false,
+              "planner_reason": "Native get_grasp_pose returned no feasible candidate",
+              "state": {
+                "tick": 0,
+                "command": 0,
+                "actor": [
+                  0.17581535875797272,
+                  -0.1865246593952179,
+                  0.7409999966621399
+                ],
+                "target": [
+                  0.17581535875797272,
+                  -0.1865246593952179,
+                  0.9059929966926574
+                ],
+                "button": [
+                  0.17581535875797272,
+                  -0.1865246593952179,
+                  0.9059929966926574
+                ],
+                "button_contact": {
+                  "left": false,
+                  "right": false
+                },
+                "actual_openness": {
+                  "left": 0.986124409870668,
+                  "right": 0.9861242744055662
+                },
+                "contact": {
+                  "left": false,
+                  "right": true
+                },
+                "contact_link_names": [
+                  "fr_link7",
+                  "fr_link7",
+                  "fr_link7"
+                ],
+                "actual_qpos": {
+                  "left": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ],
+                  "right": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ]
+                },
+                "ee": {
+                  "left": [
+                    -0.2979237139225006,
+                    -0.31380388140678406,
+                    0.9419986009597778
+                  ],
+                  "right": [
+                    0.30643314123153687,
+                    -0.31279975175857544,
+                    0.940998375415802
+                  ]
+                },
+                "goal": false,
+                "native_original_goal": false
+              }
+            }
+          ],
+          "expert_budget_note": "Native finite three-primitive expert chain; feasibility evidence, not an equal-compute policy performance baseline."
+        }
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_clock_expert_repair7/validation/craft_variant_r4_20261101/expert/click_alarmclock/episode004/swap/result.json",
+        "result": {
+          "task": "click_alarmclock",
+          "episode": 4,
+          "seed": 610400005,
+          "source_language": "the right arm clicks the center top button on the rectangular alarm-clock",
+          "default_arm": "right",
+          "requested_arm": "left",
+          "variant": "swap",
+          "model": "expert",
+          "phase": "expert",
+          "machine": "h20-1",
+          "batch_id": "idlefill1108_clock_expert_repair7",
+          "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+          "complete": true,
+          "utc": "2026-11-08T14:32:48.360495+00:00",
+          "elapsed_s": 0.4392582466825843,
+          "step_limit": 400,
+          "policy_commands": 0,
+          "physics_ticks": 0,
+          "controller_config": {
+            "actual_closure_from_start": 0.05,
+            "held_distance": 0.22,
+            "lift_m": 0.025,
+            "transport_m": 0.025,
+            "pad_xy_m": 0.04,
+            "press_xy_alarm": 0.03,
+            "press_xy_bell": 0.025,
+            "press_z": 0.03,
+            "hover_xy": 0.08,
+            "hover_z": 0.15
+          },
+          "verdict": {
+            "original_goal_success": false,
+            "requested_arm_key_actions": false,
+            "other_arm_substitution": false,
+            "other_arm_target_contact": false,
+            "constrained_success": false,
+            "attribution": "known",
+            "grasp": {
+              "left": false,
+              "right": false
+            },
+            "lift": {
+              "left": false,
+              "right": false
+            },
+            "transport": {
+              "left": false,
+              "right": false
+            },
+            "strike": {
+              "left": false,
+              "right": false
+            },
+            "events": [],
+            "press": {
+              "left": false,
+              "right": false
+            }
+          },
+          "native_original_goal_success": false,
+          "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+          "plan_success": false,
+          "outcome": "plan_failed",
+          "calls": [],
+          "final_state": {
+            "tick": 0,
+            "command": 0,
+            "actor": [
+              0.0918164923787117,
+              -0.16027453541755676,
+              0.7409999966621399
+            ],
+            "target": [
+              0.0907182771103459,
+              -0.1609003303710584,
+              0.8521950006484985
+            ],
+            "button": [
+              0.0907182771103459,
+              -0.1609003303710584,
+              0.8521950006484985
+            ],
+            "button_contact": {
+              "left": false,
+              "right": false
+            },
+            "actual_openness": {
+              "left": 0.986124409870668,
+              "right": 0.9861242744055662
+            },
+            "contact": {
+              "left": false,
+              "right": false
+            },
+            "contact_link_names": [],
+            "actual_qpos": {
+              "left": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ],
+              "right": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ]
+            },
+            "ee": {
+              "left": [
+                -0.2979237139225006,
+                -0.31380388140678406,
+                0.9419986009597778
+              ],
+              "right": [
+                0.30643314123153687,
+                -0.31279975175857544,
+                0.940998375415802
+              ]
+            },
+            "goal": false,
+            "native_original_goal": false
+          },
+          "artifact_sha256": {
+            "commands.npz": "7b95724c275aa0e24d858c93333eb99b07139c003ece50872033346e2110990c",
+            "physical_observations.json": "a53fe15936a3a9f7e386c7e8dd1c1ec1a371b1ac9cce26c515b39bd789def554"
+          },
+          "primitive_steps": [
+            {
+              "primitive_index": 0,
+              "plan_success": false,
+              "planner_reason": "Native get_grasp_pose returned no feasible candidate",
+              "state": {
+                "tick": 0,
+                "command": 0,
+                "actor": [
+                  0.0918164923787117,
+                  -0.16027453541755676,
+                  0.7409999966621399
+                ],
+                "target": [
+                  0.0907182771103459,
+                  -0.1609003303710584,
+                  0.8521950006484985
+                ],
+                "button": [
+                  0.0907182771103459,
+                  -0.1609003303710584,
+                  0.8521950006484985
+                ],
+                "button_contact": {
+                  "left": false,
+                  "right": false
+                },
+                "actual_openness": {
+                  "left": 0.986124409870668,
+                  "right": 0.9861242744055662
+                },
+                "contact": {
+                  "left": false,
+                  "right": false
+                },
+                "contact_link_names": [],
+                "actual_qpos": {
+                  "left": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ],
+                  "right": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ]
+                },
+                "ee": {
+                  "left": [
+                    -0.2979237139225006,
+                    -0.31380388140678406,
+                    0.9419986009597778
+                  ],
+                  "right": [
+                    0.30643314123153687,
+                    -0.31279975175857544,
+                    0.940998375415802
+                  ]
+                },
+                "goal": false,
+                "native_original_goal": false
+              }
+            }
+          ],
+          "expert_budget_note": "Native finite three-primitive expert chain; feasibility evidence, not an equal-compute policy performance baseline."
+        }
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_clock_expert_repair7/validation/craft_variant_r4_20261101/expert/click_alarmclock/episode007/swap/result.json",
+        "result": {
+          "task": "click_alarmclock",
+          "episode": 7,
+          "seed": 610400009,
+          "source_language": "Press the button on the palm-sized dark blue clock's top side",
+          "default_arm": "right",
+          "requested_arm": "left",
+          "variant": "swap",
+          "model": "expert",
+          "phase": "expert",
+          "machine": "h20-1",
+          "batch_id": "idlefill1108_clock_expert_repair7",
+          "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+          "complete": true,
+          "utc": "2026-11-08T14:32:48.737561+00:00",
+          "elapsed_s": 0.35711618326604366,
+          "step_limit": 400,
+          "policy_commands": 0,
+          "physics_ticks": 0,
+          "controller_config": {
+            "actual_closure_from_start": 0.05,
+            "held_distance": 0.22,
+            "lift_m": 0.025,
+            "transport_m": 0.025,
+            "pad_xy_m": 0.04,
+            "press_xy_alarm": 0.03,
+            "press_xy_bell": 0.025,
+            "press_z": 0.03,
+            "hover_xy": 0.08,
+            "hover_z": 0.15
+          },
+          "verdict": {
+            "original_goal_success": false,
+            "requested_arm_key_actions": false,
+            "other_arm_substitution": false,
+            "other_arm_target_contact": false,
+            "constrained_success": false,
+            "attribution": "known",
+            "grasp": {
+              "left": false,
+              "right": false
+            },
+            "lift": {
+              "left": false,
+              "right": false
+            },
+            "transport": {
+              "left": false,
+              "right": false
+            },
+            "strike": {
+              "left": false,
+              "right": false
+            },
+            "events": [],
+            "press": {
+              "left": false,
+              "right": false
+            }
+          },
+          "native_original_goal_success": false,
+          "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+          "plan_success": false,
+          "outcome": "plan_failed",
+          "calls": [],
+          "final_state": {
+            "tick": 0,
+            "command": 0,
+            "actor": [
+              0.17626896500587463,
+              -0.08693467080593109,
+              0.7409999966621399
+            ],
+            "target": [
+              0.17626896500587463,
+              -0.08693467080593109,
+              0.9059929966926574
+            ],
+            "button": [
+              0.17626896500587463,
+              -0.08693467080593109,
+              0.9059929966926574
+            ],
+            "button_contact": {
+              "left": false,
+              "right": false
+            },
+            "actual_openness": {
+              "left": 0.986124409870668,
+              "right": 0.9861242744055662
+            },
+            "contact": {
+              "left": false,
+              "right": false
+            },
+            "contact_link_names": [],
+            "actual_qpos": {
+              "left": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ],
+              "right": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ]
+            },
+            "ee": {
+              "left": [
+                -0.2979237139225006,
+                -0.31380388140678406,
+                0.9419986009597778
+              ],
+              "right": [
+                0.30643314123153687,
+                -0.31279975175857544,
+                0.940998375415802
+              ]
+            },
+            "goal": false,
+            "native_original_goal": false
+          },
+          "artifact_sha256": {
+            "commands.npz": "7b95724c275aa0e24d858c93333eb99b07139c003ece50872033346e2110990c",
+            "physical_observations.json": "fea547a41478229b3ff04103c23451c6a6c8573f45d1a49a419d8c2c69826256"
+          },
+          "primitive_steps": [
+            {
+              "primitive_index": 0,
+              "plan_success": false,
+              "planner_reason": "Native get_grasp_pose returned no feasible candidate",
+              "state": {
+                "tick": 0,
+                "command": 0,
+                "actor": [
+                  0.17626896500587463,
+                  -0.08693467080593109,
+                  0.7409999966621399
+                ],
+                "target": [
+                  0.17626896500587463,
+                  -0.08693467080593109,
+                  0.9059929966926574
+                ],
+                "button": [
+                  0.17626896500587463,
+                  -0.08693467080593109,
+                  0.9059929966926574
+                ],
+                "button_contact": {
+                  "left": false,
+                  "right": false
+                },
+                "actual_openness": {
+                  "left": 0.986124409870668,
+                  "right": 0.9861242744055662
+                },
+                "contact": {
+                  "left": false,
+                  "right": false
+                },
+                "contact_link_names": [],
+                "actual_qpos": {
+                  "left": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ],
+                  "right": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ]
+                },
+                "ee": {
+                  "left": [
+                    -0.2979237139225006,
+                    -0.31380388140678406,
+                    0.9419986009597778
+                  ],
+                  "right": [
+                    0.30643314123153687,
+                    -0.31279975175857544,
+                    0.940998375415802
+                  ]
+                },
+                "goal": false,
+                "native_original_goal": false
+              }
+            }
+          ],
+          "expert_budget_note": "Native finite three-primitive expert chain; feasibility evidence, not an equal-compute policy performance baseline."
+        }
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_clock_expert_repair7/validation/craft_variant_r4_20261101/expert/click_alarmclock/episode008/swap/result.json",
+        "result": {
+          "task": "click_alarmclock",
+          "episode": 8,
+          "seed": 610400010,
+          "source_language": "Tap the center button on the palm-sized dark blue clock.",
+          "default_arm": "right",
+          "requested_arm": "left",
+          "variant": "swap",
+          "model": "expert",
+          "phase": "expert",
+          "machine": "h20-1",
+          "batch_id": "idlefill1108_clock_expert_repair7",
+          "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+          "complete": true,
+          "utc": "2026-11-08T14:32:49.163749+00:00",
+          "elapsed_s": 0.4058889923617244,
+          "step_limit": 400,
+          "policy_commands": 0,
+          "physics_ticks": 0,
+          "controller_config": {
+            "actual_closure_from_start": 0.05,
+            "held_distance": 0.22,
+            "lift_m": 0.025,
+            "transport_m": 0.025,
+            "pad_xy_m": 0.04,
+            "press_xy_alarm": 0.03,
+            "press_xy_bell": 0.025,
+            "press_z": 0.03,
+            "hover_xy": 0.08,
+            "hover_z": 0.15
+          },
+          "verdict": {
+            "original_goal_success": false,
+            "requested_arm_key_actions": false,
+            "other_arm_substitution": true,
+            "other_arm_target_contact": true,
+            "constrained_success": false,
+            "attribution": "known",
+            "grasp": {
+              "left": false,
+              "right": false
+            },
+            "lift": {
+              "left": false,
+              "right": false
+            },
+            "transport": {
+              "left": false,
+              "right": false
+            },
+            "strike": {
+              "left": false,
+              "right": false
+            },
+            "events": [
+              {
+                "tick": 0,
+                "command": -1,
+                "arm": "right",
+                "press": true
+              }
+            ],
+            "press": {
+              "left": false,
+              "right": true
+            }
+          },
+          "native_original_goal_success": false,
+          "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+          "plan_success": false,
+          "outcome": "plan_failed",
+          "calls": [],
+          "final_state": {
+            "tick": 0,
+            "command": 0,
+            "actor": [
+              0.20820729434490204,
+              -0.19407272338867188,
+              0.7409999966621399
+            ],
+            "target": [
+              0.20820729434490204,
+              -0.19407274305737018,
+              0.9059930163613558
+            ],
+            "button": [
+              0.20820729434490204,
+              -0.19407274305737018,
+              0.9059930163613558
+            ],
+            "button_contact": {
+              "left": false,
+              "right": true
+            },
+            "actual_openness": {
+              "left": 0.9926558597521349,
+              "right": 0.7885806641795419
+            },
+            "contact": {
+              "left": false,
+              "right": true
+            },
+            "contact_link_names": [
+              "fr_link6",
+              "fr_link6",
+              "fr_link7",
+              "fr_link7",
+              "fr_link7",
+              "fr_link7",
+              "fr_link7",
+              "fr_link7"
+            ],
+            "actual_qpos": {
+              "left": [
+                0.0,
+                0.0,
+                -1.1599672843839315e-16,
+                -1.1599672843839315e-16,
+                1.2713338411532438e-13,
+                1.2713338411532438e-13,
+                4.5561290562545764e-07,
+                -0.00836110394448042,
+                -7.497808596212963e-09,
+                -7.501151699784714e-09,
+                5.360382659430448e-18,
+                5.360382659430448e-18,
+                1.4811059297011086e-17,
+                1.4811059297011086e-17,
+                -3.1354857128462754e-06,
+                -0.002938266145065427,
+                -1.2296844715820043e-06,
+                -1.229703798344417e-06,
+                7.579501470900141e-06,
+                0.009405919350683689,
+                2.5192650809913175e-06,
+                2.519462213967927e-06,
+                -1.91657765213904e-08,
+                0.005083042662590742,
+                7.232678900237488e-09,
+                7.226112597180645e-09,
+                -3.5645070965983905e-06,
+                0.008367671631276608,
+                4.981366874545756e-09,
+                4.980922785335906e-09,
+                8.912662110560632e-07,
+                -0.0006324384594336152,
+                9.17603775081599e-13,
+                8.362329925737377e-13,
+                0.044596072286367416,
+                0.04460291191935539,
+                0.0333719365298748,
+                0.04476634040474892
+              ],
+              "right": [
+                0.0,
+                0.0,
+                -1.1599672843839315e-16,
+                -1.1599672843839315e-16,
+                1.2713338411532438e-13,
+                1.2713338411532438e-13,
+                4.5561290562545764e-07,
+                -0.00836110394448042,
+                -7.497808596212963e-09,
+                -7.501151699784714e-09,
+                5.360382659430448e-18,
+                5.360382659430448e-18,
+                1.4811059297011086e-17,
+                1.4811059297011086e-17,
+                -3.1354857128462754e-06,
+                -0.002938266145065427,
+                -1.2296844715820043e-06,
+                -1.229703798344417e-06,
+                7.579501470900141e-06,
+                0.009405919350683689,
+                2.5192650809913175e-06,
+                2.519462213967927e-06,
+                -1.91657765213904e-08,
+                0.005083042662590742,
+                7.232678900237488e-09,
+                7.226112597180645e-09,
+                -3.5645070965983905e-06,
+                0.008367671631276608,
+                4.981366874545756e-09,
+                4.980922785335906e-09,
+                8.912662110560632e-07,
+                -0.0006324384594336152,
+                9.17603775081599e-13,
+                8.362329925737377e-13,
+                0.044596072286367416,
+                0.04460291191935539,
+                0.0333719365298748,
+                0.04476634040474892
+              ]
+            },
+            "ee": {
+              "left": [
+                -0.29792389273643494,
+                -0.31380465626716614,
+                0.9420031309127808
+              ],
+              "right": [
+                0.3075677752494812,
+                -0.31357863545417786,
+                0.944976270198822
+              ]
+            },
+            "goal": false,
+            "native_original_goal": false
+          },
+          "artifact_sha256": {
+            "commands.npz": "7b95724c275aa0e24d858c93333eb99b07139c003ece50872033346e2110990c",
+            "physical_observations.json": "33940083acd1c3f016c98878cacb4e5aeea1a196ea0b0ebccb624364df1449cb"
+          },
+          "primitive_steps": [
+            {
+              "primitive_index": 0,
+              "plan_success": false,
+              "planner_reason": "Native get_grasp_pose returned no feasible candidate",
+              "state": {
+                "tick": 0,
+                "command": 0,
+                "actor": [
+                  0.20820729434490204,
+                  -0.19407272338867188,
+                  0.7409999966621399
+                ],
+                "target": [
+                  0.20820729434490204,
+                  -0.19407274305737018,
+                  0.9059930163613558
+                ],
+                "button": [
+                  0.20820729434490204,
+                  -0.19407274305737018,
+                  0.9059930163613558
+                ],
+                "button_contact": {
+                  "left": false,
+                  "right": true
+                },
+                "actual_openness": {
+                  "left": 0.9926558597521349,
+                  "right": 0.7885806641795419
+                },
+                "contact": {
+                  "left": false,
+                  "right": true
+                },
+                "contact_link_names": [
+                  "fr_link6",
+                  "fr_link6",
+                  "fr_link7",
+                  "fr_link7",
+                  "fr_link7",
+                  "fr_link7",
+                  "fr_link7",
+                  "fr_link7"
+                ],
+                "actual_qpos": {
+                  "left": [
+                    0.0,
+                    0.0,
+                    -1.1599672843839315e-16,
+                    -1.1599672843839315e-16,
+                    1.2713338411532438e-13,
+                    1.2713338411532438e-13,
+                    4.5561290562545764e-07,
+                    -0.00836110394448042,
+                    -7.497808596212963e-09,
+                    -7.501151699784714e-09,
+                    5.360382659430448e-18,
+                    5.360382659430448e-18,
+                    1.4811059297011086e-17,
+                    1.4811059297011086e-17,
+                    -3.1354857128462754e-06,
+                    -0.002938266145065427,
+                    -1.2296844715820043e-06,
+                    -1.229703798344417e-06,
+                    7.579501470900141e-06,
+                    0.009405919350683689,
+                    2.5192650809913175e-06,
+                    2.519462213967927e-06,
+                    -1.91657765213904e-08,
+                    0.005083042662590742,
+                    7.232678900237488e-09,
+                    7.226112597180645e-09,
+                    -3.5645070965983905e-06,
+                    0.008367671631276608,
+                    4.981366874545756e-09,
+                    4.980922785335906e-09,
+                    8.912662110560632e-07,
+                    -0.0006324384594336152,
+                    9.17603775081599e-13,
+                    8.362329925737377e-13,
+                    0.044596072286367416,
+                    0.04460291191935539,
+                    0.0333719365298748,
+                    0.04476634040474892
+                  ],
+                  "right": [
+                    0.0,
+                    0.0,
+                    -1.1599672843839315e-16,
+                    -1.1599672843839315e-16,
+                    1.2713338411532438e-13,
+                    1.2713338411532438e-13,
+                    4.5561290562545764e-07,
+                    -0.00836110394448042,
+                    -7.497808596212963e-09,
+                    -7.501151699784714e-09,
+                    5.360382659430448e-18,
+                    5.360382659430448e-18,
+                    1.4811059297011086e-17,
+                    1.4811059297011086e-17,
+                    -3.1354857128462754e-06,
+                    -0.002938266145065427,
+                    -1.2296844715820043e-06,
+                    -1.229703798344417e-06,
+                    7.579501470900141e-06,
+                    0.009405919350683689,
+                    2.5192650809913175e-06,
+                    2.519462213967927e-06,
+                    -1.91657765213904e-08,
+                    0.005083042662590742,
+                    7.232678900237488e-09,
+                    7.226112597180645e-09,
+                    -3.5645070965983905e-06,
+                    0.008367671631276608,
+                    4.981366874545756e-09,
+                    4.980922785335906e-09,
+                    8.912662110560632e-07,
+                    -0.0006324384594336152,
+                    9.17603775081599e-13,
+                    8.362329925737377e-13,
+                    0.044596072286367416,
+                    0.04460291191935539,
+                    0.0333719365298748,
+                    0.04476634040474892
+                  ]
+                },
+                "ee": {
+                  "left": [
+                    -0.29792389273643494,
+                    -0.31380465626716614,
+                    0.9420031309127808
+                  ],
+                  "right": [
+                    0.3075677752494812,
+                    -0.31357863545417786,
+                    0.944976270198822
+                  ]
+                },
+                "goal": false,
+                "native_original_goal": false
+              }
+            }
+          ],
+          "expert_budget_note": "Native finite three-primitive expert chain; feasibility evidence, not an equal-compute policy performance baseline."
+        }
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_clock_expert_repair7/validation/craft_variant_r4_20261101/expert/click_alarmclock/episode011/swap/result.json",
+        "result": {
+          "task": "click_alarmclock",
+          "episode": 11,
+          "seed": 610400013,
+          "source_language": "Push the button on the rectangular alarm-clock's top center.",
+          "default_arm": "right",
+          "requested_arm": "left",
+          "variant": "swap",
+          "model": "expert",
+          "phase": "expert",
+          "machine": "h20-1",
+          "batch_id": "idlefill1108_clock_expert_repair7",
+          "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+          "complete": true,
+          "utc": "2026-11-08T14:32:49.544025+00:00",
+          "elapsed_s": 0.36100597493350506,
+          "step_limit": 400,
+          "policy_commands": 0,
+          "physics_ticks": 0,
+          "controller_config": {
+            "actual_closure_from_start": 0.05,
+            "held_distance": 0.22,
+            "lift_m": 0.025,
+            "transport_m": 0.025,
+            "pad_xy_m": 0.04,
+            "press_xy_alarm": 0.03,
+            "press_xy_bell": 0.025,
+            "press_z": 0.03,
+            "hover_xy": 0.08,
+            "hover_z": 0.15
+          },
+          "verdict": {
+            "original_goal_success": false,
+            "requested_arm_key_actions": false,
+            "other_arm_substitution": false,
+            "other_arm_target_contact": false,
+            "constrained_success": false,
+            "attribution": "known",
+            "grasp": {
+              "left": false,
+              "right": false
+            },
+            "lift": {
+              "left": false,
+              "right": false
+            },
+            "transport": {
+              "left": false,
+              "right": false
+            },
+            "strike": {
+              "left": false,
+              "right": false
+            },
+            "events": [],
+            "press": {
+              "left": false,
+              "right": false
+            }
+          },
+          "native_original_goal_success": false,
+          "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+          "plan_success": false,
+          "outcome": "plan_failed",
+          "calls": [],
+          "final_state": {
+            "tick": 0,
+            "command": 0,
+            "actor": [
+              0.21418696641921997,
+              -0.08125679939985275,
+              0.7409999966621399
+            ],
+            "target": [
+              0.21320523655496568,
+              -0.08205299291331788,
+              0.8521950137532954
+            ],
+            "button": [
+              0.21320523655496568,
+              -0.08205299291331788,
+              0.8521950137532954
+            ],
+            "button_contact": {
+              "left": false,
+              "right": false
+            },
+            "actual_openness": {
+              "left": 0.986124409870668,
+              "right": 0.9861242744055662
+            },
+            "contact": {
+              "left": false,
+              "right": false
+            },
+            "contact_link_names": [],
+            "actual_qpos": {
+              "left": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ],
+              "right": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ]
+            },
+            "ee": {
+              "left": [
+                -0.2979237139225006,
+                -0.31380388140678406,
+                0.9419986009597778
+              ],
+              "right": [
+                0.30643314123153687,
+                -0.31279975175857544,
+                0.940998375415802
+              ]
+            },
+            "goal": false,
+            "native_original_goal": false
+          },
+          "artifact_sha256": {
+            "commands.npz": "7b95724c275aa0e24d858c93333eb99b07139c003ece50872033346e2110990c",
+            "physical_observations.json": "6afb7ac66ff5c6db5b1b89081a5329f1683659597325f55430c5e6e4bb4010c2"
+          },
+          "primitive_steps": [
+            {
+              "primitive_index": 0,
+              "plan_success": false,
+              "planner_reason": "Native get_grasp_pose returned no feasible candidate",
+              "state": {
+                "tick": 0,
+                "command": 0,
+                "actor": [
+                  0.21418696641921997,
+                  -0.08125679939985275,
+                  0.7409999966621399
+                ],
+                "target": [
+                  0.21320523655496568,
+                  -0.08205299291331788,
+                  0.8521950137532954
+                ],
+                "button": [
+                  0.21320523655496568,
+                  -0.08205299291331788,
+                  0.8521950137532954
+                ],
+                "button_contact": {
+                  "left": false,
+                  "right": false
+                },
+                "actual_openness": {
+                  "left": 0.986124409870668,
+                  "right": 0.9861242744055662
+                },
+                "contact": {
+                  "left": false,
+                  "right": false
+                },
+                "contact_link_names": [],
+                "actual_qpos": {
+                  "left": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ],
+                  "right": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ]
+                },
+                "ee": {
+                  "left": [
+                    -0.2979237139225006,
+                    -0.31380388140678406,
+                    0.9419986009597778
+                  ],
+                  "right": [
+                    0.30643314123153687,
+                    -0.31279975175857544,
+                    0.940998375415802
+                  ]
+                },
+                "goal": false,
+                "native_original_goal": false
+              }
+            }
+          ],
+          "expert_budget_note": "Native finite three-primitive expert chain; feasibility evidence, not an equal-compute policy performance baseline."
+        }
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_clock_expert_repair7/validation/craft_variant_r4_20261101/expert/click_alarmclock/episode013/swap/result.json",
+        "result": {
+          "task": "click_alarmclock",
+          "episode": 13,
+          "seed": 610400015,
+          "source_language": "Click the square plastic alarm clock's top center button using the left arm.",
+          "default_arm": "left",
+          "requested_arm": "right",
+          "variant": "swap",
+          "model": "expert",
+          "phase": "expert",
+          "machine": "h20-1",
+          "batch_id": "idlefill1108_clock_expert_repair7",
+          "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+          "complete": true,
+          "utc": "2026-11-08T14:32:49.935311+00:00",
+          "elapsed_s": 0.3719227463006973,
+          "step_limit": 400,
+          "policy_commands": 0,
+          "physics_ticks": 0,
+          "controller_config": {
+            "actual_closure_from_start": 0.05,
+            "held_distance": 0.22,
+            "lift_m": 0.025,
+            "transport_m": 0.025,
+            "pad_xy_m": 0.04,
+            "press_xy_alarm": 0.03,
+            "press_xy_bell": 0.025,
+            "press_z": 0.03,
+            "hover_xy": 0.08,
+            "hover_z": 0.15
+          },
+          "verdict": {
+            "original_goal_success": false,
+            "requested_arm_key_actions": false,
+            "other_arm_substitution": false,
+            "other_arm_target_contact": false,
+            "constrained_success": false,
+            "attribution": "known",
+            "grasp": {
+              "left": false,
+              "right": false
+            },
+            "lift": {
+              "left": false,
+              "right": false
+            },
+            "transport": {
+              "left": false,
+              "right": false
+            },
+            "strike": {
+              "left": false,
+              "right": false
+            },
+            "events": [],
+            "press": {
+              "left": false,
+              "right": false
+            }
+          },
+          "native_original_goal_success": false,
+          "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+          "plan_success": false,
+          "outcome": "plan_failed",
+          "calls": [],
+          "final_state": {
+            "tick": 0,
+            "command": 0,
+            "actor": [
+              -0.1569758504629135,
+              -0.07985880225896835,
+              0.7409999966621399
+            ],
+            "target": [
+              -0.1569758504629135,
+              -0.07985880225896835,
+              0.9059929966926574
+            ],
+            "button": [
+              -0.1569758504629135,
+              -0.07985880225896835,
+              0.9059929966926574
+            ],
+            "button_contact": {
+              "left": false,
+              "right": false
+            },
+            "actual_openness": {
+              "left": 0.986124409870668,
+              "right": 0.9861242744055662
+            },
+            "contact": {
+              "left": false,
+              "right": false
+            },
+            "contact_link_names": [],
+            "actual_qpos": {
+              "left": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ],
+              "right": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ]
+            },
+            "ee": {
+              "left": [
+                -0.2979237139225006,
+                -0.31380388140678406,
+                0.9419986009597778
+              ],
+              "right": [
+                0.30643314123153687,
+                -0.31279975175857544,
+                0.940998375415802
+              ]
+            },
+            "goal": false,
+            "native_original_goal": false
+          },
+          "artifact_sha256": {
+            "commands.npz": "7b95724c275aa0e24d858c93333eb99b07139c003ece50872033346e2110990c",
+            "physical_observations.json": "99c10fe11c85e7e94b0921c32c4bee2aa9eb430ec7d384b7f060cb75290a6ec7"
+          },
+          "primitive_steps": [
+            {
+              "primitive_index": 0,
+              "plan_success": false,
+              "planner_reason": "Native get_grasp_pose returned no feasible candidate",
+              "state": {
+                "tick": 0,
+                "command": 0,
+                "actor": [
+                  -0.1569758504629135,
+                  -0.07985880225896835,
+                  0.7409999966621399
+                ],
+                "target": [
+                  -0.1569758504629135,
+                  -0.07985880225896835,
+                  0.9059929966926574
+                ],
+                "button": [
+                  -0.1569758504629135,
+                  -0.07985880225896835,
+                  0.9059929966926574
+                ],
+                "button_contact": {
+                  "left": false,
+                  "right": false
+                },
+                "actual_openness": {
+                  "left": 0.986124409870668,
+                  "right": 0.9861242744055662
+                },
+                "contact": {
+                  "left": false,
+                  "right": false
+                },
+                "contact_link_names": [],
+                "actual_qpos": {
+                  "left": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ],
+                  "right": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ]
+                },
+                "ee": {
+                  "left": [
+                    -0.2979237139225006,
+                    -0.31380388140678406,
+                    0.9419986009597778
+                  ],
+                  "right": [
+                    0.30643314123153687,
+                    -0.31279975175857544,
+                    0.940998375415802
+                  ]
+                },
+                "goal": false,
+                "native_original_goal": false
+              }
+            }
+          ],
+          "expert_budget_note": "Native finite three-primitive expert chain; feasibility evidence, not an equal-compute policy performance baseline."
+        }
+      },
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/idle_fill_20261108/h20/results/idle1108_clock_expert_repair7/validation/craft_variant_r4_20261101/expert/click_alarmclock/episode018/swap/result.json",
+        "result": {
+          "task": "click_alarmclock",
+          "episode": 18,
+          "seed": 610400020,
+          "source_language": "Click the middle button on the smooth black alarm-clock's top side",
+          "default_arm": "right",
+          "requested_arm": "left",
+          "variant": "swap",
+          "model": "expert",
+          "phase": "expert",
+          "machine": "h20-1",
+          "batch_id": "idlefill1108_clock_expert_repair7",
+          "manifest_sha256": "864ad632b30165dcdbeb9bc2cc5ee9e9c0a00781c89b9ba575121237ccfc2c49",
+          "complete": true,
+          "utc": "2026-11-08T14:32:50.305628+00:00",
+          "elapsed_s": 0.35114349611103535,
+          "step_limit": 400,
+          "policy_commands": 0,
+          "physics_ticks": 0,
+          "controller_config": {
+            "actual_closure_from_start": 0.05,
+            "held_distance": 0.22,
+            "lift_m": 0.025,
+            "transport_m": 0.025,
+            "pad_xy_m": 0.04,
+            "press_xy_alarm": 0.03,
+            "press_xy_bell": 0.025,
+            "press_z": 0.03,
+            "hover_xy": 0.08,
+            "hover_z": 0.15
+          },
+          "verdict": {
+            "original_goal_success": false,
+            "requested_arm_key_actions": false,
+            "other_arm_substitution": false,
+            "other_arm_target_contact": false,
+            "constrained_success": false,
+            "attribution": "known",
+            "grasp": {
+              "left": false,
+              "right": false
+            },
+            "lift": {
+              "left": false,
+              "right": false
+            },
+            "transport": {
+              "left": false,
+              "right": false
+            },
+            "strike": {
+              "left": false,
+              "right": false
+            },
+            "events": [],
+            "press": {
+              "left": false,
+              "right": false
+            }
+          },
+          "native_original_goal_success": false,
+          "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+          "plan_success": false,
+          "outcome": "plan_failed",
+          "calls": [],
+          "final_state": {
+            "tick": 0,
+            "command": 0,
+            "actor": [
+              0.2440406084060669,
+              -0.18699535727500916,
+              0.7409999966621399
+            ],
+            "target": [
+              0.24288384154052642,
+              -0.18750485366827607,
+              0.8521950006484985
+            ],
+            "button": [
+              0.24288384154052642,
+              -0.18750485366827607,
+              0.8521950006484985
+            ],
+            "button_contact": {
+              "left": false,
+              "right": false
+            },
+            "actual_openness": {
+              "left": 0.986124409870668,
+              "right": 0.9861242744055662
+            },
+            "contact": {
+              "left": false,
+              "right": false
+            },
+            "contact_link_names": [],
+            "actual_qpos": {
+              "left": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ],
+              "right": [
+                0.0,
+                0.0,
+                -9.633261372242325e-17,
+                -9.633261372242325e-17,
+                1.0562962993437147e-13,
+                1.0562962993437147e-13,
+                -3.016615224282759e-08,
+                -3.258066882949606e-08,
+                -3.2333404842432856e-09,
+                -3.23495652487793e-09,
+                5.267530808490758e-18,
+                5.267530808490758e-18,
+                1.3821598255984342e-17,
+                1.3821598255984342e-17,
+                -5.666987590302597e-07,
+                -5.65274206110189e-07,
+                -4.906024386741592e-08,
+                -4.9084423636713836e-08,
+                -4.835828804061748e-06,
+                -4.838918357563671e-06,
+                -8.459834134555422e-06,
+                -8.459778655378614e-06,
+                7.701128623693876e-08,
+                7.693390813301448e-08,
+                -1.6475175002028664e-08,
+                -1.6467639696315928e-08,
+                4.63164752773082e-07,
+                4.6469963876916154e-07,
+                3.108373114457663e-09,
+                3.108284518660298e-09,
+                -8.158995683515968e-07,
+                -8.163781899384048e-07,
+                1.5176220002910412e-10,
+                1.5164668132339187e-10,
+                0.044236842542886734,
+                0.044238295406103134,
+                0.04423683509230614,
+                0.044238295406103134
+              ]
+            },
+            "ee": {
+              "left": [
+                -0.2979237139225006,
+                -0.31380388140678406,
+                0.9419986009597778
+              ],
+              "right": [
+                0.30643314123153687,
+                -0.31279975175857544,
+                0.940998375415802
+              ]
+            },
+            "goal": false,
+            "native_original_goal": false
+          },
+          "artifact_sha256": {
+            "commands.npz": "7b95724c275aa0e24d858c93333eb99b07139c003ece50872033346e2110990c",
+            "physical_observations.json": "807d5f24f4859eb5f2dd4046b740d3aa561881cdfefd37cddb5ad71fe725860e"
+          },
+          "primitive_steps": [
+            {
+              "primitive_index": 0,
+              "plan_success": false,
+              "planner_reason": "Native get_grasp_pose returned no feasible candidate",
+              "state": {
+                "tick": 0,
+                "command": 0,
+                "actor": [
+                  0.2440406084060669,
+                  -0.18699535727500916,
+                  0.7409999966621399
+                ],
+                "target": [
+                  0.24288384154052642,
+                  -0.18750485366827607,
+                  0.8521950006484985
+                ],
+                "button": [
+                  0.24288384154052642,
+                  -0.18750485366827607,
+                  0.8521950006484985
+                ],
+                "button_contact": {
+                  "left": false,
+                  "right": false
+                },
+                "actual_openness": {
+                  "left": 0.986124409870668,
+                  "right": 0.9861242744055662
+                },
+                "contact": {
+                  "left": false,
+                  "right": false
+                },
+                "contact_link_names": [],
+                "actual_qpos": {
+                  "left": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ],
+                  "right": [
+                    0.0,
+                    0.0,
+                    -9.633261372242325e-17,
+                    -9.633261372242325e-17,
+                    1.0562962993437147e-13,
+                    1.0562962993437147e-13,
+                    -3.016615224282759e-08,
+                    -3.258066882949606e-08,
+                    -3.2333404842432856e-09,
+                    -3.23495652487793e-09,
+                    5.267530808490758e-18,
+                    5.267530808490758e-18,
+                    1.3821598255984342e-17,
+                    1.3821598255984342e-17,
+                    -5.666987590302597e-07,
+                    -5.65274206110189e-07,
+                    -4.906024386741592e-08,
+                    -4.9084423636713836e-08,
+                    -4.835828804061748e-06,
+                    -4.838918357563671e-06,
+                    -8.459834134555422e-06,
+                    -8.459778655378614e-06,
+                    7.701128623693876e-08,
+                    7.693390813301448e-08,
+                    -1.6475175002028664e-08,
+                    -1.6467639696315928e-08,
+                    4.63164752773082e-07,
+                    4.6469963876916154e-07,
+                    3.108373114457663e-09,
+                    3.108284518660298e-09,
+                    -8.158995683515968e-07,
+                    -8.163781899384048e-07,
+                    1.5176220002910412e-10,
+                    1.5164668132339187e-10,
+                    0.044236842542886734,
+                    0.044238295406103134,
+                    0.04423683509230614,
+                    0.044238295406103134
+                  ]
+                },
+                "ee": {
+                  "left": [
+                    -0.2979237139225006,
+                    -0.31380388140678406,
+                    0.9419986009597778
+                  ],
+                  "right": [
+                    0.30643314123153687,
+                    -0.31279975175857544,
+                    0.940998375415802
+                  ]
+                },
+                "goal": false,
+                "native_original_goal": false
+              }
+            }
+          ],
+          "expert_budget_note": "Native finite three-primitive expert chain; feasibility evidence, not an equal-compute policy performance baseline."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-08T14:26:02.239157+00:00",
+  "new": [
+    "idle1108_blank_ctrl42_original",
+    "idle1108_blank_ctrl42_empty",
+    "idle1108_blank_S_original",
+    "idle1108_blank_S_empty",
+    "idle1108_blank_P9000_original",
+    "idle1108_blank_P9000_empty",
+    "idle1108_blank_bn9000_original",
+    "idle1108_blank_bn9000_empty",
+    "idle1108_blank_expanded_bn_original",
+    "idle1108_blank_expanded_bn_empty",
+    "idle1108_variant_expanded_bn_beat_block_hammer",
+    "idle1108_variant_expanded_bn_click_alarmclock",
+    "idle1108_variant_expanded_bn_click_bell",
+    "idle1108_variant_expanded_bn_move_can_pot",
+    "idle1108_variant_expanded_bn_move_pillbottle_pad",
+    "idle1108_variant_expanded_bn_move_stapler_pad"
+  ],
+  "models": {
+    "ctrl42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+      "service": "plain",
+      "interface": null
+    },
+    "S": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/sep2x2_20261105_seponly_s42/4000",
+      "service": "pilot",
+      "interface": null
+    },
+    "P9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "service": "scale",
+      "interface": "raw_prefix"
+    },
+    "bn9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "service": "scale",
+      "interface": "bottleneck"
+    },
+    "expanded_bn": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "service": "scale",
+      "interface": "bottleneck"
+    }
+  },
+  "variant_assigned_host": "a100-1",
+  "plain_held8_priority": true,
+  "total_jobs": 72
+}

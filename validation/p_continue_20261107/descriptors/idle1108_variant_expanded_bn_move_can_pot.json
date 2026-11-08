@@ -1,0 +1,403 @@
+{
+  "execute": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "replicate": 0,
+  "excluded_tasks": {
+    "handover_block": "intrinsically two-arm handover",
+    "blocks_ranking_size": "native complete task chooses potentially different hands for three separate objects; excluded from single-designated-arm whole-task panel, not based on success"
+  },
+  "expert_interpretation": "Native primitives with requested arm; planning success is observed feasibility, never a physical upper bound",
+  "primary_budget": "Original native step limits unchanged; no600-step extension yet",
+  "success": "Report original_goal, requested_arm_key_actions, conjunction separately; all technical failures/unknowns and expert failures retained",
+  "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+  "protocol": "variant6_20261106_frozen",
+  "batch_id": "idlefill_20261108_variant_frozen6",
+  "machine": "a100-1",
+  "cases": [
+    {
+      "task": "move_can_pot",
+      "episode": 0,
+      "seed": 611200001,
+      "source_language": "Lift the sauce can with rounded top cap and place it next to the rounded pot with curved handles",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 0,
+      "seed": 611200001,
+      "source_language": "Lift the sauce can with rounded top cap and place it next to the rounded pot with curved handles",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 1,
+      "seed": 611200002,
+      "source_language": "Use the left arm to pick the yellow label sauce can up and set it beside the kitchenpot with flat lid and knob",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 1,
+      "seed": 611200002,
+      "source_language": "Use the left arm to pick the yellow label sauce can up and set it beside the kitchenpot with flat lid and knob",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 2,
+      "seed": 611200003,
+      "source_language": "Take the medium-sized red sauce can to the kitchenpot with red indicator light using the right arm",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 2,
+      "seed": 611200003,
+      "source_language": "Take the medium-sized red sauce can to the kitchenpot with red indicator light using the right arm",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 3,
+      "seed": 611200004,
+      "source_language": "Grab the yellow brown sauce can, move it, and place by the blue kitchenpot lid with black knob",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 3,
+      "seed": 611200004,
+      "source_language": "Grab the yellow brown sauce can, move it, and place by the blue kitchenpot lid with black knob",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 4,
+      "seed": 611200005,
+      "source_language": "Lift the brown sauce can using the right arm and position it by the dark gray pot with side handles",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 4,
+      "seed": 611200005,
+      "source_language": "Lift the brown sauce can using the right arm and position it by the dark gray pot with side handles",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 5,
+      "seed": 611200006,
+      "source_language": "Use the left arm to lift the cylindrical sauce can and place it next to the round teal cooking pot with matte texture",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 5,
+      "seed": 611200006,
+      "source_language": "Use the left arm to lift the cylindrical sauce can and place it next to the round teal cooking pot with matte texture",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 6,
+      "seed": 611200007,
+      "source_language": "Grab the red and orange sauce can with the right arm and position it beside the cylindrical kitchenpot",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 6,
+      "seed": 611200007,
+      "source_language": "Grab the red and orange sauce can with the right arm and position it beside the cylindrical kitchenpot",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 7,
+      "seed": 611200008,
+      "source_language": "Grab the red can with orange label with the right arm and move it close to the blue kitchenpot with smooth matte sides",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 7,
+      "seed": 611200008,
+      "source_language": "Grab the red can with orange label with the right arm and move it close to the blue kitchenpot with smooth matte sides",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 8,
+      "seed": 611200009,
+      "source_language": "Lift the sauce can with rounded top cap and set it next to the kitchenpot for boiling food",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 8,
+      "seed": 611200009,
+      "source_language": "Lift the sauce can with rounded top cap and set it next to the kitchenpot for boiling food",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 9,
+      "seed": 611200010,
+      "source_language": "Lift the smooth sauce can using the left arm and drop it beside the kitchenpot with two side handles",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 9,
+      "seed": 611200010,
+      "source_language": "Lift the smooth sauce can using the left arm and drop it beside the kitchenpot with two side handles",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 10,
+      "seed": 611200011,
+      "source_language": "Take the metal sauce can with the right arm, place it near the gray pot with blue circular lid",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 10,
+      "seed": 611200011,
+      "source_language": "Take the metal sauce can with the right arm, place it near the gray pot with blue circular lid",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 11,
+      "seed": 611200012,
+      "source_language": "Use the right arm to take the sauce can with printed design to the kitchenpot with two side handles",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 11,
+      "seed": 611200012,
+      "source_language": "Use the right arm to take the sauce can with printed design to the kitchenpot with two side handles",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 12,
+      "seed": 611200013,
+      "source_language": "Take the hand-held sauce container using the left arm, set it next to the kitchenpot with two side handles",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 12,
+      "seed": 611200013,
+      "source_language": "Take the hand-held sauce container using the left arm, set it next to the kitchenpot with two side handles",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 13,
+      "seed": 611200014,
+      "source_language": "Grab the metal can with plastic lid, move it to the medium silver pot for cooking's side",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 13,
+      "seed": 611200014,
+      "source_language": "Grab the metal can with plastic lid, move it to the medium silver pot for cooking's side",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 14,
+      "seed": 611200015,
+      "source_language": "Grab the smooth sauce can with the right arm and move it close to the kitchenpot with red indicator light",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 14,
+      "seed": 611200015,
+      "source_language": "Grab the smooth sauce can with the right arm and move it close to the kitchenpot with red indicator light",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 15,
+      "seed": 611200017,
+      "source_language": "Place the yellow label sauce can next to the metallic pot with plastic handles",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 15,
+      "seed": 611200017,
+      "source_language": "Place the yellow label sauce can next to the metallic pot with plastic handles",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 16,
+      "seed": 611200018,
+      "source_language": "Use the left arm to lift the white sauce can with label and place it near the medium gray pot with handles",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 16,
+      "seed": 611200018,
+      "source_language": "Use the left arm to lift the white sauce can with label and place it near the medium gray pot with handles",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 17,
+      "seed": 611200019,
+      "source_language": "Use the right arm to lift the yellow and brown sauce can and place it next to the dark gray pot with side handles",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 17,
+      "seed": 611200019,
+      "source_language": "Use the right arm to lift the yellow and brown sauce can and place it next to the dark gray pot with side handles",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 18,
+      "seed": 611200020,
+      "source_language": "Lift the white sauce can with label and set it next to the round pot with dark gray knob",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 18,
+      "seed": 611200020,
+      "source_language": "Lift the white sauce can with label and set it next to the round pot with dark gray knob",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 19,
+      "seed": 611200021,
+      "source_language": "Pick up the sauce can with printed design and put it beside the cooking pot with two blue handles",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 19,
+      "seed": 611200021,
+      "source_language": "Pick up the sauce can with printed design and put it beside the cooking pot with two blue handles",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    }
+  ],
+  "models": {
+    "ctrl42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+      "service": "plain"
+    },
+    "P": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/sep2x2_20261105_plain_s42/4000",
+      "service": "scale",
+      "interface": "raw_prefix"
+    },
+    "bn42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+      "service": "craft"
+    },
+    "expanded_bn": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "service": "scale",
+      "interface": "bottleneck"
+    }
+  },
+  "source_worker_sha256": "07d6138c909ec15ec7125367d20df57b91b75abf418ce9fb1b2193f702e70272",
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/variant6_20261106/scenes/move_can_pot/MANIFEST.json",
+  "scene_manifest_sha256": "e13ce922cdd6456411443e1ab83294d41ce16171ec467b2aa448c039b3295b08",
+  "cases_per_model": 40
+}

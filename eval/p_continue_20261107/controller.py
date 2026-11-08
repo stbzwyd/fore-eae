@@ -1,9 +1,10 @@
 """Finite benchmark queue for P9000, preserving all existing experiments."""
 from pathlib import Path
 import argparse,fcntl,json,os,socket,subprocess,sys,time
-E=Path(__file__).resolve().parents[2];H=Path(__file__).resolve().parent;W=E/'validation/p_continue_20261107';N=W/'nodes/a100-2'
+E=Path(__file__).resolve().parents[2];H=Path(__file__).resolve().parent;W=E/'validation/p_continue_20261107'
 sys.path.insert(0,str(E/'eval/gpu_pool_20261104'));import common as c;import admission
 HOST=c.host_key()
+N=W/'nodes'/HOST
 def read(p):return c.read(p)
 def put(p,v):return c.atomic(p,v)
 def live(d):
@@ -20,17 +21,17 @@ def refresh(j):
   if x:
    summary=read(Path(j['summary']))
    if x.get('returncode')==0 and summary.get('valid_complete',summary.get('complete',False)):
-    term=dict(status='COMPLETE',utc=c.utc(),host=HOST,gpu=s.get('gpu'),summary=summary);put(b/'TERMINAL.json',term);return term
+    term=dict(status='COMPLETE',utc=c.utc(),host=s.get('host',HOST),gpu=s.get('gpu'),summary=summary);put(b/'TERMINAL.json',term);return term
    if a==3:
     term=dict(status='FAILED',utc=c.utc(),exit=x);put(b/'TERMINAL.json',term);return term
    continue
   if s:
-   if not live(d):put(d/'EXIT.json',dict(returncode=None,utc=c.utc(),reason='Owned worker disappeared'))
-   return dict(status='RUNNING',host=HOST,gpu=s.get('gpu'),summary=read(Path(j['summary'])),owner=s.get('owner'),kind=j['kind'])
+   if s.get('host',HOST)==HOST and not live(d):put(d/'EXIT.json',dict(returncode=None,utc=c.utc(),reason='Owned worker disappeared'))
+   return dict(status='RUNNING',host=s.get('host',HOST),gpu=s.get('gpu'),summary=read(Path(j['summary'])),owner=s.get('owner'),kind=j['kind'])
   return dict(status='PENDING',attempt=a)
 
 def run():
- assert HOST=='a100-2';N.mkdir(exist_ok=True,parents=True)
+ assert HOST in ['a100-1','a100-2'];N.mkdir(exist_ok=True,parents=True)
  with (N/'queue.lock').open('a') as guard:
   fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
   while True:
@@ -38,9 +39,12 @@ def run():
    if train.get('status')!='COMPLETE':
     put(N/'CURRENT.json',dict(phase='WAIT_P9000_TRAINING',host=HOST,utc=c.utc(),jobs={}));time.sleep(20);continue
    jobs=read(W/'MANIFEST.json')['jobs'];states={j['name']:refresh(j) for j in jobs};free=c.gpu_snapshot()['idle_gpu_indices'] if admission.allow_new_work() else []
-   active=sum(x['status']=='RUNNING' for x in states.values());capacity=max(0,8-active)
+   active=sum(x['status']=='RUNNING' and x.get('host')==HOST for x in states.values());capacity=max(0,8-active)
+   held=read(E/'validation/unseen_e0_20261106/nodes'/HOST/'CURRENT.json')
+   if any(v.get('status')=='PENDING' for v in held.get('jobs',{}).values()):free=[]
    for j in sorted(jobs,key=lambda j:j['priority']):
     if not free or not capacity:break
+    if j.get('assigned_host','a100-2')!=HOST:continue
     s=states[j['name']]
     if s['status']!='PENDING':continue
     b=W/'jobs'/j['name'];b.mkdir(exist_ok=True,parents=True);handles=[]
@@ -62,7 +66,8 @@ def run():
     except BlockingIOError:pass
     finally:
      for f in handles:f.close()
-   put(N/'CURRENT.json',dict(phase='RUNNING_OR_WAITING',host=HOST,utc=c.utc(),jobs=states))
+   own={j['name']:states[j['name']] for j in jobs if j.get('assigned_host','a100-2')==HOST or states[j['name']].get('host')==HOST}
+   put(N/'CURRENT.json',dict(phase='RUNNING_OR_WAITING',host=HOST,utc=c.utc(),jobs=own))
    if all(s['status'] in ['COMPLETE','FAILED'] for s in states.values()):put(W/'ALL_TERMINAL.json',dict(utc=c.utc(),jobs=states));return
    time.sleep(15)
 
@@ -83,7 +88,7 @@ def supervise():
      except subprocess.TimeoutExpired:p.kill();p.wait()
      break
     report=read(W/'REPORT_PROCESS.json')
-    if not c.alive(report):
+    if HOST=='a100-2' and not c.alive(report):
      with (W/'report.log').open('a') as log:
       r=subprocess.Popen([str(E.parents[2]/'benchmarks/envs/robotwin-sim/bin/python'),'-B','-u',str(H/'report.py')],env=dict(os.environ,CUDA_VISIBLE_DEVICES=''),stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
      put(W/'REPORT_PROCESS.json',c.identity(r.pid))

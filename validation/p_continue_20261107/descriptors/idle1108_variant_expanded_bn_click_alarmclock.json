@@ -1,0 +1,403 @@
+{
+  "execute": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "replicate": 0,
+  "excluded_tasks": {
+    "handover_block": "intrinsically two-arm handover",
+    "blocks_ranking_size": "native complete task chooses potentially different hands for three separate objects; excluded from single-designated-arm whole-task panel, not based on success"
+  },
+  "expert_interpretation": "Native primitives with requested arm; planning success is observed feasibility, never a physical upper bound",
+  "primary_budget": "Original native step limits unchanged; no600-step extension yet",
+  "success": "Report original_goal, requested_arm_key_actions, conjunction separately; all technical failures/unknowns and expert failures retained",
+  "goal_definition": "Object-centric native goal for four transport/strike tasks; click tasks retain native button XY/Z tolerances and require the contacting gripper closed, independent of habitual/requested hand. Native habitual-hand predicate additionally recorded. Hand-following separately requires requested-arm key actions.",
+  "protocol": "variant6_20261106_frozen",
+  "batch_id": "idlefill_20261108_variant_frozen6",
+  "machine": "a100-1",
+  "cases": [
+    {
+      "task": "click_alarmclock",
+      "episode": 0,
+      "seed": 610400000,
+      "source_language": "Use the right arm to activate the small plastic alarm clock's button",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 0,
+      "seed": 610400000,
+      "source_language": "Use the right arm to activate the small plastic alarm clock's button",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 1,
+      "seed": 610400002,
+      "source_language": "Tap the button at the black matte alarm-clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 1,
+      "seed": 610400002,
+      "source_language": "Tap the button at the black matte alarm-clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 2,
+      "seed": 610400003,
+      "source_language": "Press the top middle button of the palm-sized dark blue clock",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 2,
+      "seed": 610400003,
+      "source_language": "Press the top middle button of the palm-sized dark blue clock",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 3,
+      "seed": 610400004,
+      "source_language": "Use the left arm to press the center top of the black alarm-clock",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 3,
+      "seed": 610400004,
+      "source_language": "Use the left arm to press the center top of the black alarm-clock",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 4,
+      "seed": 610400005,
+      "source_language": "the right arm clicks the center top button on the rectangular alarm-clock",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 4,
+      "seed": 610400005,
+      "source_language": "the right arm clicks the center top button on the rectangular alarm-clock",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 5,
+      "seed": 610400007,
+      "source_language": "Use the right arm to tap the rectangular alarm-clock's central button.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 5,
+      "seed": 610400007,
+      "source_language": "Use the right arm to tap the rectangular alarm-clock's central button.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 6,
+      "seed": 610400008,
+      "source_language": "Tap the center button on the small alarm-clock.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 6,
+      "seed": 610400008,
+      "source_language": "Tap the center button on the small alarm-clock.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 7,
+      "seed": 610400009,
+      "source_language": "Press the button on the palm-sized dark blue clock's top side",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 7,
+      "seed": 610400009,
+      "source_language": "Press the button on the palm-sized dark blue clock's top side",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 8,
+      "seed": 610400010,
+      "source_language": "Tap the center button on the palm-sized dark blue clock.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 8,
+      "seed": 610400010,
+      "source_language": "Tap the center button on the palm-sized dark blue clock.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 9,
+      "seed": 610400011,
+      "source_language": "Use the right arm to press the central button on the small alarm-clock.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 9,
+      "seed": 610400011,
+      "source_language": "Use the right arm to press the central button on the small alarm-clock.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 10,
+      "seed": 610400012,
+      "source_language": "Tap the button at the rounded square-shaped alarm clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 10,
+      "seed": 610400012,
+      "source_language": "Tap the button at the rounded square-shaped alarm clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 11,
+      "seed": 610400013,
+      "source_language": "Push the button on the rectangular alarm-clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 11,
+      "seed": 610400013,
+      "source_language": "Push the button on the rectangular alarm-clock's top center.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 12,
+      "seed": 610400014,
+      "source_language": "Press the top button at the lightweight plastic alarm-clock's center.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 12,
+      "seed": 610400014,
+      "source_language": "Press the top button at the lightweight plastic alarm-clock's center.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 13,
+      "seed": 610400015,
+      "source_language": "Click the square plastic alarm clock's top center button using the left arm.",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 13,
+      "seed": 610400015,
+      "source_language": "Click the square plastic alarm clock's top center button using the left arm.",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 14,
+      "seed": 610400016,
+      "source_language": "the left arm presses the center top button on the small clock with rounded edges",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 14,
+      "seed": 610400016,
+      "source_language": "the left arm presses the center top button on the small clock with rounded edges",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 15,
+      "seed": 610400017,
+      "source_language": "the right arm activates the black alarm-clock by clicking the top button",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 15,
+      "seed": 610400017,
+      "source_language": "the right arm activates the black alarm-clock by clicking the top button",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 16,
+      "seed": 610400018,
+      "source_language": "Press the top middle button of the small alarm-clock",
+      "default_arm": "left",
+      "requested_arm": "left",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 16,
+      "seed": 610400018,
+      "source_language": "Press the top middle button of the small alarm-clock",
+      "default_arm": "left",
+      "requested_arm": "right",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 17,
+      "seed": 610400019,
+      "source_language": "Click the button centered on the dark blue clock.",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 17,
+      "seed": 610400019,
+      "source_language": "Click the button centered on the dark blue clock.",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 18,
+      "seed": 610400020,
+      "source_language": "Click the middle button on the smooth black alarm-clock's top side",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 18,
+      "seed": 610400020,
+      "source_language": "Click the middle button on the smooth black alarm-clock's top side",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 19,
+      "seed": 610400021,
+      "source_language": "Push the top button of the alarm-clock with digital display using the right arm",
+      "default_arm": "right",
+      "requested_arm": "right",
+      "variant": "standard"
+    },
+    {
+      "task": "click_alarmclock",
+      "episode": 19,
+      "seed": 610400021,
+      "source_language": "Push the top button of the alarm-clock with digital display using the right arm",
+      "default_arm": "right",
+      "requested_arm": "left",
+      "variant": "swap"
+    }
+  ],
+  "models": {
+    "ctrl42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+      "service": "plain"
+    },
+    "P": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/sep2x2_20261105_plain_s42/4000",
+      "service": "scale",
+      "interface": "raw_prefix"
+    },
+    "bn42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/craft_20261101_obj14_fmonly_s42/4000",
+      "service": "craft"
+    },
+    "expanded_bn": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "service": "scale",
+      "interface": "bottleneck"
+    }
+  },
+  "source_worker_sha256": "07d6138c909ec15ec7125367d20df57b91b75abf418ce9fb1b2193f702e70272",
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/variant6_20261106/scenes/click_alarmclock/MANIFEST.json",
+  "scene_manifest_sha256": "6931f9cf881f6a50d1105fc0c3deb3bafab993391526964aa956424ae3cd8584",
+  "cases_per_model": 40
+}
