@@ -6,8 +6,8 @@ E=Path(__file__).resolve().parents[2];W=E/'validation/p_continue_20261107';H=Pat
 spec=importlib.util.spec_from_file_location('pnext_server_route',H/'serve.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 args=['serve.py','--hard-service','pilot','--checkpoint','/unknown/new_name/9000','--port','1234','--ready','/cpu_only']
 with mock.patch.object(sys,'argv',args),mock.patch.object(m.runpy,'run_path') as runner:
- m.main();assert runner.call_args.args[0]==str(E/'training/scaleup_20261104/serve_scale.py');assert sys.argv[-2:]==['--interface','raw_prefix'];assert '--hard-service' not in sys.argv
-jobs=json.loads((W/'MANIFEST.json').read_text())['jobs'];assert len(jobs)==50
+ m.main();assert runner.call_args.args[0]==str(E/'training/scaleup_20261104/serve_scale.py');assert sys.argv[-2:]==['--interface','raw_prefix'];assert '--hard-service' not in sys.argv;assert str(E/'training/scaleup_20261104') in sys.path
+jobs=json.loads((W/'MANIFEST.json').read_text())['jobs'];assert len([j for j in jobs if not j.get('mainline_expanded')])==50
 assert sum(x['kind']=='held8' for x in jobs)==32
 assert sum(x['kind']=='variant' for x in jobs)==12
 original=json.loads((E/'validation/unseen_e0_20261106/descriptors/unseen1106_P_adjust_bottle_r0.json').read_text())

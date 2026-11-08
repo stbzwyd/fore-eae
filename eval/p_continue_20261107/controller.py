@@ -38,7 +38,7 @@ def run():
    if train.get('status')!='COMPLETE':
     put(N/'CURRENT.json',dict(phase='WAIT_P9000_TRAINING',host=HOST,utc=c.utc(),jobs={}));time.sleep(20);continue
    jobs=read(W/'MANIFEST.json')['jobs'];states={j['name']:refresh(j) for j in jobs};free=c.gpu_snapshot()['idle_gpu_indices'] if admission.allow_new_work() else []
-   active=sum(x['status']=='RUNNING' for x in states.values());capacity=max(0,4-active)
+   active=sum(x['status']=='RUNNING' for x in states.values());capacity=max(0,8-active)
    for j in sorted(jobs,key=lambda j:j['priority']):
     if not free or not capacity:break
     s=states[j['name']]

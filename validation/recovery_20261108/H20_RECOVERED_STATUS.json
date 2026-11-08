@@ -1,0 +1,29 @@
+{
+  "INPUTS_CURRENT.json": {
+    "phase": "COPYING_CANONICAL_INPUTS",
+    "source": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/hf_datasets_cache",
+    "destination": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/h20_public_base_20261026/hf_datasets_cache",
+    "utc": "2026-11-08T07:06:09.748294+00:00"
+  },
+  "INPUTS_WATCH.json": {
+    "utc": "2026-11-08T07:15:55.818342+00:00",
+    "adopted_pids": [
+      836065
+    ],
+    "retries": 0,
+    "status": "COPYING_CANONICAL_INPUTS"
+  },
+  "FM_WAIT.json": {
+    "phase": "WAIT_CANONICAL_INPUTS",
+    "utc": "2026-11-08T07:16:02.065599+00:00",
+    "physical_copy_journal": "/data/yandong.wang/workspace/fore/h20_shared_20261104/validation/scaleup_recovery_20261108/INPUTS_CURRENT.json"
+  },
+  "COPY_0.json": {
+    "source": "/data/yandong_claude_xfer/fore_eae/training/h20_public_base_20261026/lerobot",
+    "destination": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/h20_public_base_20261026/lerobot",
+    "files": 2504,
+    "bytes": 149558929143,
+    "physical_copy": true
+  },
+  "cpu_inspect_tail": "twin2_clean50x50_seed42_50k/30000/params\",\n  \"checkpoint_dir\": \"/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s1_s42\",\n  \"features_dir\": null,\n  \"steps_dir\": \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50\",\n  \"lowdim\": \"/data/yandong.wang/workspace/fore/h20_shared_20261104/features/siglip_base_meanpool/lowdim.npz\",\n  \"cf_demos\": \"/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1\",\n  \"cf_fraction\": \"0.25\",\n  \"cf_episodes\": null,\n  \"num_train_steps\": 1000,\n  \"batch_size\": 64,\n  \"seed\": 42,\n  \"lr_schedule\": \"CosineDecaySchedule(warmup_steps=200, peak_lr=2.5e-05, decay_steps=1000, decay_lr=2.5e-05)\",\n  \"fsdp_devices\": 8\n}\n"
+}

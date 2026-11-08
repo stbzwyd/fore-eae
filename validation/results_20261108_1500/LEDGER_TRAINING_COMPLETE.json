@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "p9000_training_20261107_final",
+  "name": "旧CF普通P完整状态续训9000完成",
+  "status": "TRAINING_COMPLETE",
+  "eval_machine": "A100-2",
+  "eval_batch": "pnext_20261107",
+  "train_machine_batch": "A100-2 FSDP4 batch64",
+  "seed": "42",
+  "eval_set_n": "training;not behavior metric",
+  "whole": "main9000 complete; priorS11000;finalFM0.0004289444;exit0",
+  "verdict": "Matched-budget control trained successfully;behavior panels reported separately;sourcecheckpoint unchanged",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261108_1500/P9000_TRAINING_COMPLETE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/p_continue_20261107/CONFIG.json"
+  ],
+  "observed_utc": "2026-11-08T07:17:28.590718+00:00"
+}

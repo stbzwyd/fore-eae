@@ -1,0 +1,75 @@
+{
+  "tasks": [
+    "beat_block_hammer",
+    "click_bell",
+    "move_pillbottle_pad",
+    "move_stapler_pad"
+  ],
+  "counts": {
+    "ctrl42": {
+      "swap": {
+        "n": 80,
+        "goal": 65,
+        "arm": 0,
+        "joint": 0,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 80,
+        "goal": 66,
+        "arm": 78,
+        "joint": 66,
+        "unknown": 0
+      }
+    },
+    "P": {
+      "swap": {
+        "n": 80,
+        "goal": 8,
+        "arm": 25,
+        "joint": 8,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 80,
+        "goal": 55,
+        "arm": 69,
+        "joint": 55,
+        "unknown": 0
+      }
+    },
+    "bn42": {
+      "swap": {
+        "n": 80,
+        "goal": 16,
+        "arm": 34,
+        "joint": 15,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 80,
+        "goal": 46,
+        "arm": 63,
+        "joint": 46,
+        "unknown": 0
+      }
+    }
+  },
+  "expert_and_policy_complete_required": true,
+  "expert": {
+    "swap": {
+      "n": 80,
+      "goal": 35,
+      "arm": 39,
+      "joint": 35,
+      "plan_failed": 39
+    },
+    "standard": {
+      "n": 80,
+      "goal": 79,
+      "arm": 79,
+      "joint": 79,
+      "plan_failed": 1
+    }
+  }
+}
