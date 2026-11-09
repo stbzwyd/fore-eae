@@ -1,0 +1,832 @@
+{
+  "utc": "2026-11-09T10:08:04.873822+00:00",
+  "expandedplain": [
+    {
+      "name": "expandedplain_20261109_core_e1_r0",
+      "summary": {
+        "name": "expandedplain_20261109_core_e1_r0",
+        "complete": false,
+        "episodes": 145,
+        "expected": 160,
+        "successes": 98,
+        "success_rate": 0.6758620689655173,
+        "calls": 2023,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 18
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 8
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 17
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 6
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 14
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 14
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 20
+          },
+          "move_stapler_pad": {
+            "done": 5,
+            "successes": 1
+          }
+        },
+        "time": 1794218863.7246244
+      },
+      "terminal": {}
+    },
+    {
+      "name": "expandedplain_20261109_e0_r0",
+      "summary": {
+        "name": "expandedplain_20261109_e0_r0",
+        "complete": false,
+        "episodes": 73,
+        "expected": 80,
+        "successes": 1163,
+        "conditions": {
+          "task": {
+            "rollouts": 349,
+            "successes": 314
+          },
+          "step": {
+            "rollouts": 349,
+            "successes": 344
+          },
+          "arm": {
+            "rollouts": 323,
+            "successes": 233
+          },
+          "object": {
+            "rollouts": 205,
+            "successes": 137
+          },
+          "motion": {
+            "rollouts": 330,
+            "successes": 135
+          }
+        },
+        "time": 1794218870.160244
+      },
+      "terminal": {}
+    },
+    {
+      "name": "expandedplain_20261109_e0_r1",
+      "summary": {
+        "name": "expandedplain_20261109_e0_r1",
+        "complete": false,
+        "episodes": 74,
+        "expected": 80,
+        "successes": 1180,
+        "conditions": {
+          "task": {
+            "rollouts": 352,
+            "successes": 315
+          },
+          "step": {
+            "rollouts": 352,
+            "successes": 350
+          },
+          "arm": {
+            "rollouts": 326,
+            "successes": 236
+          },
+          "object": {
+            "rollouts": 207,
+            "successes": 136
+          },
+          "motion": {
+            "rollouts": 333,
+            "successes": 143
+          }
+        },
+        "time": 1794218870.7814322
+      },
+      "terminal": {}
+    },
+    {
+      "name": "expandedplain_20261109_hard_beat_block_hammer",
+      "summary": {
+        "name": "expandedplain_20261109_hard_beat_block_hammer",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 5,
+        "success_rate": 0.25,
+        "calls": 265,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 5
+          }
+        },
+        "time": 1794204704.93946
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T06:12:13.604020+00:00",
+        "host": "a100-2",
+        "gpu": 3,
+        "summary": {
+          "name": "expandedplain_20261109_hard_beat_block_hammer",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 5,
+          "success_rate": 0.25,
+          "calls": 265,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 5
+            }
+          },
+          "time": 1794204704.93946
+        }
+      }
+    },
+    {
+      "name": "expandedplain_20261109_hard_blocks_ranking_size",
+      "summary": {
+        "name": "expandedplain_20261109_hard_blocks_ranking_size",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 6,
+        "success_rate": 0.3,
+        "calls": 828,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 6
+          }
+        },
+        "time": 1794213927.292448
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T08:45:56.288940+00:00",
+        "host": "a100-2",
+        "gpu": 4,
+        "summary": {
+          "name": "expandedplain_20261109_hard_blocks_ranking_size",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 6,
+          "success_rate": 0.3,
+          "calls": 828,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 6
+            }
+          },
+          "time": 1794213927.292448
+        }
+      }
+    },
+    {
+      "name": "expandedplain_20261109_hard_move_can_pot",
+      "summary": {
+        "name": "expandedplain_20261109_hard_move_can_pot",
+        "complete": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 3,
+        "success_rate": 0.15,
+        "calls": 291,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "move_can_pot": {
+            "done": 20,
+            "successes": 3
+          }
+        },
+        "time": 1794207283.4596908
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T06:54:59.647005+00:00",
+        "host": "a100-2",
+        "gpu": 7,
+        "summary": {
+          "name": "expandedplain_20261109_hard_move_can_pot",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "calls": 291,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "move_can_pot": {
+              "done": 20,
+              "successes": 3
+            }
+          },
+          "time": 1794207283.4596908
+        }
+      }
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_beat_block_hammer",
+      "summary": {
+        "status": "COMPLETE",
+        "schedule_finished": true,
+        "valid_complete": true,
+        "measurement_complete": true,
+        "complete": true,
+        "cases": 40,
+        "expected": 40,
+        "outcomes": {
+          "success": 24,
+          "execution_failed": 16,
+          "plan_failed": 0,
+          "technical_error": 0,
+          "attribution_unknown": 0
+        },
+        "manifest_sha256": "a05f7b227c6cd059c0d7e8f87796cea74a613da1d3a30ea0eb21914a60122b06",
+        "utc": "2026-11-09T05:51:29.999348+00:00",
+        "phase": "policy",
+        "model": "expanded_plain",
+        "all_fixed_cases_retained": true
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T05:51:46.126003+00:00",
+        "host": "a100-1",
+        "gpu": 0,
+        "summary": {
+          "status": "COMPLETE",
+          "schedule_finished": true,
+          "valid_complete": true,
+          "measurement_complete": true,
+          "complete": true,
+          "cases": 40,
+          "expected": 40,
+          "outcomes": {
+            "success": 24,
+            "execution_failed": 16,
+            "plan_failed": 0,
+            "technical_error": 0,
+            "attribution_unknown": 0
+          },
+          "manifest_sha256": "a05f7b227c6cd059c0d7e8f87796cea74a613da1d3a30ea0eb21914a60122b06",
+          "utc": "2026-11-09T05:51:29.999348+00:00",
+          "phase": "policy",
+          "model": "expanded_plain",
+          "all_fixed_cases_retained": true
+        }
+      }
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_click_alarmclock",
+      "summary": {
+        "status": "COMPLETE",
+        "schedule_finished": true,
+        "valid_complete": true,
+        "measurement_complete": true,
+        "complete": true,
+        "cases": 40,
+        "expected": 40,
+        "outcomes": {
+          "success": 28,
+          "execution_failed": 12,
+          "plan_failed": 0,
+          "technical_error": 0,
+          "attribution_unknown": 0
+        },
+        "manifest_sha256": "09e212dc058bfa3995e9efcc7c7fa03da16bf109b95d90bae98089f83ca4e4ba",
+        "utc": "2026-11-09T05:34:24.405576+00:00",
+        "phase": "policy",
+        "model": "expanded_plain",
+        "all_fixed_cases_retained": true
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T05:34:31.799113+00:00",
+        "host": "a100-1",
+        "gpu": 1,
+        "summary": {
+          "status": "COMPLETE",
+          "schedule_finished": true,
+          "valid_complete": true,
+          "measurement_complete": true,
+          "complete": true,
+          "cases": 40,
+          "expected": 40,
+          "outcomes": {
+            "success": 28,
+            "execution_failed": 12,
+            "plan_failed": 0,
+            "technical_error": 0,
+            "attribution_unknown": 0
+          },
+          "manifest_sha256": "09e212dc058bfa3995e9efcc7c7fa03da16bf109b95d90bae98089f83ca4e4ba",
+          "utc": "2026-11-09T05:34:24.405576+00:00",
+          "phase": "policy",
+          "model": "expanded_plain",
+          "all_fixed_cases_retained": true
+        }
+      }
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_click_bell",
+      "summary": {
+        "status": "COMPLETE",
+        "schedule_finished": true,
+        "valid_complete": true,
+        "measurement_complete": true,
+        "complete": true,
+        "cases": 40,
+        "expected": 40,
+        "outcomes": {
+          "success": 8,
+          "execution_failed": 32,
+          "plan_failed": 0,
+          "technical_error": 0,
+          "attribution_unknown": 0
+        },
+        "manifest_sha256": "f9f2976317777d0593bbb1c6aaf9e75f93616ec3feec70621c7c04746d9c4c3d",
+        "utc": "2026-11-09T06:47:31.404126+00:00",
+        "phase": "policy",
+        "model": "expanded_plain",
+        "all_fixed_cases_retained": true
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T06:47:40.899639+00:00",
+        "host": "a100-1",
+        "gpu": 5,
+        "summary": {
+          "status": "COMPLETE",
+          "schedule_finished": true,
+          "valid_complete": true,
+          "measurement_complete": true,
+          "complete": true,
+          "cases": 40,
+          "expected": 40,
+          "outcomes": {
+            "success": 8,
+            "execution_failed": 32,
+            "plan_failed": 0,
+            "technical_error": 0,
+            "attribution_unknown": 0
+          },
+          "manifest_sha256": "f9f2976317777d0593bbb1c6aaf9e75f93616ec3feec70621c7c04746d9c4c3d",
+          "utc": "2026-11-09T06:47:31.404126+00:00",
+          "phase": "policy",
+          "model": "expanded_plain",
+          "all_fixed_cases_retained": true
+        }
+      }
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_move_can_pot",
+      "summary": {
+        "status": "COMPLETE_WITH_UNKNOWNS",
+        "schedule_finished": true,
+        "valid_complete": true,
+        "measurement_complete": false,
+        "complete": true,
+        "cases": 40,
+        "expected": 40,
+        "outcomes": {
+          "success": 17,
+          "execution_failed": 20,
+          "plan_failed": 0,
+          "technical_error": 0,
+          "attribution_unknown": 3
+        },
+        "manifest_sha256": "582d3ed37d1c9f59c1e34dfea4becf97cedf184134dbdfa1c730958c107d823f",
+        "utc": "2026-11-09T06:57:31.787113+00:00",
+        "phase": "policy",
+        "model": "expanded_plain",
+        "all_fixed_cases_retained": true
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T06:57:34.783706+00:00",
+        "host": "a100-1",
+        "gpu": 3,
+        "summary": {
+          "status": "COMPLETE_WITH_UNKNOWNS",
+          "schedule_finished": true,
+          "valid_complete": true,
+          "measurement_complete": false,
+          "complete": true,
+          "cases": 40,
+          "expected": 40,
+          "outcomes": {
+            "success": 17,
+            "execution_failed": 20,
+            "plan_failed": 0,
+            "technical_error": 0,
+            "attribution_unknown": 3
+          },
+          "manifest_sha256": "582d3ed37d1c9f59c1e34dfea4becf97cedf184134dbdfa1c730958c107d823f",
+          "utc": "2026-11-09T06:57:31.787113+00:00",
+          "phase": "policy",
+          "model": "expanded_plain",
+          "all_fixed_cases_retained": true
+        }
+      }
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_move_pillbottle_pad",
+      "summary": {
+        "status": "COMPLETE",
+        "schedule_finished": true,
+        "valid_complete": true,
+        "measurement_complete": true,
+        "complete": true,
+        "cases": 40,
+        "expected": 40,
+        "outcomes": {
+          "success": 18,
+          "execution_failed": 22,
+          "plan_failed": 0,
+          "technical_error": 0,
+          "attribution_unknown": 0
+        },
+        "manifest_sha256": "b442b74921fd87c586470a470497597c9604f26be0c3aed110f564213f087983",
+        "utc": "2026-11-09T07:07:17.014724+00:00",
+        "phase": "policy",
+        "model": "expanded_plain",
+        "all_fixed_cases_retained": true
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T07:07:28.078535+00:00",
+        "host": "a100-1",
+        "gpu": 6,
+        "summary": {
+          "status": "COMPLETE",
+          "schedule_finished": true,
+          "valid_complete": true,
+          "measurement_complete": true,
+          "complete": true,
+          "cases": 40,
+          "expected": 40,
+          "outcomes": {
+            "success": 18,
+            "execution_failed": 22,
+            "plan_failed": 0,
+            "technical_error": 0,
+            "attribution_unknown": 0
+          },
+          "manifest_sha256": "b442b74921fd87c586470a470497597c9604f26be0c3aed110f564213f087983",
+          "utc": "2026-11-09T07:07:17.014724+00:00",
+          "phase": "policy",
+          "model": "expanded_plain",
+          "all_fixed_cases_retained": true
+        }
+      }
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_move_stapler_pad",
+      "summary": {
+        "status": "COMPLETE",
+        "schedule_finished": true,
+        "valid_complete": true,
+        "measurement_complete": true,
+        "complete": true,
+        "cases": 40,
+        "expected": 40,
+        "outcomes": {
+          "success": 7,
+          "execution_failed": 33,
+          "plan_failed": 0,
+          "technical_error": 0,
+          "attribution_unknown": 0
+        },
+        "manifest_sha256": "d0dbc3100b089e040591e471bd35a49ee1a8b9145a7f2d39beadef1587389dd0",
+        "utc": "2026-11-09T08:03:20.669072+00:00",
+        "phase": "policy",
+        "model": "expanded_plain",
+        "all_fixed_cases_retained": true
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T08:03:38.937202+00:00",
+        "host": "a100-1",
+        "gpu": 2,
+        "summary": {
+          "status": "COMPLETE",
+          "schedule_finished": true,
+          "valid_complete": true,
+          "measurement_complete": true,
+          "complete": true,
+          "cases": 40,
+          "expected": 40,
+          "outcomes": {
+            "success": 7,
+            "execution_failed": 33,
+            "plan_failed": 0,
+            "technical_error": 0,
+            "attribution_unknown": 0
+          },
+          "manifest_sha256": "d0dbc3100b089e040591e471bd35a49ee1a8b9145a7f2d39beadef1587389dd0",
+          "utc": "2026-11-09T08:03:20.669072+00:00",
+          "phase": "policy",
+          "model": "expanded_plain",
+          "all_fixed_cases_retained": true
+        }
+      }
+    },
+    {
+      "name": "idle1109_blank_expanded_plain_original",
+      "summary": {
+        "name": "idle1109_blank_expanded_plain_original",
+        "complete": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 53,
+        "success_rate": 0.6625,
+        "calls": 1103,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 9
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 4
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 9
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 3
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 9
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 3
+          }
+        },
+        "time": 1794218163.8656125
+      },
+      "terminal": {
+        "status": "COMPLETE",
+        "utc": "2026-11-09T09:56:36.340452+00:00",
+        "host": "a100-1",
+        "gpu": 1,
+        "summary": {
+          "name": "idle1109_blank_expanded_plain_original",
+          "complete": true,
+          "episodes": 80,
+          "expected": 80,
+          "successes": 53,
+          "success_rate": 0.6625,
+          "calls": 1103,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 10,
+              "successes": 9
+            },
+            "blocks_ranking_size": {
+              "done": 10,
+              "successes": 4
+            },
+            "click_alarmclock": {
+              "done": 10,
+              "successes": 9
+            },
+            "click_bell": {
+              "done": 10,
+              "successes": 3
+            },
+            "handover_block": {
+              "done": 10,
+              "successes": 8
+            },
+            "move_can_pot": {
+              "done": 10,
+              "successes": 8
+            },
+            "move_pillbottle_pad": {
+              "done": 10,
+              "successes": 9
+            },
+            "move_stapler_pad": {
+              "done": 10,
+              "successes": 3
+            }
+          },
+          "time": 1794218163.8656125
+        }
+      }
+    },
+    {
+      "name": "idle1109_blank_expanded_plain_empty",
+      "summary": {
+        "name": "idle1109_blank_expanded_plain_empty",
+        "complete": false,
+        "episodes": 52,
+        "expected": 80,
+        "successes": 18,
+        "success_rate": 0.34615384615384615,
+        "calls": 1133,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 0
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 5
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 9
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 2
+          },
+          "move_can_pot": {
+            "done": 2,
+            "successes": 2
+          },
+          "move_pillbottle_pad": {
+            "done": 0,
+            "successes": 0
+          },
+          "move_stapler_pad": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1794218875.7833285
+      },
+      "terminal": {}
+    }
+  ],
+  "ioq_state_counts": {
+    "PENDING": 30,
+    "RUNNING": 2,
+    "WAIT_VERIFIED_CHECKPOINT": 19
+  },
+  "ioq_running": [
+    {
+      "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+      "state": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 6,
+        "owner": {
+          "pid": 2606706,
+          "start_ticks": 483816142
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+          "complete": false,
+          "episodes": 15,
+          "expected": 20,
+          "successes": 734,
+          "conditions": {
+            "task": {
+              "rollouts": 180,
+              "successes": 174
+            },
+            "step": {
+              "rollouts": 180,
+              "successes": 174
+            },
+            "arm": {
+              "rollouts": 160,
+              "successes": 143
+            },
+            "object": {
+              "rollouts": 135,
+              "successes": 118
+            },
+            "motion": {
+              "rollouts": 176,
+              "successes": 125
+            }
+          },
+          "time": 1794218860.4825256
+        },
+        "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation"
+      },
+      "exits": []
+    },
+    {
+      "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r0",
+      "state": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 3,
+        "owner": {
+          "pid": 2610060,
+          "start_ticks": 483829472
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r0",
+          "complete": false,
+          "episodes": 14,
+          "expected": 20,
+          "successes": 688,
+          "conditions": {
+            "task": {
+              "rollouts": 168,
+              "successes": 159
+            },
+            "step": {
+              "rollouts": 168,
+              "successes": 162
+            },
+            "arm": {
+              "rollouts": 149,
+              "successes": 135
+            },
+            "object": {
+              "rollouts": 126,
+              "successes": 115
+            },
+            "motion": {
+              "rollouts": 164,
+              "successes": 117
+            }
+          },
+          "time": 1794218871.4688962
+        },
+        "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation"
+      },
+      "exits": []
+    }
+  ],
+  "ioq_failed": [],
+  "curveall_assignment": {},
+  "coverage_return": {
+    "status": "RUNNING_OR_WAITING",
+    "utc": "2026-11-09T10:07:45.901369+00:00",
+    "jobs": {
+      "curve4_20261109_plain_s42": "WAIT_FINAL_CHECKPOINT",
+      "curve4_20261109_bn_s42": "WAIT_FINAL_CHECKPOINT",
+      "curveall_20261109_plain_s42": "WAIT_FINAL_CHECKPOINT",
+      "curveall_20261109_bn_s42": "WAIT_FINAL_CHECKPOINT",
+      "small8_20261109_plain_s43": "WAIT_FINAL_CHECKPOINT",
+      "small8_20261109_bn_s43": "WAIT_FINAL_CHECKPOINT",
+      "qsweep_20261109_bn16_s42": "PAUSED_BY_USER",
+      "qsweep_20261109_bn64_s42": "PAUSED_BY_USER",
+      "qlr3_20261109_bn32_s42": "PAUSED_BY_USER",
+      "muon_20261109_bn32_s42": "PAUSED_BY_USER",
+      "ioq_20261109_bn32_s42": "WAIT_FINAL_CHECKPOINT"
+    },
+    "authentication": "Existing fore-remote/fore-run connections only"
+  }
+}

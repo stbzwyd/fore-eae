@@ -1,0 +1,218 @@
+{
+  "utc": "2026-11-09T10:07:58.520245+00:00",
+  "local_only": true,
+  "extra26": {
+    "current": {
+      "status": "TRANSFERRING",
+      "utc": "2026-11-09T10:07:51.275019+00:00",
+      "pid": 3188736,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/extra26_s4500000_20261106_v1",
+      "host": "h20-3",
+      "total_bytes": 139674017228,
+      "verified_bytes": 99589554176,
+      "compressed_bytes_sent": 35441798422,
+      "file": "images.npy",
+      "offset": 99589554176,
+      "attempt": 0,
+      "chunk_raw_bytes": 268435456,
+      "chunk_compressed_bytes": 75720561
+    },
+    "watchdog": {
+      "status": "WATCHING",
+      "sender_pid": 3188736,
+      "watchdog_pid": 3257383,
+      "recoveries": 0,
+      "sender_status": "TRANSFERRING",
+      "utc": "2026-11-09T10:07:40.058421+00:00"
+    },
+    "latest_chunk": {
+      "name": "images.npy",
+      "offset": 99321118720,
+      "size": 268435456,
+      "file_size": 139661107328,
+      "sha256": "842cbd3875028bed3824e8b1c8fb3b625561882c2e815ccbec5e88b9bebe45e2",
+      "compressed_size": 77884079,
+      "compressed_sha256": "66403144500c7ff0e2b0288b5fc07aeb3bbe13bcb13c1a96a93db8c55ea9c91d",
+      "verified_utc": "2026-11-09T10:07:48.440075+00:00"
+    },
+    "comparison_chunk": {
+      "name": "images.npy",
+      "offset": 96636764160,
+      "size": 268435456,
+      "file_size": 139661107328,
+      "sha256": "b79c14b494690b572e841f0eb1121b4713e7d8e895e9721b6f30c9b140888e6b",
+      "compressed_size": 81290635,
+      "compressed_sha256": "5667ddb0756842aef99323978569c743a89ecbbf627a5607edf7fc274a607bf3",
+      "verified_utc": "2026-11-09T09:59:24.160669+00:00"
+    },
+    "verified_growth_bytes": 2684354560,
+    "seconds": 504.279406,
+    "recent_MB_s": 5.32314928601308,
+    "remaining_hours_excluding_final_verify": 2.091726621167062,
+    "sender": {
+      "pid": 3188736,
+      "alive": true,
+      "uid": 1007,
+      "state": "S",
+      "start_ticks": 447776875,
+      "command": "/usr/bin/python3 -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/transfers/send_extra26.py --host h20-3"
+    },
+    "watchdog_process": {
+      "pid": 3257383,
+      "alive": true,
+      "uid": 1007,
+      "state": "S",
+      "start_ticks": 447792006,
+      "command": "/usr/bin/python3 -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/transfers/watch_extra26.py"
+    },
+    "historical_sender_log_mtime": "2026-11-09T03:41:59.852210+00:00",
+    "historical_log_error_not_current_failure": true
+  },
+  "coverage_return": {
+    "current": {
+      "status": "RUNNING_OR_WAITING",
+      "utc": "2026-11-09T10:07:45.901369+00:00",
+      "jobs": {
+        "curve4_20261109_plain_s42": "WAIT_FINAL_CHECKPOINT",
+        "curve4_20261109_bn_s42": "WAIT_FINAL_CHECKPOINT",
+        "curveall_20261109_plain_s42": "WAIT_FINAL_CHECKPOINT",
+        "curveall_20261109_bn_s42": "WAIT_FINAL_CHECKPOINT",
+        "small8_20261109_plain_s43": "WAIT_FINAL_CHECKPOINT",
+        "small8_20261109_bn_s43": "WAIT_FINAL_CHECKPOINT",
+        "qsweep_20261109_bn16_s42": "PAUSED_BY_USER",
+        "qsweep_20261109_bn64_s42": "PAUSED_BY_USER",
+        "qlr3_20261109_bn32_s42": "PAUSED_BY_USER",
+        "muon_20261109_bn32_s42": "PAUSED_BY_USER",
+        "ioq_20261109_bn32_s42": "WAIT_FINAL_CHECKPOINT"
+      },
+      "authentication": "Existing fore-remote/fore-run connections only"
+    },
+    "watch": {
+      "utc": "2026-11-09T10:07:51.860399+00:00",
+      "pid": 2546179,
+      "restart": 2
+    },
+    "watch_process": {
+      "pid": 2546179,
+      "alive": true,
+      "uid": 1007,
+      "state": "S",
+      "start_ticks": 449516042,
+      "command": "/usr/bin/python3 -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/watch.py --poll-host h20-3"
+    },
+    "supervisor_process": {
+      "pid": 3458009,
+      "alive": true,
+      "uid": 1007,
+      "state": "S",
+      "start_ticks": 447836590,
+      "command": "/usr/bin/python3 -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/watch.py --supervise"
+    },
+    "ioq_in_registry": true,
+    "ioq_visible_in_current": "WAIT_FINAL_CHECKPOINT",
+    "bounded_supervisor_heartbeat_seconds": 20,
+    "stale_restart_seconds": 1200,
+    "copy_singleton_locks": [
+      "watch.lock",
+      "supervisor.lock",
+      "workstation/copy.lock"
+    ]
+  },
+  "dashboard": {
+    "refresh": {
+      "status": "REFRESHED",
+      "utc": "2026-11-09T10:03:29.671275+00:00",
+      "sequence": 1276,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/task_runing.md",
+      "interval_seconds": 300,
+      "pid": 831706,
+      "remote_calls_per_refresh": 1,
+      "gpu_jobs_started": 0
+    },
+    "supervisor": {
+      "status": "WAIT_NEXT_REFRESH",
+      "utc": "2026-11-09T10:03:29.764825+00:00",
+      "pid": 2972374,
+      "last_returncode": 0,
+      "interval_seconds": 300,
+      "next_refresh_beijing": "2026-11-09T18:08:21.566283+08:00"
+    },
+    "process": {
+      "pid": 2972374,
+      "alive": true,
+      "uid": 1007,
+      "state": "S",
+      "start_ticks": 412982123,
+      "command": "/usr/bin/python3 -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/monitoring/task_running_20261105/dashboard.py --supervise"
+    },
+    "last_refreshes": [
+      {
+        "status": "REFRESHED",
+        "utc": "2026-11-09T09:38:30.200975+00:00",
+        "sequence": 1271,
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/task_runing.md",
+        "interval_seconds": 300,
+        "pid": 154759,
+        "remote_calls_per_refresh": 1,
+        "gpu_jobs_started": 0
+      },
+      {
+        "status": "REFRESHED",
+        "utc": "2026-11-09T09:43:29.161298+00:00",
+        "sequence": 1272,
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/task_runing.md",
+        "interval_seconds": 300,
+        "pid": 289520,
+        "remote_calls_per_refresh": 1,
+        "gpu_jobs_started": 0
+      },
+      {
+        "status": "REFRESHED",
+        "utc": "2026-11-09T09:48:29.554490+00:00",
+        "sequence": 1273,
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/task_runing.md",
+        "interval_seconds": 300,
+        "pid": 426060,
+        "remote_calls_per_refresh": 1,
+        "gpu_jobs_started": 0
+      },
+      {
+        "status": "REFRESHED",
+        "utc": "2026-11-09T09:53:28.857882+00:00",
+        "sequence": 1274,
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/task_runing.md",
+        "interval_seconds": 300,
+        "pid": 562561,
+        "remote_calls_per_refresh": 1,
+        "gpu_jobs_started": 0
+      },
+      {
+        "status": "REFRESHED",
+        "utc": "2026-11-09T09:58:28.892844+00:00",
+        "sequence": 1275,
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/task_runing.md",
+        "interval_seconds": 300,
+        "pid": 697511,
+        "remote_calls_per_refresh": 1,
+        "gpu_jobs_started": 0
+      },
+      {
+        "status": "REFRESHED",
+        "utc": "2026-11-09T10:03:29.671275+00:00",
+        "sequence": 1276,
+        "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/task_runing.md",
+        "interval_seconds": 300,
+        "pid": 831706,
+        "remote_calls_per_refresh": 1,
+        "gpu_jobs_started": 0
+      }
+    ]
+  },
+  "actions": {
+    "restarts": 0,
+    "new_remote_reads": 0,
+    "changed_training_or_scheduler": false,
+    "retransmitted_verified_chunks": 0
+  },
+  "conclusion": "All local transfer, return-watch and dashboard processes are alive with fresh heartbeats; extra26 verified chunks continue increasing. No recovery needed."
+}
