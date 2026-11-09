@@ -1,0 +1,491 @@
+{
+  "cf_demos": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/packs/curveall",
+  "cf_fraction": 0.25,
+  "counts": {
+    "actual_cf_positive_tasks": [
+      "beat_block_hammer",
+      "blocks_ranking_rgb",
+      "blocks_ranking_size",
+      "click_bell",
+      "dump_bin_bigbin",
+      "handover_block",
+      "handover_mic",
+      "hanging_mug",
+      "move_can_pot",
+      "move_pillbottle_pad",
+      "move_stapler_pad",
+      "pick_diverse_bottles",
+      "pick_dual_bottles",
+      "place_a2b_left",
+      "place_a2b_right",
+      "place_burger_fries",
+      "place_can_basket",
+      "place_cans_plasticbox",
+      "place_empty_cup",
+      "place_fan",
+      "place_mouse_pad",
+      "place_object_basket",
+      "place_object_scale",
+      "place_phone_stand",
+      "press_stapler",
+      "put_object_cabinet",
+      "scan_object",
+      "stack_blocks_two",
+      "stamp_seal"
+    ],
+    "frames": 511264,
+    "motion_pair_frames": 23274,
+    "per_kind": {
+      "arm": 763,
+      "motion": 142,
+      "object": 1426,
+      "true": 8219
+    },
+    "per_task": {
+      "beat_block_hammer": {
+        "frames": 19518,
+        "kinds": {
+          "arm": 72,
+          "motion": 1,
+          "object": 72,
+          "true": 217
+        },
+        "motion_pair_segments": 2,
+        "segments": 362
+      },
+      "blocks_ranking_rgb": {
+        "frames": 45105,
+        "kinds": {
+          "arm": 18,
+          "object": 297,
+          "true": 600
+        },
+        "motion_pair_segments": 0,
+        "segments": 915
+      },
+      "blocks_ranking_size": {
+        "frames": 78805,
+        "kinds": {
+          "arm": 29,
+          "motion": 34,
+          "object": 502,
+          "true": 982
+        },
+        "motion_pair_segments": 68,
+        "segments": 1547
+      },
+      "click_alarmclock": {
+        "frames": 2181,
+        "kinds": {
+          "true": 144
+        },
+        "motion_pair_segments": 0,
+        "segments": 144
+      },
+      "click_bell": {
+        "frames": 11100,
+        "kinds": {
+          "arm": 75,
+          "true": 238
+        },
+        "motion_pair_segments": 0,
+        "segments": 313
+      },
+      "dump_bin_bigbin": {
+        "frames": 3579,
+        "kinds": {
+          "arm": 13,
+          "true": 62
+        },
+        "motion_pair_segments": 0,
+        "segments": 75
+      },
+      "handover_block": {
+        "frames": 38178,
+        "kinds": {
+          "arm": 120,
+          "motion": 57,
+          "true": 577
+        },
+        "motion_pair_segments": 114,
+        "segments": 754
+      },
+      "handover_mic": {
+        "frames": 14427,
+        "kinds": {
+          "arm": 77,
+          "true": 246
+        },
+        "motion_pair_segments": 0,
+        "segments": 323
+      },
+      "hanging_mug": {
+        "frames": 17340,
+        "kinds": {
+          "arm": 32,
+          "true": 351
+        },
+        "motion_pair_segments": 0,
+        "segments": 383
+      },
+      "move_can_pot": {
+        "frames": 20449,
+        "kinds": {
+          "motion": 48,
+          "true": 287
+        },
+        "motion_pair_segments": 96,
+        "segments": 335
+      },
+      "move_pillbottle_pad": {
+        "frames": 20294,
+        "kinds": {
+          "arm": 62,
+          "object": 69,
+          "true": 215
+        },
+        "motion_pair_segments": 0,
+        "segments": 346
+      },
+      "move_stapler_pad": {
+        "frames": 21117,
+        "kinds": {
+          "arm": 39,
+          "motion": 2,
+          "object": 78,
+          "true": 236
+        },
+        "motion_pair_segments": 4,
+        "segments": 355
+      },
+      "open_laptop": {
+        "frames": 6516,
+        "kinds": {
+          "true": 168
+        },
+        "motion_pair_segments": 0,
+        "segments": 168
+      },
+      "open_microwave": {
+        "frames": 10067,
+        "kinds": {
+          "true": 308
+        },
+        "motion_pair_segments": 0,
+        "segments": 308
+      },
+      "pick_diverse_bottles": {
+        "frames": 2909,
+        "kinds": {
+          "object": 5,
+          "true": 64
+        },
+        "motion_pair_segments": 0,
+        "segments": 69
+      },
+      "pick_dual_bottles": {
+        "frames": 6037,
+        "kinds": {
+          "object": 4,
+          "true": 143
+        },
+        "motion_pair_segments": 0,
+        "segments": 147
+      },
+      "place_a2b_left": {
+        "frames": 11305,
+        "kinds": {
+          "arm": 34,
+          "object": 37,
+          "true": 119
+        },
+        "motion_pair_segments": 0,
+        "segments": 190
+      },
+      "place_a2b_right": {
+        "frames": 11493,
+        "kinds": {
+          "arm": 26,
+          "object": 38,
+          "true": 135
+        },
+        "motion_pair_segments": 0,
+        "segments": 199
+      },
+      "place_bread_skillet": {
+        "frames": 4899,
+        "kinds": {
+          "true": 115
+        },
+        "motion_pair_segments": 0,
+        "segments": 115
+      },
+      "place_burger_fries": {
+        "frames": 13374,
+        "kinds": {
+          "object": 3,
+          "true": 300
+        },
+        "motion_pair_segments": 0,
+        "segments": 303
+      },
+      "place_can_basket": {
+        "frames": 12938,
+        "kinds": {
+          "arm": 2,
+          "object": 16,
+          "true": 315
+        },
+        "motion_pair_segments": 0,
+        "segments": 333
+      },
+      "place_cans_plasticbox": {
+        "frames": 24993,
+        "kinds": {
+          "object": 102,
+          "true": 350
+        },
+        "motion_pair_segments": 0,
+        "segments": 452
+      },
+      "place_container_plate": {
+        "frames": 5254,
+        "kinds": {
+          "true": 132
+        },
+        "motion_pair_segments": 0,
+        "segments": 132
+      },
+      "place_dual_shoes": {
+        "frames": 7197,
+        "kinds": {
+          "true": 132
+        },
+        "motion_pair_segments": 0,
+        "segments": 132
+      },
+      "place_empty_cup": {
+        "frames": 7679,
+        "kinds": {
+          "arm": 2,
+          "true": 215
+        },
+        "motion_pair_segments": 0,
+        "segments": 217
+      },
+      "place_fan": {
+        "frames": 13042,
+        "kinds": {
+          "arm": 31,
+          "object": 49,
+          "true": 147
+        },
+        "motion_pair_segments": 0,
+        "segments": 227
+      },
+      "place_mouse_pad": {
+        "frames": 13457,
+        "kinds": {
+          "arm": 27,
+          "object": 50,
+          "true": 150
+        },
+        "motion_pair_segments": 0,
+        "segments": 227
+      },
+      "place_object_basket": {
+        "frames": 11469,
+        "kinds": {
+          "object": 13,
+          "true": 284
+        },
+        "motion_pair_segments": 0,
+        "segments": 297
+      },
+      "place_object_scale": {
+        "frames": 7108,
+        "kinds": {
+          "arm": 17,
+          "true": 117
+        },
+        "motion_pair_segments": 0,
+        "segments": 134
+      },
+      "place_phone_stand": {
+        "frames": 8898,
+        "kinds": {
+          "arm": 27,
+          "object": 19,
+          "true": 79
+        },
+        "motion_pair_segments": 0,
+        "segments": 125
+      },
+      "press_stapler": {
+        "frames": 7789,
+        "kinds": {
+          "arm": 28,
+          "true": 150
+        },
+        "motion_pair_segments": 0,
+        "segments": 178
+      },
+      "put_object_cabinet": {
+        "frames": 2904,
+        "kinds": {
+          "arm": 1,
+          "true": 98
+        },
+        "motion_pair_segments": 0,
+        "segments": 99
+      },
+      "scan_object": {
+        "frames": 2700,
+        "kinds": {
+          "object": 2,
+          "true": 60
+        },
+        "motion_pair_segments": 0,
+        "segments": 62
+      },
+      "stack_blocks_two": {
+        "frames": 21466,
+        "kinds": {
+          "arm": 11,
+          "object": 70,
+          "true": 399
+        },
+        "motion_pair_segments": 0,
+        "segments": 480
+      },
+      "stamp_seal": {
+        "frames": 5677,
+        "kinds": {
+          "arm": 20,
+          "true": 84
+        },
+        "motion_pair_segments": 0,
+        "segments": 104
+      }
+    },
+    "segments": 10550,
+    "task_count": 35,
+    "tasks": [
+      "beat_block_hammer",
+      "blocks_ranking_rgb",
+      "blocks_ranking_size",
+      "click_alarmclock",
+      "click_bell",
+      "dump_bin_bigbin",
+      "handover_block",
+      "handover_mic",
+      "hanging_mug",
+      "move_can_pot",
+      "move_pillbottle_pad",
+      "move_stapler_pad",
+      "open_laptop",
+      "open_microwave",
+      "pick_diverse_bottles",
+      "pick_dual_bottles",
+      "place_a2b_left",
+      "place_a2b_right",
+      "place_bread_skillet",
+      "place_burger_fries",
+      "place_can_basket",
+      "place_cans_plasticbox",
+      "place_container_plate",
+      "place_dual_shoes",
+      "place_empty_cup",
+      "place_fan",
+      "place_mouse_pad",
+      "place_object_basket",
+      "place_object_scale",
+      "place_phone_stand",
+      "press_stapler",
+      "put_object_cabinet",
+      "scan_object",
+      "stack_blocks_two",
+      "stamp_seal"
+    ]
+  },
+  "duplicates_removed": [],
+  "excluded_segment_count": 824,
+  "excluded_tasks": [
+    "adjust_bottle",
+    "move_playingcard_away",
+    "place_object_stand",
+    "place_shoe",
+    "rotate_qrcode",
+    "shake_bottle",
+    "shake_bottle_horizontally",
+    "stack_blocks_three",
+    "stack_bowls_three",
+    "stack_bowls_two"
+  ],
+  "heldout_policy": "No held8 task or near-heldout shake_bottle_horizontally/stack_bowls_three in CF training",
+  "image_view_sha256": "5b33270a5422330f9baadeb0187ee9baa8aeb6e1ab5459dcb32fc9ddb523cbcd",
+  "logical_storage": "Physical state/metadata with a read-only indexed image view of original physical source arrays; no symlinks",
+  "lowdim": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/features/siglip_base_meanpool/lowdim.npz",
+  "motion_fraction": 0.10682367149758454,
+  "name": "curveall",
+  "protocol": "coverage_cf_20261109_v1",
+  "sampler": "motion_balanced",
+  "sampling_note": "Fixed motion-pair fraction 8845/82800, matching scale16; both true and alternative motion branches",
+  "sampling_seed": 42,
+  "seed_provenance": "Seed verified from original receipt where missing, embedded in new metadata; source strings retained unchanged",
+  "segments_sha256": "cc7dfd9b3ef030e5d53d638fc8f360598a26c685842324909ba76f30641c3ba4",
+  "selection": {
+    "held8_tasks": [
+      "adjust_bottle",
+      "place_shoe",
+      "place_object_stand",
+      "stack_blocks_three",
+      "stack_bowls_two",
+      "shake_bottle",
+      "rotate_qrcode",
+      "move_playingcard_away"
+    ],
+    "rule": "Union scale16 and extra26; exclude held8 and two named near-heldout tasks; deduplicate original source segment identities"
+  },
+  "source_packs": [
+    {
+      "frames": 342866,
+      "image_hash_note": "Existing full-file hash retained if present; large images not rehashed during preparation",
+      "images_bytes": 236988979328,
+      "images_sha256_previous": null,
+      "images_shape": [
+        342866,
+        3,
+        240,
+        320,
+        3
+      ],
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1",
+      "segments_sha256": "e79462920c96e0c0ea40de57cc3a91a65b3543bc18e2096c8b436e01389dc03c",
+      "state_sha256": "459a15c7e560c16ebd8ac3142011f9fa3d4774e02e9393c613ff3009555ce36e"
+    },
+    {
+      "frames": 202056,
+      "image_hash_note": "Existing full-file hash retained if present; large images not rehashed during preparation",
+      "images_bytes": 139661107328,
+      "images_sha256_previous": null,
+      "images_shape": [
+        202056,
+        3,
+        240,
+        320,
+        3
+      ],
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/extra26_s4500000_20261106_v1",
+      "segments_sha256": "cce78b4d33cf1103bf5920683a410b7ed78220986b4c7476accb4068e5c6fce8",
+      "state_sha256": "74f7156f98aebaa9b3f8e6ac400749373b327407a1a452bca4ee6d0dd3fd4535"
+    }
+  ],
+  "source_receipt_dependencies": [],
+  "source_receipts_sha256": "1a0a38f65105dc2fc309e0080be4d4deb2c58ddfae8b4d08f1b783101519a1c6",
+  "standard_dataset": "fore/robotwin2_clean50x50_official_pi05",
+  "standard_fraction": 0.75,
+  "state_sha256": "4c8acbb237fdffeb4f19260a275a2769823e26ec54ec0e39feff3c489c4348e1",
+  "status": "READY",
+  "steps_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50"
+}

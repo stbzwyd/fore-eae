@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-11-09T03:40:47.117592+00:00",
+  "checks": [
+    {
+      "name": "approved_recipes_and_stage_boundaries",
+      "status": "PASS",
+      "stages": 20
+    },
+    {
+      "name": "query_lr_after_adam_only",
+      "status": "PASS",
+      "steps": 4,
+      "max_query_scaling_error": 2.9103830456733704e-11,
+      "max_other_update_diff": 0.0
+    },
+    {
+      "name": "query_initialization_and_main_preservation",
+      "status": "PASS",
+      "shapes": [
+        16,
+        32,
+        64
+      ],
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    {
+      "name": "checkpoints_and_smoke_isolation",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": {
+    "launch.py": "776fe910e9fb4222389be4ece55527a8b3bcbc398784f039973f0470337d3f9c",
+    "query_optimizer.py": "9bccc51bb752da54b3c1c5766bef57489779cb816224a4822ae42d8a831555ee",
+    "check_config.py": "01f0f2440213864faf7b2f56b8d3c1c4ff702ea7b41cbab1794a240e5cb2364d",
+    "serve_coverage.py": "c660ea2e629802b42925f868ee0e7921d8390efc9e1bfc62bdc7e0c439476539"
+  },
+  "include_muon": true
+}

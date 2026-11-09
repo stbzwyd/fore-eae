@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-09T03:36:46.375029+00:00",
+  "tests": 7,
+  "elapsed_seconds": 11.789,
+  "environment": {
+    "python": "shared/envs/openpi-fore-v2/bin/python",
+    "JAX": "0.5.3",
+    "Optax": "0.2.4",
+    "Flax": "0.10.2",
+    "JAX_PLATFORMS": "cpu",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "command": "JAX_PLATFORMS=cpu CUDA_VISIBLE_DEVICES='' /data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python training/coverage_20261109/test_optimizer_cpu.py",
+  "source_sha256": {
+    "muon_optimizer.py": "a0e7e969f34d87b01ee0dfb38ab38c3cb9ab6cda40a45be0a1edfcff2a6b928b",
+    "test_optimizer_cpu.py": "1c5300ebffbf8ba07d8ff24f4886470015193f059918e3b96e01168b662c21f6",
+    "vendor/README.md": "96a1a749afbdc68703a428b9e4075754a86c4d9fdb2be98d3f612ccc287268fd"
+  },
+  "scope": "Numerical/tree/routing contracts only; no inference about forgetting or RoboTwin behavior.",
+  "actual_model_routing": {
+    "model": "muon_20261109_bn32_s42 s1, cfg.model.create(PRNGKey(0)), jax.eval_shape only",
+    "parameter_elements": {
+      "muon": 2704306176,
+      "adamw": 649265939
+    },
+    "muon_leaves": 16,
+    "adamw_leaves": 40,
+    "optimizer_state_abstract_leaves": 99,
+    "query_optimizer": "craft_skill and craft_state both AdamW",
+    "fallback_transformer": "biases, norm gains and adaRMS conditional Dense only; every recognized attention/MLP matrix covered",
+    "report": "MUON_PARAMETER_ROUTING.json",
+    "report_sha256": "690517e7c1e29ca273153d1b2bccb9c164c654ef5683ab5aa95a4020f0cc7099"
+  }
+}

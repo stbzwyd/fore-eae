@@ -1,0 +1,123 @@
+{
+  "cf_demos": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/packs/curve4",
+  "cf_fraction": 0.25,
+  "counts": {
+    "actual_cf_positive_tasks": [
+      "beat_block_hammer",
+      "handover_block",
+      "move_pillbottle_pad",
+      "move_stapler_pad"
+    ],
+    "frames": 39153,
+    "motion_pair_frames": 3146,
+    "per_kind": {
+      "arm": 118,
+      "motion": 19,
+      "object": 88,
+      "true": 496
+    },
+    "per_task": {
+      "beat_block_hammer": {
+        "frames": 8244,
+        "kinds": {
+          "arm": 30,
+          "motion": 1,
+          "object": 30,
+          "true": 91
+        },
+        "motion_pair_segments": 2,
+        "segments": 152
+      },
+      "handover_block": {
+        "frames": 14062,
+        "kinds": {
+          "arm": 47,
+          "motion": 16,
+          "true": 223
+        },
+        "motion_pair_segments": 32,
+        "segments": 286
+      },
+      "move_pillbottle_pad": {
+        "frames": 8446,
+        "kinds": {
+          "arm": 26,
+          "object": 28,
+          "true": 90
+        },
+        "motion_pair_segments": 0,
+        "segments": 144
+      },
+      "move_stapler_pad": {
+        "frames": 8401,
+        "kinds": {
+          "arm": 15,
+          "motion": 2,
+          "object": 30,
+          "true": 92
+        },
+        "motion_pair_segments": 4,
+        "segments": 139
+      }
+    },
+    "segments": 721,
+    "task_count": 4,
+    "tasks": [
+      "beat_block_hammer",
+      "handover_block",
+      "move_pillbottle_pad",
+      "move_stapler_pad"
+    ]
+  },
+  "duplicates_removed": [],
+  "excluded_segment_count": 906,
+  "excluded_tasks": [],
+  "heldout_policy": "No held8 task or near-heldout shake_bottle_horizontally/stack_bowls_three in CF training",
+  "image_view_sha256": "5a937af27ce76c86ba2b2539152e2640a23e5c4c003ec6c241f2aad95934c39f",
+  "logical_storage": "Physical state/metadata with a read-only indexed image view of original physical source arrays; no symlinks",
+  "lowdim": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/features/siglip_base_meanpool/lowdim.npz",
+  "motion_fraction": 0.10682367149758454,
+  "name": "curve4",
+  "protocol": "coverage_cf_20261109_v1",
+  "sampler": "motion_balanced",
+  "sampling_note": "Fixed motion-pair fraction 8845/82800, matching scale16; both true and alternative motion branches",
+  "sampling_seed": 42,
+  "seed_provenance": "Seed verified from original receipt where missing, embedded in new metadata; source strings retained unchanged",
+  "segments_sha256": "362ab9cbdd3965e34596a26f40c8fa729631c2a8a713885b7010b74319dc6080",
+  "selection": {
+    "chosen_tasks": [
+      "beat_block_hammer",
+      "handover_block",
+      "move_pillbottle_pad",
+      "move_stapler_pad"
+    ],
+    "original_segments": 1627,
+    "rule": "Enumerate all 4-task subsets covering arm/object/motion; minimize absolute segment-count difference from half of dev8, tie-break task names lexicographically",
+    "uses_only_training_metadata": true
+  },
+  "source_packs": [
+    {
+      "frames": 82800,
+      "image_hash_note": "Existing full-file hash retained if present; large images not rehashed during preparation",
+      "images_bytes": 57231360128,
+      "images_sha256_previous": "543ba8e71bd7a1e715d2202c7affc32093d50d7be7be6ae45b13bd6c716d00d3",
+      "images_shape": [
+        82800,
+        3,
+        240,
+        320,
+        3
+      ],
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z",
+      "segments_sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28",
+      "state_sha256": "c8bae923b6cf6573cf2b9b9b89c0990a4fe7c4ed206d650ee006e2484007123a"
+    }
+  ],
+  "source_receipt_dependencies": [],
+  "source_receipts_sha256": "6bd34953cb099c339c23f7e00f1a6dd604c878c19baf700fccf2e02d8680609f",
+  "standard_dataset": "fore/robotwin2_clean50x50_official_pi05",
+  "standard_fraction": 0.75,
+  "state_sha256": "6601b10f65844e04919ecee1d21117d060fe3445eb779208c8f78d5026066852",
+  "status": "READY",
+  "steps_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50"
+}
