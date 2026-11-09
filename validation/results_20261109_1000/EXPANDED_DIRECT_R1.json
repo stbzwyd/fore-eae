@@ -1,0 +1,3242 @@
+{
+  "status": "COMPLETE",
+  "replicate": 1,
+  "tasks": [
+    "adjust_bottle",
+    "place_shoe",
+    "place_object_stand",
+    "stack_blocks_three",
+    "stack_bowls_two",
+    "shake_bottle",
+    "rotate_qrcode",
+    "move_playingcard_away"
+  ],
+  "names": [
+    "expanded_plain",
+    "expanded_bn"
+  ],
+  "panels": {
+    "arm": {
+      "n": 73,
+      "n_scenes": 73,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 73,
+      "successes": {
+        "expanded_plain": 73,
+        "expanded_bn": 73
+      },
+      "status": "COMPLETE"
+    },
+    "object_endpoint": {
+      "n": 78,
+      "n_scenes": 49,
+      "means": {
+        "expanded_plain": 0.6153846153846154,
+        "expanded_bn": 0.6153846153846154
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.5128205128205128,
+          0.7222389558232931
+        ],
+        "expanded_bn": [
+          0.5061728395061729,
+          0.7246467391304348
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.05129870129870134,
+          0.05001582278481008
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          2
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 78,
+      "successes": {
+        "expanded_plain": 48,
+        "expanded_bn": 48
+      },
+      "status": "COMPLETE"
+    },
+    "grasp_push": {
+      "n": 220,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.43636363636363634,
+        "expanded_bn": 0.4
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.37104072398190047,
+          0.5044673574705111
+        ],
+        "expanded_bn": [
+          0.33621471660739205,
+          0.46511627906976744
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.03636363636363632
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.0964949137549757,
+          0.022729867164798693
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          19,
+          27
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.3019956131896606
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 220,
+      "successes": {
+        "expanded_plain": 96,
+        "expanded_bn": 88
+      },
+      "status": "COMPLETE"
+    },
+    "step": {
+      "n": 820,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.8109756097560976,
+        "expanded_bn": 0.8085365853658537
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.740786625252953,
+          0.8723411254199328
+        ],
+        "expanded_bn": [
+          0.7395062363989542,
+          0.8701170816862973
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.0024390243902439046
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.012210759456781448,
+          0.0068287005070133315
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          8,
+          10
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.8145294189453125
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 820,
+      "successes": {
+        "expanded_plain": 665,
+        "expanded_bn": 663
+      },
+      "status": "COMPLETE"
+    },
+    "all_motion": {
+      "n": 300,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.32,
+        "expanded_bn": 0.29333333333333333
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.2693604307644285,
+          0.3731485307028869
+        ],
+        "expanded_bn": [
+          0.24422175305765872,
+          0.3442637963129766
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.026666666666666672
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.0705176767676768,
+          0.016670875420875395
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          19,
+          27
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.3019956131896606
+      },
+      "successes": {
+        "expanded_plain": 96,
+        "expanded_bn": 88
+      },
+      "status": "COMPLETE"
+    },
+    "remaining_motion": {
+      "n": 80,
+      "n_scenes": 60,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "successes": {
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "status": "COMPLETE"
+    }
+  },
+  "cells": {
+    "task/all": {
+      "n": 820,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.7853658536585366,
+        "expanded_bn": 0.776829268292683
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.7199434223047014,
+          0.8447900301277194
+        ],
+        "expanded_bn": [
+          0.7126660131545661,
+          0.8355350179048477
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.008536585365853666
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.021941967304403197,
+          0.005985280599618093
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          15,
+          22
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.3240086000878364
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 820
+    },
+    "task/grasp": {
+      "n": 220,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.9772727272727273,
+        "expanded_bn": 0.9636363636363636
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.9547511312217195,
+          0.9954337899543378
+        ],
+        "expanded_bn": [
+          0.9391237896335675,
+          0.9865470852017937
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.013636363636363669
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.037735849056603765,
+          0.009049773755656076
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          5
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.453125
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 220
+    },
+    "task/lift": {
+      "n": 200,
+      "n_scenes": 140,
+      "means": {
+        "expanded_plain": 0.845,
+        "expanded_bn": 0.9
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.7897368421052632,
+          0.893619590913763
+        ],
+        "expanded_bn": [
+          0.851063829787234,
+          0.9395348837209302
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.05500000000000005
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.021276595744680882,
+          0.09005811329271032
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          11,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.0009765625
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 200
+    },
+    "task/move_onto": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "task/place": {
+      "n": 160,
+      "n_scenes": 100,
+      "means": {
+        "expanded_plain": 0.9875,
+        "expanded_bn": 0.975
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.96875,
+          1.0
+        ],
+        "expanded_bn": [
+          0.9497197919960648,
+          0.9940119760479041
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.012500000000000067
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.03750589622641507,
+          0.012269938650306678
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          1,
+          3
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.625
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 160
+    },
+    "task/raise": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "expanded_plain": 0.7166666666666667,
+        "expanded_bn": 0.5
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.6176225490196079,
+          0.8148148148148148
+        ],
+        "expanded_bn": [
+          0.37699795081967213,
+          0.6333653846153844
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.21666666666666667
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.3225930521091812,
+          -0.10526315789473684
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          1,
+          14
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.0009765625
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 60
+    },
+    "task/release": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "task/shake": {
+      "n": 120,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 120
+    },
+    "task/slide": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.95,
+        "expanded_bn": 0.95
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.85,
+          1.0
+        ],
+        "expanded_bn": [
+          0.85,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "step/all": {
+      "n": 820,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.8109756097560976,
+        "expanded_bn": 0.8085365853658537
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.740786625252953,
+          0.8723411254199328
+        ],
+        "expanded_bn": [
+          0.7395062363989542,
+          0.8701170816862973
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.0024390243902439046
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.012210759456781448,
+          0.0068287005070133315
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          8,
+          10
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.8145294189453125
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 820
+    },
+    "step/grasp": {
+      "n": 220,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.9772727272727273,
+        "expanded_bn": 0.9727272727272728
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.9551569506726457,
+          0.9952830188679245
+        ],
+        "expanded_bn": [
+          0.9481132075471698,
+          0.9911894273127754
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.004545454545454519
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.028708133971291905,
+          0.018693782633495668
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          3,
+          4
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 220
+    },
+    "step/lift": {
+      "n": 200,
+      "n_scenes": 140,
+      "means": {
+        "expanded_plain": 0.9,
+        "expanded_bn": 0.9
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.851063829787234,
+          0.9395348837209302
+        ],
+        "expanded_bn": [
+          0.851063829787234,
+          0.9395348837209302
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 200
+    },
+    "step/move_onto": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "step/place": {
+      "n": 160,
+      "n_scenes": 100,
+      "means": {
+        "expanded_plain": 0.94375,
+        "expanded_bn": 0.9375
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.911104033970276,
+          0.974034299034299
+        ],
+        "expanded_bn": [
+          0.9036047415468326,
+          0.968944099378882
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.006249999999999978
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.046979865771812124,
+          0.032258064516129004
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          5,
+          6
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 160
+    },
+    "step/raise": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 60
+    },
+    "step/release": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "step/shake": {
+      "n": 120,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 120
+    },
+    "step/slide": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.95,
+        "expanded_bn": 0.95
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.85,
+          1.0
+        ],
+        "expanded_bn": [
+          0.85,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "arm/all": {
+      "n": 779,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.25673940949935814,
+        "expanded_bn": 0.24133504492939667
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.23779637133829876,
+          0.27718998004362555
+        ],
+        "expanded_bn": [
+          0.2213902524860582,
+          0.26197060711665443
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.01540436456996147
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.03158312447786134,
+          0.001354661208076294
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          11,
+          23
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.05761267291381955
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 779
+    },
+    "arm/grasp": {
+      "n": 179,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.9720670391061452,
+        "expanded_bn": 0.9050279329608939
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.9456447493466381,
+          0.9942857142857143
+        ],
+        "expanded_bn": [
+          0.8571428571428571,
+          0.9482758620689655
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.06703910614525133
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.1123595505617977,
+          -0.022727272727272707
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          14
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.004180908203125
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 179
+    },
+    "arm/lift": {
+      "n": 200,
+      "n_scenes": 140,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.005
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.015957446808510637
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.005
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.015957446808510637
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          1,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 200
+    },
+    "arm/move_onto": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "arm/place": {
+      "n": 160,
+      "n_scenes": 100,
+      "means": {
+        "expanded_plain": 0.13125,
+        "expanded_bn": 0.14375
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0880503144654088,
+          0.1754482359745517
+        ],
+        "expanded_bn": [
+          0.09523809523809523,
+          0.1949685534591195
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.012499999999999983
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.025645161290322575,
+          0.052287581699346414
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          6,
+          4
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.75390625
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 160
+    },
+    "arm/raise": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "expanded_plain": 0.08333333333333333,
+        "expanded_bn": 0.03333333333333333
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.017241379310344827,
+          0.16363636363636364
+        ],
+        "expanded_bn": [
+          0.0,
+          0.08771929824561403
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.049999999999999996
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.14041353383458646,
+          0.03333333333333333
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          5
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.453125
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 60
+    },
+    "arm/release": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "arm/shake": {
+      "n": 120,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 120
+    },
+    "arm/slide": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "object/all": {
+      "n": 359,
+      "n_scenes": 80,
+      "means": {
+        "expanded_plain": 0.5821727019498607,
+        "expanded_bn": 0.637883008356546
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.5342847358121331,
+          0.6293338308457711
+        ],
+        "expanded_bn": [
+          0.5916647897897898,
+          0.6816042619273573
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.055710306406685284
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.014450867052023142,
+          0.09742299925772792
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          38,
+          18
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.010454818321892184
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 359
+    },
+    "object/grasp": {
+      "n": 140,
+      "n_scenes": 80,
+      "means": {
+        "expanded_plain": 0.7071428571428572,
+        "expanded_bn": 0.6785714285714286
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.6343283582089553,
+          0.7714381591562799
+        ],
+        "expanded_bn": [
+          0.6048340210052513,
+          0.7463840579710145
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.02857142857142858
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.06617647058823528,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          1,
+          5
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.21875
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 140
+    },
+    "object/lift": {
+      "n": 140,
+      "n_scenes": 80,
+      "means": {
+        "expanded_plain": 0.38571428571428573,
+        "expanded_bn": 0.5428571428571428
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.302158273381295,
+          0.46358095786543807
+        ],
+        "expanded_bn": [
+          0.45985401459854014,
+          0.6323529411764706
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.15714285714285708
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.06077080369843532,
+          0.2569494047619047
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          34,
+          12
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.0016414913408482334
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 140
+    },
+    "object/place": {
+      "n": 79,
+      "n_scenes": 39,
+      "means": {
+        "expanded_plain": 0.7088607594936709,
+        "expanded_bn": 0.7341772151898734
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.6292134831460674,
+          0.7945205479452054
+        ],
+        "expanded_bn": [
+          0.6532921348314606,
+          0.8181818181818182
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.025316455696202556
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.024691358024691357,
+          0.07407407407407407
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          3,
+          1
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.625
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 79
+    },
+    "motion/all": {
+      "n": 753,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.34130146082337315,
+        "expanded_bn": 0.36387782204515273
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.29768415363494344,
+          0.3865490648766103
+        ],
+        "expanded_bn": [
+          0.31901610391583424,
+          0.4063857569308272
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.022576361221779584
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.006756528796002521,
+          0.04011262299837114
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          30,
+          13
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.0137181850586785
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 753
+    },
+    "motion/grasp": {
+      "n": 220,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 220
+    },
+    "motion/lift": {
+      "n": 200,
+      "n_scenes": 140,
+      "means": {
+        "expanded_plain": 0.485,
+        "expanded_bn": 0.585
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.4059202843361259,
+          0.5714285714285714
+        ],
+        "expanded_bn": [
+          0.5049492816928752,
+          0.6666666666666666
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.09999999999999998
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.052329171700899506,
+          0.15311827548669651
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          24,
+          4
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.00017999112606048584
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 200
+    },
+    "motion/place": {
+      "n": 113,
+      "n_scenes": 80,
+      "means": {
+        "expanded_plain": 0.911504424778761,
+        "expanded_bn": 0.9469026548672567
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.8571428571428571,
+          0.9607843137254902
+        ],
+        "expanded_bn": [
+          0.9098345248366819,
+          0.9813127379716164
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.03539823008849563
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.0092592592592593,
+          0.08661417322834641
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          5,
+          1
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.21875
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 113
+    },
+    "motion/raise": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "expanded_plain": 0.31666666666666665,
+        "expanded_bn": 0.18333333333333332
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.19402985074626866,
+          0.4716981132075472
+        ],
+        "expanded_bn": [
+          0.08955223880597014,
+          0.3036092615012104
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.13333333333333333
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.23214285714285715,
+          -0.05084745762711865
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          8
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.0078125
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 60
+    },
+    "motion/release": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.95,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.85,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.050000000000000044
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.15000000000000002
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          1,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 20
+    },
+    "motion/shake": {
+      "n": 120,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 120
+    },
+    "motion/slide": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.95,
+        "expanded_bn": 0.95
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.85,
+          1.0
+        ],
+        "expanded_bn": [
+          0.85,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 20
+    },
+    "arm/expert_followed": {
+      "n": 73,
+      "n_scenes": 73,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 73
+    },
+    "arm/grasp/expert_followed": {
+      "n": 73,
+      "n_scenes": 73,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 73
+    },
+    "object/expert_followed": {
+      "n": 118,
+      "n_scenes": 60,
+      "means": {
+        "expanded_plain": 0.6440677966101694,
+        "expanded_bn": 0.6610169491525424
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.5769144144144144,
+          0.7096835754740212
+        ],
+        "expanded_bn": [
+          0.5981000507136129,
+          0.7264988009592326
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.016949152542372947
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.017241379310344754,
+          0.051099569530226485
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          3,
+          1
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.625
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 118
+    },
+    "object/grasp/expert_followed": {
+      "n": 99,
+      "n_scenes": 60,
+      "means": {
+        "expanded_plain": 0.7474747474747475,
+        "expanded_bn": 0.7474747474747475
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.6666666666666666,
+          0.8217821782178217
+        ],
+        "expanded_bn": [
+          0.6698220064724919,
+          0.8217983714259275
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.030927835051546393,
+          0.029702970297029622
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          1,
+          1
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 99
+    },
+    "object/place/expert_followed": {
+      "n": 19,
+      "n_scenes": 14,
+      "means": {
+        "expanded_plain": 0.10526315789473684,
+        "expanded_bn": 0.21052631578947367
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.25
+        ],
+        "expanded_bn": [
+          0.05263157894736842,
+          0.3684210526315789
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.10526315789473684
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.22754329004328858
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.5
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 19
+    },
+    "object/expert_followed_single/nearer": {
+      "n": 78,
+      "n_scenes": 49,
+      "means": {
+        "expanded_plain": 0.6153846153846154,
+        "expanded_bn": 0.6153846153846154
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.5128205128205128,
+          0.7222389558232931
+        ],
+        "expanded_bn": [
+          0.5061728395061729,
+          0.7246467391304348
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.05129870129870134,
+          0.05001582278481008
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          2
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 78
+    },
+    "object/grasp/expert_followed_single/nearer": {
+      "n": 59,
+      "n_scenes": 48,
+      "means": {
+        "expanded_plain": 0.7457627118644068,
+        "expanded_bn": 0.711864406779661
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.6101496292372882,
+          0.8727840909090906
+        ],
+        "expanded_bn": [
+          0.5645161290322581,
+          0.8571428571428571
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.03389830508474578
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.08196721311475408,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          2
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.5
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 59
+    },
+    "object/grasp/expert_followed_single/nearer/place_shoe": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "object/grasp/expert_followed_single/nearer/stack_blocks_three": {
+      "n": 22,
+      "n_scenes": 18,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 22
+    },
+    "object/grasp/expert_followed_single/nearer/stack_bowls_two": {
+      "n": 17,
+      "n_scenes": 10,
+      "means": {
+        "expanded_plain": 0.11764705882352941,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.26666666666666666
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.11764705882352941
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.26666666666666666,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          2
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.5
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 17
+    },
+    "object/grasp/expert_followed_single/grasp_like": {
+      "n": 59,
+      "n_scenes": 48,
+      "means": {
+        "expanded_plain": 0.576271186440678,
+        "expanded_bn": 0.5932203389830508
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.42857142857142855,
+          0.7222222222222222
+        ],
+        "expanded_bn": [
+          0.45,
+          0.7377808136004853
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.016949152542372836
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.034482758620689724,
+          0.07547169811320753
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          1
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 59
+    },
+    "object/grasp/expert_followed_single/grasp_like/place_shoe": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "object/grasp/expert_followed_single/grasp_like/stack_blocks_three": {
+      "n": 22,
+      "n_scenes": 18,
+      "means": {
+        "expanded_plain": 0.6363636363636364,
+        "expanded_bn": 0.6818181818181818
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.4090909090909091,
+          0.8260869565217391
+        ],
+        "expanded_bn": [
+          0.47619047619047616,
+          0.8571428571428571
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.045454545454545414
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.09090909090909088,
+          0.22727272727272724
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          1
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 22
+    },
+    "object/grasp/expert_followed_single/grasp_like/stack_bowls_two": {
+      "n": 17,
+      "n_scenes": 10,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 17
+    },
+    "object/place/expert_followed_single/nearer": {
+      "n": 19,
+      "n_scenes": 14,
+      "means": {
+        "expanded_plain": 0.21052631578947367,
+        "expanded_bn": 0.3157894736842105
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.05,
+          0.3888888888888889
+        ],
+        "expanded_bn": [
+          0.125,
+          0.47619047619047616
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.10526315789473684
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.2272727272727273
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.5
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 19
+    },
+    "object/place/expert_followed_single/nearer/stack_blocks_three": {
+      "n": 19,
+      "n_scenes": 14,
+      "means": {
+        "expanded_plain": 0.21052631578947367,
+        "expanded_bn": 0.3157894736842105
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.05,
+          0.3888888888888889
+        ],
+        "expanded_bn": [
+          0.125,
+          0.47619047619047616
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.10526315789473684
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.2272727272727273
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.5
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 19
+    },
+    "motion/judged_follow": {
+      "n": 300,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.32,
+        "expanded_bn": 0.29333333333333333
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.2693604307644285,
+          0.3731485307028869
+        ],
+        "expanded_bn": [
+          0.24422175305765872,
+          0.3442637963129766
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.026666666666666672
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.0705176767676768,
+          0.016670875420875395
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          19,
+          27
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.3019956131896606
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 753
+    },
+    "motion/grasp->push/judged_follow": {
+      "n": 220,
+      "n_scenes": 160,
+      "means": {
+        "expanded_plain": 0.43636363636363634,
+        "expanded_bn": 0.4
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.37104072398190047,
+          0.5044673574705111
+        ],
+        "expanded_bn": [
+          0.33621471660739205,
+          0.46511627906976744
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.03636363636363632
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.0964949137549757,
+          0.022729867164798693
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          19,
+          27
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.3019956131896606
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 220
+    },
+    "motion/raise->press/judged_follow": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 60
+    },
+    "motion/release->close/judged_follow": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 20
+    }
+  },
+  "statistics": {
+    "bootstrap_unit": [
+      "task",
+      "episode"
+    ],
+    "bootstrap_samples": 2000,
+    "bootstrap_seed": 0,
+    "ci": "percentile95",
+    "sign_test": "exact two-sided Binomial(n_discordant,0.5), ties omitted",
+    "wins_losses": "metric higher/lower than first arm, regardless of preferred direction"
+  }
+}

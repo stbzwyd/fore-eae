@@ -1,0 +1,46 @@
+[
+  {
+    "evaluation_id": "held8_20261109_expanded_plain_r1",
+    "name": "expanded_plain完整CF-unseen8第二轮",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; per-job exact hosts retained",
+    "eval_batch": "unseen1106 held8 frozen160 noise1",
+    "seed": "training42/noise1",
+    "eval_set_n": "8任务160场",
+    "panels": {
+      "arm": "73/73",
+      "object": "48/78",
+      "push": "96/220",
+      "remaining": "0/80",
+      "step": "665/820"
+    },
+    "whole": "E0 not whole task",
+    "verdict": "同数据同步数扩大plain vs bottleneck；两噪声重复非训练seed；换手同满分、object r1持平、plain push更高",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/HELD8_R1.json"
+    ],
+    "observed_utc": "2026-11-09T02:24:29.627801+00:00"
+  },
+  {
+    "evaluation_id": "held8_20261109_expanded_bn_r1",
+    "name": "expanded_bn完整CF-unseen8第二轮",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; per-job exact hosts retained",
+    "eval_batch": "unseen1106 held8 frozen160 noise1",
+    "seed": "training42/noise1",
+    "eval_set_n": "8任务160场",
+    "panels": {
+      "arm": "73/73",
+      "object": "48/78",
+      "push": "88/220",
+      "remaining": "0/80",
+      "step": "663/820"
+    },
+    "whole": "E0 not whole task",
+    "verdict": "同数据同步数扩大plain vs bottleneck；两噪声重复非训练seed；换手同满分、object r1持平、plain push更高",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/HELD8_R1.json"
+    ],
+    "observed_utc": "2026-11-09T02:24:29.627801+00:00"
+  }
+]

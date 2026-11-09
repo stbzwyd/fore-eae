@@ -1,0 +1,98 @@
+{
+  "names": [
+    "P4000",
+    "bn4000",
+    "P9000",
+    "bn9000"
+  ],
+  "statistics": {
+    "n": 160,
+    "n_scenes": 160,
+    "means": {
+      "P4000": 0.6125,
+      "bn4000": 0.56875,
+      "P9000": 0.65625,
+      "bn9000": 0.775
+    },
+    "ci95": {
+      "P4000": [
+        0.5375,
+        0.6875
+      ],
+      "bn4000": [
+        0.4875,
+        0.64375
+      ],
+      "P9000": [
+        0.58125,
+        0.73125
+      ],
+      "bn9000": [
+        0.7125,
+        0.8375
+      ]
+    },
+    "delta_vs_first": {
+      "P4000": 0.0,
+      "bn4000": -0.04375000000000007,
+      "P9000": 0.043749999999999956,
+      "bn9000": 0.16249999999999998
+    },
+    "delta_ci95": {
+      "P4000": [
+        0.0,
+        0.0
+      ],
+      "bn4000": [
+        -0.13124999999999998,
+        0.03750000000000009
+      ],
+      "P9000": [
+        -0.04375000000000007,
+        0.13749999999999996
+      ],
+      "bn9000": [
+        0.07499999999999996,
+        0.25
+      ]
+    },
+    "wins_losses": {
+      "P4000": [
+        0,
+        0
+      ],
+      "bn4000": [
+        22,
+        29
+      ],
+      "P9000": [
+        31,
+        24
+      ],
+      "bn9000": [
+        42,
+        16
+      ]
+    },
+    "sign_p": {
+      "P4000": 1.0,
+      "bn4000": 0.4010619910279374,
+      "P9000": 0.41875418826901556,
+      "bn9000": 0.0008617822405421263
+    },
+    "successes": {
+      "P4000": 98,
+      "bn4000": 91,
+      "P9000": 105,
+      "bn9000": 124
+    },
+    "status": "COMPLETE"
+  },
+  "roots": {
+    "P4000": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_p_e1_r0",
+    "bn4000": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/runtime/results/bn42confirm_20261105_e1_r0",
+    "P9000": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/core/pnext_20261107_9000_e1_r0",
+    "bn9000": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_continue_20261106/eval_runtime/results/bnext_20261106_9000_e1_r0"
+  },
+  "comparison": "P9000 vs bn9000 matched budgets;4000 rows retained as learning curve"
+}
