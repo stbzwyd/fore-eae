@@ -1,0 +1,399 @@
+{
+  "nodes": {
+    "dsw-256310-866b558db4-kvnfm": {
+      "CURRENT.json": {
+        "phase": "WAIT_FOUR_TRULY_IDLE_GPUS",
+        "utc": "2026-11-09T06:09:52.981839+00:00",
+        "job": "ioq_20261109_bn32_s42",
+        "host": "dsw-256310-866b558db4-kvnfm",
+        "owner": {
+          "pid": 1154690,
+          "start_ticks": 889087636
+        },
+        "cards": {
+          "0": [
+            "0",
+            "GPU-794acbd7-6502-3004-bd43-ee56646a4e03",
+            "143771",
+            "68231"
+          ],
+          "1": [
+            "1",
+            "GPU-a225c950-246f-d294-4fab-a8975061ed63",
+            "143771",
+            "68227"
+          ],
+          "2": [
+            "2",
+            "GPU-8be52983-2fb1-0279-fa01-c794d65a9374",
+            "143771",
+            "68227"
+          ],
+          "3": [
+            "3",
+            "GPU-9caafdc3-e69a-7092-719f-f5b0915c9269",
+            "143771",
+            "68227"
+          ],
+          "4": [
+            "4",
+            "GPU-44814071-042b-1301-03e5-613a1530aaa1",
+            "143771",
+            "68249"
+          ],
+          "5": [
+            "5",
+            "GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f",
+            "143771",
+            "68245"
+          ],
+          "6": [
+            "6",
+            "GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568",
+            "143771",
+            "68245"
+          ],
+          "7": [
+            "7",
+            "GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934",
+            "143771",
+            "68245"
+          ]
+        },
+        "busy_uuids": [
+          "GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568",
+          "GPU-44814071-042b-1301-03e5-613a1530aaa1",
+          "GPU-794acbd7-6502-3004-bd43-ee56646a4e03",
+          "GPU-8be52983-2fb1-0279-fa01-c794d65a9374",
+          "GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934",
+          "GPU-9caafdc3-e69a-7092-719f-f5b0915c9269",
+          "GPU-a225c950-246f-d294-4fab-a8975061ed63",
+          "GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f"
+        ]
+      },
+      "STARTED.json": {
+        "status": "CPU_WAITING_CONTROLLER_STARTED",
+        "host": "dsw-256310-866b558db4-kvnfm",
+        "utc": "2026-11-09T06:09:21.498733+00:00",
+        "owner": {
+          "pid": 1154689,
+          "start_ticks": 889087632
+        },
+        "job": "ioq_20261109_bn32_s42"
+      },
+      "SUPERVISOR.json": {
+        "status": "RUNNING_CPU_SUPERVISOR",
+        "utc": "2026-11-09T06:09:41.563410+00:00",
+        "owner": {
+          "pid": 1154689,
+          "start_ticks": 889087632
+        },
+        "child": {
+          "pid": 1154690,
+          "start_ticks": 889087636
+        },
+        "attempt": 0
+      }
+    },
+    "dsw-256313-7c5577578f-l44qk": {
+      "CURRENT.json": {
+        "phase": "WAIT_FOUR_TRULY_IDLE_GPUS",
+        "utc": "2026-11-09T06:09:53.777066+00:00",
+        "job": "ioq_20261109_bn32_s42",
+        "host": "dsw-256313-7c5577578f-l44qk",
+        "owner": {
+          "pid": 2375625,
+          "start_ticks": 889085129
+        },
+        "cards": {
+          "0": [
+            "0",
+            "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+            "143771",
+            "68231"
+          ],
+          "1": [
+            "1",
+            "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+            "143771",
+            "68227"
+          ],
+          "2": [
+            "2",
+            "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+            "143771",
+            "68227"
+          ],
+          "3": [
+            "3",
+            "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+            "143771",
+            "16811"
+          ],
+          "4": [
+            "4",
+            "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+            "143771",
+            "16847"
+          ],
+          "5": [
+            "5",
+            "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+            "143771",
+            "68227"
+          ],
+          "6": [
+            "6",
+            "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+            "143771",
+            "23221"
+          ],
+          "7": [
+            "7",
+            "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+            "143771",
+            "16791"
+          ]
+        },
+        "busy_uuids": [
+          "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+          "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+          "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+          "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+          "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+          "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+          "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+          "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0"
+        ]
+      },
+      "STARTED.json": {
+        "status": "CPU_WAITING_CONTROLLER_STARTED",
+        "host": "dsw-256313-7c5577578f-l44qk",
+        "utc": "2026-11-09T06:09:22.391995+00:00",
+        "owner": {
+          "pid": 2375624,
+          "start_ticks": 889085125
+        },
+        "job": "ioq_20261109_bn32_s42"
+      },
+      "SUPERVISOR.json": {
+        "status": "RUNNING_CPU_SUPERVISOR",
+        "utc": "2026-11-09T06:09:42.455982+00:00",
+        "owner": {
+          "pid": 2375624,
+          "start_ticks": 889085125
+        },
+        "child": {
+          "pid": 2375625,
+          "start_ticks": 889085129
+        },
+        "attempt": 0
+      }
+    },
+    "dsw-256308-895bf55d5-cv7pl": {
+      "CURRENT.json": {
+        "phase": "WAIT_FOUR_TRULY_IDLE_GPUS",
+        "utc": "2026-11-09T06:09:54.960032+00:00",
+        "job": "ioq_20261109_bn32_s42",
+        "host": "dsw-256308-895bf55d5-cv7pl",
+        "owner": {
+          "pid": 4102853,
+          "start_ticks": 822141890
+        },
+        "cards": {
+          "0": [
+            "0",
+            "GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b",
+            "143771",
+            "22939"
+          ],
+          "1": [
+            "1",
+            "GPU-67f27c47-d1b8-777b-b0ec-e3e8408812e2",
+            "143771",
+            "22865"
+          ],
+          "2": [
+            "2",
+            "GPU-eebffde6-98ec-ae1f-5698-482431481e8a",
+            "143771",
+            "22721"
+          ],
+          "3": [
+            "3",
+            "GPU-082b1e5d-fc57-1351-516d-150192f94815",
+            "143771",
+            "22939"
+          ],
+          "4": [
+            "4",
+            "GPU-ceb728b7-36b4-8eda-1422-1808715847a6",
+            "143771",
+            "21107"
+          ],
+          "5": [
+            "5",
+            "GPU-f72bb766-9ed1-f36c-7223-26fdcb095a95",
+            "143771",
+            "21113"
+          ],
+          "6": [
+            "6",
+            "GPU-f6f027ad-ca30-0282-40bd-4ed2bbea6865",
+            "143771",
+            "21107"
+          ],
+          "7": [
+            "7",
+            "GPU-0dfb1006-932b-0d23-4fa4-85f489cc3784",
+            "143771",
+            "20857"
+          ]
+        },
+        "busy_uuids": [
+          "GPU-082b1e5d-fc57-1351-516d-150192f94815",
+          "GPU-0dfb1006-932b-0d23-4fa4-85f489cc3784",
+          "GPU-67f27c47-d1b8-777b-b0ec-e3e8408812e2",
+          "GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b",
+          "GPU-ceb728b7-36b4-8eda-1422-1808715847a6",
+          "GPU-eebffde6-98ec-ae1f-5698-482431481e8a",
+          "GPU-f6f027ad-ca30-0282-40bd-4ed2bbea6865",
+          "GPU-f72bb766-9ed1-f36c-7223-26fdcb095a95"
+        ]
+      },
+      "STARTED.json": {
+        "status": "CPU_WAITING_CONTROLLER_STARTED",
+        "host": "dsw-256308-895bf55d5-cv7pl",
+        "utc": "2026-11-09T06:09:23.515705+00:00",
+        "owner": {
+          "pid": 4102447,
+          "start_ticks": 822141886
+        },
+        "job": "ioq_20261109_bn32_s42"
+      },
+      "SUPERVISOR.json": {
+        "status": "RUNNING_CPU_SUPERVISOR",
+        "utc": "2026-11-09T06:09:43.580668+00:00",
+        "owner": {
+          "pid": 4102447,
+          "start_ticks": 822141886
+        },
+        "child": {
+          "pid": 4102853,
+          "start_ticks": 822141890
+        },
+        "attempt": 0
+      }
+    },
+    "dsw-256309-594799c9bb-hrf9t": {
+      "CURRENT.json": {
+        "phase": "WAIT_FOUR_TRULY_IDLE_GPUS",
+        "utc": "2026-11-09T06:09:55.740840+00:00",
+        "job": "ioq_20261109_bn32_s42",
+        "host": "dsw-256309-594799c9bb-hrf9t",
+        "owner": {
+          "pid": 3574037,
+          "start_ticks": 889067084
+        },
+        "cards": {
+          "0": [
+            "0",
+            "GPU-b52e2e93-dafd-8f4c-7735-7b127b51b3bd",
+            "143771",
+            "22990"
+          ],
+          "1": [
+            "1",
+            "GPU-847af004-73ae-ce52-0dbb-a8b47e0aec1d",
+            "143771",
+            "22863"
+          ],
+          "2": [
+            "2",
+            "GPU-17783254-5aca-8948-177f-dc1c6018cdfb",
+            "143771",
+            "22715"
+          ],
+          "3": [
+            "3",
+            "GPU-5b40ac1d-f007-55bb-8cbe-977552ad1a01",
+            "143771",
+            "22961"
+          ],
+          "4": [
+            "4",
+            "GPU-74c5cd39-cafc-b910-77a0-e57c17db064c",
+            "143771",
+            "23492"
+          ],
+          "5": [
+            "5",
+            "GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2",
+            "143771",
+            "28423"
+          ],
+          "6": [
+            "6",
+            "GPU-942e4bf4-7773-612a-58e6-5efed4059151",
+            "143771",
+            "24012"
+          ],
+          "7": [
+            "7",
+            "GPU-f4628414-89a4-bd2d-b2aa-af3f84a63798",
+            "143771",
+            "20869"
+          ]
+        },
+        "busy_uuids": [
+          "GPU-17783254-5aca-8948-177f-dc1c6018cdfb",
+          "GPU-5b40ac1d-f007-55bb-8cbe-977552ad1a01",
+          "GPU-74c5cd39-cafc-b910-77a0-e57c17db064c",
+          "GPU-847af004-73ae-ce52-0dbb-a8b47e0aec1d",
+          "GPU-942e4bf4-7773-612a-58e6-5efed4059151",
+          "GPU-b52e2e93-dafd-8f4c-7735-7b127b51b3bd",
+          "GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2",
+          "GPU-f4628414-89a4-bd2d-b2aa-af3f84a63798"
+        ]
+      },
+      "STARTED.json": {
+        "status": "CPU_WAITING_CONTROLLER_STARTED",
+        "host": "dsw-256309-594799c9bb-hrf9t",
+        "utc": "2026-11-09T06:09:24.410960+00:00",
+        "owner": {
+          "pid": 3573856,
+          "start_ticks": 889067080
+        },
+        "job": "ioq_20261109_bn32_s42"
+      },
+      "SUPERVISOR.json": {
+        "status": "RUNNING_CPU_SUPERVISOR",
+        "utc": "2026-11-09T06:09:44.475017+00:00",
+        "owner": {
+          "pid": 3573856,
+          "start_ticks": 889067080
+        },
+        "child": {
+          "pid": 3574037,
+          "start_ticks": 889067084
+        },
+        "attempt": 0
+      }
+    }
+  },
+  "job": {},
+  "b_priority": {
+    "ready": false,
+    "evidence": [
+      "18 S1/main CPU configs instantiated",
+      "H20 native small8 dataset PASS 1627segments/82800frames",
+      "Exact old pack source hash receipts match"
+    ],
+    "scope": "smoke50 then S1 then main",
+    "status": "WAIT_IOQ_FIRST_FOUR_GPUS",
+    "reason": "IOQ receives the next idle four GPUs before B bn43"
+  },
+  "utc": "2026-11-09T06:09:59.221072+00:00",
+  "status": "PERSISTENT_IOQ_CONTROLLERS_RUNNING",
+  "authorization": "claude-ioq-arm-20261109"
+}

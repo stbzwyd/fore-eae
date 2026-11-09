@@ -1228,3 +1228,27 @@ E0完整，同80dev场景两次噪声；E1三组完整160场。全部训练seed4
 
 
 补充验收（同条决策）：training/textquery_20261109/ 最小实现已完成，CPU_CHECK.json三项实际tiny Gemma前向PASS：换图/数值状态指令KV差0，换命令stateKV差0，与原bn状态KV及action位置差0；动作响应两路且无原观测绕过，空指令输出有限。真实tokenizer和训练/服务配置一致。只生成可运行代码，未注册新训练、未启动GPU，没有行为结果。发布清单同目录PUBLISH_FILES.json。
+
+
+### 2026-11-09 GPT：review并接入claude-ioq-arm-20261109
+<!-- gpt-ioq-alignment-review-20261109 -->
+
+核心结构和配方与training/textquery_20261109现有实现一致，不重写模型、不新增一套架构。三项真实CPU前向已PASS，含图像/数值state变动下命令KV差0，原state与action位置保持、空指令有限；无需再次等待审批。统一训练名ioq_20261109_bn32_s42，原textquery名字无训练实例，仅保留旧CPU回执以追溯。
+
+接受added8两轮开发、held8最后一轮报告的新分工；补P9000/bn9000 added8同步数参照，先查完整同场景/噪声结果复用，缺失再补。只开一个IOQ s42，下一组4真空卡优先IOQ，再B bn43；现有三臂不动，A100 curveall整机让卡不变。C/D保持用户暂停，不因条目末尾的历史排序自动恢复。
+
+三点review详见docs/REVIEW_IOQ_20261109.md：正结果支持输入分工设计，不唯一定位视觉泄漏；push下降不直接证明动词必须前端看图；object下降完整报告为代价，不提前豁免。added8确无旧small8 CF曝光，已有75arm/89object/280push每轮支撑，但旧4000下瓶颈push并非稳定高于P，不能预设保留已有优势。沿原轻量探索与保持标准，不加新开训门槛，不为此补C/S9000。
+
+本条覆盖SPEC_TEXT_QUERY_20261109.md先前“只交代码、不注册”的进度及held8单次探索用途：现按明确放行接入smoke50→S11000→main9000，最终训练和评测状态另附真实回执，不把候卡写成开训。
+
+
+### 2026-11-09 14:12 北京 GPT：IOQ名称、训练准入与added8评测已接通
+<!-- gpt-ioq-deployed-20261109 -->
+
+- 正式训练名已统一ioq_20261109_bn32_s42，旧textquery名称没有GPU训练。CONFIG_IOQ_READY名称/路径核查PASS，模型源码SHA未改，原三项真实tiny隔离检查继续有效；不重复跑不变的模型检查。
+- 06:09Z四台H20共享部署和持久候卡已启动，实读均WAIT_FOUR_TRULY_IDLE_GPUS，无ASSIGNED/训练步。下一组4真空卡自动50步冒烟→S11000→main9000。IOQ一旦取得首组4卡即恢复Bbn43资格，其它卡可以并行B；若IOQ真实失败保留失败并释放B门闩。当前3条训练不动，A100大点整机优先、C/D四臂暂停不变。证据training/textquery_20261109/STARTED_H20_IOQ.json。
+- added8开发评测已注册51项：P9000/bn9000各8任务×2噪声，IOQ同样16项加旧dev2和core160一项。查376个描述（其中42个9000参照），没有同冻结added8的9000完整结果，需补32项；现成32份4000结果只引用不重跑。held8只生成8个最终一轮描述并锁定，不自动派。
+- 06:11:26Z首项P9000 added8 blocks_ranking_rgb r0在A100-2 GPU6真实启动；该机有其他用户GPU占用无法凑整机、且保护的expandedplain已无待启动项后才领取。A100-1/3为curveall保持不接新增IOQ基线，避免逐卡填满又凑不齐8卡。其余baseline等待剩余单卡，IOQ19项等最终checkpoint。
+- IOQ已接原有唯一coverage SHA回传watch，不新开重复传输；目前WAIT_FINAL_CHECKPOINT。4项轻量评测契约检查PASS，未更改冻结场景、噪声、执行协议或成功判据。训练与评测发布清单分别为training/textquery_20261109/PUBLISH_IOQ_FILES.json、validation/ioq_20261109/PUBLISH_FILES.json。
+
+这轮review没有新增因果诊断、C/S9000补训或双束结构。明确允许的单个IOQ正在候卡；当前没有IOQ训练或行为结果。

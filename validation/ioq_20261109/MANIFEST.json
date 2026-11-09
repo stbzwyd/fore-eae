@@ -1,0 +1,1809 @@
+{
+  "protocol": "ioq_20261109_fixed_added8_selection_v1",
+  "authorization": "claude-ioq-arm-20261109",
+  "jobs": [
+    {
+      "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        0
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_blocks_ranking_rgb_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_blocks_ranking_rgb_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_blocks_ranking_rgb_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r0",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        1
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_blocks_ranking_rgb_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_blocks_ranking_rgb_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_blocks_ranking_rgb_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        2
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r1",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        3
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_blocks_ranking_rgb_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_blocks_ranking_rgb_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_blocks_ranking_rgb_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r1",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        4
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_blocks_ranking_rgb_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_blocks_ranking_rgb_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_blocks_ranking_rgb_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        5
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_handover_mic_r0",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        6
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_handover_mic_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_handover_mic_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_handover_mic_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_handover_mic_r0",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        7
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_handover_mic_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_handover_mic_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_handover_mic_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        8
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_handover_mic_r1",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        9
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_handover_mic_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_handover_mic_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_handover_mic_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_handover_mic_r1",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        10
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_handover_mic_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_handover_mic_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_handover_mic_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        11
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_mouse_pad_r0",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        12
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_mouse_pad_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_mouse_pad_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_mouse_pad_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_mouse_pad_r0",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        13
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_mouse_pad_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_mouse_pad_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_mouse_pad_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        14
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_mouse_pad_r1",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        15
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_mouse_pad_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_mouse_pad_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_mouse_pad_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_mouse_pad_r1",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        16
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_mouse_pad_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_mouse_pad_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_mouse_pad_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        17
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_object_basket_r0",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        18
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_object_basket_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_object_basket_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_object_basket_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_object_basket_r0",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        19
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_object_basket_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_object_basket_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_object_basket_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        20
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_object_basket_r1",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        21
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_object_basket_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_object_basket_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_object_basket_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_object_basket_r1",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        22
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_object_basket_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_object_basket_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_object_basket_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        23
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_container_plate_r0",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        24
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_container_plate_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_container_plate_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_container_plate_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_container_plate_r0",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        25
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_container_plate_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_container_plate_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_container_plate_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        26
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_container_plate_r1",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        27
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_container_plate_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_container_plate_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_container_plate_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_container_plate_r1",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        28
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_container_plate_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_container_plate_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_container_plate_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        29
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_can_basket_r0",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        30
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_can_basket_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_can_basket_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_can_basket_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_can_basket_r0",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        31
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_can_basket_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_can_basket_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_can_basket_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        32
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_can_basket_r1",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        33
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_can_basket_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_can_basket_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_can_basket_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_can_basket_r1",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        34
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_can_basket_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_can_basket_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_can_basket_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        35
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_stack_blocks_two_r0",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        36
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_stack_blocks_two_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_stack_blocks_two_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_stack_blocks_two_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_stack_blocks_two_r0",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        37
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_stack_blocks_two_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_stack_blocks_two_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_stack_blocks_two_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        38
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_stack_blocks_two_r1",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        39
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_stack_blocks_two_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_stack_blocks_two_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_stack_blocks_two_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_stack_blocks_two_r1",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        40
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_stack_blocks_two_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_stack_blocks_two_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_stack_blocks_two_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        41
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_object_scale_r0",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        42
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_object_scale_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_object_scale_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_object_scale_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_object_scale_r0",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        43
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_object_scale_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_object_scale_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_object_scale_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        44
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_P9000__added8_place_object_scale_r1",
+      "model": "P9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        45
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_object_scale_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_object_scale_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_P9000__added8_place_object_scale_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_bn9000__added8_place_object_scale_r1",
+      "model": "bn9000",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        46
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_object_scale_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_object_scale_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_bn9000__added8_place_object_scale_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "added8",
+      "kind": "e0",
+      "purpose": "IOQ vs same-step P/bottleneck on added8; development interpretation",
+      "priority": [
+        0,
+        47
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__old_dev_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "old_dev",
+      "kind": "e0",
+      "purpose": "Preserve original instruction execution and whole-task ability",
+      "priority": [
+        1,
+        48
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__old_dev_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__old_dev_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__old_dev_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__old_dev_r1",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "old_dev",
+      "kind": "e0",
+      "purpose": "Preserve original instruction execution and whole-task ability",
+      "priority": [
+        1,
+        49
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__old_dev_r1.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__old_dev_r1/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__old_dev_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__core160_r0",
+      "model": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "panel": "core160",
+      "kind": "e1",
+      "purpose": "Preserve original instruction execution and whole-task ability",
+      "priority": [
+        1,
+        50
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__core160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__core160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__core160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    }
+  ],
+  "reused_complete": [],
+  "reference4000": [
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_blocks_ranking_rgb_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_blocks_ranking_rgb_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "blocks_ranking_rgb"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_blocks_ranking_rgb_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_blocks_ranking_rgb_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "blocks_ranking_rgb"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_handover_mic_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_handover_mic_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "handover_mic"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_handover_mic_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_handover_mic_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "handover_mic"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_can_basket_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_can_basket_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_can_basket"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_can_basket_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_can_basket_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_can_basket"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_container_plate_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_container_plate_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_container_plate"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_container_plate_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_container_plate_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_container_plate"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_mouse_pad_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_mouse_pad_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_mouse_pad"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_mouse_pad_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_mouse_pad_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_mouse_pad"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_object_basket_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_object_basket_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_object_basket"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_object_basket_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_object_basket_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_object_basket"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_object_scale_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_object_scale_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_object_scale"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_object_scale_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_place_object_scale_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_object_scale"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_stack_blocks_two_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_stack_blocks_two_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "stack_blocks_two"
+      ]
+    },
+    {
+      "model": "P",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_stack_blocks_two_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_P_stack_blocks_two_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "stack_blocks_two"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_blocks_ranking_rgb_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_blocks_ranking_rgb_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "blocks_ranking_rgb"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_blocks_ranking_rgb_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_blocks_ranking_rgb_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "blocks_ranking_rgb"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_handover_mic_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_handover_mic_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "handover_mic"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_handover_mic_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_handover_mic_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "handover_mic"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_can_basket_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_can_basket_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_can_basket"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_can_basket_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_can_basket_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_can_basket"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_container_plate_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_container_plate_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_container_plate"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_container_plate_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_container_plate_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_container_plate"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_mouse_pad_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_mouse_pad_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_mouse_pad"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_mouse_pad_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_mouse_pad_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_mouse_pad"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_object_basket_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_object_basket_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_object_basket"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_object_basket_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_object_basket_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_object_basket"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_object_scale_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_object_scale_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "place_object_scale"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_place_object_scale_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_place_object_scale_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "place_object_scale"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_stack_blocks_two_r0.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_stack_blocks_two_r0/summary.json",
+      "replicate": 0,
+      "tasks": [
+        "stack_blocks_two"
+      ]
+    },
+    {
+      "model": "bn42",
+      "stage_steps": 4000,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_bn42_stack_blocks_two_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/results/unseen1106_bn42_stack_blocks_two_r1/summary.json",
+      "replicate": 1,
+      "tasks": [
+        "stack_blocks_two"
+      ]
+    }
+  ],
+  "locked_final_report": [
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__held8_adjust_bottle_r0",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/locked_descriptors/ioq1109_ioq_20261109_bn32_s42__held8_adjust_bottle_r0.json",
+      "status": "LOCKED_FINAL_REPORT",
+      "automatic_dispatch": false
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__held8_place_shoe_r0",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/locked_descriptors/ioq1109_ioq_20261109_bn32_s42__held8_place_shoe_r0.json",
+      "status": "LOCKED_FINAL_REPORT",
+      "automatic_dispatch": false
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__held8_place_object_stand_r0",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/locked_descriptors/ioq1109_ioq_20261109_bn32_s42__held8_place_object_stand_r0.json",
+      "status": "LOCKED_FINAL_REPORT",
+      "automatic_dispatch": false
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__held8_stack_blocks_three_r0",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/locked_descriptors/ioq1109_ioq_20261109_bn32_s42__held8_stack_blocks_three_r0.json",
+      "status": "LOCKED_FINAL_REPORT",
+      "automatic_dispatch": false
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__held8_stack_bowls_two_r0",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/locked_descriptors/ioq1109_ioq_20261109_bn32_s42__held8_stack_bowls_two_r0.json",
+      "status": "LOCKED_FINAL_REPORT",
+      "automatic_dispatch": false
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__held8_shake_bottle_r0",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/locked_descriptors/ioq1109_ioq_20261109_bn32_s42__held8_shake_bottle_r0.json",
+      "status": "LOCKED_FINAL_REPORT",
+      "automatic_dispatch": false
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__held8_rotate_qrcode_r0",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/locked_descriptors/ioq1109_ioq_20261109_bn32_s42__held8_rotate_qrcode_r0.json",
+      "status": "LOCKED_FINAL_REPORT",
+      "automatic_dispatch": false
+    },
+    {
+      "name": "ioq1109_ioq_20261109_bn32_s42__held8_move_playingcard_away_r0",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/locked_descriptors/ioq1109_ioq_20261109_bn32_s42__held8_move_playingcard_away_r0.json",
+      "status": "LOCKED_FINAL_REPORT",
+      "automatic_dispatch": false
+    }
+  ],
+  "reference_templates_sha256": {
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_blocks_ranking_rgb_r0.json": "fd66db0d2b2db89d3cb5ffe0f72fb939935554dbf4f108ac69810cfdc1890f78",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_blocks_ranking_rgb_r1.json": "ca8b154dd89773e281671fe4aeec2ca49731829947ef261939b43993d539c291",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_handover_mic_r0.json": "e2fdfcdd94a53abac24c7993d49e07773ac7177b3807f4b285ac9361a5a2ca00",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_handover_mic_r1.json": "0915b42945be7aa4f11761fc80ecd0784af08c2e7dc255fbe8a43f4bad891312",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_mouse_pad_r0.json": "ed7f7ff48e347d7ab038d0702148d65e5ef314bfaf46843fd2bdad1be1d11058",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_mouse_pad_r1.json": "425fe351048cb768764fe2483cbf739b749b262ce65f5b291f5199b7a34a7ed5",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_object_basket_r0.json": "17861b0914cd6e2c51fa1d0e8f4989316bc972d07529de8b229cdfe884248a3e",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_object_basket_r1.json": "9779041981b54a925c6a01b015759f9909678a4e9bb0e8725da6c39d08e0bf8c",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_container_plate_r0.json": "9f93d68442be687f629d251d585af220576975e52cdfb3dd1a007a103c2b8ead",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_container_plate_r1.json": "10efb2312d0f751b3c0dd3bd43314a78f30160fca165c4b58e873e45e0af93f9",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_can_basket_r0.json": "7ccb6eb22ee8e35bca52b3175cd326cb25c2483f1dc2c79e71b300d1bee0c546",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_can_basket_r1.json": "4b22a297361991daf4a96f691c8a2c525a637c8635f12568cd6474cb3bc77876",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_stack_blocks_two_r0.json": "3220d590f009db45dd729a22d6e6dba4fb7a638bc2bb1af59e2de5583d411806",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_stack_blocks_two_r1.json": "e51c9a0a1beb6a7d386bb697ec7878a42edf76bee553fca3ebdd77617dd10a55",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_object_scale_r0.json": "31eb89d15993517d3b1e5431d90b2a51447f0ac21fde7873191f56cc0cd10a60",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/descriptors/unseen1106_P_place_object_scale_r1.json": "ed2bc30997177aaa15c00560b8313a0303d1dbafa2a3d2f85fa79484ecab7e91",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/pnext_20261107_9000_e0_r0.json": "724120ff7bee3edd2434fb32f118b135db8e9b077b31b699097c8849cabbc364",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/pnext_20261107_9000_e0_r1.json": "3bc8aac750f014d7c62ac4deebbdc30cb2dbdf1fc30bc79e5c5d98b49aa8a3ef",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/pnext_20261107_9000_e1_r0.json": "18e6f3d83f41770df22bf2cb5ec297ccfd2270df44b52159f84c784a4eadc55d",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_P_adjust_bottle_r0.json": "f964e04c323dea433536ee9aa01167097d627d472e311606ea1df1176679be4d",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_P_place_shoe_r0.json": "5aedc23a6d076dc21b7fb9b25e688b4e6eccd65398f08e6b04b61b5369560864",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_P_place_object_stand_r0.json": "3ef83014cc76ebdde6c2b7e2356b5c3d1c281b3c5799678d9ed9769d40866e57",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_P_stack_blocks_three_r0.json": "f3cc79c6482a67779783a62d0004e3dc1ea5f5c5570c9699fd3df6b7aa657f58",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_P_stack_bowls_two_r0.json": "5b1adcb5339d7beb5a3cf892ca222201551e83c7ca8d5255fdb9645220e7dc65",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_P_shake_bottle_r0.json": "71b312e20f8f8facdc9325bb0b2925bd3e912a1ee13a5d733663a1fd144062e2",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_P_rotate_qrcode_r0.json": "cc24ffbaa4ad470c4ce32301aa719ba30de5e8e9d333504b550ae519b5c7312d",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_P_move_playingcard_away_r0.json": "d4e27883a28c64bfb64ef1db999bf06994b33c93505c683bb0557061a3b11d84"
+  },
+  "models": {
+    "P9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "service": "scale",
+      "interface": "raw_prefix"
+    },
+    "bn9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "service": "craft",
+      "interface": "bottleneck"
+    },
+    "ioq_20261109_bn32_s42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "service": "ioq",
+      "interface": "bottleneck"
+    }
+  },
+  "counts": {
+    "active_jobs": 51,
+    "reused9000": 0,
+    "reference4000": 32,
+    "held8_locked": 8
+  },
+  "held8_policy": "No held8 job is in the dispatch manifest. Unlock requires a final configuration/report decision."
+}

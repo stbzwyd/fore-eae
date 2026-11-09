@@ -4,8 +4,90 @@
   "reason": "Let existing jobs finish and retain the expanded plain core comparisons; free one A100 host for the curveall 4+4 GPU pair.",
   "existing_jobs": "finish naturally; never stop or relabel an existing GPU job",
   "keep": [
-    {"scope": "p_continue", "hosts": ["a100-2"], "names": ["expandedplain_20261109_core_e1_r0", "expandedplain_20261109_e0_r0", "expandedplain_20261109_e0_r1", "expandedplain_20261109_hard_*"]},
-    {"scope": "p_continue", "hosts": ["a100-1"], "names": ["idle1109_variant_expanded_plain_*", "idle1109_blank_expanded_plain_original", "idle1109_blank_expanded_plain_empty"]}
+    {
+      "scope": "p_continue",
+      "hosts": [
+        "a100-2"
+      ],
+      "names": [
+        "expandedplain_20261109_core_e1_r0",
+        "expandedplain_20261109_e0_r0",
+        "expandedplain_20261109_e0_r1",
+        "expandedplain_20261109_hard_*"
+      ]
+    },
+    {
+      "scope": "p_continue",
+      "hosts": [
+        "a100-1"
+      ],
+      "names": [
+        "idle1109_variant_expanded_plain_*",
+        "idle1109_blank_expanded_plain_original",
+        "idle1109_blank_expanded_plain_empty"
+      ]
+    },
+    {
+      "scope": "ioq",
+      "hosts": [
+        "a100-1",
+        "a100-2",
+        "a100-3"
+      ],
+      "names": [
+        "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+        "ioq1109_bn9000__added8_blocks_ranking_rgb_r0",
+        "ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r0",
+        "ioq1109_P9000__added8_blocks_ranking_rgb_r1",
+        "ioq1109_bn9000__added8_blocks_ranking_rgb_r1",
+        "ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r1",
+        "ioq1109_P9000__added8_handover_mic_r0",
+        "ioq1109_bn9000__added8_handover_mic_r0",
+        "ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r0",
+        "ioq1109_P9000__added8_handover_mic_r1",
+        "ioq1109_bn9000__added8_handover_mic_r1",
+        "ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r1",
+        "ioq1109_P9000__added8_place_mouse_pad_r0",
+        "ioq1109_bn9000__added8_place_mouse_pad_r0",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r0",
+        "ioq1109_P9000__added8_place_mouse_pad_r1",
+        "ioq1109_bn9000__added8_place_mouse_pad_r1",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r1",
+        "ioq1109_P9000__added8_place_object_basket_r0",
+        "ioq1109_bn9000__added8_place_object_basket_r0",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r0",
+        "ioq1109_P9000__added8_place_object_basket_r1",
+        "ioq1109_bn9000__added8_place_object_basket_r1",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r1",
+        "ioq1109_P9000__added8_place_container_plate_r0",
+        "ioq1109_bn9000__added8_place_container_plate_r0",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r0",
+        "ioq1109_P9000__added8_place_container_plate_r1",
+        "ioq1109_bn9000__added8_place_container_plate_r1",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r1",
+        "ioq1109_P9000__added8_place_can_basket_r0",
+        "ioq1109_bn9000__added8_place_can_basket_r0",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r0",
+        "ioq1109_P9000__added8_place_can_basket_r1",
+        "ioq1109_bn9000__added8_place_can_basket_r1",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r1",
+        "ioq1109_P9000__added8_stack_blocks_two_r0",
+        "ioq1109_bn9000__added8_stack_blocks_two_r0",
+        "ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r0",
+        "ioq1109_P9000__added8_stack_blocks_two_r1",
+        "ioq1109_bn9000__added8_stack_blocks_two_r1",
+        "ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r1",
+        "ioq1109_P9000__added8_place_object_scale_r0",
+        "ioq1109_bn9000__added8_place_object_scale_r0",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r0",
+        "ioq1109_P9000__added8_place_object_scale_r1",
+        "ioq1109_bn9000__added8_place_object_scale_r1",
+        "ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r1",
+        "ioq1109_ioq_20261109_bn32_s42__old_dev_r0",
+        "ioq1109_ioq_20261109_bn32_s42__old_dev_r1",
+        "ioq1109_ioq_20261109_bn32_s42__core160_r0"
+      ]
+    }
   ],
   "placement_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/PLACEMENT.json",
   "release_by_placement": [
