@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-09T03:49:10.611266+00:00",
+  "jobs": [
+    {
+      "name": "curve4_20261109_plain_s42",
+      "host": "dsw-256310-866b558db4-kvnfm",
+      "gpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "phase": "RUNNING_s1",
+      "step": 60,
+      "finite": true,
+      "fm": 0.002531370148062706,
+      "utc": "2026-11-09T03:48:46.983779+00:00",
+      "stages": {
+        "smoke50": "COMPLETE"
+      }
+    },
+    {
+      "name": "curve4_20261109_bn_s42",
+      "host": "dsw-256310-866b558db4-kvnfm",
+      "gpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "phase": "RUNNING_s1",
+      "step": null,
+      "finite": null,
+      "fm": null,
+      "utc": null,
+      "stages": {
+        "smoke50": "COMPLETE"
+      }
+    },
+    {
+      "name": "small8_20261109_plain_s43",
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "gpus": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "phase": "RUNNING_s1",
+      "step": 30,
+      "finite": true,
+      "fm": 0.007905949838459492,
+      "utc": "2026-11-09T03:48:59.206057+00:00",
+      "stages": {
+        "smoke50": "COMPLETE"
+      }
+    }
+  ]
+}

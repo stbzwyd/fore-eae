@@ -1,0 +1,8 @@
+{
+  "status": "TIMEOUT_NOT_A_DATA_MISMATCH",
+  "check": "Complete openpi import + spawn worker",
+  "timeout_seconds": 90,
+  "observation": "Parent imported framework; child did not return before queue timeout; source/item CPU checks separately passed",
+  "continues": "H20 true dataset item check and 50-step smoke",
+  "no_gpu": true
+}

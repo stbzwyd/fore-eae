@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "gpu_started": false,
+  "remote_calls": 0,
+  "checks": [
+    {
+      "name": "114_frozen_jobs_scope_and_routes",
+      "status": "PASS",
+      "panels": {
+        "held8": 96,
+        "core160": 10,
+        "old_dev": 8
+      }
+    },
+    {
+      "name": "requires_verified_checkpoint_before_dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "exit_zero_requires_complete_valid_trajectories",
+      "status": "PASS"
+    },
+    {
+      "name": "relay_program_and_ready_event_scope",
+      "status": "PASS",
+      "cases": 10
+    }
+  ],
+  "source_sha256": {
+    "eval/coverage_20261109/register.py": "94d8dbdee94a9cd1d89362f638544707a47ad61f61073fbbfd73125c3e0c17a0",
+    "eval/coverage_20261109/launch_job.py": "d6985093af99f0a6486aa883dd6265d95a1b6956bef0a9e261b6ae942acb87ae",
+    "eval/coverage_20261109/controller.py": "e53ae9f387616bb71f856ef78e0a61a30cc579c277702db499b3a063f2788737",
+    "eval/coverage_20261109/check_cpu.py": "885e6f7e0417ebbad759eb40768882b0bbc07b33af39c63c8d6bb7f40ea25387",
+    "transfers/coverage_return_20261109/watch.py": "dcebcc7e4f86a33d928c61843e76dfaee4b87b966d545456ecbf4cd27ef4b5c5"
+  }
+}
