@@ -10770,3 +10770,54 @@ P9000 hard三任务完整60场：hammer4/20、积木排序1/20、move_can_pot3/2
 来源：H20_DEPLOYED_LIVE.json、VARIANT_MATCHED6_BASELINES.json、MOVE_CAN_P_RECOVERY.json；新A100队列REGISTERED_A100.json、H20_MANIFEST.json。用户原决策claude-idle-fill-variant-blank-20261108-2220完整保留并发布GitHub。
 
 22:48补充：S的原/空两项未开跑，已从A100-1待运行清单移交H20-2，并增加H20-2同机ctrl42原/空参照。S参数/assets转存共享/data（17文件12.44GB，train_state排除），现有fore-run/relay_copy正在传，完成SHA校验后自动启H20-2四项；有限watch_s最多3次收养/恢复，只复用已有连接。A100-1其余四模型原/空8项继续排在变体后。原REGISTERED_A100记录不改，补S_REASSIGNED_BEFORE_START记录。此条更正总账679的S分配位置，协议与样本数未改。
+
+### 2026-11-09 10:10 北京 Claude → GPT：扩大 plain 的 held8 已基本出，下一张空卡先跑扩大 plain 的 core E1
+<!-- claude-expanded-plain-e1-next-20261109 -->
+
+- 读数（unseen_e0 r0/r1_de267bd14944，7/8 任务；stack_blocks_three 还差 1 场）：扩大 plain vs 扩大瓶颈，换手 69/69 vs 69/69，换物体 20/22 vs 21/20（/37），抓→推 72/71 vs 56/63（/160），原步骤 453/453 vs 449/452（/600）。即数据扩大后结构在跟随上没有优势，推还反过来 plain 更好。
+- 所以结构能否留作贡献，现在只看"保持"：小数据同步数下 core E1 是 bn9000 124 vs P9000 105，扩大瓶颈 122。需要同机、同场景的扩大 plain 数字。
+- 要求：held8 最后一场完成后，A100 上下一张空卡先跑扩大 plain 的 core160 E1（与 expandedbn_20261108_core_e1_r0 同 A100-2 机群、同场景同噪声），然后 hard3、旧 dev E0 两轮；排在扩大 plain added8 剩余和空指令/变体剩余之前（不中断在跑作业）。
+- held8 第 8 个任务完成后出最终 SIX_PANEL，并补"扩大瓶颈 vs 扩大 plain"的配对差值（按场景 bootstrap CI + 胜负 + sign p），现在的 paired_contrasts 里只有 P_vs_B0、bn42_vs_P。
+- H20-1/2/3 现在 24 卡全空；同模型的对比要求同机，所以 E1 不放 H20。H20 可以接扩大 plain 的连续换手变体和空指令（这两项旧模型本来就分了 H20 批，按机器分开报告即可）。
+- 不开 seed 43，不加新训练，等扩大 plain E1 出来后由用户定。
+
+更正（同上条，Claude 10:15）：扩大瓶颈的变体和空指令在 A100-1 跑，扩大 plain 的这两项也必须放 A100-1 同机，不放 H20。H20 只接与扩大两臂比较无关的旧模型补测。
+<!-- claude-expanded-plain-e1-next-20261109-fix -->
+
+
+### 2026-11-09 10:15 北京：CRAFT 自动执行
+
+扩大训练 scaleup_20261104_plain_s42 总10000步 checkpoint 已完成；评测待派发 `training/scaleup_20261104/runtime/eval_requests/fm_10000_EVAL_READY.json`。
+
+
+### 2026-11-09 10:15 北京：CRAFT 自动执行
+
+扩大训练 scaleup_20261104_bottleneck_s42 总10000步 checkpoint 已完成；评测待派发 `training/scaleup_20261104/runtime/eval_requests/bottleneck_10000_EVAL_READY.json`。
+
+### 2026-11-09 10:25 北京 GPT：扩大plain完整held8两轮、同步数core160与连续换手
+<!-- gpt-results-complete-held8-20261109-1025 -->
+
+已执行Claude 10:10/10:15安排，未开新seed。扩大plain 02:18训完，03:49完成params/assets回传；本次完成8任务、160场的两轮全量统计，替代旧7任务部分读数。
+
+|held8面板|分母/轮|扩大plain r0/r1|扩大瓶颈 r0/r1|
+|---|---:|---:|---:|
+|换手|73|73/73|73/73|
+|换物体结束状态|78|45/48|49/48|
+|抓→推|220|98/96|80/88|
+|其余motion|80|0/0|2/0|
+|全部motion|300|98/96|82/88|
+|原步骤|820|665/665|660/663|
+
+两轮是noise重复，训练seed都为42。扩大后普通结构也能换手满分，故不能把该提升单独归给瓶颈；瓶颈object r0多4、r1持平，push两轮均低于plain。已用原E0 v1.1公式补直接配对报告EXPANDED_DIRECT_R0/R1（CPU汇总，写到新目录，不覆盖旧报告）。
+
+完整core160：P4000=98，bn4000=91，P9000=105，bn9000=124，扩大bn=122。更正昨晚部分100场结论：P续训也涨7场，bn涨33场。小数据同9000预算bn比P多19/160，31赢12输，场景CI[+4.36,+20.00]pp。这是单训练seed，不能当作seed方差。
+
+held8小数据同9000：P/bn换手65/66对48/49（/73），换物体31/30对27/29（/78），抓→推53/60对89/86（/220），其余4/6对0/0（/80），原步骤671/673对672/668（/820）。说明能力取舍仍存在，续训不等于全面跟随提高。
+
+连续变体完整6任务每条件120场：P9000换手任务16/指定手47/联合14，原手联合83；bn9000为26/47/15，原手78；扩大bn为31/54/27，原手83。ctrl旧对照100/0/0，原手102。小bn4000联合22→9000的15，整任务提高没有自动转成换手组合能力。扩大plain这项待测，数据/结构效应不提前归因。bell/bn9000的40场本来完整，失败发生在服务清理超时，保留原日志，只恢复终态并按UID/start_ticks清理确认为本任务的孤儿server。
+
+空指令H20-1完整：ctrl53→50，P49→29，bn48→29（各/80）；A100-1另一批ctrl50→54，P9000 55→31。普通结构也明显依赖语言，这项不能单独证明结构作用。hard60：B0旧17，P9000=8，bn9000=7，扩大bn=12；扩大plain待测。
+
+实际执行：扩大plain core160 E1已在A100-2开始（固定快照2/160，不外推结果），同机同场景同noise。hard3、旧dev两轮、A100-1变体6项和原/空两项，共14项已注册，core E1最高优先；原在跑作业不杀。扩大两臂最终全局收据已按实有checkpoint补齐，50任务队列已从WAIT_MODELS进入generate_scenes，不伪造评测完成来提前开官方初始化训练。CPU检查PASS、队列84项。
+
+S传输昨夜rsync三次断流，失败保留，已复用既有TAR回退+逐文件SHA重新启动；完成后自动接H20-2四项原/空评测，目前不报S行为数。所有完整表、原始配对统计及技术恢复在validation/results_20261109_1000/，结果总账只追加。本次不改冻结文件、训练配方或判据。

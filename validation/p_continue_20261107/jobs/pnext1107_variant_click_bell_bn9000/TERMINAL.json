@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETE",
+  "host": "a100-1",
+  "summary": {
+    "status": "COMPLETE",
+    "schedule_finished": true,
+    "valid_complete": true,
+    "measurement_complete": true,
+    "complete": true,
+    "cases": 40,
+    "expected": 40,
+    "outcomes": {
+      "success": 9,
+      "execution_failed": 31,
+      "plan_failed": 0,
+      "technical_error": 0,
+      "attribution_unknown": 0
+    },
+    "manifest_sha256": "41eafbbcc345bc59b30efb8b92fb735ce8b16ffeac9d94321c1486ad96820bd7",
+    "utc": "2026-11-08T16:36:08.125510+00:00",
+    "phase": "policy",
+    "model": "bn9000",
+    "all_fixed_cases_retained": true
+  },
+  "recovered_from_valid_complete_output": {
+    "utc": "2026-11-09T02:06:30.079667+00:00",
+    "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6/click_bell/bn9000/validation/craft_variant_r4_20261101/bn9000/summary.json",
+    "summary_sha256": "3e4424d4912505775fcd297877f427441d4e3f24a94845cb0739b4ba559e8990",
+    "cases": 40,
+    "original_exit": [
+      {
+        "returncode": 1,
+        "finished_epoch": 1794155830.1110744,
+        "trainer_pid": 2900743
+      }
+    ],
+    "reason": "All40 valid measurements; later server cleanup TimeoutExpired must not trigger a scientific rerun"
+  }
+}

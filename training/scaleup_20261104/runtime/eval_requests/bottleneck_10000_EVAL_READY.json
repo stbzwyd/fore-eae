@@ -1,0 +1,27 @@
+{
+  "status": "EVAL_READY",
+  "created_utc": "2026-11-09T02:15:35.835793+00:00",
+  "arm": "bottleneck",
+  "experiment": "scaleup_20261104_bottleneck_s42",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "training_seed": 42,
+  "total_steps": 10000,
+  "stage_steps": 9000,
+  "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/serve_scale.py",
+  "service_args": [
+    "--interface",
+    "bottleneck",
+    "--variant",
+    "check"
+  ],
+  "selection": "first",
+  "trained_check_head": false,
+  "paired_experiments": [
+    "scaleup_20261104_plain_s42",
+    "scaleup_20261104_bottleneck_s42"
+  ],
+  "same_machine_same_batch": true,
+  "eval_plan": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/EVAL_PLAN.json",
+  "model_registry": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/MODEL_REGISTRY_SCALEUP.json",
+  "intermediate5000": "progress/recovery only, not automatic full evaluation"
+}

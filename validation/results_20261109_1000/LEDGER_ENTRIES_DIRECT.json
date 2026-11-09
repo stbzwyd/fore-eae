@@ -1,0 +1,18 @@
+[
+  {
+    "evaluation_id": "expanded_direct_complete_20261109",
+    "name": "扩大瓶颈减普通结构完整8任务直接配对",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; per-job exact hosts retained",
+    "eval_batch": "unseen1106 frozen160 r0+r1 separately",
+    "seed": "training42/noise0,1",
+    "eval_set_n": "8任务160场×两噪声",
+    "whole": "非整任务；E1已开始待结果",
+    "verdict": "arm均73/73；object45/48 vs49/48；push98/96 vs80/88 per220；BN push r0 -8.18pp CI[-14.35,-1.94]、15赢33输p=.0133；r1 -3.64pp CI[-9.65,2.27]、19赢27输p=.302；不混噪声为独立训练seed",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/EXPANDED_DIRECT_R0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/EXPANDED_DIRECT_R1.json"
+    ],
+    "observed_utc": "2026-11-09T02:25:39.283616+00:00"
+  }
+]

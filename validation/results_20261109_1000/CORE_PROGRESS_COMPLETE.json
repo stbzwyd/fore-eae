@@ -1,0 +1,2076 @@
+{
+  "utc": "2026-11-09T02:11:24.937477+00:00",
+  "completed": 66,
+  "expected": 84,
+  "summaries": {
+    "pnext_20261107_9000_e0_r0": {
+      "name": "pnext_20261107_9000_e0_r0",
+      "complete": true,
+      "episodes": 80,
+      "expected": 80,
+      "successes": 1240,
+      "conditions": {
+        "task": {
+          "rollouts": 370,
+          "successes": 345
+        },
+        "step": {
+          "rollouts": 370,
+          "successes": 366
+        },
+        "arm": {
+          "rollouts": 344,
+          "successes": 253
+        },
+        "object": {
+          "rollouts": 219,
+          "successes": 141
+        },
+        "motion": {
+          "rollouts": 351,
+          "successes": 135
+        }
+      },
+      "time": 1794149097.8329031
+    },
+    "pnext_20261107_9000_e0_r1": {
+      "name": "pnext_20261107_9000_e0_r1",
+      "complete": true,
+      "episodes": 80,
+      "expected": 80,
+      "successes": 1239,
+      "conditions": {
+        "task": {
+          "rollouts": 370,
+          "successes": 351
+        },
+        "step": {
+          "rollouts": 370,
+          "successes": 366
+        },
+        "arm": {
+          "rollouts": 344,
+          "successes": 253
+        },
+        "object": {
+          "rollouts": 219,
+          "successes": 141
+        },
+        "motion": {
+          "rollouts": 351,
+          "successes": 128
+        }
+      },
+      "time": 1794162088.5454028
+    },
+    "pnext_20261107_9000_e1_r0": {
+      "name": "pnext_20261107_9000_e1_r0",
+      "complete": true,
+      "episodes": 160,
+      "expected": 160,
+      "successes": 105,
+      "success_rate": 0.65625,
+      "calls": 2247,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 20,
+          "successes": 12
+        },
+        "blocks_ranking_size": {
+          "done": 20,
+          "successes": 7
+        },
+        "click_alarmclock": {
+          "done": 20,
+          "successes": 13
+        },
+        "click_bell": {
+          "done": 20,
+          "successes": 10
+        },
+        "handover_block": {
+          "done": 20,
+          "successes": 16
+        },
+        "move_can_pot": {
+          "done": 20,
+          "successes": 17
+        },
+        "move_pillbottle_pad": {
+          "done": 20,
+          "successes": 19
+        },
+        "move_stapler_pad": {
+          "done": 20,
+          "successes": 11
+        }
+      },
+      "time": 1794153833.1397355
+    },
+    "pnext_20261107_9000_hard_beat_block_hammer": {
+      "name": "pnext_20261107_9000_hard_beat_block_hammer",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 4,
+      "success_rate": 0.2,
+      "calls": 291,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 20,
+          "successes": 4
+        }
+      },
+      "time": 1794131026.6544333
+    },
+    "pnext_20261107_9000_hard_blocks_ranking_size": {
+      "name": "pnext_20261107_9000_hard_blocks_ranking_size",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 1,
+      "success_rate": 0.05,
+      "calls": 952,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "blocks_ranking_size": {
+          "done": 20,
+          "successes": 1
+        }
+      },
+      "time": 1794141232.0235023
+    },
+    "pnext_20261107_9000_hard_move_can_pot": {
+      "name": "pnext_20261107_9000_hard_move_can_pot",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 3,
+      "success_rate": 0.15,
+      "calls": 291,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "move_can_pot": {
+          "done": 20,
+          "successes": 3
+        }
+      },
+      "time": 1794136826.465822
+    },
+    "pnext1107_P9000_adjust_bottle_r0": {
+      "name": "pnext1107_P9000_adjust_bottle_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 179,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 40
+        },
+        "motion": {
+          "rollouts": 40,
+          "successes": 19
+        }
+      },
+      "time": 1794076659.0858788
+    },
+    "pnext1107_P9000_adjust_bottle_r1": {
+      "name": "pnext1107_P9000_adjust_bottle_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 179,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 40
+        },
+        "motion": {
+          "rollouts": 40,
+          "successes": 19
+        }
+      },
+      "time": 1794088862.2618592
+    },
+    "pnext1107_bn9000_adjust_bottle_r0": {
+      "name": "pnext1107_bn9000_adjust_bottle_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 188,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 49
+        },
+        "motion": {
+          "rollouts": 40,
+          "successes": 20
+        }
+      },
+      "time": 1794076992.8513513
+    },
+    "pnext1107_bn9000_adjust_bottle_r1": {
+      "name": "pnext1107_bn9000_adjust_bottle_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 188,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 49
+        },
+        "motion": {
+          "rollouts": 40,
+          "successes": 20
+        }
+      },
+      "time": 1794088746.942067
+    },
+    "pnext1107_P9000_place_shoe_r0": {
+      "name": "pnext1107_P9000_place_shoe_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 307,
+      "conditions": {
+        "task": {
+          "rollouts": 80,
+          "successes": 80
+        },
+        "step": {
+          "rollouts": 80,
+          "successes": 80
+        },
+        "arm": {
+          "rollouts": 80,
+          "successes": 67
+        },
+        "object": {
+          "rollouts": 40,
+          "successes": 20
+        },
+        "motion": {
+          "rollouts": 80,
+          "successes": 60
+        }
+      },
+      "time": 1794092017.0611062
+    },
+    "pnext1107_P9000_place_shoe_r1": {
+      "name": "pnext1107_P9000_place_shoe_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 306,
+      "conditions": {
+        "task": {
+          "rollouts": 80,
+          "successes": 80
+        },
+        "step": {
+          "rollouts": 80,
+          "successes": 80
+        },
+        "arm": {
+          "rollouts": 80,
+          "successes": 66
+        },
+        "object": {
+          "rollouts": 40,
+          "successes": 20
+        },
+        "motion": {
+          "rollouts": 80,
+          "successes": 60
+        }
+      },
+      "time": 1794095189.897489
+    },
+    "pnext1107_bn9000_place_shoe_r0": {
+      "name": "pnext1107_bn9000_place_shoe_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 309,
+      "conditions": {
+        "task": {
+          "rollouts": 80,
+          "successes": 80
+        },
+        "step": {
+          "rollouts": 80,
+          "successes": 80
+        },
+        "arm": {
+          "rollouts": 80,
+          "successes": 69
+        },
+        "object": {
+          "rollouts": 40,
+          "successes": 20
+        },
+        "motion": {
+          "rollouts": 80,
+          "successes": 60
+        }
+      },
+      "time": 1794094398.3565896
+    },
+    "pnext1107_bn9000_place_shoe_r1": {
+      "name": "pnext1107_bn9000_place_shoe_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 308,
+      "conditions": {
+        "task": {
+          "rollouts": 80,
+          "successes": 80
+        },
+        "step": {
+          "rollouts": 80,
+          "successes": 80
+        },
+        "arm": {
+          "rollouts": 80,
+          "successes": 68
+        },
+        "object": {
+          "rollouts": 40,
+          "successes": 20
+        },
+        "motion": {
+          "rollouts": 80,
+          "successes": 60
+        }
+      },
+      "time": 1794098511.7270393
+    },
+    "pnext1107_P9000_place_object_stand_r0": {
+      "name": "pnext1107_P9000_place_object_stand_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 246,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 51
+        },
+        "object": {
+          "rollouts": 40,
+          "successes": 37
+        },
+        "motion": {
+          "rollouts": 60,
+          "successes": 38
+        }
+      },
+      "time": 1794094015.5246131
+    },
+    "pnext1107_P9000_place_object_stand_r1": {
+      "name": "pnext1107_P9000_place_object_stand_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 246,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 51
+        },
+        "object": {
+          "rollouts": 40,
+          "successes": 37
+        },
+        "motion": {
+          "rollouts": 60,
+          "successes": 38
+        }
+      },
+      "time": 1794099539.1468291
+    },
+    "pnext1107_bn9000_place_object_stand_r0": {
+      "name": "pnext1107_bn9000_place_object_stand_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 245,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 47
+        },
+        "object": {
+          "rollouts": 40,
+          "successes": 38
+        },
+        "motion": {
+          "rollouts": 60,
+          "successes": 40
+        }
+      },
+      "time": 1794099241.775049
+    },
+    "pnext1107_bn9000_place_object_stand_r1": {
+      "name": "pnext1107_bn9000_place_object_stand_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 246,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 60
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 48
+        },
+        "object": {
+          "rollouts": 40,
+          "successes": 38
+        },
+        "motion": {
+          "rollouts": 60,
+          "successes": 40
+        }
+      },
+      "time": 1794103664.508548
+    },
+    "pnext1107_P9000_stack_blocks_three_r0": {
+      "name": "pnext1107_P9000_stack_blocks_three_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 1024,
+      "conditions": {
+        "task": {
+          "rollouts": 240,
+          "successes": 238
+        },
+        "step": {
+          "rollouts": 240,
+          "successes": 240
+        },
+        "arm": {
+          "rollouts": 212,
+          "successes": 204
+        },
+        "object": {
+          "rollouts": 180,
+          "successes": 171
+        },
+        "motion": {
+          "rollouts": 232,
+          "successes": 171
+        }
+      },
+      "time": 1794114021.7742486
+    },
+    "pnext1107_P9000_stack_blocks_three_r1": {
+      "name": "pnext1107_P9000_stack_blocks_three_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 1022,
+      "conditions": {
+        "task": {
+          "rollouts": 240,
+          "successes": 238
+        },
+        "step": {
+          "rollouts": 240,
+          "successes": 240
+        },
+        "arm": {
+          "rollouts": 212,
+          "successes": 203
+        },
+        "object": {
+          "rollouts": 180,
+          "successes": 170
+        },
+        "motion": {
+          "rollouts": 232,
+          "successes": 171
+        }
+      },
+      "time": 1794122523.7321124
+    },
+    "pnext1107_bn9000_stack_blocks_three_r0": {
+      "name": "pnext1107_bn9000_stack_blocks_three_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 1026,
+      "conditions": {
+        "task": {
+          "rollouts": 240,
+          "successes": 239
+        },
+        "step": {
+          "rollouts": 240,
+          "successes": 239
+        },
+        "arm": {
+          "rollouts": 212,
+          "successes": 203
+        },
+        "object": {
+          "rollouts": 180,
+          "successes": 177
+        },
+        "motion": {
+          "rollouts": 232,
+          "successes": 168
+        }
+      },
+      "time": 1794121109.9570007
+    },
+    "pnext1107_bn9000_stack_blocks_three_r1": {
+      "name": "pnext1107_bn9000_stack_blocks_three_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 1026,
+      "conditions": {
+        "task": {
+          "rollouts": 240,
+          "successes": 239
+        },
+        "step": {
+          "rollouts": 240,
+          "successes": 239
+        },
+        "arm": {
+          "rollouts": 212,
+          "successes": 203
+        },
+        "object": {
+          "rollouts": 180,
+          "successes": 177
+        },
+        "motion": {
+          "rollouts": 232,
+          "successes": 168
+        }
+      },
+      "time": 1794126025.4637322
+    },
+    "pnext1107_P9000_stack_bowls_two_r0": {
+      "name": "pnext1107_P9000_stack_bowls_two_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 655,
+      "conditions": {
+        "task": {
+          "rollouts": 160,
+          "successes": 159
+        },
+        "step": {
+          "rollouts": 160,
+          "successes": 159
+        },
+        "arm": {
+          "rollouts": 147,
+          "successes": 138
+        },
+        "object": {
+          "rollouts": 99,
+          "successes": 98
+        },
+        "motion": {
+          "rollouts": 141,
+          "successes": 101
+        }
+      },
+      "time": 1794126549.8885026
+    },
+    "pnext1107_P9000_stack_bowls_two_r1": {
+      "name": "pnext1107_P9000_stack_bowls_two_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 653,
+      "conditions": {
+        "task": {
+          "rollouts": 160,
+          "successes": 157
+        },
+        "step": {
+          "rollouts": 160,
+          "successes": 159
+        },
+        "arm": {
+          "rollouts": 147,
+          "successes": 138
+        },
+        "object": {
+          "rollouts": 99,
+          "successes": 98
+        },
+        "motion": {
+          "rollouts": 141,
+          "successes": 101
+        }
+      },
+      "time": 1794133905.3412657
+    },
+    "pnext1107_bn9000_stack_bowls_two_r0": {
+      "name": "pnext1107_bn9000_stack_bowls_two_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 655,
+      "conditions": {
+        "task": {
+          "rollouts": 160,
+          "successes": 160
+        },
+        "step": {
+          "rollouts": 160,
+          "successes": 158
+        },
+        "arm": {
+          "rollouts": 147,
+          "successes": 138
+        },
+        "object": {
+          "rollouts": 99,
+          "successes": 98
+        },
+        "motion": {
+          "rollouts": 141,
+          "successes": 101
+        }
+      },
+      "time": 1794146847.316546
+    },
+    "pnext1107_bn9000_stack_bowls_two_r1": {
+      "name": "pnext1107_bn9000_stack_bowls_two_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 655,
+      "conditions": {
+        "task": {
+          "rollouts": 160,
+          "successes": 160
+        },
+        "step": {
+          "rollouts": 160,
+          "successes": 158
+        },
+        "arm": {
+          "rollouts": 147,
+          "successes": 138
+        },
+        "object": {
+          "rollouts": 99,
+          "successes": 98
+        },
+        "motion": {
+          "rollouts": 141,
+          "successes": 101
+        }
+      },
+      "time": 1794134081.8785665
+    },
+    "pnext1107_P9000_shake_bottle_r0": {
+      "name": "pnext1107_P9000_shake_bottle_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 124,
+      "conditions": {
+        "task": {
+          "rollouts": 180,
+          "successes": 38
+        },
+        "step": {
+          "rollouts": 180,
+          "successes": 38
+        },
+        "arm": {
+          "rollouts": 180,
+          "successes": 28
+        },
+        "motion": {
+          "rollouts": 180,
+          "successes": 20
+        }
+      },
+      "time": 1794147098.497935
+    },
+    "pnext1107_P9000_shake_bottle_r1": {
+      "name": "pnext1107_P9000_shake_bottle_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 124,
+      "conditions": {
+        "task": {
+          "rollouts": 180,
+          "successes": 38
+        },
+        "step": {
+          "rollouts": 180,
+          "successes": 38
+        },
+        "arm": {
+          "rollouts": 180,
+          "successes": 28
+        },
+        "motion": {
+          "rollouts": 180,
+          "successes": 20
+        }
+      },
+      "time": 1794164243.030627
+    },
+    "pnext1107_bn9000_shake_bottle_r0": {
+      "name": "pnext1107_bn9000_shake_bottle_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 130,
+      "conditions": {
+        "task": {
+          "rollouts": 180,
+          "successes": 39
+        },
+        "step": {
+          "rollouts": 180,
+          "successes": 38
+        },
+        "arm": {
+          "rollouts": 180,
+          "successes": 30
+        },
+        "motion": {
+          "rollouts": 180,
+          "successes": 23
+        }
+      },
+      "time": 1794151814.2563014
+    },
+    "pnext1107_bn9000_shake_bottle_r1": {
+      "name": "pnext1107_bn9000_shake_bottle_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 127,
+      "conditions": {
+        "task": {
+          "rollouts": 180,
+          "successes": 39
+        },
+        "step": {
+          "rollouts": 180,
+          "successes": 37
+        },
+        "arm": {
+          "rollouts": 180,
+          "successes": 29
+        },
+        "motion": {
+          "rollouts": 180,
+          "successes": 22
+        }
+      },
+      "time": 1794168403.609501
+    },
+    "pnext1107_P9000_rotate_qrcode_r0": {
+      "name": "pnext1107_P9000_rotate_qrcode_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 172,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 57
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 55
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 40
+        },
+        "motion": {
+          "rollouts": 40,
+          "successes": 20
+        }
+      },
+      "time": 1794157966.1658099
+    },
+    "pnext1107_P9000_rotate_qrcode_r1": {
+      "name": "pnext1107_P9000_rotate_qrcode_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 175,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 57
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 57
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 41
+        },
+        "motion": {
+          "rollouts": 40,
+          "successes": 20
+        }
+      },
+      "time": 1794166252.6472948
+    },
+    "pnext1107_bn9000_rotate_qrcode_r0": {
+      "name": "pnext1107_bn9000_rotate_qrcode_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 182,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 58
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 45
+        },
+        "motion": {
+          "rollouts": 40,
+          "successes": 20
+        }
+      },
+      "time": 1794162149.000468
+    },
+    "pnext1107_bn9000_rotate_qrcode_r1": {
+      "name": "pnext1107_bn9000_rotate_qrcode_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 181,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 56
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 46
+        },
+        "motion": {
+          "rollouts": 40,
+          "successes": 20
+        }
+      },
+      "time": 1794166571.711482
+    },
+    "pnext1107_P9000_move_playingcard_away_r0": {
+      "name": "pnext1107_P9000_move_playingcard_away_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 192,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 39
+        },
+        "motion": {
+          "rollouts": 60,
+          "successes": 35
+        }
+      },
+      "time": 1794168419.3171182
+    },
+    "pnext1107_P9000_move_playingcard_away_r1": {
+      "name": "pnext1107_P9000_move_playingcard_away_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 190,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 39
+        },
+        "motion": {
+          "rollouts": 60,
+          "successes": 33
+        }
+      },
+      "time": 1794170476.1577036
+    },
+    "pnext1107_bn9000_move_playingcard_away_r0": {
+      "name": "pnext1107_bn9000_move_playingcard_away_r0",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 196,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 39
+        },
+        "motion": {
+          "rollouts": 60,
+          "successes": 39
+        }
+      },
+      "time": 1794168786.44794
+    },
+    "pnext1107_bn9000_move_playingcard_away_r1": {
+      "name": "pnext1107_bn9000_move_playingcard_away_r1",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 195,
+      "conditions": {
+        "task": {
+          "rollouts": 60,
+          "successes": 59
+        },
+        "step": {
+          "rollouts": 60,
+          "successes": 58
+        },
+        "arm": {
+          "rollouts": 60,
+          "successes": 39
+        },
+        "motion": {
+          "rollouts": 60,
+          "successes": 39
+        }
+      },
+      "time": 1794170815.8113954
+    },
+    "pnext1107_variant_beat_block_hammer_P9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 20,
+        "execution_failed": 20,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "b4b698bb7e60fd8768982f8690d9658900f946783526f416a24cbdc7514b7644",
+      "utc": "2026-11-08T16:25:20.281157+00:00",
+      "phase": "policy",
+      "model": "P9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_beat_block_hammer_bn9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 22,
+        "execution_failed": 18,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "b4b698bb7e60fd8768982f8690d9658900f946783526f416a24cbdc7514b7644",
+      "utc": "2026-11-08T16:23:25.727332+00:00",
+      "phase": "policy",
+      "model": "bn9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_click_alarmclock_P9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 25,
+        "execution_failed": 15,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "687b8d1871998e605f487989ede859a0e87a5d0aaeb2392d42b52500e8d5a446",
+      "utc": "2026-11-08T15:50:30.050610+00:00",
+      "phase": "policy",
+      "model": "P9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_click_alarmclock_bn9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 25,
+        "execution_failed": 15,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "687b8d1871998e605f487989ede859a0e87a5d0aaeb2392d42b52500e8d5a446",
+      "utc": "2026-11-08T15:36:53.108256+00:00",
+      "phase": "policy",
+      "model": "bn9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_click_bell_P9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 7,
+        "execution_failed": 33,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "41eafbbcc345bc59b30efb8b92fb735ce8b16ffeac9d94321c1486ad96820bd7",
+      "utc": "2026-11-08T16:49:34.447711+00:00",
+      "phase": "policy",
+      "model": "P9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_click_bell_bn9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 9,
+        "execution_failed": 31,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "41eafbbcc345bc59b30efb8b92fb735ce8b16ffeac9d94321c1486ad96820bd7",
+      "utc": "2026-11-08T16:36:08.125510+00:00",
+      "phase": "policy",
+      "model": "bn9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_move_can_pot_P9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 18,
+        "execution_failed": 22,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "0938a8f5d42625ddc83b30be51c1033c1a5a601bfa1342841a9a165706bb7c5d",
+      "utc": "2026-11-08T17:49:43.750033+00:00",
+      "phase": "policy",
+      "model": "P9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_move_can_pot_bn9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 17,
+        "execution_failed": 23,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "0938a8f5d42625ddc83b30be51c1033c1a5a601bfa1342841a9a165706bb7c5d",
+      "utc": "2026-11-08T18:02:34.015004+00:00",
+      "phase": "policy",
+      "model": "bn9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_move_pillbottle_pad_P9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 19,
+        "execution_failed": 21,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "34dcb342b954732806fbcfceb3e4421f4e30f84cd6316408f157187f9e865915",
+      "utc": "2026-11-08T18:25:20.181343+00:00",
+      "phase": "policy",
+      "model": "P9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_move_pillbottle_pad_bn9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 16,
+        "execution_failed": 24,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "34dcb342b954732806fbcfceb3e4421f4e30f84cd6316408f157187f9e865915",
+      "utc": "2026-11-08T18:35:03.485637+00:00",
+      "phase": "policy",
+      "model": "bn9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_move_stapler_pad_P9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 8,
+        "execution_failed": 32,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "99317f6d42c56a145243482c99bbc016d929b7fff47b77110b51f646c428233d",
+      "utc": "2026-11-08T20:18:09.850513+00:00",
+      "phase": "policy",
+      "model": "P9000",
+      "all_fixed_cases_retained": true
+    },
+    "pnext1107_variant_move_stapler_pad_bn9000": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 4,
+        "execution_failed": 36,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "99317f6d42c56a145243482c99bbc016d929b7fff47b77110b51f646c428233d",
+      "utc": "2026-11-08T20:40:24.723002+00:00",
+      "phase": "policy",
+      "model": "bn9000",
+      "all_fixed_cases_retained": true
+    },
+    "expandedbn_20261108_core_e1_r0": {
+      "name": "expandedbn_20261108_core_e1_r0",
+      "complete": true,
+      "episodes": 160,
+      "expected": 160,
+      "successes": 122,
+      "success_rate": 0.7625,
+      "calls": 2046,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 20,
+          "successes": 19
+        },
+        "blocks_ranking_size": {
+          "done": 20,
+          "successes": 6
+        },
+        "click_alarmclock": {
+          "done": 20,
+          "successes": 20
+        },
+        "click_bell": {
+          "done": 20,
+          "successes": 15
+        },
+        "handover_block": {
+          "done": 20,
+          "successes": 15
+        },
+        "move_can_pot": {
+          "done": 20,
+          "successes": 17
+        },
+        "move_pillbottle_pad": {
+          "done": 20,
+          "successes": 20
+        },
+        "move_stapler_pad": {
+          "done": 20,
+          "successes": 10
+        }
+      },
+      "time": 1794150809.5626953
+    },
+    "expandedbn_20261108_e0_r0": {
+      "name": "expandedbn_20261108_e0_r0",
+      "complete": true,
+      "episodes": 80,
+      "expected": 80,
+      "successes": 1251,
+      "conditions": {
+        "task": {
+          "rollouts": 370,
+          "successes": 345
+        },
+        "step": {
+          "rollouts": 370,
+          "successes": 367
+        },
+        "arm": {
+          "rollouts": 344,
+          "successes": 244
+        },
+        "object": {
+          "rollouts": 219,
+          "successes": 141
+        },
+        "motion": {
+          "rollouts": 351,
+          "successes": 154
+        }
+      },
+      "time": 1794175829.9198096
+    },
+    "expandedbn_20261108_e0_r1": {
+      "name": "expandedbn_20261108_e0_r1",
+      "complete": true,
+      "episodes": 80,
+      "expected": 80,
+      "successes": 1247,
+      "conditions": {
+        "task": {
+          "rollouts": 370,
+          "successes": 341
+        },
+        "step": {
+          "rollouts": 370,
+          "successes": 364
+        },
+        "arm": {
+          "rollouts": 344,
+          "successes": 245
+        },
+        "object": {
+          "rollouts": 219,
+          "successes": 140
+        },
+        "motion": {
+          "rollouts": 351,
+          "successes": 157
+        }
+      },
+      "time": 1794176292.1752808
+    },
+    "expandedbn_20261108_hard_beat_block_hammer": {
+      "name": "expandedbn_20261108_hard_beat_block_hammer",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 5,
+      "success_rate": 0.25,
+      "calls": 268,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 20,
+          "successes": 5
+        }
+      },
+      "time": 1794153887.7123046
+    },
+    "expandedbn_20261108_hard_blocks_ranking_size": {
+      "name": "expandedbn_20261108_hard_blocks_ranking_size",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 4,
+      "success_rate": 0.2,
+      "calls": 883,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "blocks_ranking_size": {
+          "done": 20,
+          "successes": 4
+        }
+      },
+      "time": 1794164589.4434876
+    },
+    "expandedbn_20261108_hard_move_can_pot": {
+      "name": "expandedbn_20261108_hard_move_can_pot",
+      "complete": true,
+      "episodes": 20,
+      "expected": 20,
+      "successes": 3,
+      "success_rate": 0.15,
+      "calls": 291,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "move_can_pot": {
+          "done": 20,
+          "successes": 3
+        }
+      },
+      "time": 1794157788.9021401
+    },
+    "idle1108_blank_ctrl42_original": {
+      "name": "idle1108_blank_ctrl42_original",
+      "complete": true,
+      "episodes": 80,
+      "expected": 80,
+      "successes": 50,
+      "success_rate": 0.625,
+      "calls": 1054,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 10,
+          "successes": 10
+        },
+        "blocks_ranking_size": {
+          "done": 10,
+          "successes": 5
+        },
+        "click_alarmclock": {
+          "done": 10,
+          "successes": 7
+        },
+        "click_bell": {
+          "done": 10,
+          "successes": 0
+        },
+        "handover_block": {
+          "done": 10,
+          "successes": 10
+        },
+        "move_can_pot": {
+          "done": 10,
+          "successes": 7
+        },
+        "move_pillbottle_pad": {
+          "done": 10,
+          "successes": 9
+        },
+        "move_stapler_pad": {
+          "done": 10,
+          "successes": 2
+        }
+      },
+      "time": 1794177078.5561435
+    },
+    "idle1108_blank_ctrl42_empty": {
+      "name": "idle1108_blank_ctrl42_empty",
+      "complete": true,
+      "episodes": 80,
+      "expected": 80,
+      "successes": 54,
+      "success_rate": 0.675,
+      "calls": 1070,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 10,
+          "successes": 4
+        },
+        "blocks_ranking_size": {
+          "done": 10,
+          "successes": 3
+        },
+        "click_alarmclock": {
+          "done": 10,
+          "successes": 10
+        },
+        "click_bell": {
+          "done": 10,
+          "successes": 10
+        },
+        "handover_block": {
+          "done": 10,
+          "successes": 6
+        },
+        "move_can_pot": {
+          "done": 10,
+          "successes": 9
+        },
+        "move_pillbottle_pad": {
+          "done": 10,
+          "successes": 8
+        },
+        "move_stapler_pad": {
+          "done": 10,
+          "successes": 4
+        }
+      },
+      "time": 1794178106.3749819
+    },
+    "idle1108_blank_P9000_original": {
+      "name": "idle1108_blank_P9000_original",
+      "complete": true,
+      "episodes": 80,
+      "expected": 80,
+      "successes": 55,
+      "success_rate": 0.6875,
+      "calls": 1071,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 10,
+          "successes": 9
+        },
+        "blocks_ranking_size": {
+          "done": 10,
+          "successes": 4
+        },
+        "click_alarmclock": {
+          "done": 10,
+          "successes": 7
+        },
+        "click_bell": {
+          "done": 10,
+          "successes": 5
+        },
+        "handover_block": {
+          "done": 10,
+          "successes": 9
+        },
+        "move_can_pot": {
+          "done": 10,
+          "successes": 9
+        },
+        "move_pillbottle_pad": {
+          "done": 10,
+          "successes": 9
+        },
+        "move_stapler_pad": {
+          "done": 10,
+          "successes": 3
+        }
+      },
+      "time": 1794178474.3330994
+    },
+    "idle1108_blank_P9000_empty": {
+      "name": "idle1108_blank_P9000_empty",
+      "complete": true,
+      "episodes": 80,
+      "expected": 80,
+      "successes": 31,
+      "success_rate": 0.3875,
+      "calls": 1478,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 10,
+          "successes": 0
+        },
+        "blocks_ranking_size": {
+          "done": 10,
+          "successes": 0
+        },
+        "click_alarmclock": {
+          "done": 10,
+          "successes": 9
+        },
+        "click_bell": {
+          "done": 10,
+          "successes": 9
+        },
+        "handover_block": {
+          "done": 10,
+          "successes": 2
+        },
+        "move_can_pot": {
+          "done": 10,
+          "successes": 4
+        },
+        "move_pillbottle_pad": {
+          "done": 10,
+          "successes": 6
+        },
+        "move_stapler_pad": {
+          "done": 10,
+          "successes": 1
+        }
+      },
+      "time": 1794184187.6975336
+    },
+    "idle1108_variant_expanded_bn_beat_block_hammer": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 29,
+        "execution_failed": 11,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "d53edcd7a58623b51831a770787a4c78f1414c98a2a5855a8577d0f55a2e7bb0",
+      "utc": "2026-11-08T16:12:24.290698+00:00",
+      "phase": "policy",
+      "model": "expanded_bn",
+      "all_fixed_cases_retained": true
+    },
+    "idle1108_variant_expanded_bn_click_alarmclock": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 32,
+        "execution_failed": 8,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "bb1b04c6ae6e3f11999276a31e7b7831eaca64020506d0b49d8e4c665b07c15c",
+      "utc": "2026-11-08T15:29:12.184294+00:00",
+      "phase": "policy",
+      "model": "expanded_bn",
+      "all_fixed_cases_retained": true
+    },
+    "idle1108_variant_expanded_bn_click_bell": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 7,
+        "execution_failed": 33,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "9cb2a805c3eca3fe04aa54e5f5919063101224747e682b18c51529ced934310f",
+      "utc": "2026-11-08T17:50:04.674837+00:00",
+      "phase": "policy",
+      "model": "expanded_bn",
+      "all_fixed_cases_retained": true
+    },
+    "idle1108_variant_expanded_bn_move_can_pot": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 15,
+        "execution_failed": 25,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "d23fccbd4372b52fbbcb4025e72aea4bf7e9553316ba8c538cd5b3c32d9a9dc3",
+      "utc": "2026-11-08T18:40:44.880943+00:00",
+      "phase": "policy",
+      "model": "expanded_bn",
+      "all_fixed_cases_retained": true
+    },
+    "idle1108_variant_expanded_bn_move_pillbottle_pad": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 21,
+        "execution_failed": 19,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "4c4fd4e7a4798b7f0d26a5fa729628154d6da361432a11e4187ed5b907efc57b",
+      "utc": "2026-11-08T18:47:51.667288+00:00",
+      "phase": "policy",
+      "model": "expanded_bn",
+      "all_fixed_cases_retained": true
+    },
+    "idle1108_variant_expanded_bn_move_stapler_pad": {
+      "status": "COMPLETE",
+      "schedule_finished": true,
+      "valid_complete": true,
+      "measurement_complete": true,
+      "complete": true,
+      "cases": 40,
+      "expected": 40,
+      "outcomes": {
+        "success": 6,
+        "execution_failed": 34,
+        "plan_failed": 0,
+        "technical_error": 0,
+        "attribution_unknown": 0
+      },
+      "manifest_sha256": "da10411fc4b03b65172aee2a48002f0a7b4c257893a680d1bce7a7a223379cdc",
+      "utc": "2026-11-08T20:23:07.856242+00:00",
+      "phase": "policy",
+      "model": "expanded_bn",
+      "all_fixed_cases_retained": true
+    }
+  },
+  "variant_three_columns": {
+    "pnext1107_variant_beat_block_hammer_P9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 1,
+        "requested_arm": 1,
+        "both": 1,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 19,
+        "requested_arm": 19,
+        "both": 19,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_beat_block_hammer_bn9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 4,
+        "requested_arm": 4,
+        "both": 4,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 18,
+        "requested_arm": 18,
+        "both": 18,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_click_alarmclock_P9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 9,
+        "requested_arm": 12,
+        "both": 7,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 18,
+        "requested_arm": 18,
+        "both": 18,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_click_alarmclock_bn9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 15,
+        "requested_arm": 9,
+        "both": 6,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 19,
+        "requested_arm": 19,
+        "both": 19,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_click_bell_P9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 4,
+        "requested_arm": 6,
+        "both": 4,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 3,
+        "requested_arm": 3,
+        "both": 3,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_click_bell_bn9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 5,
+        "requested_arm": 7,
+        "both": 5,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 4,
+        "requested_arm": 4,
+        "both": 4,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_move_can_pot_P9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 0,
+        "requested_arm": 0,
+        "both": 0,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 18,
+        "requested_arm": 19,
+        "both": 18,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_move_can_pot_bn9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 2,
+        "requested_arm": 0,
+        "both": 0,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 17,
+        "requested_arm": 19,
+        "both": 17,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_move_pillbottle_pad_P9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 2,
+        "requested_arm": 12,
+        "both": 2,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 17,
+        "requested_arm": 18,
+        "both": 17,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_move_pillbottle_pad_bn9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 0,
+        "requested_arm": 12,
+        "both": 0,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 16,
+        "requested_arm": 17,
+        "both": 16,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_move_stapler_pad_P9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 0,
+        "requested_arm": 16,
+        "both": 0,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 8,
+        "requested_arm": 20,
+        "both": 8,
+        "unknown": 0
+      }
+    },
+    "pnext1107_variant_move_stapler_pad_bn9000": {
+      "swap": {
+        "n": 20,
+        "task_completed": 0,
+        "requested_arm": 15,
+        "both": 0,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 4,
+        "requested_arm": 20,
+        "both": 4,
+        "unknown": 0
+      }
+    },
+    "idle1108_variant_expanded_bn_beat_block_hammer": {
+      "swap": {
+        "n": 20,
+        "task_completed": 9,
+        "requested_arm": 9,
+        "both": 9,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 20,
+        "requested_arm": 20,
+        "both": 20,
+        "unknown": 0
+      }
+    },
+    "idle1108_variant_expanded_bn_click_alarmclock": {
+      "swap": {
+        "n": 20,
+        "task_completed": 16,
+        "requested_arm": 13,
+        "both": 12,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 20,
+        "requested_arm": 20,
+        "both": 20,
+        "unknown": 0
+      }
+    },
+    "idle1108_variant_expanded_bn_click_bell": {
+      "swap": {
+        "n": 20,
+        "task_completed": 3,
+        "requested_arm": 3,
+        "both": 3,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 4,
+        "requested_arm": 4,
+        "both": 4,
+        "unknown": 0
+      }
+    },
+    "idle1108_variant_expanded_bn_move_can_pot": {
+      "swap": {
+        "n": 20,
+        "task_completed": 0,
+        "requested_arm": 1,
+        "both": 0,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 15,
+        "requested_arm": 18,
+        "both": 15,
+        "unknown": 0
+      }
+    },
+    "idle1108_variant_expanded_bn_move_pillbottle_pad": {
+      "swap": {
+        "n": 20,
+        "task_completed": 3,
+        "requested_arm": 15,
+        "both": 3,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 18,
+        "requested_arm": 20,
+        "both": 18,
+        "unknown": 0
+      }
+    },
+    "idle1108_variant_expanded_bn_move_stapler_pad": {
+      "swap": {
+        "n": 20,
+        "task_completed": 0,
+        "requested_arm": 13,
+        "both": 0,
+        "unknown": 0
+      },
+      "standard": {
+        "n": 20,
+        "task_completed": 6,
+        "requested_arm": 20,
+        "both": 6,
+        "unknown": 0
+      }
+    }
+  },
+  "original_and_swapped_separate": true
+}

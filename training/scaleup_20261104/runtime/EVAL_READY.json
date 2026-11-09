@@ -1,0 +1,23 @@
+{
+  "status": "EVAL_READY",
+  "utc": "2026-11-09T02:15:35.956782+00:00",
+  "drain_owner": "scaleup_20261104",
+  "completed_arms": [
+    "plain",
+    "bottleneck"
+  ],
+  "total_steps": 10000,
+  "training_seed": 42,
+  "checkpoints": {
+    "plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+    "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000"
+  },
+  "experiments": {
+    "fm": "scaleup_20261104_plain_s42",
+    "bottleneck": "scaleup_20261104_bottleneck_s42"
+  },
+  "models": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/MODEL_REGISTRY_SCALEUP.json",
+  "eval_plan": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/EVAL_PLAN.json",
+  "acknowledgment": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/runtime/TRAIN_HANDOFF_ACK.json",
+  "handoff_timeout_seconds": 1200
+}

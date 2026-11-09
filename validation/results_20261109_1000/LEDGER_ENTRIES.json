@@ -1,0 +1,310 @@
+[
+  {
+    "evaluation_id": "scaleup_plain_s42_20261109_final",
+    "name": "扩大普通结构累计10000步训练及回传完成",
+    "status": "TRAINING_COMPLETE",
+    "eval_machine": "h20-3 train; A100 canonical checkpoint",
+    "eval_batch": "scaleup_20261104_plain_s42",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/SCALEUP_TRAINING_COMPLETE.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "data_change": "同342866帧CF、75/25、S11000+main9000、batch64 seed42",
+    "whole": "训练完成02:18北京；参数/assets回传完成03:49；不是行为成功率",
+    "verdict": "同数据同步数普通结构主对照已就绪；旧FAILED及恢复来源保留"
+  },
+  {
+    "evaluation_id": "core_e1_full160_20261109_P9000",
+    "name": "P9000完整core160整任务",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/CORE_PROGRESS_COMPLETE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/CORE_E1_PAIRED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/P9000_BN9000_E1_DIRECT_PAIR.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160冻结场景",
+    "whole": "105/160",
+    "verdict": "小数据bn9000比P9000多19场；31赢12输，场景CI[4.36,20.00]pp；P4000→9000为98→105，bn91→124；扩大plain未完成，不直接扩大结构归因"
+  },
+  {
+    "evaluation_id": "core_e1_full160_20261109_bn9000",
+    "name": "bn9000完整core160整任务",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/CORE_PROGRESS_COMPLETE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/CORE_E1_PAIRED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/P9000_BN9000_E1_DIRECT_PAIR.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160冻结场景",
+    "whole": "124/160",
+    "verdict": "小数据bn9000比P9000多19场；31赢12输，场景CI[4.36,20.00]pp；P4000→9000为98→105，bn91→124；扩大plain未完成，不直接扩大结构归因"
+  },
+  {
+    "evaluation_id": "core_e1_full160_20261109_expanded_bn",
+    "name": "expanded_bn完整core160整任务",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/CORE_PROGRESS_COMPLETE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/CORE_E1_PAIRED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/P9000_BN9000_E1_DIRECT_PAIR.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160冻结场景",
+    "whole": "122/160",
+    "verdict": "小数据bn9000比P9000多19场；31赢12输，场景CI[4.36,20.00]pp；P4000→9000为98→105，bn91→124；扩大plain未完成，不直接扩大结构归因"
+  },
+  {
+    "evaluation_id": "held8_20261109_expanded_plain_r0",
+    "name": "expanded_plain完整CF-unseen8 E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/HELD8_R0.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160场,noise0",
+    "panels": {
+      "arm": "73/73",
+      "object": "45/78",
+      "push": "98/220",
+      "remaining": "0/80",
+      "step": "665/820"
+    },
+    "whole": "步骤级，非标准整任务",
+    "verdict": "训练见过正常任务示范，未见这些任务CF；两轮非训练seed；扩大两臂同数据预算，small两臂同数据预算"
+  },
+  {
+    "evaluation_id": "held8_20261109_expanded_bn_r0",
+    "name": "expanded_bn完整CF-unseen8 E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/HELD8_R0.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160场,noise0",
+    "panels": {
+      "arm": "73/73",
+      "object": "49/78",
+      "push": "80/220",
+      "remaining": "2/80",
+      "step": "660/820"
+    },
+    "whole": "步骤级，非标准整任务",
+    "verdict": "训练见过正常任务示范，未见这些任务CF；两轮非训练seed；扩大两臂同数据预算，small两臂同数据预算"
+  },
+  {
+    "evaluation_id": "p9000_bn9000_held8_20261109_P9000_r0",
+    "name": "P9000完整CF-unseen8 E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/P9000_BN9000_HELD8_R0.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160场,noise0",
+    "panels": {
+      "arm": "65/73",
+      "object": "31/78",
+      "push": "53/220",
+      "remaining": "4/80",
+      "step": "671/820"
+    },
+    "whole": "步骤级，非标准整任务",
+    "verdict": "训练见过正常任务示范，未见这些任务CF；两轮非训练seed；扩大两臂同数据预算，small两臂同数据预算"
+  },
+  {
+    "evaluation_id": "p9000_bn9000_held8_20261109_bn9000_r0",
+    "name": "bn9000完整CF-unseen8 E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/P9000_BN9000_HELD8_R0.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160场,noise0",
+    "panels": {
+      "arm": "48/73",
+      "object": "27/78",
+      "push": "89/220",
+      "remaining": "0/80",
+      "step": "672/820"
+    },
+    "whole": "步骤级，非标准整任务",
+    "verdict": "训练见过正常任务示范，未见这些任务CF；两轮非训练seed；扩大两臂同数据预算，small两臂同数据预算"
+  },
+  {
+    "evaluation_id": "p9000_bn9000_held8_20261109_P9000_r1",
+    "name": "P9000完整CF-unseen8 E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/P9000_BN9000_HELD8_R1.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160场,noise1",
+    "panels": {
+      "arm": "66/73",
+      "object": "30/78",
+      "push": "60/220",
+      "remaining": "6/80",
+      "step": "673/820"
+    },
+    "whole": "步骤级，非标准整任务",
+    "verdict": "训练见过正常任务示范，未见这些任务CF；两轮非训练seed；扩大两臂同数据预算，small两臂同数据预算"
+  },
+  {
+    "evaluation_id": "p9000_bn9000_held8_20261109_bn9000_r1",
+    "name": "bn9000完整CF-unseen8 E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/P9000_BN9000_HELD8_R1.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "8任务160场,noise1",
+    "panels": {
+      "arm": "49/73",
+      "object": "29/78",
+      "push": "86/220",
+      "remaining": "0/80",
+      "step": "668/820"
+    },
+    "whole": "步骤级，非标准整任务",
+    "verdict": "训练见过正常任务示范，未见这些任务CF；两轮非训练seed；扩大两臂同数据预算，small两臂同数据预算"
+  },
+  {
+    "evaluation_id": "variant6_complete_20261109_P9000",
+    "name": "P9000连续换手完整6任务",
+    "status": "COMPLETE",
+    "eval_machine": "a100-1",
+    "eval_batch": "variant6 frozen6 / mainline addon",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/VARIANT_NEW_MODELS_FULL6.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/BELL_CLEANUP_RECOVERY.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "原手120＋换手120",
+    "whole": "换手任务16、指定手47、联合14/120；原手联合83/120",
+    "verdict": "扩大bn联合27，P900014，bn900015；扩大plain待比较；bell完成后清理超时保留日志并恢复收据，非新轨迹"
+  },
+  {
+    "evaluation_id": "variant6_complete_20261109_bn9000",
+    "name": "bn9000连续换手完整6任务",
+    "status": "COMPLETE",
+    "eval_machine": "a100-1",
+    "eval_batch": "variant6 frozen6 / mainline addon",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/VARIANT_NEW_MODELS_FULL6.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/BELL_CLEANUP_RECOVERY.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "原手120＋换手120",
+    "whole": "换手任务26、指定手47、联合15/120；原手联合78/120",
+    "verdict": "扩大bn联合27，P900014，bn900015；扩大plain待比较；bell完成后清理超时保留日志并恢复收据，非新轨迹"
+  },
+  {
+    "evaluation_id": "variant6_complete_20261109_expanded_bn",
+    "name": "expanded_bn连续换手完整6任务",
+    "status": "COMPLETE",
+    "eval_machine": "a100-1",
+    "eval_batch": "variant6 frozen6 / mainline addon",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/VARIANT_NEW_MODELS_FULL6.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/BELL_CLEANUP_RECOVERY.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "原手120＋换手120",
+    "whole": "换手任务31、指定手54、联合27/120；原手联合83/120",
+    "verdict": "扩大bn联合27，P900014，bn900015；扩大plain待比较；bell完成后清理超时保留日志并恢复收据，非新轨迹"
+  },
+  {
+    "evaluation_id": "h201_blank_20261109_ctrl42",
+    "name": "ctrl42原/空指令完整80场",
+    "status": "COMPLETE",
+    "eval_machine": "h20-1",
+    "eval_batch": "idlefill1108_h201_blank80",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/H20_BLANK_COMPLETE.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "original80＋empty80",
+    "whole": "原53/80→空50/80",
+    "verdict": "普通P和瓶颈下降接近，语言依赖不单独归因结构；不同机器分开"
+  },
+  {
+    "evaluation_id": "h201_blank_20261109_P",
+    "name": "P原/空指令完整80场",
+    "status": "COMPLETE",
+    "eval_machine": "h20-1",
+    "eval_batch": "idlefill1108_h201_blank80",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/H20_BLANK_COMPLETE.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "original80＋empty80",
+    "whole": "原49/80→空29/80",
+    "verdict": "普通P和瓶颈下降接近，语言依赖不单独归因结构；不同机器分开"
+  },
+  {
+    "evaluation_id": "h201_blank_20261109_bn42",
+    "name": "bn42原/空指令完整80场",
+    "status": "COMPLETE",
+    "eval_machine": "h20-1",
+    "eval_batch": "idlefill1108_h201_blank80",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/H20_BLANK_COMPLETE.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "original80＋empty80",
+    "whole": "原48/80→空29/80",
+    "verdict": "普通P和瓶颈下降接近，语言依赖不单独归因结构；不同机器分开"
+  },
+  {
+    "evaluation_id": "plain_followups_dispatch_20261109",
+    "name": "扩大plain优先core160及完整后续14项",
+    "status": "RUNNING",
+    "eval_machine": "A100 cluster; exact per-job hosts retained",
+    "eval_batch": "frozen E0/E1 protocols; results_20261109_1000",
+    "seed": "training42; noise repeats separate",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/PLAIN_FOLLOWUP_REGISTERED.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/PLAIN_CORE_LIVE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261109_1000/SCALEUP_EVAL_LIVE.json"
+    ],
+    "observed_utc": "2026-11-09T02:23:49.178059+00:00",
+    "eval_set_n": "coreE1 160; olddev80×2; hard60; variant240; blank160",
+    "whole": "core E1已实际开始，其余按真空卡派工；50任务全局状态已离开WAIT_MODELS",
+    "verdict": "训练目标及判据未改；不重跑已完成轨迹；其余模型在跑不打断"
+  }
+]

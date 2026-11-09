@@ -1,0 +1,39 @@
+{
+  "readiness": {
+    "status": "EVAL_READY",
+    "utc": "2026-11-09T02:15:35.956782+00:00",
+    "drain_owner": "scaleup_20261104",
+    "completed_arms": [
+      "plain",
+      "bottleneck"
+    ],
+    "total_steps": 10000,
+    "training_seed": 42,
+    "checkpoints": {
+      "plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000"
+    },
+    "experiments": {
+      "fm": "scaleup_20261104_plain_s42",
+      "bottleneck": "scaleup_20261104_bottleneck_s42"
+    },
+    "models": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/MODEL_REGISTRY_SCALEUP.json",
+    "eval_plan": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/EVAL_PLAN.json",
+    "acknowledgment": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/runtime/TRAIN_HANDOFF_ACK.json",
+    "handoff_timeout_seconds": 1200
+  },
+  "plain_return": {
+    "status": "PARAMS_ASSETS_PROMOTED",
+    "utc": "2026-11-08T19:49:24.429794+00:00",
+    "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+    "verification": "Existing relay_copy per-file source/destination SHA; optimizer excluded; atomic final directory promotion",
+    "relay": {
+      "status": "COMPLETE",
+      "returncode": 0,
+      "utc": "2026-11-08T19:49:00.508705+00:00",
+      "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "stage": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/plain_return_20261108/incoming/9000"
+    }
+  }
+}

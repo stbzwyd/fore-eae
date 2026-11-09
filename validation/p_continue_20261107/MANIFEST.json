@@ -1847,6 +1847,382 @@
         "48000"
       ],
       "idle_fill_addon": true
+    },
+    {
+      "name": "expandedplain_20261109_core_e1_r0",
+      "kind": "core",
+      "mainline_expanded": true,
+      "assigned_host": "a100-2",
+      "priority": [
+        -3,
+        0
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_core_e1_r0/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_core_e1_r0.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/mainline_fill_20261108/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_core_e1_r0.json",
+        "--gpus",
+        "{gpu}",
+        "--sims-per-gpu",
+        "1"
+      ]
+    },
+    {
+      "name": "expandedplain_20261109_e0_r0",
+      "kind": "core",
+      "mainline_expanded": true,
+      "assigned_host": "a100-2",
+      "priority": [
+        -3,
+        1
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_e0_r0/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_e0_r0.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/mainline_fill_20261108/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_e0_r0.json",
+        "--gpus",
+        "{gpu}",
+        "--sims-per-gpu",
+        "1"
+      ]
+    },
+    {
+      "name": "expandedplain_20261109_e0_r1",
+      "kind": "core",
+      "mainline_expanded": true,
+      "assigned_host": "a100-2",
+      "priority": [
+        -3,
+        2
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_e0_r1/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_e0_r1.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/mainline_fill_20261108/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_e0_r1.json",
+        "--gpus",
+        "{gpu}",
+        "--sims-per-gpu",
+        "1"
+      ]
+    },
+    {
+      "name": "expandedplain_20261109_hard_beat_block_hammer",
+      "kind": "core",
+      "mainline_expanded": true,
+      "assigned_host": "a100-2",
+      "priority": [
+        -3,
+        3
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_hard_beat_block_hammer/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_hard_beat_block_hammer.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/mainline_fill_20261108/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_hard_beat_block_hammer.json",
+        "--gpus",
+        "{gpu}",
+        "--sims-per-gpu",
+        "1"
+      ]
+    },
+    {
+      "name": "expandedplain_20261109_hard_blocks_ranking_size",
+      "kind": "core",
+      "mainline_expanded": true,
+      "assigned_host": "a100-2",
+      "priority": [
+        -3,
+        4
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_hard_blocks_ranking_size/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_hard_blocks_ranking_size.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/mainline_fill_20261108/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_hard_blocks_ranking_size.json",
+        "--gpus",
+        "{gpu}",
+        "--sims-per-gpu",
+        "1"
+      ]
+    },
+    {
+      "name": "expandedplain_20261109_hard_move_can_pot",
+      "kind": "core",
+      "mainline_expanded": true,
+      "assigned_host": "a100-2",
+      "priority": [
+        -3,
+        5
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_hard_move_can_pot/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_hard_move_can_pot.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/mainline_fill_20261108/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/expandedplain_20261109_hard_move_can_pot.json",
+        "--gpus",
+        "{gpu}",
+        "--sims-per-gpu",
+        "1"
+      ]
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_beat_block_hammer",
+      "kind": "variant",
+      "task": "beat_block_hammer",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "idle_fill_addon": true,
+      "priority": [
+        4,
+        16
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/beat_block_hammer/expanded_plain/validation/craft_variant_r4_20261101/expanded_plain/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/run_variant_job.py",
+        "--manifest",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_beat_block_hammer.json",
+        "--output-root",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/beat_block_hammer/expanded_plain",
+        "--phase",
+        "policy",
+        "--model",
+        "expanded_plain",
+        "--gpu",
+        "{gpu}",
+        "--port",
+        "36600"
+      ]
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_click_alarmclock",
+      "kind": "variant",
+      "task": "click_alarmclock",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "idle_fill_addon": true,
+      "priority": [
+        4,
+        17
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/click_alarmclock/expanded_plain/validation/craft_variant_r4_20261101/expanded_plain/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/run_variant_job.py",
+        "--manifest",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_click_alarmclock.json",
+        "--output-root",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/click_alarmclock/expanded_plain",
+        "--phase",
+        "policy",
+        "--model",
+        "expanded_plain",
+        "--gpu",
+        "{gpu}",
+        "--port",
+        "36700"
+      ]
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_click_bell",
+      "kind": "variant",
+      "task": "click_bell",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "idle_fill_addon": true,
+      "priority": [
+        4,
+        18
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/click_bell/expanded_plain/validation/craft_variant_r4_20261101/expanded_plain/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/run_variant_job.py",
+        "--manifest",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_click_bell.json",
+        "--output-root",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/click_bell/expanded_plain",
+        "--phase",
+        "policy",
+        "--model",
+        "expanded_plain",
+        "--gpu",
+        "{gpu}",
+        "--port",
+        "36800"
+      ]
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_move_can_pot",
+      "kind": "variant",
+      "task": "move_can_pot",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "idle_fill_addon": true,
+      "priority": [
+        4,
+        19
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/move_can_pot/expanded_plain/validation/craft_variant_r4_20261101/expanded_plain/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/run_variant_job.py",
+        "--manifest",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_move_can_pot.json",
+        "--output-root",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/move_can_pot/expanded_plain",
+        "--phase",
+        "policy",
+        "--model",
+        "expanded_plain",
+        "--gpu",
+        "{gpu}",
+        "--port",
+        "36900"
+      ]
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_move_pillbottle_pad",
+      "kind": "variant",
+      "task": "move_pillbottle_pad",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "idle_fill_addon": true,
+      "priority": [
+        4,
+        20
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/move_pillbottle_pad/expanded_plain/validation/craft_variant_r4_20261101/expanded_plain/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/run_variant_job.py",
+        "--manifest",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_move_pillbottle_pad.json",
+        "--output-root",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/move_pillbottle_pad/expanded_plain",
+        "--phase",
+        "policy",
+        "--model",
+        "expanded_plain",
+        "--gpu",
+        "{gpu}",
+        "--port",
+        "37000"
+      ]
+    },
+    {
+      "name": "idle1109_variant_expanded_plain_move_stapler_pad",
+      "kind": "variant",
+      "task": "move_stapler_pad",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "idle_fill_addon": true,
+      "priority": [
+        4,
+        21
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/move_stapler_pad/expanded_plain/validation/craft_variant_r4_20261101/expanded_plain/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/run_variant_job.py",
+        "--manifest",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_move_stapler_pad.json",
+        "--output-root",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/move_stapler_pad/expanded_plain",
+        "--phase",
+        "policy",
+        "--model",
+        "expanded_plain",
+        "--gpu",
+        "{gpu}",
+        "--port",
+        "37100"
+      ]
+    },
+    {
+      "name": "idle1109_blank_expanded_plain_original",
+      "kind": "blank",
+      "assigned_host": "a100-1",
+      "priority": [
+        6,
+        4,
+        0
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1109_blank_expanded_plain_original/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_blank_expanded_plain_original.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blank_pcs_20261106/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_blank_expanded_plain_original.json",
+        "--gpus",
+        "{gpu}"
+      ],
+      "idle_fill_addon": true
+    },
+    {
+      "name": "idle1109_blank_expanded_plain_empty",
+      "kind": "blank",
+      "assigned_host": "a100-1",
+      "priority": [
+        6,
+        4,
+        1
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1109_blank_expanded_plain_empty/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_blank_expanded_plain_empty.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blank_pcs_20261106/launch.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_blank_expanded_plain_empty.json",
+        "--gpus",
+        "{gpu}"
+      ],
+      "idle_fill_addon": true
     }
   ],
   "created_utc": "2026-11-07T02:18:14.602288+00:00",
