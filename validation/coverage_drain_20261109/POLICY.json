@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "authorization": "claude-curveall-on-a100-20261109",
+  "reason": "Let existing jobs finish and retain the expanded plain core comparisons; free one A100 host for the curveall 4+4 GPU pair.",
+  "existing_jobs": "finish naturally; never stop or relabel an existing GPU job",
+  "keep": [
+    {"scope": "p_continue", "hosts": ["a100-2"], "names": ["expandedplain_20261109_core_e1_r0", "expandedplain_20261109_e0_r0", "expandedplain_20261109_e0_r1", "expandedplain_20261109_hard_*"]},
+    {"scope": "p_continue", "hosts": ["a100-1"], "names": ["idle1109_variant_expanded_plain_*", "idle1109_blank_expanded_plain_original", "idle1109_blank_expanded_plain_empty"]}
+  ],
+  "release_after_complete": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curveall_20261109_plain_s42/TERMINAL.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curveall_20261109_bn_s42/TERMINAL.json"
+  ],
+  "failure_policy": "FAILED does not auto-release; preserve evidence and report for explicit scheduling decision"
+}

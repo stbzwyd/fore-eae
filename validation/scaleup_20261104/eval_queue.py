@@ -7,6 +7,7 @@ TRAIN=E/'training/scaleup_20261104'; RUNTIME=HERE/'runtime'; SCENES=HERE/'fresh_
 sys.path[:0]=[str(TRAIN),str(E/'eval')]
 import queue_data as data
 import eae_launch
+import coverage_drain_20261109 as coverage_drain
 q=data.q
 q.RUNTIME=RUNTIME
 READY=TRAIN/'runtime/EVAL_READY.json'; PY='/usr/bin/python3'
@@ -31,7 +32,13 @@ def attempt(job,gpu):
                 else:
                     if gpu is not None:
                         while not locks:
+                            if not coverage_drain.allow_new('scaleup50','a100-3',job):
+                                put(d/'WAIT_ADMISSION.json',dict(reason='CURVEALL_DRAIN',policy=str(coverage_drain.POLICY),utc=q.utc()))
+                                time.sleep(20);continue
                             locks=data.acquire_nightly([gpu]) or []
+                            if locks and not coverage_drain.allow_new('scaleup50','a100-3',job):
+                                for handle in locks:handle.close()
+                                locks=[]
                             if not locks:
                                 put(d/'WAIT_ADMISSION.json',data.admission.decision())
                                 time.sleep(20)
@@ -79,7 +86,7 @@ def batch(label,jobs,gpu=True):
         while futures:
             done,_=concurrent.futures.wait(futures,timeout=20,return_when=concurrent.futures.FIRST_COMPLETED)
             state('RUNNING',stage=label,queued=pending.qsize(),lanes=len(futures),
-                  admission=data.admission.decision())
+                  admission=data.admission.decision(),new_dispatch_paused=not coverage_drain.allow_new('scaleup50','a100-3'),dispatch_policy=str(coverage_drain.POLICY))
             for f in done: rows.extend(f.result());del futures[f]
     put(RUNTIME/(label+'.json'),dict(utc=q.utc(),results=rows))
     return all(r['status']=='COMPLETE' for r in rows)

@@ -1,0 +1,197 @@
+{
+  "status": "APPLIED",
+  "utc": "2026-11-09T05:06:58.532982+00:00",
+  "authorization": "claude-curveall-on-a100-20261109",
+  "cpu_checks": {
+    "status": "PASS",
+    "tests": 6,
+    "command": "python3 -B eval/check_coverage_drain_20261109.py"
+  },
+  "scope": "Only new A100 low-priority dispatch; no existing GPU job stopped or relabeled",
+  "reloads": {
+    "a100-1": {
+      "signalled_cpu_pids": [
+        2731671,
+        2900666
+      ],
+      "after_cpu_pids": [
+        113578,
+        113635
+      ],
+      "gpu_pid_set_unchanged": true
+    },
+    "a100-2": {
+      "signalled_cpu_pids": [
+        2447306,
+        4020686
+      ],
+      "after_cpu_pids": [
+        2502427,
+        2502570
+      ],
+      "gpu_pid_set_unchanged": true
+    },
+    "a100-3": {
+      "signalled_cpu_pids": [
+        735264,
+        2745452
+      ],
+      "after_cpu_pids": [
+        1240827,
+        1246865
+      ],
+      "gpu_pid_set_unchanged": true
+    }
+  },
+  "current_states": {
+    "validation/added8_e0_20261106/nodes/a100-1/CURRENT.json": {
+      "utc": "2026-11-09T05:06:44.605129+00:00",
+      "phase": "RUNNING_OR_WAITING",
+      "owner": {
+        "pid": 113635,
+        "start_ticks": 483428715
+      },
+      "new_dispatch_paused": true,
+      "paused_new_jobs": null,
+      "dispatch_policy": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_drain_20261109/POLICY.json",
+      "running_preserved": [
+        "unseen1106_expanded_plain_place_can_basket_r0",
+        "unseen1106_expanded_plain_place_can_basket_r1",
+        "unseen1106_expanded_plain_stack_blocks_two_r1",
+        "unseen1106_expanded_plain_place_object_scale_r1"
+      ],
+      "status_counts": {
+        "RUNNING": 4,
+        "PENDING": 0,
+        "COMPLETE": 100,
+        "FAILED": 0
+      }
+    },
+    "validation/added8_e0_20261106/nodes/a100-2/CURRENT.json": {
+      "utc": "2026-11-09T05:06:42.150640+00:00",
+      "phase": "RUNNING_OR_WAITING",
+      "owner": {
+        "pid": 2502570,
+        "start_ticks": 483428806
+      },
+      "new_dispatch_paused": true,
+      "paused_new_jobs": null,
+      "dispatch_policy": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_drain_20261109/POLICY.json",
+      "running_preserved": [
+        "unseen1106_expanded_plain_place_can_basket_r0",
+        "unseen1106_expanded_plain_place_can_basket_r1",
+        "unseen1106_expanded_plain_stack_blocks_two_r1",
+        "unseen1106_expanded_plain_place_object_scale_r1"
+      ],
+      "status_counts": {
+        "RUNNING": 4,
+        "PENDING": 0,
+        "COMPLETE": 100,
+        "FAILED": 0
+      }
+    },
+    "validation/added8_e0_20261106/nodes/a100-3/CURRENT.json": {
+      "utc": "2026-11-09T05:06:55.856499+00:00",
+      "phase": "RUNNING_OR_WAITING",
+      "owner": {
+        "pid": 1240827,
+        "start_ticks": 448272387
+      },
+      "new_dispatch_paused": true,
+      "paused_new_jobs": null,
+      "dispatch_policy": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_drain_20261109/POLICY.json",
+      "running_preserved": [
+        "unseen1106_expanded_plain_place_can_basket_r0",
+        "unseen1106_expanded_plain_place_can_basket_r1",
+        "unseen1106_expanded_plain_stack_blocks_two_r1",
+        "unseen1106_expanded_plain_place_object_scale_r1"
+      ],
+      "status_counts": {
+        "RUNNING": 4,
+        "PENDING": 0,
+        "COMPLETE": 100,
+        "FAILED": 0
+      }
+    },
+    "validation/p_continue_20261107/nodes/a100-1/CURRENT.json": {
+      "utc": "2026-11-09T05:06:52.579007+00:00",
+      "phase": "RUNNING_OR_WAITING",
+      "owner": null,
+      "new_dispatch_paused": null,
+      "paused_new_jobs": [
+        "expandedplain_20261109_hard_blocks_ranking_size",
+        "expandedplain_20261109_hard_move_can_pot"
+      ],
+      "dispatch_policy": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_drain_20261109/POLICY.json",
+      "running_preserved": [
+        "idle1108_blank_expanded_bn_original",
+        "idle1108_blank_expanded_bn_empty",
+        "idle1109_variant_expanded_plain_beat_block_hammer",
+        "idle1109_variant_expanded_plain_click_alarmclock",
+        "idle1109_variant_expanded_plain_click_bell",
+        "idle1109_variant_expanded_plain_move_can_pot",
+        "idle1109_variant_expanded_plain_move_pillbottle_pad"
+      ],
+      "status_counts": {
+        "RUNNING": 7,
+        "PENDING": 3,
+        "COMPLETE": 24,
+        "FAILED": 0
+      }
+    },
+    "validation/p_continue_20261107/nodes/a100-2/CURRENT.json": {
+      "utc": "2026-11-09T05:06:47.615469+00:00",
+      "phase": "RUNNING_OR_WAITING",
+      "owner": null,
+      "new_dispatch_paused": null,
+      "paused_new_jobs": [
+        "idle1109_variant_expanded_plain_move_stapler_pad",
+        "idle1109_blank_expanded_plain_original",
+        "idle1109_blank_expanded_plain_empty"
+      ],
+      "dispatch_policy": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_drain_20261109/POLICY.json",
+      "running_preserved": [
+        "expandedplain_20261109_core_e1_r0",
+        "expandedplain_20261109_e0_r0",
+        "expandedplain_20261109_e0_r1",
+        "expandedplain_20261109_hard_beat_block_hammer"
+      ],
+      "status_counts": {
+        "RUNNING": 4,
+        "PENDING": 2,
+        "COMPLETE": 44,
+        "FAILED": 0
+      }
+    },
+    "validation/scaleup_20261104/runtime/CURRENT.json": {
+      "utc": "2026-11-09T05:06:56.600576+00:00",
+      "phase": "RUNNING",
+      "owner": {
+        "pid": 1246865,
+        "start_ticks": 448273593
+      },
+      "new_dispatch_paused": true,
+      "paused_new_jobs": null,
+      "dispatch_policy": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_drain_20261109/POLICY.json",
+      "running_preserved": [],
+      "status_counts": {
+        "RUNNING": 0,
+        "PENDING": 0,
+        "COMPLETE": 0,
+        "FAILED": 0
+      }
+    }
+  },
+  "auto_release": "Both curveall formal TERMINAL status COMPLETE; failure does not release",
+  "source_sha256": {
+    "eval/coverage_drain_20261109.py": "026c0a835e47ca79db6dd6da074422869b8bd7fce8e800ac1722cd8ec5c18583",
+    "eval/check_coverage_drain_20261109.py": "7331238f5a62240818d44f467b76e1b6912e87beeff4360c50034908f2880e1e",
+    "eval/unseen_e0_20261106/controller.py": "8b42f165dc721c80b7844d9089d21cdaa12d58aabf1798348185390362f4f590",
+    "eval/p_continue_20261107/controller.py": "b6383691287c834a9751ac13df899dc34201bc8f260665073a68d602f633cc7f",
+    "eval/hard_pool_20261105/hard_queue.py": "1796c3fbf53499227f0ef8c19f6a63c4eaa05baa4671b7560cf3beb1061f468c",
+    "validation/scaleup_20261104/eval_queue.py": "e6b8408bdb81bce7fb2652bc247a8d195b572e02e092855c68ce829095202e2f",
+    "monitoring/task_running_20261105/dashboard.py": "a3502577d3082915a83bb6d83fc819d31e45b58519fa018325905ea90477f6d2",
+    "validation/coverage_drain_20261109/POLICY.json": "84e55cc02c834259ac65372ec999017f0432c600cb4c20ef6502f429074e657c",
+    "validation/coverage_drain_20261109/reload_cpu_controllers.py": "00c1ee9970149cc0291633c1420d1a6e2b478c10bd3ecb609ae64c5d4c80e6b0"
+  }
+}

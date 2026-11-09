@@ -464,6 +464,10 @@ def render(snapshot, now=None):
         if retired_queue(current, current.get('retired', False)):
             continue
         phase = current.get('phase', '')
+        if current.get('new_dispatch_paused'):
+            waits.append([label, '暂停新派工，给curveall训练让卡',
+                '已运行作业自然结束；两条curveall训练完成后自动恢复', beijing(current.get('utc'))])
+            continue
         if phase.startswith(('RUNNING', 'ADOPTING_')) and current.get('verified_child_alive'):
             root = Path(current['source']).parent
             job = current.get('job', phase.removeprefix('RUNNING_').removeprefix('ADOPTING_'))
