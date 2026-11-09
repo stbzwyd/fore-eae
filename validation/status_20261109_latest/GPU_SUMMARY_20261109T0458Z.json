@@ -1,0 +1,128 @@
+{
+  "written_utc": "2026-11-09T04:59:28.113108+00:00",
+  "a100_observation_utc": {
+    "a100-1": "2026-11-09T04:58:20.878817+00:00",
+    "a100-2": "2026-11-09T04:58:20.934429+00:00",
+    "a100-3": "2026-11-09T04:58:20.479277+00:00"
+  },
+  "h20_observation_utc": {
+    "h20-1": "2026-11-09T04:57:43.264259+00:00",
+    "h20-2": "2026-11-09T04:57:43.265335+00:00",
+    "h20-3": "2026-11-09T04:57:43.410923+00:00",
+    "h20-4": "2026-11-09T04:57:43.378244+00:00"
+  },
+  "dashboard_utc": "2026-11-09T04:58:28.144286+00:00",
+  "idle_total": 0,
+  "gpu_counts": {
+    "confirmed_fore": 27,
+    "confirmed_other_users": 9,
+    "owner_or_workload_unresolved": 20
+  },
+  "machines": {
+    "a100-1": {
+      "idle": [],
+      "ours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "use": "expanded_plain continuous arm variants + added8 E0 + expanded_bn original/empty evaluation"
+    },
+    "a100-2": {
+      "idle": [],
+      "ours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "other": {
+        "5": "wenqiang.wu; serve_async.py PID3250318"
+      },
+      "use": "expanded_plain dev E0 r0/r1 + core E1 + hard3 + added8 E0"
+    },
+    "a100-3": {
+      "idle": [],
+      "other": {
+        "0-7": "sipei.fang; local_diagnostics.run_stage2_with_logs; PID3075715-3075722"
+      },
+      "ours": []
+    },
+    "h20-1": {
+      "idle": [],
+      "unknown_owner": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "use": "21-23GB/card with GPU processes; coverage workers waiting; /proc owners not visible"
+    },
+    "h20-2": {
+      "idle": [],
+      "unknown_owner": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "use": "21-27GB/card with GPU processes; coverage workers waiting; /proc owners not visible"
+    },
+    "h20-3": {
+      "idle": [],
+      "ours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "use": "A4 plain GPU0-3 + A4 bottleneck GPU4-7"
+    },
+    "h20-4": {
+      "idle": [],
+      "ours": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "unknown_owner": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "use": "B8 plain s43 GPU0/1/2/5; other four cards have processes but no current FORE evaluation matched"
+    }
+  },
+  "sources": {
+    "a100": [
+      "validation/status_20261109_latest/a100_gpu_20261109T045820Z_a100-1.json",
+      "validation/status_20261109_latest/a100_gpu_20261109T045820Z_a100-2.json",
+      "validation/status_20261109_latest/a100_gpu_20261109T045820Z_a100-3.json"
+    ],
+    "h20": "validation/status_20261109_latest/h20_coverage_20261109T045744_319138Z.json",
+    "dashboard": "monitoring/task_running_20261105/runtime/SNAPSHOT.json"
+  },
+  "actions": "read-only: no login refresh, no process termination, no GPU workloads started"
+}

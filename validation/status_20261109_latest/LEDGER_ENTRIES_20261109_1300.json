@@ -1,0 +1,50 @@
+[
+  {
+    "evaluation_id": "a100_blank_complete_20261109_ctrl42",
+    "name": "ctrl42原/空指令80场配对完整快照",
+    "status": "COMPLETE",
+    "eval_machine": "a100-1",
+    "eval_batch": "idle1108_blank",
+    "seed": "training42; frozen scenario pairs",
+    "eval_set_n": "original80 + empty80",
+    "data_change": "原权重不变；同场景仅替换指令为空串",
+    "whole": "原50/80→空54/80；空指令赢20输16；变化+5pp",
+    "verdict": "普通P与瓶颈均显著依赖语言；该结果不单独识别结构贡献，也不等价于正确CF跟随",
+    "observed_utc": "2026-11-09T05:00:18Z",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261109_latest/20261109T050018Z_BLANK_PAIRED.json"
+    ]
+  },
+  {
+    "evaluation_id": "a100_blank_complete_20261109_P9000",
+    "name": "P9000原/空指令80场配对完整快照",
+    "status": "COMPLETE",
+    "eval_machine": "a100-1",
+    "eval_batch": "idle1108_blank",
+    "seed": "training42; frozen scenario pairs",
+    "eval_set_n": "original80 + empty80",
+    "data_change": "原权重不变；同场景仅替换指令为空串",
+    "whole": "原55/80→空31/80；空指令赢8输32；变化-30pp",
+    "verdict": "普通P与瓶颈均显著依赖语言；该结果不单独识别结构贡献，也不等价于正确CF跟随",
+    "observed_utc": "2026-11-09T05:00:18Z",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261109_latest/20261109T050018Z_BLANK_PAIRED.json"
+    ]
+  },
+  {
+    "evaluation_id": "a100_blank_complete_20261109_bn9000",
+    "name": "bn9000原/空指令80场配对完整快照",
+    "status": "COMPLETE",
+    "eval_machine": "a100-1",
+    "eval_batch": "idle1108_blank",
+    "seed": "training42; frozen scenario pairs",
+    "eval_set_n": "original80 + empty80",
+    "data_change": "原权重不变；同场景仅替换指令为空串",
+    "whole": "原58/80→空32/80；空指令赢6输32；变化-32.5pp",
+    "verdict": "普通P与瓶颈均显著依赖语言；该结果不单独识别结构贡献，也不等价于正确CF跟随",
+    "observed_utc": "2026-11-09T05:00:18Z",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/status_20261109_latest/20261109T050018Z_BLANK_PAIRED.json"
+    ]
+  }
+]

@@ -1,0 +1,224 @@
+{
+  "utc": "2026-11-09T04:58:20.878817+00:00",
+  "hostname": "deepx-a100-40g-1",
+  "cards": [
+    {
+      "index": 0,
+      "uuid": "GPU-bf593cde-2a81-22a8-1efc-889452a4caf1",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mb": 81920,
+      "used_mb": 14265,
+      "utilization": 100,
+      "processes": [
+        {
+          "pid": 4191698,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/serve_scale.py --checkpoint /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000 --variant check --port 36600 --ready /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/beat_block_hammer/expanded_plain/expanded_plain_1794196896755151414_READY.json --interface raw_prefix",
+          "cwd": "/home/yandong.wang",
+          "memory_mb": "8768"
+        },
+        {
+          "pid": 2165,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/variant_worker.py --manifest /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_beat_block_hammer.json --output-root /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/beat_block_hammer/expanded_plain --phase policy --model expanded_plain --port 36600",
+          "cwd": "/data/yandong.wang/workspace/fore/benchmarks/RoboTwin2",
+          "memory_mb": "5349"
+        }
+      ],
+      "idle": false
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-dd22de7f-04c1-e9c0-3ace-17fb56ab2218",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mb": 81920,
+      "used_mb": 14086,
+      "utilization": 100,
+      "processes": [
+        {
+          "pid": 21794,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/serve_scale.py --checkpoint /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000 --variant check --port 36700 --ready /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/click_alarmclock/expanded_plain/expanded_plain_1794197596337874296_READY.json --interface raw_prefix",
+          "cwd": "/home/yandong.wang",
+          "memory_mb": "8712"
+        },
+        {
+          "pid": 25173,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/variant_worker.py --manifest /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_click_alarmclock.json --output-root /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/click_alarmclock/expanded_plain --phase policy --model expanded_plain --port 36700",
+          "cwd": "/data/yandong.wang/workspace/fore/benchmarks/RoboTwin2",
+          "memory_mb": "5344"
+        }
+      ],
+      "idle": false
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-31f4d8cc-4689-01ba-a15c-1c0b3a383d64",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mb": 81920,
+      "used_mb": 12583,
+      "utilization": 0,
+      "processes": [
+        {
+          "pid": 6272,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_place_object_scale_r1/eae_serve.py --checkpoint /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000 --variant check --port 29422 --ready /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_place_object_scale_r1/results/unseen1106_expanded_plain_place_object_scale_r1/server2_ready.json --interface raw_prefix",
+          "cwd": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_place_object_scale_r1",
+          "memory_mb": "8648"
+        },
+        {
+          "pid": 11016,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_place_object_scale_r1/step_eval.py --spec /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_place_object_scale_r1/results/unseen1106_expanded_plain_place_object_scale_r1/spec.json --shard 0 --num-shards 1 --port 29422",
+          "cwd": "/data/yandong.wang/workspace/fore/benchmarks/RoboTwin2",
+          "memory_mb": "3902"
+        }
+      ],
+      "idle": false
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-f59c04cc-ec9c-925d-529e-4ae8bdd694b9",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mb": 81920,
+      "used_mb": 14142,
+      "utilization": 100,
+      "processes": [
+        {
+          "pid": 73940,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/serve_scale.py --checkpoint /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000 --variant check --port 36900 --ready /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/move_can_pot/expanded_plain/expanded_plain_1794199365473701311_READY.json --interface raw_prefix",
+          "cwd": "/home/yandong.wang",
+          "memory_mb": "8770"
+        },
+        {
+          "pid": 76974,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/variant_worker.py --manifest /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_move_can_pot.json --output-root /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/move_can_pot/expanded_plain --phase policy --model expanded_plain --port 36900",
+          "cwd": "/data/yandong.wang/workspace/fore/benchmarks/RoboTwin2",
+          "memory_mb": "5342"
+        }
+      ],
+      "idle": false
+    },
+    {
+      "index": 4,
+      "uuid": "GPU-f4376d1b-6558-5c8d-7424-73b465d5d2ae",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mb": 81920,
+      "used_mb": 14019,
+      "utilization": 100,
+      "processes": [
+        {
+          "pid": 3842116,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/.launch_views/idle1108_blank_expanded_bn_original/eae_serve.py --checkpoint /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000 --variant check --port 40804 --ready /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/.launch_views/idle1108_blank_expanded_bn_original/results/idle1108_blank_expanded_bn_original/server4_ready.json --interface bottleneck",
+          "cwd": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/.launch_views/idle1108_blank_expanded_bn_original",
+          "memory_mb": "8646"
+        },
+        {
+          "pid": 3846265,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/worker.py --spec /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/.launch_views/idle1108_blank_expanded_bn_original/results/idle1108_blank_expanded_bn_original/spec.json --shard 0 --num-shards 1 --port 40804 --prompt-manifest /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/MANIFEST.json --prompt-condition original",
+          "cwd": "/data/yandong.wang/workspace/fore/benchmarks/RoboTwin2",
+          "memory_mb": "5344"
+        }
+      ],
+      "idle": false
+    },
+    {
+      "index": 5,
+      "uuid": "GPU-463834c0-ef09-069b-95df-b5df2d70da1c",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mb": 81920,
+      "used_mb": 14014,
+      "utilization": 100,
+      "processes": [
+        {
+          "pid": 49859,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/serve_scale.py --checkpoint /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000 --variant check --port 36800 --ready /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/click_bell/expanded_plain/expanded_plain_1794198585930207719_READY.json --interface raw_prefix",
+          "cwd": "/home/yandong.wang",
+          "memory_mb": "8640"
+        },
+        {
+          "pid": 52646,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/variant_worker.py --manifest /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/idle1109_variant_expanded_plain_click_bell.json --output-root /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/variant6_plain/click_bell/expanded_plain --phase policy --model expanded_plain --port 36800",
+          "cwd": "/data/yandong.wang/workspace/fore/benchmarks/RoboTwin2",
+          "memory_mb": "5344"
+        }
+      ],
+      "idle": false
+    },
+    {
+      "index": 6,
+      "uuid": "GPU-a79557c7-aac0-3ae3-76c9-24ca48ea8a97",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mb": 81920,
+      "used_mb": 12319,
+      "utilization": 85,
+      "processes": [
+        {
+          "pid": 3905739,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_stack_blocks_two_r0/eae_serve.py --checkpoint /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000 --variant check --port 28406 --ready /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_stack_blocks_two_r0/results/unseen1106_expanded_plain_stack_blocks_two_r0/server6_ready.json --interface raw_prefix",
+          "cwd": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_stack_blocks_two_r0",
+          "memory_mb": "8640"
+        },
+        {
+          "pid": 3909172,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_stack_blocks_two_r0/step_eval.py --spec /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/added8_e0_20261106/.launch_views/unseen1106_expanded_plain_stack_blocks_two_r0/results/unseen1106_expanded_plain_stack_blocks_two_r0/spec.json --shard 0 --num-shards 1 --port 28406",
+          "cwd": "/data/yandong.wang/workspace/fore/benchmarks/RoboTwin2",
+          "memory_mb": "3646"
+        }
+      ],
+      "idle": false
+    },
+    {
+      "index": 7,
+      "uuid": "GPU-5793345e-857e-3e49-8990-73b36f8648ee",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_mb": 81920,
+      "used_mb": 14023,
+      "utilization": 58,
+      "processes": [
+        {
+          "pid": 3937601,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/.launch_views/idle1108_blank_expanded_bn_empty/eae_serve.py --checkpoint /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000 --variant check --port 40867 --ready /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/.launch_views/idle1108_blank_expanded_bn_empty/results/idle1108_blank_expanded_bn_empty/server7_ready.json --interface bottleneck",
+          "cwd": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/.launch_views/idle1108_blank_expanded_bn_empty",
+          "memory_mb": "8650"
+        },
+        {
+          "pid": 3941791,
+          "uid": 1007,
+          "user": "yandong.wang",
+          "argv": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/worker.py --spec /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/.launch_views/idle1108_blank_expanded_bn_empty/results/idle1108_blank_expanded_bn_empty/spec.json --shard 0 --num-shards 1 --port 40867 --prompt-manifest /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/blind_prompt_20261105/MANIFEST.json --prompt-condition empty",
+          "cwd": "/data/yandong.wang/workspace/fore/benchmarks/RoboTwin2",
+          "memory_mb": "5344"
+        }
+      ],
+      "idle": false
+    }
+  ],
+  "idle_gpu_indices": [],
+  "host_key": "a100-1"
+}

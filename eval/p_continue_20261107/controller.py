@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,fcntl,json,os,socket,subprocess,sys,time
 E=Path(__file__).resolve().parents[2];H=Path(__file__).resolve().parent;W=E/'validation/p_continue_20261107'
 sys.path.insert(0,str(E/'eval/gpu_pool_20261104'));import common as c;import admission
+sys.path.insert(0,str(E/'eval'));import coverage_drain_20261109 as coverage_drain
 HOST=c.host_key()
 N=W/'nodes'/HOST
 def read(p):return c.read(p)
@@ -41,10 +42,11 @@ def run():
    jobs=read(W/'MANIFEST.json')['jobs'];states={j['name']:refresh(j) for j in jobs};free=c.gpu_snapshot()['idle_gpu_indices'] if admission.allow_new_work() else []
    active=sum(x['status']=='RUNNING' and x.get('host')==HOST for x in states.values());capacity=max(0,8-active)
    held=read(E/'validation/unseen_e0_20261106/nodes'/HOST/'CURRENT.json')
-   if any(v.get('status')=='PENDING' for v in held.get('jobs',{}).values()):free=[]
+   if any(v.get('status')=='PENDING' and coverage_drain.allow_new('unseen_held8',HOST,{'name':name}) for name,v in held.get('jobs',{}).items()):free=[]
    for j in sorted(jobs,key=lambda j:j['priority']):
     if not free or not capacity:break
     if j.get('assigned_host','a100-2')!=HOST:continue
+    if not coverage_drain.allow_new('p_continue',HOST,j):continue
     s=states[j['name']]
     if s['status']!='PENDING':continue
     b=W/'jobs'/j['name'];b.mkdir(exist_ok=True,parents=True);handles=[]
@@ -55,6 +57,7 @@ def run():
      for root in [E/'validation/gpu_pool_20261104/host_gpu_locks'/socket.gethostname(),E/'validation/a100_pool_20261104/locks'/socket.gethostname()]:
       root.mkdir(exist_ok=True,parents=True);f=(root/f'gpu{gpu}.lock').open('a');handles.append(f);fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
      if gpu not in c.gpu_snapshot()['idle_gpu_indices']:continue
+     if not coverage_drain.allow_new('p_continue',HOST,j):continue
      d=b/f"attempt{s['attempt']}";d.mkdir(exist_ok=True)
      command=[x.replace('{gpu}',str(gpu)) for x in j['command']]
      if s['attempt'] and j.get('descriptor'):
@@ -67,7 +70,8 @@ def run():
     finally:
      for f in handles:f.close()
    own={j['name']:states[j['name']] for j in jobs if j.get('assigned_host','a100-2')==HOST or states[j['name']].get('host')==HOST}
-   put(N/'CURRENT.json',dict(phase='RUNNING_OR_WAITING',host=HOST,utc=c.utc(),jobs=own))
+   put(N/'CURRENT.json',dict(phase='RUNNING_OR_WAITING',host=HOST,utc=c.utc(),jobs=own,
+       paused_new_jobs=[j['name'] for j in jobs if states[j['name']]['status']=='PENDING' and not coverage_drain.allow_new('p_continue',HOST,j)],dispatch_policy=str(coverage_drain.POLICY)))
    if all(s['status'] in ['COMPLETE','FAILED'] for s in states.values()):put(W/'ALL_TERMINAL.json',dict(utc=c.utc(),jobs=states));return
    time.sleep(15)
 

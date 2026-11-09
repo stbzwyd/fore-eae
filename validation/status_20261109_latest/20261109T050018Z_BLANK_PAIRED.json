@@ -1,0 +1,50 @@
+[
+  {
+    "model": "ctrl42",
+    "n": 80,
+    "original_success": 50,
+    "empty_success": 54,
+    "empty_wins": 20,
+    "empty_losses": 16,
+    "delta_pp": 5.0,
+    "paired_sign_p": 0.617719317029696,
+    "host": "a100-1",
+    "batch": "idle1108_blank",
+    "roots": {
+      "original": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1108_blank_ctrl42_original",
+      "empty": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1108_blank_ctrl42_empty"
+    }
+  },
+  {
+    "model": "P9000",
+    "n": 80,
+    "original_success": 55,
+    "empty_success": 31,
+    "empty_wins": 8,
+    "empty_losses": 32,
+    "delta_pp": -30.0,
+    "paired_sign_p": 0.0001821658297558315,
+    "host": "a100-1",
+    "batch": "idle1108_blank",
+    "roots": {
+      "original": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1108_blank_P9000_original",
+      "empty": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1108_blank_P9000_empty"
+    }
+  },
+  {
+    "model": "bn9000",
+    "n": 80,
+    "original_success": 58,
+    "empty_success": 32,
+    "empty_wins": 6,
+    "empty_losses": 32,
+    "delta_pp": -32.5,
+    "paired_sign_p": 2.4342560209333897e-05,
+    "host": "a100-1",
+    "batch": "idle1108_blank",
+    "roots": {
+      "original": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1108_blank_bn9000_original",
+      "empty": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/blank/idle1108_blank_bn9000_empty"
+    }
+  }
+]

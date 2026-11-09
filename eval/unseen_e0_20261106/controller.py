@@ -9,6 +9,7 @@ W=E/'validation'/dict(held8='unseen_e0_20261106',added8='added8_e0_20261106',var
 sys.path[:0]=[str(E/'eval/gpu_pool_20261104'),str(E/'eval')]
 import common as c
 import admission
+import coverage_drain_20261109 as coverage_drain
 HOST=c.host_key();SIM=E.parents[2]/'benchmarks/envs/robotwin-sim/bin/python';PY=Path('/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python')
 RETRIES=3
 ENV_ERRORS=('modulenotfounderror','importerror','connection reset','connection refused','broken pipe','no space left','input/output error','cuda error','cuda_error','out of memory','resource_exhausted','driver/library','failed to initialize nvml')
@@ -114,6 +115,7 @@ def locks(gpu):
   return None
 
 def launch(j,state,gpu):
+ if not coverage_drain.allow_new('unseen_'+COHORT,HOST,j):return False
  base=W/'jobs'/j['name'];base.mkdir(exist_ok=True,parents=True)
  try:claim=(base/'job.lock').open('a');fcntl.flock(claim,fcntl.LOCK_EX|fcntl.LOCK_NB)
  except BlockingIOError:return False
@@ -122,6 +124,7 @@ def launch(j,state,gpu):
   if refreshed(j)['status']!='PENDING':return False
   hs=locks(gpu) or []
   if not hs:return False
+  if not coverage_drain.allow_new('unseen_'+COHORT,HOST,j):return False
   d=base/('attempt'+str(state['attempt']));d.mkdir(exist_ok=True)
   import eae_launch
   env=eae_launch.clean_environment();env.pop('CUDA_VISIBLE_DEVICES',None)
@@ -148,7 +151,8 @@ def run():
     try:jobs+=prepare_task(task)
     except Exception as ex:errors[task]=repr(ex)
    states={j['name']:refreshed(j) for j in jobs}
-   free=c.gpu_snapshot()['idle_gpu_indices'] if admission.allow_new_work() else []
+   paused=not coverage_drain.allow_new('unseen_'+COHORT,HOST)
+   free=c.gpu_snapshot()['idle_gpu_indices'] if admission.allow_new_work() and not paused else []
    if COHORT!='held8':
     primary=read(E/'validation/unseen_e0_20261106/nodes'/HOST/'CURRENT.json')
     if any(v.get('status')=='PENDING' for v in primary.get('jobs',{}).values()):free=[]
@@ -163,7 +167,7 @@ def run():
     state=states[j['name']]
     if not free:break
     if state['status']=='PENDING' and launch(j,state,free[0]):free.pop(0)
-   put(N/'CURRENT.json',dict(utc=c.utc(),host=HOST,cohort=COHORT,phase='RUNNING_OR_WAITING',owner=c.identity(os.getpid()),jobs=states,task_preparation_errors=errors,scene_target=len(tasks)*20,models=['ctrl42','P','bn42'] if COHORT=='variant6' else ['B0','P','bn42'],noise_replicates=[0,1]))
+   put(N/'CURRENT.json',dict(utc=c.utc(),host=HOST,cohort=COHORT,phase='RUNNING_OR_WAITING',owner=c.identity(os.getpid()),jobs=states,new_dispatch_paused=paused,dispatch_policy=str(coverage_drain.POLICY),task_preparation_errors=errors,scene_target=len(tasks)*20,models=['ctrl42','P','bn42'] if COHORT=='variant6' else ['B0','P','bn42'],noise_replicates=[0,1]))
    target=30 if COHORT=='variant6' else 72
    if len(jobs)>=target and all(s['status'] in ['COMPLETE','FAILED'] for s in states.values()):
     put(N/'BASE_MODELS_COMPLETE.json',dict(utc=c.utc(),states=states,waiting_for_expanded_models=True))

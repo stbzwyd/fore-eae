@@ -14,6 +14,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT/'eval/gpu_pool_20261104'))
 import admission
+sys.path.insert(0, str(ROOT/'eval'))
+import coverage_drain_20261109 as coverage_drain
 from priority import WORK, SHARED
 
 HOST = next((h for h, name in admission.HOSTS.items() if name == socket.gethostname()), 'unknown')
@@ -121,13 +123,19 @@ def run():
             allowed = set(focus['names']) if focus.get('enabled') else None
             statuses = refresh(jobs)
             remaining = [j for j in jobs if statuses[j['name']]['status'] not in ('COMPLETE', 'FAILED')]
-            selected = [j for j in remaining if allowed is None or j['name'] in allowed]
+            dispatch_allowed = coverage_drain.allow_new('legacy_hard', HOST)
+            selected = [j for j in remaining if dispatch_allowed and (allowed is None or j['name'] in allowed)]
             write(WORK/'READY_PENDING.json', dict(utc=utc(), ready=bool(selected), pending_jobs=len(selected)))
             if not remaining:
                 write(NODE/'CURRENT.json', dict(utc=utc(), host=HOST, owner=identity(os.getpid()),
                       phase='COMPLETE_WITH_FAILURES' if any(v['status']=='FAILED' for v in statuses.values()) else 'COMPLETE',
                       jobs=statuses))
                 write(WORK/'ALL_TERMINAL.json', dict(utc=utc(), jobs=statuses)); return
+            if not dispatch_allowed:
+                write(NODE/'CURRENT.json', dict(utc=utc(), host=HOST, owner=identity(os.getpid()),
+                    phase='DRAINING_EXISTING_ONLY', jobs=statuses, new_dispatch_paused=True,
+                    dispatch_policy=str(coverage_drain.POLICY)))
+                time.sleep(20); continue
             if allowed is not None and not selected:
                 write(NODE/'CURRENT.json', dict(utc=utc(),host=HOST,owner=identity(os.getpid()),
                       phase='WAIT_FOCUSED_PANEL_REVIEW',jobs=statuses,focus=focus))
@@ -162,7 +170,7 @@ def run():
                                 elif HOST in ('a100-1','a100-2'):
                                     handles.append(lock(ROOT/'validation/a100_pool_20261104/locks'/socket.gethostname()/f'gpu{card}.lock'))
                         except BlockingIOError: free.pop(0); continue
-                        if not set(cards).issubset(free_cards()) or not admission.decision(host_key=HOST)['allowed']: continue
+                        if not set(cards).issubset(free_cards()) or not admission.decision(host_key=HOST)['allowed'] or not coverage_drain.allow_new('legacy_hard', HOST): continue
                         if not bound: write(group/'HOST.json', dict(host=HOST, hostname=socket.gethostname(), utc=utc(), all_three_models_same_host=True))
                         attempt = rec['attempt']; directory = WORK/'jobs'/job['name']/('attempt'+str(attempt)); directory.mkdir(parents=True, exist_ok=True)
                         actual = dict(job, machine=HOST, resume_existing_output=attempt > 0, gpu=gpu,

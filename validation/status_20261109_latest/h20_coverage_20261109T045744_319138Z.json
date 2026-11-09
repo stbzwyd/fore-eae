@@ -1,0 +1,1714 @@
+{
+  "h20-1": {
+    "returncode": 0,
+    "stderr": "",
+    "payload": {
+      "utc": "2026-11-09T04:57:43.264259+00:00",
+      "host": "dsw-256308-895bf55d5-cv7pl",
+      "gpus": "0, GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b, 22939, 143771, 47\n1, GPU-67f27c47-d1b8-777b-b0ec-e3e8408812e2, 22865, 143771, 44\n2, GPU-eebffde6-98ec-ae1f-5698-482431481e8a, 22721, 143771, 45\n3, GPU-082b1e5d-fc57-1351-516d-150192f94815, 22939, 143771, 100\n4, GPU-ceb728b7-36b4-8eda-1422-1808715847a6, 21107, 143771, 100\n5, GPU-f72bb766-9ed1-f36c-7223-26fdcb095a95, 21113, 143771, 100\n6, GPU-f6f027ad-ca30-0282-40bd-4ed2bbea6865, 21107, 143771, 100\n7, GPU-0dfb1006-932b-0d23-4fa4-85f489cc3784, 20857, 143771, 100\n",
+      "apps": "2307632, GPU-9f7805af-fd60-cfe0-5ea1-2178c010109b, 22930\n2307633, GPU-67f27c47-d1b8-777b-b0ec-e3e8408812e2, 22856\n2307634, GPU-eebffde6-98ec-ae1f-5698-482431481e8a, 22712\n2307635, GPU-082b1e5d-fc57-1351-516d-150192f94815, 22930\n2307636, GPU-ceb728b7-36b4-8eda-1422-1808715847a6, 21098\n2307637, GPU-f72bb766-9ed1-f36c-7223-26fdcb095a95, 21104\n2307638, GPU-f6f027ad-ca30-0282-40bd-4ed2bbea6865, 21098\n2307639, GPU-0dfb1006-932b-0d23-4fa4-85f489cc3784, 20848\n",
+      "owners": {},
+      "workers": {
+        "workers/dsw-256308-895bf55d5-cv7pl/0/SUPERVISOR.json": {
+          "status": "RUNNING",
+          "utc": "2026-11-09T04:57:39.892251+00:00",
+          "owner": {
+            "pid": 67544,
+            "start_ticks": 821275018
+          },
+          "child": {
+            "pid": 67697,
+            "start_ticks": 821275023
+          },
+          "host": "dsw-256308-895bf55d5-cv7pl",
+          "attempt": 0
+        },
+        "workers/dsw-256308-895bf55d5-cv7pl/0/CURRENT.json": {
+          "phase": "WAIT_READY_OR_FREE_GPU",
+          "utc": "2026-11-09T04:57:40.729395+00:00",
+          "host": "dsw-256308-895bf55d5-cv7pl",
+          "slot": 0,
+          "owner": {
+            "pid": 67697,
+            "start_ticks": 821275023
+          },
+          "pending": [
+            "curve4_20261109_plain_s42",
+            "curve4_20261109_bn_s42",
+            "curveall_20261109_plain_s42",
+            "curveall_20261109_bn_s42",
+            "small8_20261109_plain_s43",
+            "small8_20261109_bn_s43",
+            "qsweep_20261109_bn16_s42",
+            "qsweep_20261109_bn64_s42",
+            "qlr3_20261109_bn32_s42",
+            "muon_20261109_bn32_s42"
+          ]
+        },
+        "workers/dsw-256308-895bf55d5-cv7pl/1/SUPERVISOR.json": {
+          "status": "RUNNING",
+          "utc": "2026-11-09T04:57:39.866771+00:00",
+          "owner": {
+            "pid": 67545,
+            "start_ticks": 821275019
+          },
+          "child": {
+            "pid": 67696,
+            "start_ticks": 821275023
+          },
+          "host": "dsw-256308-895bf55d5-cv7pl",
+          "attempt": 0
+        },
+        "workers/dsw-256308-895bf55d5-cv7pl/1/CURRENT.json": {
+          "phase": "WAIT_READY_OR_FREE_GPU",
+          "utc": "2026-11-09T04:57:40.724880+00:00",
+          "host": "dsw-256308-895bf55d5-cv7pl",
+          "slot": 1,
+          "owner": {
+            "pid": 67696,
+            "start_ticks": 821275023
+          },
+          "pending": [
+            "curve4_20261109_plain_s42",
+            "curve4_20261109_bn_s42",
+            "curveall_20261109_plain_s42",
+            "curveall_20261109_bn_s42",
+            "small8_20261109_plain_s43",
+            "small8_20261109_bn_s43",
+            "qsweep_20261109_bn16_s42",
+            "qsweep_20261109_bn64_s42",
+            "qlr3_20261109_bn32_s42",
+            "muon_20261109_bn32_s42"
+          ]
+        }
+      }
+    }
+  },
+  "h20-2": {
+    "returncode": 0,
+    "stderr": "",
+    "payload": {
+      "utc": "2026-11-09T04:57:43.265335+00:00",
+      "host": "dsw-256309-594799c9bb-hrf9t",
+      "gpus": "0, GPU-b52e2e93-dafd-8f4c-7735-7b127b51b3bd, 22990, 143771, 0\n1, GPU-847af004-73ae-ce52-0dbb-a8b47e0aec1d, 22863, 143771, 100\n2, GPU-17783254-5aca-8948-177f-dc1c6018cdfb, 22715, 143771, 100\n3, GPU-5b40ac1d-f007-55bb-8cbe-977552ad1a01, 22961, 143771, 100\n4, GPU-74c5cd39-cafc-b910-77a0-e57c17db064c, 23492, 143771, 100\n5, GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2, 27407, 143771, 100\n6, GPU-942e4bf4-7773-612a-58e6-5efed4059151, 24012, 143771, 100\n7, GPU-f4628414-89a4-bd2d-b2aa-af3f84a63798, 20869, 143771, 100\n",
+      "apps": "1254061, GPU-b52e2e93-dafd-8f4c-7735-7b127b51b3bd, 22952\n1254062, GPU-847af004-73ae-ce52-0dbb-a8b47e0aec1d, 22854\n1254063, GPU-17783254-5aca-8948-177f-dc1c6018cdfb, 22706\n1254064, GPU-5b40ac1d-f007-55bb-8cbe-977552ad1a01, 22952\n1254065, GPU-74c5cd39-cafc-b910-77a0-e57c17db064c, 20846\n426331, GPU-74c5cd39-cafc-b910-77a0-e57c17db064c, 2605\n1254066, GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2, 21110\n316666, GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2, 2168\n316645, GPU-dd4f530d-2838-71f1-fd1f-3b93c7893fb2, 4108\n1254067, GPU-942e4bf4-7773-612a-58e6-5efed4059151, 21110\n426422, GPU-942e4bf4-7773-612a-58e6-5efed4059151, 2861\n1254068, GPU-f4628414-89a4-bd2d-b2aa-af3f84a63798, 20860\n",
+      "owners": {},
+      "workers": {
+        "workers/dsw-256309-594799c9bb-hrf9t/0/SUPERVISOR.json": {
+          "status": "RUNNING",
+          "utc": "2026-11-09T04:57:40.357521+00:00",
+          "owner": {
+            "pid": 930500,
+            "start_ticks": 888200214
+          },
+          "child": {
+            "pid": 930698,
+            "start_ticks": 888200219
+          },
+          "host": "dsw-256309-594799c9bb-hrf9t",
+          "attempt": 0
+        },
+        "workers/dsw-256309-594799c9bb-hrf9t/0/CURRENT.json": {
+          "phase": "WAIT_READY_OR_FREE_GPU",
+          "utc": "2026-11-09T04:57:38.494199+00:00",
+          "host": "dsw-256309-594799c9bb-hrf9t",
+          "slot": 0,
+          "owner": {
+            "pid": 930698,
+            "start_ticks": 888200219
+          },
+          "pending": [
+            "curve4_20261109_plain_s42",
+            "curve4_20261109_bn_s42",
+            "curveall_20261109_plain_s42",
+            "curveall_20261109_bn_s42",
+            "small8_20261109_plain_s43",
+            "small8_20261109_bn_s43",
+            "qsweep_20261109_bn16_s42",
+            "qsweep_20261109_bn64_s42",
+            "qlr3_20261109_bn32_s42",
+            "muon_20261109_bn32_s42"
+          ]
+        },
+        "workers/dsw-256309-594799c9bb-hrf9t/1/SUPERVISOR.json": {
+          "status": "RUNNING",
+          "utc": "2026-11-09T04:57:40.340788+00:00",
+          "owner": {
+            "pid": 930516,
+            "start_ticks": 888200215
+          },
+          "child": {
+            "pid": 930691,
+            "start_ticks": 888200219
+          },
+          "host": "dsw-256309-594799c9bb-hrf9t",
+          "attempt": 0
+        },
+        "workers/dsw-256309-594799c9bb-hrf9t/1/CURRENT.json": {
+          "phase": "WAIT_READY_OR_FREE_GPU",
+          "utc": "2026-11-09T04:57:38.512311+00:00",
+          "host": "dsw-256309-594799c9bb-hrf9t",
+          "slot": 1,
+          "owner": {
+            "pid": 930691,
+            "start_ticks": 888200219
+          },
+          "pending": [
+            "curve4_20261109_plain_s42",
+            "curve4_20261109_bn_s42",
+            "curveall_20261109_plain_s42",
+            "curveall_20261109_bn_s42",
+            "small8_20261109_plain_s43",
+            "small8_20261109_bn_s43",
+            "qsweep_20261109_bn16_s42",
+            "qsweep_20261109_bn64_s42",
+            "qlr3_20261109_bn32_s42",
+            "muon_20261109_bn32_s42"
+          ]
+        }
+      }
+    }
+  },
+  "h20-3": {
+    "returncode": 0,
+    "stderr": "",
+    "payload": {
+      "utc": "2026-11-09T04:57:43.410923+00:00",
+      "host": "dsw-256310-866b558db4-kvnfm",
+      "gpus": "0, GPU-794acbd7-6502-3004-bd43-ee56646a4e03, 68231, 143771, 100\n1, GPU-a225c950-246f-d294-4fab-a8975061ed63, 68227, 143771, 99\n2, GPU-8be52983-2fb1-0279-fa01-c794d65a9374, 68227, 143771, 99\n3, GPU-9caafdc3-e69a-7092-719f-f5b0915c9269, 68227, 143771, 99\n4, GPU-44814071-042b-1301-03e5-613a1530aaa1, 68249, 143771, 100\n5, GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f, 68245, 143771, 100\n6, GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568, 68245, 143771, 100\n7, GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934, 68245, 143771, 100\n",
+      "apps": "3373155, GPU-794acbd7-6502-3004-bd43-ee56646a4e03, 68206\n3373155, GPU-a225c950-246f-d294-4fab-a8975061ed63, 68202\n3373155, GPU-8be52983-2fb1-0279-fa01-c794d65a9374, 68202\n3373155, GPU-9caafdc3-e69a-7092-719f-f5b0915c9269, 68202\n3307741, GPU-44814071-042b-1301-03e5-613a1530aaa1, 68224\n3307741, GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f, 68220\n3307741, GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568, 68220\n3307741, GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934, 68220\n",
+      "owners": {},
+      "workers": {
+        "workers/dsw-256310-866b558db4-kvnfm/0/SUPERVISOR.json": {
+          "status": "RUNNING",
+          "utc": "2026-11-09T04:57:24.716841+00:00",
+          "owner": {
+            "pid": 1126735,
+            "start_ticks": 888175359
+          },
+          "child": {
+            "pid": 1126738,
+            "start_ticks": 888175363
+          },
+          "host": "dsw-256310-866b558db4-kvnfm",
+          "attempt": 0
+        },
+        "workers/dsw-256310-866b558db4-kvnfm/0/CURRENT.json": {
+          "phase": "RUNNING",
+          "utc": "2026-11-09T03:37:19.643104+00:00",
+          "host": "dsw-256310-866b558db4-kvnfm",
+          "slot": 0,
+          "job": "curve4_20261109_bn_s42",
+          "gpus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "owner": {
+            "pid": 1126738,
+            "start_ticks": 888175363
+          }
+        },
+        "workers/dsw-256310-866b558db4-kvnfm/1/SUPERVISOR.json": {
+          "status": "RUNNING",
+          "utc": "2026-11-09T04:57:24.749935+00:00",
+          "owner": {
+            "pid": 1126736,
+            "start_ticks": 888175360
+          },
+          "child": {
+            "pid": 1126737,
+            "start_ticks": 888175363
+          },
+          "host": "dsw-256310-866b558db4-kvnfm",
+          "attempt": 0
+        },
+        "workers/dsw-256310-866b558db4-kvnfm/1/CURRENT.json": {
+          "phase": "RUNNING",
+          "utc": "2026-11-09T03:37:19.553788+00:00",
+          "host": "dsw-256310-866b558db4-kvnfm",
+          "slot": 1,
+          "job": "curve4_20261109_plain_s42",
+          "gpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "owner": {
+            "pid": 1126737,
+            "start_ticks": 888175363
+          }
+        }
+      },
+      "ready": {
+        "jobs": {
+          "curve4_20261109_plain_s42": {
+            "ready": true,
+            "evidence": [
+              "18 S1/main CPU configs instantiated",
+              "H20 actual native CF sample PASS: 50x14",
+              "Source segments/state/images hash receipts match"
+            ],
+            "scope": "smoke50 then S1 then main; finite checks required"
+          },
+          "curve4_20261109_bn_s42": {
+            "ready": true,
+            "evidence": [
+              "18 S1/main CPU configs instantiated",
+              "H20 actual native CF sample PASS: 50x14",
+              "Source segments/state/images hash receipts match"
+            ],
+            "scope": "smoke50 then S1 then main; finite checks required"
+          },
+          "curveall_20261109_plain_s42": {
+            "ready": false,
+            "reason": "Preparing CPU configuration and host data manifest"
+          },
+          "curveall_20261109_bn_s42": {
+            "ready": false,
+            "reason": "Preparing CPU configuration and host data manifest"
+          },
+          "small8_20261109_plain_s43": {
+            "ready": true,
+            "evidence": [
+              "18 S1/main CPU configs instantiated",
+              "H20 native small8 dataset PASS 1627segments/82800frames",
+              "Exact old pack source hash receipts match"
+            ],
+            "scope": "smoke50 then S1 then main"
+          },
+          "small8_20261109_bn_s43": {
+            "ready": true,
+            "evidence": [
+              "18 S1/main CPU configs instantiated",
+              "H20 native small8 dataset PASS 1627segments/82800frames",
+              "Exact old pack source hash receipts match"
+            ],
+            "scope": "smoke50 then S1 then main"
+          },
+          "qsweep_20261109_bn16_s42": {
+            "ready": true,
+            "evidence": [
+              "18 S1/main CPU configs instantiated",
+              "H20 native small8 dataset PASS 1627segments/82800frames",
+              "Exact old pack source hash receipts match"
+            ],
+            "scope": "smoke50 then S1 then main"
+          },
+          "qsweep_20261109_bn64_s42": {
+            "ready": true,
+            "evidence": [
+              "18 S1/main CPU configs instantiated",
+              "H20 native small8 dataset PASS 1627segments/82800frames",
+              "Exact old pack source hash receipts match"
+            ],
+            "scope": "smoke50 then S1 then main"
+          },
+          "qlr3_20261109_bn32_s42": {
+            "ready": true,
+            "evidence": [
+              "CPU_CONFIG_ACCEPTANCE PASS20configs/queryLR/init/smoke",
+              "CPU_MUON_ACCEPTANCE PASS7 and actual model routing",
+              "H20 native small8 dataset PASS"
+            ],
+            "scope": "smoke50 then S1 then main; C/D dev only"
+          },
+          "muon_20261109_bn32_s42": {
+            "ready": true,
+            "evidence": [
+              "CPU_CONFIG_ACCEPTANCE PASS20configs/queryLR/init/smoke",
+              "CPU_MUON_ACCEPTANCE PASS7 and actual model routing",
+              "H20 native small8 dataset PASS"
+            ],
+            "scope": "smoke50 then S1 then main; C/D dev only"
+          }
+        }
+      },
+      "jobs": {
+        "curve4_20261109_plain_s42": {
+          "assignment": {
+            "utc": "2026-11-09T03:37:19.557845+00:00",
+            "host": "dsw-256310-866b558db4-kvnfm",
+            "gpus": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "owner": {
+              "pid": 1126737,
+              "start_ticks": 888175363
+            },
+            "job": {
+              "name": "curve4_20261109_plain_s42",
+              "priority": 0,
+              "group": "A",
+              "dataset": "curve4",
+              "model": "plain",
+              "seed": 42,
+              "query_count": 0,
+              "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+              "eval_panels": [
+                "held8_r0",
+                "held8_r1",
+                "core160_e1"
+              ],
+              "held8_locked": false,
+              "steps": [
+                1000,
+                9000
+              ],
+              "batch_size": 64,
+              "fsdp_devices": 4,
+              "cf_fraction": 0.25
+            }
+          },
+          "current": {
+            "phase": "RUNNING_main",
+            "utc": "2026-11-09T04:57:31.181505+00:00",
+            "owner": {
+              "pid": 1126737,
+              "start_ticks": 888175363
+            },
+            "child": {
+              "pid": 1139639,
+              "start_ticks": 888496187
+            },
+            "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/main/train_1794198647046388342.log",
+            "cards": {
+              "0": [
+                "0",
+                "GPU-794acbd7-6502-3004-bd43-ee56646a4e03",
+                "143771",
+                "68231"
+              ],
+              "1": [
+                "1",
+                "GPU-a225c950-246f-d294-4fab-a8975061ed63",
+                "143771",
+                "68227"
+              ],
+              "2": [
+                "2",
+                "GPU-8be52983-2fb1-0279-fa01-c794d65a9374",
+                "143771",
+                "68227"
+              ],
+              "3": [
+                "3",
+                "GPU-9caafdc3-e69a-7092-719f-f5b0915c9269",
+                "143771",
+                "68227"
+              ],
+              "4": [
+                "4",
+                "GPU-44814071-042b-1301-03e5-613a1530aaa1",
+                "143771",
+                "68249"
+              ],
+              "5": [
+                "5",
+                "GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f",
+                "143771",
+                "68245"
+              ],
+              "6": [
+                "6",
+                "GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568",
+                "143771",
+                "68245"
+              ],
+              "7": [
+                "7",
+                "GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934",
+                "143771",
+                "68245"
+              ]
+            },
+            "compute_apps": "3373155, GPU-794acbd7-6502-3004-bd43-ee56646a4e03\n3373155, GPU-a225c950-246f-d294-4fab-a8975061ed63\n3373155, GPU-8be52983-2fb1-0279-fa01-c794d65a9374\n3373155, GPU-9caafdc3-e69a-7092-719f-f5b0915c9269\n3307741, GPU-44814071-042b-1301-03e5-613a1530aaa1\n3307741, GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f\n3307741, GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568\n3307741, GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934\n"
+          },
+          "terminal": null,
+          "stages": {
+            "smoke50": {
+              "STARTED.json": {
+                "status": "RUNNING",
+                "started_utc": "2026-11-09T03:37:19.565670+00:00",
+                "owner": {
+                  "pid": 1126755,
+                  "start_ticks": 888175439
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_plain_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/smoke50/train_1794195439563845832.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "TRAINER_PID.json": {
+                "pid": 1126758,
+                "argv": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_plain_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "started_epoch": 1794195439.5983934
+              },
+              "EXIT.json": {
+                "returncode": 0,
+                "finished_epoch": 1794195833.2858217,
+                "trainer_pid": 1126758
+              },
+              "TERMINAL.json": {
+                "status": "COMPLETE",
+                "started_utc": "2026-11-09T03:37:19.565670+00:00",
+                "owner": {
+                  "pid": 1126755,
+                  "start_ticks": 888175439
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_plain_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/smoke50/train_1794195439563845832.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exit_code": 0,
+                "finite_logged_metrics": true,
+                "total_wall_s": 405.89243028126657,
+                "peak_gpu_used_mb": {
+                  "0": 68233,
+                  "1": 68231,
+                  "2": 68231,
+                  "3": 68231
+                },
+                "logged_s_per_it": [
+                  "2.7",
+                  "2.6",
+                  "2.7",
+                  "6.6",
+                  "6.6"
+                ],
+                "finished_utc": "2026-11-09T03:44:05.459287+00:00",
+                "oom": false
+              },
+              "log_tail": "31: fm_loss=0.0044, grad_norm=0.0616, loss=0.0044, param_norm=1805.5521\n\r\rStep 32: fm_loss=0.0080, grad_norm=0.0321, loss=0.0080, param_norm=1805.5521\n03:42:06.522 [I] Progress on: 32.0it/50.0it rate:2.7s/it remaining:00:48 elapsed:02:47 postfix:-  (1126758:tqdm_logging.py:145)\n\r\rStep 33: fm_loss=0.0035, grad_norm=0.0292, loss=0.0035, param_norm=1805.5521\n\r\rStep 34: fm_loss=0.0048, grad_norm=0.0375, loss=0.0048, param_norm=1805.5522\n\r\rStep 35: fm_loss=0.0047, grad_norm=0.0322, loss=0.0047, param_norm=1805.5521\n\r\rStep 36: fm_loss=0.0063, grad_norm=0.0549, loss=0.0063, param_norm=1805.5521\n03:42:17.120 [I] Progress on: 36.0it/50.0it rate:2.6s/it remaining:00:36 elapsed:02:58 postfix:-  (1126758:tqdm_logging.py:145)\n\r\rStep 37: fm_loss=0.0025, grad_norm=0.0838, loss=0.0025, param_norm=1805.5521\n\r\rStep 38: fm_loss=0.0080, grad_norm=0.0526, loss=0.0080, param_norm=1805.5521\n\r\rStep 39: fm_loss=0.0044, grad_norm=0.0279, loss=0.0044, param_norm=1805.5520\n\r\rStep 40: fm_loss=0.0074, grad_norm=0.0928, loss=0.0074, param_norm=1805.5521\n03:42:27.717 [I] Progress on: 40.0it/50.0it rate:2.7s/it remaining:00:26 elapsed:03:08 postfix:-  (1126758:tqdm_logging.py:145)\n\r\rStep 41: fm_loss=0.0034, grad_norm=0.0282, loss=0.0034, param_norm=1805.5521\n\r\rStep 42: fm_loss=0.0047, grad_norm=0.0527, loss=0.0047, param_norm=1805.5521\n\r\rStep 43: fm_loss=0.0032, grad_norm=0.0470, loss=0.0032, param_norm=1805.5521\n\r\rStep 44: fm_loss=0.0024, grad_norm=0.0394, loss=0.0024, param_norm=1805.5521\n03:42:38.307 [I] Progress on: 44.0it/50.0it rate:2.6s/it remaining:00:15 elapsed:03:19 postfix:-  (1126758:tqdm_logging.py:145)\n\r\rStep 45: fm_loss=0.0020, grad_norm=0.0510, loss=0.0020, param_norm=1805.5522\n\r\rStep 46: fm_loss=0.0026, grad_norm=0.0239, loss=0.0026, param_norm=1805.5522\n\r\rStep 47: fm_loss=0.0098, grad_norm=0.1588, loss=0.0098, param_norm=1805.5522\n\r\rStep 48: fm_loss=0.0062, grad_norm=0.0303, loss=0.0062, param_norm=1805.5521\n03:42:48.904 [I] Progress on: 48.0it/50.0it rate:2.7s/it remaining:00:05 elapsed:03:29 postfix:-  (1126758:tqdm_logging.py:145)\n\r\rStep 49: fm_loss=0.0023, grad_norm=0.0271, loss=0.0023, param_norm=1805.5522\n03:42:52.065 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (1126758:checkpoint_manager.py:1987)\n03:42:52.065 [I] [process=0] Saving checkpoint at step 50                                         (1126758:checkpoint_manager.py:1408)\n03:42:52.066 [I] [process=0] Started async saving checkpoint to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50. (1126758:async_checkpointer.py:439)\n03:42:52.068 [I] Using ThreadSafeKeyValueSignalingClient                                          (1126758:signaling_client.py:332)\n03:42:52.083 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0 (1126758:atomicity.py:144)\n03:42:52.089 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (1126758:atomicity.py:144)\n03:42:52.090 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (1126758:atomicity.py:144)\n03:42:52.090 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (1126758:atomicity.py:144)\n03:42:52.090 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195772085366741, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={\"item_handlers\": null, \"metrics\": {}, \"performance_metrics\": {}, \"init_timestamp_nsecs\": 1794195772085366741, \"commit_timestamp_nsecs\": null, \"custom_metadata\": {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1126758:checkpoint.py:186)\n03:42:52.119 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1126758:replica_slices.py:341)\n03:42:54.819 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1126758:replica_slices.py:341)\n03:42:54.842 [I] [process=0][thread=array_type_handler] Wrote 54 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (1126758:array_metadata_store.py:198)\n03:43:05.118 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 980.6 MiB/s (total bytes: 12.5 GiB) (time elapsed: 13 seconds) (per-host) (1126758:base_pytree_checkpoint_handler.py:114)\n03:43:05.119 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 2.9 GiB/s (total bytes: 37.5 GiB) (time elapsed: 13 seconds) (per-host) (1126758:base_pytree_checkpoint_handler.py:114)\n03:43:05.123 [I] [process=0][thread=async_save] Background save thread started.                   (1126758:async_checkpointer.py:77)\n03:43:05.123 [I] Finished blocking save in 13.06 seconds. Continuing to save asynchronously to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50. (1126758:async_checkpointer.py:548)\n03:43:05.124 [I] [process=0][thread=MainThread][step=50] Starting CheckpointManager Save Finalize thread=save_finalize (1126758:checkpoint_manager.py:1453)\n03:43:05.125 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (1126758:async_checkpointer.py:258)\n03:43:05.125 [I] {'step': 50, 'event_type': 'save', 'directory': '/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1794195772.0651834, 'wait_for_prev_duration_secs': 0.00012135505676269531, 'checkpointer_blocking_start_time': 1794195772.065703, 'checkpointer_blocking_duration_secs': 13.058358430862427, 'get_old_steps_start_time': 1794195785.12417, 'get_old_steps_duration_secs': 1.1444091796875e-05, 'checkpoint_manager_blocking_start_time': 1794195772.0649602, 'checkpoint_manager_blocking_duration_secs': 13.060895204544067} (1126758:standard_logger.py:34)\n03:43:05.126 [I] Progress on: 50.0it/50.0it rate:6.6s/it remaining:00:00 elapsed:03:46 postfix:-  (1126758:tqdm_logging.py:145)\n03:43:05.127 [I] Progress on: 50.0it/50.0it rate:6.6s/it remaining:00:00 elapsed:03:46 postfix:-  (1126758:tqdm_logging.py:145)\n03:43:05.128 [I] Waiting for checkpoint manager to finish                                         (1126758:train.py:303)\n03:43:05.128 [I] [process=0][thread=MainThread][step=50][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (1126758:checkpoint_manager.py:1998)\n03:43:05.712 [I] [process=0][thread=array_type_handler] Wrote 165 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (1126758:array_metadata_store.py:198)\n03:43:45.861 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 237.8 MiB/s (total bytes: 12.5 GiB) (time elapsed: 53 seconds) (per-host) (1126758:base_pytree_checkpoint_handler.py:114)\n03:43:46.025 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 711.4 MiB/s (total bytes: 37.5 GiB) (time elapsed: 53 seconds) (per-host) (1126758:base_pytree_checkpoint_handler.py:114)\n03:43:46.025 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (1126758:async_checkpointer.py:87)\n03:43:46.026 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195772085366741, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1126758:checkpoint.py:226)\n03:43:46.026 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/assets (1126758:atomicity.py:289)\n03:43:46.030 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195772085366741, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1126758:checkpoint.py:245)\n03:43:46.030 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (1126758:array_metadata_store.py:362)\n03:43:46.046 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/train_state (1126758:atomicity.py:289)\n03:43:46.049 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (1126758:array_metadata_store.py:362)\n03:43:46.133 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0/params (1126758:atomicity.py:289)\n03:43:46.135 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50.orbax-checkpoint-tmp-0 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50 (1126758:atomicity.py:289)\n03:43:46.138 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50`. (1126758:atomicity.py:573)\n03:43:46.138 [I] Finished asynchronous save (blocking + background) in 54.07 seconds to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/50 (1126758:async_checkpointer.py:412)\n03:43:46.138 [I] [process=0][thread=async_save] Background save thread done.                      (1126758:async_checkpointer.py:143)\n03:43:46.138 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (1126758:async_checkpointer.py:266)\n03:43:46.138 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (1126758:async_checkpointer.py:276)\n03:43:46.138 [I] [process=0][thread=save_finalize][step=50] CheckpointManager Save Finalize is syncing with other hosts... (1126758:checkpoint_manager.py:2095)\n03:43:46.139 [I] [process=0][thread=save_finalize][step=50] CheckpointManager Save Finalize is done on all hosts. (1126758:checkpoint_manager.py:2110)\n03:43:46.139 [I] [process=0][thread=MainThread][step=50][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=50. (1126758:checkpoint_manager.py:2010)\n"
+            },
+            "s1": {
+              "STARTED.json": {
+                "status": "RUNNING",
+                "started_utc": "2026-11-09T03:44:05.469648+00:00",
+                "owner": {
+                  "pid": 1133934,
+                  "start_ticks": 888216029
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_plain_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/s1/train_1794195845467806221.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "TRAINER_PID.json": {
+                "pid": 1133937,
+                "argv": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_plain_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "started_epoch": 1794195845.502944
+              },
+              "EXIT.json": {
+                "returncode": 0,
+                "finished_epoch": 1794198638.9829557,
+                "trainer_pid": 1133937
+              },
+              "TERMINAL.json": {
+                "status": "COMPLETE",
+                "started_utc": "2026-11-09T03:44:05.469648+00:00",
+                "owner": {
+                  "pid": 1133934,
+                  "start_ticks": 888216029
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_plain_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/s1/train_1794195845467806221.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "exit_code": 0,
+                "finite_logged_metrics": true,
+                "total_wall_s": 2801.567073557526,
+                "peak_gpu_used_mb": {
+                  "0": 68233,
+                  "1": 68231,
+                  "2": 68231,
+                  "3": 68231
+                },
+                "logged_s_per_it": [
+                  "2.6",
+                  "2.7",
+                  "2.6",
+                  "5.5",
+                  "5.5"
+                ],
+                "finished_utc": "2026-11-09T04:30:47.038358+00:00",
+                "oom": false
+              },
+              "log_tail": "tqdm_logging.py:145)\n04:24:53.463 [I] Progress on: 890it/1.00kit rate:2.7s/it remaining:04:54 elapsed:38:54 postfix:-  (1133937:tqdm_logging.py:145)\n04:25:03.617 [I] Progress on: 894it/1.00kit rate:2.6s/it remaining:04:35 elapsed:39:04 postfix:-  (1133937:tqdm_logging.py:145)\n04:25:14.370 [I] Progress on: 898it/1.00kit rate:2.7s/it remaining:04:32 elapsed:39:15 postfix:-  (1133937:tqdm_logging.py:145)\n\r\rStep 900: fm_loss=0.0020, grad_norm=0.0303, loss=0.0020, param_norm=1805.7500\n04:25:24.519 [I] Progress on: 902it/1.00kit rate:2.6s/it remaining:04:14 elapsed:39:25 postfix:-  (1133937:tqdm_logging.py:145)\n04:25:35.334 [I] Progress on: 906it/1.00kit rate:2.7s/it remaining:04:12 elapsed:39:36 postfix:-  (1133937:tqdm_logging.py:145)\n04:25:45.492 [I] Progress on: 910it/1.00kit rate:2.6s/it remaining:03:54 elapsed:39:46 postfix:-  (1133937:tqdm_logging.py:145)\n04:25:56.246 [I] Progress on: 914it/1.00kit rate:2.7s/it remaining:03:50 elapsed:39:57 postfix:-  (1133937:tqdm_logging.py:145)\n04:26:06.398 [I] Progress on: 918it/1.00kit rate:2.6s/it remaining:03:33 elapsed:40:07 postfix:-  (1133937:tqdm_logging.py:145)\n04:26:17.120 [I] Progress on: 922it/1.00kit rate:2.7s/it remaining:03:28 elapsed:40:18 postfix:-  (1133937:tqdm_logging.py:145)\n04:26:27.281 [I] Progress on: 926it/1.00kit rate:2.6s/it remaining:03:12 elapsed:40:28 postfix:-  (1133937:tqdm_logging.py:145)\n04:26:38.040 [I] Progress on: 930it/1.00kit rate:2.7s/it remaining:03:07 elapsed:40:39 postfix:-  (1133937:tqdm_logging.py:145)\n04:26:48.170 [I] Progress on: 934it/1.00kit rate:2.6s/it remaining:02:51 elapsed:40:49 postfix:-  (1133937:tqdm_logging.py:145)\n04:26:58.894 [I] Progress on: 938it/1.00kit rate:2.7s/it remaining:02:45 elapsed:40:59 postfix:-  (1133937:tqdm_logging.py:145)\n04:27:09.062 [I] Progress on: 942it/1.00kit rate:2.6s/it remaining:02:30 elapsed:41:10 postfix:-  (1133937:tqdm_logging.py:145)\n04:27:19.839 [I] Progress on: 946it/1.00kit rate:2.7s/it remaining:02:24 elapsed:41:20 postfix:-  (1133937:tqdm_logging.py:145)\n04:27:29.980 [I] Progress on: 950it/1.00kit rate:2.6s/it remaining:02:09 elapsed:41:30 postfix:-  (1133937:tqdm_logging.py:145)\n04:27:40.698 [I] Progress on: 954it/1.00kit rate:2.7s/it remaining:02:02 elapsed:41:41 postfix:-  (1133937:tqdm_logging.py:145)\n04:27:50.858 [I] Progress on: 958it/1.00kit rate:2.6s/it remaining:01:49 elapsed:41:51 postfix:-  (1133937:tqdm_logging.py:145)\n04:28:01.606 [I] Progress on: 962it/1.00kit rate:2.7s/it remaining:01:41 elapsed:42:02 postfix:-  (1133937:tqdm_logging.py:145)\n04:28:11.744 [I] Progress on: 966it/1.00kit rate:2.6s/it remaining:01:28 elapsed:42:12 postfix:-  (1133937:tqdm_logging.py:145)\n04:28:22.478 [I] Progress on: 970it/1.00kit rate:2.7s/it remaining:01:20 elapsed:42:23 postfix:-  (1133937:tqdm_logging.py:145)\n04:28:32.644 [I] Progress on: 974it/1.00kit rate:2.6s/it remaining:01:07 elapsed:42:33 postfix:-  (1133937:tqdm_logging.py:145)\n04:28:43.419 [I] Progress on: 978it/1.00kit rate:2.7s/it remaining:00:58 elapsed:42:44 postfix:-  (1133937:tqdm_logging.py:145)\n04:28:53.561 [I] Progress on: 982it/1.00kit rate:2.6s/it remaining:00:46 elapsed:42:54 postfix:-  (1133937:tqdm_logging.py:145)\n04:29:04.299 [I] Progress on: 986it/1.00kit rate:2.7s/it remaining:00:37 elapsed:43:05 postfix:-  (1133937:tqdm_logging.py:145)\n04:29:14.464 [I] Progress on: 990it/1.00kit rate:2.6s/it remaining:00:26 elapsed:43:15 postfix:-  (1133937:tqdm_logging.py:145)\n04:29:25.207 [I] Progress on: 994it/1.00kit rate:2.7s/it remaining:00:16 elapsed:43:26 postfix:-  (1133937:tqdm_logging.py:145)\n04:29:35.341 [I] Progress on: 998it/1.00kit rate:2.6s/it remaining:00:05 elapsed:43:36 postfix:-  (1133937:tqdm_logging.py:145)\n04:29:40.411 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (1133937:checkpoint_manager.py:1987)\n04:29:40.411 [I] [process=0] Saving checkpoint at step 1000                                       (1133937:checkpoint_manager.py:1408)\n04:29:40.412 [I] [process=0] Started async saving checkpoint to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000. (1133937:async_checkpointer.py:439)\n04:29:40.413 [I] Using ThreadSafeKeyValueSignalingClient                                          (1133937:signaling_client.py:332)\n04:29:40.415 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0 (1133937:atomicity.py:144)\n04:29:40.429 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (1133937:atomicity.py:144)\n04:29:40.429 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (1133937:atomicity.py:144)\n04:29:40.429 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (1133937:atomicity.py:144)\n04:29:40.430 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794198580425799013, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={\"item_handlers\": null, \"metrics\": {}, \"performance_metrics\": {}, \"init_timestamp_nsecs\": 1794198580425799013, \"commit_timestamp_nsecs\": null, \"custom_metadata\": {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1133937:checkpoint.py:186)\n04:29:40.456 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1133937:replica_slices.py:341)\n04:29:42.966 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1133937:replica_slices.py:341)\n04:29:42.984 [I] [process=0][thread=array_type_handler] Wrote 54 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (1133937:array_metadata_store.py:198)\n04:29:50.196 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 1.3 GiB/s (total bytes: 12.5 GiB) (time elapsed: 9 seconds) (per-host) (1133937:base_pytree_checkpoint_handler.py:114)\n04:29:50.207 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 3.8 GiB/s (total bytes: 37.5 GiB) (time elapsed: 9 seconds) (per-host) (1133937:base_pytree_checkpoint_handler.py:114)\n04:29:50.277 [I] [process=0][thread=async_save] Background save thread started.                   (1133937:async_checkpointer.py:77)\n04:29:50.279 [I] Finished blocking save in 9.87 seconds. Continuing to save asynchronously to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000. (1133937:async_checkpointer.py:548)\n04:29:50.279 [I] [process=0][thread=MainThread][step=1000] Starting CheckpointManager Save Finalize thread=save_finalize (1133937:checkpoint_manager.py:1453)\n04:29:50.280 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (1133937:async_checkpointer.py:258)\n04:29:50.287 [I] {'step': 1000, 'event_type': 'save', 'directory': '/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1794198580.4111133, 'wait_for_prev_duration_secs': 0.00012087821960449219, 'checkpointer_blocking_start_time': 1794198580.4116127, 'checkpointer_blocking_duration_secs': 9.86776852607727, 'get_old_steps_start_time': 1794198590.2794197, 'get_old_steps_duration_secs': 1.0728836059570312e-05, 'checkpoint_manager_blocking_start_time': 1794198580.4108849, 'checkpoint_manager_blocking_duration_secs': 9.87612247467041} (1133937:standard_logger.py:34)\n04:29:50.287 [I] Progress on: 1.00kit/1.00kit rate:5.5s/it remaining:00:00 elapsed:43:51 postfix:- (1133937:tqdm_logging.py:145)\n04:29:50.287 [I] Progress on: 1.00kit/1.00kit rate:5.5s/it remaining:00:00 elapsed:43:51 postfix:- (1133937:tqdm_logging.py:145)\n04:29:50.287 [I] Waiting for checkpoint manager to finish                                         (1133937:train.py:303)\n04:29:50.287 [I] [process=0][thread=MainThread][step=1000][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (1133937:checkpoint_manager.py:1998)\n04:29:50.329 [I] [process=0][thread=array_type_handler] Wrote 165 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (1133937:array_metadata_store.py:198)\n04:30:32.773 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 244.3 MiB/s (total bytes: 12.5 GiB) (time elapsed: 52 seconds) (per-host) (1133937:base_pytree_checkpoint_handler.py:114)\n04:30:32.773 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 733.1 MiB/s (total bytes: 37.5 GiB) (time elapsed: 52 seconds) (per-host) (1133937:base_pytree_checkpoint_handler.py:114)\n04:30:32.773 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (1133937:async_checkpointer.py:87)\n04:30:32.774 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794198580425799013, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1133937:checkpoint.py:226)\n04:30:32.775 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/assets (1133937:atomicity.py:289)\n04:30:32.777 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794198580425799013, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1133937:checkpoint.py:245)\n04:30:32.779 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (1133937:array_metadata_store.py:362)\n04:30:32.795 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/train_state (1133937:atomicity.py:289)\n04:30:32.798 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (1133937:array_metadata_store.py:362)\n04:30:32.811 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0/params (1133937:atomicity.py:289)\n04:30:32.812 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000.orbax-checkpoint-tmp-0 to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000 (1133937:atomicity.py:289)\n04:30:32.815 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000`. (1133937:atomicity.py:573)\n04:30:32.815 [I] Finished asynchronous save (blocking + background) in 52.40 seconds to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42_s1/1000 (1133937:async_checkpointer.py:412)\n04:30:32.815 [I] [process=0][thread=async_save] Background save thread done.                      (1133937:async_checkpointer.py:143)\n04:30:32.815 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (1133937:async_checkpointer.py:266)\n04:30:32.815 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (1133937:async_checkpointer.py:276)\n04:30:32.815 [I] [process=0][thread=save_finalize][step=1000] CheckpointManager Save Finalize is syncing with other hosts... (1133937:checkpoint_manager.py:2095)\n04:30:32.815 [I] [process=0][thread=save_finalize][step=1000] CheckpointManager Save Finalize is done on all hosts. (1133937:checkpoint_manager.py:2110)\n04:30:32.815 [I] [process=0][thread=MainThread][step=1000][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=1000. (1133937:checkpoint_manager.py:2010)\n"
+            },
+            "main": {
+              "STARTED.json": {
+                "status": "RUNNING",
+                "started_utc": "2026-11-09T04:30:47.048331+00:00",
+                "owner": {
+                  "pid": 1139639,
+                  "start_ticks": 888496187
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_plain_s42",
+                  "--stage",
+                  "main",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/main/train_1794198647046388342.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "TRAINER_PID.json": {
+                "pid": 1139644,
+                "argv": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_plain_s42",
+                  "--stage",
+                  "main",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "started_epoch": 1794198647.0812452
+              },
+              "log_tail": ":145)\n04:39:38.914 [I] Progress on: 137it/9.00kit rate:2.6s/it remaining:6:25:19 elapsed:06:52 postfix:- (1139644:tqdm_logging.py:145)\n04:39:49.198 [I] Progress on: 141it/9.00kit rate:2.5s/it remaining:6:15:54 elapsed:07:02 postfix:- (1139644:tqdm_logging.py:145)\n04:39:59.594 [I] Progress on: 145it/9.00kit rate:2.6s/it remaining:6:24:39 elapsed:07:12 postfix:- (1139644:tqdm_logging.py:145)\n04:40:09.863 [I] Progress on: 149it/9.00kit rate:2.5s/it remaining:6:15:18 elapsed:07:23 postfix:- (1139644:tqdm_logging.py:145)\n04:40:20.246 [I] Progress on: 153it/9.00kit rate:2.6s/it remaining:6:24:05 elapsed:07:33 postfix:- (1139644:tqdm_logging.py:145)\n04:40:30.535 [I] Progress on: 157it/9.00kit rate:2.5s/it remaining:6:15:19 elapsed:07:43 postfix:- (1139644:tqdm_logging.py:145)\n04:40:40.959 [I] Progress on: 161it/9.00kit rate:2.6s/it remaining:6:24:40 elapsed:07:54 postfix:- (1139644:tqdm_logging.py:145)\n04:40:51.227 [I] Progress on: 165it/9.00kit rate:2.5s/it remaining:6:14:42 elapsed:08:04 postfix:- (1139644:tqdm_logging.py:145)\n04:41:01.575 [I] Progress on: 169it/9.00kit rate:2.6s/it remaining:6:22:33 elapsed:08:14 postfix:- (1139644:tqdm_logging.py:145)\n04:41:11.850 [I] Progress on: 173it/9.00kit rate:2.5s/it remaining:6:14:05 elapsed:08:25 postfix:- (1139644:tqdm_logging.py:145)\n04:41:22.287 [I] Progress on: 177it/9.00kit rate:2.6s/it remaining:6:24:24 elapsed:08:35 postfix:- (1139644:tqdm_logging.py:145)\n04:41:32.562 [I] Progress on: 181it/9.00kit rate:2.5s/it remaining:6:14:18 elapsed:08:45 postfix:- (1139644:tqdm_logging.py:145)\n04:41:42.872 [I] Progress on: 185it/9.00kit rate:2.6s/it remaining:6:20:11 elapsed:08:56 postfix:- (1139644:tqdm_logging.py:145)\n04:41:53.145 [I] Progress on: 189it/9.00kit rate:2.5s/it remaining:6:12:59 elapsed:09:06 postfix:- (1139644:tqdm_logging.py:145)\n04:42:03.486 [I] Progress on: 193it/9.00kit rate:2.6s/it remaining:6:20:29 elapsed:09:16 postfix:- (1139644:tqdm_logging.py:145)\n04:42:13.747 [I] Progress on: 197it/9.00kit rate:2.5s/it remaining:6:12:38 elapsed:09:27 postfix:- (1139644:tqdm_logging.py:145)\n\r\rStep 200: fm_loss=0.0014, grad_norm=0.0295, loss=0.0014, param_norm=1805.7662\n04:42:24.009 [I] Progress on: 200it/9.00kit rate:2.6s/it remaining:6:23:23 elapsed:09:37 postfix:- (1139644:tqdm_logging.py:145)\n04:42:34.446 [I] Progress on: 205it/9.00kit rate:2.5s/it remaining:6:13:16 elapsed:09:47 postfix:- (1139644:tqdm_logging.py:145)\n04:42:44.871 [I] Progress on: 209it/9.00kit rate:2.6s/it remaining:6:23:09 elapsed:09:58 postfix:- (1139644:tqdm_logging.py:145)\n04:42:55.153 [I] Progress on: 213it/9.00kit rate:2.5s/it remaining:6:13:09 elapsed:10:08 postfix:- (1139644:tqdm_logging.py:145)\n04:43:05.565 [I] Progress on: 217it/9.00kit rate:2.6s/it remaining:6:22:09 elapsed:10:18 postfix:- (1139644:tqdm_logging.py:145)\n04:43:15.824 [I] Progress on: 221it/9.00kit rate:2.5s/it remaining:6:12:15 elapsed:10:29 postfix:- (1139644:tqdm_logging.py:145)\n04:43:26.201 [I] Progress on: 225it/9.00kit rate:2.6s/it remaining:6:20:43 elapsed:10:39 postfix:- (1139644:tqdm_logging.py:145)\n04:43:36.487 [I] Progress on: 229it/9.00kit rate:2.5s/it remaining:6:12:02 elapsed:10:49 postfix:- (1139644:tqdm_logging.py:145)\n04:43:46.899 [I] Progress on: 233it/9.00kit rate:2.6s/it remaining:6:21:19 elapsed:11:00 postfix:- (1139644:tqdm_logging.py:145)\n04:43:57.167 [I] Progress on: 237it/9.00kit rate:2.5s/it remaining:6:11:45 elapsed:11:10 postfix:- (1139644:tqdm_logging.py:145)\n04:44:07.591 [I] Progress on: 241it/9.00kit rate:2.6s/it remaining:6:21:47 elapsed:11:20 postfix:- (1139644:tqdm_logging.py:145)\n04:44:17.897 [I] Progress on: 245it/9.00kit rate:2.6s/it remaining:6:12:21 elapsed:11:31 postfix:- (1139644:tqdm_logging.py:145)\n04:44:28.332 [I] Progress on: 249it/9.00kit rate:2.6s/it remaining:6:21:38 elapsed:11:41 postfix:- (1139644:tqdm_logging.py:145)\n04:44:38.627 [I] Progress on: 253it/9.00kit rate:2.6s/it remaining:6:11:46 elapsed:11:51 postfix:- (1139644:tqdm_logging.py:145)\n04:44:48.931 [I] Progress on: 257it/9.00kit rate:2.6s/it remaining:6:17:02 elapsed:12:02 postfix:- (1139644:tqdm_logging.py:145)\n04:44:59.216 [I] Progress on: 261it/9.00kit rate:2.5s/it remaining:6:10:09 elapsed:12:12 postfix:- (1139644:tqdm_logging.py:145)\n04:45:09.533 [I] Progress on: 265it/9.00kit rate:2.6s/it remaining:6:16:46 elapsed:12:22 postfix:- (1139644:tqdm_logging.py:145)\n04:45:19.788 [I] Progress on: 269it/9.00kit rate:2.5s/it remaining:6:09:22 elapsed:12:33 postfix:- (1139644:tqdm_logging.py:145)\n04:45:30.191 [I] Progress on: 273it/9.00kit rate:2.6s/it remaining:6:18:51 elapsed:12:43 postfix:- (1139644:tqdm_logging.py:145)\n04:45:40.492 [I] Progress on: 277it/9.00kit rate:2.5s/it remaining:6:10:27 elapsed:12:53 postfix:- (1139644:tqdm_logging.py:145)\n04:45:50.887 [I] Progress on: 281it/9.00kit rate:2.6s/it remaining:6:19:03 elapsed:13:04 postfix:- (1139644:tqdm_logging.py:145)\n04:46:01.165 [I] Progress on: 285it/9.00kit rate:2.5s/it remaining:6:09:52 elapsed:13:14 postfix:- (1139644:tqdm_logging.py:145)\n04:46:11.625 [I] Progress on: 289it/9.00kit rate:2.6s/it remaining:6:20:28 elapsed:13:24 postfix:- (1139644:tqdm_logging.py:145)\n04:46:21.924 [I] Progress on: 293it/9.00kit rate:2.6s/it remaining:6:10:33 elapsed:13:35 postfix:- (1139644:tqdm_logging.py:145)\n04:46:32.311 [I] Progress on: 297it/9.00kit rate:2.6s/it remaining:6:18:11 elapsed:13:45 postfix:- (1139644:tqdm_logging.py:145)\n\r\rStep 300: fm_loss=0.0015, grad_norm=0.0290, loss=0.0015, param_norm=1805.7899\n04:46:42.561 [I] Progress on: 300it/9.00kit rate:2.6s/it remaining:6:13:30 elapsed:13:55 postfix:- (1139644:tqdm_logging.py:145)\n04:46:53.015 [I] Progress on: 305it/9.00kit rate:2.6s/it remaining:6:18:36 elapsed:14:06 postfix:- (1139644:tqdm_logging.py:145)\n04:47:03.307 [I] Progress on: 309it/9.00kit rate:2.5s/it remaining:6:09:10 elapsed:14:16 postfix:- (1139644:tqdm_logging.py:145)\n04:47:13.628 [I] Progress on: 313it/9.00kit rate:2.6s/it remaining:6:15:27 elapsed:14:26 postfix:- (1139644:tqdm_logging.py:145)\n04:47:23.902 [I] Progress on: 317it/9.00kit rate:2.5s/it remaining:6:07:45 elapsed:14:37 postfix:- (1139644:tqdm_logging.py:145)\n04:47:34.387 [I] Progress on: 321it/9.00kit rate:2.6s/it remaining:6:20:01 elapsed:14:47 postfix:- (1139644:tqdm_logging.py:145)\n04:47:44.664 [I] Progress on: 325it/9.00kit rate:2.6s/it remaining:6:08:41 elapsed:14:57 postfix:- (1139644:tqdm_logging.py:145)\n04:47:54.963 [I] Progress on: 329it/9.00kit rate:2.6s/it remaining:6:13:44 elapsed:15:08 postfix:- (1139644:tqdm_logging.py:145)\n04:48:05.234 [I] Progress on: 333it/9.00kit rate:2.5s/it remaining:6:06:52 elapsed:15:18 postfix:- (1139644:tqdm_logging.py:145)\n04:48:15.577 [I] Progress on: 337it/9.00kit rate:2.6s/it remaining:6:14:39 elapsed:15:28 postfix:- (1139644:tqdm_logging.py:145)\n04:48:25.842 [I] Progress on: 341it/9.00kit rate:2.5s/it remaining:6:06:43 elapsed:15:39 postfix:- (1139644:tqdm_logging.py:145)\n04:48:36.230 [I] Progress on: 345it/9.00kit rate:2.6s/it remaining:6:15:38 elapsed:15:49 postfix:- (1139644:tqdm_logging.py:145)\n04:48:46.507 [I] Progress on: 349it/9.00kit rate:2.5s/it remaining:6:06:56 elapsed:15:59 postfix:- (1139644:tqdm_logging.py:145)\n04:48:56.897 [I] Progress on: 353it/9.00kit rate:2.6s/it remaining:6:15:42 elapsed:16:10 postfix:- (1139644:tqdm_logging.py:145)\n04:49:07.170 [I] Progress on: 357it/9.00kit rate:2.5s/it remaining:6:06:39 elapsed:16:20 postfix:- (1139644:tqdm_logging.py:145)\n04:49:17.559 [I] Progress on: 361it/9.00kit rate:2.6s/it remaining:6:15:02 elapsed:16:30 postfix:- (1139644:tqdm_logging.py:145)\n04:49:27.836 [I] Progress on: 365it/9.00kit rate:2.5s/it remaining:6:06:25 elapsed:16:41 postfix:- (1139644:tqdm_logging.py:145)\n04:49:38.230 [I] Progress on: 369it/9.00kit rate:2.6s/it remaining:6:15:03 elapsed:16:51 postfix:- (1139644:tqdm_logging.py:145)\n04:49:48.523 [I] Progress on: 373it/9.00kit rate:2.5s/it remaining:6:06:15 elapsed:17:01 postfix:- (1139644:tqdm_logging.py:145)\n04:49:58.947 [I] Progress on: 377it/9.00kit rate:2.6s/it remaining:6:15:30 elapsed:17:12 postfix:- (1139644:tqdm_logging.py:145)\n04:50:09.242 [I] Progress on: 381it/9.00kit rate:2.5s/it remaining:6:06:17 elapsed:17:22 postfix:- (1139644:tqdm_logging.py:145)\n04:50:19.581 [I] Progress on: 385it/9.00kit rate:2.6s/it remaining:6:13:04 elapsed:17:32 postfix:- (1139644:tqdm_logging.py:145)\n04:50:29.857 [I] Progress on: 389it/9.00kit rate:2.5s/it remaining:6:04:58 elapsed:17:43 postfix:- (1139644:tqdm_logging.py:145)\n04:50:40.304 [I] Progress on: 393it/9.00kit rate:2.6s/it remaining:6:15:16 elapsed:17:53 postfix:- (1139644:tqdm_logging.py:145)\n04:50:50.589 [I] Progress on: 397it/9.00kit rate:2.5s/it remaining:6:05:23 elapsed:18:03 postfix:- (1139644:tqdm_logging.py:145)\n\r\rStep 400: fm_loss=0.0016, grad_norm=0.0283, loss=0.0016, param_norm=1805.8159\n04:51:00.761 [I] Progress on: 400it/9.00kit rate:2.6s/it remaining:6:11:15 elapsed:18:14 postfix:- (1139644:tqdm_logging.py:145)\n04:51:11.178 [I] Progress on: 405it/9.00kit rate:2.5s/it remaining:6:03:49 elapsed:18:24 postfix:- (1139644:tqdm_logging.py:145)\n04:51:21.505 [I] Progress on: 409it/9.00kit rate:2.6s/it remaining:6:10:49 elapsed:18:34 postfix:- (1139644:tqdm_logging.py:145)\n04:51:31.768 [I] Progress on: 413it/9.00kit rate:2.5s/it remaining:6:03:26 elapsed:18:45 postfix:- (1139644:tqdm_logging.py:145)\n04:51:42.156 [I] Progress on: 417it/9.00kit rate:2.6s/it remaining:6:12:26 elapsed:18:55 postfix:- (1139644:tqdm_logging.py:145)\n04:51:52.445 [I] Progress on: 421it/9.00kit rate:2.5s/it remaining:6:04:08 elapsed:19:05 postfix:- (1139644:tqdm_logging.py:145)\n04:52:02.824 [I] Progress on: 425it/9.00kit rate:2.6s/it remaining:6:12:16 elapsed:19:16 postfix:- (1139644:tqdm_logging.py:145)\n04:52:13.092 [I] Progress on: 429it/9.00kit rate:2.5s/it remaining:6:03:24 elapsed:19:26 postfix:- (1139644:tqdm_logging.py:145)\n04:52:23.487 [I] Progress on: 433it/9.00kit rate:2.6s/it remaining:6:12:00 elapsed:19:36 postfix:- (1139644:tqdm_logging.py:145)\n04:52:33.748 [I] Progress on: 437it/9.00kit rate:2.5s/it remaining:6:02:56 elapsed:19:47 postfix:- (1139644:tqdm_logging.py:145)\n04:52:44.142 [I] Progress on: 441it/9.00kit rate:2.6s/it remaining:6:11:48 elapsed:19:57 postfix:- (1139644:tqdm_logging.py:145)\n04:52:54.404 [I] Progress on: 445it/9.00kit rate:2.5s/it remaining:6:02:39 elapsed:20:07 postfix:- (1139644:tqdm_logging.py:145)\n04:53:04.813 [I] Progress on: 449it/9.00kit rate:2.6s/it remaining:6:11:46 elapsed:20:18 postfix:- (1139644:tqdm_logging.py:145)\n04:53:15.089 [I] Progress on: 453it/9.00kit rate:2.5s/it remaining:6:02:32 elapsed:20:28 postfix:- (1139644:tqdm_logging.py:145)\n04:53:25.423 [I] Progress on: 457it/9.00kit rate:2.6s/it remaining:6:09:32 elapsed:20:38 postfix:- (1139644:tqdm_logging.py:145)\n04:53:35.700 [I] Progress on: 461it/9.00kit rate:2.5s/it remaining:6:01:55 elapsed:20:48 postfix:- (1139644:tqdm_logging.py:145)\n04:53:46.138 [I] Progress on: 465it/9.00kit rate:2.6s/it remaining:6:11:51 elapsed:20:59 postfix:- (1139644:tqdm_logging.py:145)\n04:53:56.400 [I] Progress on: 469it/9.00kit rate:2.5s/it remaining:6:01:52 elapsed:21:09 postfix:- (1139644:tqdm_logging.py:145)\n04:54:06.729 [I] Progress on: 473it/9.00kit rate:2.6s/it remaining:6:08:14 elapsed:21:20 postfix:- (1139644:tqdm_logging.py:145)\n04:54:17.003 [I] Progress on: 477it/9.00kit rate:2.5s/it remaining:6:01:03 elapsed:21:30 postfix:- (1139644:tqdm_logging.py:145)\n04:54:27.332 [I] Progress on: 481it/9.00kit rate:2.6s/it remaining:6:07:52 elapsed:21:40 postfix:- (1139644:tqdm_logging.py:145)\n04:54:37.590 [I] Progress on: 485it/9.00kit rate:2.5s/it remaining:6:00:17 elapsed:21:50 postfix:- (1139644:tqdm_logging.py:145)\n04:54:47.959 [I] Progress on: 489it/9.00kit rate:2.6s/it remaining:6:08:46 elapsed:22:01 postfix:- (1139644:tqdm_logging.py:145)\n04:54:58.248 [I] Progress on: 493it/9.00kit rate:2.5s/it remaining:6:00:46 elapsed:22:11 postfix:- (1139644:tqdm_logging.py:145)\n04:55:08.615 [I] Progress on: 497it/9.00kit rate:2.6s/it remaining:6:08:45 elapsed:22:21 postfix:- (1139644:tqdm_logging.py:145)\n\r\rStep 500: fm_loss=0.0014, grad_norm=0.0302, loss=0.0014, param_norm=1805.8450\n04:55:18.860 [I] Progress on: 500it/9.00kit rate:2.6s/it remaining:6:04:36 elapsed:22:32 postfix:- (1139644:tqdm_logging.py:145)\n04:55:29.275 [I] Progress on: 505it/9.00kit rate:2.6s/it remaining:6:08:33 elapsed:22:42 postfix:- (1139644:tqdm_logging.py:145)\n04:55:39.535 [I] Progress on: 509it/9.00kit rate:2.5s/it remaining:5:59:44 elapsed:22:52 postfix:- (1139644:tqdm_logging.py:145)\n04:55:49.921 [I] Progress on: 513it/9.00kit rate:2.6s/it remaining:6:08:22 elapsed:23:03 postfix:- (1139644:tqdm_logging.py:145)\n04:56:00.190 [I] Progress on: 517it/9.00kit rate:2.5s/it remaining:5:59:35 elapsed:23:13 postfix:- (1139644:tqdm_logging.py:145)\n04:56:10.608 [I] Progress on: 521it/9.00kit rate:2.6s/it remaining:6:08:45 elapsed:23:23 postfix:- (1139644:tqdm_logging.py:145)\n04:56:20.883 [I] Progress on: 525it/9.00kit rate:2.5s/it remaining:5:59:33 elapsed:23:34 postfix:- (1139644:tqdm_logging.py:145)\n04:56:31.221 [I] Progress on: 529it/9.00kit rate:2.6s/it remaining:6:06:29 elapsed:23:44 postfix:- (1139644:tqdm_logging.py:145)\n04:56:41.494 [I] Progress on: 533it/9.00kit rate:2.5s/it remaining:5:58:44 elapsed:23:54 postfix:- (1139644:tqdm_logging.py:145)\n04:56:51.944 [I] Progress on: 537it/9.00kit rate:2.6s/it remaining:6:08:58 elapsed:24:05 postfix:- (1139644:tqdm_logging.py:145)\n04:57:02.262 [I] Progress on: 541it/9.00kit rate:2.6s/it remaining:5:59:53 elapsed:24:15 postfix:- (1139644:tqdm_logging.py:145)\n04:57:12.587 [I] Progress on: 545it/9.00kit rate:2.6s/it remaining:6:05:40 elapsed:24:25 postfix:- (1139644:tqdm_logging.py:145)\n04:57:22.862 [I] Progress on: 549it/9.00kit rate:2.5s/it remaining:5:58:09 elapsed:24:36 postfix:- (1139644:tqdm_logging.py:145)\n04:57:33.196 [I] Progress on: 553it/9.00kit rate:2.6s/it remaining:6:04:58 elapsed:24:46 postfix:- (1139644:tqdm_logging.py:145)\n04:57:43.464 [I] Progress on: 557it/9.00kit rate:2.5s/it remaining:5:57:41 elapsed:24:56 postfix:- (1139644:tqdm_logging.py:145)\n"
+            }
+          }
+        },
+        "curve4_20261109_bn_s42": {
+          "assignment": {
+            "utc": "2026-11-09T03:37:19.646984+00:00",
+            "host": "dsw-256310-866b558db4-kvnfm",
+            "gpus": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "owner": {
+              "pid": 1126738,
+              "start_ticks": 888175363
+            },
+            "job": {
+              "name": "curve4_20261109_bn_s42",
+              "priority": 1,
+              "group": "A",
+              "dataset": "curve4",
+              "model": "bottleneck",
+              "seed": 42,
+              "query_count": 32,
+              "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+              "eval_panels": [
+                "held8_r0",
+                "held8_r1",
+                "core160_e1"
+              ],
+              "held8_locked": false,
+              "steps": [
+                1000,
+                9000
+              ],
+              "batch_size": 64,
+              "fsdp_devices": 4,
+              "cf_fraction": 0.25
+            }
+          },
+          "current": {
+            "phase": "RUNNING_s1",
+            "utc": "2026-11-09T04:57:31.146026+00:00",
+            "owner": {
+              "pid": 1126738,
+              "start_ticks": 888175363
+            },
+            "child": {
+              "pid": 1134935,
+              "start_ticks": 888238347
+            },
+            "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_bn_s42/jobs/s1/train_1794196068649465727.log",
+            "cards": {
+              "0": [
+                "0",
+                "GPU-794acbd7-6502-3004-bd43-ee56646a4e03",
+                "143771",
+                "68231"
+              ],
+              "1": [
+                "1",
+                "GPU-a225c950-246f-d294-4fab-a8975061ed63",
+                "143771",
+                "68227"
+              ],
+              "2": [
+                "2",
+                "GPU-8be52983-2fb1-0279-fa01-c794d65a9374",
+                "143771",
+                "68227"
+              ],
+              "3": [
+                "3",
+                "GPU-9caafdc3-e69a-7092-719f-f5b0915c9269",
+                "143771",
+                "68227"
+              ],
+              "4": [
+                "4",
+                "GPU-44814071-042b-1301-03e5-613a1530aaa1",
+                "143771",
+                "68249"
+              ],
+              "5": [
+                "5",
+                "GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f",
+                "143771",
+                "68245"
+              ],
+              "6": [
+                "6",
+                "GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568",
+                "143771",
+                "68245"
+              ],
+              "7": [
+                "7",
+                "GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934",
+                "143771",
+                "68245"
+              ]
+            },
+            "compute_apps": "3373155, GPU-794acbd7-6502-3004-bd43-ee56646a4e03\n3373155, GPU-a225c950-246f-d294-4fab-a8975061ed63\n3373155, GPU-8be52983-2fb1-0279-fa01-c794d65a9374\n3373155, GPU-9caafdc3-e69a-7092-719f-f5b0915c9269\n3307741, GPU-44814071-042b-1301-03e5-613a1530aaa1\n3307741, GPU-ce8b4f88-5706-e7c2-9d99-78194536ef4f\n3307741, GPU-2c9cbcb5-99a7-de5d-8e7f-768952bbd568\n3307741, GPU-92fa2f3b-c808-568f-1c3f-5a7d095cd934\n"
+          },
+          "terminal": null,
+          "stages": {
+            "smoke50": {
+              "STARTED.json": {
+                "status": "RUNNING",
+                "started_utc": "2026-11-09T03:37:19.654202+00:00",
+                "owner": {
+                  "pid": 1126759,
+                  "start_ticks": 888175447
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_bn_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_bn_s42/jobs/smoke50/train_1794195439652515996.log",
+                "gpus": [
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              },
+              "TRAINER_PID.json": {
+                "pid": 1126762,
+                "argv": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_bn_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "started_epoch": 1794195439.684151
+              },
+              "EXIT.json": {
+                "returncode": 0,
+                "finished_epoch": 1794196052.1400728,
+                "trainer_pid": 1126762
+              },
+              "TERMINAL.json": {
+                "status": "COMPLETE",
+                "started_utc": "2026-11-09T03:37:19.654202+00:00",
+                "owner": {
+                  "pid": 1126759,
+                  "start_ticks": 888175447
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_bn_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_bn_s42/jobs/smoke50/train_1794195439652515996.log",
+                "gpus": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "exit_code": 0,
+                "finite_logged_metrics": true,
+                "total_wall_s": 628.9866680260748,
+                "peak_gpu_used_mb": {
+                  "4": 68253,
+                  "5": 68249,
+                  "6": 68249,
+                  "7": 68249
+                },
+                "logged_s_per_it": [
+                  "6.3",
+                  "6.3",
+                  "6.4",
+                  "10.3",
+                  "10.3"
+                ],
+                "finished_utc": "2026-11-09T03:47:48.642142+00:00",
+                "oom": false
+              },
+              "log_tail": " [I] Progress on: 34.0it/50.0it rate:6.5s/it remaining:01:43 elapsed:05:31 postfix:-  (1126762:tqdm_logging.py:145)\n\r\rStep 35: fm_loss=0.0388, grad_norm=0.5628, loss=0.0388, param_norm=1806.6528\n\r\rStep 36: fm_loss=0.0389, grad_norm=0.5419, loss=0.0389, param_norm=1806.6528\n03:45:02.679 [I] Progress on: 36.0it/50.0it rate:6.3s/it remaining:01:28 elapsed:05:43 postfix:-  (1126762:tqdm_logging.py:145)\n\r\rStep 37: fm_loss=0.0338, grad_norm=0.3253, loss=0.0338, param_norm=1806.6530\n\r\rStep 38: fm_loss=0.0380, grad_norm=0.3577, loss=0.0380, param_norm=1806.6531\n03:45:15.157 [I] Progress on: 38.0it/50.0it rate:6.3s/it remaining:01:15 elapsed:05:55 postfix:-  (1126762:tqdm_logging.py:145)\n\r\rStep 39: fm_loss=0.0361, grad_norm=0.2964, loss=0.0361, param_norm=1806.6530\n\r\rStep 40: fm_loss=0.0397, grad_norm=0.3716, loss=0.0397, param_norm=1806.6531\n03:45:28.093 [I] Progress on: 40.0it/50.0it rate:6.4s/it remaining:01:03 elapsed:06:08 postfix:-  (1126762:tqdm_logging.py:145)\n\r\rStep 41: fm_loss=0.0351, grad_norm=0.3567, loss=0.0351, param_norm=1806.6532\n\r\rStep 42: fm_loss=0.0313, grad_norm=0.4064, loss=0.0313, param_norm=1806.6533\n03:45:41.238 [I] Progress on: 42.0it/50.0it rate:6.5s/it remaining:00:51 elapsed:06:22 postfix:-  (1126762:tqdm_logging.py:145)\n\r\rStep 43: fm_loss=0.0343, grad_norm=0.4107, loss=0.0343, param_norm=1806.6532\n\r\rStep 44: fm_loss=0.0266, grad_norm=0.3751, loss=0.0266, param_norm=1806.6533\n03:45:53.713 [I] Progress on: 44.0it/50.0it rate:6.3s/it remaining:00:38 elapsed:06:34 postfix:-  (1126762:tqdm_logging.py:145)\n\r\rStep 45: fm_loss=0.0296, grad_norm=0.3663, loss=0.0296, param_norm=1806.6534\n\r\rStep 46: fm_loss=0.0376, grad_norm=0.4802, loss=0.0376, param_norm=1806.6537\n03:46:06.192 [I] Progress on: 46.0it/50.0it rate:6.3s/it remaining:00:25 elapsed:06:47 postfix:-  (1126762:tqdm_logging.py:145)\n\r\rStep 47: fm_loss=0.0443, grad_norm=0.4303, loss=0.0443, param_norm=1806.6538\n\r\rStep 48: fm_loss=0.0285, grad_norm=0.3432, loss=0.0285, param_norm=1806.6538\n03:46:19.154 [I] Progress on: 48.0it/50.0it rate:6.4s/it remaining:00:12 elapsed:06:59 postfix:-  (1126762:tqdm_logging.py:145)\n\r\rStep 49: fm_loss=0.0284, grad_norm=0.3296, loss=0.0284, param_norm=1806.6539\n03:46:26.088 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (1126762:checkpoint_manager.py:1987)\n03:46:26.089 [I] [process=0] Saving checkpoint at step 50                                         (1126762:checkpoint_manager.py:1408)\n03:46:26.090 [I] [process=0] Started async saving checkpoint to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50. (1126762:async_checkpointer.py:439)\n03:46:26.092 [I] Using ThreadSafeKeyValueSignalingClient                                          (1126762:signaling_client.py:332)\n03:46:26.094 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0 (1126762:atomicity.py:144)\n03:46:26.119 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (1126762:atomicity.py:144)\n03:46:26.119 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (1126762:atomicity.py:144)\n03:46:26.119 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (1126762:atomicity.py:144)\n03:46:26.120 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195986110270236, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={\"item_handlers\": null, \"metrics\": {}, \"performance_metrics\": {}, \"init_timestamp_nsecs\": 1794195986110270236, \"commit_timestamp_nsecs\": null, \"custom_metadata\": {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1126762:checkpoint.py:186)\n03:46:26.141 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1126762:replica_slices.py:341)\n03:46:28.849 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1126762:replica_slices.py:341)\n03:46:28.867 [I] [process=0][thread=array_type_handler] Wrote 56 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (1126762:array_metadata_store.py:198)\n03:46:39.027 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 989.2 MiB/s (total bytes: 12.5 GiB) (time elapsed: 12 seconds) (per-host) (1126762:base_pytree_checkpoint_handler.py:114)\n03:46:39.037 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 2.9 GiB/s (total bytes: 37.5 GiB) (time elapsed: 12 seconds) (per-host) (1126762:base_pytree_checkpoint_handler.py:114)\n03:46:39.039 [I] [process=0][thread=async_save] Background save thread started.                   (1126762:async_checkpointer.py:77)\n03:46:39.039 [I] Finished blocking save in 12.95 seconds. Continuing to save asynchronously to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50. (1126762:async_checkpointer.py:548)\n03:46:39.041 [I] [process=0][thread=MainThread][step=50] Starting CheckpointManager Save Finalize thread=save_finalize (1126762:checkpoint_manager.py:1453)\n03:46:39.043 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (1126762:async_checkpointer.py:258)\n03:46:39.044 [I] {'step': 50, 'event_type': 'save', 'directory': '/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1794195986.0888836, 'wait_for_prev_duration_secs': 0.00011420249938964844, 'checkpointer_blocking_start_time': 1794195986.0897672, 'checkpointer_blocking_duration_secs': 12.951673030853271, 'get_old_steps_start_time': 1794195999.0414734, 'get_old_steps_duration_secs': 5.7220458984375e-06, 'checkpoint_manager_blocking_start_time': 1794195986.0884178, 'checkpoint_manager_blocking_duration_secs': 12.955644607543945} (1126762:standard_logger.py:34)\n03:46:39.044 [I] Progress on: 50.0it/50.0it rate:10.3s/it remaining:00:00 elapsed:07:19 postfix:- (1126762:tqdm_logging.py:145)\n03:46:39.044 [I] Progress on: 50.0it/50.0it rate:10.3s/it remaining:00:00 elapsed:07:19 postfix:- (1126762:tqdm_logging.py:145)\n03:46:39.044 [I] Waiting for checkpoint manager to finish                                         (1126762:train.py:303)\n03:46:39.044 [I] [process=0][thread=MainThread][step=50][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (1126762:checkpoint_manager.py:1998)\n03:46:39.894 [I] [process=0][thread=array_type_handler] Wrote 171 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (1126762:array_metadata_store.py:198)\n03:47:20.204 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 236.4 MiB/s (total bytes: 12.5 GiB) (time elapsed: 54 seconds) (per-host) (1126762:base_pytree_checkpoint_handler.py:114)\n03:47:25.526 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 645.9 MiB/s (total bytes: 37.5 GiB) (time elapsed: 59 seconds) (per-host) (1126762:base_pytree_checkpoint_handler.py:114)\n03:47:25.526 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (1126762:async_checkpointer.py:87)\n03:47:25.527 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195986110270236, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1126762:checkpoint.py:226)\n03:47:25.527 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/assets (1126762:atomicity.py:289)\n03:47:25.531 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195986110270236, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1126762:checkpoint.py:245)\n03:47:25.531 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (1126762:array_metadata_store.py:362)\n03:47:25.548 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/train_state (1126762:atomicity.py:289)\n03:47:25.553 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (1126762:array_metadata_store.py:362)\n03:47:25.658 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0/params (1126762:atomicity.py:289)\n03:47:25.660 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50.orbax-checkpoint-tmp-0 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50 (1126762:atomicity.py:289)\n03:47:25.663 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50`. (1126762:atomicity.py:573)\n03:47:25.664 [I] Finished asynchronous save (blocking + background) in 59.57 seconds to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/50 (1126762:async_checkpointer.py:412)\n03:47:25.664 [I] [process=0][thread=async_save] Background save thread done.                      (1126762:async_checkpointer.py:143)\n03:47:25.664 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (1126762:async_checkpointer.py:266)\n03:47:25.664 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (1126762:async_checkpointer.py:276)\n03:47:25.664 [I] [process=0][thread=save_finalize][step=50] CheckpointManager Save Finalize is syncing with other hosts... (1126762:checkpoint_manager.py:2095)\n03:47:25.664 [I] [process=0][thread=save_finalize][step=50] CheckpointManager Save Finalize is done on all hosts. (1126762:checkpoint_manager.py:2110)\n03:47:25.664 [I] [process=0][thread=MainThread][step=50][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=50. (1126762:checkpoint_manager.py:2010)\n"
+            },
+            "s1": {
+              "STARTED.json": {
+                "status": "RUNNING",
+                "started_utc": "2026-11-09T03:47:48.651311+00:00",
+                "owner": {
+                  "pid": 1134935,
+                  "start_ticks": 888238347
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_bn_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curve4_20261109_bn_s42/jobs/s1/train_1794196068649465727.log",
+                "gpus": [
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              },
+              "TRAINER_PID.json": {
+                "pid": 1134939,
+                "argv": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "curve4_20261109_bn_s42",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "started_epoch": 1794196068.6835098
+              },
+              "log_tail": " on: 427it/1.00kit rate:6.3s/it remaining:1:00:34 elapsed:45:20 postfix:- (1134939:tqdm_logging.py:145)\n04:35:19.698 [I] Progress on: 429it/1.00kit rate:6.3s/it remaining:59:51 elapsed:45:33 postfix:-  (1134939:tqdm_logging.py:145)\n04:35:32.224 [I] Progress on: 431it/1.00kit rate:6.3s/it remaining:59:32 elapsed:45:45 postfix:-  (1134939:tqdm_logging.py:145)\n04:35:45.397 [I] Progress on: 433it/1.00kit rate:6.5s/it remaining:1:00:57 elapsed:45:58 postfix:- (1134939:tqdm_logging.py:145)\n04:35:57.864 [I] Progress on: 435it/1.00kit rate:6.3s/it remaining:59:42 elapsed:46:11 postfix:-  (1134939:tqdm_logging.py:145)\n04:36:10.331 [I] Progress on: 437it/1.00kit rate:6.3s/it remaining:58:58 elapsed:46:23 postfix:-  (1134939:tqdm_logging.py:145)\n04:36:22.853 [I] Progress on: 439it/1.00kit rate:6.3s/it remaining:58:40 elapsed:46:36 postfix:-  (1134939:tqdm_logging.py:145)\n04:36:36.081 [I] Progress on: 441it/1.00kit rate:6.5s/it remaining:1:00:13 elapsed:46:49 postfix:- (1134939:tqdm_logging.py:145)\n04:36:48.546 [I] Progress on: 443it/1.00kit rate:6.3s/it remaining:58:55 elapsed:47:02 postfix:-  (1134939:tqdm_logging.py:145)\n04:37:01.007 [I] Progress on: 445it/1.00kit rate:6.3s/it remaining:58:09 elapsed:47:14 postfix:-  (1134939:tqdm_logging.py:145)\n04:37:13.526 [I] Progress on: 447it/1.00kit rate:6.3s/it remaining:57:50 elapsed:47:27 postfix:-  (1134939:tqdm_logging.py:145)\n04:37:26.708 [I] Progress on: 449it/1.00kit rate:6.5s/it remaining:59:15 elapsed:47:40 postfix:-  (1134939:tqdm_logging.py:145)\n04:37:39.179 [I] Progress on: 451it/1.00kit rate:6.3s/it remaining:58:01 elapsed:47:52 postfix:-  (1134939:tqdm_logging.py:145)\n04:37:51.655 [I] Progress on: 453it/1.00kit rate:6.3s/it remaining:57:20 elapsed:48:05 postfix:-  (1134939:tqdm_logging.py:145)\n04:38:04.180 [I] Progress on: 455it/1.00kit rate:6.3s/it remaining:57:01 elapsed:48:17 postfix:-  (1134939:tqdm_logging.py:145)\n04:38:17.366 [I] Progress on: 457it/1.00kit rate:6.5s/it remaining:58:24 elapsed:48:30 postfix:-  (1134939:tqdm_logging.py:145)\n04:38:29.829 [I] Progress on: 459it/1.00kit rate:6.3s/it remaining:57:10 elapsed:48:43 postfix:-  (1134939:tqdm_logging.py:145)\n04:38:42.300 [I] Progress on: 461it/1.00kit rate:6.3s/it remaining:56:28 elapsed:48:55 postfix:-  (1134939:tqdm_logging.py:145)\n04:38:54.823 [I] Progress on: 463it/1.00kit rate:6.3s/it remaining:56:10 elapsed:49:08 postfix:-  (1134939:tqdm_logging.py:145)\n04:39:08.035 [I] Progress on: 465it/1.00kit rate:6.5s/it remaining:57:36 elapsed:49:21 postfix:-  (1134939:tqdm_logging.py:145)\n04:39:20.499 [I] Progress on: 467it/1.00kit rate:6.3s/it remaining:56:21 elapsed:49:34 postfix:-  (1134939:tqdm_logging.py:145)\n04:39:32.967 [I] Progress on: 469it/1.00kit rate:6.3s/it remaining:55:38 elapsed:49:46 postfix:-  (1134939:tqdm_logging.py:145)\n04:39:45.493 [I] Progress on: 471it/1.00kit rate:6.3s/it remaining:55:20 elapsed:49:59 postfix:-  (1134939:tqdm_logging.py:145)\n04:39:58.668 [I] Progress on: 473it/1.00kit rate:6.5s/it remaining:56:39 elapsed:50:12 postfix:-  (1134939:tqdm_logging.py:145)\n04:40:11.131 [I] Progress on: 475it/1.00kit rate:6.3s/it remaining:55:28 elapsed:50:24 postfix:-  (1134939:tqdm_logging.py:145)\n04:40:23.599 [I] Progress on: 477it/1.00kit rate:6.3s/it remaining:54:47 elapsed:50:37 postfix:-  (1134939:tqdm_logging.py:145)\n04:40:36.128 [I] Progress on: 479it/1.00kit rate:6.3s/it remaining:54:30 elapsed:50:49 postfix:-  (1134939:tqdm_logging.py:145)\n04:40:49.344 [I] Progress on: 481it/1.00kit rate:6.5s/it remaining:55:53 elapsed:51:02 postfix:-  (1134939:tqdm_logging.py:145)\n04:41:01.808 [I] Progress on: 483it/1.00kit rate:6.3s/it remaining:54:40 elapsed:51:15 postfix:-  (1134939:tqdm_logging.py:145)\n04:41:14.268 [I] Progress on: 485it/1.00kit rate:6.3s/it remaining:53:57 elapsed:51:27 postfix:-  (1134939:tqdm_logging.py:145)\n04:41:26.795 [I] Progress on: 487it/1.00kit rate:6.3s/it remaining:53:40 elapsed:51:40 postfix:-  (1134939:tqdm_logging.py:145)\n04:41:40.040 [I] Progress on: 489it/1.00kit rate:6.5s/it remaining:55:05 elapsed:51:53 postfix:-  (1134939:tqdm_logging.py:145)\n04:41:52.505 [I] Progress on: 491it/1.00kit rate:6.3s/it remaining:53:50 elapsed:52:06 postfix:-  (1134939:tqdm_logging.py:145)\n04:42:04.970 [I] Progress on: 493it/1.00kit rate:6.3s/it remaining:53:08 elapsed:52:18 postfix:-  (1134939:tqdm_logging.py:145)\n04:42:17.490 [I] Progress on: 495it/1.00kit rate:6.3s/it remaining:52:49 elapsed:52:31 postfix:-  (1134939:tqdm_logging.py:145)\n04:42:30.699 [I] Progress on: 497it/1.00kit rate:6.5s/it remaining:54:09 elapsed:52:44 postfix:-  (1134939:tqdm_logging.py:145)\n04:42:43.166 [I] Progress on: 499it/1.00kit rate:6.3s/it remaining:52:58 elapsed:52:56 postfix:-  (1134939:tqdm_logging.py:145)\n\r\rStep 500: fm_loss=0.0034, grad_norm=0.0544, loss=0.0034, param_norm=1806.7614\n04:42:55.609 [I] Progress on: 500it/1.00kit rate:6.3s/it remaining:52:35 elapsed:53:09 postfix:-  (1134939:tqdm_logging.py:145)\n04:43:08.166 [I] Progress on: 503it/1.00kit rate:6.3s/it remaining:52:00 elapsed:53:21 postfix:-  (1134939:tqdm_logging.py:145)\n04:43:21.354 [I] Progress on: 505it/1.00kit rate:6.5s/it remaining:53:15 elapsed:53:34 postfix:-  (1134939:tqdm_logging.py:145)\n04:43:33.816 [I] Progress on: 507it/1.00kit rate:6.3s/it remaining:52:06 elapsed:53:47 postfix:-  (1134939:tqdm_logging.py:145)\n04:43:46.287 [I] Progress on: 509it/1.00kit rate:6.3s/it remaining:51:26 elapsed:53:59 postfix:-  (1134939:tqdm_logging.py:145)\n04:43:58.822 [I] Progress on: 511it/1.00kit rate:6.3s/it remaining:51:10 elapsed:54:12 postfix:-  (1134939:tqdm_logging.py:145)\n04:44:12.031 [I] Progress on: 513it/1.00kit rate:6.5s/it remaining:52:27 elapsed:54:25 postfix:-  (1134939:tqdm_logging.py:145)\n04:44:24.501 [I] Progress on: 515it/1.00kit rate:6.3s/it remaining:51:18 elapsed:54:38 postfix:-  (1134939:tqdm_logging.py:145)\n04:44:36.966 [I] Progress on: 517it/1.00kit rate:6.3s/it remaining:50:37 elapsed:54:50 postfix:-  (1134939:tqdm_logging.py:145)\n04:44:49.488 [I] Progress on: 519it/1.00kit rate:6.3s/it remaining:50:19 elapsed:55:03 postfix:-  (1134939:tqdm_logging.py:145)\n04:45:02.684 [I] Progress on: 521it/1.00kit rate:6.5s/it remaining:51:32 elapsed:55:16 postfix:-  (1134939:tqdm_logging.py:145)\n04:45:15.148 [I] Progress on: 523it/1.00kit rate:6.3s/it remaining:50:25 elapsed:55:28 postfix:-  (1134939:tqdm_logging.py:145)\n04:45:27.613 [I] Progress on: 525it/1.00kit rate:6.3s/it remaining:49:45 elapsed:55:41 postfix:-  (1134939:tqdm_logging.py:145)\n04:45:40.138 [I] Progress on: 527it/1.00kit rate:6.3s/it remaining:49:28 elapsed:55:53 postfix:-  (1134939:tqdm_logging.py:145)\n04:45:53.323 [I] Progress on: 529it/1.00kit rate:6.5s/it remaining:50:39 elapsed:56:06 postfix:-  (1134939:tqdm_logging.py:145)\n04:46:05.789 [I] Progress on: 531it/1.00kit rate:6.3s/it remaining:49:33 elapsed:56:19 postfix:-  (1134939:tqdm_logging.py:145)\n04:46:18.253 [I] Progress on: 533it/1.00kit rate:6.3s/it remaining:48:55 elapsed:56:31 postfix:-  (1134939:tqdm_logging.py:145)\n04:46:30.773 [I] Progress on: 535it/1.00kit rate:6.3s/it remaining:48:37 elapsed:56:44 postfix:-  (1134939:tqdm_logging.py:145)\n04:46:43.947 [I] Progress on: 537it/1.00kit rate:6.4s/it remaining:49:46 elapsed:56:57 postfix:-  (1134939:tqdm_logging.py:145)\n04:46:56.412 [I] Progress on: 539it/1.00kit rate:6.3s/it remaining:48:42 elapsed:57:09 postfix:-  (1134939:tqdm_logging.py:145)\n04:47:08.879 [I] Progress on: 541it/1.00kit rate:6.3s/it remaining:48:04 elapsed:57:22 postfix:-  (1134939:tqdm_logging.py:145)\n04:47:21.400 [I] Progress on: 543it/1.00kit rate:6.3s/it remaining:47:47 elapsed:57:34 postfix:-  (1134939:tqdm_logging.py:145)\n04:47:34.614 [I] Progress on: 545it/1.00kit rate:6.5s/it remaining:48:59 elapsed:57:48 postfix:-  (1134939:tqdm_logging.py:145)\n04:47:47.080 [I] Progress on: 547it/1.00kit rate:6.3s/it remaining:47:53 elapsed:58:00 postfix:-  (1134939:tqdm_logging.py:145)\n04:47:59.545 [I] Progress on: 549it/1.00kit rate:6.3s/it remaining:47:15 elapsed:58:13 postfix:-  (1134939:tqdm_logging.py:145)\n04:48:12.075 [I] Progress on: 551it/1.00kit rate:6.3s/it remaining:46:58 elapsed:58:25 postfix:-  (1134939:tqdm_logging.py:145)\n04:48:25.275 [I] Progress on: 553it/1.00kit rate:6.5s/it remaining:48:06 elapsed:58:38 postfix:-  (1134939:tqdm_logging.py:145)\n04:48:37.739 [I] Progress on: 555it/1.00kit rate:6.3s/it remaining:47:02 elapsed:58:51 postfix:-  (1134939:tqdm_logging.py:145)\n04:48:50.203 [I] Progress on: 557it/1.00kit rate:6.3s/it remaining:46:24 elapsed:59:03 postfix:-  (1134939:tqdm_logging.py:145)\n04:49:02.727 [I] Progress on: 559it/1.00kit rate:6.3s/it remaining:46:07 elapsed:59:16 postfix:-  (1134939:tqdm_logging.py:145)\n04:49:15.937 [I] Progress on: 561it/1.00kit rate:6.5s/it remaining:47:15 elapsed:59:29 postfix:-  (1134939:tqdm_logging.py:145)\n04:49:28.399 [I] Progress on: 563it/1.00kit rate:6.3s/it remaining:46:11 elapsed:59:41 postfix:-  (1134939:tqdm_logging.py:145)\n04:49:40.860 [I] Progress on: 565it/1.00kit rate:6.3s/it remaining:45:34 elapsed:59:54 postfix:-  (1134939:tqdm_logging.py:145)\n04:49:53.385 [I] Progress on: 567it/1.00kit rate:6.3s/it remaining:45:17 elapsed:1:00:06 postfix:- (1134939:tqdm_logging.py:145)\n04:50:06.559 [I] Progress on: 569it/1.00kit rate:6.5s/it remaining:46:20 elapsed:1:00:20 postfix:- (1134939:tqdm_logging.py:145)\n04:50:19.027 [I] Progress on: 571it/1.00kit rate:6.3s/it remaining:45:19 elapsed:1:00:32 postfix:- (1134939:tqdm_logging.py:145)\n04:50:31.489 [I] Progress on: 573it/1.00kit rate:6.3s/it remaining:44:43 elapsed:1:00:45 postfix:- (1134939:tqdm_logging.py:145)\n04:50:44.012 [I] Progress on: 575it/1.00kit rate:6.3s/it remaining:44:27 elapsed:1:00:57 postfix:- (1134939:tqdm_logging.py:145)\n04:50:57.196 [I] Progress on: 577it/1.00kit rate:6.5s/it remaining:45:29 elapsed:1:01:10 postfix:- (1134939:tqdm_logging.py:145)\n04:51:09.659 [I] Progress on: 579it/1.00kit rate:6.3s/it remaining:44:29 elapsed:1:01:23 postfix:- (1134939:tqdm_logging.py:145)\n04:51:22.127 [I] Progress on: 581it/1.00kit rate:6.3s/it remaining:43:53 elapsed:1:01:35 postfix:- (1134939:tqdm_logging.py:145)\n04:51:34.652 [I] Progress on: 583it/1.00kit rate:6.3s/it remaining:43:37 elapsed:1:01:48 postfix:- (1134939:tqdm_logging.py:145)\n04:51:47.820 [I] Progress on: 585it/1.00kit rate:6.4s/it remaining:44:36 elapsed:1:02:01 postfix:- (1134939:tqdm_logging.py:145)\n04:52:00.283 [I] Progress on: 587it/1.00kit rate:6.3s/it remaining:43:37 elapsed:1:02:13 postfix:- (1134939:tqdm_logging.py:145)\n04:52:12.752 [I] Progress on: 589it/1.00kit rate:6.3s/it remaining:43:03 elapsed:1:02:26 postfix:- (1134939:tqdm_logging.py:145)\n04:52:25.283 [I] Progress on: 591it/1.00kit rate:6.3s/it remaining:42:47 elapsed:1:02:38 postfix:- (1134939:tqdm_logging.py:145)\n04:52:38.448 [I] Progress on: 593it/1.00kit rate:6.4s/it remaining:43:44 elapsed:1:02:51 postfix:- (1134939:tqdm_logging.py:145)\n04:52:50.912 [I] Progress on: 595it/1.00kit rate:6.3s/it remaining:42:46 elapsed:1:03:04 postfix:- (1134939:tqdm_logging.py:145)\n04:53:03.372 [I] Progress on: 597it/1.00kit rate:6.3s/it remaining:42:12 elapsed:1:03:16 postfix:- (1134939:tqdm_logging.py:145)\n04:53:15.889 [I] Progress on: 599it/1.00kit rate:6.3s/it remaining:41:55 elapsed:1:03:29 postfix:- (1134939:tqdm_logging.py:145)\n\r\rStep 600: fm_loss=0.0033, grad_norm=0.0545, loss=0.0033, param_norm=1806.7903\n04:53:28.512 [I] Progress on: 600it/1.00kit rate:6.3s/it remaining:42:06 elapsed:1:03:42 postfix:- (1134939:tqdm_logging.py:145)\n04:53:41.531 [I] Progress on: 603it/1.00kit rate:6.3s/it remaining:41:56 elapsed:1:03:55 postfix:- (1134939:tqdm_logging.py:145)\n04:53:54.001 [I] Progress on: 605it/1.00kit rate:6.3s/it remaining:41:22 elapsed:1:04:07 postfix:- (1134939:tqdm_logging.py:145)\n04:54:06.523 [I] Progress on: 607it/1.00kit rate:6.3s/it remaining:41:06 elapsed:1:04:20 postfix:- (1134939:tqdm_logging.py:145)\n04:54:19.689 [I] Progress on: 609it/1.00kit rate:6.4s/it remaining:42:01 elapsed:1:04:33 postfix:- (1134939:tqdm_logging.py:145)\n04:54:32.157 [I] Progress on: 611it/1.00kit rate:6.3s/it remaining:41:05 elapsed:1:04:45 postfix:- (1134939:tqdm_logging.py:145)\n04:54:44.623 [I] Progress on: 613it/1.00kit rate:6.3s/it remaining:40:32 elapsed:1:04:58 postfix:- (1134939:tqdm_logging.py:145)\n04:54:57.145 [I] Progress on: 615it/1.00kit rate:6.3s/it remaining:40:15 elapsed:1:05:10 postfix:- (1134939:tqdm_logging.py:145)\n04:55:10.318 [I] Progress on: 617it/1.00kit rate:6.4s/it remaining:41:10 elapsed:1:05:23 postfix:- (1134939:tqdm_logging.py:145)\n04:55:22.784 [I] Progress on: 619it/1.00kit rate:6.3s/it remaining:40:15 elapsed:1:05:36 postfix:- (1134939:tqdm_logging.py:145)\n04:55:35.252 [I] Progress on: 621it/1.00kit rate:6.3s/it remaining:39:42 elapsed:1:05:48 postfix:- (1134939:tqdm_logging.py:145)\n04:55:47.844 [I] Progress on: 623it/1.00kit rate:6.3s/it remaining:39:33 elapsed:1:06:01 postfix:- (1134939:tqdm_logging.py:145)\n04:56:01.042 [I] Progress on: 625it/1.00kit rate:6.5s/it remaining:40:24 elapsed:1:06:14 postfix:- (1134939:tqdm_logging.py:145)\n04:56:13.505 [I] Progress on: 627it/1.00kit rate:6.3s/it remaining:39:27 elapsed:1:06:27 postfix:- (1134939:tqdm_logging.py:145)\n04:56:25.970 [I] Progress on: 629it/1.00kit rate:6.3s/it remaining:38:52 elapsed:1:06:39 postfix:- (1134939:tqdm_logging.py:145)\n04:56:38.495 [I] Progress on: 631it/1.00kit rate:6.3s/it remaining:38:36 elapsed:1:06:52 postfix:- (1134939:tqdm_logging.py:145)\n04:56:51.707 [I] Progress on: 633it/1.00kit rate:6.5s/it remaining:39:30 elapsed:1:07:05 postfix:- (1134939:tqdm_logging.py:145)\n04:57:04.173 [I] Progress on: 635it/1.00kit rate:6.3s/it remaining:38:35 elapsed:1:07:17 postfix:- (1134939:tqdm_logging.py:145)\n04:57:16.636 [I] Progress on: 637it/1.00kit rate:6.3s/it remaining:38:02 elapsed:1:07:30 postfix:- (1134939:tqdm_logging.py:145)\n04:57:29.160 [I] Progress on: 639it/1.00kit rate:6.3s/it remaining:37:45 elapsed:1:07:42 postfix:- (1134939:tqdm_logging.py:145)\n04:57:42.360 [I] Progress on: 641it/1.00kit rate:6.5s/it remaining:38:38 elapsed:1:07:55 postfix:- (1134939:tqdm_logging.py:145)\n"
+            }
+          }
+        },
+        "curveall_20261109_plain_s42": {
+          "assignment": null,
+          "current": null,
+          "terminal": null,
+          "stages": {}
+        },
+        "curveall_20261109_bn_s42": {
+          "assignment": null,
+          "current": null,
+          "terminal": null,
+          "stages": {}
+        },
+        "small8_20261109_plain_s43": {
+          "assignment": {
+            "utc": "2026-11-09T03:39:05.276690+00:00",
+            "host": "dsw-256313-7c5577578f-l44qk",
+            "gpus": [
+              0,
+              1,
+              2,
+              5
+            ],
+            "owner": {
+              "pid": 4113964,
+              "start_ticks": 888183360
+            },
+            "job": {
+              "name": "small8_20261109_plain_s43",
+              "priority": 4,
+              "group": "B",
+              "dataset": "small8",
+              "model": "plain",
+              "seed": 43,
+              "query_count": 0,
+              "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+              "eval_panels": [
+                "held8_r0",
+                "held8_r1",
+                "core160_e1"
+              ],
+              "held8_locked": false,
+              "steps": [
+                1000,
+                9000
+              ],
+              "batch_size": 64,
+              "fsdp_devices": 4,
+              "cf_fraction": 0.25
+            }
+          },
+          "current": {
+            "phase": "RUNNING_main",
+            "utc": "2026-11-09T04:57:41.886965+00:00",
+            "owner": {
+              "pid": 4113964,
+              "start_ticks": 888183360
+            },
+            "child": {
+              "pid": 241262,
+              "start_ticks": 888505333
+            },
+            "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/main/train_1794198764473072746.log",
+            "cards": {
+              "0": [
+                "0",
+                "GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51",
+                "143771",
+                "68231"
+              ],
+              "1": [
+                "1",
+                "GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0",
+                "143771",
+                "68227"
+              ],
+              "2": [
+                "2",
+                "GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0",
+                "143771",
+                "68227"
+              ],
+              "3": [
+                "3",
+                "GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0",
+                "143771",
+                "16811"
+              ],
+              "4": [
+                "4",
+                "GPU-c2c912cf-e8f2-e913-5dde-2814948af12a",
+                "143771",
+                "16847"
+              ],
+              "5": [
+                "5",
+                "GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6",
+                "143771",
+                "68227"
+              ],
+              "6": [
+                "6",
+                "GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568",
+                "143771",
+                "23221"
+              ],
+              "7": [
+                "7",
+                "GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c",
+                "143771",
+                "16791"
+              ]
+            },
+            "compute_apps": "653786, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51\n653786, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0\n653786, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0\n364635, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0\n364636, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a\n653786, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6\n364637, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n4113592, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n1949063, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568\n364638, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c\n"
+          },
+          "terminal": null,
+          "stages": {
+            "smoke50": {
+              "STARTED.json": {
+                "status": "RUNNING",
+                "started_utc": "2026-11-09T03:39:05.285074+00:00",
+                "owner": {
+                  "pid": 4119089,
+                  "start_ticks": 888183414
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "small8_20261109_plain_s43",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/smoke50/train_1794195545282879066.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  5
+                ]
+              },
+              "TRAINER_PID.json": {
+                "pid": 4119410,
+                "argv": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "small8_20261109_plain_s43",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "started_epoch": 1794195545.3183289
+              },
+              "EXIT.json": {
+                "returncode": 0,
+                "finished_epoch": 1794195922.6747377,
+                "trainer_pid": 4119410
+              },
+              "TERMINAL.json": {
+                "status": "COMPLETE",
+                "started_utc": "2026-11-09T03:39:05.285074+00:00",
+                "owner": {
+                  "pid": 4119089,
+                  "start_ticks": 888183414
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "small8_20261109_plain_s43",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+                  "--fsdp-devices",
+                  "4",
+                  "--smoke-steps",
+                  "50"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/smoke50/train_1794195545282879066.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  5
+                ],
+                "exit_code": 0,
+                "finite_logged_metrics": true,
+                "total_wall_s": 384.60507358796895,
+                "peak_gpu_used_mb": {
+                  "0": 68233,
+                  "1": 68231,
+                  "2": 68231,
+                  "5": 68231
+                },
+                "logged_s_per_it": [
+                  "2.6",
+                  "2.5",
+                  "2.7",
+                  "7.0",
+                  "7.0"
+                ],
+                "finished_utc": "2026-11-09T03:45:29.891272+00:00",
+                "oom": false
+              },
+              "log_tail": "1: fm_loss=0.0038, grad_norm=0.0535, loss=0.0038, param_norm=1805.5520\n\r\rStep 32: fm_loss=0.0119, grad_norm=0.0542, loss=0.0119, param_norm=1805.5520\n03:43:35.545 [I] Progress on: 32.0it/50.0it rate:2.7s/it remaining:00:47 elapsed:02:24 postfix:-  (4119410:tqdm_logging.py:145)\n\r\rStep 33: fm_loss=0.0034, grad_norm=0.0395, loss=0.0034, param_norm=1805.5521\n\r\rStep 34: fm_loss=0.0095, grad_norm=0.0733, loss=0.0095, param_norm=1805.5520\n\r\rStep 35: fm_loss=0.0057, grad_norm=0.0637, loss=0.0057, param_norm=1805.5520\n\r\rStep 36: fm_loss=0.0073, grad_norm=0.0655, loss=0.0073, param_norm=1805.5521\n03:43:45.950 [I] Progress on: 36.0it/50.0it rate:2.6s/it remaining:00:36 elapsed:02:35 postfix:-  (4119410:tqdm_logging.py:145)\n\r\rStep 37: fm_loss=0.0050, grad_norm=0.0556, loss=0.0050, param_norm=1805.5521\n\r\rStep 38: fm_loss=0.0024, grad_norm=0.0445, loss=0.0024, param_norm=1805.5521\n\r\rStep 39: fm_loss=0.0075, grad_norm=0.0451, loss=0.0075, param_norm=1805.5521\n\r\rStep 40: fm_loss=0.0039, grad_norm=0.0401, loss=0.0039, param_norm=1805.5520\n03:43:56.269 [I] Progress on: 40.0it/50.0it rate:2.6s/it remaining:00:26 elapsed:02:45 postfix:-  (4119410:tqdm_logging.py:145)\n\r\rStep 41: fm_loss=0.0086, grad_norm=0.1825, loss=0.0086, param_norm=1805.5521\n\r\rStep 42: fm_loss=0.0076, grad_norm=0.0423, loss=0.0076, param_norm=1805.5520\n\r\rStep 43: fm_loss=0.0108, grad_norm=0.0492, loss=0.0108, param_norm=1805.5521\n\r\rStep 44: fm_loss=0.0077, grad_norm=0.0471, loss=0.0077, param_norm=1805.5520\n03:44:06.466 [I] Progress on: 44.0it/50.0it rate:2.5s/it remaining:00:15 elapsed:02:55 postfix:-  (4119410:tqdm_logging.py:145)\n\r\rStep 45: fm_loss=0.0030, grad_norm=0.0448, loss=0.0030, param_norm=1805.5520\n\r\rStep 46: fm_loss=0.0039, grad_norm=0.0327, loss=0.0039, param_norm=1805.5521\n\r\rStep 47: fm_loss=0.0049, grad_norm=0.0651, loss=0.0049, param_norm=1805.5521\n\r\rStep 48: fm_loss=0.0031, grad_norm=0.0190, loss=0.0031, param_norm=1805.5522\n03:44:16.980 [I] Progress on: 48.0it/50.0it rate:2.7s/it remaining:00:05 elapsed:03:06 postfix:-  (4119410:tqdm_logging.py:145)\n\r\rStep 49: fm_loss=0.0046, grad_norm=0.0834, loss=0.0046, param_norm=1805.5521\n03:44:19.786 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (4119410:checkpoint_manager.py:1987)\n03:44:19.786 [I] [process=0] Saving checkpoint at step 50                                         (4119410:checkpoint_manager.py:1408)\n03:44:19.787 [I] [process=0] Started async saving checkpoint to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50. (4119410:async_checkpointer.py:439)\n03:44:19.789 [I] Using ThreadSafeKeyValueSignalingClient                                          (4119410:signaling_client.py:332)\n03:44:19.791 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0 (4119410:atomicity.py:144)\n03:44:19.804 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (4119410:atomicity.py:144)\n03:44:19.804 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (4119410:atomicity.py:144)\n03:44:19.805 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (4119410:atomicity.py:144)\n03:44:19.805 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195859801862922, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={\"item_handlers\": null, \"metrics\": {}, \"performance_metrics\": {}, \"init_timestamp_nsecs\": 1794195859801862922, \"commit_timestamp_nsecs\": null, \"custom_metadata\": {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (4119410:checkpoint.py:186)\n03:44:19.836 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (4119410:replica_slices.py:341)\n03:44:22.793 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (4119410:replica_slices.py:341)\n03:44:22.815 [I] [process=0][thread=array_type_handler] Wrote 54 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (4119410:array_metadata_store.py:198)\n03:44:34.199 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 887.9 MiB/s (total bytes: 12.5 GiB) (time elapsed: 14 seconds) (per-host) (4119410:base_pytree_checkpoint_handler.py:114)\n03:44:34.210 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 2.6 GiB/s (total bytes: 37.5 GiB) (time elapsed: 14 seconds) (per-host) (4119410:base_pytree_checkpoint_handler.py:114)\n03:44:34.219 [I] [process=0][thread=async_save] Background save thread started.                   (4119410:async_checkpointer.py:77)\n03:44:34.220 [I] Finished blocking save in 14.43 seconds. Continuing to save asynchronously to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50. (4119410:async_checkpointer.py:548)\n03:44:34.221 [I] [process=0][thread=MainThread][step=50] Starting CheckpointManager Save Finalize thread=save_finalize (4119410:checkpoint_manager.py:1453)\n03:44:34.222 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (4119410:async_checkpointer.py:258)\n03:44:34.222 [I] {'step': 50, 'event_type': 'save', 'directory': '/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1794195859.786299, 'wait_for_prev_duration_secs': 0.00010466575622558594, 'checkpointer_blocking_start_time': 1794195859.7868173, 'checkpointer_blocking_duration_secs': 14.434635400772095, 'get_old_steps_start_time': 1794195874.2215111, 'get_old_steps_duration_secs': 1.1444091796875e-05, 'checkpoint_manager_blocking_start_time': 1794195859.7860763, 'checkpoint_manager_blocking_duration_secs': 14.43630313873291} (4119410:standard_logger.py:34)\n03:44:34.222 [I] Progress on: 50.0it/50.0it rate:7.0s/it remaining:00:00 elapsed:03:23 postfix:-  (4119410:tqdm_logging.py:145)\n03:44:34.222 [I] Progress on: 50.0it/50.0it rate:7.0s/it remaining:00:00 elapsed:03:23 postfix:-  (4119410:tqdm_logging.py:145)\n03:44:34.222 [I] Waiting for checkpoint manager to finish                                         (4119410:train.py:303)\n03:44:34.222 [I] [process=0][thread=MainThread][step=50][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (4119410:checkpoint_manager.py:1998)\n03:44:38.538 [I] [process=0][thread=array_type_handler] Wrote 165 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (4119410:array_metadata_store.py:198)\n03:44:53.017 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 385.0 MiB/s (total bytes: 12.5 GiB) (time elapsed: 33 seconds) (per-host) (4119410:base_pytree_checkpoint_handler.py:114)\n03:45:15.255 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 692.0 MiB/s (total bytes: 37.5 GiB) (time elapsed: 55 seconds) (per-host) (4119410:base_pytree_checkpoint_handler.py:114)\n03:45:15.255 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (4119410:async_checkpointer.py:87)\n03:45:15.259 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195859801862922, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (4119410:checkpoint.py:226)\n03:45:15.259 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/assets (4119410:atomicity.py:289)\n03:45:15.262 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794195859801862922, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (4119410:checkpoint.py:245)\n03:45:15.264 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (4119410:array_metadata_store.py:362)\n03:45:15.367 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/train_state (4119410:atomicity.py:289)\n03:45:15.371 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (4119410:array_metadata_store.py:362)\n03:45:15.463 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0/params (4119410:atomicity.py:289)\n03:45:15.464 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50.orbax-checkpoint-tmp-0 to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50 (4119410:atomicity.py:289)\n03:45:15.468 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50`. (4119410:atomicity.py:573)\n03:45:15.468 [I] Finished asynchronous save (blocking + background) in 55.68 seconds to /data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/smoke_checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/50 (4119410:async_checkpointer.py:412)\n03:45:15.468 [I] [process=0][thread=async_save] Background save thread done.                      (4119410:async_checkpointer.py:143)\n03:45:15.468 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (4119410:async_checkpointer.py:266)\n03:45:15.468 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (4119410:async_checkpointer.py:276)\n03:45:15.468 [I] [process=0][thread=save_finalize][step=50] CheckpointManager Save Finalize is syncing with other hosts... (4119410:checkpoint_manager.py:2095)\n03:45:15.468 [I] [process=0][thread=save_finalize][step=50] CheckpointManager Save Finalize is done on all hosts. (4119410:checkpoint_manager.py:2110)\n03:45:15.468 [I] [process=0][thread=MainThread][step=50][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=50. (4119410:checkpoint_manager.py:2010)\n"
+            },
+            "s1": {
+              "STARTED.json": {
+                "status": "RUNNING",
+                "started_utc": "2026-11-09T03:45:29.901215+00:00",
+                "owner": {
+                  "pid": 1581346,
+                  "start_ticks": 888221876
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "small8_20261109_plain_s43",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/s1/train_1794195929899382396.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  5
+                ]
+              },
+              "TRAINER_PID.json": {
+                "pid": 1581567,
+                "argv": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "small8_20261109_plain_s43",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "started_epoch": 1794195929.935761
+              },
+              "EXIT.json": {
+                "returncode": 0,
+                "finished_epoch": 1794198747.5676193,
+                "trainer_pid": 1581567
+              },
+              "TERMINAL.json": {
+                "status": "COMPLETE",
+                "started_utc": "2026-11-09T03:45:29.901215+00:00",
+                "owner": {
+                  "pid": 1581346,
+                  "start_ticks": 888221876
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "small8_20261109_plain_s43",
+                  "--stage",
+                  "s1",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/s1/train_1794195929899382396.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  5
+                ],
+                "exit_code": 0,
+                "finite_logged_metrics": true,
+                "total_wall_s": 2834.5625607557595,
+                "peak_gpu_used_mb": {
+                  "0": 68233,
+                  "1": 68231,
+                  "2": 68231,
+                  "5": 68231
+                },
+                "logged_s_per_it": [
+                  "2.6",
+                  "2.6",
+                  "2.6",
+                  "6.5",
+                  "6.5"
+                ],
+                "finished_utc": "2026-11-09T04:32:44.465451+00:00",
+                "oom": false
+              },
+              "log_tail": "logging.py:145)\n04:26:32.617 [I] Progress on: 888it/1.00kit rate:2.6s/it remaining:04:48 elapsed:39:02 postfix:-  (1581567:tqdm_logging.py:145)\n04:26:43.495 [I] Progress on: 892it/1.00kit rate:2.6s/it remaining:04:40 elapsed:39:13 postfix:-  (1581567:tqdm_logging.py:145)\n04:26:53.704 [I] Progress on: 896it/1.00kit rate:2.6s/it remaining:04:28 elapsed:39:24 postfix:-  (1581567:tqdm_logging.py:145)\n04:27:04.624 [I] Progress on: 900it/1.00kit rate:2.6s/it remaining:04:20 elapsed:39:34 postfix:-  (1581567:tqdm_logging.py:145)\n\r\rStep 900: fm_loss=0.0021, grad_norm=0.0311, loss=0.0021, param_norm=1805.7578\n04:27:14.789 [I] Progress on: 904it/1.00kit rate:2.6s/it remaining:04:07 elapsed:39:45 postfix:-  (1581567:tqdm_logging.py:145)\n04:27:25.633 [I] Progress on: 908it/1.00kit rate:2.6s/it remaining:03:58 elapsed:39:55 postfix:-  (1581567:tqdm_logging.py:145)\n04:27:35.786 [I] Progress on: 912it/1.00kit rate:2.6s/it remaining:03:45 elapsed:40:06 postfix:-  (1581567:tqdm_logging.py:145)\n04:27:46.715 [I] Progress on: 916it/1.00kit rate:2.6s/it remaining:03:38 elapsed:40:17 postfix:-  (1581567:tqdm_logging.py:145)\n04:27:56.883 [I] Progress on: 920it/1.00kit rate:2.6s/it remaining:03:26 elapsed:40:27 postfix:-  (1581567:tqdm_logging.py:145)\n04:28:07.827 [I] Progress on: 924it/1.00kit rate:2.6s/it remaining:03:18 elapsed:40:38 postfix:-  (1581567:tqdm_logging.py:145)\n04:28:17.974 [I] Progress on: 928it/1.00kit rate:2.6s/it remaining:03:04 elapsed:40:48 postfix:-  (1581567:tqdm_logging.py:145)\n04:28:28.920 [I] Progress on: 932it/1.00kit rate:2.6s/it remaining:02:57 elapsed:40:59 postfix:-  (1581567:tqdm_logging.py:145)\n04:28:39.051 [I] Progress on: 936it/1.00kit rate:2.6s/it remaining:02:44 elapsed:41:09 postfix:-  (1581567:tqdm_logging.py:145)\n04:28:49.836 [I] Progress on: 940it/1.00kit rate:2.6s/it remaining:02:35 elapsed:41:20 postfix:-  (1581567:tqdm_logging.py:145)\n04:28:59.982 [I] Progress on: 944it/1.00kit rate:2.6s/it remaining:02:23 elapsed:41:30 postfix:-  (1581567:tqdm_logging.py:145)\n04:29:10.856 [I] Progress on: 948it/1.00kit rate:2.6s/it remaining:02:15 elapsed:41:41 postfix:-  (1581567:tqdm_logging.py:145)\n04:29:21.010 [I] Progress on: 952it/1.00kit rate:2.6s/it remaining:02:03 elapsed:41:51 postfix:-  (1581567:tqdm_logging.py:145)\n04:29:31.830 [I] Progress on: 956it/1.00kit rate:2.6s/it remaining:01:54 elapsed:42:02 postfix:-  (1581567:tqdm_logging.py:145)\n04:29:41.966 [I] Progress on: 960it/1.00kit rate:2.6s/it remaining:01:42 elapsed:42:12 postfix:-  (1581567:tqdm_logging.py:145)\n04:29:52.874 [I] Progress on: 964it/1.00kit rate:2.6s/it remaining:01:33 elapsed:42:23 postfix:-  (1581567:tqdm_logging.py:145)\n04:30:03.002 [I] Progress on: 968it/1.00kit rate:2.6s/it remaining:01:22 elapsed:42:33 postfix:-  (1581567:tqdm_logging.py:145)\n04:30:13.813 [I] Progress on: 972it/1.00kit rate:2.6s/it remaining:01:12 elapsed:42:44 postfix:-  (1581567:tqdm_logging.py:145)\n04:30:23.974 [I] Progress on: 976it/1.00kit rate:2.6s/it remaining:01:01 elapsed:42:54 postfix:-  (1581567:tqdm_logging.py:145)\n04:30:34.872 [I] Progress on: 980it/1.00kit rate:2.6s/it remaining:00:52 elapsed:43:05 postfix:-  (1581567:tqdm_logging.py:145)\n04:30:45.067 [I] Progress on: 984it/1.00kit rate:2.6s/it remaining:00:41 elapsed:43:15 postfix:-  (1581567:tqdm_logging.py:145)\n04:30:55.915 [I] Progress on: 988it/1.00kit rate:2.6s/it remaining:00:31 elapsed:43:26 postfix:-  (1581567:tqdm_logging.py:145)\n04:31:06.061 [I] Progress on: 992it/1.00kit rate:2.6s/it remaining:00:20 elapsed:43:36 postfix:-  (1581567:tqdm_logging.py:145)\n04:31:16.943 [I] Progress on: 996it/1.00kit rate:2.6s/it remaining:00:10 elapsed:43:47 postfix:-  (1581567:tqdm_logging.py:145)\n04:31:27.084 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (1581567:checkpoint_manager.py:1987)\n04:31:27.084 [I] [process=0] Saving checkpoint at step 1000                                       (1581567:checkpoint_manager.py:1408)\n04:31:27.085 [I] [process=0] Started async saving checkpoint to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000. (1581567:async_checkpointer.py:439)\n04:31:27.086 [I] Using ThreadSafeKeyValueSignalingClient                                          (1581567:signaling_client.py:332)\n04:31:27.097 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0 (1581567:atomicity.py:144)\n04:31:27.101 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (1581567:atomicity.py:144)\n04:31:27.101 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (1581567:atomicity.py:144)\n04:31:27.101 [I] Creating tmp directory /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (1581567:atomicity.py:144)\n04:31:27.102 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794198687098552973, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={\"item_handlers\": null, \"metrics\": {}, \"performance_metrics\": {}, \"init_timestamp_nsecs\": 1794198687098552973, \"commit_timestamp_nsecs\": null, \"custom_metadata\": {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1581567:checkpoint.py:186)\n04:31:27.128 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1581567:replica_slices.py:341)\n04:31:29.687 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1581567:replica_slices.py:341)\n04:31:29.707 [I] [process=0][thread=array_type_handler] Wrote 54 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (1581567:array_metadata_store.py:198)\n04:31:40.097 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 983.2 MiB/s (total bytes: 12.5 GiB) (time elapsed: 13 seconds) (per-host) (1581567:base_pytree_checkpoint_handler.py:114)\n04:31:40.098 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 2.9 GiB/s (total bytes: 37.5 GiB) (time elapsed: 13 seconds) (per-host) (1581567:base_pytree_checkpoint_handler.py:114)\n04:31:40.103 [I] [process=0][thread=async_save] Background save thread started.                   (1581567:async_checkpointer.py:77)\n04:31:40.103 [I] Finished blocking save in 13.02 seconds. Continuing to save asynchronously to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000. (1581567:async_checkpointer.py:548)\n04:31:40.103 [I] [process=0][thread=MainThread][step=1000] Starting CheckpointManager Save Finalize thread=save_finalize (1581567:checkpoint_manager.py:1453)\n04:31:40.105 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (1581567:async_checkpointer.py:258)\n04:31:40.105 [I] {'step': 1000, 'event_type': 'save', 'directory': '/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1794198687.084567, 'wait_for_prev_duration_secs': 9.298324584960938e-05, 'checkpointer_blocking_start_time': 1794198687.0850255, 'checkpointer_blocking_duration_secs': 13.01881217956543, 'get_old_steps_start_time': 1794198700.1038895, 'get_old_steps_duration_secs': 9.775161743164062e-06, 'checkpoint_manager_blocking_start_time': 1794198687.0843596, 'checkpoint_manager_blocking_duration_secs': 13.020806550979614} (1581567:standard_logger.py:34)\n04:31:40.105 [I] Progress on: 1.00kit/1.00kit rate:6.5s/it remaining:00:00 elapsed:44:10 postfix:- (1581567:tqdm_logging.py:145)\n04:31:40.105 [I] Progress on: 1.00kit/1.00kit rate:6.5s/it remaining:00:00 elapsed:44:10 postfix:- (1581567:tqdm_logging.py:145)\n04:31:40.105 [I] Waiting for checkpoint manager to finish                                         (1581567:train.py:303)\n04:31:40.105 [I] [process=0][thread=MainThread][step=1000][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (1581567:checkpoint_manager.py:1998)\n04:31:40.331 [I] [process=0][thread=array_type_handler] Wrote 165 array_metadata.ArrayMetadata to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (1581567:array_metadata_store.py:198)\n04:31:52.978 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 494.1 MiB/s (total bytes: 12.5 GiB) (time elapsed: 25 seconds) (per-host) (1581567:base_pytree_checkpoint_handler.py:114)\n04:32:18.634 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 744.6 MiB/s (total bytes: 37.5 GiB) (time elapsed: 51 seconds) (per-host) (1581567:base_pytree_checkpoint_handler.py:114)\n04:32:18.635 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (1581567:async_checkpointer.py:87)\n04:32:18.636 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794198687098552973, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1581567:checkpoint.py:226)\n04:32:18.636 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/assets (1581567:atomicity.py:289)\n04:32:18.642 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1794198687098552973, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1581567:checkpoint.py:245)\n04:32:18.643 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (1581567:array_metadata_store.py:362)\n04:32:18.746 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/train_state (1581567:atomicity.py:289)\n04:32:18.749 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (1581567:array_metadata_store.py:362)\n04:32:18.763 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0/params (1581567:atomicity.py:289)\n04:32:18.765 [I] Renaming /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000.orbax-checkpoint-tmp-0 to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000 (1581567:atomicity.py:289)\n04:32:18.768 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000`. (1581567:atomicity.py:573)\n04:32:18.768 [I] Finished asynchronous save (blocking + background) in 51.68 seconds to /data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000 (1581567:async_checkpointer.py:412)\n04:32:18.768 [I] [process=0][thread=async_save] Background save thread done.                      (1581567:async_checkpointer.py:143)\n04:32:18.768 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (1581567:async_checkpointer.py:266)\n04:32:18.768 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (1581567:async_checkpointer.py:276)\n04:32:18.768 [I] [process=0][thread=save_finalize][step=1000] CheckpointManager Save Finalize is syncing with other hosts... (1581567:checkpoint_manager.py:2095)\n04:32:18.768 [I] [process=0][thread=save_finalize][step=1000] CheckpointManager Save Finalize is done on all hosts. (1581567:checkpoint_manager.py:2110)\n04:32:18.768 [I] [process=0][thread=MainThread][step=1000][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=1000. (1581567:checkpoint_manager.py:2010)\n"
+            },
+            "main": {
+              "STARTED.json": {
+                "status": "RUNNING",
+                "started_utc": "2026-11-09T04:32:44.475024+00:00",
+                "owner": {
+                  "pid": 241262,
+                  "start_ticks": 888505333
+                },
+                "command": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "small8_20261109_plain_s43",
+                  "--stage",
+                  "main",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/main/train_1794198764473072746.log",
+                "gpus": [
+                  0,
+                  1,
+                  2,
+                  5
+                ]
+              },
+              "TRAINER_PID.json": {
+                "pid": 241265,
+                "argv": [
+                  "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+                  "-u",
+                  "-B",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/launch.py",
+                  "--mode",
+                  "train",
+                  "--job",
+                  "small8_20261109_plain_s43",
+                  "--stage",
+                  "main",
+                  "--manifest",
+                  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+                  "--fsdp-devices",
+                  "4"
+                ],
+                "started_epoch": 1794198764.5115438
+              },
+              "log_tail": "241265:tqdm_logging.py:145)\n04:39:25.893 [I] Progress on: 84.0it/9.00kit rate:2.6s/it remaining:6:21:41 elapsed:04:38 postfix:- (241265:tqdm_logging.py:145)\n04:39:36.232 [I] Progress on: 88.0it/9.00kit rate:2.6s/it remaining:6:27:01 elapsed:04:48 postfix:- (241265:tqdm_logging.py:145)\n04:39:46.738 [I] Progress on: 92.0it/9.00kit rate:2.6s/it remaining:6:21:25 elapsed:04:59 postfix:- (241265:tqdm_logging.py:145)\n04:39:57.080 [I] Progress on: 96.0it/9.00kit rate:2.6s/it remaining:6:26:47 elapsed:05:09 postfix:- (241265:tqdm_logging.py:145)\n04:40:07.636 [I] Progress on: 100it/9.00kit rate:2.6s/it remaining:6:22:07 elapsed:05:20 postfix:- (241265:tqdm_logging.py:145)\n\r\rStep 100: fm_loss=0.0015, grad_norm=0.0259, loss=0.0015, param_norm=1805.7646\n04:40:18.015 [I] Progress on: 104it/9.00kit rate:2.6s/it remaining:6:27:14 elapsed:05:30 postfix:- (241265:tqdm_logging.py:145)\n04:40:28.536 [I] Progress on: 108it/9.00kit rate:2.6s/it remaining:6:21:17 elapsed:05:41 postfix:- (241265:tqdm_logging.py:145)\n04:40:38.857 [I] Progress on: 112it/9.00kit rate:2.6s/it remaining:6:25:41 elapsed:05:51 postfix:- (241265:tqdm_logging.py:145)\n04:40:49.351 [I] Progress on: 116it/9.00kit rate:2.6s/it remaining:6:20:09 elapsed:06:01 postfix:- (241265:tqdm_logging.py:145)\n04:40:59.689 [I] Progress on: 120it/9.00kit rate:2.6s/it remaining:6:25:43 elapsed:06:12 postfix:- (241265:tqdm_logging.py:145)\n04:41:10.229 [I] Progress on: 124it/9.00kit rate:2.6s/it remaining:6:20:41 elapsed:06:22 postfix:- (241265:tqdm_logging.py:145)\n04:41:20.586 [I] Progress on: 128it/9.00kit rate:2.6s/it remaining:6:26:28 elapsed:06:33 postfix:- (241265:tqdm_logging.py:145)\n04:41:31.114 [I] Progress on: 132it/9.00kit rate:2.6s/it remaining:6:20:14 elapsed:06:43 postfix:- (241265:tqdm_logging.py:145)\n04:41:41.437 [I] Progress on: 136it/9.00kit rate:2.6s/it remaining:6:24:54 elapsed:06:53 postfix:- (241265:tqdm_logging.py:145)\n04:41:51.965 [I] Progress on: 140it/9.00kit rate:2.6s/it remaining:6:19:56 elapsed:07:04 postfix:- (241265:tqdm_logging.py:145)\n04:42:02.298 [I] Progress on: 144it/9.00kit rate:2.6s/it remaining:6:24:25 elapsed:07:14 postfix:- (241265:tqdm_logging.py:145)\n04:42:12.810 [I] Progress on: 148it/9.00kit rate:2.6s/it remaining:6:19:08 elapsed:07:25 postfix:- (241265:tqdm_logging.py:145)\n04:42:23.159 [I] Progress on: 152it/9.00kit rate:2.6s/it remaining:6:24:31 elapsed:07:35 postfix:- (241265:tqdm_logging.py:145)\n04:42:33.678 [I] Progress on: 156it/9.00kit rate:2.6s/it remaining:6:19:05 elapsed:07:46 postfix:- (241265:tqdm_logging.py:145)\n04:42:44.061 [I] Progress on: 160it/9.00kit rate:2.6s/it remaining:6:26:12 elapsed:07:56 postfix:- (241265:tqdm_logging.py:145)\n04:42:54.596 [I] Progress on: 164it/9.00kit rate:2.6s/it remaining:6:19:23 elapsed:08:07 postfix:- (241265:tqdm_logging.py:145)\n04:43:04.955 [I] Progress on: 168it/9.00kit rate:2.6s/it remaining:6:25:12 elapsed:08:17 postfix:- (241265:tqdm_logging.py:145)\n04:43:15.498 [I] Progress on: 172it/9.00kit rate:2.6s/it remaining:6:19:02 elapsed:08:27 postfix:- (241265:tqdm_logging.py:145)\n04:43:25.840 [I] Progress on: 176it/9.00kit rate:2.6s/it remaining:6:24:00 elapsed:08:38 postfix:- (241265:tqdm_logging.py:145)\n04:43:36.392 [I] Progress on: 180it/9.00kit rate:2.6s/it remaining:6:19:42 elapsed:08:48 postfix:- (241265:tqdm_logging.py:145)\n04:43:46.727 [I] Progress on: 184it/9.00kit rate:2.6s/it remaining:6:23:39 elapsed:08:59 postfix:- (241265:tqdm_logging.py:145)\n04:43:57.258 [I] Progress on: 188it/9.00kit rate:2.6s/it remaining:6:17:57 elapsed:09:09 postfix:- (241265:tqdm_logging.py:145)\n04:44:07.619 [I] Progress on: 192it/9.00kit rate:2.6s/it remaining:6:23:31 elapsed:09:20 postfix:- (241265:tqdm_logging.py:145)\n04:44:18.186 [I] Progress on: 196it/9.00kit rate:2.6s/it remaining:6:18:09 elapsed:09:30 postfix:- (241265:tqdm_logging.py:145)\n04:44:28.592 [I] Progress on: 200it/9.00kit rate:2.6s/it remaining:6:25:41 elapsed:09:41 postfix:- (241265:tqdm_logging.py:145)\n\r\rStep 200: fm_loss=0.0015, grad_norm=0.0266, loss=0.0015, param_norm=1805.7740\n04:44:39.107 [I] Progress on: 204it/9.00kit rate:2.6s/it remaining:6:17:51 elapsed:09:51 postfix:- (241265:tqdm_logging.py:145)\n04:44:49.473 [I] Progress on: 208it/9.00kit rate:2.6s/it remaining:6:22:55 elapsed:10:01 postfix:- (241265:tqdm_logging.py:145)\n04:45:00.092 [I] Progress on: 212it/9.00kit rate:2.6s/it remaining:6:18:21 elapsed:10:12 postfix:- (241265:tqdm_logging.py:145)\n04:45:10.404 [I] Progress on: 216it/9.00kit rate:2.6s/it remaining:6:21:15 elapsed:10:22 postfix:- (241265:tqdm_logging.py:145)\n04:45:20.920 [I] Progress on: 220it/9.00kit rate:2.6s/it remaining:6:16:13 elapsed:10:33 postfix:- (241265:tqdm_logging.py:145)\n04:45:31.280 [I] Progress on: 224it/9.00kit rate:2.6s/it remaining:6:21:43 elapsed:10:43 postfix:- (241265:tqdm_logging.py:145)\n04:45:41.791 [I] Progress on: 228it/9.00kit rate:2.6s/it remaining:6:15:54 elapsed:10:54 postfix:- (241265:tqdm_logging.py:145)\n04:45:52.128 [I] Progress on: 232it/9.00kit rate:2.6s/it remaining:6:20:44 elapsed:11:04 postfix:- (241265:tqdm_logging.py:145)\n04:46:02.654 [I] Progress on: 236it/9.00kit rate:2.6s/it remaining:6:15:33 elapsed:11:15 postfix:- (241265:tqdm_logging.py:145)\n04:46:13.000 [I] Progress on: 240it/9.00kit rate:2.6s/it remaining:6:20:53 elapsed:11:25 postfix:- (241265:tqdm_logging.py:145)\n04:46:23.557 [I] Progress on: 244it/9.00kit rate:2.6s/it remaining:6:15:44 elapsed:11:36 postfix:- (241265:tqdm_logging.py:145)\n04:46:33.897 [I] Progress on: 248it/9.00kit rate:2.6s/it remaining:6:20:52 elapsed:11:46 postfix:- (241265:tqdm_logging.py:145)\n04:46:44.414 [I] Progress on: 252it/9.00kit rate:2.6s/it remaining:6:14:52 elapsed:11:56 postfix:- (241265:tqdm_logging.py:145)\n04:46:54.763 [I] Progress on: 256it/9.00kit rate:2.6s/it remaining:6:20:11 elapsed:12:07 postfix:- (241265:tqdm_logging.py:145)\n04:47:05.305 [I] Progress on: 260it/9.00kit rate:2.6s/it remaining:6:15:11 elapsed:12:17 postfix:- (241265:tqdm_logging.py:145)\n04:47:15.679 [I] Progress on: 264it/9.00kit rate:2.6s/it remaining:6:20:24 elapsed:12:28 postfix:- (241265:tqdm_logging.py:145)\n04:47:26.182 [I] Progress on: 268it/9.00kit rate:2.6s/it remaining:6:14:11 elapsed:12:38 postfix:- (241265:tqdm_logging.py:145)\n04:47:36.540 [I] Progress on: 272it/9.00kit rate:2.6s/it remaining:6:20:00 elapsed:12:49 postfix:- (241265:tqdm_logging.py:145)\n04:47:47.009 [I] Progress on: 276it/9.00kit rate:2.6s/it remaining:6:13:12 elapsed:12:59 postfix:- (241265:tqdm_logging.py:145)\n04:47:57.386 [I] Progress on: 280it/9.00kit rate:2.6s/it remaining:6:19:43 elapsed:13:09 postfix:- (241265:tqdm_logging.py:145)\n04:48:07.927 [I] Progress on: 284it/9.00kit rate:2.6s/it remaining:6:14:00 elapsed:13:20 postfix:- (241265:tqdm_logging.py:145)\n04:48:18.253 [I] Progress on: 288it/9.00kit rate:2.6s/it remaining:6:18:08 elapsed:13:30 postfix:- (241265:tqdm_logging.py:145)\n04:48:28.780 [I] Progress on: 292it/9.00kit rate:2.6s/it remaining:6:13:17 elapsed:13:41 postfix:- (241265:tqdm_logging.py:145)\n04:48:39.127 [I] Progress on: 296it/9.00kit rate:2.6s/it remaining:6:18:36 elapsed:13:51 postfix:- (241265:tqdm_logging.py:145)\n04:48:49.631 [I] Progress on: 300it/9.00kit rate:2.6s/it remaining:6:12:53 elapsed:14:02 postfix:- (241265:tqdm_logging.py:145)\n\r\rStep 300: fm_loss=0.0016, grad_norm=0.0277, loss=0.0016, param_norm=1805.7965\n04:48:59.994 [I] Progress on: 304it/9.00kit rate:2.6s/it remaining:6:18:22 elapsed:14:12 postfix:- (241265:tqdm_logging.py:145)\n04:49:10.515 [I] Progress on: 308it/9.00kit rate:2.6s/it remaining:6:12:52 elapsed:14:22 postfix:- (241265:tqdm_logging.py:145)\n04:49:20.882 [I] Progress on: 312it/9.00kit rate:2.6s/it remaining:6:18:29 elapsed:14:33 postfix:- (241265:tqdm_logging.py:145)\n04:49:31.387 [I] Progress on: 316it/9.00kit rate:2.6s/it remaining:6:12:10 elapsed:14:43 postfix:- (241265:tqdm_logging.py:145)\n04:49:41.796 [I] Progress on: 320it/9.00kit rate:2.6s/it remaining:6:19:34 elapsed:14:54 postfix:- (241265:tqdm_logging.py:145)\n04:49:52.288 [I] Progress on: 324it/9.00kit rate:2.6s/it remaining:6:11:55 elapsed:15:04 postfix:- (241265:tqdm_logging.py:145)\n04:50:02.679 [I] Progress on: 328it/9.00kit rate:2.6s/it remaining:6:18:47 elapsed:15:15 postfix:- (241265:tqdm_logging.py:145)\n04:50:13.234 [I] Progress on: 332it/9.00kit rate:2.6s/it remaining:6:12:22 elapsed:15:25 postfix:- (241265:tqdm_logging.py:145)\n04:50:23.596 [I] Progress on: 336it/9.00kit rate:2.6s/it remaining:6:17:35 elapsed:15:36 postfix:- (241265:tqdm_logging.py:145)\n04:50:34.127 [I] Progress on: 340it/9.00kit rate:2.6s/it remaining:6:11:36 elapsed:15:46 postfix:- (241265:tqdm_logging.py:145)\n04:50:44.474 [I] Progress on: 344it/9.00kit rate:2.6s/it remaining:6:16:19 elapsed:15:56 postfix:- (241265:tqdm_logging.py:145)\n04:50:54.978 [I] Progress on: 348it/9.00kit rate:2.6s/it remaining:6:10:42 elapsed:16:07 postfix:- (241265:tqdm_logging.py:145)\n04:51:05.325 [I] Progress on: 352it/9.00kit rate:2.6s/it remaining:6:15:56 elapsed:16:17 postfix:- (241265:tqdm_logging.py:145)\n04:51:15.880 [I] Progress on: 356it/9.00kit rate:2.6s/it remaining:6:11:04 elapsed:16:28 postfix:- (241265:tqdm_logging.py:145)\n04:51:26.223 [I] Progress on: 360it/9.00kit rate:2.6s/it remaining:6:15:33 elapsed:16:38 postfix:- (241265:tqdm_logging.py:145)\n04:51:36.712 [I] Progress on: 364it/9.00kit rate:2.6s/it remaining:6:09:40 elapsed:16:49 postfix:- (241265:tqdm_logging.py:145)\n04:51:47.057 [I] Progress on: 368it/9.00kit rate:2.6s/it remaining:6:15:14 elapsed:16:59 postfix:- (241265:tqdm_logging.py:145)\n04:51:57.601 [I] Progress on: 372it/9.00kit rate:2.6s/it remaining:6:10:08 elapsed:17:10 postfix:- (241265:tqdm_logging.py:145)\n04:52:07.986 [I] Progress on: 376it/9.00kit rate:2.6s/it remaining:6:15:53 elapsed:17:20 postfix:- (241265:tqdm_logging.py:145)\n04:52:18.498 [I] Progress on: 380it/9.00kit rate:2.6s/it remaining:6:09:41 elapsed:17:30 postfix:- (241265:tqdm_logging.py:145)\n04:52:28.877 [I] Progress on: 384it/9.00kit rate:2.6s/it remaining:6:15:18 elapsed:17:41 postfix:- (241265:tqdm_logging.py:145)\n04:52:39.391 [I] Progress on: 388it/9.00kit rate:2.6s/it remaining:6:09:09 elapsed:17:51 postfix:- (241265:tqdm_logging.py:145)\n04:52:49.742 [I] Progress on: 392it/9.00kit rate:2.6s/it remaining:6:14:15 elapsed:18:02 postfix:- (241265:tqdm_logging.py:145)\n04:53:00.254 [I] Progress on: 396it/9.00kit rate:2.6s/it remaining:6:08:36 elapsed:18:12 postfix:- (241265:tqdm_logging.py:145)\n04:53:10.646 [I] Progress on: 400it/9.00kit rate:2.6s/it remaining:6:15:44 elapsed:18:23 postfix:- (241265:tqdm_logging.py:145)\n\r\rStep 400: fm_loss=0.0018, grad_norm=0.0315, loss=0.0018, param_norm=1805.8253\n04:53:21.216 [I] Progress on: 404it/9.00kit rate:2.6s/it remaining:6:09:39 elapsed:18:33 postfix:- (241265:tqdm_logging.py:145)\n04:53:31.586 [I] Progress on: 408it/9.00kit rate:2.6s/it remaining:6:14:17 elapsed:18:44 postfix:- (241265:tqdm_logging.py:145)\n04:53:42.116 [I] Progress on: 412it/9.00kit rate:2.6s/it remaining:6:08:24 elapsed:18:54 postfix:- (241265:tqdm_logging.py:145)\n04:53:52.500 [I] Progress on: 416it/9.00kit rate:2.6s/it remaining:6:14:32 elapsed:19:04 postfix:- (241265:tqdm_logging.py:145)\n04:54:02.998 [I] Progress on: 420it/9.00kit rate:2.6s/it remaining:6:07:42 elapsed:19:15 postfix:- (241265:tqdm_logging.py:145)\n04:54:13.374 [I] Progress on: 424it/9.00kit rate:2.6s/it remaining:6:13:49 elapsed:19:25 postfix:- (241265:tqdm_logging.py:145)\n04:54:23.877 [I] Progress on: 428it/9.00kit rate:2.6s/it remaining:6:07:20 elapsed:19:36 postfix:- (241265:tqdm_logging.py:145)\n04:54:34.213 [I] Progress on: 432it/9.00kit rate:2.6s/it remaining:6:12:04 elapsed:19:46 postfix:- (241265:tqdm_logging.py:145)\n04:54:44.731 [I] Progress on: 436it/9.00kit rate:2.6s/it remaining:6:06:59 elapsed:19:57 postfix:- (241265:tqdm_logging.py:145)\n04:54:55.107 [I] Progress on: 440it/9.00kit rate:2.6s/it remaining:6:12:53 elapsed:20:07 postfix:- (241265:tqdm_logging.py:145)\n04:55:05.612 [I] Progress on: 444it/9.00kit rate:2.6s/it remaining:6:06:57 elapsed:20:18 postfix:- (241265:tqdm_logging.py:145)\n04:55:15.946 [I] Progress on: 448it/9.00kit rate:2.6s/it remaining:6:11:24 elapsed:20:28 postfix:- (241265:tqdm_logging.py:145)\n04:55:26.473 [I] Progress on: 452it/9.00kit rate:2.6s/it remaining:6:06:30 elapsed:20:38 postfix:- (241265:tqdm_logging.py:145)\n04:55:36.803 [I] Progress on: 456it/9.00kit rate:2.6s/it remaining:6:11:07 elapsed:20:49 postfix:- (241265:tqdm_logging.py:145)\n04:55:47.340 [I] Progress on: 460it/9.00kit rate:2.6s/it remaining:6:06:21 elapsed:20:59 postfix:- (241265:tqdm_logging.py:145)\n04:55:57.705 [I] Progress on: 464it/9.00kit rate:2.6s/it remaining:6:12:08 elapsed:21:10 postfix:- (241265:tqdm_logging.py:145)\n04:56:08.243 [I] Progress on: 468it/9.00kit rate:2.6s/it remaining:6:06:05 elapsed:21:20 postfix:- (241265:tqdm_logging.py:145)\n04:56:18.571 [I] Progress on: 472it/9.00kit rate:2.6s/it remaining:6:10:25 elapsed:21:31 postfix:- (241265:tqdm_logging.py:145)\n04:56:29.116 [I] Progress on: 476it/9.00kit rate:2.6s/it remaining:6:05:48 elapsed:21:41 postfix:- (241265:tqdm_logging.py:145)\n04:56:39.467 [I] Progress on: 480it/9.00kit rate:2.6s/it remaining:6:10:16 elapsed:21:51 postfix:- (241265:tqdm_logging.py:145)\n04:56:49.938 [I] Progress on: 484it/9.00kit rate:2.6s/it remaining:6:04:08 elapsed:22:02 postfix:- (241265:tqdm_logging.py:145)\n04:57:00.287 [I] Progress on: 488it/9.00kit rate:2.6s/it remaining:6:10:02 elapsed:22:12 postfix:- (241265:tqdm_logging.py:145)\n04:57:10.777 [I] Progress on: 492it/9.00kit rate:2.6s/it remaining:6:04:08 elapsed:22:23 postfix:- (241265:tqdm_logging.py:145)\n04:57:21.135 [I] Progress on: 496it/9.00kit rate:2.6s/it remaining:6:10:11 elapsed:22:33 postfix:- (241265:tqdm_logging.py:145)\n04:57:31.673 [I] Progress on: 500it/9.00kit rate:2.6s/it remaining:6:04:45 elapsed:22:44 postfix:- (241265:tqdm_logging.py:145)\n\r\rStep 500: fm_loss=0.0017, grad_norm=0.0280, loss=0.0017, param_norm=1805.8550\n04:57:42.041 [I] Progress on: 504it/9.00kit rate:2.6s/it remaining:6:09:53 elapsed:22:54 postfix:- (241265:tqdm_logging.py:145)\n"
+            }
+          }
+        },
+        "small8_20261109_bn_s43": {
+          "assignment": null,
+          "current": null,
+          "terminal": null,
+          "stages": {}
+        },
+        "qsweep_20261109_bn16_s42": {
+          "assignment": null,
+          "current": null,
+          "terminal": null,
+          "stages": {}
+        },
+        "qsweep_20261109_bn64_s42": {
+          "assignment": null,
+          "current": null,
+          "terminal": null,
+          "stages": {}
+        },
+        "qlr3_20261109_bn32_s42": {
+          "assignment": null,
+          "current": null,
+          "terminal": null,
+          "stages": {}
+        },
+        "muon_20261109_bn32_s42": {
+          "assignment": null,
+          "current": null,
+          "terminal": null,
+          "stages": {}
+        }
+      },
+      "metrics": {
+        "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/curve4_20261109_plain_s42_s1_smoke50_20261109T033729_281001Z/STEP.json": {
+          "step": 50,
+          "finite": true,
+          "metrics": {
+            "fm_loss": 0.0023483699187636375,
+            "grad_norm": 0.027073506265878677,
+            "loss": 0.0023483699187636375,
+            "param_norm": 1805.55224609375
+          },
+          "checked_leaves": 544,
+          "groups": [
+            "params_before",
+            "opt_state_before",
+            "ema_before",
+            "grads",
+            "updates",
+            "opt_state_after",
+            "params_after",
+            "ema_after"
+          ],
+          "first_nonfinite_leaf": null,
+          "nonfinite_leaves": [],
+          "nonfinite_metrics": {},
+          "utc": "2026-11-09T03:42:52.023195+00:00",
+          "file_mtime": 1794195772.0260277
+        },
+        "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/curve4_20261109_bn_s42_s1_smoke50_20261109T033729_290820Z/STEP.json": {
+          "step": 50,
+          "finite": true,
+          "metrics": {
+            "fm_loss": 0.028431177139282227,
+            "grad_norm": 0.3296342194080353,
+            "loss": 0.028431177139282227,
+            "param_norm": 1806.6539306640625
+          },
+          "checked_leaves": 564,
+          "groups": [
+            "params_before",
+            "opt_state_before",
+            "ema_before",
+            "grads",
+            "updates",
+            "opt_state_after",
+            "params_after",
+            "ema_after"
+          ],
+          "first_nonfinite_leaf": null,
+          "nonfinite_leaves": [],
+          "nonfinite_metrics": {},
+          "utc": "2026-11-09T03:46:26.044370+00:00",
+          "file_mtime": 1794195986.0470085
+        },
+        "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/small8_20261109_plain_s43_s1_smoke50_20261109T033913_881119Z/STEP.json": {
+          "step": 50,
+          "finite": true,
+          "metrics": {
+            "fm_loss": 0.00464691873639822,
+            "grad_norm": 0.08337270468473434,
+            "loss": 0.00464691873639822,
+            "param_norm": 1805.5521240234375
+          },
+          "checked_leaves": 544,
+          "groups": [
+            "params_before",
+            "opt_state_before",
+            "ema_before",
+            "grads",
+            "updates",
+            "opt_state_after",
+            "params_after",
+            "ema_after"
+          ],
+          "first_nonfinite_leaf": null,
+          "nonfinite_leaves": [],
+          "nonfinite_metrics": {},
+          "utc": "2026-11-09T03:44:19.742417+00:00",
+          "file_mtime": 1794195859.7456594
+        },
+        "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/curve4_20261109_plain_s42_s1/STEP.json": {
+          "step": 1000,
+          "finite": true,
+          "metrics": {
+            "fm_loss": 0.0018777004443109035,
+            "grad_norm": 0.04298250377178192,
+            "loss": 0.0018777004443109035,
+            "param_norm": 1805.7906494140625
+          },
+          "checked_leaves": 544,
+          "groups": [
+            "params_before",
+            "opt_state_before",
+            "ema_before",
+            "grads",
+            "updates",
+            "opt_state_after",
+            "params_after",
+            "ema_after"
+          ],
+          "first_nonfinite_leaf": null,
+          "nonfinite_leaves": [],
+          "nonfinite_metrics": {},
+          "utc": "2026-11-09T04:29:40.263499+00:00",
+          "file_mtime": 1794198580.265272
+        },
+        "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/small8_20261109_plain_s43_s1/STEP.json": {
+          "step": 1000,
+          "finite": true,
+          "metrics": {
+            "fm_loss": 0.004296609200537205,
+            "grad_norm": 0.02738764137029648,
+            "loss": 0.004296609200537205,
+            "param_norm": 1805.79931640625
+          },
+          "checked_leaves": 544,
+          "groups": [
+            "params_before",
+            "opt_state_before",
+            "ema_before",
+            "grads",
+            "updates",
+            "opt_state_after",
+            "params_after",
+            "ema_after"
+          ],
+          "first_nonfinite_leaf": null,
+          "nonfinite_leaves": [],
+          "nonfinite_metrics": {},
+          "utc": "2026-11-09T04:31:26.901223+00:00",
+          "file_mtime": 1794198686.9032552
+        },
+        "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/curve4_20261109_bn_s42_s1/STEP.json": {
+          "step": 640,
+          "finite": true,
+          "metrics": {
+            "fm_loss": 0.0025500536430627108,
+            "grad_norm": 0.03379349410533905,
+            "loss": 0.0025500536430627108,
+            "param_norm": 1806.81787109375
+          },
+          "checked_leaves": 564,
+          "groups": [
+            "params_before",
+            "opt_state_before",
+            "ema_before",
+            "grads",
+            "updates",
+            "opt_state_after",
+            "params_after",
+            "ema_after"
+          ],
+          "first_nonfinite_leaf": null,
+          "nonfinite_leaves": [],
+          "nonfinite_metrics": {},
+          "utc": "2026-11-09T04:57:35.365232+00:00",
+          "file_mtime": 1794200255.3683908
+        },
+        "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/curve4_20261109_plain_s42/STEP.json": {
+          "step": 550,
+          "finite": true,
+          "metrics": {
+            "fm_loss": 0.0010592939797788858,
+            "grad_norm": 0.020862972363829613,
+            "loss": 0.0010592939797788858,
+            "param_norm": 1805.869873046875
+          },
+          "checked_leaves": 544,
+          "groups": [
+            "params_before",
+            "opt_state_before",
+            "ema_before",
+            "grads",
+            "updates",
+            "opt_state_after",
+            "params_after",
+            "ema_after"
+          ],
+          "first_nonfinite_leaf": null,
+          "nonfinite_leaves": [],
+          "nonfinite_metrics": {},
+          "utc": "2026-11-09T04:57:25.308922+00:00",
+          "file_mtime": 1794200245.311204
+        },
+        "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/small8_20261109_plain_s43/STEP.json": {
+          "step": 500,
+          "finite": true,
+          "metrics": {
+            "fm_loss": 0.0018716970225796103,
+            "grad_norm": 0.025140538811683655,
+            "loss": 0.0018716970225796103,
+            "param_norm": 1805.867919921875
+          },
+          "checked_leaves": 544,
+          "groups": [
+            "params_before",
+            "opt_state_before",
+            "ema_before",
+            "grads",
+            "updates",
+            "opt_state_after",
+            "params_after",
+            "ema_after"
+          ],
+          "first_nonfinite_leaf": null,
+          "nonfinite_leaves": [],
+          "nonfinite_metrics": {},
+          "utc": "2026-11-09T04:57:31.642277+00:00",
+          "file_mtime": 1794200251.6443217
+        }
+      },
+      "eval_requests": {},
+      "event_tail": "{\"utc\": \"2026-11-09T03:37:18.854247+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"Coverage worker started\", \"slot\": 1, \"owner\": {\"pid\": 1126737, \"start_ticks\": 888175363}}\n{\"utc\": \"2026-11-09T03:37:18.855784+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"Coverage worker started\", \"slot\": 0, \"owner\": {\"pid\": 1126738, \"start_ticks\": 888175363}}\n{\"utc\": \"2026-11-09T03:37:19.569780+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"\u542f\u52a8 smoke50\uff0cGPU [0, 1, 2, 3]\uff0cPID 1126755\uff0c\u65e5\u5fd7 `training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/smoke50/train_1794195439563845832.log`\u3002\"}\n{\"utc\": \"2026-11-09T03:37:19.658469+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"\u542f\u52a8 smoke50\uff0cGPU [4, 5, 6, 7]\uff0cPID 1126759\uff0c\u65e5\u5fd7 `training/coverage_20261109/runtime/jobs/curve4_20261109_bn_s42/jobs/smoke50/train_1794195439652515996.log`\u3002\"}\n{\"utc\": \"2026-11-09T03:39:04.783669+00:00\", \"host\": \"dsw-256313-7c5577578f-l44qk\", \"message\": \"Coverage worker started\", \"slot\": 0, \"owner\": {\"pid\": 4113964, \"start_ticks\": 888183360}}\n{\"utc\": \"2026-11-09T03:39:05.289648+00:00\", \"host\": \"dsw-256313-7c5577578f-l44qk\", \"message\": \"\u542f\u52a8 smoke50\uff0cGPU [0, 1, 2, 5]\uff0cPID 4119089\uff0c\u65e5\u5fd7 `training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/smoke50/train_1794195545282879066.log`\u3002\"}\n{\"utc\": \"2026-11-09T03:44:05.465346+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"smoke50 COMPLETE\uff0cexit=0\u3002\u5b8c\u6574\u65e5\u5fd7\u548c\u5931\u8d25\u539f\u4ef6\u5747\u4fdd\u7559\u3002\"}\n{\"utc\": \"2026-11-09T03:44:05.474471+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"\u542f\u52a8 s1\uff0cGPU [0, 1, 2, 3]\uff0cPID 1133934\uff0c\u65e5\u5fd7 `training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/s1/train_1794195845467806221.log`\u3002\"}\n{\"utc\": \"2026-11-09T03:44:54.918857+00:00\", \"host\": \"dsw-256308-895bf55d5-cv7pl\", \"message\": \"Coverage worker started\", \"slot\": 1, \"owner\": {\"pid\": 67696, \"start_ticks\": 821275023}}\n{\"utc\": \"2026-11-09T03:44:54.920197+00:00\", \"host\": \"dsw-256308-895bf55d5-cv7pl\", \"message\": \"Coverage worker started\", \"slot\": 0, \"owner\": {\"pid\": 67697, \"start_ticks\": 821275023}}\n{\"utc\": \"2026-11-09T03:44:55.848259+00:00\", \"host\": \"dsw-256309-594799c9bb-hrf9t\", \"message\": \"Coverage worker started\", \"slot\": 0, \"owner\": {\"pid\": 930698, \"start_ticks\": 888200219}}\n{\"utc\": \"2026-11-09T03:44:55.850182+00:00\", \"host\": \"dsw-256309-594799c9bb-hrf9t\", \"message\": \"Coverage worker started\", \"slot\": 1, \"owner\": {\"pid\": 930691, \"start_ticks\": 888200219}}\n{\"utc\": \"2026-11-09T03:45:29.896844+00:00\", \"host\": \"dsw-256313-7c5577578f-l44qk\", \"message\": \"smoke50 COMPLETE\uff0cexit=0\u3002\u5b8c\u6574\u65e5\u5fd7\u548c\u5931\u8d25\u539f\u4ef6\u5747\u4fdd\u7559\u3002\"}\n{\"utc\": \"2026-11-09T03:45:29.905663+00:00\", \"host\": \"dsw-256313-7c5577578f-l44qk\", \"message\": \"\u542f\u52a8 s1\uff0cGPU [0, 1, 2, 5]\uff0cPID 1581346\uff0c\u65e5\u5fd7 `training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/s1/train_1794195929899382396.log`\u3002\"}\n{\"utc\": \"2026-11-09T03:47:48.646998+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"smoke50 COMPLETE\uff0cexit=0\u3002\u5b8c\u6574\u65e5\u5fd7\u548c\u5931\u8d25\u539f\u4ef6\u5747\u4fdd\u7559\u3002\"}\n{\"utc\": \"2026-11-09T03:47:48.655547+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"\u542f\u52a8 s1\uff0cGPU [4, 5, 6, 7]\uff0cPID 1134935\uff0c\u65e5\u5fd7 `training/coverage_20261109/runtime/jobs/curve4_20261109_bn_s42/jobs/s1/train_1794196068649465727.log`\u3002\"}\n{\"utc\": \"2026-11-09T04:30:47.043138+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"s1 COMPLETE\uff0cexit=0\u3002\u5b8c\u6574\u65e5\u5fd7\u548c\u5931\u8d25\u539f\u4ef6\u5747\u4fdd\u7559\u3002\"}\n{\"utc\": \"2026-11-09T04:30:47.053081+00:00\", \"host\": \"dsw-256310-866b558db4-kvnfm\", \"message\": \"\u542f\u52a8 main\uff0cGPU [0, 1, 2, 3]\uff0cPID 1139639\uff0c\u65e5\u5fd7 `training/coverage_20261109/runtime/jobs/curve4_20261109_plain_s42/jobs/main/train_1794198647046388342.log`\u3002\"}\n{\"utc\": \"2026-11-09T04:32:44.470468+00:00\", \"host\": \"dsw-256313-7c5577578f-l44qk\", \"message\": \"s1 COMPLETE\uff0cexit=0\u3002\u5b8c\u6574\u65e5\u5fd7\u548c\u5931\u8d25\u539f\u4ef6\u5747\u4fdd\u7559\u3002\"}\n{\"utc\": \"2026-11-09T04:32:44.479487+00:00\", \"host\": \"dsw-256313-7c5577578f-l44qk\", \"message\": \"\u542f\u52a8 main\uff0cGPU [0, 1, 2, 5]\uff0cPID 241262\uff0c\u65e5\u5fd7 `training/coverage_20261109/runtime/jobs/small8_20261109_plain_s43/jobs/main/train_1794198764473072746.log`\u3002\"}\n"
+    }
+  },
+  "h20-4": {
+    "returncode": 0,
+    "stderr": "",
+    "payload": {
+      "utc": "2026-11-09T04:57:43.378244+00:00",
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "gpus": "0, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 68231, 143771, 100\n1, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 68227, 143771, 100\n2, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 68227, 143771, 100\n3, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0, 16811, 143771, 100\n4, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a, 16847, 143771, 100\n5, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 68227, 143771, 100\n6, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 23221, 143771, 0\n7, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c, 16791, 143771, 0\n",
+      "apps": "653786, GPU-801eac5a-ff86-9db0-88f2-e98a8e001a51, 68206\n653786, GPU-8c8d6579-be0c-d4af-f4ff-d390207e7da0, 68202\n653786, GPU-dc322df3-ad54-7a87-3096-f41d82db4bf0, 68202\n364635, GPU-ae0f744e-187d-61dc-a6ca-973508f88ed0, 16802\n364636, GPU-c2c912cf-e8f2-e913-5dde-2814948af12a, 16838\n653786, GPU-46b00c6a-8e99-e377-6bc6-f4a4ebba48a6, 68202\n364637, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 17004\n4113592, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 2070\n1949063, GPU-c0733e00-cd20-fea2-70ed-5d4a90d41568, 4126\n364638, GPU-d7c8e3fd-ef75-dda8-22b7-882005d0ed7c, 16780\n",
+      "owners": {},
+      "workers": {
+        "workers/dsw-256313-7c5577578f-l44qk/0/SUPERVISOR.json": {
+          "status": "RUNNING",
+          "utc": "2026-11-09T04:57:30.686472+00:00",
+          "owner": {
+            "pid": 4113545,
+            "start_ticks": 888183356
+          },
+          "child": {
+            "pid": 4113964,
+            "start_ticks": 888183360
+          },
+          "host": "dsw-256313-7c5577578f-l44qk",
+          "attempt": 0
+        },
+        "workers/dsw-256313-7c5577578f-l44qk/0/CURRENT.json": {
+          "phase": "RUNNING",
+          "utc": "2026-11-09T03:39:05.271530+00:00",
+          "host": "dsw-256313-7c5577578f-l44qk",
+          "slot": 0,
+          "job": "small8_20261109_plain_s43",
+          "gpus": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "owner": {
+            "pid": 4113964,
+            "start_ticks": 888183360
+          }
+        }
+      }
+    }
+  },
+  "extra26": {
+    "status": "TRANSFERRING",
+    "utc": "2026-11-09T04:57:37.879755+00:00",
+    "pid": 3188736,
+    "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/extra26_s4500000_20261106_v1",
+    "host": "h20-3",
+    "total_bytes": 139674017228,
+    "verified_bytes": 20401094656,
+    "compressed_bytes_sent": 6947174094,
+    "file": "images.npy",
+    "offset": 20401094656,
+    "attempt": 0,
+    "chunk_raw_bytes": 268435456,
+    "chunk_compressed_bytes": 92298993
+  },
+  "extra26_watch": {
+    "status": "WATCHING",
+    "sender_pid": 3188736,
+    "watchdog_pid": 3257383,
+    "recoveries": 0,
+    "sender_status": "TRANSFERRING",
+    "utc": "2026-11-09T04:57:31.720557+00:00"
+  },
+  "return": {
+    "status": "RUNNING_OR_WAITING",
+    "utc": "2026-11-09T04:57:20.923821+00:00",
+    "jobs": {
+      "curve4_20261109_plain_s42": "WAIT_FINAL_CHECKPOINT",
+      "curve4_20261109_bn_s42": "WAIT_FINAL_CHECKPOINT",
+      "curveall_20261109_plain_s42": "WAIT_FINAL_CHECKPOINT",
+      "curveall_20261109_bn_s42": "WAIT_FINAL_CHECKPOINT",
+      "small8_20261109_plain_s43": "WAIT_FINAL_CHECKPOINT",
+      "small8_20261109_bn_s43": "WAIT_FINAL_CHECKPOINT",
+      "qsweep_20261109_bn16_s42": "WAIT_FINAL_CHECKPOINT",
+      "qsweep_20261109_bn64_s42": "WAIT_FINAL_CHECKPOINT",
+      "qlr3_20261109_bn32_s42": "WAIT_FINAL_CHECKPOINT",
+      "muon_20261109_bn32_s42": "WAIT_FINAL_CHECKPOINT"
+    },
+    "authentication": "Existing fore-remote/fore-run connections only"
+  },
+  "return_watch": {
+    "utc": "2026-11-09T04:57:33.936512+00:00",
+    "pid": 3458056,
+    "restart": 0
+  }
+}
