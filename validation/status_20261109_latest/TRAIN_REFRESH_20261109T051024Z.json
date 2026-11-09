@@ -1,0 +1,203 @@
+{
+  "utc": "2026-11-09T05:10:24.074907+00:00",
+  "jobs": [
+    {
+      "name": "curve4_20261109_plain_s42",
+      "status": "STARTED",
+      "stage": "main",
+      "total": 9000,
+      "host": "dsw-256310-866b558db4-kvnfm",
+      "gpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "completed_stages": [
+        "smoke50",
+        "s1"
+      ],
+      "metrics": {
+        "step": 850,
+        "finite": true,
+        "metrics": {
+          "fm_loss": 0.001141846994869411,
+          "grad_norm": 0.03154763951897621,
+          "loss": 0.001141846994869411,
+          "param_norm": 1805.9532470703125
+        },
+        "checked_leaves": 544,
+        "groups": [
+          "params_before",
+          "opt_state_before",
+          "ema_before",
+          "grads",
+          "updates",
+          "opt_state_after",
+          "params_after",
+          "ema_after"
+        ],
+        "first_nonfinite_leaf": null,
+        "nonfinite_leaves": [],
+        "nonfinite_metrics": {},
+        "utc": "2026-11-09T05:10:19.161366+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/curve4_20261109_plain_s42/STEP.json"
+      }
+    },
+    {
+      "name": "curve4_20261109_bn_s42",
+      "status": "STARTED",
+      "stage": "s1",
+      "total": 1000,
+      "host": "dsw-256310-866b558db4-kvnfm",
+      "gpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "completed_stages": [
+        "smoke50"
+      ],
+      "metrics": {
+        "step": 760,
+        "finite": true,
+        "metrics": {
+          "fm_loss": 0.0023254845291376114,
+          "grad_norm": 0.04007366672158241,
+          "loss": 0.0023254845291376114,
+          "param_norm": 1806.85302734375
+        },
+        "checked_leaves": 564,
+        "groups": [
+          "params_before",
+          "opt_state_before",
+          "ema_before",
+          "grads",
+          "updates",
+          "opt_state_after",
+          "params_after",
+          "ema_after"
+        ],
+        "first_nonfinite_leaf": null,
+        "nonfinite_leaves": [],
+        "nonfinite_metrics": {},
+        "utc": "2026-11-09T05:10:15.173462+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/curve4_20261109_bn_s42_s1/STEP.json"
+      }
+    },
+    {
+      "name": "curveall_20261109_plain_s42",
+      "status": "ASSIGNED",
+      "stage": "smoke50",
+      "total": 50,
+      "host": "external:a100_cluster",
+      "gpus": [],
+      "completed_stages": [],
+      "metrics": {}
+    },
+    {
+      "name": "curveall_20261109_bn_s42",
+      "status": "ASSIGNED",
+      "stage": "smoke50",
+      "total": 50,
+      "host": "external:a100_cluster",
+      "gpus": [],
+      "completed_stages": [],
+      "metrics": {}
+    },
+    {
+      "name": "small8_20261109_plain_s43",
+      "status": "STARTED",
+      "stage": "main",
+      "total": 9000,
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "gpus": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "completed_stages": [
+        "smoke50",
+        "s1"
+      ],
+      "metrics": {
+        "step": 790,
+        "finite": true,
+        "metrics": {
+          "fm_loss": 0.001248129061423242,
+          "grad_norm": 0.017447030171751976,
+          "loss": 0.001248129061423242,
+          "param_norm": 1805.9512939453125
+        },
+        "checked_leaves": 544,
+        "groups": [
+          "params_before",
+          "opt_state_before",
+          "ema_before",
+          "grads",
+          "updates",
+          "opt_state_after",
+          "params_after",
+          "ema_after"
+        ],
+        "first_nonfinite_leaf": null,
+        "nonfinite_leaves": [],
+        "nonfinite_metrics": {},
+        "utc": "2026-11-09T05:10:07.884217+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/training/coverage_20261109/runtime/metrics/small8_20261109_plain_s43/STEP.json"
+      }
+    },
+    {
+      "name": "small8_20261109_bn_s43",
+      "status": "QUEUED",
+      "stage": null,
+      "total": null,
+      "host": null,
+      "gpus": null,
+      "completed_stages": null,
+      "metrics": null
+    },
+    {
+      "name": "qsweep_20261109_bn16_s42",
+      "status": "QUEUED",
+      "stage": null,
+      "total": null,
+      "host": null,
+      "gpus": null,
+      "completed_stages": null,
+      "metrics": null
+    },
+    {
+      "name": "qsweep_20261109_bn64_s42",
+      "status": "QUEUED",
+      "stage": null,
+      "total": null,
+      "host": null,
+      "gpus": null,
+      "completed_stages": null,
+      "metrics": null
+    },
+    {
+      "name": "qlr3_20261109_bn32_s42",
+      "status": "QUEUED",
+      "stage": null,
+      "total": null,
+      "host": null,
+      "gpus": null,
+      "completed_stages": null,
+      "metrics": null
+    },
+    {
+      "name": "muon_20261109_bn32_s42",
+      "status": "QUEUED",
+      "stage": null,
+      "total": null,
+      "host": null,
+      "gpus": null,
+      "completed_stages": null,
+      "metrics": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": {
+    "h20_fence_preserves_other_jobs": "PASS",
+    "mismatched_cluster_ack_blocks_a100": "PASS",
+    "summary_only_priority_descriptor_supported": "PASS",
+    "priority_evaluation_blocks_training": "PASS",
+    "seven_free_cards_do_not_allocate": "PASS",
+    "post_lock_gpu_race_releases_every_lease": "PASS",
+    "one_global_assignment_two_four_gpu_chains": "PASS",
+    "local_final_checkpoint_unlocks_existing_eval_interface": "PASS",
+    "h20_ready_cannot_override_a100_assignment": "PASS",
+    "interrupted_h20_handshake_keeps_a100_fenced": "PASS",
+    "h20_handshake_resume_commits_one_exclusive_cluster": "PASS"
+  },
+  "fixture": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/a100_dispatch_0jlu36uv",
+  "gpu_or_trainer_started": false,
+  "actual_a100_data_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curveall.json",
+  "source_sha256": {
+    "a100_curveall.py": "6951db0b034b9dbd57b5d21d1a93171aa908917347cc8eb73b356f1904823d65",
+    "placement.py": "e527db58685fd2d77b28534ae4962b656552d28249211d617fffd3dcea561ed3"
+  }
+}

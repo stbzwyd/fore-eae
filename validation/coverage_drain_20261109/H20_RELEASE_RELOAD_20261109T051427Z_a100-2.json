@@ -1,0 +1,174 @@
+{
+  "utc": "2026-11-09T05:14:53.683836+00:00",
+  "host": "deepx-a100-40g-2",
+  "action": "CPU_CONTROLLER_SIGTERM_ONCE",
+  "before": [
+    {
+      "pid": 2502427,
+      "start_ticks": 483428484,
+      "ppid": 4020668,
+      "uid": 1007,
+      "argv": [
+        "python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/p_continue_20261107/controller.py",
+        "--run"
+      ],
+      "parent": {
+        "pid": 4020668,
+        "start_ticks": 478158352,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/p_continue_20261107/controller.py",
+          "--supervise"
+        ]
+      }
+    },
+    {
+      "pid": 2502570,
+      "start_ticks": 483428806,
+      "ppid": 2447304,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/unseen_e0_20261106/controller.py",
+        "--run"
+      ],
+      "parent": {
+        "pid": 2447304,
+        "start_ticks": 463220419,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/unseen_e0_20261106/controller.py",
+          "--supervise"
+        ]
+      }
+    }
+  ],
+  "signalled": [
+    {
+      "pid": 2502427,
+      "start_ticks": 483428484,
+      "argv": [
+        "python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/p_continue_20261107/controller.py",
+        "--run"
+      ]
+    },
+    {
+      "pid": 2502570,
+      "start_ticks": 483428806,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/unseen_e0_20261106/controller.py",
+        "--run"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "pid": 2521546,
+      "start_ticks": 483484641,
+      "ppid": 4020668,
+      "uid": 1007,
+      "argv": [
+        "python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/p_continue_20261107/controller.py",
+        "--run"
+      ],
+      "parent": {
+        "pid": 4020668,
+        "start_ticks": 478158352,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/p_continue_20261107/controller.py",
+          "--supervise"
+        ]
+      }
+    },
+    {
+      "pid": 2521681,
+      "start_ticks": 483484897,
+      "ppid": 2447304,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/unseen_e0_20261106/controller.py",
+        "--run"
+      ],
+      "parent": {
+        "pid": 2447304,
+        "start_ticks": 463220419,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/unseen_e0_20261106/controller.py",
+          "--supervise"
+        ]
+      }
+    }
+  ],
+  "gpu_pids_before": [
+    1996878,
+    2002059,
+    2064587,
+    2069817,
+    2078776,
+    2084094,
+    2157292,
+    2157295,
+    2161815,
+    2161816,
+    2478757,
+    2483468,
+    2511709,
+    2515873,
+    3250318
+  ],
+  "gpu_pids_after": [
+    1996878,
+    2002059,
+    2064587,
+    2069817,
+    2078776,
+    2084094,
+    2157292,
+    2157295,
+    2161815,
+    2161816,
+    2478757,
+    2483468,
+    2511709,
+    2515873,
+    3250318
+  ],
+  "gpu_pids_signalled": [],
+  "process_groups_signalled": [],
+  "policy_sha256": "f0d1bee6bb9af2ad21afbeaefbf7d3f1b997a752301ce9dca0b593cb1a3b10cd"
+}

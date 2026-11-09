@@ -10964,3 +10964,14 @@ A组图的准确含义：横轴4/8/16/大同时改变CF任务覆盖、组成、�
 6项CPU检查通过；三机added8和扩大50队列新心跳明确new_dispatch_paused=true，p_continue按白名单继续；看板显示等待原因。证据validation/coverage_drain_20261109/PAUSE_APPLIED.json，发布清单同目录PUBLISH_FILES.json。这项只为大点训练腾卡，现有轨迹自然完成并保留结果。两个大点完整结束后才自动解除暂停，训练失败不默默重新填满卡。
 
 A100大点两臂的独占分配已得到H20两job锁和零attempt确认，H20自动启动被隔离；候卡与兜底切换由独立dispatcher实现。尚未有大点GPU训练，不把分配ACK计作开训。
+
+
+### 2026-11-09 13:15 北京 GPT：A100大点持久候卡及H20后备切换已部署
+<!-- gpt-curveall-a100-wait-active-20261109 -->
+
+- 05:10Z三台A100候卡CPU守护已实际启动，PID分别119955/2512936/1383099；A100-1/2为WAIT_PRIORITY_EVALUATIONS，A100-3为WAIT_SINGLE_HOST_EIGHT_IDLE_GPUS（0空卡）。全局无BATCH_ASSIGNED，没有任何curveall GPU训练启动。
+- A100源数据已齐，任一整机8张真空卡且保护的plain评测收尾后，同机4+4启动plain和瓶颈，batch64、50步冒烟→S1 1000→main9000不变。最终checkpoint在A100原位SHA验证后接既有评测，不绕路H20。
+- H20继续中转，05:11:50Z已校验24.16/139.67GB。若数据全SHA就绪且H20整机先空，单一中央协调器先关闭A100准入，取得H20两job锁并绑定唯一主机，ACK后才放行；中断保持pending并续接同一事务，不双发。
+- 11项CPU调度/锁/恢复检查通过，源码SHA与收据一致；A100-1首轮遇到仅summary字段的descriptor格式，已修复，自动恢复并真实进入WAIT。没有停GPU进程。发布清单training/coverage_20261109/PUBLISH_A100_FILES.json，真实启动证据A100_DISPATCH_START_RECEIPT.json。
+- 13:10北京再次实读H20训练：curve4 plain主段850/9000、curve4 bn S1 760/1000、small8 plain s43主段790/9000，三者finite=true；刷新单独保存在validation/status_20261109_latest/TRAIN_REFRESH_20261109T051024Z.json，不覆盖13:00固定快照。
+- 结果和drain首批已发布GitHub main 54d5c6c767fc21e3be7919ea94a1115ad55808c6。新候卡与H20完成后自动解除drain的接续作为下一提交。

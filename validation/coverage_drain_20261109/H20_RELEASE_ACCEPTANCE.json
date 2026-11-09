@@ -1,0 +1,62 @@
+{
+  "status": "PASS_AND_LOADED",
+  "utc": "2026-11-09T05:15:11.321003+00:00",
+  "tests": 8,
+  "command": "python3 -B eval/check_coverage_drain_20261109.py",
+  "completion_rule": "For each curveall arm, select evidence by PLACEMENT cluster. A100: TERMINAL COMPLETE. H20: canonical VERIFIED status PARAMS_ASSETS_PROMOTED and exact arm-specific final /9000 checkpoint. Release only after both arms complete.",
+  "no_fabricated_terminals": true,
+  "checked_failures": [
+    "one H20 arm only",
+    "wrong checkpoint step",
+    "wrong VERIFIED status",
+    "A100 stale COMPLETE while cluster=h20",
+    "A100 FAILED",
+    "unknown placement cluster"
+  ],
+  "reloads": {
+    "a100-1": {
+      "old_cpu_pids": [
+        113578,
+        113635
+      ],
+      "new_cpu_pids": [
+        124634,
+        124658
+      ],
+      "gpu_pids_signalled": [],
+      "gpu_pid_set_unchanged": true,
+      "naturally_ended_gpu_pids": []
+    },
+    "a100-2": {
+      "old_cpu_pids": [
+        2502427,
+        2502570
+      ],
+      "new_cpu_pids": [
+        2521546,
+        2521681
+      ],
+      "gpu_pids_signalled": [],
+      "gpu_pid_set_unchanged": true,
+      "naturally_ended_gpu_pids": []
+    },
+    "a100-3": {
+      "old_cpu_pids": [
+        1240827,
+        1246865
+      ],
+      "new_cpu_pids": [
+        1507880,
+        1511465
+      ],
+      "gpu_pids_signalled": [],
+      "gpu_pid_set_unchanged": true,
+      "naturally_ended_gpu_pids": []
+    }
+  },
+  "source_sha256": {
+    "eval/coverage_drain_20261109.py": "07ef7e10be262706f690722c44fc16e465dc46b447ecaa777a93e5f0972d8293",
+    "eval/check_coverage_drain_20261109.py": "f369a5498d584e07064458e63bbfd625f4425cab8e241b596e92de3e04869e79",
+    "validation/coverage_drain_20261109/POLICY.json": "f0d1bee6bb9af2ad21afbeaefbf7d3f1b997a752301ce9dca0b593cb1a3b10cd"
+  }
+}
