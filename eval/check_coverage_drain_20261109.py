@@ -34,13 +34,51 @@ class DrainTests(unittest.TestCase):
     def test_both_complete_auto_release_failure_does_not(self):
         with tempfile.TemporaryDirectory() as folder:
             paths=[Path(folder)/'plain.json',Path(folder)/'bn.json']
-            policy=dict(self.policy,release_after_complete=list(map(str,paths)))
+            policy=dict(self.policy,release_after_complete=list(map(str,paths)),release_by_placement=[])
             paths[0].write_text(json.dumps({'status':'COMPLETE'}))
             paths[1].write_text(json.dumps({'status':'FAILED'}))
             self.assertTrue(d.active(policy))
             paths[1].write_text(json.dumps({'status':'COMPLETE'}))
             self.assertFalse(d.active(policy))
             self.assertTrue(d.allow_new('scaleup50','a100-3','scene_x',policy))
+
+    def test_h20_requires_both_exact_final_verified_returns(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); entries=[]
+            for name in ['plain','bn']:
+                entries.append(dict(name=name,a100_terminal=str(root/(name+'_terminal.json')),
+                    h20_verified=str(root/(name+'_verified.json')),final_checkpoint=str(root/name/'9000')))
+            placement=root/'placement.json'
+            placement.write_text(json.dumps({'jobs':{name:{'cluster':'h20'} for name in ['plain','bn']}}))
+            policy=dict(self.policy,placement_path=str(placement),release_by_placement=entries)
+            self.assertTrue(d.active(policy))
+            for index, entry in enumerate(entries):
+                Path(entry['h20_verified']).write_text(json.dumps(dict(status='PARAMS_ASSETS_PROMOTED',checkpoint=entry['final_checkpoint'])))
+                self.assertEqual(d.active(policy),index==0)
+            Path(entries[1]['h20_verified']).write_text(json.dumps(dict(status='PARAMS_ASSETS_PROMOTED',checkpoint=str(root/'bn'/'4000'))))
+            self.assertTrue(d.active(policy))
+            Path(entries[1]['h20_verified']).write_text(json.dumps(dict(status='COMPLETE',checkpoint=entries[1]['final_checkpoint'])))
+            self.assertTrue(d.active(policy))
+
+    def test_placement_selects_receipt_and_rejects_unknown_cluster(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);entries=[]
+            for name in ['plain','bn']:
+                entry=dict(name=name,a100_terminal=str(root/(name+'_terminal.json')),
+                    h20_verified=str(root/(name+'_verified.json')),final_checkpoint=str(root/name/'9000'))
+                Path(entry['a100_terminal']).write_text(json.dumps({'status':'COMPLETE'}))
+                entries.append(entry)
+            placement=root/'placement.json';policy=dict(self.policy,placement_path=str(placement),release_by_placement=entries)
+            placement.write_text(json.dumps({'jobs':{'plain':{'cluster':'a100'},'bn':{'cluster':'h20'}}}))
+            self.assertTrue(d.active(policy)) # Stale A100 COMPLETE cannot release a selected H20 arm.
+            Path(entries[1]['h20_verified']).write_text(json.dumps(dict(status='PARAMS_ASSETS_PROMOTED',checkpoint=entries[1]['final_checkpoint'])))
+            self.assertFalse(d.active(policy))
+            placement.write_text(json.dumps({'jobs':{'plain':{'cluster':'a100'},'bn':{'cluster':'a100'}}}))
+            self.assertFalse(d.active(policy))
+            Path(entries[1]['a100_terminal']).write_text(json.dumps({'status':'FAILED'}))
+            self.assertTrue(d.active(policy))
+            placement.write_text(json.dumps({'jobs':{'plain':{'cluster':'unknown'},'bn':{'cluster':'h20'}}}))
+            self.assertTrue(d.active(policy))
 
     def test_disable_restores_prior_dispatch_and_input_state_is_unchanged(self):
         policy=dict(self.policy,enabled=False)

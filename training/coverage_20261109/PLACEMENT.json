@@ -1,0 +1,20 @@
+{
+  "protocol": "coverage_cluster_placement_v1",
+  "authorization": "claude-curveall-on-a100-20261109",
+  "jobs": {
+    "curveall_20261109_plain_s42": {
+      "cluster": "a100",
+      "status": "WAIT_IDLE_SINGLE_HOST_EIGHT_GPUS",
+      "training_started": false,
+      "h20_allowed": false
+    },
+    "curveall_20261109_bn_s42": {
+      "cluster": "a100",
+      "status": "WAIT_IDLE_SINGLE_HOST_EIGHT_GPUS",
+      "training_started": false,
+      "h20_allowed": false
+    }
+  },
+  "h20_data_transfer": "continue as backup; data readiness alone does not grant a training allocation",
+  "recipe_unchanged": true
+}

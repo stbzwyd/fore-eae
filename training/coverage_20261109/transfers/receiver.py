@@ -47,7 +47,14 @@ def main():
             put(H.parent/'DATA_TRANSFER_READY.json',receipt)
             admission_path=H.parent/'READY_H20.json'
             admission=json.loads(admission_path.read_text())
+            placement_path=H.parent/'PLACEMENT.json'
+            placement=json.loads(placement_path.read_text()) if placement_path.exists() else {}
             for job in ('curveall_20261109_plain_s42','curveall_20261109_bn_s42'):
+                if placement.get('jobs',{}).get(job,{}).get('cluster')=='a100':
+                    admission['jobs'][job].update(ready=False,
+                        reason='Data is now ready; exclusive A100 allocation remains in force',
+                        data_ready_receipt=str(H.parent/'DATA_TRANSFER_READY.json'))
+                    continue
                 admission['jobs'][job].update(ready=True,
                     evidence=['data_manifests/CPU_DATA_CHECK.json source-item equivalence',
                               'DATA_TRANSFER_READY.json all source chunks and full files SHA256 verified'],

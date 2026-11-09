@@ -7,6 +7,21 @@
     {"scope": "p_continue", "hosts": ["a100-2"], "names": ["expandedplain_20261109_core_e1_r0", "expandedplain_20261109_e0_r0", "expandedplain_20261109_e0_r1", "expandedplain_20261109_hard_*"]},
     {"scope": "p_continue", "hosts": ["a100-1"], "names": ["idle1109_variant_expanded_plain_*", "idle1109_blank_expanded_plain_original", "idle1109_blank_expanded_plain_empty"]}
   ],
+  "placement_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/PLACEMENT.json",
+  "release_by_placement": [
+    {
+      "name": "curveall_20261109_plain_s42",
+      "a100_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curveall_20261109_plain_s42/TERMINAL.json",
+      "h20_verified": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/curveall_20261109_plain_s42/VERIFIED.json",
+      "final_checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curveall_20261109_plain_s42/9000"
+    },
+    {
+      "name": "curveall_20261109_bn_s42",
+      "a100_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curveall_20261109_bn_s42/TERMINAL.json",
+      "h20_verified": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/curveall_20261109_bn_s42/VERIFIED.json",
+      "final_checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curveall_20261109_bn_s42/9000"
+    }
+  ],
   "release_after_complete": [
     "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curveall_20261109_plain_s42/TERMINAL.json",
     "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/runtime/jobs/curveall_20261109_bn_s42/TERMINAL.json"

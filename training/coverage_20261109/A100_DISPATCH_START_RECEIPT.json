@@ -1,0 +1,224 @@
+{
+  "status": "PERSISTENT_WAITING_CONTROLLERS_RUNNING",
+  "utc": "2026-11-09T05:12:29.358088+00:00",
+  "authorization": "claude-curveall-on-a100-20261109",
+  "training_started": false,
+  "gpu_processes_started": 0,
+  "nodes": {
+    "a100-3": {
+      "current": {
+        "phase": "WAIT_SINGLE_HOST_EIGHT_IDLE_GPUS",
+        "gpu": {
+          "cards": {
+            "0": [
+              "0",
+              "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+              "81920",
+              "61108"
+            ],
+            "1": [
+              "1",
+              "GPU-38657441-775e-5c15-393d-3ad035227f36",
+              "81920",
+              "61396"
+            ],
+            "2": [
+              "2",
+              "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+              "81920",
+              "61396"
+            ],
+            "3": [
+              "3",
+              "GPU-fb689252-c00f-8193-d23d-dfb17811ab13",
+              "81920",
+              "61396"
+            ],
+            "4": [
+              "4",
+              "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+              "81920",
+              "61396"
+            ],
+            "5": [
+              "5",
+              "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+              "81920",
+              "61396"
+            ],
+            "6": [
+              "6",
+              "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+              "81920",
+              "61396"
+            ],
+            "7": [
+              "7",
+              "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+              "81920",
+              "61108"
+            ]
+          },
+          "busy_uuids": [
+            "GPU-189b3116-bf2e-df48-a68c-87f7778c95b4",
+            "GPU-38657441-775e-5c15-393d-3ad035227f36",
+            "GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00",
+            "GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9",
+            "GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126",
+            "GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6",
+            "GPU-ead32a00-47aa-c37a-56c2-0764f5831806",
+            "GPU-fb689252-c00f-8193-d23d-dfb17811ab13"
+          ],
+          "idle": [],
+          "compute_apps": "3075715, GPU-c6bd9a80-8756-d392-9da5-6eec111cbff6\n3075716, GPU-38657441-775e-5c15-393d-3ad035227f36\n3075717, GPU-97c12e12-3a4b-4dae-0147-f366e0190bb9\n3075718, GPU-fb689252-c00f-8193-d23d-dfb17811ab13\n3075719, GPU-50f904e8-2c95-f450-c490-4f4e2dcdee00\n3075720, GPU-ead32a00-47aa-c37a-56c2-0764f5831806\n3075721, GPU-189b3116-bf2e-df48-a68c-87f7778c95b4\n3075722, GPU-99132cd4-eb9f-d12a-bb27-ec2a089de126\n"
+        },
+        "utc": "2026-11-09T05:12:12.461483+00:00",
+        "owner": {
+          "pid": 1383331,
+          "start_ticks": 448303060
+        },
+        "host": "deepx-a100-40g-3"
+      },
+      "started": {
+        "status": "WAITING_CONTROLLER_STARTED",
+        "owner": {
+          "pid": 1383099,
+          "start_ticks": 448303021
+        },
+        "utc": "2026-11-09T05:10:10.278681+00:00",
+        "host": "deepx-a100-40g-3"
+      },
+      "supervisor": {
+        "status": "MONITORING_CPU_DISPATCHER",
+        "utc": "2026-11-09T05:12:10.911271+00:00",
+        "owner": {
+          "pid": 1383099,
+          "start_ticks": 448303021
+        },
+        "child": {
+          "pid": 1383331,
+          "start_ticks": 448303060
+        },
+        "attempt": 0
+      }
+    },
+    "a100-2": {
+      "current": {
+        "phase": "WAIT_PRIORITY_EVALUATIONS",
+        "pending": [
+          "expandedplain_20261109_core_e1_r0",
+          "expandedplain_20261109_hard_beat_block_hammer",
+          "expandedplain_20261109_hard_blocks_ranking_size",
+          "expandedplain_20261109_hard_move_can_pot"
+        ],
+        "utc": "2026-11-09T05:12:13.780802+00:00",
+        "owner": {
+          "pid": 2512937,
+          "start_ticks": 483458932
+        },
+        "host": "deepx-a100-40g-2"
+      },
+      "started": {
+        "status": "WAITING_CONTROLLER_STARTED",
+        "owner": {
+          "pid": 2512936,
+          "start_ticks": 483458908
+        },
+        "utc": "2026-11-09T05:10:12.269605+00:00",
+        "host": "deepx-a100-40g-2"
+      },
+      "supervisor": {
+        "status": "MONITORING_CPU_DISPATCHER",
+        "utc": "2026-11-09T05:12:12.722874+00:00",
+        "owner": {
+          "pid": 2512936,
+          "start_ticks": 483458908
+        },
+        "child": {
+          "pid": 2512937,
+          "start_ticks": 483458932
+        },
+        "attempt": 0
+      }
+    },
+    "a100-1": {
+      "current": {
+        "phase": "WAIT_PRIORITY_EVALUATIONS",
+        "pending": [
+          "idle1109_variant_expanded_plain_beat_block_hammer",
+          "idle1109_variant_expanded_plain_click_alarmclock",
+          "idle1109_variant_expanded_plain_click_bell",
+          "idle1109_variant_expanded_plain_move_can_pot",
+          "idle1109_variant_expanded_plain_move_pillbottle_pad",
+          "idle1109_variant_expanded_plain_move_stapler_pad",
+          "idle1109_blank_expanded_plain_original",
+          "idle1109_blank_expanded_plain_empty"
+        ],
+        "utc": "2026-11-09T05:12:22.059017+00:00",
+        "owner": {
+          "pid": 120669,
+          "start_ticks": 483462388
+        },
+        "host": "deepx-a100-40g-1"
+      },
+      "started": {
+        "status": "WAITING_CONTROLLER_STARTED",
+        "owner": {
+          "pid": 119955,
+          "start_ticks": 483458361
+        },
+        "utc": "2026-11-09T05:10:11.195546+00:00",
+        "host": "deepx-a100-40g-1"
+      },
+      "supervisor": {
+        "status": "MONITORING_CPU_DISPATCHER",
+        "utc": "2026-11-09T05:12:11.586647+00:00",
+        "owner": {
+          "pid": 119955,
+          "start_ticks": 483458361
+        },
+        "child": {
+          "pid": 120669,
+          "start_ticks": 483462388
+        },
+        "attempt": 2
+      }
+    }
+  },
+  "source_sha256": {
+    "a100_curveall.py": "6951db0b034b9dbd57b5d21d1a93171aa908917347cc8eb73b356f1904823d65",
+    "placement.py": "e527db58685fd2d77b28534ae4962b656552d28249211d617fffd3dcea561ed3"
+  },
+  "cpu_checks": 11,
+  "h20_fence_ack": {
+    "status": "H20_FENCED_FOR_A100",
+    "jobs": [
+      "curveall_20261109_plain_s42",
+      "curveall_20261109_bn_s42"
+    ],
+    "placement_sha256": "7ade62db8ca91f1f2ca2a5a5a8ece8aec2b1372be8175a3fb9cbf37e27535b31",
+    "h20_job_locks_acquired": true,
+    "no_training_attempts": true,
+    "utc": "2026-11-09T05:10:19.940981+00:00"
+  },
+  "h20_fallback": {
+    "status": "WAIT_H20_DATA",
+    "utc": "2026-11-09T05:12:12.487735+00:00"
+  },
+  "transfer": {
+    "status": "TRANSFERRING",
+    "utc": "2026-11-09T05:12:20.158870+00:00",
+    "pid": 3188736,
+    "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/extra26_s4500000_20261106_v1",
+    "host": "h20-3",
+    "total_bytes": 139674017228,
+    "verified_bytes": 24427626496,
+    "compressed_bytes_sent": 8303414903,
+    "file": "images.npy",
+    "offset": 24427626496,
+    "attempt": 0,
+    "chunk_raw_bytes": 268435456,
+    "chunk_compressed_bytes": 87875390
+  },
+  "note": "A100-1 summary-only priority descriptor was fixed; its CPU supervisor recovered. All current GPU jobs and earlier results preserved."
+}
