@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-09T08:50:27.581781+00:00",
+  "meaning": "A100 four-card batch64 historical measured rate; curveall dataset throughput not yet measured",
+  "assumed_start_beijing": "2026-11-09 18:15\u201320:15",
+  "references": [
+    {
+      "model": "plain",
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/p_continue_20261107/runtime/jobs/attempt0/native.log",
+      "host": "a100-2",
+      "gpus": 4,
+      "batch_size": 64,
+      "median_seconds_per_step": 2.1,
+      "range_seconds_per_step": [
+        2.0,
+        2.1
+      ],
+      "last_progress_lines": [
+        "08:45:31.323 [I] Progress on: 8.98kit/9.00kit rate:2.1s/it remaining:00:36 elapsed:2:55:52 postfix:- (3683838:tqdm_logging.py:145)",
+        "08:45:41.650 [I] Progress on: 8.99kit/9.00kit rate:2.0s/it remaining:00:26 elapsed:2:56:02 postfix:- (3683838:tqdm_logging.py:145)",
+        "08:45:52.160 [I] Progress on: 8.99kit/9.00kit rate:2.1s/it remaining:00:16 elapsed:2:56:13 postfix:- (3683838:tqdm_logging.py:145)",
+        "08:46:02.398 [I] Progress on: 9.00kit/9.00kit rate:2.1s/it remaining:00:06 elapsed:2:56:23 postfix:- (3683838:tqdm_logging.py:145)"
+      ]
+    },
+    {
+      "model": "bottleneck",
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/bn42_continue_20261106/runtime/train.log",
+      "host": "a100-2",
+      "gpus": 4,
+      "batch_size": 64,
+      "median_seconds_per_step": 5.0,
+      "range_seconds_per_step": [
+        4.9,
+        5.0
+      ],
+      "last_progress_lines": [
+        "10:38:14.206 [I] Progress on: 8.99kit/9.00kit rate:4.9s/it remaining:00:53 elapsed:6:56:21 postfix:- (245422:tqdm_logging.py:145)",
+        "10:38:29.096 [I] Progress on: 8.99kit/9.00kit rate:5.0s/it remaining:00:39 elapsed:6:56:36 postfix:- (245422:tqdm_logging.py:145)",
+        "10:38:39.243 [I] Progress on: 8.99kit/9.00kit rate:5.0s/it remaining:00:29 elapsed:6:56:46 postfix:- (245422:tqdm_logging.py:145)",
+        "10:38:53.631 [I] Progress on: 9.00kit/9.00kit rate:4.9s/it remaining:00:14 elapsed:6:57:01 postfix:- (245422:tqdm_logging.py:145)"
+      ]
+    }
+  ],
+  "training_duration_reference_hours": {
+    "plain": "6\u20137 including initialization/smoke/checkpoints",
+    "bottleneck": "14\u201315 including initialization/smoke/checkpoints"
+  },
+  "weight_complete_beijing": {
+    "curveall_plain": "2026-11-10 00:30\u201303:30",
+    "curveall_bottleneck": "2026-11-10 08:30\u201311:30"
+  },
+  "not_included": "new dataset I/O stalls, unknown idle-card release delays, evaluation; models both start on same host but consume four cards each"
+}

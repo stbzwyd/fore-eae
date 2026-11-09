@@ -1,0 +1,346 @@
+{
+  "utc": "2026-11-09T08:47:15.767452+00:00",
+  "expanded_plain_core": {
+    "done": 106,
+    "expected": 160,
+    "successes": 67,
+    "recent5_s": 121.60353136062622,
+    "recent10_s": 219.4350931406021,
+    "forecast_hours_remaining": [
+      2.5,
+      4
+    ],
+    "forecast_beijing": "11-09 19:15–20:45（后续任务速度会变）"
+  },
+  "hard": "60/60 complete during this snapshot",
+  "variant": "240/240 complete; move_can_pot has 3 attribution_unknown rows",
+  "olddev": {
+    "rep0": 54,
+    "rep1": 54,
+    "each_total": 80,
+    "forecast_hours_remaining": [
+      2,
+      3.5
+    ],
+    "forecast_beijing": "11-09 18:45–20:15"
+  },
+  "blank": {
+    "original": 52,
+    "empty": 36,
+    "total_each": 80,
+    "forecast_hours_remaining": [
+      1.5,
+      3.5
+    ],
+    "forecast_beijing": "11-09 18:15–20:15"
+  },
+  "added8_baselines": {
+    "completed_jobs": 0,
+    "running_jobs": 2,
+    "pending_jobs": 30,
+    "failed_jobs": 0,
+    "each_current_progress": "9/20 blocks_ranking_rgb",
+    "current_recent_seconds_per_episode": [
+      924.4897148609161,
+      938.0175235271454
+    ],
+    "first_pair_forecast_beijing": "11-09 19:15–20:15",
+    "historical_total_gpu_hours": 95.14328240970111,
+    "remaining_estimated_gpu_hours": 90.28417307380752,
+    "queue_limit_current": 2,
+    "capacity_scenarios": {
+      "2": {
+        "minimum_hours": 45.14208653690376,
+        "with_tail_and_startup_hours": [
+          47.39919086374895,
+          58.427608171129705
+        ]
+      },
+      "4": {
+        "minimum_hours": 22.57104326845188,
+        "with_tail_and_startup_hours": [
+          23.699595431874474,
+          30.213804085564853
+        ]
+      },
+      "8": {
+        "minimum_hours": 11.28552163422594,
+        "with_tail_and_startup_hours": [
+          11.849797715937237,
+          16.106902042782426
+        ]
+      }
+    },
+    "current_two_gpu_forecast_beijing": "11-11 下午至11-12凌晨；当前2卡资源策略不变",
+    "same_panel_history": true,
+    "capacity_scenario_caveat": "4/8卡为真实给出该并发之后的历时；现队列每机最多2项、A1001/3处于drain，当前不会自动得到8卡。"
+  },
+  "completed_held8_task_history": [
+    {
+      "model": "P9000",
+      "task": "adjust_bottle",
+      "replicate": 0,
+      "hours": 1.1008871789111032
+    },
+    {
+      "model": "P9000",
+      "task": "adjust_bottle",
+      "replicate": 1,
+      "hours": 1.0987851511769824
+    },
+    {
+      "model": "bn9000",
+      "task": "adjust_bottle",
+      "replicate": 0,
+      "hours": 1.119266889558898
+    },
+    {
+      "model": "bn9000",
+      "task": "adjust_bottle",
+      "replicate": 1,
+      "hours": 1.1104842394590377
+    },
+    {
+      "model": "P9000",
+      "task": "place_shoe",
+      "replicate": 0,
+      "hours": 1.725119917127821
+    },
+    {
+      "model": "P9000",
+      "task": "place_shoe",
+      "replicate": 1,
+      "hours": 1.7121233848730724
+    },
+    {
+      "model": "bn9000",
+      "task": "place_shoe",
+      "replicate": 0,
+      "hours": 1.7311083930068545
+    },
+    {
+      "model": "bn9000",
+      "task": "place_shoe",
+      "replicate": 1,
+      "hours": 1.731715326110522
+    },
+    {
+      "model": "P9000",
+      "task": "place_object_stand",
+      "replicate": 0,
+      "hours": 1.3577305669254727
+    },
+    {
+      "model": "P9000",
+      "task": "place_object_stand",
+      "replicate": 1,
+      "hours": 1.3580752048889797
+    },
+    {
+      "model": "bn9000",
+      "task": "place_object_stand",
+      "replicate": 0,
+      "hours": 1.3754369415177239
+    },
+    {
+      "model": "bn9000",
+      "task": "place_object_stand",
+      "replicate": 1,
+      "hours": 1.3587967952092488
+    },
+    {
+      "model": "P9000",
+      "task": "stack_blocks_three",
+      "replicate": 0,
+      "hours": 5.143338056604067
+    },
+    {
+      "model": "P9000",
+      "task": "stack_blocks_three",
+      "replicate": 1,
+      "hours": 5.170371939208772
+    },
+    {
+      "model": "bn9000",
+      "task": "stack_blocks_three",
+      "replicate": 0,
+      "hours": 5.184917902350426
+    },
+    {
+      "model": "bn9000",
+      "task": "stack_blocks_three",
+      "replicate": 1,
+      "hours": 5.233521425326665
+    },
+    {
+      "model": "P9000",
+      "task": "stack_bowls_two",
+      "replicate": 0,
+      "hours": 3.409061085846689
+    },
+    {
+      "model": "P9000",
+      "task": "stack_bowls_two",
+      "replicate": 1,
+      "hours": 3.4104444683922663
+    },
+    {
+      "model": "bn9000",
+      "task": "stack_bowls_two",
+      "replicate": 0,
+      "hours": 3.475617976254887
+    },
+    {
+      "model": "bn9000",
+      "task": "stack_bowls_two",
+      "replicate": 1,
+      "hours": 3.439805895619922
+    },
+    {
+      "model": "P9000",
+      "task": "shake_bottle",
+      "replicate": 0,
+      "hours": 2.7819753567377727
+    },
+    {
+      "model": "P9000",
+      "task": "shake_bottle",
+      "replicate": 1,
+      "hours": 2.818919220103158
+    },
+    {
+      "model": "bn9000",
+      "task": "shake_bottle",
+      "replicate": 0,
+      "hours": 2.8619934185345968
+    },
+    {
+      "model": "bn9000",
+      "task": "shake_bottle",
+      "replicate": 1,
+      "hours": 2.872298511928982
+    },
+    {
+      "model": "P9000",
+      "task": "rotate_qrcode",
+      "replicate": 0,
+      "hours": 1.0695577710866928
+    },
+    {
+      "model": "P9000",
+      "task": "rotate_qrcode",
+      "replicate": 1,
+      "hours": 1.0791891762283112
+    },
+    {
+      "model": "bn9000",
+      "task": "rotate_qrcode",
+      "replicate": 0,
+      "hours": 1.0865487490759955
+    },
+    {
+      "model": "bn9000",
+      "task": "rotate_qrcode",
+      "replicate": 1,
+      "hours": 1.098221903178427
+    },
+    {
+      "model": "P9000",
+      "task": "move_playingcard_away",
+      "replicate": 0,
+      "hours": 1.0878316745493146
+    },
+    {
+      "model": "P9000",
+      "task": "move_playingcard_away",
+      "replicate": 1,
+      "hours": 1.097334623005655
+    },
+    {
+      "model": "bn9000",
+      "task": "move_playingcard_away",
+      "replicate": 0,
+      "hours": 1.0904927147097059
+    },
+    {
+      "model": "bn9000",
+      "task": "move_playingcard_away",
+      "replicate": 1,
+      "hours": 1.0964029086960687
+    }
+  ],
+  "return_chain": {
+    "status": "all current models WAIT_FINAL_CHECKPOINT",
+    "concurrency": 1,
+    "new_batch_measured_return_speed": null,
+    "per_model_checkpoint_approx_GB": 12.4,
+    "warning": "Do not assume H20 data upload speed equals checkpoint return speed; return adds serial delay",
+    "latest_transfer_context": "extra26上传原始等效3.80MB/s、实际压缩1.57MB/s；不能当权重回传实测速度。"
+  },
+  "bottleneck": "评测吞吐当前比训练更限制最终全表；added8两模型约90 GPU小时尚未完成，不能承诺明日全部。大点取到整机后可释放其它A100并发，估计需随实际可用卡更新。",
+  "a1001_whole_host_release": {
+    "waiting_jobs": [
+      "idle1109_blank_expanded_plain_original",
+      "idle1109_blank_expanded_plain_empty"
+    ],
+    "natural_release_beijing_window": "11-09 18:15–20:15",
+    "conditions": "Both fixed blank evaluations finish; no external process arrives; curveall worker rechecks all eight GPUs and locks",
+    "not_waiting_for_variant": "All six expanded-plain variants are already complete"
+  },
+  "held8_future_capacity": {
+    "historical_complete_tasks": 32,
+    "p9000_total_gpu_hours": 35.42074477566613,
+    "bn9000_total_gpu_hours": 35.86662999053796,
+    "per_new_model_two_replicates_gpu_hours": [
+      35,
+      36
+    ],
+    "four_models_held8_alone_gpu_hours": [
+      140,
+      144
+    ],
+    "core160_additional": true,
+    "checkpoint_return_additional": true
+  },
+  "ioq_complete_development_comparison": {
+    "ioq_own_19_jobs_gpu_hours": [
+      64,
+      72
+    ],
+    "included": "added8 two replicates + old dev two replicates + core160",
+    "baseline_remaining_gpu_hours": 90.284,
+    "total_remaining_gpu_hours": [
+      154,
+      162
+    ],
+    "current_two_slot_theoretical_hours": [
+      77,
+      81
+    ],
+    "current_two_slot_calendar": "11-13前后；若其他coverage队列占掉这两槽可更晚",
+    "four_stable_slot_theoretical_hours": [
+      38.5,
+      40.5
+    ],
+    "planning_target": "11-12至11-13可作为真实释放约4个持续评测槽后的目标，不是当前已锁定ETA",
+    "dependencies": [
+      "IOQ训练与单路权重回传完成",
+      "A1001整机训练结束/释放单卡",
+      "与A4/B43 coverage队列的实际GPU共享"
+    ]
+  },
+  "ab_four_models_full_evaluation": {
+    "per_model_17_jobs_gpu_hours": [
+      43,
+      45
+    ],
+    "four_models_gpu_hours": [
+      172,
+      180
+    ],
+    "includes": "held8 two replicates + core160",
+    "planning_target": "11-13至11-14只能作为资源释放后目标；当前各训练/回传完成时间和实际可用GPU数量尚不足以锁定",
+    "not_additive_capacity": "与IOQ共用GPU，不能同时假设每组独占所有卡"
+  },
+  "expanded_plain_all_current_panels_finish_beijing": "11-09 19:15–21:00：core/旧dev/blank自然结束后，本轮已有hard和variant都齐；variant的3条unknown保留"
+}

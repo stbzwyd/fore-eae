@@ -25,11 +25,11 @@ def timestamp(value):
         return 0
 
 
-def matching_metrics(roots, name, stage, started):
+def matching_metrics(roots, name, stage, started, rel=REL):
     pattern = name + '_s1_smoke50_*' if stage == 'smoke50' else name + ('_s1' if stage == 's1' else '')
     candidates = []
     for root in roots:
-        for directory in (Path(root)/REL/'runtime/metrics').glob(pattern):
+        for directory in (Path(root)/rel/'runtime/metrics').glob(pattern):
             metric = read(directory/'STEP.json')
             # A previous attempt's metric must never become this attempt's step.
             if timestamp(metric.get('utc')) >= timestamp(started) and metric.get('step') is not None:
@@ -52,18 +52,30 @@ def current_gpu_indices(current, trainer):
                   if isinstance(card, (list, tuple)) and len(card) >= 2 and card[1] in uuids)
 
 
-def collect(root, shared=None, canonical=None):
+def collect(root, shared=None, canonical=None, rel=REL):
+    rel = Path(rel)
     roots = list(dict.fromkeys(Path(p) for p in (canonical, root, shared) if p))
     registered = {}
     for base in roots:
-        for job in read(base/REL/'REGISTRY.json').get('jobs', []):
+        for job in read(base/rel/'REGISTRY.json').get('jobs', []):
             registered[job['name']] = job
     result = {'observed_utc': dt.datetime.now(dt.timezone.utc).isoformat(),
-              'registered_count': len(registered), 'jobs': []}
+              'registered_count': len(registered), 'jobs': [], 'nodes': []}
+    nodes = {}
+    for base in roots:
+        for path in (base/rel/'runtime/nodes').glob('*/CURRENT.json'):
+            node = read(path)
+            key = node.get('host', path.parent.name)
+            if timestamp(node.get('utc')) >= timestamp(nodes.get(key, {}).get('utc')):
+                nodes[key] = node
+    result['nodes'] = list(nodes.values())
     for name, job in registered.items():
+        if job.get('dispatch_paused'):
+            result['jobs'].append(dict(job, status='PAUSED', source='REGISTRY.json'))
+            continue
         options = []
         for base in roots:
-            directory = base/REL/'runtime/jobs'/name
+            directory = base/rel/'runtime/jobs'/name
             assigned = read(directory/'ASSIGNED.json')
             current = read(directory/'CURRENT.json')
             terminal = read(directory/'TERMINAL.json')
@@ -82,6 +94,9 @@ def collect(root, shared=None, canonical=None):
             result['jobs'].append(dict(row, status=terminal.get('status', 'UNKNOWN'),
                 terminal_utc=terminal.get('utc'), error=terminal.get('error', '')))
             continue
+        if str(row.get('host', '')).startswith('external:'):
+            result['jobs'].append(dict(row, status='WAIT_EXTERNAL', gpus=[]))
+            continue
         completed = []
         for stage in STAGES:
             stage_dir = directory/'jobs'/stage
@@ -98,7 +113,7 @@ def collect(root, shared=None, canonical=None):
                 allocated_active_gpu_indices=[gpu for gpu in current_gpu_indices(current, None)
                                               if gpu in assigned.get('gpus', [])],
                 current_child=current.get('child'), started_runner=started.get('owner'),
-                metrics=matching_metrics(roots, name, stage, started.get('started_utc')) if started else {})
+                metrics=matching_metrics(roots, name, stage, started.get('started_utc'), rel) if started else {})
             if finished.get('status') == 'FAILED' or exit_value.get('returncode', 0) != 0:
                 row.update(status='FAILED', error='训练阶段退出：'+str(exit_value.get('returncode', finished.get('exit_code'))))
             elif exit_value:
