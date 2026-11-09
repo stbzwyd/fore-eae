@@ -45,40 +45,48 @@
       "scope": "smoke50 then S1 then main"
     },
     "qsweep_20261109_bn16_s42": {
-      "ready": true,
+      "ready": false,
       "evidence": [
         "18 S1/main CPU configs instantiated",
         "H20 native small8 dataset PASS 1627segments/82800frames",
         "Exact old pack source hash receipts match"
       ],
-      "scope": "smoke50 then S1 then main"
+      "scope": "smoke50 then S1 then main",
+      "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+      "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B."
     },
     "qsweep_20261109_bn64_s42": {
-      "ready": true,
+      "ready": false,
       "evidence": [
         "18 S1/main CPU configs instantiated",
         "H20 native small8 dataset PASS 1627segments/82800frames",
         "Exact old pack source hash receipts match"
       ],
-      "scope": "smoke50 then S1 then main"
+      "scope": "smoke50 then S1 then main",
+      "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+      "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B."
     },
     "qlr3_20261109_bn32_s42": {
-      "ready": true,
+      "ready": false,
       "evidence": [
         "CPU_CONFIG_ACCEPTANCE PASS20configs/queryLR/init/smoke",
         "CPU_MUON_ACCEPTANCE PASS7 and actual model routing",
         "H20 native small8 dataset PASS"
       ],
-      "scope": "smoke50 then S1 then main; C/D dev only"
+      "scope": "smoke50 then S1 then main; C/D dev only",
+      "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+      "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B."
     },
     "muon_20261109_bn32_s42": {
-      "ready": true,
+      "ready": false,
       "evidence": [
         "CPU_CONFIG_ACCEPTANCE PASS20configs/queryLR/init/smoke",
         "CPU_MUON_ACCEPTANCE PASS7 and actual model routing",
         "H20 native small8 dataset PASS"
       ],
-      "scope": "smoke50 then S1 then main; C/D dev only"
+      "scope": "smoke50 then S1 then main; C/D dev only",
+      "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+      "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B."
     }
   }
 }

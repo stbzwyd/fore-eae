@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-09T05:40:53.628017+00:00",
+  "host": "deepx-a100-40g-3",
+  "section": "training",
+  "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+  "results": [
+    {
+      "name": "qsweep_20261109_bn16_s42",
+      "action": "PAUSED",
+      "terminal": {
+        "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+        "utc": "2026-11-09T05:40:53.838295+00:00",
+        "job": "qsweep_20261109_bn16_s42",
+        "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+        "never_started": true,
+        "no_process_signals": true,
+        "resume_requires_explicit_user_decision": true
+      }
+    },
+    {
+      "name": "qsweep_20261109_bn64_s42",
+      "action": "PAUSED",
+      "terminal": {
+        "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+        "utc": "2026-11-09T05:40:53.933429+00:00",
+        "job": "qsweep_20261109_bn64_s42",
+        "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+        "never_started": true,
+        "no_process_signals": true,
+        "resume_requires_explicit_user_decision": true
+      }
+    },
+    {
+      "name": "qlr3_20261109_bn32_s42",
+      "action": "PAUSED",
+      "terminal": {
+        "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+        "utc": "2026-11-09T05:40:54.061406+00:00",
+        "job": "qlr3_20261109_bn32_s42",
+        "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+        "never_started": true,
+        "no_process_signals": true,
+        "resume_requires_explicit_user_decision": true
+      }
+    },
+    {
+      "name": "muon_20261109_bn32_s42",
+      "action": "PAUSED",
+      "terminal": {
+        "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+        "utc": "2026-11-09T05:40:54.219280+00:00",
+        "job": "muon_20261109_bn32_s42",
+        "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+        "never_started": true,
+        "no_process_signals": true,
+        "resume_requires_explicit_user_decision": true
+      }
+    }
+  ],
+  "placement_hashes_unchanged": {
+    "PLACEMENT.json": "7ade62db8ca91f1f2ca2a5a5a8ece8aec2b1372be8175a3fb9cbf37e27535b31",
+    "PLACEMENT_H20_ACK.json": "0f9d3701f883706e9665d028427c4c9362b668a7bd723d4fc5cc5981d1223d39"
+  },
+  "process_signals": 0,
+  "ab_unchanged": true,
+  "old_results_preserved": true,
+  "receipt_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_focus_20261109/training_deepx-a100-40g-3_2026-11-09T054053.628017_0000.json"
+}
