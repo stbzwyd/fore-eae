@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "gpu_started": false,
+  "actual_tiny_gemma_forward_checks": 3,
+  "evidence": {
+    "1_command_KV_invariant_to_images_and_numeric_state": {
+      "max_abs_diff": 0.0
+    },
+    "2_state_KV_unchanged_by_command_and_equal_to_old_bn": {
+      "command_swap_diff": 0.0,
+      "old_bn_state_diff": 0.0,
+      "action_position_diff": 0.0,
+      "instruction_KV_response": 0.7578125
+    },
+    "3_action_reads_both_32_query_branches_without_raw_bypass": {
+      "instruction_velocity_diff": 0.00017070770263671875,
+      "state_velocity_diff": 0.0011903047561645508,
+      "raw_observation_bypass_diff": 0.0,
+      "query_slots": [
+        32,
+        32
+      ],
+      "sample_first_api_diff": 0.0,
+      "empty_instruction_velocity_finite": true
+    }
+  },
+  "tokenizer_cases": [
+    {
+      "prompt": "push the bottle with the left arm",
+      "content_token_count": 7,
+      "state_changes_selected_ids": false
+    },
+    {
+      "prompt": "release the object",
+      "content_token_count": 3,
+      "state_changes_selected_ids": false
+    },
+    {
+      "prompt": "",
+      "content_token_count": 0,
+      "state_changes_selected_ids": false
+    }
+  ],
+  "recipes": {
+    "s1": {
+      "exp_name": "textquery_20261109_bn32_s42_s1",
+      "steps": 1000,
+      "batch_size": 64,
+      "seed": 42,
+      "init": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params",
+      "base_init": true,
+      "query_mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/query_init_mean.npy",
+      "optimizer_reset": true,
+      "model_class": "TextQueryConfig",
+      "data_wrapper": "TextQueryDataFactory"
+    },
+    "main": {
+      "exp_name": "textquery_20261109_bn32_s42",
+      "steps": 9000,
+      "batch_size": 64,
+      "seed": 42,
+      "init": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/textquery_20261109_bn32_s42_s1/1000/params",
+      "base_init": false,
+      "query_mean_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/query_init_mean.npy",
+      "optimizer_reset": true,
+      "model_class": "TextQueryConfig",
+      "data_wrapper": "TextQueryDataFactory"
+    }
+  },
+  "training_serving_model_and_data_factory_equal": true,
+  "position_contract": {
+    "instruction": "compact positions from command content only",
+    "state": "exact inherited bn positions and KVs",
+    "action": "exact inherited old full-prefix next_pos"
+  },
+  "query_initialization": "Same inherited CraftWeightLoader: B0 embedding mean + seed42 std.02; no sqrt2048 multiplier",
+  "data_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8.json",
+  "data_manifest_sha256": "b1cbd69acb5f9edb070ddf7fe46f37831bc44b3e1ac26e6bfe0b99645ed5ada3",
+  "source_sha256": {
+    "check_cpu.py": "55331379f68a7377b40bf4667d642286263c8d06043d9f60aa47b4c08eeff5ee",
+    "launch.py": "148c98d4c76d865062e832d86ca5c812ad16225b8f7248d09877da7ed26d5095",
+    "serve.py": "d408fef1d837384b527ddce06cfc6b08dda267bfc325675bfea67c1528121db1",
+    "textquery_model.py": "25f17f99279f610c29c714b52e2916cb7998340693357f784bff834371b6048c"
+  }
+}
