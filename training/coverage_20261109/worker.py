@@ -20,6 +20,8 @@ ROOT = HERE.parents[1]
 SHARED = Path('/data/yandong.wang/workspace/fore/h20_shared_20261104')
 RUNTIME = HERE/'runtime'
 HOST = socket.gethostname()
+sys.path.insert(0, str(ROOT/'eval/gpu_pool_20261104'))
+import admission as gpu_admission
 spec = importlib.util.spec_from_file_location('coverage_queue_core', ROOT/'training/craft_20261031/craft_queue.py')
 core = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(core)
@@ -45,6 +47,8 @@ core.progress = event
 
 
 def acquire(gpus):
+    if not gpu_admission.allow_new_work():
+        return None
     handles = []
     try:
         directory = SHARED/'validation/gpu_pool_20261104/host_gpu_locks'/HOST
@@ -56,6 +60,8 @@ def acquire(gpus):
         cards, busy, _ = core.gpu_snapshot()
         if any(cards[g][1] in busy or int(cards[g][3]) > 256 or int(cards[g][2]) < 70000 for g in gpus):
             raise BlockingIOError('Not genuinely idle')
+        if not gpu_admission.allow_new_work():
+            raise BlockingIOError('Host paused before a new GPU lease completed')
         return handles
     except BlockingIOError:
         for handle in handles:
@@ -68,6 +74,9 @@ def acquire(gpus):
 
 
 def claim_gpu():
+    # Only new leases are gated; execute retains existing leases across stages.
+    if not gpu_admission.allow_new_work():
+        return None, []
     cards, busy, _ = core.gpu_snapshot()
     idle = [g for g in sorted(cards) if cards[g][1] not in busy and int(cards[g][3]) <= 256]
     if len(idle) < 4:
@@ -138,6 +147,66 @@ def execute(job, gpus, handles, joblock):
         checkpoint=str(SHARED/'checkpoints/pi05_aloha_full_base'/job['name']/'9000')))
 
 
+
+def finalize_paused_main(registry):
+    """Finish receipts for a prior main stage; never acquire GPUs or start work.
+
+    Durable runners retain job/GPU locks when their CPU observer is reloaded.
+    Only an EXIT from that last stage can complete this already-started arm.
+    """
+    finished = []
+    for job in registry.get('jobs', []):
+        directory = RUNTIME/'jobs'/job['name']
+        if read(directory/'TERMINAL.json'):
+            continue
+        assigned = read(directory/'ASSIGNED.json')
+        main = directory/'jobs/main'
+        started = read(main/'STARTED.json')
+        if assigned.get('host') != HOST or not started:
+            continue
+        if not read(main/'EXIT.json'):
+            # Observe the durable runner only: no new lease or GPU query.
+            # STEP remains the source for progress; retain the existing stage.
+            if core.alive(started.get('owner', {})):
+                current = read(directory/'CURRENT.json')
+                if current.get('phase') == 'RUNNING_main':
+                    core.atomic(directory/'CURRENT.json', dict(current, utc=core.utc(),
+                        draining_existing_main=True, observer=core.identity(os.getpid()),
+                        durable_owner_verified=started['owner']))
+            continue
+        with (directory/'job.lock').open('a') as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                continue
+            if read(directory/'TERMINAL.json'):
+                continue
+            recover_stage(main)
+            states = {stage:read(directory/'jobs'/stage/'TERMINAL.json').get('status')
+                      for stage in ('smoke50', 's1', 'main')}
+            if any(status == 'FAILED' for status in states.values()):
+                core.atomic(directory/'TERMINAL.json', dict(status='FAILED', utc=core.utc(), host=HOST,
+                    recovered_while_host_paused=True, stage_states=states))
+                finished.append(job['name'])
+                continue
+            if not all(status == 'COMPLETE' for status in states.values()):
+                continue
+            checkpoint = SHARED/'checkpoints/pi05_aloha_full_base'/job['name']/'9000'
+            if (not all((checkpoint/part).is_file() for part in ('_CHECKPOINT_METADATA','params/_METADATA'))
+                    or not (checkpoint/'assets').is_dir() or not any((checkpoint/'assets').rglob('*'))):
+                core.atomic(directory/'CURRENT.json', dict(phase='WAIT_FINAL_CHECKPOINT', utc=core.utc(), host=HOST,
+                    reason='main exited successfully; final params/metadata/assets not all present',
+                    recovered_while_host_paused=True))
+                continue
+            checkpoint_event(job)
+            core.atomic(directory/'CURRENT.json', dict(phase='COMPLETE', utc=core.utc(), host=HOST,
+                recovered_while_host_paused=True))
+            core.atomic(directory/'TERMINAL.json', dict(status='COMPLETE', utc=core.utc(), host=HOST,
+                checkpoint=str(checkpoint), recovered_while_host_paused=True))
+            finished.append(job['name'])
+    return finished
+
+
 def run(slot):
     if not HOST.startswith('dsw-'):
         raise RuntimeError('This batch trains on H20; A100 evaluation has priority')
@@ -149,6 +218,12 @@ def run(slot):
     event('Coverage worker started', slot=slot, owner=core.identity(os.getpid()))
     while True:
         registry = read(HERE/'REGISTRY.json')
+        if not gpu_admission.allow_new_work():
+            finalized = finalize_paused_main(registry)
+            core.atomic(slotdir/'CURRENT.json', dict(phase='PAUSED_NEW_ALLOCATIONS', utc=core.utc(),
+                host=HOST, slot=slot, owner=core.identity(os.getpid()), finalized_existing_main=finalized))
+            time.sleep(30)
+            continue
         os.environ['COVERAGE_SOURCE_MAP'] = json.dumps(read(HERE/'SOURCE_MAP_H20.json'))
         ready = read(HERE/'READY_H20.json').get('jobs', {})
         pending = [job for job in registry.get('jobs', []) if not (RUNTIME/'jobs'/job['name']/'TERMINAL.json').exists()]

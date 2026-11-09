@@ -5,9 +5,11 @@ an acknowledgement. The transfer callback may publish data readiness, but it
 cannot override this allocation. No training or GPU process is stopped here.
 """
 from pathlib import Path
-import argparse, contextlib, datetime, fcntl, hashlib, json, os, shlex, socket, subprocess
+import argparse, contextlib, datetime, fcntl, hashlib, json, os, shlex, socket, subprocess, sys
 
 H=Path(__file__).resolve().parent
+sys.path.insert(0,str(H.parents[1]/'eval/gpu_pool_20261104'))
+import admission as gpu_admission
 JOBS=('curveall_20261109_plain_s42','curveall_20261109_bn_s42')
 AUTHORIZATION='claude-curveall-on-a100-20261109'
 CLI='/home/yandong.wang/.local/bin/fore-remote'
@@ -96,6 +98,7 @@ def remote_json(host,argv,timeout=60):
 
 
 def gpu_idle_eight():
+    if not gpu_admission.allow_new_work():return False
     rows=subprocess.check_output(['nvidia-smi','--query-gpu=index,uuid,memory.total,memory.used','--format=csv,noheader,nounits'],text=True,timeout=20)
     apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=gpu_uuid','--format=csv,noheader,nounits'],text=True,timeout=20)
     busy=set(apps.splitlines());cards=[list(map(str.strip,row.split(','))) for row in rows.splitlines()]
@@ -105,6 +108,7 @@ def gpu_idle_eight():
 
 def release_h20(value):
     """Second half of a centrally fenced allocation, no GPU process launch."""
+    if not gpu_admission.allow_new_work():raise RuntimeError('Host paused for new H20 allocation')
     if any(value['jobs'][j]['cluster']!='h20' for j in JOBS):raise ValueError('Not an H20 placement')
     ready_data=read(H/'DATA_TRANSFER_READY.json')
     if ready_data.get('status')!='READY' or not ready_data.get('all_chunks_and_files_sha256_verified'):
@@ -123,6 +127,7 @@ def release_h20(value):
             if not assigned.get('external_allocation') or list((directory/'jobs').glob('*/STARTED.json')):
                 raise RuntimeError('Unexpected H20 training attempt: '+name)
         if not gpu_idle_eight():raise RuntimeError('H20 no longer has eight truly idle cards')
+        if not gpu_admission.allow_new_work():raise RuntimeError('Host paused before H20 release')
         ready=read(H/'READY_H20.json')
         for name in JOBS:
             directory=H/'runtime/jobs'/name
@@ -167,6 +172,7 @@ def central_fallback():
                 if current!=plan():raise RuntimeError('Unexpected central allocation')
                 candidates=['h20-3','h20-4','h20-1','h20-2'];selected=None
                 for host in candidates:
+                    if not gpu_admission.decision(host_key=host)['allowed']:continue
                     probe=remote_json(host,['python3','-B',str(Path(__file__)),'--probe-idle'])
                     if probe['idle_eight']:selected=(host,probe['hostname']);break
                 if selected is None:return dict(status='WAIT_H20_EIGHT_IDLE_GPUS')
@@ -183,6 +189,8 @@ def central_fallback():
                 put(H/'PLACEMENT.json',dict(status='PENDING_H20_HANDSHAKE',transaction=value['transaction'],
                     jobs={name:dict(cluster='h20_pending',h20_allowed=False) for name in JOBS}))
             value=pending['desired']
+            if not gpu_admission.decision(host_key=value['target_host_key'])['allowed']:
+                return dict(status='WAIT_PENDING_H20_HOST_PAUSED',host=value['target_host_key'])
             ack=remote_json(value['target_host_key'],['python3','-B',str(Path(__file__)),'--release-h20','--value',json.dumps(value)])
             if ack['status']!='H20_EXCLUSIVE_RELEASED':raise RuntimeError(ack)
             put(H/'PLACEMENT.json',value)

@@ -1,0 +1,89 @@
+{
+  "utc": "2026-11-09T12:39:59.941801+00:00",
+  "steps": {
+    "curve4_20261109_bn_s42": {
+      "step": 3970,
+      "finite": true,
+      "metrics": {
+        "fm_loss": 0.0007701960275880992,
+        "grad_norm": 0.01767497882246971,
+        "loss": 0.0007701960275880992,
+        "param_norm": 1807.68212890625
+      },
+      "checked_leaves": 564,
+      "groups": [
+        "params_before",
+        "opt_state_before",
+        "ema_before",
+        "grads",
+        "updates",
+        "opt_state_after",
+        "params_after",
+        "ema_after"
+      ],
+      "first_nonfinite_leaf": null,
+      "nonfinite_leaves": [],
+      "nonfinite_metrics": {},
+      "utc": "2026-11-09T12:39:41.670877+00:00"
+    },
+    "ioq_20261109_bn32_s42": {
+      "step": 260,
+      "finite": true,
+      "metrics": {
+        "fm_loss": 0.0020588028710335493,
+        "grad_norm": 0.04023996368050575,
+        "loss": 0.0020588028710335493,
+        "param_norm": 1806.9442138671875
+      },
+      "checked_leaves": 564,
+      "groups": [
+        "params_before",
+        "opt_state_before",
+        "ema_before",
+        "grads",
+        "updates",
+        "opt_state_after",
+        "params_after",
+        "ema_after"
+      ],
+      "first_nonfinite_leaf": null,
+      "nonfinite_leaves": [],
+      "nonfinite_metrics": {},
+      "utc": "2026-11-09T12:39:29.848314+00:00"
+    }
+  },
+  "host_modes": {
+    "a100-1": true,
+    "a100-2": true,
+    "a100-3": true,
+    "h20-1": true,
+    "h20-2": true,
+    "h20-3": false,
+    "h20-4": true
+  },
+  "coverage_current": {
+    "phase": "PAUSED_NEW_ALLOCATIONS",
+    "utc": "2026-11-09T12:39:38.212795+00:00",
+    "host": "dsw-256310-866b558db4-kvnfm",
+    "slot": 0,
+    "owner": {
+      "pid": 1222330,
+      "start_ticks": 891429298
+    },
+    "finalized_existing_main": []
+  },
+  "pool": {
+    "allowed": false,
+    "reason": "PAUSED_NEW_ALLOCATIONS",
+    "host_key": "h20-3",
+    "mode": "paused",
+    "timezone": "Asia/Shanghai",
+    "window": "\u6682\u505c\u65b0\u6d3e\u5de5",
+    "at_beijing": "2026-11-09T20:39:53.010774+08:00",
+    "next_open_beijing": null,
+    "next_boundary_beijing": null,
+    "seconds_until_open": null,
+    "existing_work": "finish naturally; no preemption",
+    "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+  }
+}

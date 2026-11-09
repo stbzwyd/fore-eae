@@ -1,0 +1,31 @@
+{
+  "status": "DEPLOYED_VERIFIED",
+  "utc": "2026-11-09T12:39:59.941801+00:00",
+  "host": "h20-3",
+  "new_gpu_jobs_allowed": false,
+  "allowed_existing_chains": [
+    "curve4_20261109_bn_s42",
+    "ioq_20261109_bn32_s42"
+  ],
+  "other_six_hosts_allowed": true,
+  "gpu_processes_unchanged": [
+    3477445,
+    4104758
+  ],
+  "durable_runner_preserved": 1150839,
+  "coverage_cpu_observer": 1222330,
+  "coverage_supervisor_attempt": 2,
+  "ioQ_controller_unchanged": true,
+  "final_worker_sha256": "51410974ec8e744f46839860757b53756ec2de8c6ed02cc81d5b79d37a71be5d",
+  "evidence": [
+    "BEFORE.json",
+    "POLICY_DEPLOYED.json",
+    "DEPLOYED.json",
+    "IDLE_CPU_RELOADED.json",
+    "ACTIVE_OBSERVER_RELOADED.json",
+    "FINAL_CPU_RELOAD_HEARTBEAT.json",
+    "BN_STEP_AFTER_CPU_RELOAD.json",
+    "FINAL_LIVE.json"
+  ],
+  "finalization": "existing A4bn durable main EXIT and complete params/assets -> existing eval request/COMPLETE; IOQ original one-run controller completes naturally and returns"
+}
