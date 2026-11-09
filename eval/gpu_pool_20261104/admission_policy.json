@@ -8,11 +8,15 @@
     "a100-3": "all_day",
     "h20-1": "all_day",
     "h20-2": "all_day",
-    "h20-3": "all_day",
+    "h20-3": "paused",
     "h20-4": "all_day"
   },
   "scope": "new GPU allocations on A100-1/2/3 and H20-1/2/3/4",
-  "existing_work": "finish naturally; do not kill at 08:00",
-  "authorized_by": "user / claude-unseen-e0-now-20261106: all seven hosts all day, genuine idle GPUs only",
-  "temporary_windows": {}
+  "existing_work": "active jobs finish naturally; per-host pause blocks only new GPU allocations",
+  "authorized_by": "user 2026-11-09: H20-3 finish current jobs then stop new GPU work; remaining six hosts retain 2026-11-06 all-day authorization",
+  "temporary_windows": {},
+  "host_notes": {
+    "h20-3": "User 2026-11-09: finish currently running training jobs, then no new GPU training/evaluation/collection; other hosts unchanged."
+  },
+  "updated_utc": "2026-11-09T12:33:28.672303+00:00"
 }

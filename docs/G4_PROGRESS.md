@@ -11055,3 +11055,16 @@ A100大点两臂的独占分配已得到H20两job锁和零attempt确认，H20自
 七机实查没有当前训练中断或活动评测技术失败。H20三条main正常、finite=true：A4plain7730/9000、A4bn2520/9000、Bplain43 7600/9000；较16:46分别新增1870/760/1860步。H20当前无真空卡，IOQ和Bbn43按既定优先级候卡，守护均存活。A100-1原指令80/80结束，空指令52/80仍跑，7张真空卡，curveall等最后这条保护评测自然结束后4+4启动。A100-2扩大plain core145/160、dev73/80和74/80，IOQ参照15/20和14/20持续推进；hard60/60完成。
 
 extra26已SHA校验99.59/139.67GB，最近5.32MB/s，约再2.1小时加最终校验；唯一checkpoint回传watch已包含IOQ且心跳正常。看板每5分钟连续刷新。没有需要恢复的死控制器，没有重启训练/评测，没有给GPU进程发信号，暂停的C/D未恢复。证据 validation/health_20261109_1806/REPORT.md 及分侧摘要。
+
+
+## 用户指令与执行：2026-11-09 H20-3当前训练完成后退出派工
+
+<!-- user-h203-finish-current-20261109 -->
+
+用户明确“H20-3这次跑完不跑了，其他随意”。20:33实读H20-3正在运行的是 curve4_20261109_bn_s42（main3900/9000，GPU4–7）与 ioq_20261109_bn32_s42（main160/9000，GPU0–3）；curve4 plain已于19:02完成，B plain s43于H20-4 19:09完成，B瓶颈s43也已在H20-4接续。因此本机保留A4瓶颈和IOQ两条完整训练自然收尾，此后不再接新的训练、评测或采集GPU任务，直到用户重新开放。其他六台维持全天真空卡准入，已有暂停实验不因此恢复；CPU监控、共享数据中转和已训练checkpoint回传继续。
+
+已将唯一准入policy的h20-3模式设为paused，规范共享E和旧镜像均同步，其他6项all_day不变；workspace/AGENTS.md与本目录AGENTS.md已追加长期规则。旧pool实读PAUSED_NEW_ALLOCATIONS。新coverage和IOQ复用的领卡入口原未检查全局准入，本轮补入口及锁后检查；H20后备分配也按主机准入过滤、最终放行前复查。没有修改模型、训练损失或阶段配方。
+
+为了让当前main完成后仍写完checkpoint与EVAL_READY，暂停态CPU观察器只收养已ASSIGNED本机且已STARTED的main：现有durable runner活着时保留心跳；收到真实EXIT后按原阶段结果和最终params/metadata/assets完整性写收尾回执，不领GPU、不启动下一阶段。精确重载CPU观察器，GPU训练进程3477445（A4bn）和4104758（IOQ）及durable runner保持原PID/start_ticks。IOQ单条训练完即退出，原controller未重载。
+
+4项轻量CPU检查通过：本机不能新领卡、其他6机不变、现有execute阶段链不受准入影响、暂停收尾需真实EXIT和完整checkpoint且保留失败。现场部署前后与最终准入/进程/STEP证据保存于 validation/h203_drain_20261109_2032/，代码检查收据在 validation/h203_drain_20261109/。
