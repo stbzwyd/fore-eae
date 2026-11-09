@@ -1,0 +1,97 @@
+{
+  "snapshot_utc": "2026-11-09T08:46:28.528574+00:00",
+  "snapshot_beijing": "2026-11-09T16:46:28.528574+08:00",
+  "models": [
+    {
+      "name": "curve4_20261109_plain_s42",
+      "stage": "main",
+      "step": 5860,
+      "target": 9000,
+      "s1_complete": true,
+      "finite": true,
+      "fm_loss": 0.0009316616924479604,
+      "recent_sec_per_step_median": 2.6,
+      "recent_sec_per_step_range": [
+        2.6,
+        2.7
+      ],
+      "compute_eta_beijing": "2026-11-09T19:02:23.648032+08:00",
+      "completion_allowance_minutes": "10\u201320 for final checkpoint/verification",
+      "current_step_utc": "2026-11-09T08:46:19.648032+00:00"
+    },
+    {
+      "name": "curve4_20261109_bn_s42",
+      "stage": "main",
+      "step": 1760,
+      "target": 9000,
+      "s1_complete": true,
+      "finite": true,
+      "fm_loss": 0.003500418271869421,
+      "recent_sec_per_step_median": 6.3,
+      "recent_sec_per_step_range": [
+        6.3,
+        6.5
+      ],
+      "compute_eta_beijing": "2026-11-10T05:26:17.588068+08:00",
+      "completion_allowance_minutes": "10\u201320 for final checkpoint/verification",
+      "current_step_utc": "2026-11-09T08:46:05.588068+00:00"
+    },
+    {
+      "name": "small8_20261109_plain_s43",
+      "stage": "main",
+      "step": 5740,
+      "target": 9000,
+      "s1_complete": true,
+      "finite": true,
+      "fm_loss": 0.0010162029648199677,
+      "recent_sec_per_step_median": 2.6,
+      "recent_sec_per_step_range": [
+        2.6,
+        2.6
+      ],
+      "compute_eta_beijing": "2026-11-09T19:07:29.609206+08:00",
+      "completion_allowance_minutes": "10\u201320 for final checkpoint/verification",
+      "current_step_utc": "2026-11-09T08:46:13.609206+00:00"
+    }
+  ],
+  "transfer": {
+    "status": "TRANSFERRING",
+    "verified_bytes": 78920024064,
+    "total_bytes": 139674017228,
+    "recent_raw_MB_per_s": 3.795652992887646,
+    "recent_compressed_MB_per_s": 1.5721233837993722,
+    "eta_raw_bytes_complete_beijing": "2026-11-09T21:13:35.901660+08:00",
+    "whole_sha_ready": false,
+    "note": "Whole-file SHA plus small metadata remains after image bytes; allow additional verification time."
+  },
+  "ioq": {
+    "status": "WAIT_FOUR_TRULY_IDLE_GPUS",
+    "four_node_heartbeat_utc": [
+      "2026-11-09T08:46:28.521908+00:00",
+      "2026-11-09T08:46:19.699128+00:00",
+      "2026-11-09T08:46:27.094463+00:00",
+      "2026-11-09T08:46:24.231784+00:00"
+    ],
+    "has_assignment": false,
+    "measured_speed": null,
+    "if_assigned_beijing": "2026-11-09 19:00",
+    "reference": "Existing four-GPU H20 bottleneck measured 6.3\u20136.5 sec/step; IOQ text-only branch may differ.",
+    "conservative_training_complete_beijing": "2026-11-10 13:00\u201314:00",
+    "excludes": "checkpoint transfer, GPU evaluation and result aggregation",
+    "b_bn_s43": "WAIT_IOQ_FIRST_FOUR_GPUS, no smoke started; gate releases once IOQ claims first four GPUs."
+  },
+  "curveall": {
+    "started": false,
+    "batch_assigned_exists": false,
+    "a100_nodes": {
+      "a100-3": "WAIT_SINGLE_HOST_EIGHT_IDLE_GPUS",
+      "a100-2": "WAIT_PRIORITY_EVALUATIONS",
+      "a100-1": "WAIT_PRIORITY_EVALUATIONS"
+    },
+    "h20_fallback": {
+      "status": "WAIT_H20_DATA",
+      "utc": "2026-11-09T08:46:31.426642+00:00"
+    },
+    "note": "No fixed start time until same host has eight truly idle cards and protected priority evaluations finish."
+  }
+}

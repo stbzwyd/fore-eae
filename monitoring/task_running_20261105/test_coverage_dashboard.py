@@ -124,6 +124,38 @@ class CoverageDashboardTests(unittest.TestCase):
         self.assertFalse(active)
         self.assertIn('out of memory',unknown[0]['eta'])
 
+    def test_paused_and_external_are_waiting_without_gpu_claim(self):
+        for status, host in [('PAUSED_BY_USER',None),('ASSIGNED','external:ioq_priority'),('WAIT_EXTERNAL','external:a100_cluster')]:
+            value = dict(job(),status=status,host=host)
+            active, unknown, waits = dashboard.coverage_rows(snapshot(value), NOW)
+            self.assertFalse(active or unknown)
+            self.assertEqual(len(waits),1)
+            self.assertTrue('不占GPU' in waits[0][1] or '未占GPU' in waits[0][1])
+
+    def test_ioq_wait_nodes_and_real_training_use_same_freshness_rules(self):
+        value = {'ioq_training':{'observed_utc':stamp(),'jobs':[dict(job(),name='ioq',group='IOQ',status='QUEUED')],
+                 'nodes':[{'job':'ioq','host':'h20-1','utc':stamp(-5),'phase':'WAIT_FOUR_TRULY_IDLE_GPUS'}]}}
+        active,unknown,waits=dashboard.coverage_rows(value,NOW)
+        self.assertFalse(active or unknown)
+        self.assertIn('未占GPU',waits[0][1])
+        value['ioq_training']['jobs']=[dict(running_job(),name='ioq',group='IOQ')]
+        active,unknown,waits=dashboard.coverage_rows(value,NOW)
+        self.assertEqual(active[0]['workload'],'train')
+        self.assertIn('IOQ',active[0]['name'])
+        self.assertFalse(unknown)
+
+    def test_ioq_eval_deduplicates_owner_and_marks_stale(self):
+        work={'status':'RUNNING','host':'a100-2','gpu':3,'summary':{'episodes':9,'expected':20}}
+        owner={'utc':stamp(-5),'host':'a100-2','jobs':{'test':work}}
+        peer={'utc':stamp(),'host':'a100-1','jobs':{'test':work}}
+        with mock.patch.object(dashboard,'read',return_value={}):
+            active,unknown,_=dashboard.ioq_eval_rows({'ioq_eval':[owner,peer]},NOW)
+            self.assertEqual(len(active),1); self.assertFalse(unknown)
+            self.assertIn('9/20',active[0]['progress'])
+            owner['utc']=stamp(-1000)
+            active,unknown,_=dashboard.ioq_eval_rows({'ioq_eval':[owner,peer]},NOW)
+            self.assertFalse(active); self.assertEqual(len(unknown),1)
+
     def test_one_remote_call_no_extra_probe_process(self):
         response=type('Response',(),{'returncode':0,'stdout':'{"jobs":[]}','stderr':''})()
         with mock.patch.object(dashboard.subprocess,'run',return_value=response) as run, \

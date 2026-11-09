@@ -129,6 +129,9 @@ def get_remote():
         'result["coverage_training"] = batch["collect"]('+repr(str(E))+
         ', shared="/data/yandong.wang/workspace/fore/h20_shared_20261104", canonical='+
         repr('/home/yandong.wang/a100root'+str(E))+')\n'
+        'result["ioq_training"] = batch["collect"]('+repr(str(E))+
+        ', shared="/data/yandong.wang/workspace/fore/h20_shared_20261104", canonical='+
+        repr('/home/yandong.wang/a100root'+str(E))+', rel="training/textquery_20261109")\n'
         'print(json.dumps(result, ensure_ascii=False))\n')
     command = ['python3', '-c', code]
     argv = ['/home/yandong.wang/.local/bin/fore-remote', 'h20-4', '--purpose', 'status',
@@ -215,6 +218,8 @@ def collect():
         recovery['exit_recorded'] = (folder/'EXIT.json').exists()
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
                 coverage_training=coverage_probe.collect(E),
+                ioq_training=coverage_probe.collect(E, rel="training/textquery_20261109"),
+                ioq_eval=[read(p) for p in (E/"validation/ioq_20261109/nodes").glob("*/CURRENT.json")],
                 unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
                     progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
                 p_continuation=read(E/'training/p_continue_20261107/runtime/CURRENT.json'),
@@ -324,7 +329,9 @@ def coverage_rows(snapshot, now):
     """A/B/C/D batch: distinguish queue, initialization, and real updates."""
     remote = snapshot.get('native', {}).get('h20-4', {})
     sources = [(snapshot.get('coverage_training', {}), False),
-               (remote.get('coverage_training', {}), True)]
+               (remote.get('coverage_training', {}), True),
+               (snapshot.get('ioq_training', {}), False),
+               (remote.get('ioq_training', {}), True)]
     selected = {}
     for source, is_remote in sources:
         transport_ok = (age(source.get('observed_utc'), now) <= MAX_AGE and
@@ -352,12 +359,38 @@ def coverage_rows(snapshot, now):
             else:
                 label += f" {job.get('query_count')}+{job.get('query_count')} query"
                 purpose_text = '比较瓶颈query容量；仅开发集选配置，held8留到最终一次'
+        elif group == 'IOQ':
+            label = 'IOQ纯指令query 瓶颈 s42'
+            purpose_text = '技能query只读取指令文字；检验同预算下的细粒度跟随与原执行保持'
         elif group == 'D':
             label += ' Muon'
             purpose_text = 'Transformer矩阵Muon小试，其余AdamW；仅开发集探索，50步不代表无遗忘'
         host = host_names.get(job.get('host'), job.get('host') or '待派工')
         status, stage = job.get('status'), job.get('stage', '')
         if status == 'COMPLETE':
+            continue
+        if job.get('dispatch_paused') or str(status).startswith('PAUSED'):
+            waits.append([label, '已暂停（不占GPU）', '按当前研究优先级暂停新派工', beijing(observed)])
+            continue
+        if status == 'WAIT_EXTERNAL' or str(job.get('host', '')).startswith('external:'):
+            target = '等待IOQ先领取4张空卡' if job.get('host') == 'external:ioq_priority' else '等待A100整机空8卡或既定H20兜底'
+            waits.append([label, 'WAIT_EXTERNAL（未占GPU）', target, beijing(observed)])
+            continue
+        if status == 'QUEUED' and group == 'IOQ':
+            nodes = {}
+            for source, is_remote in sources:
+                for node in source.get('nodes', []):
+                    if node.get('job') != name: continue
+                    key = node.get('host', '?')
+                    if coverage_probe.timestamp(node.get('utc')) >= coverage_probe.timestamp(nodes.get(key, {}).get('utc')):
+                        nodes[key] = node
+            for key, node in sorted(nodes.items()):
+                fresh_node = age(node.get('utc'), now) <= MAX_AGE
+                phase = node.get('phase', 'UNKNOWN')
+                waits.append([label+' @ '+host_names.get(key,key), phase+('（未占GPU）' if fresh_node else '（快照过期）'),
+                    '等待4张真空卡；50步冒烟→S1 1000→main9000；已有控制器不等于已训练', beijing(node.get('utc'))])
+            if not nodes:
+                waits.append([label, '已注册，节点状态待读取（未确认占卡）', purpose_text, beijing(observed)])
             continue
         if status == 'QUEUED':
             waits.append([label, '已注册，待就绪/空卡', purpose_text+'；S1 1000＋主训练9000；A>B>C>D', beijing(observed)])
@@ -411,6 +444,48 @@ def coverage_rows(snapshot, now):
     return running, uncertain, waits
 
 
+
+def ioq_eval_rows(snapshot, now):
+    """Read the existing shared A100 node receipts; never start eval or SSH."""
+    definitions = {j['name']:j for j in read(E/'validation/ioq_20261109/MANIFEST.json').get('jobs', [])}
+    selected = {}
+    for node in snapshot.get('ioq_eval', []):
+        for name, job in node.get('jobs', {}).items():
+            owner_node = job.get('host') == node.get('host')
+            priority = (owner_node, coverage_probe.timestamp(node.get('utc')))
+            if name not in selected or priority > selected[name][0]:
+                selected[name] = (priority, node, job)
+    running, uncertain, waits = [], [], []
+    counts = {}
+    for name, (_, node, job) in selected.items():
+        status = job.get('status', 'UNKNOWN')
+        counts[status] = counts.get(status, 0)+1
+        if status not in ('RUNNING', 'STARTING'): continue
+        definition = definitions.get(name, {})
+        summary = read(definition.get('summary', '')) or job.get('summary') or {}
+        if summary.get('complete'): continue
+        start = read(E/'validation/ioq_20261109/jobs'/name/('attempt'+str(job.get('attempt',0)))/'STARTED.json')
+        panel = definition.get('panel', '?')
+        label = 'IOQ判读 / '+definition.get('model', name)+' / '+panel+' / '+name.split('__')[-1]
+        row = dict(host=job.get('host', node.get('host','?')), gpu=str(job.get('gpu','?')),
+            name=label, workload='eval', purpose='纯指令query与同步数P/完整瓶颈比较；added8作开发判读，held8仍锁定' if panel=='added8' else 'IOQ原步骤与整任务执行保持检查',
+            progress=f"{summary.get('episodes',0)}/{summary.get('expected',20)} 场",
+            started=beijing(start.get('utc')), observed=beijing(node.get('utc')),
+            eta=eta(dict(progress=summary,started_utc=start.get('utc')), now))
+        if age(node.get('utc'),now)<=MAX_AGE and job.get('host')==node.get('host'):
+            running.append(row)
+        else:
+            row['eta']='节点心跳过期/非所有者节点；'+row['progress']; uncertain.append(row)
+    if selected:
+        waiting = sum(v for k,v in counts.items() if k not in ('RUNNING','STARTING','COMPLETE'))
+        waits.append(['IOQ评测（51项登记）', f"待派工/待权重 {waiting} 项", 'P9000/bn9000 added8两轮先跑；IOQ19项等最终权重校验；held8不在本轮',
+                      beijing(max((node.get('utc','') for node in snapshot.get('ioq_eval',[])),default=None))])
+        for node in snapshot.get('ioq_eval',[]):
+            if str(node.get('resource_gate','')).startswith('WAIT'):
+                waits.append(['IOQ评测 @ '+node.get('host','?'),node['resource_gate'], '保留整机给扩大覆盖训练；该候卡控制器不占GPU',beijing(node.get('utc'))])
+    return running, uncertain, waits
+
+
 def render(snapshot, now=None):
     now = time.time() if now is None else now
     running, uncertain, waits = [], [], []
@@ -418,6 +493,8 @@ def render(snapshot, now=None):
     running.extend(batch_running)
     uncertain.extend(batch_uncertain)
     waits.extend(batch_waits)
+    ioq_running, ioq_uncertain, ioq_waits = ioq_eval_rows(snapshot, now)
+    running.extend(ioq_running); uncertain.extend(ioq_uncertain); waits.extend(ioq_waits)
     coverage = {}
     for host, native in snapshot.get('native', {}).items():
         fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')
