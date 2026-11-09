@@ -20,6 +20,7 @@ MAX_AGE = 600
 sys.path.insert(0, str(E/'eval/gpu_pool_20261104'))
 import admission
 import probe
+import coverage_probe
 
 
 def utc():
@@ -116,9 +117,20 @@ def eta(job, now):
 
 
 def get_remote():
-    code = (HERE/'probe.py').read_text()
-    command = ['python3', '-c', code, '--root', '/home/yandong.wang/a100root'+str(E),
-               '--area', 'eval/craft_h20_20261101', '--host', 'h20-4']
+    # Reuse the single existing SSH request; the new shared-data probe does not
+    # spawn another connection, execute nvidia-smi, or launch any workloads.
+    code = ('import json\n'
+        "native = {'__name__': 'native_dashboard_probe'}\n"
+        'exec('+repr((HERE/'probe.py').read_text())+', native)\n'
+        "batch = {'__name__': 'coverage_dashboard_probe'}\n"
+        'exec('+repr((HERE/'coverage_probe.py').read_text())+', batch)\n'
+        'result = native["collect"]('+repr('/home/yandong.wang/a100root'+str(E))+
+        ', "eval/craft_h20_20261101", "h20-4")\n'
+        'result["coverage_training"] = batch["collect"]('+repr(str(E))+
+        ', shared="/data/yandong.wang/workspace/fore/h20_shared_20261104", canonical='+
+        repr('/home/yandong.wang/a100root'+str(E))+')\n'
+        'print(json.dumps(result, ensure_ascii=False))\n')
+    command = ['python3', '-c', code]
     argv = ['/home/yandong.wang/.local/bin/fore-remote', 'h20-4', '--purpose', 'status',
             '--command', shlex.join(command)]
     try:
@@ -202,6 +214,7 @@ def collect():
         recovery['started_utc'] = receipt.get('started_utc')
         recovery['exit_recorded'] = (folder/'EXIT.json').exists()
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
+                coverage_training=coverage_probe.collect(E),
                 unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
                     progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
                 p_continuation=read(E/'training/p_continue_20261107/runtime/CURRENT.json'),
@@ -307,9 +320,104 @@ def shared_queue_rows(remote, now, paused_queues=()):
     return running, uncertain, waits
 
 
+def coverage_rows(snapshot, now):
+    """A/B/C/D batch: distinguish queue, initialization, and real updates."""
+    remote = snapshot.get('native', {}).get('h20-4', {})
+    sources = [(snapshot.get('coverage_training', {}), False),
+               (remote.get('coverage_training', {}), True)]
+    selected = {}
+    for source, is_remote in sources:
+        transport_ok = (age(source.get('observed_utc'), now) <= MAX_AGE and
+                        not (is_remote and remote.get('connection_error')))
+        for job in source.get('jobs', []):
+            priority = (job.get('status') != 'QUEUED',
+                        coverage_probe.timestamp(job.get('heartbeat_utc') or job.get('terminal_utc') or job.get('assigned_utc')),
+                        transport_ok)
+            if job['name'] not in selected or priority > selected[job['name']][0]:
+                selected[job['name']] = (priority, job, transport_ok, source.get('observed_utc'))
+    running, uncertain, waits = [], [], []
+    host_names = {value: key for key, value in admission.HOSTS.items()}
+    for _, job, transport_ok, observed in sorted(selected.values(), key=lambda row: row[1].get('priority', 99)):
+        name, group = job['name'], job.get('group', '?')
+        model = '普通FM' if job.get('model') == 'plain' else '瓶颈'
+        dataset = {'curve4': '4任务', 'curveall': '扩大覆盖', 'small8': '8任务'}.get(job.get('dataset'), '?')
+        label = f"{group}组 {dataset} {model} s{job.get('seed', '?')}"
+        purpose_text = 'CF训练覆盖扩展：同数据、同预算比较普通结构和瓶颈；不预设曲线单调'
+        if group == 'B':
+            purpose_text = '第二训练种子确认：8任务数据上普通结构与瓶颈的差异是否复现'
+        elif group == 'C':
+            if name.startswith('qlr3_'):
+                label += ' query LR×3'
+                purpose_text = '只提高新query学习率3倍；主干学习率不变；仅开发集选配置'
+            else:
+                label += f" {job.get('query_count')}+{job.get('query_count')} query"
+                purpose_text = '比较瓶颈query容量；仅开发集选配置，held8留到最终一次'
+        elif group == 'D':
+            label += ' Muon'
+            purpose_text = 'Transformer矩阵Muon小试，其余AdamW；仅开发集探索，50步不代表无遗忘'
+        host = host_names.get(job.get('host'), job.get('host') or '待派工')
+        status, stage = job.get('status'), job.get('stage', '')
+        if status == 'COMPLETE':
+            continue
+        if status == 'QUEUED':
+            waits.append([label, '已注册，待就绪/空卡', purpose_text+'；S1 1000＋主训练9000；A>B>C>D', beijing(observed)])
+            continue
+        if status in ('ASSIGNED', 'TRANSITION'):
+            assigned = ','.join(map(str, job.get('gpus', []))) or '?'
+            waits.append([label+' @ '+host, status, purpose_text+'；下一阶段 '+stage+
+                '；已分配GPU '+assigned+'（可能在阶段间保留）', beijing(job.get('heartbeat_utc') or observed)])
+            continue
+        metric = job.get('metrics') or {}
+        step = metric.get('step')
+        total = job.get('total', '?')
+        gpu = ','.join(map(str, job.get('gpus', []))) or '?'
+        current_gpu = job.get('gpu_verified_indices', [])
+        allocated_active_gpu = job.get('allocated_active_gpu_indices', [])
+        fresh = transport_ok and age(job.get('heartbeat_utc'), now) <= MAX_AGE
+        child_matches = bool(job.get('current_child') and job.get('current_child') == job.get('started_runner'))
+        active_stage = job.get('phase') == 'RUNNING_'+stage
+        metric_fresh = isinstance(step, int) and age(metric.get('utc'), now) <= MAX_AGE
+        progress = f'{stage} · 实际更新 {step}/{total}步' if isinstance(step, int) else stage+' · 数据加载/编译，尚无训练更新记录'
+        if metric.get('utc'):
+            progress += '；STEP '+beijing(metric['utc'])
+        row = dict(host=host, gpu=gpu, name=label+' / '+stage, purpose=purpose_text,
+                   progress=progress, started=beijing(job.get('started_utc')),
+                   eta='初始化后按实际更新估计', observed=beijing(job.get('heartbeat_utc')),
+                   workload='train_init')
+        if status == 'FAILED':
+            row['eta'] = '阶段失败：'+job.get('error', '')[-220:]
+            uncertain.append(row)
+        elif not fresh or not child_matches or not active_stage:
+            row['eta'] = ('心跳/连接过期；' if not fresh else '本阶段训练子进程尚未确认；')+progress
+            uncertain.append(row)
+        elif isinstance(step, int) and (not metric_fresh or not (current_gpu or allocated_active_gpu) or metric.get('finite') is False):
+            row['eta'] = ('STEP过期；' if not metric_fresh else '分配卡没有GPU计算记录；' if not (current_gpu or allocated_active_gpu) else '训练数值非有限；')+progress
+            uncertain.append(row)
+        elif metric_fresh:
+            row['workload'] = 'train'
+            row['gpu'] = ','.join(map(str, current_gpu or allocated_active_gpu))
+            if not current_gpu:
+                row['progress'] += '；按分配卡与STEP核实（GPU PID未直接匹配）'
+            row['eta'] = eta(dict(progress={'episodes':step, 'expected':total}, started_utc=job.get('started_utc')), now)
+            if isinstance(total, int) and step >= total:
+                row['eta'] = '更新完成，等待本阶段保存/收尾'
+            running.append(row)
+        elif job.get('trainer_pid'):
+            row['progress'] += '；已分配GPU '+gpu
+            running.append(row)
+        else:
+            row['eta'] = '尚无训练器PID；'+progress
+            uncertain.append(row)
+    return running, uncertain, waits
+
+
 def render(snapshot, now=None):
     now = time.time() if now is None else now
     running, uncertain, waits = [], [], []
+    batch_running, batch_uncertain, batch_waits = coverage_rows(snapshot, now)
+    running.extend(batch_running)
+    uncertain.extend(batch_uncertain)
+    waits.extend(batch_waits)
     coverage = {}
     for host, native in snapshot.get('native', {}).items():
         fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')
@@ -560,6 +668,7 @@ def render(snapshot, now=None):
             data_unknown_hosts.add(host)
         (running if fresh else uncertain).append(row)
     training_count = sum(row.get('workload') == 'train' for row in running)
+    initializing_count = sum(row.get('workload') == 'train_init' for row in running)
     eval_count = sum(row.get('workload') == 'eval' for row in running)
     data_cards = {(row['host'], gpu) for row in running if row.get('workload') == 'data'
                   for gpu in row['gpu'].split(',') if gpu.isdigit()}
@@ -568,7 +677,7 @@ def render(snapshot, now=None):
                     if data_unknown_hosts else f'数据采集使用 {len(data_cards)} 张GPU')
     lines = ['# 当前运行任务', '',
              f"更新时间：**{dt.datetime.fromtimestamp(now, BEIJING).strftime('%Y-%m-%d %H:%M:%S')}（北京）**。每5分钟自动刷新。",
-             '', f'已确认：**训练 {training_count} 项，评测 {eval_count} 项；{data_summary}**。未核实项不计，不能据此判断采集已停止。',
+             '', f'已确认：**训练更新 {training_count} 项，训练初始化 {initializing_count} 项，评测 {eval_count} 项；{data_summary}**。未核实项不计，不能据此判断采集已停止。',
              '', '这里只记录当前工作、目的和进度；不汇总历史成功率。完成的任务自动移出。', '',
              '## 正在运行的实验', '',
              '| 机器 / GPU | 实验 | 要回答的问题或目的 | 当前进度 | 开始（北京） | 预计结束（北京） | 最近确认 |',
@@ -584,7 +693,7 @@ def render(snapshot, now=None):
         for row in uncertain:
             lines.append('| '+' | '.join(esc(v) for v in [row['host'],row['name'],row['observed'],row['eta']])+' |')
     if waits:
-        lines += ['', '## 等待中的队列（没有因此占GPU）', '',
+        lines += ['', '## 等待中的队列与阶段切换', '', '排队不代表GPU计算；已分配的阶段切换可能保留GPU，逐项注明。', '',
                   '| 项目 | 等待状态 | 下一阶段 | 心跳（北京） |', '|---|---|---|---|']
         for row in waits:
             lines.append('| '+' | '.join(esc(v) for v in row)+' |')

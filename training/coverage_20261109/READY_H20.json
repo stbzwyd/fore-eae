@@ -63,12 +63,22 @@
       "scope": "smoke50 then S1 then main"
     },
     "qlr3_20261109_bn32_s42": {
-      "ready": false,
-      "reason": "Preparing CPU configuration and host data manifest"
+      "ready": true,
+      "evidence": [
+        "CPU_CONFIG_ACCEPTANCE PASS20configs/queryLR/init/smoke",
+        "CPU_MUON_ACCEPTANCE PASS7 and actual model routing",
+        "H20 native small8 dataset PASS"
+      ],
+      "scope": "smoke50 then S1 then main; C/D dev only"
     },
     "muon_20261109_bn32_s42": {
-      "ready": false,
-      "reason": "Preparing CPU configuration and host data manifest"
+      "ready": true,
+      "evidence": [
+        "CPU_CONFIG_ACCEPTANCE PASS20configs/queryLR/init/smoke",
+        "CPU_MUON_ACCEPTANCE PASS7 and actual model routing",
+        "H20 native small8 dataset PASS"
+      ],
+      "scope": "smoke50 then S1 then main; C/D dev only"
     }
   }
 }
