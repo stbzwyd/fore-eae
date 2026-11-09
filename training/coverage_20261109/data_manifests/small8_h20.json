@@ -1,0 +1,1838 @@
+{
+  "cf_demos": "/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026",
+  "cf_fraction": 0.25,
+  "counts": {
+    "actual_cf_positive_tasks": [
+      "beat_block_hammer",
+      "blocks_ranking_size",
+      "click_bell",
+      "handover_block",
+      "move_can_pot",
+      "move_pillbottle_pad",
+      "move_stapler_pad"
+    ],
+    "frames": 82800,
+    "motion_pair_frames": 8845,
+    "per_kind": {
+      "arm": 158,
+      "motion": 55,
+      "object": 283,
+      "true": 1131
+    },
+    "per_task": {
+      "beat_block_hammer": {
+        "frames": 8244,
+        "kinds": {
+          "arm": 30,
+          "motion": 1,
+          "object": 30,
+          "true": 91
+        },
+        "motion_pair_segments": 2,
+        "segments": 152
+      },
+      "blocks_ranking_size": {
+        "frames": 30936,
+        "kinds": {
+          "arm": 11,
+          "motion": 19,
+          "object": 195,
+          "true": 379
+        },
+        "motion_pair_segments": 38,
+        "segments": 604
+      },
+      "click_alarmclock": {
+        "frames": 906,
+        "kinds": {
+          "true": 60
+        },
+        "motion_pair_segments": 0,
+        "segments": 60
+      },
+      "click_bell": {
+        "frames": 4268,
+        "kinds": {
+          "arm": 29,
+          "true": 89
+        },
+        "motion_pair_segments": 0,
+        "segments": 118
+      },
+      "handover_block": {
+        "frames": 14062,
+        "kinds": {
+          "arm": 47,
+          "motion": 16,
+          "true": 223
+        },
+        "motion_pair_segments": 32,
+        "segments": 286
+      },
+      "move_can_pot": {
+        "frames": 7537,
+        "kinds": {
+          "motion": 17,
+          "true": 107
+        },
+        "motion_pair_segments": 34,
+        "segments": 124
+      },
+      "move_pillbottle_pad": {
+        "frames": 8446,
+        "kinds": {
+          "arm": 26,
+          "object": 28,
+          "true": 90
+        },
+        "motion_pair_segments": 0,
+        "segments": 144
+      },
+      "move_stapler_pad": {
+        "frames": 8401,
+        "kinds": {
+          "arm": 15,
+          "motion": 2,
+          "object": 30,
+          "true": 92
+        },
+        "motion_pair_segments": 4,
+        "segments": 139
+      }
+    },
+    "segments": 1627,
+    "task_count": 8,
+    "tasks": [
+      "beat_block_hammer",
+      "blocks_ranking_size",
+      "click_alarmclock",
+      "click_bell",
+      "handover_block",
+      "move_can_pot",
+      "move_pillbottle_pad",
+      "move_stapler_pad"
+    ]
+  },
+  "heldout_policy": "No held8 task or near-heldout shake_bottle_horizontally/stack_bowls_three in CF training",
+  "lowdim": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/features/siglip_base_meanpool/lowdim.npz",
+  "motion_fraction": 0.10682367149758454,
+  "name": "small8",
+  "protocol": "coverage_cf_20261109_v1",
+  "reference_runs": [
+    "pnext_20261107_plain_s42_to9000",
+    "craft_20261101_obj14_fmonly_s42"
+  ],
+  "sampler": "native",
+  "sampling_note": "Exact existing uniform physical-frame sampler; no reordering or reweighting",
+  "sampling_seed": 42,
+  "segments_sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28",
+  "source_packs": [
+    {
+      "frames": 82800,
+      "image_hash_note": "Existing full-file hash retained if present; large images not rehashed during preparation",
+      "images_bytes": 57231360128,
+      "images_sha256_previous": "543ba8e71bd7a1e715d2202c7affc32093d50d7be7be6ae45b13bd6c716d00d3",
+      "images_shape": [
+        82800,
+        3,
+        240,
+        320,
+        3
+      ],
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z",
+      "segments_sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28",
+      "state_sha256": "c8bae923b6cf6573cf2b9b9b89c0990a4fe7c4ed206d650ee006e2484007123a"
+    }
+  ],
+  "source_receipt_dependencies": [
+    {
+      "episode": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode000/result.json",
+      "seed": 200000,
+      "sha256": "f5987d7d0cb40d6fa2d929d1171ceaa4d8253bb6329d204e21ec825b9c022279",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode001/result.json",
+      "seed": 200001,
+      "sha256": "74727f799fb39f5cb8d05041c7c74340255e5f4572bb626a5d90788a695d6431",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 2,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode002/result.json",
+      "seed": 200002,
+      "sha256": "6d3980ceac9414c2b75125b4ea944b66551d73130485dcca1697db425cd158f4",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 3,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode003/result.json",
+      "seed": 200003,
+      "sha256": "544a3d91a9b3aa955e0be2aec7f67ba2664ad632b075505c013b4c1ecbfbe0a4",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 4,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode004/result.json",
+      "seed": 200005,
+      "sha256": "d50547c41fa1b6ebfc56c813afd0a054bae3fd89b89b1c95e5c7f6c95ca611ea",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 5,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode005/result.json",
+      "seed": 200006,
+      "sha256": "e1717ccc73c80f229ff58e10b70016c586660b87a6e122d67dfa5e417ff1bb59",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 6,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode006/result.json",
+      "seed": 200007,
+      "sha256": "82d8af3199785ea4ed7db6cc8de7be9c5b66b78d94eea031e8cbb45211b5e39c",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 7,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode007/result.json",
+      "seed": 200010,
+      "sha256": "f359ed5f5b57f578aed90402ebb068d89a653850f58a5ef96fc3b226d2013933",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 8,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode008/result.json",
+      "seed": 200011,
+      "sha256": "17ddf072a3bf06c52aaddd4ba3cf1068b505e702aaf5d7461be06c9d1458aeed",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 9,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/beat_block_hammer/episode009/result.json",
+      "seed": 200012,
+      "sha256": "3447933b45e8ae26e968e19c8366f364686e6f059e1e0e5add400acd7ac4c496",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode000/result.json",
+      "seed": 200000,
+      "sha256": "96cbbb2349fad88a09a95b29bcbb154687e2df584a9d395bb6c36e254e7050fc",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode001/result.json",
+      "seed": 200002,
+      "sha256": "3e9e9bf309a2fe864a114b0747b102a0f4d1d3e81289d8f86fed6479b0a0e3d5",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 2,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode002/result.json",
+      "seed": 200003,
+      "sha256": "a8c5d7511b9fe75b1a814a008bdf09e52f9b9cf6908a9df03d6eded5fb88ef73",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 3,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode003/result.json",
+      "seed": 200004,
+      "sha256": "c83f43226aef998dad6ababb26d7c14dfa7cc2af55dea165c03a1d5710e7ca38",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 4,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode004/result.json",
+      "seed": 200005,
+      "sha256": "c8219b2faac14acb241c671b8e1b243b445ab2d73695b2a07dfdc5e5396d2b15",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 5,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode005/result.json",
+      "seed": 200006,
+      "sha256": "1256b0c685416948ab581c330d1c777f0d151459c12f5b79940da51687c2e6dd",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 6,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode006/result.json",
+      "seed": 200007,
+      "sha256": "6d87d647af07f7eaa834d154d80a46d6cb15792503a814f0d8ca70de7de9d7b7",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 7,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode007/result.json",
+      "seed": 200008,
+      "sha256": "86de2dd252551a7434c6913b142d2db0072fa5f3ef663eef705c7364c4f0a580",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 8,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode008/result.json",
+      "seed": 200009,
+      "sha256": "611c4727fcd43666bdebed8f79ea13cfb385d27ac5a1cc58b0fad11b46043712",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 9,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/blocks_ranking_size/episode009/result.json",
+      "seed": 200010,
+      "sha256": "d4273a5dba27fae02acf65dab903c104b132f76245860b883002ecafbb921d43",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode000/result.json",
+      "seed": 200000,
+      "sha256": "ad882935f6c272e92df3f9e59a05966c4260d9d9be9aebebb210676e5369bbe2",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode001/result.json",
+      "seed": 200001,
+      "sha256": "bb085678482ffbfb82e03d00c0a761dbb35ddc6196ac1c692670779b6abb12ac",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 2,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode002/result.json",
+      "seed": 200002,
+      "sha256": "79a1d9ce6530871f48ef772f12906f6e0381cd041a37369bfbecd46e5ecbe6f9",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 3,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode003/result.json",
+      "seed": 200003,
+      "sha256": "7f60b562e208325b92b8e91489058286db5aec238217f565fb86fe38c317e6d5",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 4,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode004/result.json",
+      "seed": 200005,
+      "sha256": "88443e04dc08c4611c7c757b7619e71242c06ebff0ede20d789ce9a24b4368e5",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 5,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode005/result.json",
+      "seed": 200006,
+      "sha256": "e73e2715d54b1b047ca5a3968d27f3e15e7d421304b1a360c11a85dcc90ada4b",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 6,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode006/result.json",
+      "seed": 200007,
+      "sha256": "eed1030daec6e81397eb44be5cdca2334828c75dc6cbee3898dc35510a3e3712",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 7,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode007/result.json",
+      "seed": 200008,
+      "sha256": "f9c378cbc7839144ead26e7eb2af34e3df9cbed783aad6fd2225f0c26182c5d8",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 8,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode008/result.json",
+      "seed": 200009,
+      "sha256": "22bd652b05230ee64a70f56bdaf81d5f422eb9d2c6b8d01df5aeb7fc67f2694b",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 9,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_alarmclock/episode009/result.json",
+      "seed": 200010,
+      "sha256": "3fa5f0e439110ad6e52b960295f16d4bacd2523d6243f783b04a03a422021602",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode000/result.json",
+      "seed": 200000,
+      "sha256": "b77109215f8e15570ca68c8ee35fb66b8cd75048a9ef93f0ca155a213bcbf608",
+      "task": "click_bell"
+    },
+    {
+      "episode": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode001/result.json",
+      "seed": 200001,
+      "sha256": "c8bb226f4547565897948c6cab8062b58f7b3bd3a417deb9170783fdfdf083d7",
+      "task": "click_bell"
+    },
+    {
+      "episode": 2,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode002/result.json",
+      "seed": 200002,
+      "sha256": "08759263fb2e7b16630a6c827beabfdf1c8095cf501ffbc3c25ec62fdf8aafc9",
+      "task": "click_bell"
+    },
+    {
+      "episode": 3,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode003/result.json",
+      "seed": 200003,
+      "sha256": "5b6963a1f8f0d55de24ddbe09abaeb80ec34b7b292b40bb2485cfc19af33f44c",
+      "task": "click_bell"
+    },
+    {
+      "episode": 4,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode004/result.json",
+      "seed": 200004,
+      "sha256": "6b0658f668bb297d0bb3ca4bff8d6c7377d29165e759bc783e4cf3e5fdb98850",
+      "task": "click_bell"
+    },
+    {
+      "episode": 5,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode005/result.json",
+      "seed": 200005,
+      "sha256": "d07a9da1c0ac3decfa46f4dd0ff8ae80c984d2f665b3449619dde96714cca8b8",
+      "task": "click_bell"
+    },
+    {
+      "episode": 6,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode006/result.json",
+      "seed": 200006,
+      "sha256": "f7aeb45996269e92f6b8e53b285eb135e4eddb1425d942807ed28b9d6f909819",
+      "task": "click_bell"
+    },
+    {
+      "episode": 7,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode007/result.json",
+      "seed": 200007,
+      "sha256": "cc8ebdf4c3185fecb2a6f89f96b2eb6a10d253a783e9c3a4ec7b611d14b74d33",
+      "task": "click_bell"
+    },
+    {
+      "episode": 8,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode008/result.json",
+      "seed": 200008,
+      "sha256": "c97e2f55a85d9b14d97c715ce902264423ffde098618eab94efc698bec7b8443",
+      "task": "click_bell"
+    },
+    {
+      "episode": 9,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/click_bell/episode009/result.json",
+      "seed": 200009,
+      "sha256": "f5464a763f0e508e073860899abe77eb19148734bec02551ab5eccfa71948101",
+      "task": "click_bell"
+    },
+    {
+      "episode": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode000/result.json",
+      "seed": 200000,
+      "sha256": "579c28a659cc8c79e98a22e0c20e19fa94aee7440d4683439a1c2cd4fc034c2f",
+      "task": "handover_block"
+    },
+    {
+      "episode": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode001/result.json",
+      "seed": 200001,
+      "sha256": "8fd28b7a6ee6dc86f4c25bdc54233f6103671ba32e9226516f2f089408d0283a",
+      "task": "handover_block"
+    },
+    {
+      "episode": 2,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode002/result.json",
+      "seed": 200003,
+      "sha256": "86208caf6ec9410ac52f52e4836bfa2fd425b4ebbf665268b4ae67548ca13ec2",
+      "task": "handover_block"
+    },
+    {
+      "episode": 3,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode003/result.json",
+      "seed": 200004,
+      "sha256": "8f8293c8f549487924af3cd4e13aa3dbddac99d3d4a264928dab7c7f5c280144",
+      "task": "handover_block"
+    },
+    {
+      "episode": 4,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode004/result.json",
+      "seed": 200005,
+      "sha256": "3945196495d2badafbf1d39eeca7bee34e7d48c8a042f8752690366da846cbd3",
+      "task": "handover_block"
+    },
+    {
+      "episode": 5,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode005/result.json",
+      "seed": 200006,
+      "sha256": "a780a68e721ba1b5ad67c5ee93023adbf3676b26573e8bc840305b40493f3e96",
+      "task": "handover_block"
+    },
+    {
+      "episode": 6,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode006/result.json",
+      "seed": 200007,
+      "sha256": "e6f324046c7c045234ce9b8ffac3d2b8a832624218e6a26afb6c7479d00b16ab",
+      "task": "handover_block"
+    },
+    {
+      "episode": 7,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode007/result.json",
+      "seed": 200008,
+      "sha256": "0385e973eb62e8297849aac80c7319f76816d88e46705d0272c2fe6700f875c8",
+      "task": "handover_block"
+    },
+    {
+      "episode": 8,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode008/result.json",
+      "seed": 200010,
+      "sha256": "7bace21270ba94bf96da3e9b2bda57e2ebce94ea6bc9af3e03dfd73582f76978",
+      "task": "handover_block"
+    },
+    {
+      "episode": 9,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/handover_block/episode009/result.json",
+      "seed": 200011,
+      "sha256": "122a00b65a8bbadfb9446437064a53f1443d38a810ff52c4ac39b11a75fd2232",
+      "task": "handover_block"
+    },
+    {
+      "episode": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode000/result.json",
+      "seed": 200000,
+      "sha256": "77327d66dc4c7f1d9b2fd984e62ebc11c508ee0d0f356a16f0f90da7b754da45",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode001/result.json",
+      "seed": 200001,
+      "sha256": "d1c059cdd00fad95d8f1d82b2b1026ea603245018cf049bc74e9d4ed90938f97",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 2,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode002/result.json",
+      "seed": 200002,
+      "sha256": "232d4be22cf013b82aeaf1d113ce94d4468ebb69bd49a2e0d5f914eb4b3a3117",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 3,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode003/result.json",
+      "seed": 200003,
+      "sha256": "05a53e00c138df8561511d17d2bb162922b87d1c063e25e56108203a5cb42c37",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 4,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode004/result.json",
+      "seed": 200004,
+      "sha256": "6d6e80f35f48bbe804f71af304ec21bb64cb53fee53e28ebe199aa9165d4dc45",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 5,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode005/result.json",
+      "seed": 200005,
+      "sha256": "50f640e3e76a1b84925e0a58964e090352dc633b640989e7b181b464096cf855",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 6,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode006/result.json",
+      "seed": 200006,
+      "sha256": "f12a459f0afadfc2fb46d10f44636ce1ab79b15e11ed339d902d16ad0b970435",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 7,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode007/result.json",
+      "seed": 200007,
+      "sha256": "713b0a4b99eb192268e557924a84138481dedf024da96319e3b46af7f0406944",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 8,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode008/result.json",
+      "seed": 200008,
+      "sha256": "f81cca211ab06b228187ed5e763a8598a405e085e38f4a70c244815b16fa784a",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 9,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_can_pot/episode009/result.json",
+      "seed": 200009,
+      "sha256": "1882deac41df102cc42336bf74271ea3af016625b1b369d4da1e38ea2b816f47",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode000/result.json",
+      "seed": 200000,
+      "sha256": "2e9f3131e79c7c3a0d0067cb621d95240ae5ff89e10a4c79ac5cadf6cf40b8c9",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode001/result.json",
+      "seed": 200003,
+      "sha256": "486d9bcf7b728c759ccb34a503649ce918fcb33c2d9079bbaaa16e3bc8e9a1a4",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 2,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode002/result.json",
+      "seed": 200005,
+      "sha256": "d8924a027f35741779753fdf495c315c83971c899fd0f3c3f589b0bb44b7db29",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 3,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode003/result.json",
+      "seed": 200006,
+      "sha256": "a7a46c7e25f73be9b70f1aaab63d8115d3251d3cfaa1ffacfdd0ec84874289a6",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 4,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode004/result.json",
+      "seed": 200007,
+      "sha256": "b25f045ca49a27d813cc8f4bd5f112006bb1ca80f04da6a200661e84b8735e41",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 5,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode005/result.json",
+      "seed": 200008,
+      "sha256": "aef5c0b60545af482977cbe2db99401094a3c67d7f3c9ea10968e46883d2f0e7",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 6,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode006/result.json",
+      "seed": 200009,
+      "sha256": "b77131fb9d5ad8f53adb61b16a6fd48ae5dcc8314fdcd44fd27f70f77c46761c",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 7,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode007/result.json",
+      "seed": 200010,
+      "sha256": "d8c5e396155f7f810a5f19444f7327c7e3f2209ce33938ca8cb066b7cee181e0",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 8,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode008/result.json",
+      "seed": 200011,
+      "sha256": "97eebeaf039d24255968c78dcb1e58a4eba0281fa69e7b9ad12d1de7844d4314",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 9,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_pillbottle_pad/episode009/result.json",
+      "seed": 200014,
+      "sha256": "7c94445e87858b369de0fb8431e935a2a6ccfb785e5c3da80accb6d1d0eb462e",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 0,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode000/result.json",
+      "seed": 200000,
+      "sha256": "82341f5ae2250ef0854c3e9f3a2bf3aa8cad08a4fb09a621b0373ebf4ed43143",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 1,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode001/result.json",
+      "seed": 200001,
+      "sha256": "3a7a2e22da2a89e66e0880511845098b92ad69f07284be84f35b01f12d3f59a7",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 2,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode002/result.json",
+      "seed": 200002,
+      "sha256": "6b0ca9551f85f3468cb10ddf24efff49f7293beadb0019e387a0e14b4cab126b",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 3,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode003/result.json",
+      "seed": 200003,
+      "sha256": "a9ace3443cfd00d80e61e14f5436062622c89e37fc60c69be4f84fc95f39f036",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 4,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode004/result.json",
+      "seed": 200004,
+      "sha256": "692d6a362ec3a7cc154ae0b97ee638ae328fda25651a9aff213dcfb13871a860",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 5,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode005/result.json",
+      "seed": 200005,
+      "sha256": "b591f9857435bc4477a62db8d746414a9bccdcea377bd279a686499ab740dc23",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 6,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode006/result.json",
+      "seed": 200006,
+      "sha256": "74e6c5cd0197e81f08ac848f07ab56e92c144335203affed449d4db089464378",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 7,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode007/result.json",
+      "seed": 200007,
+      "sha256": "609cfcefc1299bc2387bed834e52979320db8b1aad76b3e38578b4626c6ad724",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 8,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode008/result.json",
+      "seed": 200008,
+      "sha256": "f3b01833910910d71c2c53a054ad8d4867487903e6cc29c79ee0e1c25106efe5",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 9,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep0_9/move_stapler_pad/episode009/result.json",
+      "seed": 200009,
+      "sha256": "7236bb15a5f984a3c66a967ffc97d7618055fb3b702b421f7c8c4ffb0afc5c31",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 10,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode010/result.json",
+      "seed": 200013,
+      "sha256": "d210997b2837743882c75590b5ec6d56b133a890b26bd24efb476238becbdde0",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 11,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode011/result.json",
+      "seed": 200014,
+      "sha256": "3c0002f6108860174c37c7ac657f7e28fd4f70db9cccb6d92078bb221cb97510",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 12,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode012/result.json",
+      "seed": 200015,
+      "sha256": "c6da4825f87e838752360e1f65ff333144e2e3d7b49bf4a37fb35de94199efbc",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 13,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode013/result.json",
+      "seed": 200018,
+      "sha256": "02fceb646b99b3af4747fc806b54c9ef4f0114804a5980e08ded14c64d36ca6c",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 14,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode014/result.json",
+      "seed": 200019,
+      "sha256": "6e852393421d3f7461f3a379dd4e11104d9e28a592b03bfa85b35483bfb454d2",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 15,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode015/result.json",
+      "seed": 200020,
+      "sha256": "1abbfc2feee744e8854c08bef7dc9c6fd18716744638cbb37f77a7f341215464",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 16,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode016/result.json",
+      "seed": 200022,
+      "sha256": "d39b1ae383f68946d09bb9c440b3bf7d1f62db0ccf43236aea1c072375fb7ec7",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 17,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode017/result.json",
+      "seed": 200023,
+      "sha256": "108bfaceeca8a1a6c6441746cbd3bfb51bd766608a7c458107a430b7993a8374",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 18,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode018/result.json",
+      "seed": 200024,
+      "sha256": "2320cef95f23087de700792309ec35fec797ee7540639291b0e5277024bbacf6",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 19,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode019/result.json",
+      "seed": 200025,
+      "sha256": "3ecfecd76140568a70bb0870db68e53ec73791d463915d13d6533953b8599079",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 20,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode020/result.json",
+      "seed": 200027,
+      "sha256": "59575a36f1b30b6386683729b871c450410382d7c5450b203bbb0a69d6ee3454",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 21,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode021/result.json",
+      "seed": 200028,
+      "sha256": "bb9015e3ad4e388205ff9cb97e37989d8277551f1caa99cf675fa5b7d94cf737",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 22,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode022/result.json",
+      "seed": 200030,
+      "sha256": "9f03e71aa39930fb8dc578b343db91ca2c907ce3ed1909eb497ee497eec8994c",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 23,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode023/result.json",
+      "seed": 200032,
+      "sha256": "e8c2d8282b0473827d49836934aeac79db5cdf09c6120cbfa0bba0bcd3f37b25",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 24,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode024/result.json",
+      "seed": 200033,
+      "sha256": "fc82798c80b6a25db69938a74e759a75384a9b784bf6b4e58a3094e6249d6206",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 25,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode025/result.json",
+      "seed": 200034,
+      "sha256": "ed7d9b333736bb014c455e5ef1370730972676566c8fd68c327fcbe36d3e7494",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 26,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode026/result.json",
+      "seed": 200035,
+      "sha256": "114028276e5cd48990674ff9ab0b81d46ba3e5c6c57419f5054728906823c421",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 27,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode027/result.json",
+      "seed": 200036,
+      "sha256": "cacae66973779f55bf92ee8d25423b3a49f0a27943003a4a7906f75136583d43",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 28,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode028/result.json",
+      "seed": 200037,
+      "sha256": "cd3f509238ab85ce955619d2b6caa242f3adc3acd40585df63c0df9110db5884",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 29,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/beat_block_hammer/episode029/result.json",
+      "seed": 200038,
+      "sha256": "08492e67c609e45912f029fa6e5974ac1424f52563c56c55f94d7e8b49cb8455",
+      "task": "beat_block_hammer"
+    },
+    {
+      "episode": 10,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode010/result.json",
+      "seed": 200011,
+      "sha256": "abf34b935e2a6dd2ec95122df9236caf3f858d9d7f57929d380c2c97c8761395",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 11,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode011/result.json",
+      "seed": 200012,
+      "sha256": "bb78ac4b8a3f0f423fab29d8150c2e235ca06fee43c5117ab5bcc58194b45008",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 12,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode012/result.json",
+      "seed": 200013,
+      "sha256": "2d8e62c1a993508ec525f50e2985b5fa181423a3ee23cedde74fc2030d82b13b",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 13,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode013/result.json",
+      "seed": 200014,
+      "sha256": "37a6584b8b29f5153d7e32fb1012238bc9d3c8c1e33c4290d1da566d60341328",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 14,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode014/result.json",
+      "seed": 200015,
+      "sha256": "dd1a6aebff470da0fe42d6ba3f7a8e77478b3d7db0552404a12d8b3f74cb55fb",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 15,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode015/result.json",
+      "seed": 200016,
+      "sha256": "04d5024b43736a00b26e6e775e60402e6d34654a2da626a49a8dbae3772379df",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 16,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode016/result.json",
+      "seed": 200017,
+      "sha256": "948da21cd2e6a8efa0f91257dc953eafdcf31d7a55007e2d617ba6135bca4526",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 17,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode017/result.json",
+      "seed": 200018,
+      "sha256": "7410097c0de8a634816b076917db92fce4df16c1abaa7efc14f132cd28d052c0",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 18,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode018/result.json",
+      "seed": 200019,
+      "sha256": "fcbbb67084750ead7abb856c61d7cc7fe52940cd79cb278486e7a16b788a39ea",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 19,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode019/result.json",
+      "seed": 200021,
+      "sha256": "832604cefc0908fea46a6f1adb631b02ef931e0060eea8448506437deb15a374",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 20,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode020/result.json",
+      "seed": 200022,
+      "sha256": "460aabd056b1e9defb438d597b2262470ae0009fa9197cea2b72c884b4c24d8e",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 21,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode021/result.json",
+      "seed": 200023,
+      "sha256": "057e78802636b2a016e1a4fa63889beffffc26f6d0a1b467ad337b4d8619a2ce",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 22,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode022/result.json",
+      "seed": 200024,
+      "sha256": "d0f6503b95c67111e0585eb6fca76d51157694f5e728d75ac7e27e6db755641b",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 23,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode023/result.json",
+      "seed": 200025,
+      "sha256": "2c8192d1ababcdac9d18604484793b74cfd1b55cf0267900d86228ab945077b8",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 24,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode024/result.json",
+      "seed": 200026,
+      "sha256": "9f0a32b2836f618fd624e3414d0c2d2dd2af612cfcdeb400e7ec240d9ec63a0e",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 25,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode025/result.json",
+      "seed": 200027,
+      "sha256": "b608048bf4b3720593305d93174bbb5a1d1be2bffae5b5e57c18e1c57b0c7d0a",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 26,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode026/result.json",
+      "seed": 200028,
+      "sha256": "3ac7cc344f65f8323eaeecd1669e2a09b8039fdb8cb12949aa26c5eb6701a80d",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 27,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode027/result.json",
+      "seed": 200029,
+      "sha256": "fe28af99e7bc97b2becc22685cfa960ca5b2756c42984392952f7cc32b06ebf9",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 28,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode028/result.json",
+      "seed": 200030,
+      "sha256": "03e0c1ef2544c0b66dab1356723f78ebb409815c9d8e36816064b411771c2f84",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 29,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/blocks_ranking_size/episode029/result.json",
+      "seed": 200031,
+      "sha256": "acbce5d2a792f4df20908f3e3ad883733351dc8bfad57039c3f3a22b3572368a",
+      "task": "blocks_ranking_size"
+    },
+    {
+      "episode": 10,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode010/result.json",
+      "seed": 200011,
+      "sha256": "021bced300e07f1273f34c1fc792676d955463cd8b8fe108855a573446fda9ba",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 11,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode011/result.json",
+      "seed": 200012,
+      "sha256": "ecb076aacfdf690bbb0428dd11f408b71934cc95b0bbadd9964898051324f310",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 12,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode012/result.json",
+      "seed": 200013,
+      "sha256": "93d1699325a2c7d8e33fbe29f5ce4de8eaa9137ba8b9829c0fda4a4b5d678a0c",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 13,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode013/result.json",
+      "seed": 200014,
+      "sha256": "9eb798c347145f1b03112f86b301baa6b479872825422d4cdb97abcb0403c43a",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 14,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode014/result.json",
+      "seed": 200015,
+      "sha256": "37f59ac5241a528de851907894feaf3ba6e198806dc48bd93f74d082672b7767",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 15,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode015/result.json",
+      "seed": 200016,
+      "sha256": "1a06ad80ecd6d7214f036837a27a65b38868660ca76facaf04ae0d532c56db28",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 16,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode016/result.json",
+      "seed": 200017,
+      "sha256": "145ccb680b9a3ada3fe2ed70a11e1ae247172b368ce4437bf5f03cc68e7375cd",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 17,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode017/result.json",
+      "seed": 200018,
+      "sha256": "a2c208e0c680224a9cede69b3ea7965a06baa4d67219624e12d2d435cc5c8df1",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 18,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode018/result.json",
+      "seed": 200019,
+      "sha256": "a7334ee910ab22d853b2fcd480e1484369e52cbf62790d4ad3cfaa4a1a7b7c99",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 19,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode019/result.json",
+      "seed": 200020,
+      "sha256": "c78129715f6e874b6668ce4803fe81bde25827363072ff7ea24e7ccf00262ab2",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 20,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode020/result.json",
+      "seed": 200022,
+      "sha256": "c1cf5fd3ee6c198c0e19d333cebe760a33e9178ff3e3eb31668bb57cf9b90638",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 21,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode021/result.json",
+      "seed": 200023,
+      "sha256": "064e589cd37e1eda8a7cea0f81dabe3ea79ae8ad5db66d5df8d54bea34a55f15",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 22,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode022/result.json",
+      "seed": 200024,
+      "sha256": "21917a41d506bfbacc46819a128b14ee12c39d1e064f5d72a62f77767e7600fb",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 23,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode023/result.json",
+      "seed": 200025,
+      "sha256": "b47fd739979e5e1c3be5755df52c373e5fd20a3baffa568a365e3061ab507394",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 24,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode024/result.json",
+      "seed": 200027,
+      "sha256": "5068ccac9f16243270c80457f27bc20363185f6e8d51315bf288a505bbe88303",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 25,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode025/result.json",
+      "seed": 200028,
+      "sha256": "e7513638b6b5fa26e3478a31982d996bf53fed00486f7a8073f7bc7c6235a51b",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 26,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode026/result.json",
+      "seed": 200030,
+      "sha256": "d428cff6730131a0868e3207070ede3c6d3512c7a83391aa466e5d4bb66a428f",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 27,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode027/result.json",
+      "seed": 200032,
+      "sha256": "cee676d9ba20427b58242a93372ed0f708f20202695d1bfa9e3519e5c4a0ad6b",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 28,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode028/result.json",
+      "seed": 200033,
+      "sha256": "53b41d8bc6accb14f107db1b66182075fb801b9f521e9b73ed171c76ceb6578a",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 29,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_alarmclock/episode029/result.json",
+      "seed": 200034,
+      "sha256": "f7f3a94a3df33a8751f80b6a64fb4e123d84ec1eb73a45f748a3dfd1191af3a5",
+      "task": "click_alarmclock"
+    },
+    {
+      "episode": 10,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode010/result.json",
+      "seed": 200010,
+      "sha256": "ac0559116bd57299464e38b2bebf23371f73e4b60712daf606fded66590f51c9",
+      "task": "click_bell"
+    },
+    {
+      "episode": 11,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode011/result.json",
+      "seed": 200011,
+      "sha256": "6c14231f95af2a18cd678bac2241c6f8ac439c5f3dfca0af7445e9ad2d7cde23",
+      "task": "click_bell"
+    },
+    {
+      "episode": 12,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode012/result.json",
+      "seed": 200012,
+      "sha256": "8387956903b9753e2a7062b122aee4975fc3e1d864d976071e502d3861bd10fe",
+      "task": "click_bell"
+    },
+    {
+      "episode": 13,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode013/result.json",
+      "seed": 200013,
+      "sha256": "f8dc90dac454e2626142a6b2ae9254f663dd0ce973161448e4804dc5689e8aea",
+      "task": "click_bell"
+    },
+    {
+      "episode": 14,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode014/result.json",
+      "seed": 200014,
+      "sha256": "ca25a351c002b31b2dc62ba06816b6dedbaf52f43d4a968a45f88555097c73e9",
+      "task": "click_bell"
+    },
+    {
+      "episode": 15,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode015/result.json",
+      "seed": 200015,
+      "sha256": "efb84544122b0a34fddbf7685198ab8a15eb2dce48cc3ac8837fddf3d95599a9",
+      "task": "click_bell"
+    },
+    {
+      "episode": 16,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode016/result.json",
+      "seed": 200016,
+      "sha256": "a338a4b6d1a41d69ffd48722dcfbbc95d326e4c9a841896aa0c67e925ccec8fc",
+      "task": "click_bell"
+    },
+    {
+      "episode": 17,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode017/result.json",
+      "seed": 200017,
+      "sha256": "9cbb554ac7092be1b89af65eb9984d4f26d196c63971ed9894ef16ade1e5a94a",
+      "task": "click_bell"
+    },
+    {
+      "episode": 18,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode018/result.json",
+      "seed": 200018,
+      "sha256": "17b3eba90b41a300142c61baad16a68eb7f9f4d430c2d3d1a0d9788987a2eeca",
+      "task": "click_bell"
+    },
+    {
+      "episode": 19,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode019/result.json",
+      "seed": 200019,
+      "sha256": "83fdb116ab75cc6b36cd83cde2a2cd83ab30d38de59e68ea5f76462f3b5f7f56",
+      "task": "click_bell"
+    },
+    {
+      "episode": 20,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode020/result.json",
+      "seed": 200020,
+      "sha256": "4870be33f0547e420313ae866c7c501ae42ca6a1f00d282a86cef7792524666c",
+      "task": "click_bell"
+    },
+    {
+      "episode": 21,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode021/result.json",
+      "seed": 200021,
+      "sha256": "80dab594534261d01e2a4c1381bfa113c3f420b9100c700a7811995e74b5ed65",
+      "task": "click_bell"
+    },
+    {
+      "episode": 22,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode022/result.json",
+      "seed": 200022,
+      "sha256": "ff6780b6370da40397801cbd8d707fbed1e599758962fd550d18ddb428c6e803",
+      "task": "click_bell"
+    },
+    {
+      "episode": 23,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode023/result.json",
+      "seed": 200023,
+      "sha256": "ca99bb269e1a1169cf33fb7621248eb167d5f66219bd41cc442ce7bc0013a729",
+      "task": "click_bell"
+    },
+    {
+      "episode": 24,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode024/result.json",
+      "seed": 200024,
+      "sha256": "2294c086b9565a60405f4676d6cb1516a217dabbc0f4e0ea12df6b40437ae75d",
+      "task": "click_bell"
+    },
+    {
+      "episode": 25,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode025/result.json",
+      "seed": 200025,
+      "sha256": "65d2370842ae621cdb88bc5d3c56b4592fcd781fcc5bc2693cc803f2bc24435e",
+      "task": "click_bell"
+    },
+    {
+      "episode": 26,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode026/result.json",
+      "seed": 200026,
+      "sha256": "cee4e23ce86b1fde86c9508f5588bb4b1f93e0ffacbe066f432b8fa470befaac",
+      "task": "click_bell"
+    },
+    {
+      "episode": 27,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode027/result.json",
+      "seed": 200027,
+      "sha256": "a4bec01005a7259a0bc956ba93fcbe91c781e6d22d974e46ec4b45d17fdb7fdd",
+      "task": "click_bell"
+    },
+    {
+      "episode": 28,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode028/result.json",
+      "seed": 200028,
+      "sha256": "4f31a5a00d56fb1825ad1b3e736ac24f37bb167811aa910a97c4dbc633f6dec2",
+      "task": "click_bell"
+    },
+    {
+      "episode": 29,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/click_bell/episode029/result.json",
+      "seed": 200029,
+      "sha256": "a5897e460d777f3017c5a90120fc40d21fa1995415fa8cff34766956b89779a1",
+      "task": "click_bell"
+    },
+    {
+      "episode": 10,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode010/result.json",
+      "seed": 200012,
+      "sha256": "068b86660f68b59f583e41024754010af66412a5e2ec849904d9ab03fa97e831",
+      "task": "handover_block"
+    },
+    {
+      "episode": 11,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode011/result.json",
+      "seed": 200013,
+      "sha256": "c58a1eee36940212c9384a51dae8ab8c09cfe2c872912369fcc36df11d33915d",
+      "task": "handover_block"
+    },
+    {
+      "episode": 12,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode012/result.json",
+      "seed": 200014,
+      "sha256": "1d30fbd8d9aafd6017272ff4c596c62faf311a48ddba98354846ea2884de940b",
+      "task": "handover_block"
+    },
+    {
+      "episode": 13,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode013/result.json",
+      "seed": 200015,
+      "sha256": "c4c67b0fc7ea7439cc1e5e197a60257ed4543909797eaf2fbbf0eff258f963f4",
+      "task": "handover_block"
+    },
+    {
+      "episode": 14,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode014/result.json",
+      "seed": 200016,
+      "sha256": "1895412515dfb52b180480f439c5d1c13a6f7b6f466d76c5a64ce6f6a6ca5a33",
+      "task": "handover_block"
+    },
+    {
+      "episode": 15,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode015/result.json",
+      "seed": 200017,
+      "sha256": "5e9dae81340014825bb58592f4cfa5e8537f69a5ac30ecab58179169ae29c23d",
+      "task": "handover_block"
+    },
+    {
+      "episode": 16,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode016/result.json",
+      "seed": 200019,
+      "sha256": "ba3bc69ff5e0909f23b47bad9ac069a380c94c4b0fba50b7f7c8e7b2db96aa30",
+      "task": "handover_block"
+    },
+    {
+      "episode": 17,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode017/result.json",
+      "seed": 200020,
+      "sha256": "de741916eff4073f3d41c87602a09d8c01654807056f5f6cdd63efb393c2ade4",
+      "task": "handover_block"
+    },
+    {
+      "episode": 18,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode018/result.json",
+      "seed": 200021,
+      "sha256": "853fa41080370229bde2145c070c174dfdb0dbad407521e28dfeaa2ba92ab0ba",
+      "task": "handover_block"
+    },
+    {
+      "episode": 19,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode019/result.json",
+      "seed": 200022,
+      "sha256": "4ebfbb2ca679985143d10433357a5b47e2e33c521925d0881800538b2c16bfe2",
+      "task": "handover_block"
+    },
+    {
+      "episode": 20,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode020/result.json",
+      "seed": 200023,
+      "sha256": "a18edad9cea2ea8cfc253620949a30bb14a368dc10e82c2736580d06290b4c8c",
+      "task": "handover_block"
+    },
+    {
+      "episode": 21,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode021/result.json",
+      "seed": 200024,
+      "sha256": "dda206bde59a6e2834fc754a48b5cf263df289edf0598da1700cd316da3bebe9",
+      "task": "handover_block"
+    },
+    {
+      "episode": 22,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode022/result.json",
+      "seed": 200025,
+      "sha256": "96229bb38014b2e6ac9922024663a9c59aaf8b95ce3bd431125facc20381dc8f",
+      "task": "handover_block"
+    },
+    {
+      "episode": 23,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode023/result.json",
+      "seed": 200026,
+      "sha256": "a262308bc29c4b8cbb14b1f2bcd71dbb6084018c3648094eb08b8e10156dea79",
+      "task": "handover_block"
+    },
+    {
+      "episode": 24,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode024/result.json",
+      "seed": 200027,
+      "sha256": "22da7ac977207e305eca9e3a467858419b386534ec9c968466ef0d701646671d",
+      "task": "handover_block"
+    },
+    {
+      "episode": 25,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode025/result.json",
+      "seed": 200028,
+      "sha256": "f33b49e00f7f7acc1e6760af0ae635d493ad11570879a67c9932a3a7523a7345",
+      "task": "handover_block"
+    },
+    {
+      "episode": 26,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode026/result.json",
+      "seed": 200029,
+      "sha256": "b48e8fb3f7c9d3169e9c0695990ca6430ce49b54c48db57fe5a0260f975f904b",
+      "task": "handover_block"
+    },
+    {
+      "episode": 27,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode027/result.json",
+      "seed": 200030,
+      "sha256": "6e07e7005c3d23e06889e024d2cb2635e1e43e7a86bf51891a28e8f0404fd3fb",
+      "task": "handover_block"
+    },
+    {
+      "episode": 28,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode028/result.json",
+      "seed": 200031,
+      "sha256": "7efc3909f853d36c43a872e53ce849a93553df92b805d106f8b28ccd2b0424a7",
+      "task": "handover_block"
+    },
+    {
+      "episode": 29,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/handover_block/episode029/result.json",
+      "seed": 200032,
+      "sha256": "256c8fe486c61be9d0b0ff082ba0a5353bca0cd47f9283210fd50fc60c53048a",
+      "task": "handover_block"
+    },
+    {
+      "episode": 10,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode010/result.json",
+      "seed": 200010,
+      "sha256": "b3e4328b614f50f6635a93b6c5d173b44236857869ad706e4f47e2580f5cfd86",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 11,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode011/result.json",
+      "seed": 200011,
+      "sha256": "1b34aaba2a34c4daabf05d38e0f17ed1daec96e1f4d1a706afe37bab91d90a9b",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 12,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode012/result.json",
+      "seed": 200012,
+      "sha256": "9f642665fafe5976127a2747422e93c56a3ca8288e51a00106bd094c81e3ed35",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 13,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode013/result.json",
+      "seed": 200013,
+      "sha256": "84c34def5553320948b32de553f7ee2ae6fc8ee111c2628909a4212f94a4c1a8",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 14,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode014/result.json",
+      "seed": 200014,
+      "sha256": "f3c426411a1513e5f4177314a130109c4afce7f02869dbea057a5c54a9df55f4",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 15,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode015/result.json",
+      "seed": 200015,
+      "sha256": "5bf8f3cc35b0f98c1b0620e9c1d582ce6451a02d568948fe7400c9958b287aaf",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 16,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode016/result.json",
+      "seed": 200016,
+      "sha256": "3c3d605936baebda2a9ffa7727e90a30be24fc9d5d67a24b147c1fe86a7ea993",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 17,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode017/result.json",
+      "seed": 200017,
+      "sha256": "c9ed60ad5d41e74f9feb89109bf2872daf195b3480bf29a2abf27aab86b55289",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 18,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode018/result.json",
+      "seed": 200018,
+      "sha256": "bf27910ef07fc8b50f4fb32c081b529b8d2c990fe992db5ab12cf899d697ef7c",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 19,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode019/result.json",
+      "seed": 200019,
+      "sha256": "00de182d3d943287ca9ca2fc53daa0c0034e8b678fe5f68fc813e5e41b11b367",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 20,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode020/result.json",
+      "seed": 200020,
+      "sha256": "ce0e9bd6f49f3a5ff7a3084078793f6ab9a5bf2f7235972c75c31013d2e00403",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 21,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode021/result.json",
+      "seed": 200021,
+      "sha256": "29e5c8deb3f5f6506c59ebfaf8d1286bc70115d1f89179063a63e1d8c12708f7",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 22,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode022/result.json",
+      "seed": 200022,
+      "sha256": "8ce08067fa0e6b0905e0a5132053623a57b544ae05c4571dc75927215e5c3fe5",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 23,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode023/result.json",
+      "seed": 200023,
+      "sha256": "f2da3e06c6fd33fa77bc68c207b7a56e4b4e00c3dbb6f0ab1093109bff9cbad4",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 24,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode024/result.json",
+      "seed": 200024,
+      "sha256": "bf6a4c44e27cfed042881723f38b1397edbaf22861eab48d77b834f7ccec7384",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 25,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode025/result.json",
+      "seed": 200025,
+      "sha256": "456128d943de3e7a3e3d9558df0abb267e8b1389495d56b5ff32eff7f3b03520",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 26,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode026/result.json",
+      "seed": 200026,
+      "sha256": "f00a179b11159a0d6cbc072a46261c0f4c88c96f589342f96feeab27c5cfd421",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 27,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode027/result.json",
+      "seed": 200027,
+      "sha256": "19fb8b083f87780d58bd15adee5645169df415c2e2d0826e9c902d27dd1f9868",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 28,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode028/result.json",
+      "seed": 200028,
+      "sha256": "0d501081aa4f0e1ffe4e64862cd335901274022c7710694b547c955c9bb18ed2",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 29,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_can_pot/episode029/result.json",
+      "seed": 200029,
+      "sha256": "1a0232e6eadcc57336331cd6a6a115c82b4b7deb514632183ebd2abee79249bf",
+      "task": "move_can_pot"
+    },
+    {
+      "episode": 10,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode010/result.json",
+      "seed": 200015,
+      "sha256": "a354f73a68a23d967cecbb477846bd2da7f0de738255b3e592472010bc20aa70",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 11,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode011/result.json",
+      "seed": 200016,
+      "sha256": "63730b546a701c5041863a682e633a4b0d302ce6d5568b40d94b6e2a22d787df",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 12,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode012/result.json",
+      "seed": 200017,
+      "sha256": "6865d0edfaf3c2b4fb8846b3c33fdffbeaf3e39e7fc86cd912953cc8bb15adc6",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 13,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode013/result.json",
+      "seed": 200018,
+      "sha256": "1ec7c0a82996b4a7e5ce29a5ba79a28fba76eab7265d3ff1ae7979fdd33bb159",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 14,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode014/result.json",
+      "seed": 200019,
+      "sha256": "2307897cdbb64706ad43e1e730c05ed37e32a7c68a98f419867f0d32525ce698",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 15,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode015/result.json",
+      "seed": 200020,
+      "sha256": "e763941478e11a5ae3d24d6039decdd9ca4ddc373d23265fe371e25abb4b99f7",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 16,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode016/result.json",
+      "seed": 200021,
+      "sha256": "97ed3c1d9e0974458ee0691dda456990a31a0c1f17c261469b900f0ff1b05fad",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 17,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode017/result.json",
+      "seed": 200022,
+      "sha256": "a0533e198e1b481a13298d8272f465ff47d2855daed460274155ddb323e60e83",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 18,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode018/result.json",
+      "seed": 200023,
+      "sha256": "5ed6f714a3e10649cd35756c60680a8c59775ad0bad65d4ca28134abae164ed9",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 19,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode019/result.json",
+      "seed": 200025,
+      "sha256": "6589d3a455dc6de9edc27bc94fc868430f3a0e9a46f669f071e754593e0bc57a",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 20,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode020/result.json",
+      "seed": 200026,
+      "sha256": "82f5b940a1e422d3b852ca9e74280f597872338cff991d178b4c99a5c466c1dd",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 21,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode021/result.json",
+      "seed": 200028,
+      "sha256": "8595b5ea4ebcec50f8a40e4fc5fc649300f6c45f1699196a91a3265619e30f43",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 22,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode022/result.json",
+      "seed": 200029,
+      "sha256": "1ab68561369a6e1a6bf650fadbdb15a75471d9080b7b8776985d0d9224761533",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 23,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode023/result.json",
+      "seed": 200030,
+      "sha256": "965aeaa71cb6e821dda993cce597ae788904fecb71b6a69794d3d7f666d69a42",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 24,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode024/result.json",
+      "seed": 200031,
+      "sha256": "27d7067984ca61751df452bf10995506ae4af2a592dea57d84e878ea339a8824",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 25,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode025/result.json",
+      "seed": 200032,
+      "sha256": "ef0f5a80c8f5c5c6101b967691fee10ac0d7cf32785364d065e3c6a77dc7a6a0",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 26,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode026/result.json",
+      "seed": 200033,
+      "sha256": "b2f0275f5be7795416f902c25aa0f202d809627d446fcc8369aafb6c51856a67",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 27,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode027/result.json",
+      "seed": 200034,
+      "sha256": "a6597b3b6311932f30cf76e167e540441db8e96cccd237cf9b13ecb5d7d48fbf",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 28,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode028/result.json",
+      "seed": 200035,
+      "sha256": "f3f3a2c460348e72a2f5494b9def9c1965c87f7d0be775a45d2dad636fa0091e",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 29,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_pillbottle_pad/episode029/result.json",
+      "seed": 200037,
+      "sha256": "8a8489937b7c4137752a62e729fcdb0c26292d1f8da497c597060fbdc9b6c7c8",
+      "task": "move_pillbottle_pad"
+    },
+    {
+      "episode": 10,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode010/result.json",
+      "seed": 200010,
+      "sha256": "ec87a71804dc394e14e7d23a211a65cab5b111ddbef6cdb18820be0282cbeba4",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 11,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode011/result.json",
+      "seed": 200011,
+      "sha256": "5526847134d215c362d31a6b4c262b78c6124fbbe663f26646687e485341c5f3",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 12,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode012/result.json",
+      "seed": 200012,
+      "sha256": "b550501cc46bd70ee1e6e8c69d0a00050404cdc49205f18d72264e451c0122a7",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 13,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode013/result.json",
+      "seed": 200013,
+      "sha256": "d3e1f257155cc1a31ff196ff9f0e2515411cb2da4e563f670c28cce04d43216d",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 14,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode014/result.json",
+      "seed": 200014,
+      "sha256": "7b90243c4c150992b4c8a49b1ece92c18fc3c5496c30bf006acf8100422b8f8c",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 15,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode015/result.json",
+      "seed": 200015,
+      "sha256": "63eceecef0f94f6f3587a39e56c6fe9d74106ced793ef68b10155e1007bcea23",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 16,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode016/result.json",
+      "seed": 200016,
+      "sha256": "f7614a6689c6b8f0bc4afeb152ff3376d6b18cfd6c00fbb68be03c6548546238",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 17,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode017/result.json",
+      "seed": 200017,
+      "sha256": "09541b633a02e7c04add8c65a521cfe053cc522dc40e5b031867923d10978521",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 18,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode018/result.json",
+      "seed": 200018,
+      "sha256": "4b60c990b884c58240edc03679cc1091d174c6c5c288505d197669ccb25b3eb8",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 19,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode019/result.json",
+      "seed": 200019,
+      "sha256": "fc3cf9ef995b6fca652beaab410c04b01bd811739dbd25231edfb0a53ea00b21",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 20,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode020/result.json",
+      "seed": 200020,
+      "sha256": "81e2132128c668758c29b2737a8c4c722e580c2c502b9b654c4190e97e138280",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 21,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode021/result.json",
+      "seed": 200021,
+      "sha256": "3cf1c8f1efca8051e7e9d193dd686f88118751518a6272898d6431ca3358411b",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 22,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode022/result.json",
+      "seed": 200022,
+      "sha256": "a9472ceb471756ff2154c3c6bb730c95741187d699e50c3de7e654ff4cb00746",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 23,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode023/result.json",
+      "seed": 200023,
+      "sha256": "811e6f60ad7f4ef980cca19307da160a433f215258756234a641a8446840f9e7",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 24,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode024/result.json",
+      "seed": 200024,
+      "sha256": "7a6f61793a3dd7a379ba4715d9d3611d2fdfa8a1f9c225f286598e684b1187a8",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 25,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode025/result.json",
+      "seed": 200025,
+      "sha256": "2058fa2f58018d2f4425bfcc2b018acdef1f3326bde02437baeeb0a5aa318635",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 26,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode026/result.json",
+      "seed": 200026,
+      "sha256": "6a7704ee4156abce0892087b5db4d2182c438888d72a3ddbff4257a1432e8f50",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 27,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode027/result.json",
+      "seed": 200027,
+      "sha256": "e4caf32eb22cc807710f548982e828297a19f48054686e2f3df4bc6a70f9f460",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 28,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode028/result.json",
+      "seed": 200028,
+      "sha256": "80b81f033f7da6019708dac651858fac716c19b093ad6dd68fd33b0a72ff0f80",
+      "task": "move_stapler_pad"
+    },
+    {
+      "episode": 29,
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/s3_cf_dev8_ep10_29/move_stapler_pad/episode029/result.json",
+      "seed": 200029,
+      "sha256": "fb529920968b5c03a3ee7b4e109a39c0baeeb1f1be04bbf09814602fdb6c2da1",
+      "task": "move_stapler_pad"
+    }
+  ],
+  "standard_dataset": "fore/robotwin2_clean50x50_official_pi05",
+  "standard_fraction": 0.75,
+  "state_sha256": "c8bae923b6cf6573cf2b9b9b89c0990a4fe7c4ed206d650ee006e2484007123a",
+  "status": "READY",
+  "steps_dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/step_annotations/clean50",
+  "origin_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8.json",
+  "source_map": {
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z": "/data/yandong_claude_xfer/fore_eae/training/cf_demos/dev8_ep0_29_plus_motion_20261026"
+  }
+}

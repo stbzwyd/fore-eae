@@ -1,0 +1,33 @@
+{
+  "check_method": "Exact CfDemoDataset AST executed with only NumPy; excludes unrelated framework imports",
+  "checks": {
+    "curve4": {
+      "compared_source_items": 34,
+      "frames": 39153,
+      "motion_sample_count": 8845,
+      "pickle_roundtrip": true,
+      "sampler_length": 82800,
+      "status": "PASS"
+    },
+    "curveall": {
+      "compared_source_items": 34,
+      "frames": 511264,
+      "motion_sample_count": 61915,
+      "pickle_roundtrip": true,
+      "sampler_length": 579600,
+      "status": "PASS"
+    },
+    "small8": {
+      "compared_source_items": 34,
+      "frames": 82800,
+      "motion_sample_count": 8845,
+      "pickle_roundtrip": true,
+      "sampler_length": 82800,
+      "status": "PASS"
+    }
+  },
+  "full_framework_spawn_check": "separate CPU_CHECK.json",
+  "native_cf_source_sha256": "d11fd6cad2827d532bbc6adc08fd0bb5775ce8b117881e5468d1a12901953220",
+  "status": "PASS",
+  "wrapper_source_sha256": "a58ed8dc723fbe03d30881ff53eb05c3a78080ad24acc76932ca6919e0db0fe3"
+}

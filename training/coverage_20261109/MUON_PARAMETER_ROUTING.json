@@ -1,0 +1,678 @@
+{
+  "parameter_elements": {
+    "muon": 2704306176,
+    "adamw": 649265939
+  },
+  "leaves": [
+    {
+      "path": "PaliGemma/img/Transformer/encoder_norm/bias",
+      "shape": [
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoder_norm/scale",
+      "shape": [
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/LayerNorm_0/bias",
+      "shape": [
+        27,
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/LayerNorm_0/scale",
+      "shape": [
+        27,
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/LayerNorm_1/bias",
+      "shape": [
+        27,
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/LayerNorm_1/scale",
+      "shape": [
+        27,
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_0/bias",
+      "shape": [
+        27,
+        4304
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_0/kernel",
+      "shape": [
+        27,
+        1152,
+        4304
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1
+        ],
+        "output": [
+          2
+        ],
+        "family": "siglip_mlp"
+      }
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_1/bias",
+      "shape": [
+        27,
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MlpBlock_0/Dense_1/kernel",
+      "shape": [
+        27,
+        4304,
+        1152
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1
+        ],
+        "output": [
+          2
+        ],
+        "family": "siglip_mlp"
+      }
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/key/bias",
+      "shape": [
+        27,
+        16,
+        72
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/key/kernel",
+      "shape": [
+        27,
+        1152,
+        16,
+        72
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1
+        ],
+        "output": [
+          2,
+          3
+        ],
+        "family": "siglip_attention_qkv"
+      }
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/out/bias",
+      "shape": [
+        27,
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/out/kernel",
+      "shape": [
+        27,
+        16,
+        72,
+        1152
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1,
+          2
+        ],
+        "output": [
+          3
+        ],
+        "family": "siglip_attention_output"
+      }
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/query/bias",
+      "shape": [
+        27,
+        16,
+        72
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/query/kernel",
+      "shape": [
+        27,
+        1152,
+        16,
+        72
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1
+        ],
+        "output": [
+          2,
+          3
+        ],
+        "family": "siglip_attention_qkv"
+      }
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/value/bias",
+      "shape": [
+        27,
+        16,
+        72
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/Transformer/encoderblock/MultiHeadDotProductAttention_0/value/kernel",
+      "shape": [
+        27,
+        1152,
+        16,
+        72
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1
+        ],
+        "output": [
+          2,
+          3
+        ],
+        "family": "siglip_attention_qkv"
+      }
+    },
+    {
+      "path": "PaliGemma/img/embedding/bias",
+      "shape": [
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/embedding/kernel",
+      "shape": [
+        14,
+        14,
+        3,
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/head/bias",
+      "shape": [
+        2048
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/head/kernel",
+      "shape": [
+        1152,
+        2048
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/img/pos_embedding",
+      "shape": [
+        1,
+        256,
+        1152
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/embedder/input_embedding",
+      "shape": [
+        257152,
+        2048
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/final_norm/scale",
+      "shape": [
+        2048
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/final_norm_1/Dense_0/bias",
+      "shape": [
+        3072
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/final_norm_1/Dense_0/kernel",
+      "shape": [
+        1024,
+        3072
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/layers/attn/attn_vec_einsum/w",
+      "shape": [
+        18,
+        8,
+        256,
+        2048
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1,
+          2
+        ],
+        "output": [
+          3
+        ],
+        "family": "gemma_attention_output"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/attn/attn_vec_einsum_1/w",
+      "shape": [
+        18,
+        8,
+        256,
+        1024
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1,
+          2
+        ],
+        "output": [
+          3
+        ],
+        "family": "gemma_attention_output"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/attn/kv_einsum/w",
+      "shape": [
+        18,
+        2,
+        1,
+        2048,
+        256
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          3
+        ],
+        "output": [
+          2,
+          4
+        ],
+        "family": "gemma_key_value"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/attn/kv_einsum_1/w",
+      "shape": [
+        18,
+        2,
+        1,
+        1024,
+        256
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          3
+        ],
+        "output": [
+          2,
+          4
+        ],
+        "family": "gemma_key_value"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/attn/q_einsum/w",
+      "shape": [
+        18,
+        8,
+        2048,
+        256
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          2
+        ],
+        "output": [
+          1,
+          3
+        ],
+        "family": "gemma_query"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/attn/q_einsum_1/w",
+      "shape": [
+        18,
+        8,
+        1024,
+        256
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          2
+        ],
+        "output": [
+          1,
+          3
+        ],
+        "family": "gemma_query"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/mlp/gating_einsum",
+      "shape": [
+        18,
+        2,
+        2048,
+        16384
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          2
+        ],
+        "output": [
+          3
+        ],
+        "family": "gemma_gated_mlp"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/mlp/linear",
+      "shape": [
+        18,
+        16384,
+        2048
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1
+        ],
+        "output": [
+          2
+        ],
+        "family": "gemma_mlp_output"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/mlp_1/gating_einsum",
+      "shape": [
+        18,
+        2,
+        1024,
+        4096
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          2
+        ],
+        "output": [
+          3
+        ],
+        "family": "gemma_gated_mlp"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/mlp_1/linear",
+      "shape": [
+        18,
+        4096,
+        1024
+      ],
+      "optimizer": "muon",
+      "axes": {
+        "reduction": [
+          1
+        ],
+        "output": [
+          2
+        ],
+        "family": "gemma_mlp_output"
+      }
+    },
+    {
+      "path": "PaliGemma/llm/layers/pre_attention_norm/scale",
+      "shape": [
+        18,
+        2048
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/layers/pre_attention_norm_1/Dense_0/bias",
+      "shape": [
+        18,
+        3072
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/layers/pre_attention_norm_1/Dense_0/kernel",
+      "shape": [
+        18,
+        1024,
+        3072
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/layers/pre_ffw_norm/scale",
+      "shape": [
+        18,
+        2048
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/layers/pre_ffw_norm_1/Dense_0/bias",
+      "shape": [
+        18,
+        3072
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "PaliGemma/llm/layers/pre_ffw_norm_1/Dense_0/kernel",
+      "shape": [
+        18,
+        1024,
+        3072
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "action_in_proj/bias",
+      "shape": [
+        1024
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "action_in_proj/kernel",
+      "shape": [
+        32,
+        1024
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "action_out_proj/bias",
+      "shape": [
+        32
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "action_out_proj/kernel",
+      "shape": [
+        1024,
+        32
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "ck_out/bias",
+      "shape": [
+        3
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "ck_out/kernel",
+      "shape": [
+        1024,
+        3
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "ck_query",
+      "shape": [
+        4,
+        1024
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "craft_skill",
+      "shape": [
+        32,
+        2048
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "craft_state",
+      "shape": [
+        32,
+        2048
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "time_mlp_in/bias",
+      "shape": [
+        1024
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "time_mlp_in/kernel",
+      "shape": [
+        1024,
+        1024
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "time_mlp_out/bias",
+      "shape": [
+        1024
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    },
+    {
+      "path": "time_mlp_out/kernel",
+      "shape": [
+        1024,
+        1024
+      ],
+      "optimizer": "adamw",
+      "axes": null
+    }
+  ],
+  "fallback": "Every unmatched path/shape uses AdamW; no rank-only routing."
+}
