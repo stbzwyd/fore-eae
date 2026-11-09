@@ -1,0 +1,208 @@
+{
+  "checked_utc": "2026-11-09T10:07:18.133850+00:00",
+  "checked_beijing": "2026-11-09 18:07\u201318:08",
+  "training": [
+    {
+      "name": "curve4_20261109_plain_s42",
+      "stage": "main",
+      "step": 7730,
+      "total": 9000,
+      "finite": true,
+      "step_timestamp": "2026-11-09T10:06:56.497699+00:00",
+      "fm_loss": 0.00047014353913255036,
+      "delta_steps_since_1646": 1870,
+      "measured_seconds_per_step_since_1646": 2.5865506240641714,
+      "verified_runner_alive": true
+    },
+    {
+      "name": "curve4_20261109_bn_s42",
+      "stage": "main",
+      "step": 2520,
+      "total": 9000,
+      "finite": true,
+      "step_timestamp": "2026-11-09T10:06:23.363488+00:00",
+      "fm_loss": 0.001709046890027821,
+      "delta_steps_since_1646": 760,
+      "measured_seconds_per_step_since_1646": 6.339178184210526,
+      "verified_runner_alive": true
+    },
+    {
+      "name": "small8_20261109_plain_s43",
+      "stage": "main",
+      "step": 7600,
+      "total": 9000,
+      "finite": true,
+      "step_timestamp": "2026-11-09T10:07:13.653526+00:00",
+      "fm_loss": 0.00099855475127697,
+      "delta_steps_since_1646": 1860,
+      "measured_seconds_per_step_since_1646": 2.612927053763441,
+      "verified_runner_alive": true
+    }
+  ],
+  "ioq": {
+    "h20-1": {
+      "phase": "WAIT_FOUR_TRULY_IDLE_GPUS",
+      "heartbeat": "2026-11-09T10:07:19.715767+00:00",
+      "worker_alive": true,
+      "supervisor_alive": true,
+      "attempt": 0
+    },
+    "h20-2": {
+      "phase": "WAIT_FOUR_TRULY_IDLE_GPUS",
+      "heartbeat": "2026-11-09T10:07:21.103920+00:00",
+      "worker_alive": true,
+      "supervisor_alive": true,
+      "attempt": 0
+    },
+    "h20-3": {
+      "phase": "WAIT_FOUR_TRULY_IDLE_GPUS",
+      "heartbeat": "2026-11-09T10:07:04.745551+00:00",
+      "worker_alive": true,
+      "supervisor_alive": true,
+      "attempt": 0
+    },
+    "h20-4": {
+      "phase": "WAIT_FOUR_TRULY_IDLE_GPUS",
+      "heartbeat": "2026-11-09T10:07:10.732862+00:00",
+      "worker_alive": true,
+      "supervisor_alive": true,
+      "attempt": 0
+    }
+  },
+  "coverage_supervisors": [
+    {
+      "host": "h20-1",
+      "slot": "0",
+      "alive": true,
+      "matches_start": true,
+      "heartbeat": "2026-11-09T10:07:41.380789+00:00",
+      "attempt": 0
+    },
+    {
+      "host": "h20-1",
+      "slot": "1",
+      "alive": true,
+      "matches_start": true,
+      "heartbeat": "2026-11-09T10:07:41.377929+00:00",
+      "attempt": 0
+    },
+    {
+      "host": "h20-2",
+      "slot": "0",
+      "alive": true,
+      "matches_start": true,
+      "heartbeat": "2026-11-09T10:08:00.204054+00:00",
+      "attempt": 0
+    },
+    {
+      "host": "h20-2",
+      "slot": "1",
+      "alive": true,
+      "matches_start": true,
+      "heartbeat": "2026-11-09T10:08:00.000060+00:00",
+      "attempt": 0
+    },
+    {
+      "host": "h20-3",
+      "slot": "0",
+      "alive": true,
+      "matches_start": true,
+      "heartbeat": "2026-11-09T10:07:47.091517+00:00",
+      "attempt": 0
+    },
+    {
+      "host": "h20-3",
+      "slot": "1",
+      "alive": true,
+      "matches_start": true,
+      "heartbeat": "2026-11-09T10:07:47.097242+00:00",
+      "attempt": 0
+    },
+    {
+      "host": "h20-4",
+      "slot": "0",
+      "alive": true,
+      "matches_start": true,
+      "heartbeat": "2026-11-09T10:07:52.913602+00:00",
+      "attempt": 0
+    }
+  ],
+  "gpu": {
+    "h20-1": {
+      "truly_idle_indices": [],
+      "cards": 8,
+      "compute_pids": [
+        2307632,
+        2307633,
+        2307634,
+        2307635,
+        2307636,
+        2307637,
+        2307638,
+        2307639
+      ]
+    },
+    "h20-2": {
+      "truly_idle_indices": [],
+      "cards": 8,
+      "compute_pids": [
+        1254061,
+        1254062,
+        1254063,
+        1254064,
+        1254065,
+        1985072,
+        1254066,
+        316666,
+        316645,
+        1254067,
+        395933,
+        1254068
+      ]
+    },
+    "h20-3": {
+      "truly_idle_indices": [],
+      "cards": 8,
+      "compute_pids": [
+        3373155,
+        3373155,
+        3373155,
+        3373155,
+        3477445,
+        3477445,
+        3477445,
+        3477445
+      ]
+    },
+    "h20-4": {
+      "truly_idle_indices": [],
+      "cards": 8,
+      "compute_pids": [
+        653786,
+        653786,
+        653786,
+        364635,
+        3398759,
+        3398758,
+        3398760,
+        3398754,
+        364636,
+        653786,
+        364637,
+        4113592,
+        1949063,
+        364638
+      ]
+    }
+  },
+  "repairs": [],
+  "conclusion": "No training interruption found; live trainers/CPU supervisors left unchanged.",
+  "B_bn_s43": {
+    "host": "external:ioq_priority",
+    "status": "WAIT_IOQ_FIRST_FOUR_GPUS",
+    "external_allocation": true,
+    "training_started": false,
+    "authorization": "claude-ioq-arm-20261109"
+  },
+  "ioq_assigned": false
+}

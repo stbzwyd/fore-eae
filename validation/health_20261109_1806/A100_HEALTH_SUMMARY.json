@@ -1,0 +1,134 @@
+{
+  "utc": "2026-11-09T10:09:18.603373+00:00",
+  "status": "HEALTHY_NO_RESTART_REQUIRED",
+  "nodes": {
+    "a100-1": {
+      "pcontinue": {
+        "running": true,
+        "watch_child": 124634,
+        "note": "CURRENT lacks owner field; verified WATCH child in actual remote /proc",
+        "heartbeat_age_s": 11.517335653305054
+      },
+      "ioq": {
+        "running": true,
+        "heartbeat_age_s": 19.176732063293457,
+        "phase": "RUNNING_OR_WAITING"
+      },
+      "coverage": {
+        "running": true,
+        "heartbeat_age_s": 5.810782194137573,
+        "phase": "RUNNING_OR_WAITING"
+      },
+      "curveall": {
+        "running": true,
+        "heartbeat_age_s": 3.4874048233032227,
+        "phase": "WAIT_PRIORITY_EVALUATIONS"
+      }
+    },
+    "a100-2": {
+      "pcontinue": {
+        "running": true,
+        "watch_child": 2521546,
+        "note": "CURRENT lacks owner field; verified WATCH child in actual remote /proc",
+        "heartbeat_age_s": 14.776271104812622
+      },
+      "ioq": {
+        "running": true,
+        "heartbeat_age_s": 20.538111925125122,
+        "phase": "RUNNING_OR_WAITING"
+      },
+      "coverage": {
+        "running": true,
+        "heartbeat_age_s": 17.465167999267578,
+        "phase": "RUNNING_OR_WAITING"
+      },
+      "curveall": {
+        "running": true,
+        "heartbeat_age_s": 11.35561203956604,
+        "phase": "WAIT_PRIORITY_EVALUATIONS"
+      }
+    },
+    "a100-3": {
+      "pcontinue": {
+        "running": null,
+        "watch_child": null,
+        "note": "Not configured on this host",
+        "heartbeat_age_s": null
+      },
+      "ioq": {
+        "running": true,
+        "heartbeat_age_s": 17.202049255371094,
+        "phase": "RUNNING_OR_WAITING"
+      },
+      "coverage": {
+        "running": true,
+        "heartbeat_age_s": 8.177821397781372,
+        "phase": "RUNNING_OR_WAITING"
+      },
+      "curveall": {
+        "running": true,
+        "heartbeat_age_s": 9.150732278823853,
+        "phase": "WAIT_SINGLE_HOST_EIGHT_IDLE_GPUS"
+      }
+    }
+  },
+  "failed_coverage_or_ioq_jobs": 0,
+  "restarts_performed": 0,
+  "gpu_signals": 0,
+  "a1001": {
+    "idle_gpus": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "busy_gpu": 4,
+    "purpose": "expanded plain empty-instruction E1",
+    "empty_progress": "52/80,18 successes",
+    "original_finished": "80/80,53 successes",
+    "curveall_wait": "WAIT_PRIORITY_EVALUATIONS: empty-instruction E1 must finish naturally; then recheck 8 idle GPUs under locks"
+  },
+  "a1002": {
+    "expandedplain_core": "145/160,98 successes",
+    "expandedplain_olddev": [
+      "73/80",
+      "74/80"
+    ],
+    "hard": "60/60 complete",
+    "ioq_baselines": [
+      {
+        "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+        "gpu": 6,
+        "episodes": 15,
+        "expected": 20
+      },
+      {
+        "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r0",
+        "gpu": 3,
+        "episodes": 14,
+        "expected": 20
+      }
+    ],
+    "other_user_gpu5": "wenqiang.wu; untouched"
+  },
+  "a1003": {
+    "gpus": "8/8 sipei.fang training; untouched",
+    "curveall": "WAIT_SINGLE_HOST_EIGHT_IDLE_GPUS"
+  },
+  "coverage_eval": {
+    "waiting_verified_checkpoint": 102,
+    "paused_cd": 12,
+    "failed": 0,
+    "controllers": "3 live; each heartbeat less than 21 seconds old"
+  },
+  "progress_since_1645": {
+    "core": "106→145",
+    "olddev": "54/54→73/74",
+    "blank_original": "52→80 complete",
+    "blank_empty": "36→52",
+    "ioq_added8": "9/9→15/14"
+  }
+}
