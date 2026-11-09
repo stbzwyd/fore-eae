@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "name": "ioq_20261109_bn32_s42",
+  "authorization": "claude-ioq-arm-20261109",
+  "tested_model_sha256": "25f17f99279f610c29c714b52e2916cb7998340693357f784bff834371b6048c",
+  "cpu_model_evidence": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/textquery_20261109/CPU_CHECK.json",
+  "model_retested": false,
+  "reason": "Only canonical experiment name and deployment were added; actual model code is byte-identical",
+  "stages": {
+    "s1": {
+      "exp_name": "ioq_20261109_bn32_s42_s1",
+      "steps": 1000,
+      "init": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000/params",
+      "checkpoint_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42_s1",
+      "fsdp_devices": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "optimizer_reset": true
+    },
+    "main": {
+      "exp_name": "ioq_20261109_bn32_s42",
+      "steps": 9000,
+      "init": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42_s1/1000/params",
+      "checkpoint_dir": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42",
+      "fsdp_devices": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "optimizer_reset": true
+    }
+  },
+  "smoke50_isolated": true,
+  "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+  "gpu_started": false,
+  "source_sha256": {
+    "train_runner.py": "24188d1eeea40e155e58cb75c978989ba57629fe4a1ccc022e52a8d7ead1dadf",
+    "textquery_model.py": "25f17f99279f610c29c714b52e2916cb7998340693357f784bff834371b6048c",
+    "serve.py": "d408fef1d837384b527ddce06cfc6b08dda267bfc325675bfea67c1528121db1",
+    "launch.py": "e3287b326654353327d31ce66310d0ecfeea4c5d755bcfe5498d186f1352f23c",
+    "ioq_queue.py": "983c37a88abaa3e3351eac03ad9587629156a92da65fdf56f1c367efaa8dbd40",
+    "deploy.py": "3c8127496e93e52b0a86b8ae32831e69d81e017d0663c9cdb2315bb2634426d5",
+    "check_registration.py": "20d32287cfea2902edaf2af4e30a467739cc64c50190592a176c2c8d9c300278",
+    "check_cpu.py": "55331379f68a7377b40bf4667d642286263c8d06043d9f60aa47b4c08eeff5ee"
+  }
+}

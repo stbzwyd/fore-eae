@@ -19,7 +19,7 @@ architecture and information access; its weights are trained with FM as before.
 
 ## Data and initialization
 
-- Experiment: `textquery_20261109_bn32_s42`.
+- Experiment: `ioq_20261109_bn32_s42` (canonical G4 name; source directory stays `textquery_20261109`).
 - Reuse `coverage_20261109/data_manifests/small8.json`, the exact old 82,800-frame
   CF pack including push; native frame sampler, 75% standard / 25% CF.
 - B0 initialization, seed 42, same `craft_skill` and `craft_state` parameter
@@ -29,8 +29,10 @@ architecture and information access; its weights are trained with FM as before.
 - S1 1,000 updates → main 9,000 updates; same batch 64, FM-only loss,
   AdamW/schedule/EMA and stage-boundary optimizer reset as the matching recipe.
 - Existing P9000/bn9000 are the comparisons. No additional baseline is created.
-- Training is not registered or started by these files. `--mode inspect` is
-  the default; a separate job admission is required before GPU use.
+- Training authorization is `claude-ioq-arm-20261109`: next four truly idle H20
+  cards before pending B bn43. `ioq_queue.py` holds the shared job and GPU leases
+  through smoke50 → S1 → main. Existing trainers are not interrupted; C/D stay
+  paused. `--mode inspect` remains the launcher default.
 
 ## Prompt and positions
 

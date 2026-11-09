@@ -1,0 +1,89 @@
+{
+  "utc": "2026-11-09T06:11:26.639087+00:00",
+  "counts": {
+    "active_jobs": 51,
+    "reused9000": 0,
+    "reference4000": 32,
+    "held8_locked": 8
+  },
+  "nodes": {
+    "a100-1": {
+      "utc": "2026-11-09T06:11:07.032872+00:00",
+      "resource_gate": "WAIT_CURVEALL_WHOLE_HOST",
+      "protected_pending": [],
+      "globally_running": [
+        {
+          "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+          "host": "a100-2",
+          "gpu": 6,
+          "status": "RUNNING"
+        }
+      ],
+      "own_running": [],
+      "status_counts": {
+        "PENDING": 31,
+        "RUNNING": 1,
+        "WAIT_VERIFIED_CHECKPOINT": 19
+      }
+    },
+    "a100-2": {
+      "utc": "2026-11-09T06:11:14.184562+00:00",
+      "resource_gate": "ALLOW_A1002_SPARE_WHILE_FOREIGN_GPU_PREVENTS_EIGHT",
+      "protected_pending": [],
+      "globally_running": [
+        {
+          "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+          "host": "a100-2",
+          "gpu": 6,
+          "status": "RUNNING"
+        }
+      ],
+      "own_running": [
+        {
+          "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+          "host": "a100-2",
+          "gpu": 6,
+          "status": "RUNNING"
+        }
+      ],
+      "status_counts": {
+        "PENDING": 31,
+        "RUNNING": 1,
+        "WAIT_VERIFIED_CHECKPOINT": 19
+      }
+    },
+    "a100-3": {
+      "utc": "2026-11-09T06:11:06.910290+00:00",
+      "resource_gate": "WAIT_CURVEALL_WHOLE_HOST",
+      "protected_pending": [],
+      "globally_running": [
+        {
+          "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+          "host": "a100-2",
+          "gpu": 6,
+          "status": "RUNNING"
+        }
+      ],
+      "own_running": [],
+      "status_counts": {
+        "PENDING": 31,
+        "RUNNING": 1,
+        "WAIT_VERIFIED_CHECKPOINT": 19
+      }
+    }
+  },
+  "return_watch": {
+    "utc": "2026-11-09T06:11:23.370472+00:00",
+    "pid": 2975754,
+    "restart": 1
+  },
+  "ioq_return": "WAIT_FINAL_CHECKPOINT",
+  "paused_cd_return": {
+    "qsweep_20261109_bn16_s42": "PAUSED_BY_USER",
+    "qsweep_20261109_bn64_s42": "PAUSED_BY_USER",
+    "qlr3_20261109_bn32_s42": "PAUSED_BY_USER",
+    "muon_20261109_bn32_s42": "PAUSED_BY_USER"
+  },
+  "held8_dispatched": 0,
+  "new_cpu_controller_failures": []
+}

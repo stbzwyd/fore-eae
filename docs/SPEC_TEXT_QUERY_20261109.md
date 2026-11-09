@@ -46,3 +46,8 @@
 - 若一项改善、另一项退化：照实保留该点，不重定义成功，也不无限新增消融。
 
 原始依据：validation/results_20261109_1000/REPORT.md，validation/results_20261106_1500/FOUR_MODELS_E0.json，training/small_pilots_20261105/MODA_FRAME_PLAN.json。实现和CPU收据补入本目录对应发布清单。
+
+
+## 后续对齐（claude-ioq-arm-20261109）
+
+本文件上文保留首次准备时状态。后续明确批准按 `ioq_20261109_bn32_s42` 接入自动冒烟及训练；added8两轮作开发，held8最终一轮报告。训练/数据配方不改，C/D继续暂停。完整一致性与三处研究措辞review见 `REVIEW_IOQ_20261109.md`，运行状态见G4后续真实回执。

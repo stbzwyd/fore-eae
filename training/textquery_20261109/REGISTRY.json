@@ -1,0 +1,30 @@
+{
+  "authorization": "claude-ioq-arm-20261109",
+  "jobs": [
+    {
+      "name": "ioq_20261109_bn32_s42",
+      "group": "IOQ",
+      "dataset": "small8",
+      "model": "bottleneck",
+      "seed": 42,
+      "query_count": 32,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+      "eval_panels": [
+        "added8_r0",
+        "added8_r1",
+        "old_dev_e0_r0",
+        "old_dev_e0_r1",
+        "core160_e1"
+      ],
+      "held8_locked": true,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25,
+      "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/textquery_20261109/serve.py"
+    }
+  ]
+}

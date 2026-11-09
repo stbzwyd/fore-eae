@@ -10,7 +10,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-NAME = 'textquery_20261109_bn32_s42'
+NAME = 'ioq_20261109_bn32_s42'
 _spec = importlib.util.spec_from_file_location('textquery_existing_coverage', ROOT/'training/coverage_20261109/launch.py')
 coverage = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(coverage)
