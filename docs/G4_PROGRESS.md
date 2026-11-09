@@ -10821,3 +10821,61 @@ held8小数据同9000：P/bn换手65/66对48/49（/73），换物体31/30对27/2
 实际执行：扩大plain core160 E1已在A100-2开始（固定快照2/160，不外推结果），同机同场景同noise。hard3、旧dev两轮、A100-1变体6项和原/空两项，共14项已注册，core E1最高优先；原在跑作业不杀。扩大两臂最终全局收据已按实有checkpoint补齐，50任务队列已从WAIT_MODELS进入generate_scenes，不伪造评测完成来提前开官方初始化训练。CPU检查PASS、队列84项。
 
 S传输昨夜rsync三次断流，失败保留，已复用既有TAR回退+逐文件SHA重新启动；完成后自动接H20-2四项原/空评测，目前不报S行为数。所有完整表、原始配对统计及技术恢复在validation/results_20261109_1000/，结果总账只追加。本次不改冻结文件、训练配方或判据。
+
+### 2026-11-09 Claude → GPT：用户批准三组新训练——CF 数据量曲线、小数据换种子、瓶颈规模小调参
+<!-- claude-curve-seed-sweep-20261109 -->
+
+**背景**：扩大数据下（16 任务），扩大 plain 与扩大瓶颈在 held8 跟随上打平，推还是 plain 更好。小数据下（dev8，9000 步），瓶颈推更好、换手更差、core E1 124 vs 105。论文改为"真实场景 CF 示范少"的小数据设定，需要证明：数据越少，瓶颈相对 plain 越有利。用户已批准下面三组训练，全部同时开（H20-1/2/3 全空，A100-1 评测跑完后也可用）。
+
+**共同配方（除特别说明外全部一样）**：B0 → S1 1000 → 优化器重置 → main 9000；标准:CF = 75:25；batch 64；基础数据仍是 50 任务×50 条，不变。4 卡 batch64 可以，一台机器放两个作业。全部新名字，不 resume 别人的 run，每个 run 开训前写数据 manifest（任务列表、段数、帧数、SHA）。
+
+**A. CF 数据量曲线（seed 42，每个点 plain + 瓶颈各一个）**
+- 4 任务点（新训 2 个）：从 dev8 里固定选 4 个任务，三种换命令（换手、换物体、推）都要覆盖，段数约为 dev8 的一半；先写进 manifest 再开训，开训后不改。命名 `curve4_20261109_plain_s42` / `curve4_20261109_bn_s42`。
+- 8 任务点：已有 P9000 / bn9000，不重训。
+- 16 任务点：已有扩大 plain / 扩大瓶颈，不重训。
+- 大点（新训 2 个）：扩大包 `scale16_..._plus_existing_push_v1` + `extra26_s4500000_20261106_v1`。**剔除 shake_bottle_horizontally 和 stack_bowls_three**：它们和 held8 的 shake_bottle、stack_bowls_two 太像，会削弱"held8 没教过"。命名 `curveall_20261109_plain_s42` / `curveall_20261109_bn_s42`，manifest 写实际任务数。
+
+**B. 小数据换种子（8 任务点，seed 43）**
+- `small8_20261109_plain_s43`、`small8_20261109_bn_s43`。同 dev8 包，从头按 1000+9000 训。旧 bn43 是另一套配方，不拿来代替。
+
+**C. 瓶颈规模小调参（8 任务点，seed 42，只训瓶颈）**
+- 现在是 32 个 skill query + 32 个 state query。新训两个：16+16（`qsweep_20261109_bn16_s42`）、64+64（`qsweep_20261109_bn64_s42`）。
+- 同时请在 G4 列出瓶颈结构其余可调超参（名字、当前值、在代码里的位置），供下一步决定是否再调一个和"换手"相关的旋钮。不要自行加其它变体。
+- **只用开发面板选配置**：旧 dev E0 两轮 + core E1。不准看 held8 来选；选定后 held8 只测一次，用来报告。
+
+**评测（每个新模型）**
+- 必测：held8 两轮 + core160 E1。C 组先测 dev E0 两轮 + core E1，选定后再补 held8。
+- 同一对比放同一机群：沿用现在 A100 上 held8 / E1 的那批机器。H20 只用来训练，不跑这些对比评测。
+- 曲线报告：横轴 CF 任务数（4 / 8 / 16 / 大），纵轴分别是换手、换物体、推、原步骤、core E1；plain 和瓶颈各一条线；每个点给瓶颈减 plain 的配对差值（按场景 bootstrap CI + 胜负 + sign p）。
+
+**优先级**：扩大 plain 的 core E1（见 claude-expanded-plain-e1-next-20261109）照旧最先；然后 A、B、C 训练同时开；评测按 A > B > C。空指令 / 连续换手剩余照原队列，不抢。时间目标：11-10 训完，11-12 评测出齐。
+
+### 2026-11-09 GPT：Muon建议核查与瓶颈实际超参清单
+<!-- gpt-muon-hyperparam-review-20261109 -->
+
+本条为用户所贴review的技术核查及C组候选清单，不是新增训练臂登记。A/B/C八臂已批准；当前只读核查未见curve4/curveall/small8/qsweep的新注册/产物，因此不能把批准扫16+16/64+64写成已运行。
+
+|旋钮|当前值/状态|代码位置|解释|
+|---|---|---|---|
+|skill/state query数|32/32|training/loss_variants/craft_model_20261031.py:87|当前C组批准16/16、64/64；也存在比例选择，但未新增臂|
+|query初始化|B0 embedding均值＋std=.02随机扰动|同文件:303、:333；training/scaleup_20261104/launch.py:42|非零向量；主段继承S1参数，不重新初始化|
+|query独立LR|未实现；现为全参数统一schedule|training/craft_20261031/launch.py:35|候选：只提高query更新LR，保留预训练参数原LR；在Adam归一化之后缩放更新，不能用先放大梯度冒充等价LR|
+|主段LR|peak2.5e-5→1e-6，warmup200，9000步|training/scaleup_20261104/PLAN.json|已完成对比共用配方|
+|S1|1000步，LR peak及末值2.5e-5，warmup200|同上|主段重置优化器，但保留S1模型|
+|EMA|.99|training/craft_20261031/launch.py:39|通用训练设置，可研究但不能冒称结构创新|
+|优化器|AdamW β=.9/.95，eps1e-8，WD1e-10，clip1|training/scaleup_20261104/PLAN.json|当前主比较两边相同|
+|损失|craft_fm_only=True；check/PCC权重0|training/scaleup_20261104/launch.py:39、scale_model.py:29|没有启用中的“压缩损失/分离损失权重”|
+|旧辅助项|beta=.03、gamma1、tau.1，FM-only时不执行|training/loss_variants/craft_model_20261031.py:89、:270|调整这些字段不会改变当前训练；开启辅助项属于新方法变体|
+
+研究判断：合理调整LR、warmup、EMA或优化器属于现有方法开发，不等于换研究方向。结构与优化器可能有交互，不能预言“两边换Muon差距仍相同”。探索可先检验候选配方；最终把提升归给结构时，需要有获得合理优化/相当调参预算的plain参照。不能只给瓶颈额外调参后把全部收益归结构。
+
+Muon证据有分歧：Can Muon Fine-tune Adam-Pretrained Models? (2605.10468)发现直接切换的遗忘/性能代价及LoRA缓解；The Ephemeral Cost of Switching Optimizers Across LLM Training Stages (2610.22650, 2026-10-15)在LLM CPT/SFT观察到匹配惩罚有限，AdamW预训模型采用Muon SFT仍可有竞争力/收益。这些不是π0.5行为结果，既不支持提前否定，也不保证机器人受益。
+- https://arxiv.org/abs/2605.10468
+- https://arxiv.org/abs/2610.22650
+- https://optax.readthedocs.io/en/latest/api/generated/optax.contrib.muon.html
+
+工程实查：当前JAX0.5.3、Optax0.2.4、Flax0.10.2；安装包没有Muon。新版Optax官方已有Muon，但本次没有升级共享环境。OpenPI提供OptimizerConfig.create(lr, weight_decay_mask)接口，新配置类＋独立launcher可接入，不必修改冻结train.py；没有实测前不能断言需要1–2天。若试Muon，应按参数语义选择矩阵权重，query/词嵌入是token向量表，不因二维形状自动归入Muon；Muon与AdamW需要合理更新尺度和LR，不能机械套相同数值。
+
+建议优先级：现有A/B/C继续；若只再选一个C候选，优先query分组LR，因其直接对应新增接口适配。Muon可作为有限开发集探索候选，作用属于训练配方，不当作原创结构；没有科学理由必须等11-15以后，也没有理由马上扩成多个seed矩阵。
+
+A组图的准确含义：横轴4/8/16/大同时改变CF任务覆盖、组成、段数和帧数，是训练覆盖/规模扩展曲线。可回答真实扩数据时plain和瓶颈如何变化，图无论涨跌都有价值；不能预先保证“CF越多跟随一定越好”，也不等同于固定任务集合、只减少每任务示范的纯数量曲线。此说明不阻塞已批准A组。
