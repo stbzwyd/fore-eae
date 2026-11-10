@@ -1,0 +1,278 @@
+{
+  "utc": "2026-11-10T10:41:54.881485+00:00",
+  "machine": "a100-2",
+  "individual": {
+    "B0": {
+      "n": 0,
+      "success": null,
+      "complete": false,
+      "tasks": {},
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0"
+    },
+    "P9000": {
+      "n": 68,
+      "success": 61,
+      "complete": false,
+      "tasks": {
+        "stack_blocks_three": {
+          "n": 8,
+          "success": 5
+        },
+        "place_shoe": {
+          "n": 20,
+          "success": 17
+        },
+        "place_object_stand": {
+          "n": 20,
+          "success": 20
+        },
+        "adjust_bottle": {
+          "n": 20,
+          "success": 19
+        }
+      },
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/P9000/closed1110_P9000__held160_r0"
+    },
+    "bn9000": {
+      "n": 67,
+      "success": 61,
+      "complete": false,
+      "tasks": {
+        "stack_blocks_three": {
+          "n": 7,
+          "success": 6
+        },
+        "place_shoe": {
+          "n": 20,
+          "success": 15
+        },
+        "place_object_stand": {
+          "n": 20,
+          "success": 20
+        },
+        "adjust_bottle": {
+          "n": 20,
+          "success": 20
+        }
+      },
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/bn9000/closed1110_bn9000__held160_r0"
+    },
+    "expanded_plain": {
+      "n": 65,
+      "success": 61,
+      "complete": false,
+      "tasks": {
+        "stack_blocks_three": {
+          "n": 5,
+          "success": 2
+        },
+        "place_shoe": {
+          "n": 20,
+          "success": 19
+        },
+        "place_object_stand": {
+          "n": 20,
+          "success": 20
+        },
+        "adjust_bottle": {
+          "n": 20,
+          "success": 20
+        }
+      },
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/expanded_plain/closed1110_expanded_plain__held160_r0"
+    },
+    "expanded_bn": {
+      "n": 54,
+      "success": 49,
+      "complete": false,
+      "tasks": {
+        "place_shoe": {
+          "n": 20,
+          "success": 16
+        },
+        "place_object_stand": {
+          "n": 14,
+          "success": 13
+        },
+        "adjust_bottle": {
+          "n": 20,
+          "success": 20
+        }
+      },
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/expanded_bn/closed1110_expanded_bn__held160_r0"
+    }
+  },
+  "all_five": {
+    "n": 0,
+    "success": {
+      "B0": null,
+      "P9000": null,
+      "bn9000": null,
+      "expanded_plain": null,
+      "expanded_bn": null
+    },
+    "task_counts": {}
+  },
+  "four_after_B0_technical_failure": {
+    "n": 54,
+    "success": {
+      "P9000": 50,
+      "bn9000": 49,
+      "expanded_plain": 53,
+      "expanded_bn": 49
+    },
+    "task_counts": {
+      "place_shoe": 20,
+      "place_object_stand": 14,
+      "adjust_bottle": 20
+    }
+  },
+  "four_complete_tasks": {
+    "n": 40,
+    "tasks": [
+      "place_shoe",
+      "adjust_bottle"
+    ],
+    "success": {
+      "P9000": 36,
+      "bn9000": 35,
+      "expanded_plain": 39,
+      "expanded_bn": 36
+    }
+  },
+  "pairwise": {
+    "P9000 vs bn9000": {
+      "n": 67,
+      "success": {
+        "P9000": 60,
+        "bn9000": 61
+      },
+      "b_wins": 4,
+      "b_losses": 3,
+      "task_counts": {
+        "place_shoe": 20,
+        "stack_blocks_three": 7,
+        "place_object_stand": 20,
+        "adjust_bottle": 20
+      }
+    },
+    "expanded_plain vs expanded_bn": {
+      "n": 54,
+      "success": {
+        "expanded_plain": 53,
+        "expanded_bn": 49
+      },
+      "b_wins": 0,
+      "b_losses": 4,
+      "task_counts": {
+        "place_shoe": 20,
+        "place_object_stand": 14,
+        "adjust_bottle": 20
+      }
+    }
+  },
+  "training_snapshot_utc": "2026-11-10T10:42:20.698575+00:00",
+  "training": {
+    "nocf_20261110_plain_s42": {
+      "phase": "RUNNING_main",
+      "step": 3710,
+      "target": 9000,
+      "finite": true,
+      "fm_loss": 0.0007443430949933827,
+      "grad_norm": 0.03816282004117966,
+      "utc": "2026-11-10T10:41:58.216277+00:00",
+      "approx_recent_sec_per_step": 2.6,
+      "compute_eta_utc": "2026-11-10T14:31:12.216277+00:00",
+      "compute_eta_beijing": "2026-11-10T22:31:12.216277+08:00",
+      "first200_main": {
+        "status": "PASS_ZERO_CF_FIRST_200",
+        "utc": "2026-11-10T08:11:32.468509+00:00",
+        "consumed_batches": 200,
+        "consumed_samples": 12800,
+        "cf_samples": 0,
+        "base_samples": 12800,
+        "cf_dataset_constructed": false,
+        "raw_source_checked": true,
+        "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+      },
+      "raw_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_results_20261110_1040/R1_LIVE.json",
+      "notes": "ETA from current main rate only; excludes checkpoint save, transfer, and evaluation."
+    },
+    "nocf_20261110_bn_s42": {
+      "phase": "RUNNING_main",
+      "step": 880,
+      "target": 9000,
+      "finite": true,
+      "fm_loss": 0.0017741718329489231,
+      "grad_norm": 0.026895515620708466,
+      "utc": "2026-11-10T10:42:06.429321+00:00",
+      "approx_recent_sec_per_step": 6.35,
+      "compute_eta_utc": "2026-11-11T01:01:28.429321+00:00",
+      "compute_eta_beijing": "2026-11-11T09:01:28.429321+08:00",
+      "first200_main": {
+        "status": "PASS_ZERO_CF_FIRST_200",
+        "utc": "2026-11-10T09:30:14.352772+00:00",
+        "consumed_batches": 200,
+        "consumed_samples": 12800,
+        "cf_samples": 0,
+        "base_samples": 12800,
+        "cf_dataset_constructed": false,
+        "raw_source_checked": true,
+        "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+      },
+      "raw_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/live_results_20261110_1040/R1_LIVE.json",
+      "notes": "ETA from current main rate only; excludes checkpoint save, transfer, and evaluation."
+    }
+  },
+  "B0_core160": {
+    "status": "FAILED_BEFORE_ANY_EPISODE",
+    "effective_episodes": 0,
+    "successes": null,
+    "success_rate": null,
+    "terminal": {
+      "status": "FAILED",
+      "utc": "2026-11-10T07:45:28.029458+00:00",
+      "host": "a100-2",
+      "attempt": 0,
+      "exit": {
+        "returncode": 1,
+        "finished_epoch": 1794296725.2532923,
+        "trainer_pid": 2347258
+      },
+      "environment_failure": false,
+      "logs_retained": true
+    },
+    "summary_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0/summary.json",
+    "error": "Checkpoint config mismatch: expected ck_query/ck_out while B0 checkpoint has no checking head. Parent assigned repair; this read-only report does not imply retry started."
+  },
+  "B0_held160": {
+    "status": "FAILED_BEFORE_ANY_EPISODE",
+    "effective_episodes": 0,
+    "successes": null,
+    "success_rate": null,
+    "terminal": {
+      "status": "FAILED",
+      "utc": "2026-11-10T07:48:08.851190+00:00",
+      "host": "a100-2",
+      "attempt": 0,
+      "exit": {
+        "returncode": 1,
+        "finished_epoch": 1794296884.912615,
+        "trainer_pid": 2353299
+      },
+      "environment_failure": false,
+      "logs_retained": true
+    },
+    "summary_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0/summary.json",
+    "error": "Checkpoint config mismatch: expected ck_query/ck_out while B0 checkpoint has no checking head. Parent assigned repair; this read-only report does not imply retry started."
+  },
+  "held160_interpretation": "Original-task execution on CF-unseen tasks (E1), not counterfactual step-following E0. All five-model common set empty due B0 technical failure. Four-model partial intersection reported separately; no full 160-scene model completed at snapshot.",
+  "matched_key_fields": [
+    "task",
+    "episode",
+    "seed",
+    "replicate"
+  ],
+  "held160_frozen_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/held160/MANIFEST.json",
+  "held160_frozen_manifest_sha256": "cc66b51b08cce88b871495138fa4d4a28bfbe21f01c8348a299432319171971d"
+}

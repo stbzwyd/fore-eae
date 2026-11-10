@@ -1,0 +1,64 @@
+[
+  {
+    "seed": "42; s43 partial separately",
+    "train_machine_batch": "existing matched recipes",
+    "eval_machine": "A100; source host retained",
+    "observed_utc": "2026-11-10T10:47:12.154959+00:00",
+    "evaluation_id": "curve4_core_held8_complete_20261110",
+    "name": "4任务CF覆盖：core160及held8完整两轮",
+    "status": "COMPLETE",
+    "eval_batch": "coverage_20261109",
+    "data_change": "same CF4 pack plain vs dual bottleneck;1000+9000",
+    "eval_set_n": "core160; held8 r0/r1",
+    "panels": {
+      "arm": "plain65/65 -> bn63/62 (/73)",
+      "object": "29/29 ->30/31 (/78)",
+      "push": "24/27 ->43/35 (/220)",
+      "remaining": "0->0 (/80)",
+      "step": "671/671 ->671/670 (/820)"
+    },
+    "whole": "plain114/160 -> bn119/160; +3.125pp;24wins19losses;CI[-5,+11.875]pp",
+    "verdict": "Core small positive CI crosses0; push positive two noise repeats but only r0 CI>0; not all instruction types improve.",
+    "sources": [
+      "validation/live_results_20261110_1040/coverage_report.json"
+    ]
+  },
+  {
+    "seed": "42; s43 partial separately",
+    "train_machine_batch": "existing matched recipes",
+    "eval_machine": "A100; source host retained",
+    "observed_utc": "2026-11-10T10:47:12.154959+00:00",
+    "evaluation_id": "live_partial_and_r1_20261110_1842",
+    "name": "未见CF整任务/s43/35覆盖/IOQ部分结果与R1进度",
+    "status": "PARTIAL_RUNNING",
+    "eval_batch": "closed_loop/coverage/ioq_20261110",
+    "data_change": "No new recipe; current authorized evaluations",
+    "eval_set_n": "held160 common67/54;s43 core35;35core24;35held8 7/8tasks;IOQ 3/8tasks",
+    "whole": "held160 small plain60 bn61/67; expandedplain53 bn49/54; s43core24 vs23/35; curveallcore20vs20/24. R1main3710/880 of9000 finite CF0.",
+    "verdict": "No full-panel conclusions for partial data; task/episode/seed/language/execute/noise matched. New50 0 started; not failed. See report for all positive and negative panels.",
+    "sources": [
+      "validation/live_results_20261110_1040/coverage_report.json",
+      "validation/live_results_20261110_1040/closure_report.json",
+      "validation/live_results_20261110_1040/scaleup50_status_20261110T1040Z.json"
+    ]
+  },
+  {
+    "seed": "42; s43 partial separately",
+    "train_machine_batch": "existing matched recipes",
+    "eval_machine": "A100; source host retained",
+    "observed_utc": "2026-11-10T10:47:12.154959+00:00",
+    "evaluation_id": "closedloop_b0_base_repair_20261110",
+    "name": "B0两项加载错误修复：check改base",
+    "status": "TECHNICAL_FAILURE_RETAINED_RETRY_PENDING",
+    "eval_batch": "closed_loop_20261110",
+    "data_change": "B0 service variant only; checkpoint/scene/noise unchanged",
+    "eval_set_n": "0 valid behavior episodes; core160/held160 both attempt0 failed",
+    "whole": "No behavioral score. One-time attempt1 PENDING after CPU routing PASS.",
+    "verdict": "Old failed outputs archived with SHA/path mapping; other34jobs unchanged; exact CPU supervisor reload only; no GPU signals.",
+    "sources": [
+      "validation/closed_loop_20261110/B0_BASE_REPAIR/APPLIED.json",
+      "validation/closed_loop_20261110/B0_BASE_REPAIR/CPU_CHECK.json",
+      "validation/closed_loop_20261110/B0_BASE_REPAIR/STATUS_AFTER.json"
+    ]
+  }
+]
