@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-10T14:43:32.379374+00:00",
+  "current": {
+    "status": "RUNNING",
+    "utc": "2026-11-10T14:43:16.262194+00:00",
+    "pid": 1571716,
+    "relay_pid": 1571717,
+    "attempt": 1,
+    "source": "h20:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+    "destination": "a100:/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/nocf_20261110_plain_s42/9000",
+    "training_host": "h20-2",
+    "relay_alias": "h20"
+  },
+  "pid_alive": true,
+  "pid_cmd": "/usr/bin/python3 -B /home/yandongwang/workspace/fore/relay/coverage_return_20261109/jobs/nocf_20261110_plain_s42/run.py ",
+  "relay_pid_alive": true,
+  "relay_pid_cmd": "python3 /home/yandongwang/workspace/fore/relay/relay_copy.py h20:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000 a100:/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/nocf_20261110_plain_s42/9000 --batch-gb 0.5 --exclude train_state/* ",
+  "logs": {
+    "relay_attempt1.log": "22 files, 12.44 GB under h20:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000\nto copy 22 (12.44 GB), identical 0, conflicts 0\n"
+  },
+  "a100_incoming": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/nocf_20261110_plain_s42/9000",
+    "files": 9,
+    "bytes": 397331647,
+    "latest_mtime": 1794321622.970495,
+    "snapshot_utc": "2026-11-10T14:43:32.604681+00:00"
+  }
+}

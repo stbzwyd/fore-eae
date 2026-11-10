@@ -1,0 +1,55 @@
+[
+  {
+    "evaluation_id": "nocf_plain_complete_20261110",
+    "name": "R1无CF普通结构完整训练及自动回传",
+    "status": "TRAIN_COMPLETE_RELAY_RUNNING",
+    "seed": "42",
+    "data_change": "100% same base data,CF0;1000+9000",
+    "train_machine_batch": "H20-2 GPUs0-3",
+    "eval_machine": "A100 waiting verified checkpoint",
+    "eval_batch": "closed_loop_20261110",
+    "eval_set_n": "behavior not started",
+    "whole": "main9000/9000 COMPLETE exit0 finite; fm_loss0.0004097637; actual CF first200=0",
+    "verdict": "22:30 Beijing complete; 3 seconds later automatic return. Actual transfer progressing; no behavioral result inferred from training.",
+    "observed_utc": "2026-11-10T14:47:24.003992+00:00",
+    "sources": [
+      "validation/continue_20261110_1442/R1_CONTINUE_REPORT.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_P9000_held160_complete",
+    "name": "小数据普通结构P9000未给CF示范任务整任务",
+    "status": "COMPLETE",
+    "seed": "train42/eval_r0",
+    "data_change": "existing small8 recipe",
+    "train_machine_batch": "existing P9000",
+    "eval_machine": "a100-2",
+    "eval_batch": "closed_loop_20261110",
+    "eval_set_n": "held8 original-command E1 160",
+    "whole": "147/160=91.875%",
+    "verdict": "Other models still partial; no comparison from unequal completion denominators.",
+    "observed_utc": "2026-11-10T14:47:24.003992+00:00",
+    "sources": [
+      "validation/continue_20261110_1442/RESULTS_STATUS.json"
+    ]
+  },
+  {
+    "evaluation_id": "continue_health_20261110_1442",
+    "name": "继续运行：B0真实补测通过、队列健康及50任务资源",
+    "status": "CONTINUING",
+    "seed": "mixed; provenance retained",
+    "data_change": "no recipe or queue change",
+    "train_machine_batch": "R1bn H20-2 ongoing",
+    "eval_machine": "A100; H20-4 readiness read only",
+    "eval_batch": "continue_20261110_1442",
+    "eval_set_n": "B0 core38/160 held63/160 partial;50new0",
+    "whole": "B0 base attempt1 live; no new latest-attempt failures; historical50 waits A100-1. H20-4 lacks expandedbn and50scene files.",
+    "verdict": "No restart needed; preserve other-user GPUs and H20-3 pause. New50 remains pending, not complete.",
+    "observed_utc": "2026-11-10T14:47:24.003992+00:00",
+    "sources": [
+      "validation/health_20261110_1442/B0_AND_HIST50.json",
+      "validation/health_20261110_1442/H20_4_HIST50_READINESS.json",
+      "validation/continue_20261110_1442/A1003_RESOURCE.json"
+    ]
+  }
+]

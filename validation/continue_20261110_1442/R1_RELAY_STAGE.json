@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-10T14:44:05.142392+00:00",
+  "stage": "/home/yandongwang/.cache/relay_copy/batch1571717",
+  "files": [
+    {
+      "path": ".batch.tar",
+      "bytes": 2637742080,
+      "mtime": 1794321513.7027254
+    },
+    {
+      "path": "_CHECKPOINT_METADATA",
+      "bytes": 426,
+      "mtime": 1794321036.0
+    },
+    {
+      "path": "params/_sharding",
+      "bytes": 16029,
+      "mtime": 1794321007.0
+    },
+    {
+      "path": "params/manifest.ocdbt",
+      "bytes": 118,
+      "mtime": 1794321036.0
+    },
+    {
+      "path": "params/_METADATA",
+      "bytes": 24341,
+      "mtime": 1794321007.0
+    },
+    {
+      "path": "params/array_metadatas/process_0",
+      "bytes": 9471,
+      "mtime": 1794320988.0
+    },
+    {
+      "path": "params/ocdbt.process_0/d/117e0807e7596dd57f4a370eebc9111d",
+      "bytes": 397263134,
+      "mtime": 1794320990.0
+    },
+    {
+      "path": "params/ocdbt.process_0/d/3eb4a552e31ecd603aad3cd961e15058",
+      "bytes": 2240396218,
+      "mtime": 1794321004.0
+    },
+    {
+      "path": "params/d/e70b3eda46bea0352037db13c6246669",
+      "bytes": 14768,
+      "mtime": 1794321036.0
+    },
+    {
+      "path": "assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json",
+      "bytes": 3360,
+      "mtime": 1794320987.0
+    }
+  ],
+  "process_children": [
+    {
+      "pid": 1571717,
+      "ppid": 1571716,
+      "cmd": "python3 /home/yandongwang/workspace/fore/relay/relay_copy.py h20:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000 a100:/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/nocf_20261110_plain_s42/9000 --batch-gb 0.5 --exclude train_state/* "
+    },
+    {
+      "pid": 1577953,
+      "ppid": 1571717,
+      "cmd": "/usr/bin/python3 /home/yandongwang/workspace/fore/relay/g4_chunked_20261026/ssh_pipe_pool_20261028/bin/ssh -S /tmp/fore-review-ssh-chqgkgdl/control -o BatchMode=yes xtalpi-yandong-A100-2 mkdir -p /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/nocf_20261110_plain_s42/9000 && tar -C /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/nocf_20261110_plain_s42/9000 -xf - "
+    }
+  ]
+}
