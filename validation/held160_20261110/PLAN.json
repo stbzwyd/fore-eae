@@ -1,0 +1,40 @@
+{
+  "name": "held160_20261110",
+  "status": "REGISTERED_WAITING_DISPATCH",
+  "authorization": "claude-story-closed-loop-20261110 / G4 held160 after R1 core/hard before s43",
+  "purpose": "Whole-task E1 on the 8 CF-unseen tasks (matched 20 scenes each) to replace step-level retention wording in STORY §8",
+  "panel": {
+    "tasks": [
+      "adjust_bottle",
+      "place_shoe",
+      "place_object_stand",
+      "stack_blocks_three",
+      "stack_bowls_two",
+      "shake_bottle",
+      "rotate_qrcode",
+      "move_playingcard_away"
+    ],
+    "episodes_per_task": 20,
+    "source": "scaleup_20261104 frozen 50x20 panel, held8 subset only",
+    "instruction": "original",
+    "total_episodes_per_model": 160
+  },
+  "models_first_wave": [
+    "B0",
+    "P9000",
+    "bn9000",
+    "expanded_plain",
+    "expanded_bn"
+  ],
+  "models_after_r1": [
+    "nocf_20261110_plain_s42",
+    "nocf_20261110_bn_s42"
+  ],
+  "hosts": ["a100-1", "a100-2", "a100-3"],
+  "schedule": "After R1 core160/hard3; before s43 core160",
+  "story_slot": "STORY_CLOSED_LOOP_20261110.md §8 held160",
+  "existing_step_evidence_reuse": {
+    "note": "held8 original-step /820 already shows CF models not below B0; held160 upgrades the claim to whole-task",
+    "path_hint": "docs/G4_PROGRESS.md claude-story / held8 original-step table"
+  }
+}

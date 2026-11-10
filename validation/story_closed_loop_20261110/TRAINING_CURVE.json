@@ -1,0 +1,62 @@
+{
+  "utc": "2026-11-10T07:03:21.587465+00:00",
+  "models": {
+    "P4000": {
+      "main_step": 4000,
+      "successes": 98,
+      "n": 160,
+      "ci95": [
+        0.5375,
+        0.6875
+      ],
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/results/a100pilot_20261105_p_e1_r0",
+      "total_steps": 5000
+    },
+    "bn4000": {
+      "main_step": 4000,
+      "successes": 91,
+      "n": 160,
+      "ci95": [
+        0.4875,
+        0.64375
+      ],
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_confirm_20261105/runtime/results/bn42confirm_20261105_e1_r0",
+      "total_steps": 5000
+    },
+    "P9000": {
+      "main_step": 9000,
+      "successes": 105,
+      "n": 160,
+      "ci95": [
+        0.58125,
+        0.73125
+      ],
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/core/pnext_20261107_9000_e1_r0",
+      "total_steps": 10000
+    },
+    "bn9000": {
+      "main_step": 9000,
+      "successes": 124,
+      "n": 160,
+      "ci95": [
+        0.7125,
+        0.8375
+      ],
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_continue_20261106/eval_runtime/results/bnext_20261106_9000_e1_r0",
+      "total_steps": 10000
+    },
+    "bn6000": {
+      "main_step": 6000,
+      "successes": 113,
+      "n": 160,
+      "ci95": [
+        0.63734375,
+        0.78125
+      ],
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_continue_20261106/eval_runtime/results/bnext_20261106_6000_e1_r0",
+      "total_steps": 7000
+    }
+  },
+  "source_sha256": "a574f543a094a198faa95743ea269b9bb0c8a69788e82ca3b66c8707dbc984d2",
+  "interpretation": "Observed training-duration interaction; does not identify query-alignment as the cause. Separate evaluation batches/nodes, same frozen scenes."
+}

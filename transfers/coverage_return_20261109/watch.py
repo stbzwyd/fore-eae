@@ -67,6 +67,8 @@ def validate_event(event, job):
         raise ValueError('Checkpoint outside the approved final destination')
     if job['group'] in ('C', 'D', 'IOQ') and (not event.get('held8_locked') or any('held8' in p for p in event['panels'])):
         raise ValueError('Development-only held8 lock changed')
+    if job['group'] == 'R1' and (job.get('cf_fraction') != 0 or event.get('cf_fraction') != 0):
+        raise ValueError('No-CF control must explicitly record zero CF fraction')
     if event.get('source_host') not in HOSTS:
         raise ValueError('Unknown H20 source')
 
@@ -183,6 +185,7 @@ def run(poll_host):
             # One copy lock and one watcher serve the existing batch plus IOQ.
             jobs = read(TRAIN / 'REGISTRY.json')['jobs']
             jobs += read(E / 'training/textquery_20261109/REGISTRY.json').get('jobs', [])
+            jobs += read(E / 'training/nocf_20261110/REGISTRY.json').get('jobs', [])
             if len({j['name'] for j in jobs}) != len(jobs):
                 raise ValueError('Duplicate model across return registries')
             states = {}

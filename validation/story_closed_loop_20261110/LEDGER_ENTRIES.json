@@ -1,0 +1,66 @@
+[
+  {
+    "observed_utc": "2026-11-10T07:13:27.532755+00:00",
+    "seed": "train42; eval r0/r1 separate",
+    "train_machine_batch": "existing frozen models, no new training for analysis",
+    "evaluation_id": "story_closed_loop_r4_20261110",
+    "name": "闭环：原步骤对B0与跟随执行图",
+    "status": "COMPLETE_ANALYSIS",
+    "eval_machine": "A100 existing matched panels; individual node/batch retained in sources",
+    "eval_batch": "story_closed_loop_20261110",
+    "eval_set_n": "held8 160 scenes,820 steps per replicate; core160",
+    "data_change": "CPU only; paired scene bootstrap; original story retained",
+    "panels": {
+      "arm": "small8 bn48/49 vs P65/66 /73",
+      "push": "small8 bn89/86 vs P53/60; expanded bn80/88 vs P98/96 /220",
+      "step": "B0 644/646; P671/673; bn672/668; expplain665/665; expbn660/663 /820; each paired CI vs B0 positive"
+    },
+    "whole": "small8 bn124 vs P105 /160; expanded bn122 vs P106 /160",
+    "verdict": "同一训练seed两规模core提升；跟随有类型取舍，不称相当；原步骤不是整任务。解释不从局部失败推定。",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/story_closed_loop_20261110/REVIEW.md",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/story_closed_loop_20261110/REVIEW_EVIDENCE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/story_closed_loop_20261110/HELD8_STEP_VS_B0.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/story_closed_loop_20261110/BN_VS_PLAIN_BY_COVERAGE.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/story_closed_loop_20261110/TRAINING_CURVE.json"
+    ]
+  },
+  {
+    "observed_utc": "2026-11-10T07:13:27.532755+00:00",
+    "seed": "train42; eval r0/r1 separate",
+    "train_machine_batch": "existing frozen models, no new training for analysis",
+    "evaluation_id": "closed_loop_dispatch_20261110",
+    "name": "闭环补测36项登记",
+    "status": "REGISTERED_WAITING_RESOURCES_OR_WEIGHTS",
+    "eval_machine": "a100-2",
+    "eval_batch": "closed_loop_20261110",
+    "data_change": "Reuse existing held8 frozen sceneJSON; no new scene selection",
+    "eval_set_n": "R2 B0 core1 + five held160 + R1 15 jobs per model",
+    "whole": "No new behavioral results at registration",
+    "verdict": "6项权重已就绪候卡、30项R1等待校验回传；冻结场景来源非尚未生成的完整50任务。",
+    "sources": [
+      "validation/closed_loop_20261110/MANIFEST.json",
+      "validation/closed_loop_20261110/CPU_CHECK.json",
+      "validation/closed_loop_20261110/REUSE_AUDIT.json"
+    ]
+  },
+  {
+    "observed_utc": "2026-11-10T07:13:27.532755+00:00",
+    "seed": "train42; eval r0/r1 separate",
+    "train_machine_batch": "H20-2 GPUs0-3 plain;4-7 bottleneck",
+    "evaluation_id": "nocf_r1_started_20261110",
+    "name": "R1无CF两臂 H20-2四卡并行",
+    "status": "SMOKE_RUNNING",
+    "eval_machine": "not evaluated",
+    "eval_batch": "nocf_20261110",
+    "data_change": "same recipe; CF=0; base100%; seed42; S1 1000+reset+main9000",
+    "eval_set_n": "real smoke batches; formal first200 audit pending",
+    "whole": "No behavioral result",
+    "verdict": "CPU config PASS，真实首批CF0；有限步smoke与正式训练不同；通过后队列自动接S1/main。",
+    "sources": [
+      "training/nocf_20261110/CPU_CONFIG_ACCEPTANCE.json",
+      "validation/nocf_20261110/STARTED_RECEIPT.json",
+      "training/nocf_20261110/REGISTRY.json"
+    ]
+  }
+]

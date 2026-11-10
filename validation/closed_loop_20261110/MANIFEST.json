@@ -1,0 +1,1064 @@
+{
+  "protocol": "closed_loop_20261110_matched_panels_v1",
+  "jobs": [
+    {
+      "name": "closed1110_B0__core160_r0",
+      "model": "B0",
+      "group": "CLOSED_LOOP",
+      "panel": "core160",
+      "kind": "e1",
+      "purpose": "R2 no-CF starting point",
+      "priority": [
+        1,
+        0
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/B0/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_B0__held160_r0",
+      "model": "B0",
+      "group": "CLOSED_LOOP",
+      "panel": "held160",
+      "kind": "e1",
+      "purpose": "Original-task execution on CF-unseen tasks; matched E1 panel",
+      "priority": [
+        3,
+        1
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__held160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/B0/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__held160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_P9000__held160_r0",
+      "model": "P9000",
+      "group": "CLOSED_LOOP",
+      "panel": "held160",
+      "kind": "e1",
+      "purpose": "Original-task execution on CF-unseen tasks; matched E1 panel",
+      "priority": [
+        3,
+        2
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_P9000__held160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/P9000/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/P9000/closed1110_P9000__held160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_P9000__held160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_bn9000__held160_r0",
+      "model": "bn9000",
+      "group": "CLOSED_LOOP",
+      "panel": "held160",
+      "kind": "e1",
+      "purpose": "Original-task execution on CF-unseen tasks; matched E1 panel",
+      "priority": [
+        3,
+        3
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_bn9000__held160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/bn9000/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/bn9000/closed1110_bn9000__held160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_bn9000__held160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_expanded_plain__held160_r0",
+      "model": "expanded_plain",
+      "group": "CLOSED_LOOP",
+      "panel": "held160",
+      "kind": "e1",
+      "purpose": "Original-task execution on CF-unseen tasks; matched E1 panel",
+      "priority": [
+        3,
+        4
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_expanded_plain__held160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/expanded_plain/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/expanded_plain/closed1110_expanded_plain__held160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_expanded_plain__held160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_expanded_bn__held160_r0",
+      "model": "expanded_bn",
+      "group": "CLOSED_LOOP",
+      "panel": "held160",
+      "kind": "e1",
+      "purpose": "Original-task execution on CF-unseen tasks; matched E1 panel",
+      "priority": [
+        3,
+        5
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_expanded_bn__held160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/expanded_bn/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/expanded_bn/closed1110_expanded_bn__held160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_expanded_bn__held160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__core160_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "core160",
+      "kind": "e1",
+      "purpose": "R1 no-CF execution matched control",
+      "priority": [
+        2,
+        6
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__core160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__core160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__core160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "hard3",
+      "kind": "e1",
+      "purpose": "R1 clean continuation versus CF cause of hard-task loss",
+      "priority": [
+        2,
+        7
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "hard3",
+      "kind": "e1",
+      "purpose": "R1 clean continuation versus CF cause of hard-task loss",
+      "priority": [
+        2,
+        8
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "hard3",
+      "kind": "e1",
+      "purpose": "R1 clean continuation versus CF cause of hard-task loss",
+      "priority": [
+        2,
+        9
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held160_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held160",
+      "kind": "e1",
+      "purpose": "Original-task execution on CF-unseen tasks; matched E1 panel",
+      "priority": [
+        3,
+        10
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__blank80_original_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "blank80",
+      "kind": "e1",
+      "purpose": "R1 language dependence under original/empty task instruction",
+      "priority": [
+        9,
+        11
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__blank80_original_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__blank80_original_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__blank80_original_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__blank80_empty_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "blank80",
+      "kind": "e1",
+      "purpose": "R1 language dependence under original/empty task instruction",
+      "priority": [
+        9,
+        12
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__blank80_empty_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__blank80_empty_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__blank80_empty_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        13
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        14
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        15
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        16
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        17
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        18
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        19
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0",
+      "model": "nocf_20261110_plain_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        20
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "core160",
+      "kind": "e1",
+      "purpose": "R1 no-CF execution matched control",
+      "priority": [
+        2,
+        21
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__core160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__core160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "hard3",
+      "kind": "e1",
+      "purpose": "R1 clean continuation versus CF cause of hard-task loss",
+      "priority": [
+        2,
+        22
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "hard3",
+      "kind": "e1",
+      "purpose": "R1 clean continuation versus CF cause of hard-task loss",
+      "priority": [
+        2,
+        23
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "hard3",
+      "kind": "e1",
+      "purpose": "R1 clean continuation versus CF cause of hard-task loss",
+      "priority": [
+        2,
+        24
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held160_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held160",
+      "kind": "e1",
+      "purpose": "Original-task execution on CF-unseen tasks; matched E1 panel",
+      "priority": [
+        3,
+        25
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__blank80_original_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "blank80",
+      "kind": "e1",
+      "purpose": "R1 language dependence under original/empty task instruction",
+      "priority": [
+        9,
+        26
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__blank80_original_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__blank80_original_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__blank80_original_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__blank80_empty_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "blank80",
+      "kind": "e1",
+      "purpose": "R1 language dependence under original/empty task instruction",
+      "priority": [
+        9,
+        27
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__blank80_empty_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__blank80_empty_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__blank80_empty_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        28
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        29
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        30
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        31
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        32
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        33
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        34
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "held8_r0",
+      "kind": "e0",
+      "purpose": "R1 CF-free following reference; no configuration selection",
+      "priority": [
+        9,
+        35
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    }
+  ],
+  "reused_complete": [],
+  "models": {
+    "B0": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "service": "plain",
+      "interface": "raw_prefix"
+    },
+    "P9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "service": "coverage",
+      "interface": "raw_prefix"
+    },
+    "bn9000": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "service": "coverage",
+      "interface": "bottleneck"
+    },
+    "expanded_plain": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "service": "coverage",
+      "interface": "raw_prefix"
+    },
+    "expanded_bn": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "service": "coverage",
+      "interface": "bottleneck"
+    },
+    "nocf_20261110_plain_s42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+      "service": "coverage",
+      "interface": "raw_prefix"
+    },
+    "nocf_20261110_bn_s42": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "service": "coverage",
+      "interface": "bottleneck"
+    }
+  },
+  "counts": {
+    "active": 36,
+    "reused": 0,
+    "registered_total": 36
+  },
+  "authorizations": [
+    "claude-overall-review-20261110",
+    "claude-r1-both-h202-20261110",
+    "claude-e1-scope-fix-20261110"
+  ],
+  "host": "a100-2",
+  "full50_remains_low_priority": true,
+  "held160_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/held160/MANIFEST.json"
+}

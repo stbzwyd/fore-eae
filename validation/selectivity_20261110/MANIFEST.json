@@ -1,0 +1,134 @@
+{
+  "status": "REGISTERED",
+  "jobs": [
+    {
+      "name": "selectivity1110_P9000",
+      "model": "P9000",
+      "group": "SELECTIVITY",
+      "panel": "core_boundary_proxy",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_P9000.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/P9000/summary.json",
+      "priority": [
+        9,
+        0
+      ],
+      "requires_verified_return": false,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_P9000.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Offline command sensitivity near step boundaries versus mid-step; core proxy only, no rollout or held8 inference"
+    },
+    {
+      "name": "selectivity1110_bn9000",
+      "model": "bn9000",
+      "group": "SELECTIVITY",
+      "panel": "core_boundary_proxy",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_bn9000.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/bn9000/summary.json",
+      "priority": [
+        9,
+        1
+      ],
+      "requires_verified_return": false,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_bn9000.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Offline command sensitivity near step boundaries versus mid-step; core proxy only, no rollout or held8 inference"
+    },
+    {
+      "name": "selectivity1110_expanded_plain",
+      "model": "expanded_plain",
+      "group": "SELECTIVITY",
+      "panel": "core_boundary_proxy",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_expanded_plain.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/expanded_plain/summary.json",
+      "priority": [
+        9,
+        2
+      ],
+      "requires_verified_return": false,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_expanded_plain.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Offline command sensitivity near step boundaries versus mid-step; core proxy only, no rollout or held8 inference"
+    },
+    {
+      "name": "selectivity1110_expanded_bn",
+      "model": "expanded_bn",
+      "group": "SELECTIVITY",
+      "panel": "core_boundary_proxy",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_expanded_bn.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/expanded_bn/summary.json",
+      "priority": [
+        9,
+        3
+      ],
+      "requires_verified_return": false,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_expanded_bn.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Offline command sensitivity near step boundaries versus mid-step; core proxy only, no rollout or held8 inference"
+    },
+    {
+      "name": "selectivity1110_ctrl42",
+      "model": "ctrl42",
+      "group": "SELECTIVITY",
+      "panel": "core_boundary_proxy",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_ctrl42.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/ctrl42/summary.json",
+      "priority": [
+        9,
+        4
+      ],
+      "requires_verified_return": false,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/descriptors/selectivity1110_ctrl42.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Offline command sensitivity near step boundaries versus mid-step; core proxy only, no rollout or held8 inference"
+    }
+  ],
+  "counts": {
+    "registered": 5
+  },
+  "policy": "A100 only; after all ready coverage, closed-loop, s43 and IOQ work; one probe per host",
+  "panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/PANEL.json",
+  "panel_sha256": "7e939776dd705563bb010d15afcced5ac1744af6e17b4be1bf43763ede9bdb48",
+  "samples": 320,
+  "held8": "NOT_THIS_PANEL_INPUT_MISSING_RGB",
+  "no_new_training": true
+}

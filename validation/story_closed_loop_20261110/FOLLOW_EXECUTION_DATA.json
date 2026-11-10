@@ -1,0 +1,198 @@
+{
+  "utc": "2026-11-10T07:03:21.587465+00:00",
+  "models": {
+    "B0": {
+      "follow": {
+        "n": 742,
+        "successes": 50,
+        "mean": 0.0673854447439353,
+        "ci95": [
+          0.04520949598883851,
+          0.09149527263529218
+        ],
+        "scenes": 160
+      },
+      "core": null,
+      "complete_point": false,
+      "core_source": null
+    },
+    "plain4": {
+      "follow": {
+        "n": 742,
+        "successes": 239,
+        "mean": 0.3221024258760108,
+        "ci95": [
+          0.2741495019824001,
+          0.3730209605209605
+        ],
+        "scenes": 160
+      },
+      "core": {
+        "n": 160,
+        "successes": 114,
+        "mean": 0.7125,
+        "ci95": [
+          0.6375,
+          0.78125
+        ],
+        "scenes": 160
+      },
+      "complete_point": true,
+      "core_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curve4_20261109_plain_s42/curve4_20261109_plain_s42__core160_r0"
+    },
+    "plain8": {
+      "follow": {
+        "n": 742,
+        "successes": 305,
+        "mean": 0.4110512129380054,
+        "ci95": [
+          0.36486486486486486,
+          0.4562841530054645
+        ],
+        "scenes": 160
+      },
+      "core": {
+        "n": 160,
+        "successes": 105,
+        "mean": 0.65625,
+        "ci95": [
+          0.58125,
+          0.73125
+        ],
+        "scenes": 160
+      },
+      "complete_point": true,
+      "core_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/core/pnext_20261107_9000_e1_r0"
+    },
+    "bn8": {
+      "follow": {
+        "n": 742,
+        "successes": 328,
+        "mean": 0.4420485175202156,
+        "ci95": [
+          0.38749836387434555,
+          0.4943185842132372
+        ],
+        "scenes": 160
+      },
+      "core": {
+        "n": 160,
+        "successes": 124,
+        "mean": 0.775,
+        "ci95": [
+          0.7125,
+          0.8375
+        ],
+        "scenes": 160
+      },
+      "complete_point": true,
+      "core_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_continue_20261106/eval_runtime/results/bnext_20261106_9000_e1_r0"
+    },
+    "plain16": {
+      "follow": {
+        "n": 742,
+        "successes": 433,
+        "mean": 0.5835579514824798,
+        "ci95": [
+          0.5367805266562079,
+          0.6330375090196886
+        ],
+        "scenes": 160
+      },
+      "core": {
+        "n": 160,
+        "successes": 106,
+        "mean": 0.6625,
+        "ci95": [
+          0.59359375,
+          0.73125
+        ],
+        "scenes": 160
+      },
+      "complete_point": true,
+      "core_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_core_e1_r0"
+    },
+    "bn16": {
+      "follow": {
+        "n": 742,
+        "successes": 411,
+        "mean": 0.5539083557951483,
+        "ci95": [
+          0.5131179159466845,
+          0.5974065568577763
+        ],
+        "scenes": 160
+      },
+      "core": {
+        "n": 160,
+        "successes": 122,
+        "mean": 0.7625,
+        "ci95": [
+          0.69375,
+          0.825
+        ],
+        "scenes": 160
+      },
+      "complete_point": true,
+      "core_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_core/expandedbn_20261108_core_e1_r0"
+    },
+    "plain35": {
+      "follow": {
+        "n": 742,
+        "successes": 407,
+        "mean": 0.5485175202156334,
+        "ci95": [
+          0.501306154029656,
+          0.5978678635784291
+        ],
+        "scenes": 160
+      },
+      "core": null,
+      "complete_point": false,
+      "core_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__core160_r0"
+    },
+    "bn4": {
+      "follow": {
+        "n": 742,
+        "successes": 264,
+        "mean": 0.3557951482479784,
+        "ci95": [
+          0.3054018492176387,
+          0.40540637342213276
+        ],
+        "scenes": 160
+      },
+      "core": null,
+      "complete_point": false,
+      "core_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curve4_20261109_bn_s42/curve4_20261109_bn_s42__core160_r0"
+    },
+    "bn35": {
+      "follow": null,
+      "core": null,
+      "complete_point": false,
+      "core_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__core160_r0"
+    },
+    "nocf_plain": {
+      "follow": null,
+      "core": null,
+      "complete_point": false,
+      "core_source": null
+    },
+    "nocf_bn": {
+      "follow": null,
+      "core": null,
+      "complete_point": false,
+      "core_source": null
+    },
+    "IOQ": {
+      "follow": null,
+      "core": null,
+      "complete_point": false,
+      "core_source": null
+    }
+  },
+  "x_definition": "Pooled successes of arm+object_endpoint+grasp_push across two noises; NOT an established composite, other motion omitted. Both noise repeats kept in each resampled scene.",
+  "y_definition": "core160 original-task success; scene bootstrap,not official RoboTwin benchmark",
+  "training_seed": 42,
+  "missing": "NA, never zero"
+}

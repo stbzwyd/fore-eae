@@ -8,11 +8,19 @@ sys.path[:0]=[str(TRAIN),str(E/'eval')]
 import queue_data as data
 import eae_launch
 import coverage_drain_20261109 as coverage_drain
+sys.path.insert(0,str(E/'eval/coverage_20261109'))
+import dispatch_policy_20261110 as closure_priority
 q=data.q
 q.RUNTIME=RUNTIME
 READY=TRAIN/'runtime/EVAL_READY.json'; PY='/usr/bin/python3'
 TERMINAL={'COMPLETE','COMPLETE_WITH_ERRORS','FAILED'}
 read=data.read
+
+def allow_new_scene(job=None):
+    low = dict(job or {}, group='SCALEUP50')
+    low.setdefault('name','scaleup50_scene_generation')
+    return (coverage_drain.allow_new('scaleup50','a100-3',job)
+            and closure_priority.allow_new(low,'a100-3'))
 
 def state(phase,**kw): q.state(phase,**kw)
 def progress(s): data.progress('扩大评测：'+s)
@@ -32,11 +40,11 @@ def attempt(job,gpu):
                 else:
                     if gpu is not None:
                         while not locks:
-                            if not coverage_drain.allow_new('scaleup50','a100-3',job):
-                                put(d/'WAIT_ADMISSION.json',dict(reason='CURVEALL_DRAIN',policy=str(coverage_drain.POLICY),utc=q.utc()))
+                            if not allow_new_scene(job):
+                                put(d/'WAIT_ADMISSION.json',dict(reason='HIGHER_PRIORITY_OR_TRAIN_DRAIN',policy=str(closure_priority.OVERLAY),utc=q.utc()))
                                 time.sleep(20);continue
                             locks=data.acquire_nightly([gpu]) or []
-                            if locks and not coverage_drain.allow_new('scaleup50','a100-3',job):
+                            if locks and not allow_new_scene(job):
                                 for handle in locks:handle.close()
                                 locks=[]
                             if not locks:
@@ -86,7 +94,7 @@ def batch(label,jobs,gpu=True):
         while futures:
             done,_=concurrent.futures.wait(futures,timeout=20,return_when=concurrent.futures.FIRST_COMPLETED)
             state('RUNNING',stage=label,queued=pending.qsize(),lanes=len(futures),
-                  admission=data.admission.decision(),new_dispatch_paused=not coverage_drain.allow_new('scaleup50','a100-3'),dispatch_policy=str(coverage_drain.POLICY))
+                  admission=data.admission.decision(),new_dispatch_paused=not allow_new_scene(),dispatch_policy=str(closure_priority.OVERLAY))
             for f in done: rows.extend(f.result());del futures[f]
     put(RUNTIME/(label+'.json'),dict(utc=q.utc(),results=rows))
     return all(r['status']=='COMPLETE' for r in rows)

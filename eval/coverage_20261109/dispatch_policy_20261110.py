@@ -19,16 +19,24 @@ def external_assignment(job):
 
 
 def rank(job):
+    if job.get('group') == 'SCALEUP50':
+        return 10
+    if job.get('group') == 'SELECTIVITY':
+        return 9
     name = job['name']
     if name == 'curve4_20261109_bn_s42__core160_r0':
         return 0
+    if job.get('group') == 'CLOSED_LOOP':
+        return min(job['priority'][0], 8)
+    if job.get('model', '').startswith('small8_') and job.get('panel') == 'core160':
+        return 4
     if name == 'curveall_20261109_plain_s42__core160_r0':
-        return 1
+        return 5
     if job.get('group') == 'IOQ' and (job.get('panel') == 'added8' or job.get('final_report_only')):
-        return 2
+        return 6
     if job.get('model') == 'curveall_20261109_bn_s42':
-        return 3
-    return 4
+        return 7
+    return 8
 
 
 def sort_key(job):
@@ -36,7 +44,7 @@ def sort_key(job):
 
 
 def entries():
-    for area in ('coverage_20261109', 'ioq_20261109'):
+    for area in ('coverage_20261109', 'ioq_20261109', 'closed_loop_20261110', 'selectivity_20261110'):
         directory = E / 'validation' / area
         jobs = read(directory / 'MANIFEST.json').get('jobs', [])
         if area == 'ioq_20261109':
@@ -77,8 +85,9 @@ def higher_pending(job, host):
                      for area, _, status, owner in states)
     return [other['name'] for area, other, status, _ in states
             if status == 'PENDING' and rank(other) < rank(job)
+            and other.get('assigned_host', host) == host
             and not (area == 'ioq_20261109' and ioq_active >= 2)]
 
 
 def allow_new(job, host):
-    return not external_assignment(job) and not higher_pending(job, host)
+    return job.get('assigned_host', host) == host and not external_assignment(job) and not higher_pending(job, host)

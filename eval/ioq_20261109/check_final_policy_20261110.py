@@ -32,7 +32,7 @@ def main():
             dict(name='curveall_20261109_plain_s42__core160_r0', group='A', model='curveall_20261109_plain_s42'),
             dict(name='ioq_added8', group='IOQ', model=gate.IOQ, panel='added8'),
             dict(name='curveall_bn_held8', group='A', model='curveall_20261109_bn_s42')]
-    assert [policy.rank(j) for j in jobs] == [0, 1, 2, 3]
+    assert [policy.rank(j) for j in jobs] == [0, 5, 6, 7]  # R2/R1/held160/s43 inserted by the later closure decision.
     assert [j['name'] for j in sorted(reversed(jobs), key=policy.sort_key)] == [j['name'] for j in jobs]
     old_entries, old_phase = policy.entries, policy.phase
     policy.entries = lambda: iter([('ioq_20261109', None, jobs[2])])
