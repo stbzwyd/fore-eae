@@ -1,0 +1,319 @@
+{
+  "utc": "2026-11-10T14:42:59.048104+00:00",
+  "returnwatch": {
+    "CURRENT.json": {
+      "status": "RUNNING_OR_WAITING",
+      "utc": "2026-11-10T14:42:29.597097+00:00",
+      "jobs": {
+        "curve4_20261109_plain_s42": "VERIFIED",
+        "curve4_20261109_bn_s42": "VERIFIED",
+        "curveall_20261109_plain_s42": "VERIFIED",
+        "curveall_20261109_bn_s42": "VERIFIED",
+        "small8_20261109_plain_s43": "VERIFIED",
+        "small8_20261109_bn_s43": "VERIFIED",
+        "qsweep_20261109_bn16_s42": "PAUSED_BY_USER",
+        "qsweep_20261109_bn64_s42": "PAUSED_BY_USER",
+        "qlr3_20261109_bn32_s42": "PAUSED_BY_USER",
+        "muon_20261109_bn32_s42": "PAUSED_BY_USER",
+        "ioq_20261109_bn32_s42": "VERIFIED",
+        "nocf_20261110_plain_s42": "RELAY_RUNNING",
+        "nocf_20261110_bn_s42": "WAIT_FINAL_CHECKPOINT"
+      },
+      "authentication": "Existing fore-remote/fore-run connections only"
+    }
+  },
+  "arms": {
+    "nocf_20261110_plain_s42": {
+      "RELAY_STARTED.json": {
+        "utc": "2026-11-10T14:30:55.710625+00:00",
+        "pid": 1571716
+      },
+      "EVAL_READY.json": {
+        "status": "EVAL_READY",
+        "utc": "2026-11-10T14:30:52.257400+00:00",
+        "name": "nocf_20261110_plain_s42",
+        "group": "R1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+        "model": "plain",
+        "query_count": 0,
+        "training_seed": 42,
+        "stage_steps": 9000,
+        "total_steps": 10000,
+        "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/DATA_MANIFEST.json",
+        "panels": [
+          "core160",
+          "hard3",
+          "blank_original",
+          "blank_empty",
+          "held8_r0",
+          "held160"
+        ],
+        "evaluation_hosts": [
+          "a100-1",
+          "a100-2",
+          "a100-3"
+        ],
+        "source_host": "dsw-256309-594799c9bb-hrf9t",
+        "source_cluster": "h20",
+        "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+        "cf_fraction": 0.0,
+        "base_fraction": 1.0,
+        "zero_cf_receipts": [
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_plain_s42_s1/CF_SAMPLE_AUDIT.json",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_plain_s42/CF_SAMPLE_AUDIT.json"
+        ],
+        "held8_locked": false,
+        "story_ref": "docs/STORY_CLOSED_LOOP_20261110.md",
+        "preserves_original_results": true
+      },
+      "checkpoint_exists": false,
+      "eval_jobs": [
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__core160_r0",
+          "panel": "core160",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0",
+          "panel": "hard3",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0",
+          "panel": "hard3",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0",
+          "panel": "hard3",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held160_r0",
+          "panel": "held160",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__blank80_original_r0",
+          "panel": "blank80",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__blank80_empty_r0",
+          "panel": "blank80",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_plain_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        }
+      ]
+    },
+    "nocf_20261110_bn_s42": {
+      "checkpoint_exists": false,
+      "eval_jobs": [
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__core160_r0",
+          "panel": "core160",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0",
+          "panel": "hard3",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0",
+          "panel": "hard3",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0",
+          "panel": "hard3",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held160_r0",
+          "panel": "held160",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__blank80_original_r0",
+          "panel": "blank80",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__blank80_empty_r0",
+          "panel": "blank80",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        },
+        {
+          "name": "closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0",
+          "panel": "held8_r0",
+          "assigned_host": "a100-2",
+          "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+          "state_files": {},
+          "summary": null
+        }
+      ]
+    }
+  }
+}

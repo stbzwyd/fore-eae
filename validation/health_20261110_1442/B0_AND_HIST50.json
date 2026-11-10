@@ -1,0 +1,109 @@
+{
+  "observed_utc": "2026-11-10T14:43:51.808134+00:00",
+  "closed_loop_B0": {
+    "closed1110_B0__core160_r0": {
+      "state": "RUNNING",
+      "attempt": 1,
+      "host": "a100-2",
+      "gpu": 7,
+      "started": "2026-11-10T12:04:04.378672+00:00",
+      "variant": "base",
+      "progress": {
+        "episodes": 38,
+        "expected": 160,
+        "successes": 30,
+        "complete": false,
+        "time": 1794321803.3411405
+      },
+      "first_completed_result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0/beat_block_hammer/episode020/result.json",
+      "first_completed_result_sha256": "e298ffaa3ac81f15afd33870cdafdd6d3095eab103d2449e0905ca4f8ec0f3d7",
+      "error_resolved": "Model loaded with base config and real scenes completed; not only CPU or process startup",
+      "old_attempt0_retained": true
+    },
+    "closed1110_B0__held160_r0": {
+      "state": "RUNNING",
+      "attempt": 1,
+      "host": "a100-2",
+      "gpu": 2,
+      "started": "2026-11-10T12:22:25.160530+00:00",
+      "variant": "base",
+      "progress": {
+        "episodes": 63,
+        "expected": 160,
+        "successes": 57,
+        "complete": false,
+        "time": 1794321813.167813
+      },
+      "first_completed_result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0/adjust_bottle/episode000/result.json",
+      "first_completed_result_sha256": "bbc28f2a47e20ab3c8a872d07ecd3e6878518ae58275e4946af40582b6b9d1a6",
+      "error_resolved": "Model loaded with base config and real scenes completed; not only CPU or process startup",
+      "old_attempt0_retained": true
+    }
+  },
+  "historical50": {
+    "nodes": {
+      "a100-1": {
+        "heartbeat": "2026-11-10T14:43:41.088376+00:00",
+        "controller": {
+          "pid": 2994016,
+          "start_ticks": 494635890
+        },
+        "restart": 1,
+        "counts": {
+          "PENDING": 2,
+          "WAIT_FIRST_EPISODE": 98
+        },
+        "needs_attention": {}
+      },
+      "a100-2": {
+        "heartbeat": "2026-11-10T14:43:50.544901+00:00",
+        "controller": {
+          "pid": 2351840,
+          "start_ticks": 493027411
+        },
+        "restart": 0,
+        "counts": {
+          "PENDING": 2,
+          "WAIT_FIRST_EPISODE": 98
+        },
+        "needs_attention": {}
+      },
+      "a100-3": {
+        "heartbeat": "2026-11-10T14:43:50.777753+00:00",
+        "controller": {
+          "pid": 2043235,
+          "start_ticks": 457871743
+        },
+        "restart": 0,
+        "counts": {
+          "PENDING": 2,
+          "WAIT_FIRST_EPISODE": 98
+        },
+        "needs_attention": {}
+      }
+    },
+    "complete": 0,
+    "running": 0,
+    "pending_first_task": 2,
+    "wait_first_episode": 98,
+    "failed": 0,
+    "new_episodes": 0,
+    "first_task_host": "a100-1",
+    "higher_priority_ready_on_first_task_host": 23,
+    "first_task_host_gpu_memory_mb": [
+      9715,
+      9337,
+      16480,
+      9154,
+      9603,
+      14556,
+      16550,
+      9195
+    ],
+    "idle_gpus_on_first_task_host": 0,
+    "waiting_reason": "Both first-task jobs use assigned A100-1; all8 GPUs have >256MiB used, and23 higher-priority ready jobs remain. No launch has failed."
+  },
+  "changes_this_turn": [],
+  "gpu_signals_this_turn": 0,
+  "no_new_failure": true
+}

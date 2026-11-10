@@ -1,0 +1,115 @@
+{
+  "utc": "2026-11-10T14:45:07.668338+00:00",
+  "status": "CONTINUING_NO_REPAIR_NEEDED",
+  "training": {
+    "nocf_20261110_plain_s42": {
+      "status": "COMPLETE",
+      "main_step": 9000,
+      "main_target": 9000,
+      "total_recipe_updates": 10000,
+      "step_utc": "2026-11-10T14:29:47.028349+00:00",
+      "finite": true,
+      "fm_loss": 0.0004097637429367751,
+      "grad_norm": 0.007632377557456493,
+      "cf_first200_main": {
+        "status": "PASS_ZERO_CF_FIRST_200",
+        "utc": "2026-11-10T08:11:32.468509+00:00",
+        "consumed_batches": 200,
+        "consumed_samples": 12800,
+        "cf_samples": 0,
+        "base_samples": 12800,
+        "cf_dataset_constructed": false,
+        "raw_source_checked": true,
+        "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+      },
+      "checkpoint": {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+        "exists": true,
+        "params_metadata": true,
+        "checkpoint_metadata": true,
+        "assets_files": [
+          "assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json"
+        ]
+      },
+      "complete_utc": "2026-11-10T14:30:52.271810+00:00",
+      "exit_code": 0
+    },
+    "nocf_20261110_bn_s42": {
+      "status": "RUNNING_main",
+      "main_step": 3150,
+      "main_target": 9000,
+      "total_recipe_updates": 10000,
+      "step_utc": "2026-11-10T14:41:43.112724+00:00",
+      "finite": true,
+      "fm_loss": 0.0010989169823005795,
+      "grad_norm": 0.023636046797037125,
+      "cf_first200_main": {
+        "status": "PASS_ZERO_CF_FIRST_200",
+        "utc": "2026-11-10T09:30:14.352772+00:00",
+        "consumed_batches": 200,
+        "consumed_samples": 12800,
+        "cf_samples": 0,
+        "base_samples": 12800,
+        "cf_dataset_constructed": false,
+        "raw_source_checked": true,
+        "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+      },
+      "checkpoint": {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+        "exists": false,
+        "params_metadata": false,
+        "checkpoint_metadata": false,
+        "assets_files": []
+      },
+      "recent_sec_per_step": 6.35,
+      "compute_eta_utc": "2026-11-11T01:00:50.612724+00:00",
+      "eta_note": "Approx. Nov 11 09:00 Beijing training complete; checkpoint/save/transfer/evaluation follow."
+    }
+  },
+  "transfer": {
+    "plain_status": "RELAY_RUNNING",
+    "started_utc": "2026-11-10T14:30:55.710625+00:00",
+    "attempt": 1,
+    "workstation_supervisor_alive": true,
+    "relay_alive": true,
+    "source_total_bytes_approx": 12440000000,
+    "source_first_batch_staged_bytes": 2637742080,
+    "a100_received_bytes_snapshot": 397331647,
+    "actual_progress_evidence": {
+      "utc": "2026-11-10T14:44:44.924212+00:00",
+      "pid": 1577953,
+      "before": {
+        "utc": "2026-11-10T14:44:44.924224+00:00",
+        "alive": true,
+        "io": "rchar: 1442104900\nwchar: 0\nsyscr: 22150\nsyscw: 0\nread_bytes: 1114656768\nwrite_bytes: 0\ncancelled_write_bytes: 0\n"
+      },
+      "after": {
+        "utc": "2026-11-10T14:44:47.927278+00:00",
+        "alive": true,
+        "io": "rchar: 1454425668\nwchar: 0\nsyscr: 22338\nsyscw: 0\nread_bytes: 1126977536\nwrite_bytes: 0\ncancelled_write_bytes: 0\n"
+      }
+    },
+    "remark": "Current large-file push is active: wrapper rchar increased 12,320,768 bytes in 3.003 s. No reset/restart needed. First batch is larger than --batch-gb because files are atomic."
+  },
+  "evaluation": {
+    "host": "a100-2",
+    "registered_per_model": 15,
+    "status": "WAIT_VERIFIED_CHECKPOINT",
+    "controller_utc": "2026-11-10T14:44:13.081787+00:00",
+    "actual_r1_gpu_evaluations_started": 0,
+    "next_after_verified": [
+      "core160",
+      "hard3"
+    ],
+    "guard": "No checkpoint consumption before PARAMS_ASSETS_PROMOTED receipt. Existing other-model evaluations continue."
+  },
+  "changes_made": [],
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/continue_20261110_1442/R1_REMOTE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/continue_20261110_1442/R1_LOCAL_RETURN_EVAL.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/continue_20261110_1442/R1_RELAY_LIVE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/continue_20261110_1442/R1_RELAY_STAGE.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/continue_20261110_1442/R1_RELAY_IO.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/continue_20261110_1442/R1_EVAL_CONTROLLERS.json"
+  ]
+}

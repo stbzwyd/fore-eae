@@ -1,0 +1,468 @@
+{
+  "validation/closed_loop_20261110/nodes/a100-2/CURRENT.json": {
+    "utc": "2026-11-10T14:44:13.081787+00:00",
+    "host": "a100-2",
+    "owner": {
+      "pid": 2597640,
+      "start_ticks": 494103715
+    },
+    "phase": "RUNNING_OR_WAITING",
+    "jobs": {
+      "closed1110_B0__core160_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 7,
+        "owner": {
+          "pid": 2713289,
+          "start_ticks": 494582119
+        },
+        "attempt": 1,
+        "summary": {
+          "name": "closed1110_B0__core160_r0",
+          "complete": false,
+          "episodes": 38,
+          "expected": 160,
+          "successes": 30,
+          "success_rate": 0.7894736842105263,
+          "calls": 681,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 18,
+              "successes": 11
+            },
+            "click_alarmclock": {
+              "done": 0,
+              "successes": 0
+            },
+            "click_bell": {
+              "done": 0,
+              "successes": 0
+            },
+            "handover_block": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794321833.8359907
+        }
+      },
+      "closed1110_B0__held160_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 2,
+        "owner": {
+          "pid": 2732719,
+          "start_ticks": 494692197
+        },
+        "attempt": 1,
+        "summary": {
+          "name": "closed1110_B0__held160_r0",
+          "complete": false,
+          "episodes": 63,
+          "expected": 160,
+          "successes": 57,
+          "success_rate": 0.9047619047619048,
+          "calls": 517,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 16
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 3,
+              "successes": 1
+            },
+            "stack_bowls_two": {
+              "done": 0,
+              "successes": 0
+            },
+            "shake_bottle": {
+              "done": 0,
+              "successes": 0
+            },
+            "rotate_qrcode": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_playingcard_away": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794321843.9463773
+        }
+      },
+      "closed1110_P9000__held160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T14:28:41.846935+00:00",
+        "host": "a100-2",
+        "gpu": 3,
+        "summary": {
+          "name": "closed1110_P9000__held160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 147,
+          "success_rate": 0.91875,
+          "calls": 1614,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 19
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 17
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 15
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 18
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_playingcard_away": {
+              "done": 20,
+              "successes": 19
+            }
+          },
+          "time": 1794320914.6634202
+        },
+        "attempt": 0
+      },
+      "closed1110_bn9000__held160_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 4,
+        "owner": {
+          "pid": 2392681,
+          "start_ticks": 493143672
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_bn9000__held160_r0",
+          "complete": false,
+          "episodes": 148,
+          "expected": 160,
+          "successes": 131,
+          "success_rate": 0.8851351351351351,
+          "calls": 1588,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 15
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 15
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 16
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_playingcard_away": {
+              "done": 8,
+              "successes": 7
+            }
+          },
+          "time": 1794321845.2631016
+        }
+      },
+      "closed1110_expanded_plain__held160_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 1,
+        "owner": {
+          "pid": 2405573,
+          "start_ticks": 493184871
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_expanded_plain__held160_r0",
+          "complete": false,
+          "episodes": 146,
+          "expected": 160,
+          "successes": 134,
+          "success_rate": 0.9178082191780822,
+          "calls": 1561,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 19
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 13
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 19
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_playingcard_away": {
+              "done": 6,
+              "successes": 5
+            }
+          },
+          "time": 1794321829.7725067
+        }
+      },
+      "closed1110_expanded_bn__held160_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 6,
+        "owner": {
+          "pid": 2470397,
+          "start_ticks": 493404822
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_expanded_bn__held160_r0",
+          "complete": false,
+          "episodes": 99,
+          "expected": 160,
+          "successes": 81,
+          "success_rate": 0.8181818181818182,
+          "calls": 1428,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 16
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 19
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 9
+            },
+            "stack_bowls_two": {
+              "done": 19,
+              "successes": 17
+            },
+            "shake_bottle": {
+              "done": 0,
+              "successes": 0
+            },
+            "rotate_qrcode": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_playingcard_away": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794321844.5631835
+        }
+      },
+      "closed1110_nocf_20261110_plain_s42__core160_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held160_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__blank80_original_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__blank80_empty_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__core160_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held160_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__blank80_original_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__blank80_empty_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0": {
+        "status": "WAIT_VERIFIED_CHECKPOINT",
+        "attempt": 0
+      }
+    },
+    "purpose": "R2 B0 / R1 no-CF / CF-unseen held160 original-task closure; no new training",
+    "all_running_preserved": true
+  }
+}
