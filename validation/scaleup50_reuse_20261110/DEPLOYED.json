@@ -1,0 +1,54 @@
+{
+  "utc": "2026-11-10T07:46:35.996436+00:00",
+  "status": "CPU_SUPERVISORS_STARTED",
+  "registered": 100,
+  "baseline_reused": 1000,
+  "nodes": {
+    "a100-1": {
+      "start": {
+        "status": "CPU_SUPERVISOR_STARTED",
+        "utc": "20261110T074457Z",
+        "pid": 2360837,
+        "host": "deepx-a100-40g-1",
+        "gpu_process_signals": 0
+      },
+      "heartbeat": "2026-11-10T07:46:18.765365+00:00",
+      "counts": {
+        "PENDING": 2,
+        "WAIT_FIRST_EPISODE": 98
+      },
+      "running": []
+    },
+    "a100-2": {
+      "start": {
+        "status": "CPU_SUPERVISOR_STARTED",
+        "utc": "20261110T074457Z",
+        "pid": 2351839,
+        "host": "deepx-a100-40g-2",
+        "gpu_process_signals": 0
+      },
+      "heartbeat": "2026-11-10T07:46:17.649169+00:00",
+      "counts": {
+        "PENDING": 2,
+        "WAIT_FIRST_EPISODE": 98
+      },
+      "running": []
+    },
+    "a100-3": {
+      "start": {
+        "status": "CPU_SUPERVISOR_STARTED",
+        "utc": "20261110T074457Z",
+        "pid": 2043039,
+        "host": "deepx-a100-40g-3",
+        "gpu_process_signals": 0
+      },
+      "heartbeat": "2026-11-10T07:46:17.855246+00:00",
+      "counts": {
+        "PENDING": 2,
+        "WAIT_FIRST_EPISODE": 98
+      },
+      "running": []
+    }
+  },
+  "gpu_processes_signalled": 0
+}

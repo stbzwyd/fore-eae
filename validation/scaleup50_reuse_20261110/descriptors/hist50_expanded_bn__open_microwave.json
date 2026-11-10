@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__open_microwave",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "open_microwave",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/open_microwave.json",
+    "sha256": "2d470ab351e360c56ebd86e169a23f26c9572a8681e61da0041b1035d5755736",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Use the left arm to grab and pull the countertop microwave."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Use the left arm to pull the microwave with knobs open."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Grip the medium microwave's handle and pull it open."
+      },
+      {
+        "episode": 3,
+        "seed": 100006,
+        "language": "Use the left arm to open the microwave with glossy dark gray finish by pulling."
+      },
+      {
+        "episode": 4,
+        "seed": 100009,
+        "language": "Pull and open the gray and yellow microwave with rounded edges."
+      },
+      {
+        "episode": 5,
+        "seed": 100010,
+        "language": "Pull the dark gray slanted microwave box's handle using the left arm."
+      },
+      {
+        "episode": 6,
+        "seed": 100012,
+        "language": "Grasp the microwave with textured top panel's handle and pull to open."
+      },
+      {
+        "episode": 7,
+        "seed": 100013,
+        "language": "Use the left arm to engage the microwave's opening mechanism."
+      },
+      {
+        "episode": 8,
+        "seed": 100014,
+        "language": "Use the left arm to grab and pull the countertop microwave."
+      },
+      {
+        "episode": 9,
+        "seed": 100015,
+        "language": "Grab and pull the gray and glass microwave for cooking using the left arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100016,
+        "language": "Pull and open the microwave with smooth surface."
+      },
+      {
+        "episode": 11,
+        "seed": 100018,
+        "language": "Grip the rectangular microwave with clear glass panel's handle and pull it open."
+      },
+      {
+        "episode": 12,
+        "seed": 100019,
+        "language": "Grab the handle and open the microwave."
+      },
+      {
+        "episode": 13,
+        "seed": 100020,
+        "language": "Pull open the door of the microwave with knobs using the left arm."
+      },
+      {
+        "episode": 14,
+        "seed": 100022,
+        "language": "Pull and open the microwave with knobs."
+      },
+      {
+        "episode": 15,
+        "seed": 100023,
+        "language": "Pull the handle of the yellow-sided microwave with the left arm."
+      },
+      {
+        "episode": 16,
+        "seed": 100028,
+        "language": "Handle the medium microwave and open it with the left arm."
+      },
+      {
+        "episode": 17,
+        "seed": 100031,
+        "language": "Use the left arm to open the microwave with glass top by pulling."
+      },
+      {
+        "episode": 18,
+        "seed": 100032,
+        "language": "Activate the door to open the microwave with patterned top and knobs."
+      },
+      {
+        "episode": 19,
+        "seed": 100033,
+        "language": "Access the inside by opening the rectangular microwave with clear glass panel."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

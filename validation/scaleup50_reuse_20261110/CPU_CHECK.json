@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checks": [
+    "100_jobs_exact_1000_historical_scenes_text_noise_and_execute50_paired_per_task_host",
+    "native_input_inference_execute_trace_video_loop_byte_identical_and_all_norms_equal",
+    "native_launch_plan_priority_and_first_episode_technical_gate_never_success_gate"
+  ],
+  "norm_sha256": {
+    "expanded_plain": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce",
+    "expanded_bn": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce",
+    "B0": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce"
+  },
+  "gpu_started": false,
+  "baseline_only_historical_reuse": true,
+  "historical_functions": {
+    "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_adapter.py": "247ab4d75d6b45e6f5a408a0b143659f65864186e646cdd2e527f94778c355d6",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/run_native.py": "133e686894d553e2317191a7fb3227e2da542b5df81f061731788aeb1ca21d76",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/physical_trace_official.py": "1ed60f8ad07ef90a98d1abb9644bb51e39d342875007405d5e8b2c56cee49226",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_audit.py": "b61fb5f05250504dcd4264732c48eab641884fa416fbd58e0d1afce81cc5749e"
+  }
+}

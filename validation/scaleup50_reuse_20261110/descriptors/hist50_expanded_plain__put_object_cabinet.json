@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__put_object_cabinet",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "put_object_cabinet",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/put_object_cabinet",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/put_object_cabinet.json",
+    "sha256": "7c257635ec886d3103b6b5a1bc060a0f71f47681c4614faf52f7dd827deb0aff",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100017,
+        "language": "Pull open the cabinet with gray sides's drawer and put the rubikscube inside."
+      },
+      {
+        "episode": 1,
+        "seed": 100021,
+        "language": "Open the drawer of the light wood top cabinet and place the soap with smooth edges into it."
+      },
+      {
+        "episode": 2,
+        "seed": 100026,
+        "language": "Slide the smooth-surface cabinet's drawer open and move the multi-sided rubikscube with rotating pieces inside."
+      },
+      {
+        "episode": 3,
+        "seed": 100029,
+        "language": "Place the plastic stapler with silver mechanism into the drawer of the cabinet with metal reinforcements after sliding it open."
+      },
+      {
+        "episode": 4,
+        "seed": 100030,
+        "language": "Open the drawer of the rectangular cabinet and move the ergonomic mouse into the drawer."
+      },
+      {
+        "episode": 5,
+        "seed": 100031,
+        "language": "Pull open the cabinet with gray sides's drawer and place the small lightweight blue stapler inside it."
+      },
+      {
+        "episode": 6,
+        "seed": 100044,
+        "language": "Pull open the storage cabinet's drawer and put the black playing cards box inside."
+      },
+      {
+        "episode": 7,
+        "seed": 100048,
+        "language": "Slide the medium-sized cabinet's drawer open and move the rectangular playingcards case inside."
+      },
+      {
+        "episode": 8,
+        "seed": 100050,
+        "language": "Open the drawer of the gray and wood cabinet and move the phone into it."
+      },
+      {
+        "episode": 9,
+        "seed": 100053,
+        "language": "Set the blue top toycar into the wooden cabinet's drawer after opening it."
+      },
+      {
+        "episode": 10,
+        "seed": 100061,
+        "language": "Open the drawer of the cabinet with gray sides and place the toycar with shiny plastic finish into it."
+      },
+      {
+        "episode": 11,
+        "seed": 100079,
+        "language": "Open the drawer of the cabinet with angled sides and place the tea-box with rectangular edges into it."
+      },
+      {
+        "episode": 12,
+        "seed": 100081,
+        "language": "Unlock the drawer of the cabinet with angled sides and drop the playingcards storage box into it."
+      },
+      {
+        "episode": 13,
+        "seed": 100082,
+        "language": "Place the silver-edged phone into the drawer of the gray and wood cabinet after sliding it open."
+      },
+      {
+        "episode": 14,
+        "seed": 100083,
+        "language": "Open the drawer of the cabinet with gray sides and set the smooth yellow rectangular soap bar inside."
+      },
+      {
+        "episode": 15,
+        "seed": 100092,
+        "language": "Open the drawer of the medium-sized cabinet and move the glossy rectangular playingcards box into the drawer."
+      },
+      {
+        "episode": 16,
+        "seed": 100105,
+        "language": "Open the drawer of the light wood top cabinet before placing the stapler with orange button inside it."
+      },
+      {
+        "episode": 17,
+        "seed": 100106,
+        "language": "Pull open the drawer of the rectangular slanted cabinet and move the plastic tea-box into it."
+      },
+      {
+        "episode": 18,
+        "seed": 100110,
+        "language": "Open the drawer of the cabinet with metal reinforcements and move the compact bright blue stapler into the drawer."
+      },
+      {
+        "episode": 19,
+        "seed": 100123,
+        "language": "Pull open the drawer of the light wood top cabinet and move the toycar with black wheels into it."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

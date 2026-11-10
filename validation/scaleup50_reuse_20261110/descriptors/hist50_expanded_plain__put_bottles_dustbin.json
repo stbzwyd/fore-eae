@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__put_bottles_dustbin",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "put_bottles_dustbin",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/put_bottles_dustbin",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/put_bottles_dustbin.json",
+    "sha256": "9f317d9960d7ff3547ccb416a14f149aea98acc2f81a3870961c0e7199bce5ad",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Deposit all of the medium yellow cylindrical bottle, the blue-accented cylindrical bottle, and the red and black beverage bottle into the left-hand the dustbin with lid and bag."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Gather the bottle with green cap, the bottle with narrow neck, and the red and black beverage bottle and put all of them in the trash bin."
+      },
+      {
+        "episode": 2,
+        "seed": 100004,
+        "language": "Transfer the yellow bottle with smooth texture, the smooth transparent plastic bottle, and the hand-sized drinking bottle off the table into the plastic dustbin."
+      },
+      {
+        "episode": 3,
+        "seed": 100005,
+        "language": "Remove the bottles the smooth yellow bottle with ridged cap, the blue-accented cylindrical bottle, and the hand-sized drinking bottle by placing them in the smooth black dustbin."
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Collect the bottles the green-striped cap on yellow bottle, the hand-sized bottle, and the red-labeled soda bottle in the trash bin."
+      },
+      {
+        "episode": 5,
+        "seed": 100007,
+        "language": "Put the bottle with green cap, the bottle with ribbed design, and the black soda bottle with white top inside the black dustbin."
+      },
+      {
+        "episode": 6,
+        "seed": 100008,
+        "language": "Gather the yellow bottle with smooth texture, the water bottle with textured body, and the red bottle and put all of them in the black bin with white liner."
+      },
+      {
+        "episode": 7,
+        "seed": 100009,
+        "language": "Transfer the medium yellow cylindrical bottle, the bottle for holding liquids, and the black bottle with red label off the table into the black garbage bin."
+      },
+      {
+        "episode": 8,
+        "seed": 100010,
+        "language": "Transfer the full group the smooth yellow bottle with ridged cap, the clear bottle with blue sections, and the smooth plastic bottle into the rectangular black trash holder."
+      },
+      {
+        "episode": 9,
+        "seed": 100011,
+        "language": "Use the robot arms to place the yellow liquid container with green top, the bottle for holding liquids, and the rounded bottle with a white neck in the dustbin with white inner bag."
+      },
+      {
+        "episode": 10,
+        "seed": 100013,
+        "language": "Transfer the full group the yellow bottle with smooth texture, the medium-sized water bottle, and the smooth plastic bottle into the dustbin with lid and bag."
+      },
+      {
+        "episode": 11,
+        "seed": 100015,
+        "language": "Deposit all of the bottle with small ridged green cap, the transparent bottle, and the red bottle into the left-hand the medium black garbage container."
+      },
+      {
+        "episode": 12,
+        "seed": 100016,
+        "language": "Load the rectangular black trash holder with the three bottles the green-striped cap on yellow bottle, the bottle with narrow neck, and the drink bottle with slim neck."
+      },
+      {
+        "episode": 13,
+        "seed": 100017,
+        "language": "Deposit each of the green-striped cap on yellow bottle, the bottle with narrow neck, and the rounded bottle with a white neck into the black garbage bin."
+      },
+      {
+        "episode": 14,
+        "seed": 100019,
+        "language": "Collect the bottles the cylindrical yellow bottle for holding liquids, the bottle for holding liquids, and the black bottle with red label in the medium-sized black plastic dustbin."
+      },
+      {
+        "episode": 15,
+        "seed": 100020,
+        "language": "Relocate the bottle with small ridged green cap, the bottle with narrow neck, and the rounded bottle with a white neck to the dustbin with lid and bag on the table's left."
+      },
+      {
+        "episode": 16,
+        "seed": 100024,
+        "language": "Clear the table by putting the yellow bottle body with tapered neck, the bottle with ribbed design, and the rounded bottle with a white neck into the black and white trash holder."
+      },
+      {
+        "episode": 17,
+        "seed": 100027,
+        "language": "Transfer all bottles, the yellow liquid container with green top, the bottle with turquoise cap, and the drink bottle with slim neck, into the left-side the rectangular black trash holder."
+      },
+      {
+        "episode": 18,
+        "seed": 100028,
+        "language": "Deposit all of the yellow bottle body with tapered neck, the smooth transparent plastic bottle, and the plastic bottle with red cap into the left-hand the dustbin with white inner bag."
+      },
+      {
+        "episode": 19,
+        "seed": 100029,
+        "language": "Remove the yellow bottle body with tapered neck, the blue-accented cylindrical bottle, and the red bottle from the table and place them in the smooth black dustbin."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__adjust_bottle",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "adjust_bottle",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/adjust_bottle",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/adjust_bottle.json",
+    "sha256": "327beaaa41347d4daf1f0d1d04a5ad29c9a2ced3261f9213a630a3a13059f00f",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100001,
+        "language": "Lift the dark drink bottle with logo head-up from the table."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Pick the bottle with ridges near base and keep it upright"
+      },
+      {
+        "episode": 2,
+        "seed": 100005,
+        "language": "Use the left arm to grab and lift the green bottle with indented base head-up."
+      },
+      {
+        "episode": 3,
+        "seed": 100006,
+        "language": "Pick up the Coca-Cola bottle upright from the table"
+      },
+      {
+        "episode": 4,
+        "seed": 100008,
+        "language": "Lift the bottle with ridges near base from the table and secure upright"
+      },
+      {
+        "episode": 5,
+        "seed": 100010,
+        "language": "Pick the medium green bottle upright from the table"
+      },
+      {
+        "episode": 6,
+        "seed": 100012,
+        "language": "Hold the smooth green plastic bottle upright after lifting with the left arm"
+      },
+      {
+        "episode": 7,
+        "seed": 100013,
+        "language": "Use the right arm to lift the smooth bottle with red lid head-up"
+      },
+      {
+        "episode": 8,
+        "seed": 100015,
+        "language": "Using the right arm, pick the red-capped bottle upright"
+      },
+      {
+        "episode": 9,
+        "seed": 100016,
+        "language": "Using the right arm, pick the narrow-necked bottle upright"
+      },
+      {
+        "episode": 10,
+        "seed": 100021,
+        "language": "Lift the bottle with rounded neck using the right arm and hold upright"
+      },
+      {
+        "episode": 11,
+        "seed": 100022,
+        "language": "Identify the handheld green bottle and grab it with the left arm"
+      },
+      {
+        "episode": 12,
+        "seed": 100023,
+        "language": "Lift the bottle with white neck and red top head-up from the table"
+      },
+      {
+        "episode": 13,
+        "seed": 100024,
+        "language": "Use the left arm to pick up the medium-sized green bottle from the table."
+      },
+      {
+        "episode": 14,
+        "seed": 100025,
+        "language": "Grab the plastic bottle and lift it upright"
+      },
+      {
+        "episode": 15,
+        "seed": 100026,
+        "language": "Pick the plastic bottle head-up and hold it steady."
+      },
+      {
+        "episode": 16,
+        "seed": 100027,
+        "language": "Lift the medium green bottle off the table and hold it upright."
+      },
+      {
+        "episode": 17,
+        "seed": 100028,
+        "language": "Grab the bottle with white neck and red top from the table and hold it head-up."
+      },
+      {
+        "episode": 18,
+        "seed": 100030,
+        "language": "Use the left arm to pick the green bottle with indented base up and keep it head-up."
+      },
+      {
+        "episode": 19,
+        "seed": 100031,
+        "language": "Use the correct arm to pick up the handheld green bottle."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

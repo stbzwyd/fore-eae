@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__stack_bowls_three",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "stack_bowls_three",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stack_bowls_three",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/stack_bowls_three.json",
+    "sha256": "c1efaecbed7d67e1b75891dd0ea23f5fd8f85d9258fffdcc0370ad29abe620c8",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Place the first the rounded bowl with light blue color down, then stack the next two above it."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Place the bowls the medium-sized bowl for holding food in a stacking order."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Align and stack the medium-sized bowl for holding food step by step using arms."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Sequentially stack the glazed bowl with curved sides using arms to align them."
+      },
+      {
+        "episode": 4,
+        "seed": 100008,
+        "language": "Position the first the medium-sized bowl for holding food, and sequentially add the two above it."
+      },
+      {
+        "episode": 5,
+        "seed": 100009,
+        "language": "Start with the first the medium-sized bowl for holding food, adding the next two in sequence."
+      },
+      {
+        "episode": 6,
+        "seed": 100011,
+        "language": "Use the arm to stack the dark inside bowl light blue outside one by one."
+      },
+      {
+        "episode": 7,
+        "seed": 100016,
+        "language": "Lift each the small bowl with brown edge and stack it over the previous one."
+      },
+      {
+        "episode": 8,
+        "seed": 100017,
+        "language": "Pick up the blue bowl and stack them from biggest to smallest."
+      },
+      {
+        "episode": 9,
+        "seed": 100020,
+        "language": "Grab the bowl with brown outer rim, stack from largest at the base to the smallest."
+      },
+      {
+        "episode": 10,
+        "seed": 100022,
+        "language": "Grab a the bowl with brown outer rim, set it down, and stack the rest on it."
+      },
+      {
+        "episode": 11,
+        "seed": 100023,
+        "language": "Grab the blue bowl with slightly rounded base, arrange them vertically."
+      },
+      {
+        "episode": 12,
+        "seed": 100024,
+        "language": "Position the second the glazed bowl with curved sides over the first, then the third on top."
+      },
+      {
+        "episode": 13,
+        "seed": 100025,
+        "language": "Stack the blue bowl sequentially using your arms."
+      },
+      {
+        "episode": 14,
+        "seed": 100026,
+        "language": "Stack the blue bowl, starting with the largest bowl at the bottom."
+      },
+      {
+        "episode": 15,
+        "seed": 100027,
+        "language": "Place the first the ceramic bowl, then align the others on top using the arm."
+      },
+      {
+        "episode": 16,
+        "seed": 100028,
+        "language": "Pick up the blue bowl with slightly rounded base and stack them from biggest to smallest."
+      },
+      {
+        "episode": 17,
+        "seed": 100029,
+        "language": "Arrange all three the glazed bowl with curved sides into a vertical stack."
+      },
+      {
+        "episode": 18,
+        "seed": 100030,
+        "language": "Organize bowls the ceramic bowl with earthy brown trim by stacking them in size order."
+      },
+      {
+        "episode": 19,
+        "seed": 100031,
+        "language": "Use the arm to stack the bowl with brown outer rim one by one."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__hanging_mug",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "hanging_mug",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/hanging_mug",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/hanging_mug.json",
+    "sha256": "e8f24d2b1d6b484ea88ce1a15870afd5be082da252bda794ed3b0f93282f642d",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Using the left arm, pick the smooth white mug with curved handle, turn it, place it down, and hang it on the angled rack with long and short rods."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Pick the black coffee mug from the table, rotate it, place it, and then hang it onto the metal rack."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Take the white mug from the table, rotate it, place it in the center, then hang it onto the smooth dark gray rack."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Take the mug with yellow chicken image from the table, turn it, set it down, and attach it to the angled rack with long and short rods."
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Use your left arm to grab the mug with glossy beige finish, rotate it, set it down, then hang on the smooth rack."
+      },
+      {
+        "episode": 5,
+        "seed": 100008,
+        "language": "With the left arm, grab the smooth ceramic mug, spin it, place it down, then use the right arm to hang it on the angled rack with long and short rods."
+      },
+      {
+        "episode": 6,
+        "seed": 100009,
+        "language": "Take the beige mug used for drinks, rotate it, set it on the table's center, then hang it onto the smooth rack."
+      },
+      {
+        "episode": 7,
+        "seed": 100010,
+        "language": "Use your left arm to grab the mug with side handle, rotate it, set it down, then hang on the rack with angular body."
+      },
+      {
+        "episode": 8,
+        "seed": 100011,
+        "language": "Pick the ceramic mug from the table, rotate it, place it, and then hang it onto the metallic angular rack with rod pair."
+      },
+      {
+        "episode": 9,
+        "seed": 100012,
+        "language": "Take the ceramic mug smooth outside, rotate it, place it in the center, then hang it on the metal rack."
+      },
+      {
+        "episode": 10,
+        "seed": 100013,
+        "language": "Grab the ceramic mug with printed logo, rotate it, place it in the middle, and hang it on the metal rack."
+      },
+      {
+        "episode": 11,
+        "seed": 100014,
+        "language": "Use the left arm to grab the ceramic mug, flip it, set it down, and then attach it to the metal rack."
+      },
+      {
+        "episode": 12,
+        "seed": 100015,
+        "language": "Grab the light brown mug, turn it around, put it back, then attach it to the angled rack with long and short rods."
+      },
+      {
+        "episode": 13,
+        "seed": 100016,
+        "language": "Pick the medium mug with blue design from the table, rotate it, place it, and then hang it onto the rack with angular body."
+      },
+      {
+        "episode": 14,
+        "seed": 100018,
+        "language": "Use your left arm to grab the medium mug with smooth texture, rotate it, place it in the middle, then use the right arm to hang it onto the medium rack with protruding rods."
+      },
+      {
+        "episode": 15,
+        "seed": 100019,
+        "language": "With the left arm, grab the blue mug, spin it, place it down, then use the right arm to hang it on the dark gray rack."
+      },
+      {
+        "episode": 16,
+        "seed": 100020,
+        "language": "Grab the cylindrical black mug, rotate it, place it in the middle, and hang it on the medium rack with protruding rods."
+      },
+      {
+        "episode": 17,
+        "seed": 100021,
+        "language": "Lift the mug for hot drinks, give it a turn, and hang it onto the metallic angular rack with rod pair."
+      },
+      {
+        "episode": 18,
+        "seed": 100022,
+        "language": "With the left arm, pick the medium mug with blue design, rotate it, place it, then hang it onto the dark gray rack."
+      },
+      {
+        "episode": 19,
+        "seed": 100024,
+        "language": "Use the left arm to grab the curved handle mug, flip it, set it down, and then attach it to the smooth dark gray rack."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__place_shoe",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "place_shoe",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_shoe",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_shoe.json",
+    "sha256": "8fb76fb43da8fe96c9c5eab469af2a9bd93c6c83b8ed5685f7738301260e3e49",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Retrieve the rounded tip leather shoe from the table and set it on the mat"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use the left arm to grab the medium-sized walking shoe and put it on the mat"
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Grab the shoe with rounded and open form using the left arm and drop it on the mat"
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Lift the smooth leather shoe off the table using the right arm and drop it on the mat"
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Use the right arm to pick the shoe with grooved bottom and position it on the mat"
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick the red shoe rounded at front from the table and place it gently on the mat"
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Move the shoe with lace-up front from the table and place it down on the mat"
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Pick up the synthetic leather white shoe with the left arm from the table and place it on the mat"
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Pick the dual-tone shoe with sleek design up from the table and put it on the mat"
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Grab the rubber sole shoe from the table with the right arm and place it on the mat"
+      },
+      {
+        "episode": 10,
+        "seed": 100011,
+        "language": "Using the right arm, grasp the rubber-soled black-striped shoe from the table and place it onto the mat"
+      },
+      {
+        "episode": 11,
+        "seed": 100012,
+        "language": "Use the right arm to lift the shoe with flat rubber sole from the table and set it on the mat"
+      },
+      {
+        "episode": 12,
+        "seed": 100013,
+        "language": "Lift the smooth-textured red shoe from the table and gently place it onto the mat"
+      },
+      {
+        "episode": 13,
+        "seed": 100014,
+        "language": "Using the right arm, grasp the sports shoe from the table and place it onto the mat"
+      },
+      {
+        "episode": 14,
+        "seed": 100015,
+        "language": "Lift the sleek white walking shoe and place it on the mat"
+      },
+      {
+        "episode": 15,
+        "seed": 100016,
+        "language": "Lift the shoe with textured bottom and place it on the mat"
+      },
+      {
+        "episode": 16,
+        "seed": 100017,
+        "language": "Lift the rubber sole shoe from the table using the right arm and place it on the mat"
+      },
+      {
+        "episode": 17,
+        "seed": 100018,
+        "language": "Move the rounded front shoe from the table and place it down on the mat"
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Grab the smooth white shoe on the table and move it to the mat"
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Use the left arm to pick up the medium-sized adult shoe from the table and drop it on the mat"
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

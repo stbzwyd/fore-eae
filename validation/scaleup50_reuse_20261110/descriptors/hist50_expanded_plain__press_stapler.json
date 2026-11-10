@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__press_stapler",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "press_stapler",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/press_stapler",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/press_stapler.json",
+    "sha256": "d0e8f788344f08dc510fa134442f03a60c8b6af2168d4b6d729a7cf7048f0ce2",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Press on the handy blue stapler with metal parts to activate it."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Apply one arm the left arm to press the manual stapler with black base firmly."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Apply pressure to the handheld stapler with the right arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Use your arm the left arm to push the red top black bottom stapler down."
+      },
+      {
+        "episode": 4,
+        "seed": 100005,
+        "language": "Press the stapler with metallic staple slot firmly to staple"
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Press down on the compact black stapler until it functions."
+      },
+      {
+        "episode": 6,
+        "seed": 100007,
+        "language": "Apply pressure on the blue rectangular stapler with curves until it works."
+      },
+      {
+        "episode": 7,
+        "seed": 100009,
+        "language": "Push down forcefully on the stapler the plastic stapler with metal on base."
+      },
+      {
+        "episode": 8,
+        "seed": 100010,
+        "language": "Use one arm the right arm to press the simple stapler."
+      },
+      {
+        "episode": 9,
+        "seed": 100011,
+        "language": "Press down on the stapler the compact red stapler with silver accents firmly."
+      },
+      {
+        "episode": 10,
+        "seed": 100012,
+        "language": "Press the stapler the handy blue stapler with metal parts using an arm the right arm."
+      },
+      {
+        "episode": 11,
+        "seed": 100013,
+        "language": "Apply force to the small lightweight blue stapler to staple."
+      },
+      {
+        "episode": 12,
+        "seed": 100014,
+        "language": "Press down on the stapler the blue stapler firmly."
+      },
+      {
+        "episode": 13,
+        "seed": 100015,
+        "language": "Press the handheld stapler to staple the sheets together."
+      },
+      {
+        "episode": 14,
+        "seed": 100016,
+        "language": "Press the desk stapler with red body to staple the sheets together."
+      },
+      {
+        "episode": 15,
+        "seed": 100017,
+        "language": "Press the handheld stapler until it works"
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Press down on the simple stapler until it functions."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Push down on the stapler the metal and plastic stapler."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Lower the black stapler with curved top using an arm"
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Use your the left arm to press the stapler the stapler for stapling paper."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

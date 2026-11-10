@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__place_bread_basket",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "place_bread_basket",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_basket",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_bread_basket.json",
+    "sha256": "4a52da563fdf2a5d7d57f75b3aa8c0fb34e5d692b9de14ad3cafd3f8fc03bef7",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Move the single bread the medium-sized bread piece into the medium-sized rectangular breadbasket."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Pick up both the hand-sized bread block and the square-shaped bread for the light brown basket for bread."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Pick up the small golden baked bread and put it in the breadbasket for baking."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Lift the soft bread and set it in the breadbasket for dough."
+      },
+      {
+        "episode": 4,
+        "seed": 100005,
+        "language": "Set the two breads the golden baked bread and the slice-shaped bread in the breadbasket made of woven wood."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Pick up both the cuboid bread and the golden bread for the smooth textured breadbasket."
+      },
+      {
+        "episode": 6,
+        "seed": 100007,
+        "language": "Grab the hand-sized oval loaf and the light brown loaf with smooth sides and put them in the breadbasket with wicker weave pattern."
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Place the round bread with braided top and the bread with golden crust in the medium plastic breadbasket oval shape."
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Grab the rounded square loaf and place it inside the beige breadbasket for holding bread."
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Relocate the soft golden baked bread and the golden bread into the basket the round breadbasket."
+      },
+      {
+        "episode": 10,
+        "seed": 100012,
+        "language": "Take the small golden baked bread and the brown loaf from the table to the basket with light brown weaving."
+      },
+      {
+        "episode": 11,
+        "seed": 100013,
+        "language": "Place the bread loaf with uneven edges and the bread loaf with bumpy surface in the oval breadbasket."
+      },
+      {
+        "episode": 12,
+        "seed": 100015,
+        "language": "Set the two breads the bread with golden-brown crust and the bread loaf with bumpy surface in the synthetic material breadbasket."
+      },
+      {
+        "episode": 13,
+        "seed": 100016,
+        "language": "Take the bread with golden-brown crust and the small golden brown bread from the table to the breadbasket shaped like a bowl."
+      },
+      {
+        "episode": 14,
+        "seed": 100018,
+        "language": "Take the medium bread with rounded sides and the rectangular bread soft inside from the table to the wooden breadbasket."
+      },
+      {
+        "episode": 15,
+        "seed": 100019,
+        "language": "Transfer both the square loaf of bread and the golden crusted bread slice to the smooth-textured breadbasket."
+      },
+      {
+        "episode": 16,
+        "seed": 100020,
+        "language": "Place the bread with firm crust edges and the brown bread loaf in the medium breadbasket with perforated sides."
+      },
+      {
+        "episode": 17,
+        "seed": 100021,
+        "language": "Deposit the bread with soft texture and the bread with soft texture inside the oval basket for bread."
+      },
+      {
+        "episode": 18,
+        "seed": 100022,
+        "language": "Set the soft doughy bread inside the basket the palm-sized breadbasket."
+      },
+      {
+        "episode": 19,
+        "seed": 100023,
+        "language": "Transfer the soft square bread to the beige breadbasket."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__place_a2b_left",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "place_a2b_left",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_left",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_a2b_left.json",
+    "sha256": "868b85ff840a0779d1dc255161bc8cd9710596797a6cff0593d6e2e8f48c8a69",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Using the left arm, put the gray soap on left of the toycar made of plastic material"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Grab the bread block with light patches using the right arm and place left of the mouse with buttons and wheel."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Grab the phone with digital display using the left arm and place it left of the small handheld stapler."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use the right arm to set the rounded bell with flat black part left of the plastic mouse"
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Use the left arm to move the card box with golden designs to the left of the light yellow tea box."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Carefully position the black stapler with curved top to the left of the woodenblock with back grooves."
+      },
+      {
+        "episode": 6,
+        "seed": 100007,
+        "language": "Place the mouse with ergonomic design exactly to the left of the bright blue smooth soap bar"
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Using the left arm, place the smooth rubikscube with black frame edges on the left of the gray mouse with smooth surface"
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Use the left arm to put the tea-box with rectangular edges left of the medium coffee-box"
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Grab the medium coffee-box with the right arm and shift it left of the playingcards storage box."
+      },
+      {
+        "episode": 10,
+        "seed": 100012,
+        "language": "Set the stapler with metallic staple slot directly to the left of the yellow-blue rubikscube"
+      },
+      {
+        "episode": 11,
+        "seed": 100013,
+        "language": "Grab the light brown coffee-box with the right arm and set left of the toycar for kids"
+      },
+      {
+        "episode": 12,
+        "seed": 100015,
+        "language": "Shift the rubikscube with rotating faces and position it left of the smooth tea box with print."
+      },
+      {
+        "episode": 13,
+        "seed": 100016,
+        "language": "Shift the phone and position it left of the small pink car with smooth texture."
+      },
+      {
+        "episode": 14,
+        "seed": 100017,
+        "language": "With the left arm, position the rounded rectangular blue soap bar left of the light beige box for tea."
+      },
+      {
+        "episode": 15,
+        "seed": 100018,
+        "language": "With the left arm, position the rubikscube left of the toycar with black tires"
+      },
+      {
+        "episode": 16,
+        "seed": 100020,
+        "language": "Move the bell with protruding knob to the left of the rubikscube."
+      },
+      {
+        "episode": 17,
+        "seed": 100021,
+        "language": "Set the tea-box carefully on the left of the blue bell"
+      },
+      {
+        "episode": 18,
+        "seed": 100022,
+        "language": "Place the soap with tan specks exactly to the left of the golden crust bread with white interior"
+      },
+      {
+        "episode": 19,
+        "seed": 100023,
+        "language": "Move the golden bread to the left of the yellow-blue rubikscube"
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

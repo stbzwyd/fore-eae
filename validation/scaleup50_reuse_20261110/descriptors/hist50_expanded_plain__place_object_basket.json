@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__place_object_basket",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "place_object_basket",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_object_basket",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_object_basket.json",
+    "sha256": "6eb1219afc4278ad5d0de26b02f24065c75780dec0ae9b8e8a9e3dc2b742b4c9",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Put the toycar with black wheels in the handheld basket and pull the handheld basket away."
+      },
+      {
+        "episode": 1,
+        "seed": 100003,
+        "language": "Pick up the bright sleek toycar, place it in the yellow basket for carrying stuff, grab the yellow basket for carrying stuff."
+      },
+      {
+        "episode": 2,
+        "seed": 100008,
+        "language": "Take the rectangle-shaped cards box, set it in the handheld basket, shift the handheld basket lightly."
+      },
+      {
+        "episode": 3,
+        "seed": 100009,
+        "language": "Use one arm to place the mini car toy in the carrying basket with black plastic handle."
+      },
+      {
+        "episode": 4,
+        "seed": 100011,
+        "language": "Lift the playingcards storage box, drop it in the basket for carrying things, then slightly relocate the basket for carrying things."
+      },
+      {
+        "episode": 5,
+        "seed": 100012,
+        "language": "Place the palm-sized box for playing cards in the handheld basket, then grab the handheld basket."
+      },
+      {
+        "episode": 6,
+        "seed": 100013,
+        "language": "Use one arm to grab the mini car toy, place it in the basket made of woven wood, then move the basket made of woven wood."
+      },
+      {
+        "episode": 7,
+        "seed": 100014,
+        "language": "Pick up the toycar with purple tinted windows and set it inside the bright yellow basket."
+      },
+      {
+        "episode": 8,
+        "seed": 100015,
+        "language": "Lift the smooth black cards container, place it into the oval-shaped basket with woven body, move the oval-shaped basket with woven body."
+      },
+      {
+        "episode": 9,
+        "seed": 100016,
+        "language": "Grab the blue and gray toycar, drop in the basket for holding items, and move the basket for holding items."
+      },
+      {
+        "episode": 10,
+        "seed": 100017,
+        "language": "Use one arm to place the miniature bright green toycar in the yellow basket, adjust the yellow basket."
+      },
+      {
+        "episode": 11,
+        "seed": 100019,
+        "language": "Place the toycar for kids play in the basket with perforated sides, then grab the basket with perforated sides."
+      },
+      {
+        "episode": 12,
+        "seed": 100020,
+        "language": "Use the left arm to grab the rounded teal car toy, place it in the basket with arched black grip, and move the basket with arched black grip using the right arm."
+      },
+      {
+        "episode": 13,
+        "seed": 100021,
+        "language": "Move the playingcards box with white symbols to the basket with arched black grip, then shift the basket with arched black grip."
+      },
+      {
+        "episode": 14,
+        "seed": 100023,
+        "language": "Set the playingcards storage box in the basket with handle, and shift the basket with handle away."
+      },
+      {
+        "episode": 15,
+        "seed": 100024,
+        "language": "Grab the playingcards pack with blue top with one arm, drop the playingcards pack with blue top in the yellow basket for carrying stuff."
+      },
+      {
+        "episode": 16,
+        "seed": 100025,
+        "language": "Grab the small car toy, drop in the handheld basket, and move the handheld basket."
+      },
+      {
+        "episode": 17,
+        "seed": 100027,
+        "language": "Put the playingcards pack with blue top in the handheld basket and pull the handheld basket away."
+      },
+      {
+        "episode": 18,
+        "seed": 100028,
+        "language": "Pick up the rectangular box for card storage, place it in the basket made of woven wood, grab the basket made of woven wood."
+      },
+      {
+        "episode": 19,
+        "seed": 100029,
+        "language": "Place the blue carton for playingcards into the bright yellow basket and push the bright yellow basket slightly away."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

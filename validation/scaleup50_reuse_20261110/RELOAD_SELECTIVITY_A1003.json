@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-10T07:45:28.981031+00:00",
+  "host": "a100-3",
+  "signalled": [
+    {
+      "pid": 1279897,
+      "start_ticks": 457704914,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/controller.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 1280003,
+      "start_ticks": 457704947,
+      "ppid": 1279897,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/controller.py",
+        "--run"
+      ]
+    }
+  ],
+  "started": [
+    {
+      "area": "selectivity_20261110",
+      "pid": 2058748
+    }
+  ],
+  "gpu_pids_before": [
+    3075715,
+    3075716,
+    3075717,
+    3075718,
+    3075719,
+    3075720,
+    3075721,
+    3075722
+  ],
+  "gpu_pids_after": [
+    3075715,
+    3075716,
+    3075717,
+    3075718,
+    3075719,
+    3075720,
+    3075721,
+    3075722
+  ],
+  "gpu_pids_signalled": [],
+  "reason": "Install new queue policy and refresh finite CPU supervisor attempts; all durable GPU workers retained"
+}

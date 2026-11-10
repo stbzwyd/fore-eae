@@ -1,0 +1,38 @@
+[
+  {
+    "evaluation_id": "historical50_reuse_expandedpair_20261110",
+    "name": "50任务旧协议扩面：扩大plain与瓶颈",
+    "status": "REGISTERED_WAITING_IDLE_GPU",
+    "seed": "train42; historical_noise42",
+    "data_change": "现成expanded两模型，同75%标准+25%CF包；无新训练",
+    "train_machine_batch": "existing expanded recipe,1000+9000 updates",
+    "eval_machine": "A100; both new models assigned same host per task; B0 historical batch labelled",
+    "eval_batch": "scaleup50_reuse_20261110",
+    "eval_set_n": "50x20 per new model=2000 new;1000 historicalB0 reused",
+    "whole": "Historical B0 709/1000; new model results pending; older full5000 B0 3496/5000 is separate scope",
+    "verdict": "执行50/去噪10/同场景文本噪声；不混25步core或冒新鲜test；先真实第一场complete（不要求成功）再自动放该模型余项。",
+    "observed_utc": "2026-11-10T07:46:04.038957+00:00",
+    "sources": [
+      "validation/scaleup50_reuse_20261110/MANIFEST.json",
+      "validation/scaleup50_reuse_20261110/BASELINE_REUSE.json",
+      "validation/scaleup50_reuse_20261110/USER_SCOPE.json"
+    ]
+  },
+  {
+    "evaluation_id": "nocf_first200_20261110",
+    "name": "R1正式S1前200真实batch来源与速度",
+    "status": "PASS_FIRST200_TRAINING_CONTINUES",
+    "seed": "42",
+    "data_change": "CF0，基础100%；纯FM同配方",
+    "train_machine_batch": "H20-2 two4GPU groups",
+    "eval_machine": "not evaluated",
+    "eval_batch": "nocf_20261110",
+    "eval_set_n": "each200batches x64=12800 actual consumed samples",
+    "whole": "bothCF0; bothfinite; S1 sampled speed plain2.646906s/step,bn6.326189s/step",
+    "verdict": "不是行为结果或训练完成；只以S1速度外推、不冒main已实测。",
+    "observed_utc": "2026-11-10T07:46:04.038957+00:00",
+    "sources": [
+      "validation/nocf_20261110/FIRST200_RECEIPT.json"
+    ]
+  }
+]

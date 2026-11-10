@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__place_cans_plasticbox",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "place_cans_plasticbox",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_cans_plasticbox",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_cans_plasticbox.json",
+    "sha256": "788d3ebfd9d4c3ad67665d0931a235a7a28af01fbcbd374bec4ea7e19f71dedd",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Place the metallic red beverage can and the metallic drink can with pull-tab into the light blue rectangular storage plasticbox with dual arms"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use both arms to move the can with flat silver bottom and the red green beverage can into the deep blue box for storage."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Grab the drink can with light brown shade and the red and white beverage can together, then transfer them to the smooth blue plasticbox with handle."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "First grasp the beverage can with red green graphics and the red can with decorative label together, then place both in the durable plasticbox with side handle."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Use both arms to pick the metallic soda can and the smooth red can together for the plasticbox with smooth plastic texture."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Use your arms to set the red shiny can with green label and the green red metallic soda can gently into the plasticbox for carrying items."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Using dual arms, place the metallic can with rounded edges and the can with sealed gold top inside the medium box with angled sides"
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Pick the can with gold top lid and the small cylindrical drink container using both arms and put them in the light blue plasticbox"
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Drop the gold patterned beverage can and the small white can with branding into the blue box with angled edges with both arms"
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Utilize the arms to deposit both the metallic can with rounded edges and the metallic drink can with pull-tab into the boxy light blue plasticbox."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Grab the red shiny can with green label and the smooth brown can with rounded edges together, then insert each into the blue plasticbox for storing things."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Use both arms, position the green red metallic soda can and the red can with white Coca-Cola logo within the plasticbox with grooved sides."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Lift the red green beverage can and the gold patterned beverage can, and stick them into the plasticbox with smooth plastic texture"
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Grip the metallic soda can and the Coca-Cola soda can simultaneously, then insert both into the plasticbox with rounded corners and lid."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Use both arms, position the white can and the Coca-Cola soda can within the smooth blue plasticbox with handle."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Pick up the metallic drink can with pull-tab and the red can with decorative label with separate arms, then fill the plasticbox with rounded corners and lid."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Pick up the red beverage can with curved top and the beverage can with red green graphics with separate arms, then fill the boxy light blue plasticbox."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "With both arms, transfer the red can with gold illustrations and the can with red-orange text into the rectangular storage box with grooves."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Using dual arms, place the smooth light brown can and the drink can with bright colors inside the light blue plasticbox"
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use both arms to place the small white can with branding and the metal can with red base into the smooth blue plasticbox with handle."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

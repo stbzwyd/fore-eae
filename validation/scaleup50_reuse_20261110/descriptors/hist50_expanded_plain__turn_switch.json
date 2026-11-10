@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__turn_switch",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "turn_switch",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/turn_switch",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/turn_switch.json",
+    "sha256": "6f893812673eeaf681a6f54a3f877249270c73a7224c2535d3d31f52f5ff0b76",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Activate the switch trapezoid shape brown marking directly"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Press the matte beige switch with flat top using the right arm."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Click on the rectangular switch with slanted sides precisely"
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Engage the black switch with matte coating using the left arm"
+      },
+      {
+        "episode": 4,
+        "seed": 100005,
+        "language": "Engage the toggle switch light gray base using the right arm."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Use the right arm to engage the smooth gray switch"
+      },
+      {
+        "episode": 6,
+        "seed": 100007,
+        "language": "Click the matte beige switch with flat top with robotic precision"
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Operate the red and black electrical switch with the left arm"
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Locate and press the rectangular switch with slanted sides"
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Trigger the smooth gray switch with precision"
+      },
+      {
+        "episode": 10,
+        "seed": 100011,
+        "language": "Engage with the trapezoid-shaped switch smooth surface manually"
+      },
+      {
+        "episode": 11,
+        "seed": 100012,
+        "language": "Set the left arm to press the compact switch with toggle on top"
+      },
+      {
+        "episode": 12,
+        "seed": 100013,
+        "language": "Trigger the angled-edge gray square switch without referencing the right arm"
+      },
+      {
+        "episode": 13,
+        "seed": 100014,
+        "language": "Engage with the black base switch manually"
+      },
+      {
+        "episode": 14,
+        "seed": 100015,
+        "language": "Initiate the gray plastic switch by clicking"
+      },
+      {
+        "episode": 15,
+        "seed": 100016,
+        "language": "Initiate the black switch with slim profile by clicking"
+      },
+      {
+        "episode": 16,
+        "seed": 100017,
+        "language": "Move to the smooth gray switch and click it."
+      },
+      {
+        "episode": 17,
+        "seed": 100018,
+        "language": "Use the right arm to engage the small square switch"
+      },
+      {
+        "episode": 18,
+        "seed": 100019,
+        "language": "Directly interact with the angled switch light tan color"
+      },
+      {
+        "episode": 19,
+        "seed": 100020,
+        "language": "Engage the plastic gray body switch with a press."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

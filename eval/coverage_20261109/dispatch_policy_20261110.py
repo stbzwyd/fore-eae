@@ -19,6 +19,8 @@ def external_assignment(job):
 
 
 def rank(job):
+    if job.get('group') == 'HISTORICAL50':
+        return 8.5
     if job.get('group') == 'SCALEUP50':
         return 10
     if job.get('group') == 'SELECTIVITY':
@@ -44,7 +46,7 @@ def sort_key(job):
 
 
 def entries():
-    for area in ('coverage_20261109', 'ioq_20261109', 'closed_loop_20261110', 'selectivity_20261110'):
+    for area in ('coverage_20261109', 'ioq_20261109', 'closed_loop_20261110', 'scaleup50_reuse_20261110', 'selectivity_20261110'):
         directory = E / 'validation' / area
         jobs = read(directory / 'MANIFEST.json').get('jobs', [])
         if area == 'ioq_20261109':
@@ -76,6 +78,10 @@ def phase(directory, job):
         receipt = read(job.get('verified_receipt', '/__missing_receipt'))
         if receipt.get('status') != 'PARAMS_ASSETS_PROMOTED' or receipt.get('checkpoint') != str(cp):
             return 'WAIT_VERIFIED_CHECKPOINT', None
+    if job.get('group') == 'HISTORICAL50' and job.get('task') != 'adjust_bottle':
+        first = read(E / 'validation/scaleup50_reuse_20261110/results' / job['model'] / 'adjust_bottle/episodes/adjust_bottle/episode000/result.json')
+        if not (first.get('complete') and first.get('checkpoint') == job['checkpoint'] and first.get('execute_steps') == 50):
+            return 'WAIT_FIRST_EPISODE', None
     return 'PENDING', None
 
 

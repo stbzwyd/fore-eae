@@ -1,0 +1,390 @@
+{
+  "utc": "2026-11-10T07:24:39.760493+00:00",
+  "arms": {
+    "nocf_20261110_plain_s42": {
+      "audit": {
+        "status": "PASS_ZERO_CF_FIRST_200",
+        "utc": "2026-11-10T07:23:56.115786+00:00",
+        "consumed_batches": 200,
+        "consumed_samples": 12800,
+        "cf_samples": 0,
+        "base_samples": 12800,
+        "cf_dataset_constructed": false,
+        "raw_source_checked": true,
+        "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+      },
+      "step": {
+        "step": 210,
+        "finite": true,
+        "metrics": {
+          "fm_loss": 0.0015788533492013812,
+          "grad_norm": 0.014805036596953869,
+          "loss": 0.0015788533492013812,
+          "param_norm": 1805.5694580078125
+        },
+        "checked_leaves": 544,
+        "groups": [
+          "params_before",
+          "opt_state_before",
+          "ema_before",
+          "grads",
+          "updates",
+          "opt_state_after",
+          "params_after",
+          "ema_after"
+        ],
+        "first_nonfinite_leaf": null,
+        "nonfinite_leaves": [],
+        "nonfinite_metrics": {},
+        "utc": "2026-11-10T07:24:24.935725+00:00"
+      },
+      "log_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/jobs/nocf_20261110_plain_s42/jobs/s1/train_1794294787117234149.log",
+      "timing_records": [
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:14:49.695756+00:00",
+          "consumed_batches": 1,
+          "consumed_samples": 64,
+          "cf_samples": 0,
+          "base_samples": 64,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:15:33.250427+00:00",
+          "consumed_batches": 10,
+          "consumed_samples": 640,
+          "cf_samples": 0,
+          "base_samples": 640,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:15:59.672688+00:00",
+          "consumed_batches": 20,
+          "consumed_samples": 1280,
+          "cf_samples": 0,
+          "base_samples": 1280,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:16:30.094272+00:00",
+          "consumed_batches": 30,
+          "consumed_samples": 1920,
+          "cf_samples": 0,
+          "base_samples": 1920,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:16:56.008068+00:00",
+          "consumed_batches": 40,
+          "consumed_samples": 2560,
+          "cf_samples": 0,
+          "base_samples": 2560,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:17:22.418140+00:00",
+          "consumed_batches": 50,
+          "consumed_samples": 3200,
+          "cf_samples": 0,
+          "base_samples": 3200,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:17:48.664289+00:00",
+          "consumed_batches": 60,
+          "consumed_samples": 3840,
+          "cf_samples": 0,
+          "base_samples": 3840,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:18:15.202188+00:00",
+          "consumed_batches": 70,
+          "consumed_samples": 4480,
+          "cf_samples": 0,
+          "base_samples": 4480,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:18:41.208058+00:00",
+          "consumed_batches": 80,
+          "consumed_samples": 5120,
+          "cf_samples": 0,
+          "base_samples": 5120,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:19:07.579376+00:00",
+          "consumed_batches": 90,
+          "consumed_samples": 5760,
+          "cf_samples": 0,
+          "base_samples": 5760,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:19:33.829646+00:00",
+          "consumed_batches": 100,
+          "consumed_samples": 6400,
+          "cf_samples": 0,
+          "base_samples": 6400,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:20:00.327764+00:00",
+          "consumed_batches": 110,
+          "consumed_samples": 7040,
+          "cf_samples": 0,
+          "base_samples": 7040,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:20:26.235443+00:00",
+          "consumed_batches": 120,
+          "consumed_samples": 7680,
+          "cf_samples": 0,
+          "base_samples": 7680,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:20:52.534555+00:00",
+          "consumed_batches": 130,
+          "consumed_samples": 8320,
+          "cf_samples": 0,
+          "base_samples": 8320,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:21:18.731113+00:00",
+          "consumed_batches": 140,
+          "consumed_samples": 8960,
+          "cf_samples": 0,
+          "base_samples": 8960,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:21:45.136501+00:00",
+          "consumed_batches": 150,
+          "consumed_samples": 9600,
+          "cf_samples": 0,
+          "base_samples": 9600,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:22:11.098597+00:00",
+          "consumed_batches": 160,
+          "consumed_samples": 10240,
+          "cf_samples": 0,
+          "base_samples": 10240,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:22:37.469577+00:00",
+          "consumed_batches": 170,
+          "consumed_samples": 10880,
+          "cf_samples": 0,
+          "base_samples": 10880,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:23:03.731070+00:00",
+          "consumed_batches": 180,
+          "consumed_samples": 11520,
+          "cf_samples": 0,
+          "base_samples": 11520,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:23:30.157301+00:00",
+          "consumed_batches": 190,
+          "consumed_samples": 12160,
+          "cf_samples": 0,
+          "base_samples": 12160,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "PASS_ZERO_CF_FIRST_200",
+          "utc": "2026-11-10T07:23:56.115786+00:00",
+          "consumed_batches": 200,
+          "consumed_samples": 12800,
+          "cf_samples": 0,
+          "base_samples": 12800,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        }
+      ],
+      "measured_seconds_per_step_20_to_200": 2.6469061000000003,
+      "first200_status": "PASS",
+      "full_training_compute_only_eta_utc": "2026-11-10T14:36:32.971212+00:00",
+      "eta_note": "Extrapolated from this run S1 steps20-200; main has not been timed; add stage/checkpoint overhead."
+    },
+    "nocf_20261110_bn_s42": {
+      "audit": {
+        "status": "OBSERVING_ZERO_CF",
+        "utc": "2026-11-10T07:24:16.415535+00:00",
+        "consumed_batches": 50,
+        "consumed_samples": 3200,
+        "cf_samples": 0,
+        "base_samples": 3200,
+        "cf_dataset_constructed": false,
+        "raw_source_checked": true,
+        "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+      },
+      "step": {
+        "step": 50,
+        "finite": true,
+        "metrics": {
+          "fm_loss": 0.030551424250006676,
+          "grad_norm": 0.2732633054256439,
+          "loss": 0.030551424250006676,
+          "param_norm": 1806.6539306640625
+        },
+        "checked_leaves": 564,
+        "groups": [
+          "params_before",
+          "opt_state_before",
+          "ema_before",
+          "grads",
+          "updates",
+          "opt_state_after",
+          "params_after",
+          "ema_after"
+        ],
+        "first_nonfinite_leaf": null,
+        "nonfinite_leaves": [],
+        "nonfinite_metrics": {},
+        "utc": "2026-11-10T07:24:22.638332+00:00"
+      },
+      "log_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/jobs/nocf_20261110_bn_s42/jobs/s1/train_1794295012444054244.log",
+      "timing_records": [
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:18:39.421509+00:00",
+          "consumed_batches": 1,
+          "consumed_samples": 64,
+          "cf_samples": 0,
+          "base_samples": 64,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:20:03.101327+00:00",
+          "consumed_batches": 10,
+          "consumed_samples": 640,
+          "cf_samples": 0,
+          "base_samples": 640,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:21:06.262013+00:00",
+          "consumed_batches": 20,
+          "consumed_samples": 1280,
+          "cf_samples": 0,
+          "base_samples": 1280,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:22:09.399325+00:00",
+          "consumed_batches": 30,
+          "consumed_samples": 1920,
+          "cf_samples": 0,
+          "base_samples": 1920,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:23:12.525531+00:00",
+          "consumed_batches": 40,
+          "consumed_samples": 2560,
+          "cf_samples": 0,
+          "base_samples": 2560,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        },
+        {
+          "status": "OBSERVING_ZERO_CF",
+          "utc": "2026-11-10T07:24:16.415535+00:00",
+          "consumed_batches": 50,
+          "consumed_samples": 3200,
+          "cf_samples": 0,
+          "base_samples": 3200,
+          "cf_dataset_constructed": false,
+          "raw_source_checked": true,
+          "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+        }
+      ],
+      "first200_status": "PENDING"
+    }
+  },
+  "status": "PARTIAL"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__pick_diverse_bottles",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "pick_diverse_bottles",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/pick_diverse_bottles",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/pick_diverse_bottles.json",
+    "sha256": "07f5843f033693743d1bac3cbdca8ef5c370325406146dd8f90c7e95243cfbbe",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Use both arms simultaneously for the dark brown bottle with a squared body and the red bottle with narrow neck."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Pick up both the yellow-capped cylindrical bottle and the yellow bottle with a green design using separate arms."
+      },
+      {
+        "episode": 2,
+        "seed": 100007,
+        "language": "Grab the bottle with green label and the brown bottle at the same time."
+      },
+      {
+        "episode": 3,
+        "seed": 100009,
+        "language": "Use each arm to secure one of the rectangular-shaped bottle with round cap and the narrow-necked bottle."
+      },
+      {
+        "episode": 4,
+        "seed": 100012,
+        "language": "Reach for the smooth green bottle and the ridged orange bottle with grooves with both arms at once."
+      },
+      {
+        "episode": 5,
+        "seed": 100013,
+        "language": "Raise the medium dark brown bottle and the medium plastic bottle at the same time."
+      },
+      {
+        "episode": 6,
+        "seed": 100015,
+        "language": "Use both arms simultaneously for the smooth brown bottle with green label and the yellow capped drink bottle."
+      },
+      {
+        "episode": 7,
+        "seed": 100016,
+        "language": "Simultaneously grasp and lift the smooth bottle with rounded edges and the bottle with orange cap."
+      },
+      {
+        "episode": 8,
+        "seed": 100022,
+        "language": "Use both arms to grasp the smooth bottle with rounded edges and the medium bottle with yellow cap together."
+      },
+      {
+        "episode": 9,
+        "seed": 100023,
+        "language": "Take the green bottle and the red bottle together, one per arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100026,
+        "language": "Use separate arms to lift the long thin bottle and the bottle for liquids."
+      },
+      {
+        "episode": 11,
+        "seed": 100027,
+        "language": "Use both arms to grasp the brown bottle with rounded rectangular shape and the yellow capped drink bottle together."
+      },
+      {
+        "episode": 12,
+        "seed": 100029,
+        "language": "Pick the grooved orange drink bottle and the medium orange bottle up in parallel."
+      },
+      {
+        "episode": 13,
+        "seed": 100036,
+        "language": "Use one arm for the medium plastic bottle and the other for the bottle with yellow cap."
+      },
+      {
+        "episode": 14,
+        "seed": 100042,
+        "language": "Raise both bottles at once: the smooth plastic bottle and the brown bottle."
+      },
+      {
+        "episode": 15,
+        "seed": 100045,
+        "language": "Lift the gray bottle with slight shine and the smooth green bottle together with both arms."
+      },
+      {
+        "episode": 16,
+        "seed": 100049,
+        "language": "Lift the bottle with blue cap and the cylindrical orange bottle with smooth surface together with both arms."
+      },
+      {
+        "episode": 17,
+        "seed": 100050,
+        "language": "Take hold of the smooth plastic bottle with white cap and the plastic bottle with printed label at once."
+      },
+      {
+        "episode": 18,
+        "seed": 100054,
+        "language": "Pick the bottle with green and white labels and the white bottle with blue accents up in parallel."
+      },
+      {
+        "episode": 19,
+        "seed": 100055,
+        "language": "Lift the rounded orange bottle with yellow top and the bottle with ribbed orange bottom together with both arms."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

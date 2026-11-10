@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__place_can_basket",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "place_can_basket",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_can_basket",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_can_basket.json",
+    "sha256": "6efc2c528a70f3d7a557d412d4bb7e4eeac59637e79d0a07f6a0fea4683bdc97",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100001,
+        "language": "Place the cylindrical can with flat surfaces in the brown basket with woven ridges and then lift the brown basket with woven ridges."
+      },
+      {
+        "episode": 1,
+        "seed": 100003,
+        "language": "Use the left arm to drop the red cylindrical can with silver top in the yellow basket; the other arm lifts the yellow basket."
+      },
+      {
+        "episode": 2,
+        "seed": 100004,
+        "language": "Use the right arm to grab the green red metallic soda can, put it into the basket with black handle, and lift the basket with black handle with another arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100005,
+        "language": "Pick up the can with red-orange text, place it in the plastic basket, and then lift the plastic basket."
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Use the right arm to put the red can in the smooth ribbed light brown basket; another arm lifts the smooth ribbed light brown basket."
+      },
+      {
+        "episode": 5,
+        "seed": 100007,
+        "language": "Grab the white can with 3D RADY label with the right arm, put it into the medium yellow basket with slots, and lift the medium yellow basket with slots with the other arm."
+      },
+      {
+        "episode": 6,
+        "seed": 100008,
+        "language": "Lift the red and gold cylindrical can, put it in the rectangular basket with smooth surface, and carry the rectangular basket with smooth surface afterward."
+      },
+      {
+        "episode": 7,
+        "seed": 100009,
+        "language": "Use the left arm to insert the drink can with smooth red finish in the yellow basket; the other arm lifts the yellow basket."
+      },
+      {
+        "episode": 8,
+        "seed": 100010,
+        "language": "Use the right arm to set the Coca-Cola can in the basket with black handle; another arm lifts the basket with black handle."
+      },
+      {
+        "episode": 9,
+        "seed": 100011,
+        "language": "Pick the gold-decorated aluminum can with the left arm, set it in the wooden basket with curved handle, and lift the wooden basket with curved handle using another arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100012,
+        "language": "Grab the smooth brown can with rounded edges, place it in the bright yellow basket, and raise the bright yellow basket using the other arm."
+      },
+      {
+        "episode": 11,
+        "seed": 100013,
+        "language": "Use the right arm to place the smooth red can in the basket with handle; another arm lifts the basket with handle."
+      },
+      {
+        "episode": 12,
+        "seed": 100014,
+        "language": "Pick the gold-decorated aluminum can with the left arm, set it in the basket with arched black grip, and lift the basket with arched black grip using another arm."
+      },
+      {
+        "episode": 13,
+        "seed": 100015,
+        "language": "Pick the small soda can with lime graphics, set it in the brown basket with woven ridges, and lift the brown basket with woven ridges upward."
+      },
+      {
+        "episode": 14,
+        "seed": 100016,
+        "language": "Pick the smooth red can, set it in the wooden basket with curved handle, and lift the wooden basket with curved handle upward."
+      },
+      {
+        "episode": 15,
+        "seed": 100017,
+        "language": "Pick the metallic can with rounded edges, set it in the medium yellow basket with slots, then lift the medium yellow basket with slots."
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Use the right arm to put the red green can in the basket with arched black grip; another arm lifts the basket with arched black grip."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Grab the red can, place it in the rectangular yellow basket, and then lift the rectangular yellow basket."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Grab and drop the red soda can with green accents in the yellow basket, lift the yellow basket."
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Pick the red green can with one arm, place it in the yellow basket, and lift the yellow basket using another arm."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

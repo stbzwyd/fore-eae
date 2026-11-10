@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__stamp_seal",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "stamp_seal",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stamp_seal",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/stamp_seal.json",
+    "sha256": "867f4941304ab843f9c3c3cc6657174002af201b934def96c6febc07ff0d0fa7",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Use the stone seal with leaf designs to mark Brown"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use the seal with smooth yellow bottom to stamp Navy"
+      },
+      {
+        "episode": 2,
+        "seed": 100004,
+        "language": "Grab the small stone seal and press on Navy."
+      },
+      {
+        "episode": 3,
+        "seed": 100005,
+        "language": "Pick up the seal with rounded top and patterns, stamp Coral"
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Grab the handheld seal with yellow bottom with the right arm, press it onto Beige."
+      },
+      {
+        "episode": 5,
+        "seed": 100007,
+        "language": "the left arm holds the smooth rectangular seal, presses Beige"
+      },
+      {
+        "episode": 6,
+        "seed": 100008,
+        "language": "Grab the plastic seal with handle and press onto Coral"
+      },
+      {
+        "episode": 7,
+        "seed": 100009,
+        "language": "Use the seal with raised rounded edges to mark Teal"
+      },
+      {
+        "episode": 8,
+        "seed": 100010,
+        "language": "Hold the compact stone seal and press onto Coral"
+      },
+      {
+        "episode": 9,
+        "seed": 100011,
+        "language": "Grab the yellow seal with ridged grip, align it with Turquoise"
+      },
+      {
+        "episode": 10,
+        "seed": 100013,
+        "language": "Use the right arm, take the brown seal, and apply to Silver."
+      },
+      {
+        "episode": 11,
+        "seed": 100015,
+        "language": "Grab the rectangular stone seal with engraved top with the right arm, press it onto Indigo."
+      },
+      {
+        "episode": 12,
+        "seed": 100016,
+        "language": "Hold the brown rectangular seal with slanted edges with the left arm and stamp Silver"
+      },
+      {
+        "episode": 13,
+        "seed": 100017,
+        "language": "Press the red seal for stamping firmly onto Pink"
+      },
+      {
+        "episode": 14,
+        "seed": 100018,
+        "language": "Stamp the brown seal on Magenta"
+      },
+      {
+        "episode": 15,
+        "seed": 100020,
+        "language": "With the left arm, take the hand-sized rectangular brown seal and mark Blue."
+      },
+      {
+        "episode": 16,
+        "seed": 100024,
+        "language": "Grab the compact stone seal to press onto Cyan"
+      },
+      {
+        "episode": 17,
+        "seed": 100026,
+        "language": "the left arm holds the small stone seal, presses Orange"
+      },
+      {
+        "episode": 18,
+        "seed": 100027,
+        "language": "Take the rectangular seal block and stamp it on Gray."
+      },
+      {
+        "episode": 19,
+        "seed": 100028,
+        "language": "Pick the seal with sloped sides and apply it onto Gray."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

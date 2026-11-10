@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__shake_bottle_horizontally",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "shake_bottle_horizontally",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/shake_bottle_horizontally",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/shake_bottle_horizontally.json",
+    "sha256": "682b4a5a9b5aa5158fef451ea074e7fae3b94dcc7e1b6163a03870b59f9a0033",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Hold the smooth yellow plastic bottle with the right arm and shake horizontally."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Pick the smooth plastic bottle using the left arm and move it horizontally."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Using the right arm, shake the bottle with green cap horizontally."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Use the left arm to grab the bottle with blue cap and move it horizontally."
+      },
+      {
+        "episode": 4,
+        "seed": 100005,
+        "language": "Hold the medium plastic bottle with cap and shake it side to side."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Take hold of the green-capped bottle using the right arm and move horizontally."
+      },
+      {
+        "episode": 6,
+        "seed": 100009,
+        "language": "Lift the rounded bottle with printed details using the left arm and shake horizontally."
+      },
+      {
+        "episode": 7,
+        "seed": 100013,
+        "language": "Grab the hand-sized bottle with screw cap and move it side-to-side repeatedly."
+      },
+      {
+        "episode": 8,
+        "seed": 100015,
+        "language": "Shake the bottle with green cap from side to side."
+      },
+      {
+        "episode": 9,
+        "seed": 100018,
+        "language": "Take hold of the plastic bottle using the left arm and move horizontally."
+      },
+      {
+        "episode": 10,
+        "seed": 100020,
+        "language": "Pick the medium-sized bottle, then shake it horizontally."
+      },
+      {
+        "episode": 11,
+        "seed": 100021,
+        "language": "Shake the medium bottle with glossy surface smoothly without using the left arm reference."
+      },
+      {
+        "episode": 12,
+        "seed": 100023,
+        "language": "Shake the white-capped brown cylindrical bottle side-to-side after grabbing it."
+      },
+      {
+        "episode": 13,
+        "seed": 100025,
+        "language": "Pick the smooth brown bottle up and shake it horizontally."
+      },
+      {
+        "episode": 14,
+        "seed": 100027,
+        "language": "Shake the plastic bottle side-to-side after grabbing it."
+      },
+      {
+        "episode": 15,
+        "seed": 100028,
+        "language": "Use the left arm to hold the rectangular bottle with cylindrical neck and shake it sideways."
+      },
+      {
+        "episode": 16,
+        "seed": 100029,
+        "language": "Grab the yellow bottle with a green design using the left arm and move it side-to-side."
+      },
+      {
+        "episode": 17,
+        "seed": 100032,
+        "language": "Secure the light gray colored container bottle with the right arm, shake in horizontal motion."
+      },
+      {
+        "episode": 18,
+        "seed": 100033,
+        "language": "Shake the brown bottle with rounded rectangular shape smoothly without using the right arm reference."
+      },
+      {
+        "episode": 19,
+        "seed": 100035,
+        "language": "Shake the smooth brown bottle side-to-side after grabbing it."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}
