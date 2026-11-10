@@ -451,6 +451,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
     queue_root = E/'validation'/f'{group}_20261109'
     snapshot_key = group+'_eval'
     definitions = {j['name']:j for j in read(queue_root/'MANIFEST.json').get('jobs', [])}
+    final_manifest = read(queue_root/'final_20261110/FINAL_MANIFEST.json') if group == 'ioq' else {}
+    final_decision = read(queue_root/'final_20261110/DECISION.json') if group == 'ioq' else {}
+    definitions.update({j['name']: j for j in final_manifest.get('jobs', [])})
     selected = {}
     for node in snapshot.get(snapshot_key, []):
         for name, job in node.get('jobs', {}).items():
@@ -470,7 +473,7 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         start = read(queue_root/'jobs'/name/('attempt'+str(job.get('attempt',0)))/'STARTED.json')
         panel = definition.get('panel', '?')
         label = ('IOQ判读 / ' if group=='ioq' else '覆盖/种子验证 / ')+definition.get('model', name)+' / '+panel+' / '+name.split('__')[-1]
-        purpose_text = ('纯指令query与同步数P/完整瓶颈比较；added8作开发判读，held8仍锁定' if panel=='added8' else 'IOQ原步骤与整任务执行保持检查') if group=='ioq' else 'CF覆盖扩展与第二训练种子验证：细粒度跟随及原任务保持'
+        purpose_text = ('纯指令query与同步数P/完整瓶颈比较；added8作开发判读' if panel=='added8' else '开发判读已通过；held8两轮仅作一次最终报告' if panel=='held8' else 'IOQ原步骤与整任务执行保持检查') if group=='ioq' else 'CF覆盖扩展与第二训练种子验证：细粒度跟随及原任务保持'
         row = dict(host=job.get('host', node.get('host','?')), gpu=str(job.get('gpu','?')),
             name=label, workload='eval', purpose=purpose_text,
             progress=f"{summary.get('episodes',0)}/{summary.get('expected',20)} 场",
@@ -482,8 +485,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
             row['eta']='节点心跳过期/非所有者节点；'+row['progress']; uncertain.append(row)
     if selected:
         waiting = sum(v for k,v in counts.items() if k not in ('RUNNING','STARTING','COMPLETE','FAILED') and not k.startswith('PAUSED'))
-        queue_label = 'IOQ评测（51项登记）' if group=='ioq' else 'A/B覆盖与种子评测（102项；C/D暂停）'
-        queue_note = 'P9000/bn9000 added8两轮先跑；IOQ19项等最终权重校验；held8不在本轮' if group=='ioq' else '已就绪模型自动评测；当前结果与失败记录分开保留'
+        queue_label = f'IOQ评测（{len(definitions)}项登记）' if group=='ioq' else 'A/B覆盖与种子评测（102项；C/D暂停）'
+        final_note = ('开发判读已通过，held8两轮已放行' if final_manifest.get('jobs') else '开发判读未晋级，不跑held8' if final_decision.get('status') == 'NO_ADVANCE' else 'held8等added8两轮与core160判读，尚未派工')
+        queue_note = ('added8开发比较及原能力保持；'+final_note) if group=='ioq' else '已就绪模型自动评测；当前结果与失败记录分开保留'
         waits.append([queue_label, f"待派工/待权重 {waiting} 项", queue_note,
                       beijing(max((node.get('utc','') for node in snapshot.get(snapshot_key,[])),default=None))])
         for node in snapshot.get(snapshot_key,[]):

@@ -15,6 +15,8 @@ W = E / 'validation/coverage_20261109'
 sys.path.insert(0, str(E / 'eval/gpu_pool_20261104'))
 import common as c
 import admission
+sys.path.insert(0, str(HERE))
+import dispatch_policy_20261110 as dispatch_policy
 HOST = c.host_key()
 N = W / 'nodes' / HOST
 ENV_ERRORS = ('modulenotfounderror', 'importerror', 'connection reset', 'connection refused',
@@ -62,6 +64,9 @@ def refresh(job):
                 c.atomic(run / 'EXIT.json', dict(returncode=None, utc=c.utc(), reason='Owned runner and trainer disappeared'))
             return dict(status='RUNNING', host=started.get('host'), gpu=started.get('gpu'),
                         owner=started.get('owner'), attempt=attempt, summary=c.read(job['summary']))
+        external = dispatch_policy.external_assignment(job)
+        if external:
+            return dict(status='RESERVED_EXTERNAL', attempt=attempt, external_assignment=external)
         return dict(status='PENDING' if checkpoint_ready(job) else 'WAIT_VERIFIED_CHECKPOINT', attempt=attempt)
 
 
@@ -123,7 +128,11 @@ def launch(job, state, gpu):
         fcntl.flock(claim, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if refresh(job)['status'] != 'PENDING':
             return False
+        if not dispatch_policy.allow_new(job, HOST):
+            return False
         handles += gpu_locks(gpu)
+        if not dispatch_policy.allow_new(job, HOST):
+            return False
         run = directory / f"attempt{state['attempt']}"
         run.mkdir(exist_ok=True)
         descriptor = c.read(job['descriptor'])
@@ -167,7 +176,7 @@ def run():
             reserve = original_core_needs_slot()
             if reserve and free:
                 free = free[1:]
-            for job in sorted(pending, key=lambda j: j['priority']):
+            for job in sorted(pending, key=dispatch_policy.sort_key):
                 if not free:
                     break
                 if launch(job, states[job['name']], free[0]):

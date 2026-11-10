@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-10T06:21:34.208762+00:00",
+  "authorization": "claude-h202-fill-20261110; user requires environment and frozen scene/cache SHA before H20-2",
+  "status": "FALLBACK_A100",
+  "h20_s43_dispatch_allowed": false,
+  "models": [
+    "small8_20261109_plain_s43",
+    "small8_20261109_bn_s43"
+  ],
+  "reason": "H20-2 matches all eight core160 scene JSONs but lacks frozen held8 scenes/manifests, 160 expert.pkl files and two evaluator entry files",
+  "a100_queue": "validation/coverage_20261109/MANIFEST.json",
+  "a100_jobs": 34,
+  "h20_reservation_created": false,
+  "source_and_prior_results_preserved": true,
+  "reopen_requires": "fresh complete environment and frozen input SHA PASS plus atomic transfer of only unstarted jobs"
+}

@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-10T06:25:39.427033+00:00",
+  "status": "H20_GATE_FAIL",
+  "action": "FALLBACK_A100",
+  "snapshot_utc": "2026-11-10T06:20:40.091879+00:00",
+  "gpu_idle_count": 8,
+  "s43_weights_ready": true,
+  "core_scene_sha_matches": 8,
+  "checked_files": 237,
+  "present_sha_matches": 51,
+  "missing": 186,
+  "missing_by_kind": {
+    "held_manifest": 8,
+    "held_scene": 8,
+    "expert_manifest": 8,
+    "expert_cache": 160,
+    "eval_code": 2
+  },
+  "target_sim_imports": "PASS",
+  "target_policy_imports": "PASS",
+  "policy_versions_equal": true,
+  "source_sim_imports": "45 second batch timeout, not retested; not interpreted as environment corruption",
+  "offline_analysis_status": "WAIT_THREE_REFERENCE_CHECKPOINTS",
+  "missing_offline_reference_checkpoints": [
+    {
+      "model": "P9000",
+      "expected_h20_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000"
+    },
+    {
+      "model": "bn9000",
+      "expected_h20_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000"
+    },
+    {
+      "model": "expanded_bn",
+      "expected_h20_path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000"
+    }
+  ],
+  "offline_models_present": {
+    "expanded_plain": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+        "params_meta": true,
+        "assets": true,
+        "checkpoint_meta": true
+      }
+    ],
+    "ctrl42": [
+      {
+        "path": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/s3B_ctrl_5k_g8/5000",
+        "params_meta": true,
+        "assets": true,
+        "checkpoint_meta": false
+      }
+    ]
+  },
+  "probe_failures_retained": [
+    "TARGET_SHA_GPU.json: command ARG_MAX; not an environment failure",
+    "SOURCE_ENV.json/TARGET_ENV.json: generated marker replacement syntax error; not an environment failure",
+    "TARGET_ENV_ATTEMPT2.json: wrapper parenthesis typo; not an environment failure"
+  ],
+  "no_gpu_dispatch": true,
+  "no_rebuild_or_copy": true,
+  "evidence": "validation/h202_fill_20261110/COMPATIBILITY_RESULT.json"
+}
