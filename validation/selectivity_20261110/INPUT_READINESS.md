@@ -1,0 +1,9 @@
+# Selectivity analysis 1: existing implementation and inputs
+
+CPU inspection only; no inference or simulator was launched.
+
+- Existing reusable inference core: `eval/lang_sensitivity_20261106/probe.py`. It supplies identical Gaussian noise to original/empty/wrong-task instructions and measures output differences on the real14 action dimensions. It is usable as a building block, not the requested completed experiment.
+- Its frozen `PANEL.json` has160 observations across core8 (20/task), old4000-step model roles, no divergence/middle labels, and wrong-task rather than same-step counterfactual instructions. Hammer falls back to training-demo observations; the other tasks use the old expert cache.
+- Core input example: `eval/results/ck_heldout/e0/click_bell/episode000.json` has step ranges, original step captions and counterfactual captions. Companion NPZ has actual qpos, shot_frames and head/left/right RGB every10 frames. These observations can support a separately defined boundary panel; a step boundary must not be silently called the observed divergence of two counterfactual trajectories. The existing20/task selection does not establish20 per stratum.
+- Frozen held8 input pointed to by current descriptors is `validation/unseen_e0_20261106/scenes/<task>/expert/<task>/episodeNNN/expert.pkl`. Inspected adjust_bottle episode000 contains initial actor metadata, primitive annotations, motion-planner paths and a scalar, but no camera observations. Its MANIFEST records checkpoint-independent expert pickle SHA. This is replay material, not directly usable RGB input for the offline probe. No claim is made about every other cache on disk.
+- No new complete held8/core two-stratum panel or compatible five-model launcher has been produced in this CPU task. Running the old probe unmodified must not be labelled the new selectivity analysis.

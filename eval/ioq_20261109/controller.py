@@ -7,6 +7,7 @@ b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
 sys.path.insert(0,str(E/'eval'));import coverage_drain_20261109 as drain
 b.W=W;b.N=W/'nodes'/b.HOST;b.HERE=H;b.__file__=str(H/'controller.py')
 c=b.c
+dispatch_policy=b.dispatch_policy
 
 def checkpoint_ready(job):
  cp=Path(job['checkpoint'])
@@ -55,23 +56,26 @@ def run():
  N=b.N;N.mkdir(parents=True,exist_ok=True)
  with (N/'queue.lock').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-  jobs=c.read(W/'MANIFEST.json')['jobs']
-  assert all(j['panel']!='held8' for j in jobs)
   while True:
+   jobs=c.read(W/'MANIFEST.json')['jobs']
+   final=c.read(W/'final_20261110/FINAL_MANIFEST.json')
+   jobs+=final.get('jobs',[])
+   assert all(j['panel']!='held8' or j.get('final_report_only') for j in jobs)
    states={j['name']:b.refresh(j) for j in jobs}
    pending=[j for j in jobs if states[j['name']]['status']=='PENDING' and drain.allow_new('ioq',b.HOST,j)]
    snap=c.gpu_snapshot() if pending else {'cards':[],'idle_gpu_indices':[]}
    gate=resource_gate(snap);priority=priority_waiting();active=sum(s.get('status')=='RUNNING' and s.get('host')==b.HOST for s in states.values())
    free=snap['idle_gpu_indices'][:max(0,2-active)] if gate.startswith('ALLOW') and not priority and b.admission.allow_new_work() else []
    if b.original_core_needs_slot() and free:free=free[1:]
-   for j in sorted(pending,key=lambda x:x['priority']):
+   for j in sorted(pending,key=dispatch_policy.sort_key):
     if not free:break
     if b.launch(j,states[j['name']],free[0]):free.pop(0)
    for j in jobs:states[j['name']]['purpose']=j['purpose']
    c.atomic(N/'CURRENT.json',dict(utc=c.utc(),host=b.HOST,owner=c.identity(os.getpid()),phase='RUNNING_OR_WAITING',
       jobs=states,resource_gate=gate,protected_pending=priority,max_concurrent_jobs=2,held8='LOCKED_FINAL_REPORT',
       no_new_curveall_slot_consumed=True))
-   if all(x['status'] in ('COMPLETE','FAILED') for x in states.values()):c.atomic(N/'ALL_TERMINAL.json',dict(utc=c.utc(),jobs=states));return
+   decision=c.read(W/'final_20261110/DECISION.json').get('status')
+   if all(x['status'] in ('COMPLETE','FAILED') for x in states.values()) and (decision=='NO_ADVANCE' or final.get('jobs')):c.atomic(N/'ALL_TERMINAL.json',dict(utc=c.utc(),jobs=states));return
    time.sleep(20)
 b.run=run
 if __name__=='__main__':

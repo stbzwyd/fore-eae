@@ -1,0 +1,104 @@
+{
+  "utc": "2026-11-10T06:24:46.572565+00:00",
+  "comparisons": {
+    "plain4__plain8": {
+      "n": 160,
+      "first_success": 114,
+      "second_success": 105,
+      "second_wins": 18,
+      "second_losses": 27,
+      "delta_pp": -5.625,
+      "bootstrap95_pp": [
+        -13.750000000000002,
+        2.5
+      ],
+      "sign_two_sided_p": 0.23269319190831084,
+      "scene_and_protocol_fields_equal": {
+        "seed": true,
+        "language": true,
+        "replicate": true,
+        "execute": true,
+        "arm": true,
+        "variant": true,
+        "step_limit": true,
+        "rate": true,
+        "candidates": true,
+        "select": true
+      },
+      "same_host": false,
+      "hosts": [
+        "a100-1",
+        "a100-2"
+      ],
+      "status": "EXPLORATORY_DIFFERENT_A100_HOSTS_NOT_SAME_MACHINE_CONFIRMATION",
+      "bootstrap": "20000 paired episode resamples within each task; fixed task weights; RNG20261110; percentile CI",
+      "limitations": "One training seed. CI conditions on these tasks/scenes, and does not include training-seed or between-host uncertainty."
+    },
+    "plain4__plain16": {
+      "n": 160,
+      "first_success": 114,
+      "second_success": 106,
+      "second_wins": 19,
+      "second_losses": 27,
+      "delta_pp": -5.0,
+      "bootstrap95_pp": [
+        -12.5,
+        2.5
+      ],
+      "sign_two_sided_p": 0.3019956131896606,
+      "scene_and_protocol_fields_equal": {
+        "seed": true,
+        "language": true,
+        "replicate": true,
+        "execute": true,
+        "arm": true,
+        "variant": true,
+        "step_limit": true,
+        "rate": true,
+        "candidates": true,
+        "select": true
+      },
+      "same_host": false,
+      "hosts": [
+        "a100-1",
+        "a100-2"
+      ],
+      "status": "EXPLORATORY_DIFFERENT_A100_HOSTS_NOT_SAME_MACHINE_CONFIRMATION",
+      "bootstrap": "20000 paired episode resamples within each task; fixed task weights; RNG20261110; percentile CI",
+      "limitations": "One training seed. CI conditions on these tasks/scenes, and does not include training-seed or between-host uncertainty."
+    },
+    "plain8__plain16": {
+      "n": 160,
+      "first_success": 105,
+      "second_success": 106,
+      "second_wins": 22,
+      "second_losses": 21,
+      "delta_pp": 0.625,
+      "bootstrap95_pp": [
+        -6.875000000000001,
+        8.125
+      ],
+      "sign_two_sided_p": 1.0,
+      "scene_and_protocol_fields_equal": {
+        "seed": true,
+        "language": true,
+        "replicate": true,
+        "execute": true,
+        "arm": true,
+        "variant": true,
+        "step_limit": true,
+        "rate": true,
+        "candidates": true,
+        "select": true
+      },
+      "same_host": true,
+      "hosts": [
+        "a100-2",
+        "a100-2"
+      ],
+      "status": "scene_paired_same_host",
+      "bootstrap": "20000 paired episode resamples within each task; fixed task weights; RNG20261110; percentile CI",
+      "limitations": "One training seed. CI conditions on these tasks/scenes, and does not include training-seed or between-host uncertainty."
+    }
+  }
+}

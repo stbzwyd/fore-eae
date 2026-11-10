@@ -16,8 +16,11 @@ def route(argv,job):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpu',type=int,required=True);p.add_argument('--plan',action='store_true');a=p.parse_args();job=json.loads(a.job.read_text())
- if job.get('held8_locked') or job['ioq_panel']=='held8':raise ValueError('held8 final report is locked, not a selection job')
- step=job['ioq_panel']=='added8';source=E/('validation/scaleup_20261104/launch_eval.py' if step else 'eval/hard_pool_20261105/launch.py')
+ if job.get('held8_locked'):raise ValueError('held8 final report is locked, not a selection job')
+ if job['ioq_panel']=='held8':
+  from final_gate_20261110 import validate_final_job
+  validate_final_job(job)
+ step=job['ioq_panel'] in ('added8','held8');source=E/('validation/scaleup_20261104/launch_eval.py' if step else 'eval/hard_pool_20261105/launch.py')
  if a.plan:print(json.dumps(dict(source=str(source),service=str(SERVICE) if job['service']=='ioq' else job['service'],gpu_started=False)));return
  spec=importlib.util.spec_from_file_location('ioq_frozen_eval',source);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  runtime=dict(job)

@@ -1,0 +1,43 @@
+{
+  "entries": [
+    {
+      "evaluation_id": "selectivity_existing_cpu_20261110",
+      "name": "已存core覆盖配对、成功场景calls与铃日志核查",
+      "status": "COMPLETE_ANALYSIS",
+      "seed": "training42; replicate0",
+      "data_change": "只读既有结果；CF覆盖与数据量同时变化",
+      "eval_machine": "a100-1/plain4; a100-2/plain8/plain16/bn8/bn16",
+      "eval_batch": "Existing frozen core160 results; CPU analysis 20261110",
+      "eval_set_n": "160共同场景；bn4仍部分",
+      "panels": {},
+      "whole": "plain4/8/16=114/105/106; differences -5.625/-5/+0.625pp, all scene95CI include0",
+      "verdict": "plain4跨节点比较仅探索，不满足此次同机确认前提；成功calls按任务描述，物理失败原因UNKNOWN；铃CF元数据没有motion正例",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/PLAIN_COVERAGE_PAIRED.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/SUCCESS_CALLS.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/FAILURE_OBSERVABLES.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/BELL_LANGUAGE.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/SOURCE_CONTRACTS.json"
+      ],
+      "observed_utc": "2026-11-10T06:32:03.736788+00:00"
+    },
+    {
+      "evaluation_id": "h202_s43_environment_gate_20261110",
+      "name": "H20-2 s43评测迁移输入核对",
+      "status": "FAIL_FALLBACK_A100",
+      "seed": "43",
+      "data_change": "不改冻结面板与数据；无GPU新派工",
+      "eval_machine": "h20-2 checked; A100 original queue retained",
+      "eval_batch": "claude-h202-fill-20261110",
+      "eval_set_n": "237文件，51SHA相同，186缺失",
+      "panels": {},
+      "whole": "未启动H20行为评测；core8场景JSON SHA一致，held8输入/2执行文件缺失",
+      "verdict": "按用户要求留A100；CPU依赖import通过不替代完整场景/专家核对",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/h202_fill_20261110/FINAL_REPORT.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/h202_fill_20261110/PLACEMENT_DECISION.json"
+      ],
+      "observed_utc": "2026-11-10T06:32:03.736788+00:00"
+    }
+  ]
+}

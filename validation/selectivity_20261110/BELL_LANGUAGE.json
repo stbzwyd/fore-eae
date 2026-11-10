@@ -1,0 +1,189 @@
+{
+  "utc": "2026-11-10T06:24:46.572565+00:00",
+  "core_vs_blank": [
+    {
+      "episode": 20,
+      "seed": 30300000,
+      "core": "Click the metal bell with plastic parts's top center using the right arm.",
+      "blank_manifest_original": "Click the metal bell with plastic parts's top center using the right arm.",
+      "equal": true
+    },
+    {
+      "episode": 21,
+      "seed": 30300001,
+      "core": "Use the left arm to touch the small desk bell for tapping's top center.",
+      "blank_manifest_original": "Use the left arm to touch the small desk bell for tapping's top center.",
+      "equal": true
+    },
+    {
+      "episode": 22,
+      "seed": 30300002,
+      "core": "Click the top center of the small desk bell for tapping on table.",
+      "blank_manifest_original": "Click the top center of the small desk bell for tapping on table.",
+      "equal": true
+    },
+    {
+      "episode": 23,
+      "seed": 30300003,
+      "core": "Locate the white bell with black bottom and click its top center.",
+      "blank_manifest_original": "Locate the white bell with black bottom and click its top center.",
+      "equal": true
+    },
+    {
+      "episode": 24,
+      "seed": 30300004,
+      "core": "Click the designated center of the bell with protruding knob.",
+      "blank_manifest_original": "Click the designated center of the bell with protruding knob.",
+      "equal": true
+    },
+    {
+      "episode": 25,
+      "seed": 30300005,
+      "core": "Direct the left arm to touch the bell with protruding knob's top.",
+      "blank_manifest_original": "Direct the left arm to touch the bell with protruding knob's top.",
+      "equal": true
+    },
+    {
+      "episode": 26,
+      "seed": 30300006,
+      "core": "Click the compact tabletop bell's <top center> using the left arm",
+      "blank_manifest_original": "Click the compact tabletop bell's <top center> using the left arm",
+      "equal": true
+    },
+    {
+      "episode": 27,
+      "seed": 30300007,
+      "core": "Locate the bell with black flat base and click its top center.",
+      "blank_manifest_original": "Locate the bell with black flat base and click its top center.",
+      "equal": true
+    },
+    {
+      "episode": 28,
+      "seed": 30300008,
+      "core": "Use the right arm to press the white and black colored bell's top section.",
+      "blank_manifest_original": "Use the right arm to press the white and black colored bell's top section.",
+      "equal": true
+    },
+    {
+      "episode": 29,
+      "seed": 30300009,
+      "core": "Press the center top of the compact tabletop bell.",
+      "blank_manifest_original": "Press the center top of the compact tabletop bell.",
+      "equal": true
+    },
+    {
+      "episode": 30,
+      "seed": 30300010,
+      "core": "Click using the right arm on the white and black colored bell's center.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 31,
+      "seed": 30300011,
+      "core": "Command the right arm to press the compact tabletop bell's top.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 32,
+      "seed": 30300012,
+      "core": "Command the left arm to press the bell with protruding knob's top.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 33,
+      "seed": 30300013,
+      "core": "Click the designated center of the rounded bell with flat black part.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 34,
+      "seed": 30300014,
+      "core": "Tap the top center of the blue bell.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 35,
+      "seed": 30300015,
+      "core": "Click the rounded bell with flat black part at its top center on table.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 36,
+      "seed": 30300016,
+      "core": "Push the center of the bell with metallic top and plastic base using the left arm.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 37,
+      "seed": 30300017,
+      "core": "Press the center of the flat-topped bell using the left arm.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 38,
+      "seed": 30300018,
+      "core": "Press the specified top area of the bell with protruding knob.",
+      "blank_manifest_original": null,
+      "equal": false
+    },
+    {
+      "episode": 39,
+      "seed": 30300019,
+      "core": "Direct the right arm to click the top of the round bell.",
+      "blank_manifest_original": null,
+      "equal": false
+    }
+  ],
+  "cf_training": {
+    "plain4": {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/packs/curve4/segments.json",
+      "sha256": "362ab9cbdd3965e34596a26f40c8fa729631c2a8a713885b7010b74319dc6080",
+      "bell_segments": 0,
+      "by_kind": {},
+      "captions": {}
+    },
+    "small8": {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/dev8_ep0_29_plus_motion_collection_v2_20261026T071319Z/segments.json",
+      "sha256": "48de59434c61ce577369afbe3c626789acc054e7b58b73541228b7b52dbb5a28",
+      "bell_segments": 118,
+      "by_kind": {
+        "true": 89,
+        "arm": 29
+      },
+      "captions": {
+        "move the right gripper above the bell": 28,
+        "move the left gripper above the bell": 30,
+        "press the bell with the right arm": 13,
+        "raise the right arm": 13,
+        "press the bell with the left arm": 17,
+        "raise the left arm": 17
+      }
+    },
+    "expanded16": {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1/segments.json",
+      "sha256": "e79462920c96e0c0ea40de57cc3a91a65b3543bc18e2096c8b436e01389dc03c",
+      "bell_segments": 313,
+      "by_kind": {
+        "true": 238,
+        "arm": 75
+      },
+      "captions": {
+        "move the right gripper above the bell": 77,
+        "move the left gripper above the bell": 76,
+        "press the bell with the right arm": 38,
+        "raise the right arm": 38,
+        "press the bell with the left arm": 42,
+        "raise the left arm": 42
+      }
+    }
+  },
+  "conclusion": "core and blank ORIGINAL instructions identical on their10 overlapping scenes. CF captions are step instructions, so differ in scope from full-task commands; this by itself is not a mismatch bug or proof of interference. Standard50-task training text not exhaustively audited here."
+}
