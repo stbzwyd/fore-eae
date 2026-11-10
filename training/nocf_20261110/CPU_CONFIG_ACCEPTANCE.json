@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-10T07:06:01.851098+00:00",
+  "host": "dsw-256309-594799c9bb-hrf9t",
+  "checks": [
+    "four stage configs exactly match reference except explicit name/seed/initialization path",
+    "zero-CF raw source guard rejects CF markers and environment fallback"
+  ],
+  "diffs": [
+    {
+      "name": "nocf_20261110_plain_s42",
+      "stage": "s1",
+      "reference": "small8_20261109_plain_s43",
+      "differences": {
+        "exp_name": {
+          "reference_s43": "'small8_20261109_plain_s43_s1'",
+          "nocf_s42": "'nocf_20261110_plain_s42_s1'"
+        },
+        "seed": {
+          "reference_s43": "43",
+          "nocf_s42": "42"
+        }
+      },
+      "data_difference": {
+        "cf_fraction": [
+          0.25,
+          0.0
+        ],
+        "cf_demos": [
+          "old small8 pack",
+          null
+        ]
+      },
+      "explanation": "Seed43->42 is explicitly authorized; same stage schedule, base source, optimizer and FM model."
+    },
+    {
+      "name": "nocf_20261110_plain_s42",
+      "stage": "main",
+      "reference": "small8_20261109_plain_s43",
+      "differences": {
+        "exp_name": {
+          "reference_s43": "'small8_20261109_plain_s43'",
+          "nocf_s42": "'nocf_20261110_plain_s42'"
+        },
+        "weight_loader.params_path": {
+          "reference_s43": "'/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43_s1/1000/params'",
+          "nocf_s42": "'/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42_s1/1000/params'"
+        },
+        "seed": {
+          "reference_s43": "43",
+          "nocf_s42": "42"
+        }
+      },
+      "data_difference": {
+        "cf_fraction": [
+          0.25,
+          0.0
+        ],
+        "cf_demos": [
+          "old small8 pack",
+          null
+        ]
+      },
+      "explanation": "Seed43->42 is explicitly authorized; same stage schedule, base source, optimizer and FM model."
+    },
+    {
+      "name": "nocf_20261110_bn_s42",
+      "stage": "s1",
+      "reference": "small8_20261109_bn_s43",
+      "differences": {
+        "exp_name": {
+          "reference_s43": "'small8_20261109_bn_s43_s1'",
+          "nocf_s42": "'nocf_20261110_bn_s42_s1'"
+        },
+        "weight_loader.seed": {
+          "reference_s43": "43",
+          "nocf_s42": "42"
+        },
+        "seed": {
+          "reference_s43": "43",
+          "nocf_s42": "42"
+        }
+      },
+      "data_difference": {
+        "cf_fraction": [
+          0.25,
+          0.0
+        ],
+        "cf_demos": [
+          "old small8 pack",
+          null
+        ]
+      },
+      "explanation": "Seed43->42 is explicitly authorized; same stage schedule, base source, optimizer and FM model."
+    },
+    {
+      "name": "nocf_20261110_bn_s42",
+      "stage": "main",
+      "reference": "small8_20261109_bn_s43",
+      "differences": {
+        "exp_name": {
+          "reference_s43": "'small8_20261109_bn_s43'",
+          "nocf_s42": "'nocf_20261110_bn_s42'"
+        },
+        "weight_loader.params_path": {
+          "reference_s43": "'/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_bn_s43_s1/1000/params'",
+          "nocf_s42": "'/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42_s1/1000/params'"
+        },
+        "weight_loader.seed": {
+          "reference_s43": "43",
+          "nocf_s42": "42"
+        },
+        "seed": {
+          "reference_s43": "43",
+          "nocf_s42": "42"
+        }
+      },
+      "data_difference": {
+        "cf_fraction": [
+          0.25,
+          0.0
+        ],
+        "cf_demos": [
+          "old small8 pack",
+          null
+        ]
+      },
+      "explanation": "Seed43->42 is explicitly authorized; same stage schedule, base source, optimizer and FM model."
+    }
+  ],
+  "actual_first200_status": "PENDING_REAL_TRAINING",
+  "source_sha256": {
+    "zero_cf_data.py": "343c1b83acae461db017a1bb55eab2cba05015f6b6e72c62ded0659d6c829a77",
+    "worker.py": "c9bdb4e84e76c43e61cc06cd0166c312bd8d5a2d0d35b2b6877ff646a087b0b5",
+    "train_runner.py": "251d9aea51f4be2fec2380bb8f29a6a495a05909f3529fb5b56d7a80c433c147",
+    "launch.py": "061b3a51578f0c3b8b606877e6e865709d06db58afd00f1ec8316ec5c8e81085",
+    "deploy.py": "3b3966d2d9d7559c20d610f9c1d5aed6659b87f9514b72acba173da6a34e399b",
+    "check_config.py": "4a5c63dc36ed16c601f96479b6f92b22a806f9ec93340b1f442d985450cc51a0",
+    "start_workers.py": "bcd356056520a929c36031eaeaa3c753d4a5578336b8f1f2153105173764de60"
+  }
+}

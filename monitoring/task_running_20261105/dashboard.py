@@ -132,6 +132,9 @@ def get_remote():
         'result["ioq_training"] = batch["collect"]('+repr(str(E))+
         ', shared="/data/yandong.wang/workspace/fore/h20_shared_20261104", canonical='+
         repr('/home/yandong.wang/a100root'+str(E))+', rel="training/textquery_20261109")\n'
+        'result["nocf_training"] = batch["collect"]('+repr(str(E))+
+        ', shared="/data/yandong.wang/workspace/fore/h20_shared_20261104", canonical='+
+        repr('/home/yandong.wang/a100root'+str(E))+', rel="training/nocf_20261110")\n'
         'print(json.dumps(result, ensure_ascii=False))\n')
     command = ['python3', '-c', code]
     argv = ['/home/yandong.wang/.local/bin/fore-remote', 'h20-4', '--purpose', 'status',
@@ -219,8 +222,11 @@ def collect():
     return dict(observed_utc=utc(), fleet=fleet, native={'a100-3':local, 'h20-4':remote}, push_recovery=recovery,
                 coverage_training=coverage_probe.collect(E),
                 ioq_training=coverage_probe.collect(E, rel="training/textquery_20261109"),
+                nocf_training=coverage_probe.collect(E, rel="training/nocf_20261110"),
                 ioq_eval=[read(p) for p in (E/"validation/ioq_20261109/nodes").glob("*/CURRENT.json")],
                 coverage_eval=[read(p) for p in (E/"validation/coverage_20261109/nodes").glob("*/CURRENT.json")],
+                closed_loop_eval=[read(p) for p in (E/"validation/closed_loop_20261110/nodes").glob("*/CURRENT.json")],
+                selectivity_eval=[read(p) for p in (E/"validation/selectivity_20261110/nodes").glob("*/CURRENT.json")],
                 unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
                     progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
                 p_continuation=read(E/'training/p_continue_20261107/runtime/CURRENT.json'),
@@ -332,7 +338,9 @@ def coverage_rows(snapshot, now):
     sources = [(snapshot.get('coverage_training', {}), False),
                (remote.get('coverage_training', {}), True),
                (snapshot.get('ioq_training', {}), False),
-               (remote.get('ioq_training', {}), True)]
+               (remote.get('ioq_training', {}), True),
+               (snapshot.get('nocf_training', {}), False),
+               (remote.get('nocf_training', {}), True)]
     selected = {}
     for source, is_remote in sources:
         transport_ok = (age(source.get('observed_utc'), now) <= MAX_AGE and
@@ -363,6 +371,9 @@ def coverage_rows(snapshot, now):
         elif group == 'IOQ':
             label = 'IOQ纯指令query 瓶颈 s42'
             purpose_text = '技能query只读取指令文字；检验同预算下的细粒度跟随与原执行保持'
+        elif group == 'R1':
+            label = 'R1 无CF '+model+' s42'
+            purpose_text = '100%同源基础数据：区分CF混合的作用与双路结构自身的执行收益'
         elif group == 'D':
             label += ' Muon'
             purpose_text = 'Transformer矩阵Muon小试，其余AdamW；仅开发集探索，50步不代表无遗忘'
@@ -394,7 +405,8 @@ def coverage_rows(snapshot, now):
                 waits.append([label, '已注册，节点状态待读取（未确认占卡）', purpose_text, beijing(observed)])
             continue
         if status == 'QUEUED':
-            waits.append([label, '已注册，待就绪/空卡', purpose_text+'；S1 1000＋主训练9000；A>B>C>D', beijing(observed)])
+            order = '；H20-2两组4卡独立等真空闲，前200批CF=0' if group == 'R1' else '；A>B>C>D'
+            waits.append([label, '已注册，待就绪/空卡', purpose_text+'；S1 1000＋主训练9000'+order, beijing(observed)])
             continue
         if status in ('ASSIGNED', 'TRANSITION'):
             assigned = ','.join(map(str, job.get('gpus', []))) or '?'
@@ -433,6 +445,8 @@ def coverage_rows(snapshot, now):
             if not current_gpu:
                 row['progress'] += '；按分配卡与STEP核实（GPU PID未直接匹配）'
             row['eta'] = eta(dict(progress={'episodes':step, 'expected':total}, started_utc=job.get('started_utc')), now)
+            if group == 'R1' and isinstance(step, int) and step < 200:
+                row['eta'] = '冒烟后用正式阶段前200步估时' if stage == 'smoke50' else '待本阶段前200步实测；不按旧臂速度报时'
             if isinstance(total, int) and step >= total:
                 row['eta'] = '更新完成，等待本阶段保存/收尾'
             running.append(row)
@@ -448,7 +462,7 @@ def coverage_rows(snapshot, now):
 
 def ioq_eval_rows(snapshot, now, group='ioq'):
     """Read the existing shared A100 node receipts; never start eval or SSH."""
-    queue_root = E/'validation'/f'{group}_20261109'
+    queue_root = E/'validation'/(f'{group}_20261110' if group in ('closed_loop','selectivity') else f'{group}_20261109')
     snapshot_key = group+'_eval'
     definitions = {j['name']:j for j in read(queue_root/'MANIFEST.json').get('jobs', [])}
     final_manifest = read(queue_root/'final_20261110/FINAL_MANIFEST.json') if group == 'ioq' else {}
@@ -470,15 +484,32 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         definition = definitions.get(name, {})
         summary = read(definition.get('summary', '')) or job.get('summary') or {}
         if summary.get('complete'): continue
+        if group == 'selectivity':
+            descriptor = read(definition.get('descriptor',''))
+            progress = read(Path(descriptor.get('out','/__missing__'))/('attempt'+str(job.get('attempt',0)))/'PROGRESS.json')
+            summary = dict(summary, episodes=progress.get('done',0), expected=progress.get('total',320))
         start = read(queue_root/'jobs'/name/('attempt'+str(job.get('attempt',0)))/'STARTED.json')
         panel = definition.get('panel', '?')
         label = ('IOQ判读 / ' if group=='ioq' else '覆盖/种子验证 / ')+definition.get('model', name)+' / '+panel+' / '+name.split('__')[-1]
         purpose_text = ('纯指令query与同步数P/完整瓶颈比较；added8作开发判读' if panel=='added8' else '开发判读已通过；held8两轮仅作一次最终报告' if panel=='held8' else 'IOQ原步骤与整任务执行保持检查') if group=='ioq' else 'CF覆盖扩展与第二训练种子验证：细粒度跟随及原任务保持'
+        if group == 'closed_loop':
+            label = '闭环补测 / '+definition.get('model', name)+' / '+panel
+            purpose_text = {'core160':'同场景原任务执行：补齐B0起点及无CF对照',
+                'held160':'未给CF示范任务的整任务执行，原指令8任务×20场',
+                'hard3':'无CF对照在三个随机化任务上的原能力',
+                'blank80':'无CF对照原/空指令语言依赖',
+                'held8_r0':'无CF对照在CF未见任务上换命令的步骤跟随'}.get(panel, definition.get('purpose','闭环补测'))
+        elif group == 'selectivity':
+            label = '选择性响应离线分析 / '+definition.get('model', name)
+            purpose_text = 'core步骤边界/中段代理分层；不含held8，不是行为成功率'
         row = dict(host=job.get('host', node.get('host','?')), gpu=str(job.get('gpu','?')),
             name=label, workload='eval', purpose=purpose_text,
             progress=f"{summary.get('episodes',0)}/{summary.get('expected',20)} 场",
             started=beijing(start.get('utc')), observed=beijing(node.get('utc')),
             eta=eta(dict(progress=summary,started_utc=start.get('utc')), now))
+        if group == 'selectivity':
+            row['workload']='offline_probe'
+            row['progress']=f"{summary['episodes']}/{summary['expected']} 帧"
         if age(node.get('utc'),now)<=MAX_AGE and job.get('host')==node.get('host'):
             running.append(row)
         else:
@@ -488,6 +519,12 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         queue_label = f'IOQ评测（{len(definitions)}项登记）' if group=='ioq' else 'A/B覆盖与种子评测（102项；C/D暂停）'
         final_note = ('开发判读已通过，held8两轮已放行' if final_manifest.get('jobs') else '开发判读未晋级，不跑held8' if final_decision.get('status') == 'NO_ADVANCE' else 'held8等added8两轮与core160判读，尚未派工')
         queue_note = ('added8开发比较及原能力保持；'+final_note) if group=='ioq' else '已就绪模型自动评测；当前结果与失败记录分开保留'
+        if group == 'closed_loop':
+            queue_label = f'闭环补测（{len(definitions)}项登记）'
+            queue_note = 'B0 core→无CF core/hard→held160；无CF权重未就绪不阻塞现有模型'
+        elif group == 'selectivity':
+            queue_label = '选择性响应离线分析（5模型）'
+            queue_note = '低于主线/s43/IOQ；每机至多1卡；held8缺RGB，不算完成'
         waits.append([queue_label, f"待派工/待权重 {waiting} 项", queue_note,
                       beijing(max((node.get('utc','') for node in snapshot.get(snapshot_key,[])),default=None))])
         for node in snapshot.get(snapshot_key,[]):
@@ -507,6 +544,10 @@ def render(snapshot, now=None):
     running.extend(ioq_running); uncertain.extend(ioq_uncertain); waits.extend(ioq_waits)
     eval_running, eval_uncertain, eval_waits = ioq_eval_rows(snapshot, now, group='coverage')
     running.extend(eval_running); uncertain.extend(eval_uncertain); waits.extend(eval_waits)
+    closed_running, closed_uncertain, closed_waits = ioq_eval_rows(snapshot, now, group='closed_loop')
+    running.extend(closed_running); uncertain.extend(closed_uncertain); waits.extend(closed_waits)
+    probe_running, probe_uncertain, probe_waits = ioq_eval_rows(snapshot, now, group='selectivity')
+    running.extend(probe_running); uncertain.extend(probe_uncertain); waits.extend(probe_waits)
     coverage = {}
     for host, native in snapshot.get('native', {}).items():
         fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')
@@ -763,6 +804,7 @@ def render(snapshot, now=None):
     training_count = sum(row.get('workload') == 'train' for row in running)
     initializing_count = sum(row.get('workload') == 'train_init' for row in running)
     eval_count = sum(row.get('workload') == 'eval' for row in running)
+    probe_count = sum(row.get('workload') == 'offline_probe' for row in running)
     data_cards = {(row['host'], gpu) for row in running if row.get('workload') == 'data'
                   for gpu in row['gpu'].split(',') if gpu.isdigit()}
     data_summary = (f'数据采集已确认 {len(data_cards)} 张GPU；'
@@ -770,7 +812,7 @@ def render(snapshot, now=None):
                     if data_unknown_hosts else f'数据采集使用 {len(data_cards)} 张GPU')
     lines = ['# 当前运行任务', '',
              f"更新时间：**{dt.datetime.fromtimestamp(now, BEIJING).strftime('%Y-%m-%d %H:%M:%S')}（北京）**。每5分钟自动刷新。",
-             '', f'已确认：**训练更新 {training_count} 项，训练初始化 {initializing_count} 项，评测 {eval_count} 项；{data_summary}**。未核实项不计，不能据此判断采集已停止。',
+             '', f'已确认：**训练更新 {training_count} 项，训练初始化 {initializing_count} 项，评测 {eval_count} 项，离线推理 {probe_count} 项；{data_summary}**。未核实项不计，不能据此判断采集已停止。',
              '', '这里只记录当前工作、目的和进度；不汇总历史成功率。完成的任务自动移出。', '',
              '## 正在运行的实验', '',
              '| 机器 / GPU | 实验 | 要回答的问题或目的 | 当前进度 | 开始（北京） | 预计结束（北京） | 最近确认 |',

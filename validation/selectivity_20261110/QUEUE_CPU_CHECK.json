@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "checks": [
+    "five_existing_models_fixed_core_proxy_panel_no_training_or_simulation",
+    "mainline_ready_jobs_precede_probe_and_probe_precedes_full50",
+    "five_launch_plans_no_gpu_and_unique_attempt_output_retention"
+  ],
+  "plans": [
+    {
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/probe.py",
+        "--role",
+        "P9000",
+        "--out",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/P9000/descriptors"
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/P9000/summary.json",
+      "gpu_started": false
+    },
+    {
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/probe.py",
+        "--role",
+        "bn9000",
+        "--out",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/bn9000/descriptors"
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/bn9000/summary.json",
+      "gpu_started": false
+    },
+    {
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/probe.py",
+        "--role",
+        "expanded_plain",
+        "--out",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/expanded_plain/descriptors"
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/expanded_plain/summary.json",
+      "gpu_started": false
+    },
+    {
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/probe.py",
+        "--role",
+        "expanded_bn",
+        "--out",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/expanded_bn/descriptors"
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/expanded_bn/summary.json",
+      "gpu_started": false
+    },
+    {
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/selectivity_20261110/probe.py",
+        "--role",
+        "ctrl42",
+        "--out",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/ctrl42/descriptors"
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/ctrl42/summary.json",
+      "gpu_started": false
+    }
+  ],
+  "gpu_started": false
+}

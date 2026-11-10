@@ -1,0 +1,77 @@
+{
+  "registered_utc": "2026-11-10T07:10:00+00:00",
+  "authorization": [
+    "claude-overall-review-20261110",
+    "claude-r1-both-h202-20261110",
+    "claude-story-closed-loop-20261110"
+  ],
+  "host_pin": "h20-2",
+  "host_id": "dsw-256309-594799c9bb-hrf9t",
+  "priority": "both arms simultaneous on H20-2; plain GPUs 0-3, bn GPUs 4-7",
+  "jobs": [
+    {
+      "name": "nocf_20261110_plain_s42",
+      "priority": 0,
+      "group": "R1",
+      "dataset": "nocf",
+      "model": "plain",
+      "seed": 42,
+      "query_count": 0,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/DATA_MANIFEST.json",
+      "eval_panels": [
+        "core160",
+        "hard3",
+        "blank_original",
+        "blank_empty",
+        "held8_r0",
+        "held160"
+      ],
+      "held8_locked": false,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.0,
+      "pinned_gpus": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "nocf_20261110_bn_s42",
+      "priority": 1,
+      "group": "R1",
+      "dataset": "nocf",
+      "model": "bottleneck",
+      "seed": 42,
+      "query_count": 32,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/DATA_MANIFEST.json",
+      "eval_panels": [
+        "core160",
+        "hard3",
+        "blank_original",
+        "blank_empty",
+        "held8_r0",
+        "held160"
+      ],
+      "held8_locked": false,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.0,
+      "pinned_gpus": [
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}

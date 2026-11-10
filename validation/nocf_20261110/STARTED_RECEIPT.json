@@ -1,0 +1,103 @@
+{
+  "utc": "2026-11-10T07:10:29.846481+00:00",
+  "status": "BOTH_SMOKE_RUNNING",
+  "host": "h20-2",
+  "assigned_gpus": {
+    "nocf_20261110_plain_s42": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "nocf_20261110_bn_s42": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "cpu_config_status": "PASS",
+  "first200_actual_status": "PENDING_FORMAL_S1",
+  "metrics": {
+    "runtime/metrics/nocf_20261110_bn_s42_s1_smoke50_20261110T070629_646175Z/STEP.json": {
+      "step": 2,
+      "finite": true,
+      "metrics": {
+        "fm_loss": 0.1842377483844757,
+        "grad_norm": 4.685428142547607,
+        "loss": 0.1842377483844757,
+        "param_norm": 1806.6527099609375
+      },
+      "checked_leaves": 564,
+      "groups": [
+        "params_before",
+        "opt_state_before",
+        "ema_before",
+        "grads",
+        "updates",
+        "opt_state_after",
+        "params_after",
+        "ema_after"
+      ],
+      "first_nonfinite_leaf": null,
+      "nonfinite_leaves": [],
+      "nonfinite_metrics": {},
+      "utc": "2026-11-10T07:10:25.811549+00:00"
+    },
+    "runtime/metrics/nocf_20261110_plain_s42_s1_smoke50_20261110T070629_645235Z/STEP.json": {
+      "step": 10,
+      "finite": true,
+      "metrics": {
+        "fm_loss": 0.0018982301698997617,
+        "grad_norm": 0.02384786121547222,
+        "loss": 0.0018982301698997617,
+        "param_norm": 1805.5521240234375
+      },
+      "checked_leaves": 544,
+      "groups": [
+        "params_before",
+        "opt_state_before",
+        "ema_before",
+        "grads",
+        "updates",
+        "opt_state_after",
+        "params_after",
+        "ema_after"
+      ],
+      "first_nonfinite_leaf": null,
+      "nonfinite_leaves": [],
+      "nonfinite_metrics": {},
+      "utc": "2026-11-10T07:10:10.920747+00:00"
+    }
+  },
+  "cf_audit": {
+    "runtime/metrics/nocf_20261110_bn_s42_s1_smoke50_20261110T070629_646175Z/CF_SAMPLE_AUDIT.json": {
+      "status": "OBSERVING_ZERO_CF",
+      "utc": "2026-11-10T07:08:08.430106+00:00",
+      "consumed_batches": 1,
+      "consumed_samples": 64,
+      "cf_samples": 0,
+      "base_samples": 64,
+      "cf_dataset_constructed": false,
+      "raw_source_checked": true,
+      "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+    },
+    "runtime/metrics/nocf_20261110_plain_s42_s1_smoke50_20261110T070629_645235Z/CF_SAMPLE_AUDIT.json": {
+      "status": "OBSERVING_ZERO_CF",
+      "utc": "2026-11-10T07:10:08.454064+00:00",
+      "consumed_batches": 10,
+      "consumed_samples": 640,
+      "cf_samples": 0,
+      "base_samples": 640,
+      "cf_dataset_constructed": false,
+      "raw_source_checked": true,
+      "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+    }
+  },
+  "gpu": "0, 68233, 100\n1, 68231, 100\n2, 68231, 100\n3, 68231, 99\n4, 68253, 100\n5, 68249, 100\n6, 68249, 100\n7, 68249, 100\n",
+  "next": "smoke50 -> S1 1000 -> reset optimizer -> main9000 automatically; actual CF >0 stops arm",
+  "checkpoint_after_formal": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/<name>/9000",
+  "runtime": "training/nocf_20261110/runtime",
+  "source_freeze": "validation/nocf_20261110/LOCAL_SOURCE_FROZEN.json",
+  "concurrent_writer_note": "Unattributed wrapper edits preserved under concurrent_writer_snapshot_0710; spawn-incompatible local classes and incomplete event contract repaired before the first sampled batch. Existing CPU singleton reused; no duplicate controllers."
+}

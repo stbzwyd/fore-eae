@@ -1,0 +1,71 @@
+{
+  "utc": "2026-11-10T07:17:58.484043+00:00",
+  "status": "THREE_A100_CPU_QUEUES_STARTED",
+  "nodes": {
+    "a100-1": {
+      "start": {
+        "status": "CPU_SUPERVISOR_STARTED",
+        "utc": "20261110T071709Z",
+        "pid": 2278061,
+        "host": "deepx-a100-40g-1",
+        "gpu_process_signals": 0
+      },
+      "heartbeat": "2026-11-10T07:17:48.173678+00:00",
+      "counts": {
+        "PENDING": 5
+      },
+      "active": [],
+      "higher_priority_count": {
+        "selectivity1110_P9000": 36,
+        "selectivity1110_bn9000": 36,
+        "selectivity1110_expanded_plain": 36,
+        "selectivity1110_expanded_bn": 36,
+        "selectivity1110_ctrl42": 36
+      }
+    },
+    "a100-2": {
+      "start": {
+        "status": "CPU_SUPERVISOR_STARTED",
+        "utc": "20261110T071709Z",
+        "pid": 2287910,
+        "host": "deepx-a100-40g-2",
+        "gpu_process_signals": 0
+      },
+      "heartbeat": "2026-11-10T07:17:47.440573+00:00",
+      "counts": {
+        "PENDING": 5
+      },
+      "active": [],
+      "higher_priority_count": {
+        "selectivity1110_P9000": 42,
+        "selectivity1110_bn9000": 42,
+        "selectivity1110_expanded_plain": 42,
+        "selectivity1110_expanded_bn": 42,
+        "selectivity1110_ctrl42": 42
+      }
+    },
+    "a100-3": {
+      "start": {
+        "status": "CPU_SUPERVISOR_STARTED",
+        "utc": "20261110T071709Z",
+        "pid": 1279897,
+        "host": "deepx-a100-40g-3",
+        "gpu_process_signals": 0
+      },
+      "heartbeat": "2026-11-10T07:17:53.652732+00:00",
+      "counts": {
+        "PENDING": 5
+      },
+      "active": [],
+      "higher_priority_count": {
+        "selectivity1110_P9000": 67,
+        "selectivity1110_bn9000": 67,
+        "selectivity1110_expanded_plain": 67,
+        "selectivity1110_expanded_bn": 67,
+        "selectivity1110_ctrl42": 67
+      }
+    }
+  },
+  "new_registered": 5,
+  "gpu_processes_signalled": 0
+}
