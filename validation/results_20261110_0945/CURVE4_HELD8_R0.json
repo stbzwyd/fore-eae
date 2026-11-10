@@ -1,0 +1,300 @@
+{
+  "utc": "2026-11-10T01:46:17.110919+00:00",
+  "status": "COMPLETE",
+  "tasks": [
+    "adjust_bottle",
+    "place_shoe",
+    "place_object_stand",
+    "stack_blocks_three",
+    "stack_bowls_two",
+    "shake_bottle",
+    "rotate_qrcode",
+    "move_playingcard_away"
+  ],
+  "scenes": 160,
+  "noise_replicate": 0,
+  "training_seed": 42,
+  "models": [
+    "curve4_20261109_plain_s42"
+  ],
+  "panels": {
+    "arm": {
+      "n": 73,
+      "n_scenes": 73,
+      "means": {
+        "curve4_20261109_plain_s42": 0.8904109589041096
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.821917808219178,
+          0.958904109589041
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 73,
+      "successes": {
+        "curve4_20261109_plain_s42": 65
+      },
+      "status": "COMPLETE"
+    },
+    "object_endpoint": {
+      "n": 78,
+      "n_scenes": 49,
+      "means": {
+        "curve4_20261109_plain_s42": 0.3717948717948718
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.26373626373626374,
+          0.4923134328358209
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 78,
+      "successes": {
+        "curve4_20261109_plain_s42": 29
+      },
+      "status": "COMPLETE"
+    },
+    "grasp_push": {
+      "n": 220,
+      "n_scenes": 160,
+      "means": {
+        "curve4_20261109_plain_s42": 0.10909090909090909
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0707886632100113,
+          0.15122342805996863
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 220,
+      "successes": {
+        "curve4_20261109_plain_s42": 24
+      },
+      "status": "COMPLETE"
+    },
+    "step": {
+      "n": 820,
+      "n_scenes": 160,
+      "means": {
+        "curve4_20261109_plain_s42": 0.8182926829268292
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.7487530104690597,
+          0.8798672349489125
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 820,
+      "successes": {
+        "curve4_20261109_plain_s42": 671
+      },
+      "status": "COMPLETE"
+    },
+    "all_motion": {
+      "n": 300,
+      "n_scenes": 160,
+      "means": {
+        "curve4_20261109_plain_s42": 0.08
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.05182803496724287,
+          0.11184266280107047
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0
+      },
+      "successes": {
+        "curve4_20261109_plain_s42": 24
+      },
+      "status": "COMPLETE"
+    },
+    "remaining_motion": {
+      "n": 80,
+      "n_scenes": 60,
+      "means": {
+        "curve4_20261109_plain_s42": 0.0
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0
+      },
+      "successes": {
+        "curve4_20261109_plain_s42": 0
+      },
+      "status": "COMPLETE"
+    }
+  },
+  "diagnostics": [
+    {
+      "task_diagnostics": [
+        {
+          "loaded": 220,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 360,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 280,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 1104,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 707,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 720,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 220,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 240,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        }
+      ]
+    }
+  ],
+  "expert_feasible_and_nontrivial": true,
+  "no_partial_task_included": true
+}

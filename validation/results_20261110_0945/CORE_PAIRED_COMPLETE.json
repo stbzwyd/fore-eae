@@ -1,0 +1,111 @@
+{
+  "common": 160,
+  "plain": 106,
+  "bn": 122,
+  "bn_wins": 27,
+  "bn_losses": 11,
+  "plain_progress": {
+    "name": "expandedplain_20261109_core_e1_r0",
+    "complete": true,
+    "episodes": 160,
+    "expected": 160,
+    "successes": 106,
+    "success_rate": 0.6625,
+    "calls": 2186,
+    "aborts": 0,
+    "abort_rate_per_call": 0.0,
+    "tasks": {
+      "beat_block_hammer": {
+        "done": 20,
+        "successes": 18
+      },
+      "blocks_ranking_size": {
+        "done": 20,
+        "successes": 8
+      },
+      "click_alarmclock": {
+        "done": 20,
+        "successes": 17
+      },
+      "click_bell": {
+        "done": 20,
+        "successes": 6
+      },
+      "handover_block": {
+        "done": 20,
+        "successes": 14
+      },
+      "move_can_pot": {
+        "done": 20,
+        "successes": 14
+      },
+      "move_pillbottle_pad": {
+        "done": 20,
+        "successes": 20
+      },
+      "move_stapler_pad": {
+        "done": 20,
+        "successes": 9
+      }
+    },
+    "time": 1794221113.1764908
+  },
+  "bn_full": {
+    "name": "expandedbn_20261108_core_e1_r0",
+    "complete": true,
+    "episodes": 160,
+    "expected": 160,
+    "successes": 122,
+    "success_rate": 0.7625,
+    "calls": 2046,
+    "aborts": 0,
+    "abort_rate_per_call": 0.0,
+    "tasks": {
+      "beat_block_hammer": {
+        "done": 20,
+        "successes": 19
+      },
+      "blocks_ranking_size": {
+        "done": 20,
+        "successes": 6
+      },
+      "click_alarmclock": {
+        "done": 20,
+        "successes": 20
+      },
+      "click_bell": {
+        "done": 20,
+        "successes": 15
+      },
+      "handover_block": {
+        "done": 20,
+        "successes": 15
+      },
+      "move_can_pot": {
+        "done": 20,
+        "successes": 17
+      },
+      "move_pillbottle_pad": {
+        "done": 20,
+        "successes": 20
+      },
+      "move_stapler_pad": {
+        "done": 20,
+        "successes": 10
+      }
+    },
+    "time": 1794150809.5626953
+  },
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_core_e1_r0",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_core/expandedbn_20261108_core_e1_r0"
+  ],
+  "paired_scene_bootstrap_delta_ci95": [
+    0.025000000000000022,
+    0.17499999999999993
+  ],
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 0,
+  "statistics_protocol": "e0_v11.paired_stats same scene resample distribution",
+  "paired_sign_p": 0.013852965261321515
+}

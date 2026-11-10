@@ -1,0 +1,45 @@
+{
+  "utc": "2026-11-10T01:44:52.631561+00:00",
+  "workstation": {
+    "small8_20261109_plain_s43": {
+      "status": "WAIT_COPY_SLOT",
+      "utc": "2026-11-10T01:44:32.599606+00:00",
+      "attempt": 0,
+      "training_host": "h20-4",
+      "relay_alias": "h20"
+    },
+    "ioq_20261109_bn32_s42": {
+      "status": "RUNNING",
+      "utc": "2026-11-10T01:44:39.033198+00:00",
+      "pid": 1106984,
+      "relay_pid": 1106985,
+      "attempt": 1,
+      "source": "h20-3:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+      "destination": "a100:/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/ioq_20261109_bn32_s42/9000"
+    }
+  },
+  "watch": {
+    "utc": "2026-11-10T01:44:49.528807+00:00",
+    "pid": 696877,
+    "restart": 0
+  },
+  "current": {
+    "status": "RUNNING_OR_WAITING",
+    "utc": "2026-11-10T01:44:33.314258+00:00",
+    "jobs": {
+      "curve4_20261109_plain_s42": "VERIFIED",
+      "curve4_20261109_bn_s42": "VERIFIED",
+      "curveall_20261109_plain_s42": "VERIFIED",
+      "curveall_20261109_bn_s42": "WAIT_FINAL_CHECKPOINT",
+      "small8_20261109_plain_s43": "RELAY_STARTED",
+      "small8_20261109_bn_s43": "WAIT_FINAL_CHECKPOINT",
+      "qsweep_20261109_bn16_s42": "PAUSED_BY_USER",
+      "qsweep_20261109_bn64_s42": "PAUSED_BY_USER",
+      "qlr3_20261109_bn32_s42": "PAUSED_BY_USER",
+      "muon_20261109_bn32_s42": "PAUSED_BY_USER",
+      "ioq_20261109_bn32_s42": "RELAY_RUNNING"
+    },
+    "authentication": "Existing fore-remote/fore-run connections only"
+  },
+  "gpu_work_untouched": true
+}

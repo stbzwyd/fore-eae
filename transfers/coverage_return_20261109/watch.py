@@ -80,9 +80,14 @@ def list_events(host):
 def workstation_program(job, event):
     """Self-contained durable copier: reuses fore-run/relay_copy, never ssh login."""
     name = job['name']
-    src = HOSTS[event['source_host']] + ':' + event['checkpoint']
+    # relay_copy predates fore-remote: its keys are h20 (= H20-4),
+    # h20-3 and a100. All H20 nodes share this canonical checkpoint path.
+    # Use an accepted source alias; keep the event's actual training host.
+    relay_host = 'h20-3' if HOSTS[event['source_host']] == 'h20-3' else 'h20'
+    src = relay_host + ':' + event['checkpoint']
     dst = 'a100:' + str(HERE / 'incoming' / name / '9000')
-    spec = dict(name=name, source=src, destination=dst)
+    spec = dict(name=name, source=src, destination=dst,
+                training_host=HOSTS[event['source_host']], relay_alias=relay_host)
     return r'''from pathlib import Path
 import datetime,fcntl,json,os,subprocess,time
 spec=SPEC_VALUE
@@ -90,6 +95,7 @@ root=Path.home()/'workspace/fore/relay/coverage_return_20261109'
 job=root/'jobs'/spec['name'];job.mkdir(parents=True,exist_ok=True)
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def put(value):
+ value.update(training_host=spec['training_host'],relay_alias=spec['relay_alias'])
  p=job/'CURRENT.json';q=p.with_name(p.name+'.'+str(os.getpid())+'.partial');q.write_text(json.dumps(value)+'\n');q.replace(p)
 lock=(job/'job.lock').open('a')
 try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

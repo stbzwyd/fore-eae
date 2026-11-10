@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-10T01:44:05.924585+00:00",
+  "cpu_pids_stopped": [
+    {
+      "pid": 398943,
+      "args": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/watch.py",
+        "--poll-host",
+        "h20-3"
+      ],
+      "start_ticks": 455640753
+    },
+    {
+      "pid": 3458009,
+      "args": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/watch.py",
+        "--supervise"
+      ],
+      "start_ticks": 447836590
+    }
+  ],
+  "reason": "reload corrected legacy relay alias; existing workstation IOQ copier untouched",
+  "gpu_signals": 0,
+  "remote_copy_signals": 0
+}

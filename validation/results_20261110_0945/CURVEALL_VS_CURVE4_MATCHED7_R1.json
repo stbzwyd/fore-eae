@@ -1,0 +1,436 @@
+{
+  "utc": "2026-11-10T01:46:18.150648+00:00",
+  "status": "PARTIAL_MATCHED_COMPLETE_TASKS",
+  "tasks": [
+    "adjust_bottle",
+    "place_shoe",
+    "place_object_stand",
+    "stack_blocks_three",
+    "stack_bowls_two",
+    "shake_bottle",
+    "rotate_qrcode"
+  ],
+  "scenes": 140,
+  "noise_replicate": 1,
+  "training_seed": 42,
+  "models": [
+    "curve4_20261109_plain_s42",
+    "curveall_20261109_plain_s42"
+  ],
+  "panels": {
+    "arm": {
+      "n": 55,
+      "n_scenes": 55,
+      "means": {
+        "curve4_20261109_plain_s42": 0.8545454545454545,
+        "curveall_20261109_plain_s42": 0.8181818181818182
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.7636363636363637,
+          0.9454545454545454
+        ],
+        "curveall_20261109_plain_s42": [
+          0.7090909090909091,
+          0.9090909090909091
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0,
+        "curveall_20261109_plain_s42": -0.036363636363636265
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ],
+        "curveall_20261109_plain_s42": [
+          -0.16409090909090912,
+          0.10909090909090902
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ],
+        "curveall_20261109_plain_s42": [
+          7,
+          9
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0,
+        "curveall_20261109_plain_s42": 0.803619384765625
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 55,
+      "successes": {
+        "curve4_20261109_plain_s42": 47,
+        "curveall_20261109_plain_s42": 45
+      },
+      "status": "COMPLETE"
+    },
+    "object_endpoint": {
+      "n": 78,
+      "n_scenes": 49,
+      "means": {
+        "curve4_20261109_plain_s42": 0.3717948717948718,
+        "curveall_20261109_plain_s42": 0.5512820512820513
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.26373626373626374,
+          0.4923134328358209
+        ],
+        "curveall_20261109_plain_s42": [
+          0.4545151515151515,
+          0.6623417207792207
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0,
+        "curveall_20261109_plain_s42": 0.17948717948717952
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ],
+        "curveall_20261109_plain_s42": [
+          0.052597840755735495,
+          0.3023332313341493
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ],
+        "curveall_20261109_plain_s42": [
+          20,
+          6
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0,
+        "curveall_20261109_plain_s42": 0.009355306625366211
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 78,
+      "successes": {
+        "curve4_20261109_plain_s42": 29,
+        "curveall_20261109_plain_s42": 43
+      },
+      "status": "COMPLETE"
+    },
+    "grasp_push": {
+      "n": 200,
+      "n_scenes": 140,
+      "means": {
+        "curve4_20261109_plain_s42": 0.105,
+        "curveall_20261109_plain_s42": 0.46
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.06541821255811768,
+          0.14795918367346939
+        ],
+        "curveall_20261109_plain_s42": [
+          0.3891557197591681,
+          0.5297416460396037
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0,
+        "curveall_20261109_plain_s42": 0.35500000000000004
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ],
+        "curveall_20261109_plain_s42": [
+          0.2769148936170213,
+          0.4293193717277487
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ],
+        "curveall_20261109_plain_s42": [
+          79,
+          8
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0,
+        "curveall_20261109_plain_s42": 8.377941473730054e-16
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 200,
+      "successes": {
+        "curve4_20261109_plain_s42": 21,
+        "curveall_20261109_plain_s42": 92
+      },
+      "status": "COMPLETE"
+    },
+    "step": {
+      "n": 760,
+      "n_scenes": 140,
+      "means": {
+        "curve4_20261109_plain_s42": 0.8052631578947368,
+        "curveall_20261109_plain_s42": 0.7960526315789473
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.7291896832738646,
+          0.8739174669930743
+        ],
+        "curveall_20261109_plain_s42": [
+          0.7218606549680757,
+          0.8629133763274541
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0,
+        "curveall_20261109_plain_s42": -0.009210526315789447
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ],
+        "curveall_20261109_plain_s42": [
+          -0.02018940367151995,
+          0.0026013775261186805
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ],
+        "curveall_20261109_plain_s42": [
+          6,
+          13
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0,
+        "curveall_20261109_plain_s42": 0.1670684814453125
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 760,
+      "successes": {
+        "curve4_20261109_plain_s42": 612,
+        "curveall_20261109_plain_s42": 605
+      },
+      "status": "COMPLETE"
+    },
+    "all_motion": {
+      "n": 260,
+      "n_scenes": 140,
+      "means": {
+        "curve4_20261109_plain_s42": 0.08076923076923077,
+        "curveall_20261109_plain_s42": 0.35384615384615387
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.05,
+          0.11570247933884298
+        ],
+        "curveall_20261109_plain_s42": [
+          0.29719753930280246,
+          0.41228070175438597
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0,
+        "curveall_20261109_plain_s42": 0.2730769230769231
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ],
+        "curveall_20261109_plain_s42": [
+          0.2126843636149959,
+          0.3320610687022901
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ],
+        "curveall_20261109_plain_s42": [
+          79,
+          8
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0,
+        "curveall_20261109_plain_s42": 8.377941473730054e-16
+      },
+      "successes": {
+        "curve4_20261109_plain_s42": 21,
+        "curveall_20261109_plain_s42": 92
+      },
+      "status": "COMPLETE"
+    },
+    "remaining_motion": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "curve4_20261109_plain_s42": 0.0,
+        "curveall_20261109_plain_s42": 0.0
+      },
+      "ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ],
+        "curveall_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "curve4_20261109_plain_s42": 0.0,
+        "curveall_20261109_plain_s42": 0.0
+      },
+      "delta_ci95": {
+        "curve4_20261109_plain_s42": [
+          0.0,
+          0.0
+        ],
+        "curveall_20261109_plain_s42": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "curve4_20261109_plain_s42": [
+          0,
+          0
+        ],
+        "curveall_20261109_plain_s42": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "curve4_20261109_plain_s42": 1.0,
+        "curveall_20261109_plain_s42": 1.0
+      },
+      "successes": {
+        "curve4_20261109_plain_s42": 0,
+        "curveall_20261109_plain_s42": 0
+      },
+      "status": "COMPLETE"
+    }
+  },
+  "diagnostics": [
+    {
+      "task_diagnostics": [
+        {
+          "loaded": 220,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 360,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 280,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 1104,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 707,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 720,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 220,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        }
+      ]
+    },
+    {
+      "task_diagnostics": [
+        {
+          "loaded": 220,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 360,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 280,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 1104,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 707,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 720,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        },
+        {
+          "loaded": 220,
+          "skipped_scenes": [],
+          "missing_npz": [],
+          "empty_traces": []
+        }
+      ]
+    }
+  ],
+  "expert_feasible_and_nontrivial": true,
+  "no_partial_task_included": true
+}

@@ -1,0 +1,273 @@
+{
+  "entries": [
+    {
+      "evaluation_id": "expanded_core_complete_20261110",
+      "name": "扩大普通结构与瓶颈完整core160配对",
+      "status": "COMPLETE",
+      "seed": "training42; noise repeats separate",
+      "data_change": "16任务名义CF覆盖/14任务真实CF正例；匹配plain与完整瓶颈",
+      "eval_machine": "a100-2",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "8任务160共同场景",
+      "panels": {},
+      "whole": "plain106/160; bn122/160; delta+10pp; 27wins/11losses; scene95CI[+2.5,+17.5]pp",
+      "verdict": "完整结果替代旧部分读数；只验证当前训练seed下标准任务执行，非普遍细粒度跟随",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/CORE_PAIRED_COMPLETE.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "expanded_hard_complete_20261110",
+      "name": "扩大plain/bn hard三任务完整比较",
+      "status": "COMPLETE",
+      "seed": "training42; noise repeats separate",
+      "data_change": "16任务名义CF覆盖/14任务真实CF正例；匹配plain与完整瓶颈",
+      "eval_machine": "a100-2",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "3任务60场",
+      "panels": {},
+      "whole": "plain14/60;bn12/60",
+      "verdict": "hard未见结构优势；保留与标准core方向不同的结果",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/SUMMARY.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "expanded_variant_complete_20261110",
+      "name": "扩大plain/bn连续换手和原手完整6任务",
+      "status": "COMPLETE",
+      "seed": "training42; noise repeats separate",
+      "data_change": "16任务名义CF覆盖/14任务真实CF正例；匹配plain与完整瓶颈",
+      "eval_machine": "a100-1",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "原手120+换手120",
+      "panels": {},
+      "whole": "swap task/arm/joint:plain28/45/23;bn31/54/27;original:plain79/94/79;bn83/102/83",
+      "verdict": "换手联合+4/120；plain另3条归因未知，保留且不当技术成功；不据小差值声称稳健提升",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/SUMMARY.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "expanded_blank_complete_20261110",
+      "name": "扩大plain/bn原指令与空指令完整80场",
+      "status": "COMPLETE",
+      "seed": "training42; noise repeats separate",
+      "data_change": "16任务名义CF覆盖/14任务真实CF正例；匹配plain与完整瓶颈",
+      "eval_machine": "a100-1",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "每模型原指令80+空指令80",
+      "panels": {},
+      "whole": "plain53->27/80;bn57->38/80",
+      "verdict": "普通结构也明显依赖指令；空指令降幅不能单独证明瓶颈独有语言使用",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/SUMMARY.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "expanded_olddev_complete_20261110_expanded_plain_r0",
+      "name": "expanded_plain旧dev正式口径六面板",
+      "status": "COMPLETE",
+      "seed": "training42;noise0",
+      "data_change": "16任务名义CF覆盖/14任务真实CF正例；匹配plain与完整瓶颈",
+      "eval_machine": "a100-2",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "8任务80场；expert-feasible/nontrivial",
+      "panels": {
+        "arm": "49/49",
+        "object": "47/51",
+        "push": "34/90",
+        "remaining": "17/59",
+        "step": "324/329"
+      },
+      "whole": "E0 not whole task; all_motion 51/149",
+      "verdict": "同训练seed42；采样噪声重复不是训练seed复现",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/OLDDEV_R0.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "expanded_olddev_complete_20261110_expanded_bn_r0",
+      "name": "expanded_bn旧dev正式口径六面板",
+      "status": "COMPLETE",
+      "seed": "training42;noise0",
+      "data_change": "16任务名义CF覆盖/14任务真实CF正例；匹配plain与完整瓶颈",
+      "eval_machine": "a100-2",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "8任务80场；expert-feasible/nontrivial",
+      "panels": {
+        "arm": "49/49",
+        "object": "47/51",
+        "push": "33/90",
+        "remaining": "13/59",
+        "step": "326/329"
+      },
+      "whole": "E0 not whole task; all_motion 46/149",
+      "verdict": "同训练seed42；采样噪声重复不是训练seed复现",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/OLDDEV_R0.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "curve4_plain_held8_complete_20261110_r0",
+      "name": "A4普通结构完整held8六面板",
+      "status": "COMPLETE",
+      "seed": "training42;noise0",
+      "data_change": "4任务均真实CF正例，B0->S11000->main9000，普通结构；无瓶颈比较完成",
+      "eval_machine": "A100 cluster; exact paths retained",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "8任务160场；expert-feasible/nontrivial",
+      "panels": {
+        "arm": "65/73",
+        "object": "29/78",
+        "push": "24/220",
+        "remaining": "0/80",
+        "step": "671/820"
+      },
+      "whole": "E0 not whole task",
+      "verdict": "覆盖扩展曲线4任务点已完成；任务种类和数据量一起变，不归因纯数据量",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/CURVE4_HELD8_R0.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "curveall_curve4_partial7_20261110_r0",
+      "name": "大点plain与4任务plain同7任务已完成交集",
+      "status": "PARTIAL_MATCHED_TASKS",
+      "seed": "training42;noise0",
+      "data_change": "CF覆盖4->35 nominal/29 positive；plain同预算；大点held8尚未全齐",
+      "eval_machine": "A100 cluster; exact paths retained",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "7任务140场；排除未完成任务",
+      "panels": {
+        "arm": "47->45/55",
+        "object": "29->43/78",
+        "push": "19->87/200",
+        "remaining": "0->1/60",
+        "step": "612->606/760"
+      },
+      "whole": "E0 partial; not standard task",
+      "verdict": "覆盖增加主要提升push/物体，非结构贡献；不是完整held8，不将缺失填零",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/CURVEALL_VS_CURVE4_MATCHED7_R0.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "expanded_olddev_complete_20261110_expanded_plain_r1",
+      "name": "expanded_plain旧dev正式口径六面板",
+      "status": "COMPLETE",
+      "seed": "training42;noise1",
+      "data_change": "16任务名义CF覆盖/14任务真实CF正例；匹配plain与完整瓶颈",
+      "eval_machine": "a100-2",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "8任务80场；expert-feasible/nontrivial",
+      "panels": {
+        "arm": "49/49",
+        "object": "48/51",
+        "push": "30/90",
+        "remaining": "14/59",
+        "step": "327/329"
+      },
+      "whole": "E0 not whole task; all_motion 44/149",
+      "verdict": "同训练seed42；采样噪声重复不是训练seed复现",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/OLDDEV_R1.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "expanded_olddev_complete_20261110_expanded_bn_r1",
+      "name": "expanded_bn旧dev正式口径六面板",
+      "status": "COMPLETE",
+      "seed": "training42;noise1",
+      "data_change": "16任务名义CF覆盖/14任务真实CF正例；匹配plain与完整瓶颈",
+      "eval_machine": "a100-2",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "8任务80场；expert-feasible/nontrivial",
+      "panels": {
+        "arm": "49/49",
+        "object": "47/51",
+        "push": "35/90",
+        "remaining": "13/59",
+        "step": "323/329"
+      },
+      "whole": "E0 not whole task; all_motion 48/149",
+      "verdict": "同训练seed42；采样噪声重复不是训练seed复现",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/OLDDEV_R1.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "curve4_plain_held8_complete_20261110_r1",
+      "name": "A4普通结构完整held8六面板",
+      "status": "COMPLETE",
+      "seed": "training42;noise1",
+      "data_change": "4任务均真实CF正例，B0->S11000->main9000，普通结构；无瓶颈比较完成",
+      "eval_machine": "A100 cluster; exact paths retained",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "8任务160场；expert-feasible/nontrivial",
+      "panels": {
+        "arm": "65/73",
+        "object": "29/78",
+        "push": "27/220",
+        "remaining": "0/80",
+        "step": "671/820"
+      },
+      "whole": "E0 not whole task",
+      "verdict": "覆盖扩展曲线4任务点已完成；任务种类和数据量一起变，不归因纯数据量",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/CURVE4_HELD8_R1.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "curveall_curve4_partial7_20261110_r1",
+      "name": "大点plain与4任务plain同7任务已完成交集",
+      "status": "PARTIAL_MATCHED_TASKS",
+      "seed": "training42;noise1",
+      "data_change": "CF覆盖4->35 nominal/29 positive；plain同预算；大点held8尚未全齐",
+      "eval_machine": "A100 cluster; exact paths retained",
+      "eval_batch": "frozen E0/E1 protocols; results_20261110_0945",
+      "eval_set_n": "7任务140场；排除未完成任务",
+      "panels": {
+        "arm": "47->45/55",
+        "object": "29->43/78",
+        "push": "21->92/200",
+        "remaining": "0->0/60",
+        "step": "612->605/760"
+      },
+      "whole": "E0 partial; not standard task",
+      "verdict": "覆盖增加主要提升push/物体，非结构贡献；不是完整held8，不将缺失填零",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/CURVEALL_VS_CURVE4_MATCHED7_R1.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    },
+    {
+      "evaluation_id": "bplain43_relay_alias_repair_20261110",
+      "name": "Bplain43回传源别名不支持故障修复",
+      "status": "TECHNICAL_FAILURE_REPAIRED_WAITING_COPY",
+      "seed": "training43",
+      "data_change": "训练不动；h20-4逻辑源映射旧relay支持的共享H20别名，保留三次原失败",
+      "eval_machine": "A100/workstation/H20 shared data relay",
+      "eval_batch": "coverage_return_20261109",
+      "eval_set_n": "",
+      "panels": {},
+      "whole": "No behavioral result yet; waiting existing IOQ copy slot",
+      "verdict": "技术故障不是模型失败；修复回传路由，未重训或中断当前复制",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/results_20261110_0945/TRANSFER_B43_REPAIR.json"
+      ],
+      "observed_utc": "2026-11-10T01:48:48.754392+00:00"
+    }
+  ]
+}
