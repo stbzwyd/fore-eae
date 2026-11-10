@@ -1,0 +1,4494 @@
+{
+  "utc": "2026-11-10T01:42:14.551854+00:00",
+  "return_watch": {
+    "status": "RUNNING_OR_WAITING",
+    "utc": "2026-11-10T01:41:52.491080+00:00",
+    "jobs": {
+      "curve4_20261109_plain_s42": "VERIFIED",
+      "curve4_20261109_bn_s42": "VERIFIED",
+      "curveall_20261109_plain_s42": "VERIFIED",
+      "curveall_20261109_bn_s42": "WAIT_FINAL_CHECKPOINT",
+      "small8_20261109_plain_s43": "FAILED_RELAY",
+      "small8_20261109_bn_s43": "WAIT_FINAL_CHECKPOINT",
+      "qsweep_20261109_bn16_s42": "PAUSED_BY_USER",
+      "qsweep_20261109_bn64_s42": "PAUSED_BY_USER",
+      "qlr3_20261109_bn32_s42": "PAUSED_BY_USER",
+      "muon_20261109_bn32_s42": "PAUSED_BY_USER",
+      "ioq_20261109_bn32_s42": "RELAY_RUNNING"
+    },
+    "authentication": "Existing fore-remote/fore-run connections only"
+  },
+  "return_supervisor": {
+    "utc": "2026-11-10T01:42:08.781781+00:00",
+    "pid": 398943,
+    "restart": 3
+  },
+  "extra26": {
+    "status": "READY",
+    "utc": "2026-11-09T13:13:56.256228+00:00",
+    "pid": 3188736,
+    "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/extra26_s4500000_20261106_v1",
+    "host": "h20-3",
+    "total_bytes": 139674017228,
+    "verified_bytes": 139674017228,
+    "compressed_bytes_sent": 48214409398,
+    "file": "DATA_READY.json",
+    "offset": 0,
+    "attempt": 0,
+    "chunk_raw_bytes": 1587,
+    "chunk_compressed_bytes": 589,
+    "receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/DATA_TRANSFER_READY.json"
+  },
+  "models": {
+    "small8_20261109_plain_s43": {
+      "RELAY_STARTED": {
+        "utc": "2026-11-09T13:02:55.788697+00:00",
+        "pid": 774740
+      },
+      "NEEDS_ATTENTION": {
+        "utc": "2026-11-10T01:41:51.852093+00:00",
+        "relay": {
+          "status": "FAILED_FINAL",
+          "utc": "2026-11-09T13:02:55.641982+00:00",
+          "attempt": 3,
+          "source": "h20-4:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43/9000",
+          "pid_alive": false
+        }
+      },
+      "EVAL_READY": {
+        "status": "EVAL_READY",
+        "utc": "2026-11-09T11:09:11.913145+00:00",
+        "name": "small8_20261109_plain_s43",
+        "group": "B",
+        "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/small8_20261109_plain_s43/9000",
+        "model": "plain",
+        "query_count": 0,
+        "training_seed": 43,
+        "stage_steps": 9000,
+        "total_steps": 10000,
+        "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+        "panels": [
+          "held8_r0",
+          "held8_r1",
+          "core160_e1"
+        ],
+        "held8_locked": false,
+        "evaluation_hosts": [
+          "a100-1",
+          "a100-2",
+          "a100-3"
+        ],
+        "source_host": "dsw-256313-7c5577578f-l44qk",
+        "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+        "preserves_original_results": true
+      }
+    },
+    "ioq_20261109_bn32_s42": {
+      "RELAY_STARTED": {
+        "utc": "2026-11-09T23:29:11.189459+00:00",
+        "pid": 1106984
+      },
+      "EVAL_READY": {
+        "status": "EVAL_READY",
+        "utc": "2026-11-09T22:18:41.396972+00:00",
+        "name": "ioq_20261109_bn32_s42",
+        "group": "IOQ",
+        "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+        "model": "bottleneck",
+        "query_count": 32,
+        "training_seed": 42,
+        "stage_steps": 9000,
+        "total_steps": 10000,
+        "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+        "panels": [
+          "added8_r0",
+          "added8_r1",
+          "old_dev_e0_r0",
+          "old_dev_e0_r1",
+          "core160_e1"
+        ],
+        "held8_locked": true,
+        "evaluation_hosts": [
+          "a100-1",
+          "a100-2",
+          "a100-3"
+        ],
+        "source_host": "dsw-256310-866b558db4-kvnfm",
+        "source_cluster": "h20",
+        "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/textquery_20261109/serve.py",
+        "preserves_original_results": true
+      }
+    },
+    "curveall_20261109_plain_s42": {
+      "VERIFIED": {
+        "status": "PARAMS_ASSETS_PROMOTED",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curveall_20261109_plain_s42/9000",
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curveall_20261109_plain_s42/9000",
+        "utc": "2026-11-09T18:33:17.350878+00:00",
+        "promotion": "LOCAL_TRAINING_NO_TRANSFER",
+        "verification": "Native training completed; physical params/assets SHA256 recorded",
+        "files": 18,
+        "bytes": 12440361725,
+        "inventory": {
+          "_CHECKPOINT_METADATA": {
+            "size": 426,
+            "sha256": "eecd6acd09566d25c6a2d852be3cad685ac1746b6b213a5c9dcfc1e8c16d0050"
+          },
+          "assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json": {
+            "size": 3360,
+            "sha256": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce"
+          },
+          "params/_METADATA": {
+            "size": 24341,
+            "sha256": "dea01250ff97dded37ec3a9298a939f69516d1ec21771968d2910ff489c1056b"
+          },
+          "params/_sharding": {
+            "size": 16029,
+            "sha256": "e90541c289ac9fb7a2273ce82aba78afe2f71506e333b8a0093c36fde46f4ade"
+          },
+          "params/array_metadatas/process_0": {
+            "size": 9471,
+            "sha256": "88c5d234ee3141c385d6b1cab6d2045cf527d79b7e72b4a175eb2ee8a0f4c421"
+          },
+          "params/d/87e2a8e0666f47f7636cc09f64f41e8c": {
+            "size": 14719,
+            "sha256": "1a6bc6376ae4aef6fa3f80283f30e0edcc24b5cc70f327fd7732b5c9c2ed4a24"
+          },
+          "params/manifest.ocdbt": {
+            "size": 118,
+            "sha256": "b5ca96648fb9d5e5c7840229d25665868bc19525ec2745c1087c21047b0ac3a8"
+          },
+          "params/ocdbt.process_0/d/21197b42fce2dba7b9ceaf0c0377c9ab": {
+            "size": 217,
+            "sha256": "b38971585ddef3a8d6286893f2929c64c0e2e0f6d637947b5b6a58f1af7933a5"
+          },
+          "params/ocdbt.process_0/d/448459cc74ecf68804ab30444922b32b": {
+            "size": 2800375882,
+            "sha256": "38ad6c03d1edb8dce7ae0b00dea7ef64cd93096a116fe196c276bed7ed30833d"
+          },
+          "params/ocdbt.process_0/d/5400a69a029ae1df652db5025e406801": {
+            "size": 2283573982,
+            "sha256": "8ea4ab8b570ed22f119513b1a616393e762e2e6f431d66f56dd976f5f8466e9e"
+          },
+          "params/ocdbt.process_0/d/6ecf6a4791e581346689a5a230e2c0d8": {
+            "size": 2384057793,
+            "sha256": "67e7119a15545b75a38b3c6bba816c807c356248af33b4710a1c6e113c2297bf"
+          },
+          "params/ocdbt.process_0/d/91dcd8bf28a84310fafecda081ed8687": {
+            "size": 2240247404,
+            "sha256": "788066b8f3508c710cd85f0652b9f2ebf6eaa1fd16496ff2dcd2eee943d39c1c"
+          },
+          "params/ocdbt.process_0/d/9d5068257b154c60bf997b7145920208": {
+            "size": 5627,
+            "sha256": "d82c873a2f639f0aa0f14840af8249f38218bad4101bba6e9448859d925fcf2e"
+          },
+          "params/ocdbt.process_0/d/c715ad468a5c1416bd613625f2f246de": {
+            "size": 2169700706,
+            "sha256": "7a47ef7a1c0c93f4c67ca3b02540452572d3eaf24b0f5ac20882e6225adc34b7"
+          },
+          "params/ocdbt.process_0/d/e16435caae8bf712179da614d8f65513": {
+            "size": 562076705,
+            "sha256": "13967f255da3306c9d87ef1c4f754f3db9411d234cbcc9839bfb8596d54eb451"
+          },
+          "params/ocdbt.process_0/d/e25903387b472d316974ec5678677391": {
+            "size": 14705,
+            "sha256": "d498b09daeb9d744fa137bd8e1dcc626cdc00adf7f45a526dd1bf803e6be8e9f"
+          },
+          "params/ocdbt.process_0/d/e90f3d31cee7cf9713beded341e49b00": {
+            "size": 239877,
+            "sha256": "75220f77ee4f950ecd2dd87996ed0b8020cd2db78333f6b6fecf12c036186655"
+          },
+          "params/ocdbt.process_0/manifest.ocdbt": {
+            "size": 363,
+            "sha256": "89ae317304f1e9dff7a47741637a408458009a7a4f1599099bd899e5b2edd7d3"
+          }
+        },
+        "event": {
+          "status": "EVAL_READY",
+          "utc": "2026-11-09T18:33:17.319880+00:00",
+          "name": "curveall_20261109_plain_s42",
+          "group": "A",
+          "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curveall_20261109_plain_s42/9000",
+          "model": "plain",
+          "query_count": 0,
+          "training_seed": 42,
+          "stage_steps": 9000,
+          "total_steps": 10000,
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curveall.json",
+          "panels": [
+            "held8_r0",
+            "held8_r1",
+            "core160_e1"
+          ],
+          "held8_locked": false,
+          "evaluation_hosts": [
+            "a100-1",
+            "a100-2",
+            "a100-3"
+          ],
+          "source_host": "deepx-a100-40g-1",
+          "source_cluster": "a100",
+          "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+          "preserves_original_results": true
+        }
+      }
+    },
+    "curve4_20261109_plain_s42": {
+      "VERIFIED": {
+        "status": "PARAMS_ASSETS_PROMOTED",
+        "utc": "2026-11-09T13:01:18.898883+00:00",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42/9000",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42/9000",
+        "event": {
+          "status": "EVAL_READY",
+          "utc": "2026-11-09T11:02:36.813223+00:00",
+          "name": "curve4_20261109_plain_s42",
+          "group": "A",
+          "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42/9000",
+          "model": "plain",
+          "query_count": 0,
+          "training_seed": 42,
+          "stage_steps": 9000,
+          "total_steps": 10000,
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+          "panels": [
+            "held8_r0",
+            "held8_r1",
+            "core160_e1"
+          ],
+          "held8_locked": false,
+          "evaluation_hosts": [
+            "a100-1",
+            "a100-2",
+            "a100-3"
+          ],
+          "source_host": "dsw-256310-866b558db4-kvnfm",
+          "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+          "preserves_original_results": true
+        },
+        "relay": {
+          "status": "COMPLETE",
+          "utc": "2026-11-09T13:01:05.884246+00:00",
+          "returncode": 0,
+          "attempt": 1,
+          "source": "h20-3:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42/9000",
+          "destination": "a100:/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/curve4_20261109_plain_s42/9000",
+          "verification": "relay_copy source/destination SHA256 per file",
+          "pid_alive": false
+        },
+        "files": 23,
+        "bytes": 12440424948,
+        "verification": "Existing relay_copy source/destination per-file SHA256; final source/destination inventory; atomic directory promotion",
+        "inventory_sha256": "d8ceea1b91db9b4754295d6f917a2c4c74f66fab526aac5210667255605752c5"
+      },
+      "RELAY_STARTED": {
+        "utc": "2026-11-09T11:02:57.722691+00:00",
+        "pid": 700672
+      },
+      "PROMOTING": {
+        "utc": "2026-11-09T13:01:18.844236+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42/9000",
+        "destination": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42/9000",
+        "file_sizes": {
+          "_CHECKPOINT_METADATA": 426,
+          "assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json": 3360,
+          "params/_sharding": 16029,
+          "params/_METADATA": 24341,
+          "params/manifest.ocdbt": 118,
+          "params/array_metadatas/process_0": 9471,
+          "params/ocdbt.process_0/manifest.ocdbt": 675,
+          "params/ocdbt.process_0/d/9dde61ebd6338c0ead3038e9dcffd14c": 217,
+          "params/ocdbt.process_0/d/bb9910b8c7ecc31c3214efbe036cef10": 1131,
+          "params/ocdbt.process_0/d/443a34bbcd29b5a626b49eb20e513723": 5691,
+          "params/ocdbt.process_0/d/0dea4e00b293da62de48d776dfb5d8ff": 352067,
+          "params/ocdbt.process_0/d/e90fab3957446fd2824982d95828f87f": 178271556,
+          "params/ocdbt.process_0/d/37f15e19d52b174ce2c3fabbb7bcc068": 347341451,
+          "params/ocdbt.process_0/d/f4fe30b95f206367233d578758e58824": 670225646,
+          "params/ocdbt.process_0/d/6b3b0452241da1c38f366047aed95668": 1385448909,
+          "params/ocdbt.process_0/d/8c1515305364de10971d0ddc1d5f459b": 1180684569,
+          "params/ocdbt.process_0/d/cdf52d6cde8e6b7922d5050b8dc4d40b": 1956976100,
+          "params/ocdbt.process_0/d/3f93fd154b025d60070ab48dd742e87b": 2240530212,
+          "params/ocdbt.process_0/d/91e16f135f8071071e4b3b52ef8fcb09": 13671,
+          "params/ocdbt.process_0/d/39b8b4038544d5238f77d12bc6a52601": 1120133927,
+          "params/ocdbt.process_0/d/e7b688878aa14cbbfe180add117b56df": 2240232911,
+          "params/ocdbt.process_0/d/ecfc26c3efe113594c5c5039f44cb378": 1120138651,
+          "params/d/7495bf4b067b23a9b2a21744eb392a90": 13819
+        }
+      },
+      "EVAL_READY": {
+        "status": "EVAL_READY",
+        "utc": "2026-11-09T11:02:36.813223+00:00",
+        "name": "curve4_20261109_plain_s42",
+        "group": "A",
+        "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_plain_s42/9000",
+        "model": "plain",
+        "query_count": 0,
+        "training_seed": 42,
+        "stage_steps": 9000,
+        "total_steps": 10000,
+        "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+        "panels": [
+          "held8_r0",
+          "held8_r1",
+          "core160_e1"
+        ],
+        "held8_locked": false,
+        "evaluation_hosts": [
+          "a100-1",
+          "a100-2",
+          "a100-3"
+        ],
+        "source_host": "dsw-256310-866b558db4-kvnfm",
+        "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+        "preserves_original_results": true
+      }
+    },
+    "curve4_20261109_bn_s42": {
+      "VERIFIED": {
+        "status": "PARAMS_ASSETS_PROMOTED",
+        "utc": "2026-11-09T23:29:09.440679+00:00",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42/9000",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42/9000",
+        "event": {
+          "status": "EVAL_READY",
+          "utc": "2026-11-09T21:32:52.743129+00:00",
+          "name": "curve4_20261109_bn_s42",
+          "group": "A",
+          "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42/9000",
+          "model": "bottleneck",
+          "query_count": 32,
+          "training_seed": 42,
+          "stage_steps": 9000,
+          "total_steps": 10000,
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+          "panels": [
+            "held8_r0",
+            "held8_r1",
+            "core160_e1"
+          ],
+          "held8_locked": false,
+          "evaluation_hosts": [
+            "a100-1",
+            "a100-2",
+            "a100-3"
+          ],
+          "source_host": "dsw-256310-866b558db4-kvnfm",
+          "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+          "preserves_original_results": true
+        },
+        "relay": {
+          "status": "COMPLETE",
+          "utc": "2026-11-09T23:28:37.447285+00:00",
+          "returncode": 0,
+          "attempt": 1,
+          "source": "h20-3:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42/9000",
+          "destination": "a100:/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/curve4_20261109_bn_s42/9000",
+          "verification": "relay_copy source/destination SHA256 per file",
+          "pid_alive": false
+        },
+        "files": 20,
+        "bytes": 12440870331,
+        "verification": "Existing relay_copy source/destination per-file SHA256; final source/destination inventory; atomic directory promotion",
+        "inventory_sha256": "fecb105145dba246b3ec7bc3f0f7ddb47d3cedc46dd834ab17196a8bd1bffb14"
+      },
+      "RELAY_STARTED": {
+        "utc": "2026-11-09T21:33:10.544764+00:00",
+        "pid": 1045147
+      },
+      "PROMOTING": {
+        "utc": "2026-11-09T23:29:09.391601+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42/9000",
+        "destination": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42/9000",
+        "file_sizes": {
+          "_CHECKPOINT_METADATA": 426,
+          "assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json": 3360,
+          "params/_sharding": 16515,
+          "params/_METADATA": 24869,
+          "params/manifest.ocdbt": 118,
+          "params/ocdbt.process_0/manifest.ocdbt": 449,
+          "params/ocdbt.process_0/d/87a28bf634dce3e1c0aff9f6adcb3bcb": 217,
+          "params/ocdbt.process_0/d/dcfeb6bb82e499924c9ce2f3c8b5ccf1": 5670,
+          "params/ocdbt.process_0/d/4c7c4793de9c82cd71f5d87d1afba8f3": 1234,
+          "params/ocdbt.process_0/d/9f9e9a5dd253cace9e0422cf1c60882b": 13430151,
+          "params/ocdbt.process_0/d/3e08636b6f3dea139349ba434ef2a071": 349886825,
+          "params/ocdbt.process_0/d/e7731477db930b08bd4bb30bc2ff0654": 644597840,
+          "params/ocdbt.process_0/d/d7a60486b3b672cef512b90586aec149": 2169705887,
+          "params/ocdbt.process_0/d/e17758b4561ed194b9198fab036d5873": 2187780743,
+          "params/ocdbt.process_0/d/3f3d5682010c618543bce09ca8b5f529": 2594894511,
+          "params/ocdbt.process_0/d/f872c5df21b950d66f03e70335b0863f": 2240238481,
+          "params/ocdbt.process_0/d/eb6bc8622b5f7f74ecd21ab5f55914b6": 2240241520,
+          "params/ocdbt.process_0/d/3eb6aa02b92c0630f57e6b1a859964d2": 15878,
+          "params/array_metadatas/process_0": 9747,
+          "params/d/610e5c95887c732e58eec3a557f08f6d": 15890
+        }
+      },
+      "EVAL_READY": {
+        "status": "EVAL_READY",
+        "utc": "2026-11-09T21:32:52.743129+00:00",
+        "name": "curve4_20261109_bn_s42",
+        "group": "A",
+        "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/curve4_20261109_bn_s42/9000",
+        "model": "bottleneck",
+        "query_count": 32,
+        "training_seed": 42,
+        "stage_steps": 9000,
+        "total_steps": 10000,
+        "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+        "panels": [
+          "held8_r0",
+          "held8_r1",
+          "core160_e1"
+        ],
+        "held8_locked": false,
+        "evaluation_hosts": [
+          "a100-1",
+          "a100-2",
+          "a100-3"
+        ],
+        "source_host": "dsw-256310-866b558db4-kvnfm",
+        "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+        "preserves_original_results": true
+      }
+    }
+  },
+  "eval": {
+    "coverage_20261109": {
+      "registered": 114,
+      "counts": {
+        "COMPLETE": 33,
+        "RUNNING": 7,
+        "PENDING": 11,
+        "WAIT_VERIFIED_CHECKPOINT": 51,
+        "PAUSED_BY_USER_RESEARCH_FOCUS_20261109": 12
+      },
+      "by_model": {
+        "curve4_20261109_plain_s42": {
+          "COMPLETE": 16,
+          "RUNNING": 1
+        },
+        "curve4_20261109_bn_s42": {
+          "COMPLETE": 2,
+          "RUNNING": 6,
+          "PENDING": 9
+        },
+        "curveall_20261109_plain_s42": {
+          "COMPLETE": 15,
+          "PENDING": 2
+        },
+        "curveall_20261109_bn_s42": {
+          "WAIT_VERIFIED_CHECKPOINT": 17
+        },
+        "small8_20261109_plain_s43": {
+          "WAIT_VERIFIED_CHECKPOINT": 17
+        },
+        "small8_20261109_bn_s43": {
+          "WAIT_VERIFIED_CHECKPOINT": 17
+        },
+        "qsweep_20261109_bn16_s42": {
+          "PAUSED_BY_USER_RESEARCH_FOCUS_20261109": 3
+        },
+        "qsweep_20261109_bn64_s42": {
+          "PAUSED_BY_USER_RESEARCH_FOCUS_20261109": 3
+        },
+        "qlr3_20261109_bn32_s42": {
+          "PAUSED_BY_USER_RESEARCH_FOCUS_20261109": 3
+        },
+        "muon_20261109_bn32_s42": {
+          "PAUSED_BY_USER_RESEARCH_FOCUS_20261109": 3
+        }
+      },
+      "nodes": [
+        {
+          "host": "a100-3",
+          "utc": "2026-11-10T01:42:08.382269+00:00",
+          "phase": "RUNNING_OR_WAITING",
+          "resource_gate": null
+        },
+        {
+          "host": "a100-2",
+          "utc": "2026-11-10T01:42:10.795996+00:00",
+          "phase": "RUNNING_OR_WAITING",
+          "resource_gate": null
+        },
+        {
+          "host": "a100-1",
+          "utc": "2026-11-10T01:42:04.473369+00:00",
+          "phase": "RUNNING_OR_WAITING",
+          "resource_gate": null
+        }
+      ],
+      "running": [
+        {
+          "name": "curve4_20261109_plain_s42__core160_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "core160",
+          "status": "RUNNING",
+          "host": "a100-1",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 141,
+          "expected": 160,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_place_shoe_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 6,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 13,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_place_shoe_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 10,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_place_object_stand_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-1",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 13,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_place_object_stand_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 7,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 5,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_stack_blocks_three_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 4,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 0,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_stack_blocks_three_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 0,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        }
+      ],
+      "all_jobs": [
+        {
+          "name": "curve4_20261109_plain_s42__held8_adjust_bottle_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T14:14:49.758918+00:00",
+            "host": "a100-2",
+            "gpu": 2,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_adjust_bottle_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 182,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 40
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 22
+                }
+              },
+              "time": 1794233687.0774362
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_adjust_bottle_r1",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T14:15:32.302835+00:00",
+            "host": "a100-2",
+            "gpu": 3,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_adjust_bottle_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 182,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 40
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 22
+                }
+              },
+              "time": 1794233713.417612
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_place_shoe_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 4,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T14:54:09.579210+00:00",
+            "host": "a100-2",
+            "gpu": 4,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_place_shoe_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 308,
+              "conditions": {
+                "task": {
+                  "rollouts": 80,
+                  "successes": 80
+                },
+                "step": {
+                  "rollouts": 80,
+                  "successes": 80
+                },
+                "arm": {
+                  "rollouts": 80,
+                  "successes": 68
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 80,
+                  "successes": 60
+                }
+              },
+              "time": 1794236035.6040838
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_place_shoe_r1",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 6,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T14:53:53.461010+00:00",
+            "host": "a100-2",
+            "gpu": 6,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_place_shoe_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 312,
+              "conditions": {
+                "task": {
+                  "rollouts": 80,
+                  "successes": 80
+                },
+                "step": {
+                  "rollouts": 80,
+                  "successes": 80
+                },
+                "arm": {
+                  "rollouts": 80,
+                  "successes": 71
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 80,
+                  "successes": 61
+                }
+              },
+              "time": 1794236016.0833278
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_place_object_stand_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 7,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T14:32:39.598810+00:00",
+            "host": "a100-2",
+            "gpu": 7,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_place_object_stand_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 260,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 54
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 40
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 46
+                }
+              },
+              "time": 1794234739.7485864
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_place_object_stand_r1",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T15:43:16.409839+00:00",
+            "host": "a100-2",
+            "gpu": 2,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_place_object_stand_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 261,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 54
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 40
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 47
+                }
+              },
+              "time": 1794238986.1300418
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_stack_blocks_three_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T19:44:45.972572+00:00",
+            "host": "a100-2",
+            "gpu": 3,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_stack_blocks_three_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 1082,
+              "conditions": {
+                "task": {
+                  "rollouts": 240,
+                  "successes": 239
+                },
+                "step": {
+                  "rollouts": 240,
+                  "successes": 240
+                },
+                "arm": {
+                  "rollouts": 212,
+                  "successes": 208
+                },
+                "object": {
+                  "rollouts": 180,
+                  "successes": 178
+                },
+                "motion": {
+                  "rollouts": 232,
+                  "successes": 217
+                }
+              },
+              "time": 1794253459.5222008
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_stack_blocks_three_r1",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 7,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T20:00:28.480632+00:00",
+            "host": "a100-2",
+            "gpu": 7,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_stack_blocks_three_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 1083,
+              "conditions": {
+                "task": {
+                  "rollouts": 240,
+                  "successes": 239
+                },
+                "step": {
+                  "rollouts": 240,
+                  "successes": 240
+                },
+                "arm": {
+                  "rollouts": 212,
+                  "successes": 208
+                },
+                "object": {
+                  "rollouts": 180,
+                  "successes": 178
+                },
+                "motion": {
+                  "rollouts": 232,
+                  "successes": 218
+                }
+              },
+              "time": 1794254381.5022714
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_stack_bowls_two_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 6,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T18:30:32.025908+00:00",
+            "host": "a100-2",
+            "gpu": 6,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_stack_bowls_two_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 673,
+              "conditions": {
+                "task": {
+                  "rollouts": 160,
+                  "successes": 160
+                },
+                "step": {
+                  "rollouts": 160,
+                  "successes": 159
+                },
+                "arm": {
+                  "rollouts": 147,
+                  "successes": 137
+                },
+                "object": {
+                  "rollouts": 99,
+                  "successes": 98
+                },
+                "motion": {
+                  "rollouts": 141,
+                  "successes": 119
+                }
+              },
+              "time": 1794249025.5077112
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_stack_bowls_two_r1",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 4,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T18:30:32.087531+00:00",
+            "host": "a100-2",
+            "gpu": 4,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_stack_bowls_two_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 670,
+              "conditions": {
+                "task": {
+                  "rollouts": 160,
+                  "successes": 159
+                },
+                "step": {
+                  "rollouts": 160,
+                  "successes": 159
+                },
+                "arm": {
+                  "rollouts": 147,
+                  "successes": 137
+                },
+                "object": {
+                  "rollouts": 99,
+                  "successes": 98
+                },
+                "motion": {
+                  "rollouts": 141,
+                  "successes": 117
+                }
+              },
+              "time": 1794249022.4487507
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_shake_bottle_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T18:38:26.723412+00:00",
+            "host": "a100-2",
+            "gpu": 2,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_shake_bottle_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 117,
+              "conditions": {
+                "task": {
+                  "rollouts": 180,
+                  "successes": 38
+                },
+                "step": {
+                  "rollouts": 180,
+                  "successes": 38
+                },
+                "arm": {
+                  "rollouts": 180,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 180,
+                  "successes": 21
+                }
+              },
+              "time": 1794249490.2275538
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_shake_bottle_r1",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T19:39:18.115288+00:00",
+            "host": "a100-2",
+            "gpu": 0,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_shake_bottle_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 116,
+              "conditions": {
+                "task": {
+                  "rollouts": 180,
+                  "successes": 38
+                },
+                "step": {
+                  "rollouts": 180,
+                  "successes": 38
+                },
+                "arm": {
+                  "rollouts": 180,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 180,
+                  "successes": 20
+                }
+              },
+              "time": 1794253110.3713183
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_rotate_qrcode_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 6,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T19:43:40.789125+00:00",
+            "host": "a100-2",
+            "gpu": 6,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_rotate_qrcode_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 191,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 56
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 55
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 42
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 38
+                }
+              },
+              "time": 1794253412.479606
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_rotate_qrcode_r1",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T19:42:56.697126+00:00",
+            "host": "a100-1",
+            "gpu": 0,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_rotate_qrcode_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 191,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 56
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 55
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 42
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 38
+                }
+              },
+              "time": 1794253372.94925
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_move_playingcard_away_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T19:40:38.893513+00:00",
+            "host": "a100-1",
+            "gpu": 1,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_move_playingcard_away_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 203,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 59
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 59
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 39
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 46
+                }
+              },
+              "time": 1794253206.4751918
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__held8_move_playingcard_away_r1",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T19:40:39.012176+00:00",
+            "host": "a100-1",
+            "gpu": 2,
+            "summary": {
+              "name": "curve4_20261109_plain_s42__held8_move_playingcard_away_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 203,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 59
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 59
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 39
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 46
+                }
+              },
+              "time": 1794253212.204756
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_plain_s42__core160_r0",
+          "model": "curve4_20261109_plain_s42",
+          "panel": "core160",
+          "status": "RUNNING",
+          "host": "a100-1",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 141,
+          "expected": 160,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_adjust_bottle_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-10T00:43:01.366428+00:00",
+            "host": "a100-1",
+            "gpu": 2,
+            "summary": {
+              "name": "curve4_20261109_bn_s42__held8_adjust_bottle_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 181,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 41
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 20
+                }
+              },
+              "time": 1794271372.5972347
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_adjust_bottle_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 4,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-10T01:30:00.400672+00:00",
+            "host": "a100-2",
+            "gpu": 4,
+            "summary": {
+              "name": "curve4_20261109_bn_s42__held8_adjust_bottle_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 181,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 41
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 20
+                }
+              },
+              "time": 1794274180.0394363
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_place_shoe_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 6,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 13,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_place_shoe_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 10,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_place_object_stand_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-1",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 13,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_place_object_stand_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 7,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 5,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_stack_blocks_three_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 4,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 0,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_stack_blocks_three_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 0,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_stack_bowls_two_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_stack_bowls_two_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_shake_bottle_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_shake_bottle_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_rotate_qrcode_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_rotate_qrcode_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_move_playingcard_away_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__held8_move_playingcard_away_r1",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curve4_20261109_bn_s42__core160_r0",
+          "model": "curve4_20261109_bn_s42",
+          "panel": "core160",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_adjust_bottle_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T19:48:09.001935+00:00",
+            "host": "a100-2",
+            "gpu": 2,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_adjust_bottle_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 185,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 59
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 49
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 17
+                }
+              },
+              "time": 1794253667.5792568
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_adjust_bottle_r1",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T20:17:30.028572+00:00",
+            "host": "a100-2",
+            "gpu": 1,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_adjust_bottle_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 187,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 59
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 49
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 19
+                }
+              },
+              "time": 1794255446.813578
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_place_shoe_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T21:26:00.388537+00:00",
+            "host": "a100-1",
+            "gpu": 0,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_place_shoe_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 283,
+              "conditions": {
+                "task": {
+                  "rollouts": 80,
+                  "successes": 75
+                },
+                "step": {
+                  "rollouts": 80,
+                  "successes": 80
+                },
+                "arm": {
+                  "rollouts": 80,
+                  "successes": 60
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 80,
+                  "successes": 48
+                }
+              },
+              "time": 1794259549.817136
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_place_shoe_r1",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 6,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T21:31:31.559213+00:00",
+            "host": "a100-2",
+            "gpu": 6,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_place_shoe_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 284,
+              "conditions": {
+                "task": {
+                  "rollouts": 80,
+                  "successes": 76
+                },
+                "step": {
+                  "rollouts": 80,
+                  "successes": 80
+                },
+                "arm": {
+                  "rollouts": 80,
+                  "successes": 60
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 80,
+                  "successes": 48
+                }
+              },
+              "time": 1794259886.1074073
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_place_object_stand_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T21:11:01.807318+00:00",
+            "host": "a100-2",
+            "gpu": 3,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_place_object_stand_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 211,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 58
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 40
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 27
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 26
+                }
+              },
+              "time": 1794258648.8077242
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_place_object_stand_r1",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T21:15:17.356384+00:00",
+            "host": "a100-2",
+            "gpu": 2,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_place_object_stand_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 210,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 58
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 58
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 40
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 27
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 27
+                }
+              },
+              "time": 1794258899.5279994
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_stack_blocks_three_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 7,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-10T01:16:29.366183+00:00",
+            "host": "a100-2",
+            "gpu": 7,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_stack_blocks_three_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 778,
+              "conditions": {
+                "task": {
+                  "rollouts": 240,
+                  "successes": 196
+                },
+                "step": {
+                  "rollouts": 240,
+                  "successes": 230
+                },
+                "arm": {
+                  "rollouts": 212,
+                  "successes": 176
+                },
+                "object": {
+                  "rollouts": 180,
+                  "successes": 106
+                },
+                "motion": {
+                  "rollouts": 232,
+                  "successes": 70
+                }
+              },
+              "time": 1794273366.700875
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_stack_blocks_three_r1",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-10T01:35:44.104907+00:00",
+            "host": "a100-2",
+            "gpu": 1,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_stack_blocks_three_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 775,
+              "conditions": {
+                "task": {
+                  "rollouts": 240,
+                  "successes": 192
+                },
+                "step": {
+                  "rollouts": 240,
+                  "successes": 230
+                },
+                "arm": {
+                  "rollouts": 212,
+                  "successes": 176
+                },
+                "object": {
+                  "rollouts": 180,
+                  "successes": 106
+                },
+                "motion": {
+                  "rollouts": 232,
+                  "successes": 71
+                }
+              },
+              "time": 1794274523.9581215
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_stack_bowls_two_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 4,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-10T00:18:05.746780+00:00",
+            "host": "a100-2",
+            "gpu": 4,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_stack_bowls_two_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 629,
+              "conditions": {
+                "task": {
+                  "rollouts": 160,
+                  "successes": 154
+                },
+                "step": {
+                  "rollouts": 160,
+                  "successes": 160
+                },
+                "arm": {
+                  "rollouts": 147,
+                  "successes": 124
+                },
+                "object": {
+                  "rollouts": 99,
+                  "successes": 99
+                },
+                "motion": {
+                  "rollouts": 141,
+                  "successes": 92
+                }
+              },
+              "time": 1794269865.2783237
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_stack_bowls_two_r1",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-10T00:42:19.125044+00:00",
+            "host": "a100-2",
+            "gpu": 3,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_stack_bowls_two_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 628,
+              "conditions": {
+                "task": {
+                  "rollouts": 160,
+                  "successes": 154
+                },
+                "step": {
+                  "rollouts": 160,
+                  "successes": 160
+                },
+                "arm": {
+                  "rollouts": 147,
+                  "successes": 124
+                },
+                "object": {
+                  "rollouts": 99,
+                  "successes": 98
+                },
+                "motion": {
+                  "rollouts": 141,
+                  "successes": 92
+                }
+              },
+              "time": 1794271323.3581343
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_shake_bottle_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-10T00:12:46.659958+00:00",
+            "host": "a100-1",
+            "gpu": 0,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_shake_bottle_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 116,
+              "conditions": {
+                "task": {
+                  "rollouts": 180,
+                  "successes": 38
+                },
+                "step": {
+                  "rollouts": 180,
+                  "successes": 38
+                },
+                "arm": {
+                  "rollouts": 180,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 180,
+                  "successes": 20
+                }
+              },
+              "time": 1794269531.4326391
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_shake_bottle_r1",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 6,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-10T00:28:28.286755+00:00",
+            "host": "a100-2",
+            "gpu": 6,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_shake_bottle_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 117,
+              "conditions": {
+                "task": {
+                  "rollouts": 180,
+                  "successes": 38
+                },
+                "step": {
+                  "rollouts": 180,
+                  "successes": 39
+                },
+                "arm": {
+                  "rollouts": 180,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 180,
+                  "successes": 20
+                }
+              },
+              "time": 1794270497.7506633
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_rotate_qrcode_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T22:58:40.215187+00:00",
+            "host": "a100-1",
+            "gpu": 1,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_rotate_qrcode_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 173,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 58
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 58
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 39
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 18
+                }
+              },
+              "time": 1794265107.6723435
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_rotate_qrcode_r1",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:04.473369+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T23:34:43.072666+00:00",
+            "host": "a100-1",
+            "gpu": 2,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_rotate_qrcode_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 170,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 55
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 58
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 39
+                },
+                "motion": {
+                  "rollouts": 40,
+                  "successes": 18
+                }
+              },
+              "time": 1794267277.6047199
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_move_playingcard_away_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T23:51:01.872180+00:00",
+            "host": "a100-2",
+            "gpu": 2,
+            "summary": {
+              "name": "curveall_20261109_plain_s42__held8_move_playingcard_away_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 189,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 59
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 59
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 39
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 32
+                }
+              },
+              "time": 1794268240.0687807
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "curveall_20261109_plain_s42__held8_move_playingcard_away_r1",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "held8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_plain_s42__core160_r0",
+          "model": "curveall_20261109_plain_s42",
+          "panel": "core160",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_adjust_bottle_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_adjust_bottle_r1",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_place_shoe_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_place_shoe_r1",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_place_object_stand_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_place_object_stand_r1",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_stack_blocks_three_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_stack_blocks_three_r1",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_stack_bowls_two_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_stack_bowls_two_r1",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_shake_bottle_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_shake_bottle_r1",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_rotate_qrcode_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_rotate_qrcode_r1",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_move_playingcard_away_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__held8_move_playingcard_away_r1",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "curveall_20261109_bn_s42__core160_r0",
+          "model": "curveall_20261109_bn_s42",
+          "panel": "core160",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_adjust_bottle_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_adjust_bottle_r1",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_place_shoe_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_place_shoe_r1",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_place_object_stand_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_place_object_stand_r1",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_stack_blocks_three_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_stack_blocks_three_r1",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_stack_bowls_two_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_stack_bowls_two_r1",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_shake_bottle_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_shake_bottle_r1",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_rotate_qrcode_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_rotate_qrcode_r1",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_move_playingcard_away_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__held8_move_playingcard_away_r1",
+          "model": "small8_20261109_plain_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_plain_s43__core160_r0",
+          "model": "small8_20261109_plain_s43",
+          "panel": "core160",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_adjust_bottle_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_adjust_bottle_r1",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_place_shoe_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_place_shoe_r1",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_place_object_stand_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_place_object_stand_r1",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_stack_blocks_three_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_stack_blocks_three_r1",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_stack_bowls_two_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_stack_bowls_two_r1",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_shake_bottle_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_shake_bottle_r1",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_rotate_qrcode_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_rotate_qrcode_r1",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_move_playingcard_away_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__held8_move_playingcard_away_r1",
+          "model": "small8_20261109_bn_s43",
+          "panel": "held8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "small8_20261109_bn_s43__core160_r0",
+          "model": "small8_20261109_bn_s43",
+          "panel": "core160",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "qsweep_20261109_bn16_s42__old_dev_r0",
+          "model": "qsweep_20261109_bn16_s42",
+          "panel": "old_dev",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:33.889634+00:00",
+            "job": "qsweep_20261109_bn16_s42__old_dev_r0",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "qsweep_20261109_bn16_s42__old_dev_r1",
+          "model": "qsweep_20261109_bn16_s42",
+          "panel": "old_dev",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:33.959266+00:00",
+            "job": "qsweep_20261109_bn16_s42__old_dev_r1",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "qsweep_20261109_bn16_s42__core160_r0",
+          "model": "qsweep_20261109_bn16_s42",
+          "panel": "core160",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.030921+00:00",
+            "job": "qsweep_20261109_bn16_s42__core160_r0",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "qsweep_20261109_bn64_s42__old_dev_r0",
+          "model": "qsweep_20261109_bn64_s42",
+          "panel": "old_dev",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.097827+00:00",
+            "job": "qsweep_20261109_bn64_s42__old_dev_r0",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "qsweep_20261109_bn64_s42__old_dev_r1",
+          "model": "qsweep_20261109_bn64_s42",
+          "panel": "old_dev",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.171316+00:00",
+            "job": "qsweep_20261109_bn64_s42__old_dev_r1",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "qsweep_20261109_bn64_s42__core160_r0",
+          "model": "qsweep_20261109_bn64_s42",
+          "panel": "core160",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.243028+00:00",
+            "job": "qsweep_20261109_bn64_s42__core160_r0",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "qlr3_20261109_bn32_s42__old_dev_r0",
+          "model": "qlr3_20261109_bn32_s42",
+          "panel": "old_dev",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.349966+00:00",
+            "job": "qlr3_20261109_bn32_s42__old_dev_r0",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "qlr3_20261109_bn32_s42__old_dev_r1",
+          "model": "qlr3_20261109_bn32_s42",
+          "panel": "old_dev",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.418972+00:00",
+            "job": "qlr3_20261109_bn32_s42__old_dev_r1",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "qlr3_20261109_bn32_s42__core160_r0",
+          "model": "qlr3_20261109_bn32_s42",
+          "panel": "core160",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.486381+00:00",
+            "job": "qlr3_20261109_bn32_s42__core160_r0",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "muon_20261109_bn32_s42__old_dev_r0",
+          "model": "muon_20261109_bn32_s42",
+          "panel": "old_dev",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.592034+00:00",
+            "job": "muon_20261109_bn32_s42__old_dev_r0",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "muon_20261109_bn32_s42__old_dev_r1",
+          "model": "muon_20261109_bn32_s42",
+          "panel": "old_dev",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.663055+00:00",
+            "job": "muon_20261109_bn32_s42__old_dev_r1",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        },
+        {
+          "name": "muon_20261109_bn32_s42__core160_r0",
+          "model": "muon_20261109_bn32_s42",
+          "panel": "core160",
+          "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:10.795996+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {
+            "status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+            "utc": "2026-11-09T05:40:34.757287+00:00",
+            "job": "muon_20261109_bn32_s42__core160_r0",
+            "reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B.",
+            "never_started": true,
+            "no_process_signals": true,
+            "resume_requires_explicit_user_decision": true
+          }
+        }
+      ]
+    },
+    "ioq_20261109": {
+      "registered": 51,
+      "counts": {
+        "COMPLETE": 12,
+        "WAIT_VERIFIED_CHECKPOINT": 19,
+        "RUNNING": 4,
+        "PENDING": 16
+      },
+      "by_model": {
+        "ioq1109_P9000": {
+          "COMPLETE": 6,
+          "RUNNING": 2,
+          "PENDING": 8
+        },
+        "ioq1109_bn9000": {
+          "COMPLETE": 6,
+          "RUNNING": 2,
+          "PENDING": 8
+        },
+        "ioq1109_ioq_20261109_bn32_s42": {
+          "WAIT_VERIFIED_CHECKPOINT": 19
+        }
+      },
+      "nodes": [
+        {
+          "host": "a100-3",
+          "utc": "2026-11-10T01:42:10.113642+00:00",
+          "phase": "RUNNING_OR_WAITING",
+          "resource_gate": "ALLOW_SPARE_SINGLE_GPU"
+        },
+        {
+          "host": "a100-2",
+          "utc": "2026-11-10T01:42:15.168175+00:00",
+          "phase": "RUNNING_OR_WAITING",
+          "resource_gate": "ALLOW_SPARE_SINGLE_GPU"
+        },
+        {
+          "host": "a100-1",
+          "utc": "2026-11-10T01:42:06.909286+00:00",
+          "phase": "RUNNING_OR_WAITING",
+          "resource_gate": "ALLOW_SPARE_SINGLE_GPU"
+        }
+      ],
+      "running": [
+        {
+          "name": "ioq1109_P9000__added8_place_object_basket_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "RUNNING",
+          "host": "a100-1",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:06.909286+00:00",
+          "episodes": 13,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_object_basket_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 11,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_object_basket_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 8,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_object_basket_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "RUNNING",
+          "host": "a100-1",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:06.909286+00:00",
+          "episodes": 7,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        }
+      ],
+      "all_jobs": [
+        {
+          "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 6,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T11:24:17.599798+00:00",
+            "host": "a100-2",
+            "gpu": 6,
+            "summary": {
+              "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 977,
+              "conditions": {
+                "task": {
+                  "rollouts": 240,
+                  "successes": 231
+                },
+                "step": {
+                  "rollouts": 240,
+                  "successes": 232
+                },
+                "arm": {
+                  "rollouts": 213,
+                  "successes": 189
+                },
+                "object": {
+                  "rollouts": 180,
+                  "successes": 159
+                },
+                "motion": {
+                  "rollouts": 235,
+                  "successes": 166
+                }
+              },
+              "time": 1794223442.7332926
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 3,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T11:28:51.325303+00:00",
+            "host": "a100-2",
+            "gpu": 3,
+            "summary": {
+              "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 995,
+              "conditions": {
+                "task": {
+                  "rollouts": 240,
+                  "successes": 230
+                },
+                "step": {
+                  "rollouts": 240,
+                  "successes": 233
+                },
+                "arm": {
+                  "rollouts": 213,
+                  "successes": 196
+                },
+                "object": {
+                  "rollouts": 180,
+                  "successes": 167
+                },
+                "motion": {
+                  "rollouts": 235,
+                  "successes": 169
+                }
+              },
+              "time": 1794223720.5744085
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T16:42:44.360609+00:00",
+            "host": "a100-2",
+            "gpu": 0,
+            "summary": {
+              "name": "ioq1109_P9000__added8_blocks_ranking_rgb_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 976,
+              "conditions": {
+                "task": {
+                  "rollouts": 240,
+                  "successes": 231
+                },
+                "step": {
+                  "rollouts": 240,
+                  "successes": 232
+                },
+                "arm": {
+                  "rollouts": 213,
+                  "successes": 189
+                },
+                "object": {
+                  "rollouts": 180,
+                  "successes": 158
+                },
+                "motion": {
+                  "rollouts": 235,
+                  "successes": 166
+                }
+              },
+              "time": 1794242556.1524134
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T16:50:57.066635+00:00",
+            "host": "a100-2",
+            "gpu": 1,
+            "summary": {
+              "name": "ioq1109_bn9000__added8_blocks_ranking_rgb_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 995,
+              "conditions": {
+                "task": {
+                  "rollouts": 240,
+                  "successes": 230
+                },
+                "step": {
+                  "rollouts": 240,
+                  "successes": 234
+                },
+                "arm": {
+                  "rollouts": 213,
+                  "successes": 196
+                },
+                "object": {
+                  "rollouts": 180,
+                  "successes": 166
+                },
+                "motion": {
+                  "rollouts": 235,
+                  "successes": 169
+                }
+              },
+              "time": 1794243045.3035185
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_handover_mic_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T19:07:48.694881+00:00",
+            "host": "a100-2",
+            "gpu": 1,
+            "summary": {
+              "name": "ioq1109_P9000__added8_handover_mic_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 392,
+              "conditions": {
+                "task": {
+                  "rollouts": 120,
+                  "successes": 120
+                },
+                "step": {
+                  "rollouts": 120,
+                  "successes": 119
+                },
+                "arm": {
+                  "rollouts": 100,
+                  "successes": 81
+                },
+                "motion": {
+                  "rollouts": 100,
+                  "successes": 72
+                }
+              },
+              "time": 1794251250.2629442
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_bn9000__added8_handover_mic_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 4,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T20:48:10.004943+00:00",
+            "host": "a100-2",
+            "gpu": 4,
+            "summary": {
+              "name": "ioq1109_bn9000__added8_handover_mic_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 405,
+              "conditions": {
+                "task": {
+                  "rollouts": 120,
+                  "successes": 119
+                },
+                "step": {
+                  "rollouts": 120,
+                  "successes": 120
+                },
+                "arm": {
+                  "rollouts": 100,
+                  "successes": 86
+                },
+                "motion": {
+                  "rollouts": 100,
+                  "successes": 80
+                }
+              },
+              "time": 1794257280.0769954
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_handover_mic_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T21:54:58.782061+00:00",
+            "host": "a100-2",
+            "gpu": 0,
+            "summary": {
+              "name": "ioq1109_P9000__added8_handover_mic_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 392,
+              "conditions": {
+                "task": {
+                  "rollouts": 120,
+                  "successes": 120
+                },
+                "step": {
+                  "rollouts": 120,
+                  "successes": 119
+                },
+                "arm": {
+                  "rollouts": 100,
+                  "successes": 81
+                },
+                "motion": {
+                  "rollouts": 100,
+                  "successes": 72
+                }
+              },
+              "time": 1794261287.6743553
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_bn9000__added8_handover_mic_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:06.909286+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T21:52:53.859506+00:00",
+            "host": "a100-1",
+            "gpu": 1,
+            "summary": {
+              "name": "ioq1109_bn9000__added8_handover_mic_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 405,
+              "conditions": {
+                "task": {
+                  "rollouts": 120,
+                  "successes": 120
+                },
+                "step": {
+                  "rollouts": 120,
+                  "successes": 120
+                },
+                "arm": {
+                  "rollouts": 100,
+                  "successes": 86
+                },
+                "motion": {
+                  "rollouts": 100,
+                  "successes": 79
+                }
+              },
+              "time": 1794261155.345911
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_mouse_pad_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:06.909286+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T21:04:53.971457+00:00",
+            "host": "a100-1",
+            "gpu": 2,
+            "summary": {
+              "name": "ioq1109_P9000__added8_place_mouse_pad_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 220,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 40
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 40
+                }
+              },
+              "time": 1794258286.1975422
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_mouse_pad_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-1",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:06.909286+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T22:28:55.215561+00:00",
+            "host": "a100-1",
+            "gpu": 2,
+            "summary": {
+              "name": "ioq1109_bn9000__added8_place_mouse_pad_r0",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 222,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 42
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 40
+                }
+              },
+              "time": 1794263319.7487068
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_mouse_pad_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T22:40:56.053196+00:00",
+            "host": "a100-2",
+            "gpu": 2,
+            "summary": {
+              "name": "ioq1109_P9000__added8_place_mouse_pad_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 220,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 40
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 40
+                }
+              },
+              "time": 1794264054.5310276
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_mouse_pad_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "COMPLETE",
+          "host": "a100-2",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 20,
+          "expected": 20,
+          "summary_complete": true,
+          "terminal": {
+            "status": "COMPLETE",
+            "utc": "2026-11-09T23:22:26.904139+00:00",
+            "host": "a100-2",
+            "gpu": 0,
+            "summary": {
+              "name": "ioq1109_bn9000__added8_place_mouse_pad_r1",
+              "complete": true,
+              "episodes": 20,
+              "expected": 20,
+              "successes": 222,
+              "conditions": {
+                "task": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "step": {
+                  "rollouts": 60,
+                  "successes": 60
+                },
+                "arm": {
+                  "rollouts": 60,
+                  "successes": 42
+                },
+                "object": {
+                  "rollouts": 40,
+                  "successes": 20
+                },
+                "motion": {
+                  "rollouts": 60,
+                  "successes": 40
+                }
+              },
+              "time": 1794266545.6448007
+            },
+            "attempt": 0
+          }
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_object_basket_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "RUNNING",
+          "host": "a100-1",
+          "gpu": 1,
+          "node_utc": "2026-11-10T01:42:06.909286+00:00",
+          "episodes": 13,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_object_basket_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 11,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_object_basket_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "RUNNING",
+          "host": "a100-2",
+          "gpu": 2,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": 8,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_object_basket_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "RUNNING",
+          "host": "a100-1",
+          "gpu": 0,
+          "node_utc": "2026-11-10T01:42:06.909286+00:00",
+          "episodes": 7,
+          "expected": 20,
+          "summary_complete": false,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_container_plate_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_container_plate_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_container_plate_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_container_plate_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_can_basket_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_can_basket_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_can_basket_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_can_basket_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_stack_blocks_two_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_stack_blocks_two_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_stack_blocks_two_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_stack_blocks_two_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_stack_blocks_two_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_object_scale_r0",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_object_scale_r0",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_P9000__added8_place_object_scale_r1",
+          "model": "P9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_bn9000__added8_place_object_scale_r1",
+          "model": "bn9000",
+          "panel": "added8",
+          "status": "PENDING",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__added8_place_object_scale_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "added8",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__old_dev_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "old_dev",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__old_dev_r1",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "old_dev",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        },
+        {
+          "name": "ioq1109_ioq_20261109_bn32_s42__core160_r0",
+          "model": "ioq_20261109_bn32_s42",
+          "panel": "core160",
+          "status": "WAIT_VERIFIED_CHECKPOINT",
+          "host": null,
+          "gpu": null,
+          "node_utc": "2026-11-10T01:42:15.168175+00:00",
+          "episodes": null,
+          "expected": null,
+          "summary_complete": null,
+          "terminal": {}
+        }
+      ]
+    }
+  }
+}

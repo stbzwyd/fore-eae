@@ -220,6 +220,7 @@ def collect():
                 coverage_training=coverage_probe.collect(E),
                 ioq_training=coverage_probe.collect(E, rel="training/textquery_20261109"),
                 ioq_eval=[read(p) for p in (E/"validation/ioq_20261109/nodes").glob("*/CURRENT.json")],
+                coverage_eval=[read(p) for p in (E/"validation/coverage_20261109/nodes").glob("*/CURRENT.json")],
                 unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
                     progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
                 p_continuation=read(E/'training/p_continue_20261107/runtime/CURRENT.json'),
@@ -445,11 +446,13 @@ def coverage_rows(snapshot, now):
 
 
 
-def ioq_eval_rows(snapshot, now):
+def ioq_eval_rows(snapshot, now, group='ioq'):
     """Read the existing shared A100 node receipts; never start eval or SSH."""
-    definitions = {j['name']:j for j in read(E/'validation/ioq_20261109/MANIFEST.json').get('jobs', [])}
+    queue_root = E/'validation'/f'{group}_20261109'
+    snapshot_key = group+'_eval'
+    definitions = {j['name']:j for j in read(queue_root/'MANIFEST.json').get('jobs', [])}
     selected = {}
-    for node in snapshot.get('ioq_eval', []):
+    for node in snapshot.get(snapshot_key, []):
         for name, job in node.get('jobs', {}).items():
             owner_node = job.get('host') == node.get('host')
             priority = (owner_node, coverage_probe.timestamp(node.get('utc')))
@@ -464,11 +467,12 @@ def ioq_eval_rows(snapshot, now):
         definition = definitions.get(name, {})
         summary = read(definition.get('summary', '')) or job.get('summary') or {}
         if summary.get('complete'): continue
-        start = read(E/'validation/ioq_20261109/jobs'/name/('attempt'+str(job.get('attempt',0)))/'STARTED.json')
+        start = read(queue_root/'jobs'/name/('attempt'+str(job.get('attempt',0)))/'STARTED.json')
         panel = definition.get('panel', '?')
-        label = 'IOQ判读 / '+definition.get('model', name)+' / '+panel+' / '+name.split('__')[-1]
+        label = ('IOQ判读 / ' if group=='ioq' else '覆盖/种子验证 / ')+definition.get('model', name)+' / '+panel+' / '+name.split('__')[-1]
+        purpose_text = ('纯指令query与同步数P/完整瓶颈比较；added8作开发判读，held8仍锁定' if panel=='added8' else 'IOQ原步骤与整任务执行保持检查') if group=='ioq' else 'CF覆盖扩展与第二训练种子验证：细粒度跟随及原任务保持'
         row = dict(host=job.get('host', node.get('host','?')), gpu=str(job.get('gpu','?')),
-            name=label, workload='eval', purpose='纯指令query与同步数P/完整瓶颈比较；added8作开发判读，held8仍锁定' if panel=='added8' else 'IOQ原步骤与整任务执行保持检查',
+            name=label, workload='eval', purpose=purpose_text,
             progress=f"{summary.get('episodes',0)}/{summary.get('expected',20)} 场",
             started=beijing(start.get('utc')), observed=beijing(node.get('utc')),
             eta=eta(dict(progress=summary,started_utc=start.get('utc')), now))
@@ -477,12 +481,14 @@ def ioq_eval_rows(snapshot, now):
         else:
             row['eta']='节点心跳过期/非所有者节点；'+row['progress']; uncertain.append(row)
     if selected:
-        waiting = sum(v for k,v in counts.items() if k not in ('RUNNING','STARTING','COMPLETE'))
-        waits.append(['IOQ评测（51项登记）', f"待派工/待权重 {waiting} 项", 'P9000/bn9000 added8两轮先跑；IOQ19项等最终权重校验；held8不在本轮',
-                      beijing(max((node.get('utc','') for node in snapshot.get('ioq_eval',[])),default=None))])
-        for node in snapshot.get('ioq_eval',[]):
+        waiting = sum(v for k,v in counts.items() if k not in ('RUNNING','STARTING','COMPLETE','FAILED') and not k.startswith('PAUSED'))
+        queue_label = 'IOQ评测（51项登记）' if group=='ioq' else 'A/B覆盖与种子评测（102项；C/D暂停）'
+        queue_note = 'P9000/bn9000 added8两轮先跑；IOQ19项等最终权重校验；held8不在本轮' if group=='ioq' else '已就绪模型自动评测；当前结果与失败记录分开保留'
+        waits.append([queue_label, f"待派工/待权重 {waiting} 项", queue_note,
+                      beijing(max((node.get('utc','') for node in snapshot.get(snapshot_key,[])),default=None))])
+        for node in snapshot.get(snapshot_key,[]):
             if str(node.get('resource_gate','')).startswith('WAIT'):
-                waits.append(['IOQ评测 @ '+node.get('host','?'),node['resource_gate'], '保留整机给扩大覆盖训练；该候卡控制器不占GPU',beijing(node.get('utc'))])
+                waits.append([queue_label+' @ '+node.get('host','?'),node['resource_gate'], '保留整机给扩大覆盖训练；该候卡控制器不占GPU',beijing(node.get('utc'))])
     return running, uncertain, waits
 
 
@@ -495,6 +501,8 @@ def render(snapshot, now=None):
     waits.extend(batch_waits)
     ioq_running, ioq_uncertain, ioq_waits = ioq_eval_rows(snapshot, now)
     running.extend(ioq_running); uncertain.extend(ioq_uncertain); waits.extend(ioq_waits)
+    eval_running, eval_uncertain, eval_waits = ioq_eval_rows(snapshot, now, group='coverage')
+    running.extend(eval_running); uncertain.extend(eval_uncertain); waits.extend(eval_waits)
     coverage = {}
     for host, native in snapshot.get('native', {}).items():
         fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')
@@ -801,7 +809,7 @@ def render(snapshot, now=None):
         idle = value.get('gpu', {}).get('idle_gpu_indices')
         mode = admission.decision(host_key=host).get('mode')
         text = coverage.get(host, '节点快照正常' if fresh else '过期/连接失败，不能判断空卡')
-        lines.append('| '+' | '.join(esc(v) for v in [host, '全天' if mode=='all_day' else '22:00–08:00',
+        lines.append('| '+' | '.join(esc(v) for v in [host, '全天' if mode=='all_day' else '暂停新派工' if mode=='paused' else '22:00–08:00',
             (','.join(map(str,idle)) or '无') if fresh and idle is not None else '未知', beijing(value.get('utc')),text])+' |')
     lines += ['', '空卡仅指没有GPU计算进程且显存≤256MiB；低利用率不等于空闲。均速结束时间只作排期参考，后续任务复杂度可能改变耗时。', '',
               '历史记录：[实验总账](https://github.com/stbzwyd/fore-eae/blob/main/docs/RESULTS_LEDGER.md) · [运行与决策日志](https://github.com/stbzwyd/fore-eae/blob/main/docs/G4_PROGRESS.md)。', '',

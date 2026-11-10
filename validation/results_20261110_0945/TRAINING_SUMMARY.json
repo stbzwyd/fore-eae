@@ -1,0 +1,142 @@
+{
+  "snapshot_utc": "2026-11-10T01:42:28.938925+00:00",
+  "snapshot_beijing": "2026-11-10T09:42:28.938925+08:00",
+  "jobs": [
+    {
+      "name": "curve4_20261109_plain_s42",
+      "status": "COMPLETE",
+      "stage": "main",
+      "step": 9000,
+      "target": 9000,
+      "s1_steps": 1000,
+      "finite": true,
+      "fm_loss": 0.0005769606796093285,
+      "latest_step_utc": "2026-11-09T11:01:41.436329+00:00",
+      "host": "dsw-256310-866b558db4-kvnfm",
+      "recent_sec_per_step": 2.6,
+      "eval_ready_receipt": true,
+      "completed_beijing": "2026-11-09T19:02:56.868749+08:00"
+    },
+    {
+      "name": "curve4_20261109_bn_s42",
+      "status": "COMPLETE",
+      "stage": "main",
+      "step": 9000,
+      "target": 9000,
+      "s1_steps": 1000,
+      "finite": true,
+      "fm_loss": 0.0005951079656369984,
+      "latest_step_utc": "2026-11-09T21:31:52.359301+00:00",
+      "host": "dsw-256310-866b558db4-kvnfm",
+      "recent_sec_per_step": 6.3,
+      "eval_ready_receipt": true,
+      "completed_beijing": "2026-11-10T05:32:52.752171+08:00"
+    },
+    {
+      "name": "small8_20261109_plain_s43",
+      "status": "COMPLETE",
+      "stage": "main",
+      "step": 9000,
+      "target": 9000,
+      "s1_steps": 1000,
+      "finite": true,
+      "fm_loss": 0.00047824971261434257,
+      "latest_step_utc": "2026-11-09T11:08:04.268104+00:00",
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "recent_sec_per_step": 2.6,
+      "eval_ready_receipt": true,
+      "completed_beijing": "2026-11-09T19:09:31.966654+08:00"
+    },
+    {
+      "name": "small8_20261109_bn_s43",
+      "status": "TRAINING",
+      "stage": "main",
+      "step": 7110,
+      "target": 9000,
+      "s1_steps": 1000,
+      "finite": true,
+      "fm_loss": 0.0010587041033431888,
+      "latest_step_utc": "2026-11-10T01:41:34.484141+00:00",
+      "host": "dsw-256313-7c5577578f-l44qk",
+      "recent_sec_per_step": 6.3,
+      "eval_ready_receipt": false,
+      "compute_eta_beijing": "2026-11-10T13:00:01.484141+08:00",
+      "checkpoint_eta_beijing": "2026-11-10 13:10\u201313:25"
+    },
+    {
+      "name": "ioq_20261109_bn32_s42",
+      "status": "COMPLETE",
+      "stage": "main",
+      "step": 9000,
+      "target": 9000,
+      "s1_steps": 1000,
+      "finite": true,
+      "fm_loss": 0.0008018094813451171,
+      "latest_step_utc": "2026-11-09T22:17:28.581989+00:00",
+      "host": "dsw-256310-866b558db4-kvnfm",
+      "recent_sec_per_step": 3.95,
+      "eval_ready_receipt": true,
+      "completed_beijing": "2026-11-10T06:18:41.408710+08:00"
+    },
+    {
+      "name": "curveall_20261109_plain_s42",
+      "status": "COMPLETE",
+      "stage": "main",
+      "step": 9000,
+      "target": 9000,
+      "s1_steps": 1000,
+      "finite": true,
+      "fm_loss": 0.0008826808189041913,
+      "latest_step_utc": "2026-11-09T18:30:27.158709+00:00",
+      "host": "deepx-a100-40g-1",
+      "recent_sec_per_step": 2.0,
+      "eval_ready_receipt": true,
+      "completed_beijing": "2026-11-10T02:33:17.441185+08:00"
+    },
+    {
+      "name": "curveall_20261109_bn_s42",
+      "status": "TRAINING",
+      "stage": "main",
+      "step": 8400,
+      "target": 9000,
+      "s1_steps": 1000,
+      "finite": true,
+      "fm_loss": 0.0006833478691987693,
+      "latest_step_utc": "2026-11-10T01:42:26.958604+00:00",
+      "host": "deepx-a100-40g-1",
+      "recent_sec_per_step": 4.8,
+      "eval_ready_receipt": false,
+      "compute_eta_beijing": "2026-11-10T10:30:26.958604+08:00",
+      "checkpoint_eta_beijing": "2026-11-10 10:35\u201310:50"
+    }
+  ],
+  "changes_made": false,
+  "failures_found": [],
+  "counts": {
+    "complete": 5,
+    "training": 2,
+    "failed": 0
+  },
+  "h20_3": {
+    "admission_allowed": false,
+    "project_existing_chains_complete": true,
+    "gpu_pids": [
+      1028251,
+      1028252,
+      1028253,
+      1028254,
+      1028255,
+      1028256,
+      1028257,
+      1028258
+    ],
+    "gpu_owner_status": "NVML PIDs not visible in this SSH process namespace; cannot attribute user. Not the completed FORE trainer PIDs; no new coverage/IOQ assignment on H20-3.",
+    "paused_controllers_preserved": true,
+    "new_coverage_or_ioq_jobs_started": false
+  },
+  "extra26": {
+    "status": "READY",
+    "all_files_sha_verified": true,
+    "completed_beijing": "2026-11-09T21:13:55+08:00"
+  }
+}

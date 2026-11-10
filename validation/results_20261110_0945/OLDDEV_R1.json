@@ -1,0 +1,4131 @@
+{
+  "panels": {
+    "arm": {
+      "n": 49,
+      "n_scenes": 43,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 49,
+      "successes": {
+        "expanded_plain": 49,
+        "expanded_bn": 49
+      },
+      "status": "COMPLETE"
+    },
+    "object_endpoint": {
+      "n": 51,
+      "n_scenes": 40,
+      "means": {
+        "expanded_plain": 0.9411764705882353,
+        "expanded_bn": 0.9215686274509803
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.8813559322033898,
+          1.0
+        ],
+        "expanded_bn": [
+          0.8545454545454545,
+          0.9795918367346939
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.019607843137254943
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.06382978723404253,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 51,
+      "successes": {
+        "expanded_plain": 48,
+        "expanded_bn": 47
+      },
+      "status": "COMPLETE"
+    },
+    "grasp_push": {
+      "n": 90,
+      "n_scenes": 60,
+      "means": {
+        "expanded_plain": 0.3333333333333333,
+        "expanded_bn": 0.3888888888888889
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.23402482269503547,
+          0.43158492822966504
+        ],
+        "expanded_bn": [
+          0.2856737012987013,
+          0.4950757575757569
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.05555555555555558
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.0421052631578947,
+          0.15909090909090906
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          15,
+          10
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.42435622215270996
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 90,
+      "successes": {
+        "expanded_plain": 30,
+        "expanded_bn": 35
+      },
+      "status": "COMPLETE"
+    },
+    "step": {
+      "n": 329,
+      "n_scenes": 80,
+      "means": {
+        "expanded_plain": 0.993920972644377,
+        "expanded_bn": 0.9817629179331308
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.985207100591716,
+          1.0
+        ],
+        "expanded_bn": [
+          0.9659409647799742,
+          0.9965286726804123
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.012158054711246202
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.02893890675241162,
+          0.0031254913522011903
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          1,
+          5
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.21875
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 329,
+      "successes": {
+        "expanded_plain": 327,
+        "expanded_bn": 323
+      },
+      "status": "COMPLETE"
+    },
+    "all_motion": {
+      "n": 149,
+      "n_scenes": 79,
+      "means": {
+        "expanded_plain": 0.2953020134228188,
+        "expanded_bn": 0.3221476510067114
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.2292960456475584,
+          0.3701358826358826
+        ],
+        "expanded_bn": [
+          0.2556239592269264,
+          0.3955264146891442
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.02684563758389258
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.035217510738188004,
+          0.08633801620121219
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          17,
+          13
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.584664711728692
+      },
+      "successes": {
+        "expanded_plain": 44,
+        "expanded_bn": 48
+      },
+      "status": "COMPLETE"
+    },
+    "remaining_motion": {
+      "n": 59,
+      "n_scenes": 39,
+      "means": {
+        "expanded_plain": 0.23728813559322035,
+        "expanded_bn": 0.22033898305084745
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.12903225806451613,
+          0.35185185185185186
+        ],
+        "expanded_bn": [
+          0.12065748841996912,
+          0.33962264150943394
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.01694915254237289
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.08771929824561403,
+          0.05263157894736842
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          3
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "successes": {
+        "expanded_plain": 14,
+        "expanded_bn": 13
+      },
+      "status": "COMPLETE"
+    }
+  },
+  "by_pair": {
+    "grasp->push": {
+      "n": 90,
+      "n_scenes": 60,
+      "means": {
+        "expanded_plain": 0.3333333333333333,
+        "expanded_bn": 0.3888888888888889
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.23402482269503547,
+          0.43158492822966504
+        ],
+        "expanded_bn": [
+          0.2856737012987013,
+          0.4950757575757569
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.05555555555555558
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.0421052631578947,
+          0.15909090909090906
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          15,
+          10
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 0.42435622215270996
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 90,
+      "successes": {
+        "expanded_plain": 30,
+        "expanded_bn": 35
+      },
+      "status": "COMPLETE"
+    },
+    "hover->grasp": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          1.0,
+          1.0
+        ],
+        "expanded_bn": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 10,
+      "successes": {
+        "expanded_plain": 10,
+        "expanded_bn": 10
+      },
+      "status": "COMPLETE"
+    },
+    "press->raise": {
+      "n": 9,
+      "n_scenes": 9,
+      "means": {
+        "expanded_plain": 0.1111111111111111,
+        "expanded_bn": 0.1111111111111111
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.3333333333333333
+        ],
+        "expanded_bn": [
+          0.0,
+          0.3333333333333333
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 9,
+      "successes": {
+        "expanded_plain": 1,
+        "expanded_bn": 1
+      },
+      "status": "COMPLETE"
+    },
+    "raise->press": {
+      "n": 30,
+      "n_scenes": 20,
+      "means": {
+        "expanded_plain": 0.06666666666666667,
+        "expanded_bn": 0.06666666666666667
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.15625
+        ],
+        "expanded_bn": [
+          0.0,
+          0.16129032258064516
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": 0.0
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.13333333333333333,
+          0.12903225806451613
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          2,
+          2
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 30,
+      "successes": {
+        "expanded_plain": 2,
+        "expanded_bn": 2
+      },
+      "status": "COMPLETE"
+    },
+    "release->close": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "expanded_plain": 0.1,
+        "expanded_bn": 0.0
+      },
+      "ci95": {
+        "expanded_plain": [
+          0.0,
+          0.3
+        ],
+        "expanded_bn": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "expanded_plain": 0.0,
+        "expanded_bn": -0.1
+      },
+      "delta_ci95": {
+        "expanded_plain": [
+          0.0,
+          0.0
+        ],
+        "expanded_bn": [
+          -0.3,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "expanded_plain": [
+          0,
+          0
+        ],
+        "expanded_bn": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "expanded_plain": 1.0,
+        "expanded_bn": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 10,
+      "successes": {
+        "expanded_plain": 1,
+        "expanded_bn": 0
+      },
+      "status": "COMPLETE"
+    }
+  },
+  "roots": {
+    "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_e0_r1",
+    "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_core/expandedbn_20261108_e0_r1"
+  },
+  "noise_repeat_not_training_seed": true,
+  "replicate": 1,
+  "same_training_seed42": true,
+  "contrast_expanded_bn_vs_expanded_plain": {
+    "task/all": {
+      "n": 329,
+      "n_scenes": 80,
+      "means": {
+        "P9000": 0.8875379939209727,
+        "bn9000": 0.9118541033434651
+      },
+      "ci95": {
+        "P9000": [
+          0.8426883267836386,
+          0.9376949593994178
+        ],
+        "bn9000": [
+          0.8757221351360177,
+          0.9510740657865294
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.024316109422492405
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.005516828362678219,
+          0.05588454784899035
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          18,
+          10
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.1849333420395851
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 329
+    },
+    "task/grasp": {
+      "n": 90,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.9333333333333333,
+        "bn9000": 0.9333333333333333
+      },
+      "ci95": {
+        "P9000": [
+          0.875,
+          0.9878048780487805
+        ],
+        "bn9000": [
+          0.8888888888888888,
+          0.9770114942528736
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.043010752688172116,
+          0.04302244039270677
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          3,
+          3
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 90
+    },
+    "task/hover": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 0.9
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          0.7,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.09999999999999998
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.30000000000000004,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "task/lift": {
+      "n": 80,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.8625,
+        "bn9000": 0.9875
+      },
+      "ci95": {
+        "P9000": [
+          0.7857142857142857,
+          0.9404761904761905
+        ],
+        "bn9000": [
+          0.9594594594594594,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.125
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.052631578947368474,
+          0.20000000000000007
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          10,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.001953125
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 80
+    },
+    "task/move_onto": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "task/place": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "P9000": 0.9666666666666667,
+        "bn9000": 0.95
+      },
+      "ci95": {
+        "P9000": [
+          0.9192876344086021,
+          1.0
+        ],
+        "bn9000": [
+          0.8970588235294118,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.01666666666666672
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.04999999999999993,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 60
+    },
+    "task/press": {
+      "n": 9,
+      "n_scenes": 9,
+      "means": {
+        "P9000": 0.6666666666666666,
+        "bn9000": 0.8888888888888888
+      },
+      "ci95": {
+        "P9000": [
+          0.3333333333333333,
+          1.0
+        ],
+        "bn9000": [
+          0.6666666666666666,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.2222222222222222
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.5555555555555556
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          2,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.5
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 9
+    },
+    "task/raise": {
+      "n": 30,
+      "n_scenes": 20,
+      "means": {
+        "P9000": 0.5333333333333333,
+        "bn9000": 0.4666666666666667
+      },
+      "ci95": {
+        "P9000": [
+          0.3333333333333333,
+          0.7586206896551724
+        ],
+        "bn9000": [
+          0.2857142857142857,
+          0.6786071428571427
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.06666666666666665
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.27586206896551724,
+          0.125
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          3,
+          5
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.7265625
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 30
+    },
+    "task/reach": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "task/release": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.9,
+        "bn9000": 0.9
+      },
+      "ci95": {
+        "P9000": [
+          0.7,
+          1.0
+        ],
+        "bn9000": [
+          0.7,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "task/retract": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "step/all": {
+      "n": 329,
+      "n_scenes": 80,
+      "means": {
+        "P9000": 0.993920972644377,
+        "bn9000": 0.9817629179331308
+      },
+      "ci95": {
+        "P9000": [
+          0.985207100591716,
+          1.0
+        ],
+        "bn9000": [
+          0.9659409647799742,
+          0.9965286726804123
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.012158054711246202
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.02893890675241162,
+          0.0031254913522011903
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          1,
+          5
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.21875
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 329
+    },
+    "step/grasp": {
+      "n": 90,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.9888888888888889,
+        "bn9000": 0.9777777777777777
+      },
+      "ci95": {
+        "P9000": [
+          0.9625,
+          1.0
+        ],
+        "bn9000": [
+          0.9418604651162791,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.011111111111111183
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.05051793444650587,
+          0.023255813953488306
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          1,
+          2
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 90
+    },
+    "step/hover": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "step/lift": {
+      "n": 80,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 80
+    },
+    "step/move_onto": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "step/place": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "P9000": 0.9833333333333333,
+        "bn9000": 0.9333333333333333
+      },
+      "ci95": {
+        "P9000": [
+          0.9482758620689655,
+          1.0
+        ],
+        "bn9000": [
+          0.8787878787878788,
+          0.9833333333333333
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.04999999999999993
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.09999999999999998,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          3
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.25
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 60
+    },
+    "step/press": {
+      "n": 9,
+      "n_scenes": 9,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 9
+    },
+    "step/raise": {
+      "n": 30,
+      "n_scenes": 20,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 30
+    },
+    "step/reach": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "step/release": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "step/retract": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "success",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "arm/all": {
+      "n": 303,
+      "n_scenes": 80,
+      "means": {
+        "P9000": 0.33663366336633666,
+        "bn9000": 0.34983498349834985
+      },
+      "ci95": {
+        "P9000": [
+          0.2958479020979021,
+          0.3869762699295513
+        ],
+        "bn9000": [
+          0.30659025787965616,
+          0.3979381845617503
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.013201320132013195
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.01190654405474766,
+          0.039430959224954765
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          9,
+          5
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.4239501953125
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 303
+    },
+    "arm/grasp": {
+      "n": 74,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.9459459459459459,
+        "bn9000": 0.9594594594594594
+      },
+      "ci95": {
+        "P9000": [
+          0.8947017543859649,
+          0.9866666666666667
+        ],
+        "bn9000": [
+          0.9130298913043478,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.013513513513513487
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.04166666666666674
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          1,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 74
+    },
+    "arm/hover": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "arm/lift": {
+      "n": 80,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.0125,
+        "bn9000": 0.0
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.04054054054054054
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.0125
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.04054054054054054,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 80
+    },
+    "arm/move_onto": {
+      "n": 20,
+      "n_scenes": 20,
+      "means": {
+        "P9000": 0.35,
+        "bn9000": 0.5
+      },
+      "ci95": {
+        "P9000": [
+          0.15,
+          0.55
+        ],
+        "bn9000": [
+          0.3,
+          0.7012499999999932
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.15000000000000002
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.35
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          3,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.25
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 20
+    },
+    "arm/place": {
+      "n": 60,
+      "n_scenes": 40,
+      "means": {
+        "P9000": 0.06666666666666667,
+        "bn9000": 0.06666666666666667
+      },
+      "ci95": {
+        "P9000": [
+          0.016666666666666666,
+          0.12122235872235868
+        ],
+        "bn9000": [
+          0.015625,
+          0.125
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.09090909090909091,
+          0.09375
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          4,
+          4
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 60
+    },
+    "arm/press": {
+      "n": 9,
+      "n_scenes": 9,
+      "means": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 9
+    },
+    "arm/raise": {
+      "n": 30,
+      "n_scenes": 20,
+      "means": {
+        "P9000": 0.0,
+        "bn9000": 0.03333333333333333
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.10344827586206896
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.03333333333333333
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.10344827586206896
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          1,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 30
+    },
+    "arm/reach": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "arm/release": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "object/all": {
+      "n": 219,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.4246575342465753,
+        "bn9000": 0.4200913242009132
+      },
+      "ci95": {
+        "P9000": [
+          0.328042328042328,
+          0.5045253438491871
+        ],
+        "bn9000": [
+          0.3179365079365079,
+          0.5062761506276151
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.0045662100456621
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.0408186456400742,
+          0.03226683029453013
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          10,
+          11
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 219
+    },
+    "object/grasp": {
+      "n": 90,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.4222222222222222,
+        "bn9000": 0.45555555555555555
+      },
+      "ci95": {
+        "P9000": [
+          0.2856737012987013,
+          0.5500140449438202
+        ],
+        "bn9000": [
+          0.3170731707317073,
+          0.5849056603773585
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.033333333333333326
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.011768207282913177,
+          0.0795568181818181
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          4,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.375
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 90
+    },
+    "object/lift": {
+      "n": 80,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.1625,
+        "bn9000": 0.125
+      },
+      "ci95": {
+        "P9000": [
+          0.08333333333333333,
+          0.23810876623376614
+        ],
+        "bn9000": [
+          0.041666666666666664,
+          0.21054093567251453
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.037500000000000006
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.1146033653846154,
+          0.034131493506493284
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          3,
+          6
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.5078125
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 80
+    },
+    "object/move_onto": {
+      "n": 9,
+      "n_scenes": 9,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 9
+    },
+    "object/place": {
+      "n": 30,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.8333333333333334,
+        "bn9000": 0.8666666666666667
+      },
+      "ci95": {
+        "P9000": [
+          0.7333333333333333,
+          0.9333333333333333
+        ],
+        "bn9000": [
+          0.7333333333333333,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.033333333333333326
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.06666666666666676,
+          0.13333333333333341
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          2,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 30
+    },
+    "object/release": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.8,
+        "bn9000": 0.6
+      },
+      "ci95": {
+        "P9000": [
+          0.5,
+          1.0
+        ],
+        "bn9000": [
+          0.3,
+          0.9
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.20000000000000007
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.5,
+          0.10000000000000009
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          1,
+          3
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.625
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "motion/all": {
+      "n": 310,
+      "n_scenes": 79,
+      "means": {
+        "P9000": 0.35161290322580646,
+        "bn9000": 0.3774193548387097
+      },
+      "ci95": {
+        "P9000": [
+          0.3222146118721461,
+          0.3841059602649007
+        ],
+        "bn9000": [
+          0.3440439107717042,
+          0.4112162695800974
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.025806451612903236
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.011495358090185663,
+          0.06250489811912223
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          21,
+          13
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.22948101302608848
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 310
+    },
+    "motion/grasp": {
+      "n": 90,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 90
+    },
+    "motion/hover": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 10
+    },
+    "motion/lift": {
+      "n": 80,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.1375,
+        "bn9000": 0.3375
+      },
+      "ci95": {
+        "P9000": [
+          0.06756756756756757,
+          0.21621621621621623
+        ],
+        "bn9000": [
+          0.22721590909090908,
+          0.4375
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.2
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.08750000000000001,
+          0.3048780487804878
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          20,
+          4
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.001543879508972168
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 80
+    },
+    "motion/move_onto": {
+      "n": 11,
+      "n_scenes": 11,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 11
+    },
+    "motion/place": {
+      "n": 70,
+      "n_scenes": 50,
+      "means": {
+        "P9000": 0.9714285714285714,
+        "bn9000": 0.9428571428571428
+      },
+      "ci95": {
+        "P9000": [
+          0.9305555555555556,
+          1.0
+        ],
+        "bn9000": [
+          0.8902439024390244,
+          0.9857142857142858
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.02857142857142858
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.0714285714285714,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          2
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.5
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 70
+    },
+    "motion/press": {
+      "n": 9,
+      "n_scenes": 9,
+      "means": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 9
+    },
+    "motion/raise": {
+      "n": 30,
+      "n_scenes": 20,
+      "means": {
+        "P9000": 0.3333333333333333,
+        "bn9000": 0.1
+      },
+      "ci95": {
+        "P9000": [
+          0.17647058823529413,
+          0.5399999999999916
+        ],
+        "bn9000": [
+          0.0,
+          0.24
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.2333333333333333
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.4287267080745341,
+          -0.09090909090909091
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          7
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.015625
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 30
+    },
+    "motion/release": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.9,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          0.7,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.09999999999999998
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.30000000000000004
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          1,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "ignore",
+      "higher_is_better": false,
+      "group_rows": 10
+    },
+    "arm/expert_followed": {
+      "n": 49,
+      "n_scenes": 43,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 49
+    },
+    "arm/grasp/expert_followed": {
+      "n": 41,
+      "n_scenes": 35,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 41
+    },
+    "arm/hover/expert_followed": {
+      "n": 8,
+      "n_scenes": 8,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 8
+    },
+    "object/expert_followed": {
+      "n": 66,
+      "n_scenes": 40,
+      "means": {
+        "P9000": 0.6212121212121212,
+        "bn9000": 0.6363636363636364
+      },
+      "ci95": {
+        "P9000": [
+          0.48274322660098523,
+          0.7352941176470589
+        ],
+        "bn9000": [
+          0.4918032786885246,
+          0.754134790528233
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.015151515151515138
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.03389830508474567,
+          0.06493506493506496
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          2,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 66
+    },
+    "object/grasp/expert_followed": {
+      "n": 58,
+      "n_scenes": 40,
+      "means": {
+        "P9000": 0.603448275862069,
+        "bn9000": 0.6379310344827587
+      },
+      "ci95": {
+        "P9000": [
+          0.46,
+          0.7288135593220338
+        ],
+        "bn9000": [
+          0.48214285714285715,
+          0.7692307692307693
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.034482758620689724
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.08196721311475419
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          2,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.5
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 58
+    },
+    "object/place/expert_followed": {
+      "n": 8,
+      "n_scenes": 6,
+      "means": {
+        "P9000": 0.75,
+        "bn9000": 0.625
+      },
+      "ci95": {
+        "P9000": [
+          0.6,
+          1.0
+        ],
+        "bn9000": [
+          0.375,
+          0.8571428571428571
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.125
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.42857142857142855,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "follow",
+      "higher_is_better": true,
+      "group_rows": 8
+    },
+    "object/expert_followed_single/nearer": {
+      "n": 51,
+      "n_scenes": 40,
+      "means": {
+        "P9000": 0.9411764705882353,
+        "bn9000": 0.9215686274509803
+      },
+      "ci95": {
+        "P9000": [
+          0.8813559322033898,
+          1.0
+        ],
+        "bn9000": [
+          0.8545454545454545,
+          0.9795918367346939
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.019607843137254943
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.06382978723404253,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 51
+    },
+    "object/grasp/expert_followed_single/nearer": {
+      "n": 43,
+      "n_scenes": 40,
+      "means": {
+        "P9000": 0.9767441860465116,
+        "bn9000": 0.9534883720930233
+      },
+      "ci95": {
+        "P9000": [
+          0.926829268292683,
+          1.0
+        ],
+        "bn9000": [
+          0.8809523809523809,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.023255813953488302
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.07317073170731703,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 43
+    },
+    "object/grasp/expert_followed_single/nearer/beat_block_hammer": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "object/grasp/expert_followed_single/nearer/blocks_ranking_size": {
+      "n": 13,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.9230769230769231,
+        "bn9000": 0.8461538461538461
+      },
+      "ci95": {
+        "P9000": [
+          0.7494318181818183,
+          1.0
+        ],
+        "bn9000": [
+          0.5833333333333334,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.07692307692307698
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.2727272727272727,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 13
+    },
+    "object/grasp/expert_followed_single/nearer/move_pillbottle_pad": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "object/grasp/expert_followed_single/nearer/move_stapler_pad": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "object/grasp/expert_followed_single/grasp_like": {
+      "n": 43,
+      "n_scenes": 40,
+      "means": {
+        "P9000": 0.6976744186046512,
+        "bn9000": 0.6976744186046512
+      },
+      "ci95": {
+        "P9000": [
+          0.5581395348837209,
+          0.8292682926829268
+        ],
+        "bn9000": [
+          0.5475649350649351,
+          0.8292682926829268
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.07142857142857151,
+          0.06666666666666665
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          1,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 43
+    },
+    "object/grasp/expert_followed_single/grasp_like/beat_block_hammer": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "object/grasp/expert_followed_single/grasp_like/blocks_ranking_size": {
+      "n": 13,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.7692307692307693,
+        "bn9000": 0.7692307692307693
+      },
+      "ci95": {
+        "P9000": [
+          0.5384615384615384,
+          1.0
+        ],
+        "bn9000": [
+          0.5,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.25,
+          0.2142857142857142
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          1,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 13
+    },
+    "object/grasp/expert_followed_single/grasp_like/move_pillbottle_pad": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "object/grasp/expert_followed_single/grasp_like/move_stapler_pad": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "grasp_like",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "object/place/expert_followed_single/nearer": {
+      "n": 8,
+      "n_scenes": 6,
+      "means": {
+        "P9000": 0.75,
+        "bn9000": 0.75
+      },
+      "ci95": {
+        "P9000": [
+          0.6,
+          1.0
+        ],
+        "bn9000": [
+          0.6,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 8
+    },
+    "object/place/expert_followed_single/nearer/blocks_ranking_size": {
+      "n": 8,
+      "n_scenes": 6,
+      "means": {
+        "P9000": 0.75,
+        "bn9000": 0.75
+      },
+      "ci95": {
+        "P9000": [
+          0.6,
+          1.0
+        ],
+        "bn9000": [
+          0.6,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "nearer",
+      "higher_is_better": true,
+      "group_rows": 8
+    },
+    "motion/judged_follow": {
+      "n": 149,
+      "n_scenes": 79,
+      "means": {
+        "P9000": 0.2953020134228188,
+        "bn9000": 0.3221476510067114
+      },
+      "ci95": {
+        "P9000": [
+          0.2292960456475584,
+          0.3701358826358826
+        ],
+        "bn9000": [
+          0.2556239592269264,
+          0.3955264146891442
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.02684563758389258
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.035217510738188004,
+          0.08633801620121219
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          17,
+          13
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.584664711728692
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 310
+    },
+    "motion/grasp->push/judged_follow": {
+      "n": 90,
+      "n_scenes": 60,
+      "means": {
+        "P9000": 0.3333333333333333,
+        "bn9000": 0.3888888888888889
+      },
+      "ci95": {
+        "P9000": [
+          0.23402482269503547,
+          0.43158492822966504
+        ],
+        "bn9000": [
+          0.2856737012987013,
+          0.4950757575757569
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.05555555555555558
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.0421052631578947,
+          0.15909090909090906
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          15,
+          10
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 0.42435622215270996
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 90
+    },
+    "motion/hover->grasp/judged_follow": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "ci95": {
+        "P9000": [
+          1.0,
+          1.0
+        ],
+        "bn9000": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 10
+    },
+    "motion/press->raise/judged_follow": {
+      "n": 9,
+      "n_scenes": 9,
+      "means": {
+        "P9000": 0.1111111111111111,
+        "bn9000": 0.1111111111111111
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.3333333333333333
+        ],
+        "bn9000": [
+          0.0,
+          0.3333333333333333
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          0
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 9
+    },
+    "motion/raise->press/judged_follow": {
+      "n": 30,
+      "n_scenes": 20,
+      "means": {
+        "P9000": 0.06666666666666667,
+        "bn9000": 0.06666666666666667
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.15625
+        ],
+        "bn9000": [
+          0.0,
+          0.16129032258064516
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": 0.0
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.13333333333333333,
+          0.12903225806451613
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          2,
+          2
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 30
+    },
+    "motion/release->close/judged_follow": {
+      "n": 10,
+      "n_scenes": 10,
+      "means": {
+        "P9000": 0.1,
+        "bn9000": 0.0
+      },
+      "ci95": {
+        "P9000": [
+          0.0,
+          0.3
+        ],
+        "bn9000": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_vs_first": {
+        "P9000": 0.0,
+        "bn9000": -0.1
+      },
+      "delta_ci95": {
+        "P9000": [
+          0.0,
+          0.0
+        ],
+        "bn9000": [
+          -0.3,
+          0.0
+        ]
+      },
+      "wins_losses": {
+        "P9000": [
+          0,
+          0
+        ],
+        "bn9000": [
+          0,
+          1
+        ]
+      },
+      "sign_p": {
+        "P9000": 1.0,
+        "bn9000": 1.0
+      },
+      "metric": "motion_follow",
+      "higher_is_better": true,
+      "group_rows": 10
+    }
+  }
+}
