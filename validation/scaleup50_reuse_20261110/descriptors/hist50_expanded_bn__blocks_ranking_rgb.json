@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__blocks_ranking_rgb",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "blocks_ranking_rgb",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/blocks_ranking_rgb",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/blocks_ranking_rgb.json",
+    "sha256": "9e84117c00f0a669ffd118dfc175256a8dd22001cd0b373f43949c1ef27b2cbe",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "With the left arm, the right arm, and the left arm, place red block, green block, and blue block sequentially from left to right as red, green, blue."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block, green block, and blue block side by side in the order of red block, green block, then blue block."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "red block, then green block, and finally blue block should be placed in a row from left to right."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Pick up red block, green block, and blue block in sequence and position them in a left-to-right row."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick up red block, green block, and blue block sequentially and place them in a row from left to right."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Using the left arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Put red block first, green block next, and blue block last in a straight line from left to right, using the left arm, the right arm, and the left arm."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Start by grabbing red block, place it on the leftmost side. Next, position green block beside red block, and finally set blue block to the right of green block."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Pick up red block, position it on the left, add green block next to it, and finally set blue block on the far right."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Grab red block using the right arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use the left arm to place red block on the left, then use the right arm for green block beside red block, and finally the left arm for blue block next to green block."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

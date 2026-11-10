@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-10T07:40:07.994637+00:00",
+  "authorization": "User 2026-11-10 asks to expand whole-task evaluation to50 tasks and reuse previous pi05 baseline",
+  "models": [
+    "B0_historical_exact_protocol",
+    "expanded_plain",
+    "expanded_bottleneck"
+  ],
+  "tasks": 50,
+  "episodes_per_task": 20,
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "new_training": false,
+  "baseline_reuse": "B0 709/1000 with original frozen scene/text/noise/execute50 protocol; historical source kept distinct from new model runs",
+  "fresh50_dispatch_paused": true,
+  "fresh50_pause_scope": "Only new work of old fresh50 chain; preserve all previous plans/results and running GPU work",
+  "preserve_priority": [
+    "R1",
+    "held160",
+    "s43",
+    "currently running mainline"
+  ],
+  "held160_unchanged": true,
+  "no_H20_3_dispatch": true
+}

@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__open_laptop",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "open_laptop",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_laptop",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/open_laptop.json",
+    "sha256": "9018b1b22a7206df69d957cf03a406c1500039b423e80cb821b2b3e525b73cfe",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Pull open the medium foldable silver laptop"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Raise the metal laptop with black keys lid with the right arm."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Lift the hinged laptop with display's lid using the right arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use the right arm to open the laptop with silver keyboard."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Gently raise the laptop with smooth matte surface using the left arm."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Lift the silver laptop with dark keys to open."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Pull up the lid of the Toshiba laptop"
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Gently lift the hinged laptop with screen and base using the right arm"
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Raise the black laptop with red text underneath to expose the screen"
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Raise the laptop with black textured screen using the left arm firmly."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Use the left arm to raise the Toshiba laptop."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Gently open the silver laptop with black keyboard upward."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Open the Toshiba laptop with folding design lifting with the left arm"
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Raise the medium foldable silver laptop using the right arm."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Gently open the black laptop upward."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Hold the keyboard laptop steady, lift lid."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Hold the laptop with shiny black surface steady, lift lid."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Use the right arm to open the black laptop."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Pull up the lid of the foldable laptop"
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Raise the lid of the wood surrounded laptop."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

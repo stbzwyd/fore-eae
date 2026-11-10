@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__scan_object",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "scan_object",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/scan_object",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/scan_object.json",
+    "sha256": "60f9e0657866e3d19e00b81a497b483a50512b085ac570081586427ed29d2180",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100006,
+        "language": "Grab the tea-box and the scanner for reading barcodes at the same time and scan the tea-box with the scanner for reading barcodes."
+      },
+      {
+        "episode": 1,
+        "seed": 100014,
+        "language": "Hold the light green cardboard tea box in one arm and the scanner for barcodes in the other, then scan the light green cardboard tea box."
+      },
+      {
+        "episode": 2,
+        "seed": 100017,
+        "language": "Use both arms in parallel for the small rectangular tea-box and the barcode scanner, then perform the scan."
+      },
+      {
+        "episode": 3,
+        "seed": 100019,
+        "language": "Grab the green tea box and the L-shaped scanner for barcode reading at the same time and scan the green tea box with the L-shaped scanner for barcode reading."
+      },
+      {
+        "episode": 4,
+        "seed": 100029,
+        "language": "Pick the small cuboid tea box while picking the scanner with curved handle with the other arm, then scan the small cuboid tea box."
+      },
+      {
+        "episode": 5,
+        "seed": 100037,
+        "language": "With the right arm, hold the plastic tea-box; with the left arm, hold the scanner with trigger on handle; then scan the plastic tea-box."
+      },
+      {
+        "episode": 6,
+        "seed": 100038,
+        "language": "Hold the tea-box with top lid using the left arm and the smooth black scanner with blue stripe using the right arm, then scan the tea-box with top lid."
+      },
+      {
+        "episode": 7,
+        "seed": 100040,
+        "language": "Grasp the hard plastic tea-box and the scanner with black rubber grip in parallel, then align the scanner with black rubber grip with the hard plastic tea-box."
+      },
+      {
+        "episode": 8,
+        "seed": 100042,
+        "language": "Use the right arm for scanner the black scanner and the left arm for object the small rectangular tea box, grasping simultaneously."
+      },
+      {
+        "episode": 9,
+        "seed": 100043,
+        "language": "Grasp both the tea-box and the hand scanner with blue lens area simultaneously, then bring the hand scanner with blue lens area to the tea-box."
+      },
+      {
+        "episode": 10,
+        "seed": 100044,
+        "language": "Pick the printed tea box with lid using the right arm while the left arm picks the barcode scanner with flat top, then scan the printed tea box with lid."
+      },
+      {
+        "episode": 11,
+        "seed": 100046,
+        "language": "Grasp the box for holding tea and the lightweight handheld barcode scanner together using the left arm and the right arm; scan the box for holding tea with the lightweight handheld barcode scanner."
+      },
+      {
+        "episode": 12,
+        "seed": 100049,
+        "language": "Pick up the scanner the black scanner with gray textured tip and object the medium-sized red tea-box simultaneously, then scan."
+      },
+      {
+        "episode": 13,
+        "seed": 100052,
+        "language": "Simultaneously grasp the gold accented tea-box with the left arm and the black scanner with smooth texture with the right arm, then scan the gold accented tea-box."
+      },
+      {
+        "episode": 14,
+        "seed": 100054,
+        "language": "Pick the smooth tea box with print while picking the scanner with curved top and flat bottom with the other arm, then scan the smooth tea box with print."
+      },
+      {
+        "episode": 15,
+        "seed": 100055,
+        "language": "Pick up the scanner the black and gray portable scanner and object the smooth cube with golden leaf designs simultaneously, then scan."
+      },
+      {
+        "episode": 16,
+        "seed": 100059,
+        "language": "Use the right arm for scanner the barcode scanner with gray accents and the left arm for object the beige cube with golden leaf patterns, grasping simultaneously."
+      },
+      {
+        "episode": 17,
+        "seed": 100063,
+        "language": "Pick both items up together and use the barcode scanner to scan the tea-box."
+      },
+      {
+        "episode": 18,
+        "seed": 100064,
+        "language": "Simultaneously grasp the rectangular tea-box with the right arm and the scanner for reading barcodes with the left arm, then scan the rectangular tea-box."
+      },
+      {
+        "episode": 19,
+        "seed": 100066,
+        "language": "Hold the object the black tea-box with turquoise sides and scanner the scanner with rectangular black end in separate arms and scan."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

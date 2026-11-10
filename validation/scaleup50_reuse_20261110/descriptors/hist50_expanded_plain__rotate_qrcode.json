@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__rotate_qrcode",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "rotate_qrcode",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/rotate_qrcode",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/rotate_qrcode.json",
+    "sha256": "c30a3f5a86c42eb77fcd48d2c1468bf878bfa2b26c7af229a89425551d68ca20",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Catch the small black stand for payments with the left arm, rotate to make the QR code visible, then put it back."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Pick up the rectangular paymentsign with stand, rotate it so the QR code faces you, then set it down"
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Grab the rectangular paymentsign with colorful top using the left arm, rotate the QR code to face forward, then place it back."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Catch the tabletop-sized payment sign, pick it up, rotate to view the qrcode, then put it down."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Pick the small paymentsign for mobile payments up, turn its QR code to you using the left arm, then set it down."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Use the right arm to grab the compact paymentsign for scanning payments, rotate it until the QR faces forward, then set it down"
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Lift the small glossy paymentsign, rotate it until the QR code faces you, then place it back."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Grab the green payment logo on gray top using the left arm, lift and rotate until the QR faces you, then set it down."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Catch the rectangular paymentsign with stand, pick it up, rotate to show the QR code, then put it down."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Grab the rectangular paymentsign with colorful top, pick it up, turn its qrcode toward you, then place it back."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Use the right arm to grab the gray top with QR code, point the QR code to you, then set it down."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Catch the blue and white rectangular paymentsign off the table, rotate its qrcode to you, then set it down."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Use the right arm to grab the small black stand for payments, face the QR code to you, then set it down."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Grab the small black stand for payments with the right arm, rotate it to face yourself, then set it back down."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Catch the beige paymentsign off the table, rotate its qrcode to you, then set it down."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Use the right arm to lift the tabletop-sized payment sign, rotate it QR code toward you, then place it back."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Use the left arm to lift the paymentsign resting on angled base, rotate it QR code toward you, then place it back."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Lift the paymentsign from the table, rotate it towards you, then put it back down"
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Lift the gray top with QR code, rotate it until the QR code faces you, then place it back."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Lift the small paymentsign with stand, turn it to face you, then set it back down."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

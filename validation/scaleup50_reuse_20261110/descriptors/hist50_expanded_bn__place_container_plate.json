@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__place_container_plate",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "place_container_plate",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_container_plate",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_container_plate.json",
+    "sha256": "95bfe2f1bdf2001719277e5cf1634aa3f917d2b59d6dff43927aac388b0103b5",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Use the right arm to move the glazed bowl with curved sides onto the food plate."
+      },
+      {
+        "episode": 1,
+        "seed": 100003,
+        "language": "Use the right arm to place the cup with rough texture onto the round plate."
+      },
+      {
+        "episode": 2,
+        "seed": 100004,
+        "language": "Relocate the cup with ridges for grip from the table onto the medium round flat plate."
+      },
+      {
+        "episode": 3,
+        "seed": 100005,
+        "language": "Pick up the ceramic bowl with earthy brown trim and place it on the medium plate for food."
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Place the dark gray cylinder cup onto the medium round flat plate."
+      },
+      {
+        "episode": 5,
+        "seed": 100007,
+        "language": "Lift the round bowl with open top with the right arm and set it on the dish plate."
+      },
+      {
+        "episode": 6,
+        "seed": 100008,
+        "language": "Transfer the medium ceramic bowl to the top of the smooth ceramic plate."
+      },
+      {
+        "episode": 7,
+        "seed": 100009,
+        "language": "Place the ceramic bowl with glossy surface onto the food plate."
+      },
+      {
+        "episode": 8,
+        "seed": 100010,
+        "language": "Use the left arm to position the medium ceramic bowl on the medium round flat plate."
+      },
+      {
+        "episode": 9,
+        "seed": 100011,
+        "language": "Use the right arm to place the ceramic bowl onto the food plate."
+      },
+      {
+        "episode": 10,
+        "seed": 100012,
+        "language": "Use the right arm to position the hand-sized plastic cup on the medium round ceramic plate."
+      },
+      {
+        "episode": 11,
+        "seed": 100014,
+        "language": "Place the white glossy cup with black foot squarely on top of the smooth greenish table plate."
+      },
+      {
+        "episode": 12,
+        "seed": 100015,
+        "language": "Place the cup with tapered sides squarely on top of the ceramic plate with smooth surface."
+      },
+      {
+        "episode": 13,
+        "seed": 100016,
+        "language": "Carry the dark green cup to the medium plate for food and set it down."
+      },
+      {
+        "episode": 14,
+        "seed": 100017,
+        "language": "Position the ceramic bowl light gray securely on the smooth greenish table plate."
+      },
+      {
+        "episode": 15,
+        "seed": 100018,
+        "language": "Relocate the gray cup with faded brown spots from the table onto the greenish-gray flat dinner plate."
+      },
+      {
+        "episode": 16,
+        "seed": 100019,
+        "language": "Set the small bowl with brown edge on top of the smooth ceramic plate."
+      },
+      {
+        "episode": 17,
+        "seed": 100020,
+        "language": "Position the simple serving bowl securely on the round plate."
+      },
+      {
+        "episode": 18,
+        "seed": 100021,
+        "language": "Pick up the hand-sized rough metal cup and place it on the smooth ceramic plate."
+      },
+      {
+        "episode": 19,
+        "seed": 100023,
+        "language": "Place the white cup for serving drinks squarely on top of the ceramic plate with smooth surface."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

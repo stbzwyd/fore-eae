@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__click_bell",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "click_bell",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/click_bell",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/click_bell.json",
+    "sha256": "802eb92b03e225f0365c962882c7f355fca5e61b2044540e0bd0f1f29a2df412",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Click the metal bell with plastic parts at its top center on table."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Guide the right arm to click the flat-topped bell's top center."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Tap the bell with protruding knob's top center with the left arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Press down the top of the simple hand bell with black stand using the right arm."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Press the bell with circular body's top center on the table."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Locate the compact bell with round base and click its top center."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Press the blue bell's top center with the right arm firmly."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Click the bell with brown base's top center using the left arm."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Direct the left arm to touch the white bell with black bottom's top."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Tap the brown-bottomed bell's top center with the right arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Have the right arm click at the rounded bell with flat black part's top center."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Press down the white and black colored bell's top center gently."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Make the right arm interact with the simple hand bell with black stand's top center."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use the right arm to touch the rounded bell with flat black part's top center."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Guide the right arm to click the small blue and brown bell's top center."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Use the right arm to press the flat-topped bell's top section."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Press the top center of the metal bell with plastic parts on table."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Tap the top center of the bell with metallic top and plastic base."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Push the metal bell with plastic parts's <top center> on the table"
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Click the bell with metallic top and plastic base's <top center> using the left arm"
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__stack_bowls_two",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "stack_bowls_two",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stack_bowls_two",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/stack_bowls_two.json",
+    "sha256": "f86eb4b1e662eaf77a400db6c4344bc298710222297fe4a0d40c6a817a39c432",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Grab the blue bowl with slightly rounded base, then carefully place the dark inside bowl light blue outside on top."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Lift the medium-sized bowl for holding food, put it on the table, and stack the ceramic bowl above."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Stack the bowl with shiny texture securely on top of the curved bowl light blue shade."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Pick up the glazed bowl with curved sides and set the ceramic bowl with earthy brown trim on it."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Lift the blue bowl, lay it down, and stack the bowl with brown outer rim on top."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Grab the blue bowl, position it, and place the dark inside bowl light blue outside on top."
+      },
+      {
+        "episode": 6,
+        "seed": 100008,
+        "language": "Grasp the bowl with shiny texture, then use the arm to align and stack the bowl with shiny texture."
+      },
+      {
+        "episode": 7,
+        "seed": 100009,
+        "language": "the dark inside bowl light blue outside goes at the bottom, the blue bowl rests above."
+      },
+      {
+        "episode": 8,
+        "seed": 100011,
+        "language": "Use the arm to place the medium-sized bowl for holding food, then stack the glazed bowl with curved sides on top."
+      },
+      {
+        "episode": 9,
+        "seed": 100014,
+        "language": "Pick up the glazed bowl with curved sides using the right arm, then stack the rounded bowl with light blue color using the left arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100015,
+        "language": "Lift the glazed bowl with curved sides, put it on the table, and stack the rounded bowl with light blue color above."
+      },
+      {
+        "episode": 11,
+        "seed": 100016,
+        "language": "Pick up the medium-sized bowl for holding food using the right arm, then stack the bowl with brown outer rim using the left arm."
+      },
+      {
+        "episode": 12,
+        "seed": 100017,
+        "language": "Lift the bowl with shiny texture, stack it precisely on top of the dark inside bowl light blue outside."
+      },
+      {
+        "episode": 13,
+        "seed": 100020,
+        "language": "Grab the blue bowl with slightly rounded base, then stack the curved bowl light blue shade on top."
+      },
+      {
+        "episode": 14,
+        "seed": 100021,
+        "language": "Pick the blue bowl with slightly rounded base, position on the table, and place the rounded bowl with light blue color over it."
+      },
+      {
+        "episode": 15,
+        "seed": 100022,
+        "language": "Stack the bowl with shiny texture securely on top of the glazed bowl with curved sides."
+      },
+      {
+        "episode": 16,
+        "seed": 100023,
+        "language": "Take the dark inside bowl light blue outside, align the ceramic bowl with earthy brown trim, and stack them."
+      },
+      {
+        "episode": 17,
+        "seed": 100024,
+        "language": "Place the ceramic bowl with earthy brown trim down and stack the small bowl with brown edge on top."
+      },
+      {
+        "episode": 18,
+        "seed": 100025,
+        "language": "Set the ceramic bowl over the blue bowl to create the stack."
+      },
+      {
+        "episode": 19,
+        "seed": 100026,
+        "language": "Take the curved bowl light blue shade, align the blue bowl, and stack them."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

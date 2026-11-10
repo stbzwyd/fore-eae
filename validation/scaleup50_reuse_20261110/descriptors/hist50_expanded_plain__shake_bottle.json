@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__shake_bottle",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "shake_bottle",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/shake_bottle",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/shake_bottle.json",
+    "sha256": "76834db529c344571b59d87c4c6282156d4e1519d9f7112c394488102c95feae",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Grab the smooth yellow plastic bottle and move it to shake."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use the left arm to grab the smooth plastic bottle and shake it."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Shake the bottle with green cap after grabbing it."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Pick up the bottle with blue cap and shake it well."
+      },
+      {
+        "episode": 4,
+        "seed": 100005,
+        "language": "Catch the medium plastic bottle with cap and shake it instantly."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Shake the green-capped bottle after holding it firmly."
+      },
+      {
+        "episode": 6,
+        "seed": 100009,
+        "language": "Use the left arm to lift and shake the rounded bottle with printed details."
+      },
+      {
+        "episode": 7,
+        "seed": 100013,
+        "language": "Grip the hand-sized bottle with screw cap using the left arm and shake."
+      },
+      {
+        "episode": 8,
+        "seed": 100015,
+        "language": "Using the right arm, shake the bottle with green cap and then place it back."
+      },
+      {
+        "episode": 9,
+        "seed": 100018,
+        "language": "Shake the plastic bottle after holding it firmly."
+      },
+      {
+        "episode": 10,
+        "seed": 100020,
+        "language": "Secure the medium-sized bottle and perform a shake."
+      },
+      {
+        "episode": 11,
+        "seed": 100021,
+        "language": "Shake the medium bottle with glossy surface properly after lifting."
+      },
+      {
+        "episode": 12,
+        "seed": 100023,
+        "language": "Grab the white-capped brown cylindrical bottle with the right arm and shake."
+      },
+      {
+        "episode": 13,
+        "seed": 100025,
+        "language": "Lift the smooth brown bottle with the left arm and give it a shake."
+      },
+      {
+        "episode": 14,
+        "seed": 100027,
+        "language": "Pick the plastic bottle and perform shaking motion."
+      },
+      {
+        "episode": 15,
+        "seed": 100028,
+        "language": "Pick the rectangular bottle with cylindrical neck up using the left arm and shake it."
+      },
+      {
+        "episode": 16,
+        "seed": 100029,
+        "language": "Use the left arm to pick and shake the yellow bottle with a green design."
+      },
+      {
+        "episode": 17,
+        "seed": 100032,
+        "language": "Lift the light gray colored container bottle and shake it gently."
+      },
+      {
+        "episode": 18,
+        "seed": 100033,
+        "language": "Shake the brown bottle with rounded rectangular shape properly after lifting."
+      },
+      {
+        "episode": 19,
+        "seed": 100035,
+        "language": "Grab the smooth brown bottle with the left arm and shake."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

@@ -17,6 +17,10 @@ TERMINAL={'COMPLETE','COMPLETE_WITH_ERRORS','FAILED'}
 read=data.read
 
 def allow_new_scene(job=None):
+    # User requested the existing full-task protocol for exact B0 reuse.
+    # Retain this fresh-scene campaign; do not run both full50 chains at once.
+    if read(E/'validation/scaleup50_reuse_20261110/USER_SCOPE.json').get('fresh50_dispatch_paused'):
+        return False
     low = dict(job or {}, group='SCALEUP50')
     low.setdefault('name','scaleup50_scene_generation')
     return (coverage_drain.allow_new('scaleup50','a100-3',job)

@@ -227,6 +227,7 @@ def collect():
                 coverage_eval=[read(p) for p in (E/"validation/coverage_20261109/nodes").glob("*/CURRENT.json")],
                 closed_loop_eval=[read(p) for p in (E/"validation/closed_loop_20261110/nodes").glob("*/CURRENT.json")],
                 selectivity_eval=[read(p) for p in (E/"validation/selectivity_20261110/nodes").glob("*/CURRENT.json")],
+                scaleup50_reuse_eval=[read(p) for p in (E/"validation/scaleup50_reuse_20261110/nodes").glob("*/CURRENT.json")],
                 unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
                     progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
                 p_continuation=read(E/'training/p_continue_20261107/runtime/CURRENT.json'),
@@ -462,7 +463,7 @@ def coverage_rows(snapshot, now):
 
 def ioq_eval_rows(snapshot, now, group='ioq'):
     """Read the existing shared A100 node receipts; never start eval or SSH."""
-    queue_root = E/'validation'/(f'{group}_20261110' if group in ('closed_loop','selectivity') else f'{group}_20261109')
+    queue_root = E/'validation'/(f'{group}_20261110' if group in ('closed_loop','selectivity','scaleup50_reuse') else f'{group}_20261109')
     snapshot_key = group+'_eval'
     definitions = {j['name']:j for j in read(queue_root/'MANIFEST.json').get('jobs', [])}
     final_manifest = read(queue_root/'final_20261110/FINAL_MANIFEST.json') if group == 'ioq' else {}
@@ -502,6 +503,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         elif group == 'selectivity':
             label = '选择性响应离线分析 / '+definition.get('model', name)
             purpose_text = 'core步骤边界/中段代理分层；不含held8，不是行为成功率'
+        elif group == 'scaleup50_reuse':
+            label = '50任务整任务 / '+definition.get('model',name)+' / '+definition.get('task',name)
+            purpose_text = '旧50×20场景、执行50步；扩大plain与瓶颈对比，复用历史B0'
         row = dict(host=job.get('host', node.get('host','?')), gpu=str(job.get('gpu','?')),
             name=label, workload='eval', purpose=purpose_text,
             progress=f"{summary.get('episodes',0)}/{summary.get('expected',20)} 场",
@@ -525,6 +529,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         elif group == 'selectivity':
             queue_label = '选择性响应离线分析（5模型）'
             queue_note = '低于主线/s43/IOQ；每机至多1卡；held8缺RGB，不算完成'
+        elif group == 'scaleup50_reuse':
+            queue_label = '50任务整任务扩面（两模型×50项）'
+            queue_note = '旧冻结面板、每模型1000场；每模型真实首场技术通过后自动放余项；不混入25步主表'
         waits.append([queue_label, f"待派工/待权重 {waiting} 项", queue_note,
                       beijing(max((node.get('utc','') for node in snapshot.get(snapshot_key,[])),default=None))])
         for node in snapshot.get(snapshot_key,[]):
@@ -548,6 +555,8 @@ def render(snapshot, now=None):
     running.extend(closed_running); uncertain.extend(closed_uncertain); waits.extend(closed_waits)
     probe_running, probe_uncertain, probe_waits = ioq_eval_rows(snapshot, now, group='selectivity')
     running.extend(probe_running); uncertain.extend(probe_uncertain); waits.extend(probe_waits)
+    large_running, large_uncertain, large_waits = ioq_eval_rows(snapshot, now, group='scaleup50_reuse')
+    running.extend(large_running); uncertain.extend(large_uncertain); waits.extend(large_waits)
     coverage = {}
     for host, native in snapshot.get('native', {}).items():
         fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')

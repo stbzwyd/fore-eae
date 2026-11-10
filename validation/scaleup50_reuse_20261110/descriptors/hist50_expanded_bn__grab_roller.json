@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__grab_roller",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "grab_roller",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/grab_roller",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/grab_roller.json",
+    "sha256": "e0f824cce2ab8a9c949c5a80f0f4cd31f258ab077780662afe5b2a9cd972211d",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Lift the roller with polished surface from its place on the table"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use both arms to grab the smooth light brown roller."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Lift the roller with polished surface from its place on the table"
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Secure the light brown roller using your arms."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Hold the brown roller firmly from the table."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Lift the light wood roller off the table with arms."
+      },
+      {
+        "episode": 6,
+        "seed": 100007,
+        "language": "Hold the smooth cylindrical roller with both arms to pick it up"
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Both arms should grab the medium roller with narrower tips now."
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Both arms should grab the roller for smoothing materials now."
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Grasp the cylindrical roller on the table."
+      },
+      {
+        "episode": 10,
+        "seed": 100011,
+        "language": "Reach for the roller with polished surface and grab it firmly."
+      },
+      {
+        "episode": 11,
+        "seed": 100012,
+        "language": "Secure the roller with polished surface on the table using arms."
+      },
+      {
+        "episode": 12,
+        "seed": 100013,
+        "language": "Take both arms to grasp the smooth cylindrical roller."
+      },
+      {
+        "episode": 13,
+        "seed": 100014,
+        "language": "Firmly grip the light brown wooden roller on the table now."
+      },
+      {
+        "episode": 14,
+        "seed": 100015,
+        "language": "Both arms should grab the narrow tapered roller now."
+      },
+      {
+        "episode": 15,
+        "seed": 100016,
+        "language": "Get hold of the long slim roller using your arms"
+      },
+      {
+        "episode": 16,
+        "seed": 100017,
+        "language": "Secure the light wood roller from the table using arms"
+      },
+      {
+        "episode": 17,
+        "seed": 100018,
+        "language": "Securely grab the long slim roller using both arms."
+      },
+      {
+        "episode": 18,
+        "seed": 100019,
+        "language": "Hold the medium-sized roller on the table with hands."
+      },
+      {
+        "episode": 19,
+        "seed": 100020,
+        "language": "Take hold of the roller with smooth and shiny texture."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

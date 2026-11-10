@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__place_object_stand",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "place_object_stand",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_object_stand",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_object_stand.json",
+    "sha256": "e44754250dd6cfa3c5125921aa0f0a796ee78fe51391e305b3ab93eeafa8ac28",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Transfer the dark gray mouse to the displaystand with angled support securely with the right arm."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Grab the stapler with white metallic components and set it on the medium black plastic displaystand"
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Place the miniature bright green toycar on the angled black displaystand after grabbing it"
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Place the manual stapler with black base precisely on top of the plastic displaystand."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Move the rounded computer mouse to the black stand for display purposes and release it"
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Take the black stapler with curved top and set it on the medium displaystand"
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Grab and place the white body remotecontrol directly on the smooth black rectangular displaystand."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Pick the play car in teal and white with the right arm and place on the medium black angled displaystand."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Use the left arm to lift the white and black colored bell and set on the black shiny displaystand with smooth texture."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Take the red plastic stapler with smooth top with the left arm and put it on the black displaystand."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Lift the handheld stapler and position it on the hollow black displaystand"
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Locate the small rectangular remotecontrol, pick it up, and place on the displaystand with rectangular hollow space."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Pick up the stapler with metallic staple slot and drop it on the medium black displaystand."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Set the blue bell in position on the angled displaystand."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Locate the toycar with glossy finish, pick it up, and place on the smooth textured black displaystand."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Grab the rounded bell with flat black part using the right arm and place it on the metallic brown displaystand with cutout"
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Grab the pink toycar using the left arm and place it on the compact angled black displaystand"
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Move the compact red stapler with silver accents using the left arm and place on the medium-sized rectangular displaystand"
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Grab and place the black remotecontrol directly on the smooth textured black displaystand."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Pick up the blue stapler and set it on the angled black smooth displaystand."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__stack_blocks_three",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "stack_blocks_three",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stack_blocks_three",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/stack_blocks_three.json",
+    "sha256": "603685cab9326d6d7ddfd271f5a0deafbb703fd9f7b484f508f71d23b0865d34",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block at the center and stack green block and blue block above it."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Place red block with the left arm, then green block with the left arm, then blue block with the right arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use the right arm for red block, the left arm for green block, and the left arm for blue block, stacking bottom-up."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Relocate the blocks into a centered stack ordered red block, green block, blue block from bottom upward."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Move red block, green block, and blue block into a tower with red block as its base."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Place red block with the right arm, then green block with the left arm, then blue block with the left arm."
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Relocate the blocks into a centered stack ordered red block, green block, blue block from bottom upward."
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Build the centered tower by adding green block to red block, then blue block to green block."
+      },
+      {
+        "episode": 10,
+        "seed": 100011,
+        "language": "Using the right arm, the left arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "episode": 11,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "episode": 12,
+        "seed": 100014,
+        "language": "Set red block down first, place green block on it, and finish with blue block."
+      },
+      {
+        "episode": 13,
+        "seed": 100015,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "episode": 14,
+        "seed": 100016,
+        "language": "At the center, place green block on red block, followed by blue block on green block."
+      },
+      {
+        "episode": 15,
+        "seed": 100017,
+        "language": "Place red block as the base, green block above it, and blue block at the top."
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Make red block the base, set green block on it, and set blue block on green block."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "With the left arm, place red block; with the right arm, add green block; with the right arm, add blue block."
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Move red block to the center, add green block, then add blue block."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

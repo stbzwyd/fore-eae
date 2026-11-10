@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__place_a2b_right",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "place_a2b_right",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_a2b_right.json",
+    "sha256": "a0e97853a8309b42d54a3ccbfb219b6804a7ab181024876ac9ee2ea7933c1d21",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "With the left arm, move the gray soap to the toycar made of plastic material's right."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use the right arm to set the bread block with light patches right of the mouse with buttons and wheel."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Move the round bread with crusty texture to the bright sleek toycar's right using the right arm"
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Position the rounded bell with flat black part to the right of the plastic mouse."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Place the coffee-box with smooth cardboard using the right arm at the phone with metallic body's right"
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Grab the black stapler with curved top using the right arm, then move it to the woodenblock with back grooves's right."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Place the phone precisely to the right of the wireless dark gray computer mouse."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Move the mouse with ergonomic design and set it to the round bread with braided top's right."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Set the gold accented tea-box properly on the right of the coffee-box with slanted side."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Place the tea-box with rectangular edges on the right of the medium coffee-box."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Position the blue bell to the bread with golden crust's right using the right arm"
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Put the cardboard box for coffee exactly to the right of the hand-sized playingcards container."
+      },
+      {
+        "episode": 12,
+        "seed": 100015,
+        "language": "Stick the small blue and brown bell on the small light brown woodenblock's right side"
+      },
+      {
+        "episode": 13,
+        "seed": 100017,
+        "language": "Move the wireless dark gray computer mouse to the medium rectangular red coffee-box's right position."
+      },
+      {
+        "episode": 14,
+        "seed": 100018,
+        "language": "Place the rubikscube precisely to the right of the toycar with black tires."
+      },
+      {
+        "episode": 15,
+        "seed": 100019,
+        "language": "Use the right arm to place the soft loaf bread right of the bell with brown base."
+      },
+      {
+        "episode": 16,
+        "seed": 100020,
+        "language": "Grab the bell with protruding knob using the left arm and set it to the rubikscube's right."
+      },
+      {
+        "episode": 17,
+        "seed": 100022,
+        "language": "Move the coffee-box with flat top and set it to the phone with buttons and screen's right."
+      },
+      {
+        "episode": 18,
+        "seed": 100023,
+        "language": "Use the right arm to position the colorful cube to the cardboard coffee-box's right."
+      },
+      {
+        "episode": 19,
+        "seed": 100024,
+        "language": "Position the oval-shaped mouse for computer use to the right of the black and white phone."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

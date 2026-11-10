@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__place_dual_shoes",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "place_dual_shoes",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_dual_shoes",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_dual_shoes.json",
+    "sha256": "8d52ac9b360e795b64b921f71d1e1536664271fa71ba89bacfa58f355d973b79",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100001,
+        "language": "Place both items matching the shoe with textured sole inside the bright orange shoe-box, make tips face left."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Take two the shoe with smooth leather upper, ensure tips left, place in the rectangular orange shoe-box."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Place both items matching the green upper white logo shoe inside the medium-sized box with Nike swoosh, make tips face left."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Grab both the white shoe and put them into the rectangular shoe-box with orange lid, tips left."
+      },
+      {
+        "episode": 4,
+        "seed": 100007,
+        "language": "Ensure two the sleek white walking shoe are in the orange Nike shoe-box with logo, tips facing left."
+      },
+      {
+        "episode": 5,
+        "seed": 100008,
+        "language": "Set two the shoe with open straps in the smooth bright orange box, tips pointing left."
+      },
+      {
+        "episode": 6,
+        "seed": 100012,
+        "language": "Arrange the two the medium-sized black and white shoe, tips left, inside the orange cardboard shoe-box."
+      },
+      {
+        "episode": 7,
+        "seed": 100015,
+        "language": "Make sure tips point left, then place the lace-up shoe in the orange cardboard shoe-box."
+      },
+      {
+        "episode": 8,
+        "seed": 100016,
+        "language": "Put two the white-laced green running shoe in the orange cardboard shoe-box with tips facing left."
+      },
+      {
+        "episode": 9,
+        "seed": 100019,
+        "language": "Take two the brown shoe, ensure tips left, place in the smooth bright orange box."
+      },
+      {
+        "episode": 10,
+        "seed": 100020,
+        "language": "Put two the medium-sized rounded white shoe into the smooth orange box for shoes, shoe tips left."
+      },
+      {
+        "episode": 11,
+        "seed": 100021,
+        "language": "Place both items matching the white shoe with curved top inside the medium-sized box with Nike swoosh, make tips face left."
+      },
+      {
+        "episode": 12,
+        "seed": 100023,
+        "language": "Pick up two the rubber-soled shoe with lace-up top, tips left, drop them into the medium-sized box with Nike swoosh."
+      },
+      {
+        "episode": 13,
+        "seed": 100024,
+        "language": "Grab both the white shoe with three stripes, ensure tips left, place in the rectangular orange shoe-box."
+      },
+      {
+        "episode": 14,
+        "seed": 100025,
+        "language": "Grab two the brown shoe, tip left, place them in the bright orange shoe-box."
+      },
+      {
+        "episode": 15,
+        "seed": 100026,
+        "language": "Lift and put two the shoe with thick ribbed sole in the orange shoe-box, tips left."
+      },
+      {
+        "episode": 16,
+        "seed": 100027,
+        "language": "Slide both the shoe with smooth leather upper into the rectangular orange shoe-box with tips pointing left."
+      },
+      {
+        "episode": 17,
+        "seed": 100028,
+        "language": "Grasp two the shoe with flat rubber sole, tips aligned left, and place them in the medium orange box with smooth surface."
+      },
+      {
+        "episode": 18,
+        "seed": 100029,
+        "language": "Hold two the shoe with flat rubber sole, drop them in the smooth orange box for shoes, tips pointing left."
+      },
+      {
+        "episode": 19,
+        "seed": 100030,
+        "language": "Put two the rounded-top white shoe into the smooth bright orange box, shoe tips left."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

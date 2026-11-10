@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__place_phone_stand",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "place_phone_stand",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_phone_stand",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_phone_stand.json",
+    "sha256": "48db4ce96ab802b981cb87cdf42b1d9c7ee061c5bfc66cbfa55881907e60501e",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Lift the phone with smooth back panel onto the phonestand with silver bar."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Move the black and white phone onto the angled green phone support."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Move the black phone onto the compact plastic phonestand."
+      },
+      {
+        "episode": 3,
+        "seed": 100005,
+        "language": "Take the silver phone to the light brown phone holder."
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Put the rectangle-shaped communication phone atop the flat base phonestand."
+      },
+      {
+        "episode": 5,
+        "seed": 100008,
+        "language": "Take the multi-camera black phone to the metal adjustable phone clamp."
+      },
+      {
+        "episode": 6,
+        "seed": 100010,
+        "language": "Take the sleek black phone to the light brown phone holder."
+      },
+      {
+        "episode": 7,
+        "seed": 100012,
+        "language": "Put the black shiny rectangle phone atop the phonestand for holding phones."
+      },
+      {
+        "episode": 8,
+        "seed": 100014,
+        "language": "Lift the silver phone with black screen onto the small plastic phonestand."
+      },
+      {
+        "episode": 9,
+        "seed": 100015,
+        "language": "Take the glass and metal smartphone to the angled green phone support."
+      },
+      {
+        "episode": 10,
+        "seed": 100016,
+        "language": "Take the lightweight phone to the light brown phonestand."
+      },
+      {
+        "episode": 11,
+        "seed": 100017,
+        "language": "Take the rectangular glossy black phone to the dark green holder with clamp."
+      },
+      {
+        "episode": 12,
+        "seed": 100018,
+        "language": "Carry the phone with screen and side buttons to the angled holder for phones."
+      },
+      {
+        "episode": 13,
+        "seed": 100019,
+        "language": "Carry the phone with smooth glass front to the metal adjustable phone clamp."
+      },
+      {
+        "episode": 14,
+        "seed": 100020,
+        "language": "Lift the rectangular phone onto the compact plastic phonestand."
+      },
+      {
+        "episode": 15,
+        "seed": 100021,
+        "language": "Carry the phone with smooth glass front to the phone holder with cutout underneath."
+      },
+      {
+        "episode": 16,
+        "seed": 100025,
+        "language": "Take the glass-front black phone to the phonestand with smooth texture."
+      },
+      {
+        "episode": 17,
+        "seed": 100026,
+        "language": "Carry the palm-sized phone to the smooth brown phone holder."
+      },
+      {
+        "episode": 18,
+        "seed": 100027,
+        "language": "Carry the thin metallic phone to the angled holder for phones."
+      },
+      {
+        "episode": 19,
+        "seed": 100029,
+        "language": "Carry the metallic phone with glass screen front to the green phone rack."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

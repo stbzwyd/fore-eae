@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__move_stapler_pad",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "move_stapler_pad",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/move_stapler_pad",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/move_stapler_pad.json",
+    "sha256": "a65520d0670bc8033af189d0d7c69eae14d16b47c218e395d8f9bb2ff9a30e78",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Slide the handy blue stapler with metal parts to the Cyan colored mat."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Grab the stapler with orange top lever and drop it on Magenta mat."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Move the manual stapler with black base with the left arm to the Black mat"
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Set the metal and plastic stapler down on the Cyan mat"
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Stick the red top black bottom stapler onto the Green colored mat."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick the stapler with metallic staple slot with the right arm and place it on Magenta mat"
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Move the compact black stapler to the Black mat."
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Grab the stapler with silver inner plates with the left arm and drop it on Black mat."
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Shift the plastic stapler with metal on base manually to the Green mat"
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "With the right arm, position the simple stapler on the Red mat"
+      },
+      {
+        "episode": 10,
+        "seed": 100012,
+        "language": "Use the right arm to place the handy blue stapler with metal parts onto the Blue mat"
+      },
+      {
+        "episode": 11,
+        "seed": 100013,
+        "language": "Put the blue stapler on the Black mat"
+      },
+      {
+        "episode": 12,
+        "seed": 100014,
+        "language": "Shift the blue stapler to the Gray mat"
+      },
+      {
+        "episode": 13,
+        "seed": 100015,
+        "language": "Grab the handheld stapler and drop it on Gray mat."
+      },
+      {
+        "episode": 14,
+        "seed": 100016,
+        "language": "Shift the desk stapler with red body to the Green mat"
+      },
+      {
+        "episode": 15,
+        "seed": 100017,
+        "language": "Stick the stapler for fastening papers on the Green mat."
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Set the simple stapler on the Green mat with the left arm."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Set the handheld red stapler onto the Yellow colored mat."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Grab the stapler with silver inner plates, place it on the Blue mat"
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Drop the stapler with white metallic components onto the Blue mat."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

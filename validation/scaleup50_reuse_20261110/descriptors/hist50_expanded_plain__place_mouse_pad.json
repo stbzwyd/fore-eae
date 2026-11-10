@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__place_mouse_pad",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "place_mouse_pad",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_mouse_pad",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_mouse_pad.json",
+    "sha256": "be58678dcc6758c330ee77a17ab6cf2a0cc13d0063714a0e5ce49d3420bc4b40",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Grip the rounded top mouse with glossy logo using the left arm and move it to the Cyan mat."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Take the compact oval-shaped mouse and place it on the Black mat."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Use the left arm to grab the mouse with buttons and wheel and place it on the Black colored mat."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "With the right arm, grab the small mouse with smooth surface and position it on Cyan mat."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Take hold of the dark gray palm-sized mouse with the left arm and drop it on the Green mat."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick up the smooth dark gray computer mouse with the right arm and move it to the Magenta mat."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Lift the ergonomic mouse up with the right arm and stick it onto the Black mat."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Lift the oval-shaped mouse for computer use and set it down on the Green mat."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Use the left arm to pick the compact oval-shaped mouse up and set it on the Black colored mat."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Using the right arm, pick the mouse with buttons and wheel and position it on Green colored mat."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Use the right arm to lift the computer mouse and set it on the Red mat."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "With the right arm, pick up the gray mouse with smooth surface and lay it on Green mat."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Grab the rounded top mouse with glossy logo and place it firmly on the Blue mat."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use the right arm to pick the rounded top mouse with glossy logo and place it on the Black mat."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "With the right arm, pick up the plastic mouse and lay it on Gray mat."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Lift the small mouse with smooth surface using the right arm and stick it on the Gray mat."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Lift the rounded computer mouse using the left arm and stick it on the Green mat."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Use the right arm to grab the dark gray mouse and set it on the Yellow mat."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Lift the computer mouse up with the left arm and stick it onto the Green mat."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Lift the small computer mouse and place it onto Yellow mat."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-2"
+}

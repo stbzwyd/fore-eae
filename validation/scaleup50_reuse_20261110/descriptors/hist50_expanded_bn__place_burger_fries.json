@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__place_burger_fries",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "place_burger_fries",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_burger_fries",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_burger_fries.json",
+    "sha256": "1e818e02d86dab516a764d22d58c563973564efa17842c69bef0720f33ae4795",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Pick up the small soft hamburg in paper and the golden fries in red packaging simultaneously, then place them on the dark green rectangular plastic tray"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use both arms to move the yellow bottom hamburg box and the McDonald's fries bag to the brown tray with rim."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Using both arms, set the smooth yellow hamburg packaging and the thin crispy potato fries onto the flat tray with rounded corners."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Pick the smooth white hamburg wrap with yellow spots, the Open-top red box filled with fries, and place them on the flat green rectangular tray using both arms."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "With two arms, pick the small rounded hamburg and the Red fries box for the medium beige tray with flat base."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Take the hamburg box with rounded edges and the thin crispy potato fries to the light beige smooth tray and set them there."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Transfer the yellow marked white and orange hamburg and the thin crispy potato fries to the bright orange tray for serving with both arms"
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Lift the bread bun hamburg and the rectangular red fries packet, position them on the medium plastic tray"
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Use dual arms to move the decorative rounded hamburg and the Rectangular red carton holding fries onto the medium-sized plastic tray"
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Using dual arms, lift the yellow marked white and orange hamburg and the golden fries in red packaging and drop them on the smooth rectangular tray."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Set the hamburg box with rounded edges and the crispy fries in hand-sized pouch on the smooth texture green tray using two arms."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Place both the yellow and brown patterned hamburg and the rectangular red fries packet on the plastic tray with shiny texture after grabbing them with both arms."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Pick up the hamburg with crumpled edges and the red box with golden sticks, then put them on the solid green palm-sized tray"
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Lift the small rounded hamburg and the Small red box fries inside simultaneously, then set both on the single-piece dark green tray."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Place both the round hamburg and the Small red box fries inside on the tray with rounded corners after grabbing them with both arms."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Take the hamburg with yellow and brown marks and the Open-top red box filled with fries together, then place them onto the single-piece dark green tray."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Take the orange-white hamburg with yellow highlight and the crispy fries in hand-sized pouch together, then place them onto the smooth rectangular tray."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Place the rounded hamburg with painted details and the bright red fries holder on the tray with slightly raised edges after picking them up."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Transfer the rectangular hamburg box and the red box with golden sticks to the medium plastic tray with both arms"
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Place the round, soft bread hamburg and the Palm-sized red fries container onto the tray with rounded corners after picking them up."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

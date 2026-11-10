@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__place_empty_cup",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "place_empty_cup",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_empty_cup",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/place_empty_cup.json",
+    "sha256": "59998ef976b2d3f228d103bb8ace7db2cbcaea07173cf9ada96908b840d19c3c",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Move the light blue plastic cup to the light gray round grainy coaster using the arm."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Move the cup with smooth plastic surface to the small coaster with grain texture"
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Direct the smooth blue cup for liquids to the grainy texture coaster and let it rest."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Stick the blue rounded-bottom cup onto the coaster with circular shape carefully."
+      },
+      {
+        "episode": 4,
+        "seed": 100005,
+        "language": "Drop the cup for holding liquids firmly on the wooden coaster using arm"
+      },
+      {
+        "episode": 5,
+        "seed": 100007,
+        "language": "Grab the cylindrical light blue cup, then place it onto the small coaster with grain texture."
+      },
+      {
+        "episode": 6,
+        "seed": 100008,
+        "language": "Set the cylindrical light blue cup on the round coaster with light streaks using the arm."
+      },
+      {
+        "episode": 7,
+        "seed": 100009,
+        "language": "Use the arm to position the medium-sized plastic blue cup onto the round coaster."
+      },
+      {
+        "episode": 8,
+        "seed": 100010,
+        "language": "Using the arm, drop the rounded base blue cup onto the coaster with circular shape."
+      },
+      {
+        "episode": 9,
+        "seed": 100011,
+        "language": "Make sure the cup with light blue color ends up on the flat surface gray wooden coaster."
+      },
+      {
+        "episode": 10,
+        "seed": 100012,
+        "language": "Grab the smooth blue cup for liquids and set it onto the flat round wooden coaster."
+      },
+      {
+        "episode": 11,
+        "seed": 100013,
+        "language": "Align the rounded base blue cup and set it down on the grainy texture coaster"
+      },
+      {
+        "episode": 12,
+        "seed": 100014,
+        "language": "Make sure the cup with light blue color ends up on the light gray round grainy coaster."
+      },
+      {
+        "episode": 13,
+        "seed": 100015,
+        "language": "Use the arm to position the medium blue cylindrical cup on the small coaster with grain texture."
+      },
+      {
+        "episode": 14,
+        "seed": 100016,
+        "language": "Use the arm to position the rounded base blue cup on the flat surface gray wooden coaster."
+      },
+      {
+        "episode": 15,
+        "seed": 100017,
+        "language": "Slide the medium-sized plastic blue cup onto the small coaster with grain texture"
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Use the arm to slide the rounded base blue cup onto the light gray round grainy coaster."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Use an arm to drop the rounded base blue cup on the coaster made of smooth wood."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Stick the smooth blue cup for liquids onto the round coaster using the arm"
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Stick the rounded base blue cup onto the round coaster using the arm."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-3"
+}

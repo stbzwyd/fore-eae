@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_bn__dump_bin_bigbin",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "dump_bin_bigbin",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/dump_bin_bigbin",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/dump_bin_bigbin.json",
+    "sha256": "96721c99c83c7e3c8c5377062447103c1b713e980f03d247d76823758d2bd2a0",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100002,
+        "language": "Use the white bin with flared top edge to pour the balls out."
+      },
+      {
+        "episode": 1,
+        "seed": 100004,
+        "language": "Grab the mini white trashbin for desk, pour its contents away."
+      },
+      {
+        "episode": 2,
+        "seed": 100005,
+        "language": "Raise the desk-sized white tabletrashbin to dump its contents out."
+      },
+      {
+        "episode": 3,
+        "seed": 100010,
+        "language": "Grab the small white trashbin and pour it out."
+      },
+      {
+        "episode": 4,
+        "seed": 100011,
+        "language": "Secure the light gray bucket-shaped waste bin and pour the balls."
+      },
+      {
+        "episode": 5,
+        "seed": 100016,
+        "language": "Take the white cylindrical waste bin and empty its contents."
+      },
+      {
+        "episode": 6,
+        "seed": 100019,
+        "language": "Take the bucket-shaped gray trashbin and pour contents."
+      },
+      {
+        "episode": 7,
+        "seed": 100022,
+        "language": "Use arm to pick the open gray tabletrashbin, pour in bin"
+      },
+      {
+        "episode": 8,
+        "seed": 100027,
+        "language": "Grasp the open-top tabletrashbin and empty it out."
+      },
+      {
+        "episode": 9,
+        "seed": 100029,
+        "language": "Lift the mini white trashbin for desk, pour contents into big bin"
+      },
+      {
+        "episode": 10,
+        "seed": 100032,
+        "language": "Pick up the minimalist gray tabletrashbin using the arm, pour balls."
+      },
+      {
+        "episode": 11,
+        "seed": 100033,
+        "language": "Hold the cylindrical tabletrashbin with flared rim, dump balls in big bin"
+      },
+      {
+        "episode": 12,
+        "seed": 100034,
+        "language": "Grab the round gray tabletrashbin with arm and pour contents"
+      },
+      {
+        "episode": 13,
+        "seed": 100036,
+        "language": "Hold the gray plastic trashbin and dump its balls."
+      },
+      {
+        "episode": 14,
+        "seed": 100038,
+        "language": "Grab the mini white trashbin for desk and transfer balls."
+      },
+      {
+        "episode": 15,
+        "seed": 100041,
+        "language": "Lift the white cylindrical waste bin, pour the balls into big bin"
+      },
+      {
+        "episode": 16,
+        "seed": 100042,
+        "language": "Hold the light gray trashbin with open top, then pour contents."
+      },
+      {
+        "episode": 17,
+        "seed": 100043,
+        "language": "Grab the tabletrashbin with smooth grooves and pour it out."
+      },
+      {
+        "episode": 18,
+        "seed": 100044,
+        "language": "Grab the small tabletrashbin and transfer balls to the bin."
+      },
+      {
+        "episode": 19,
+        "seed": 100045,
+        "language": "Lift the rectangular tabletop waste container, pour into the big bin."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}

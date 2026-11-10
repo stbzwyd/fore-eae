@@ -1,0 +1,125 @@
+{
+  "name": "hist50_expanded_plain__handover_mic",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "handover_mic",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/handover_mic",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/handover_mic.json",
+    "sha256": "6b7d67ddbc6817551e3605f83c3ba1bf5e48583f16313c585e6f1906ca0ad0c1",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Hold the microphone with cylindrical handle with the right arm and give it to the left arm."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Pick up the compact size microphone and transfer it to the opposite side."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Hold the gray and dark blue microphone with the left arm and give it to the right arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Lift the sound microphone with teal body, then pass it across without delay."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Grasp the small audio microphone and pass it across."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Use one hand to grab the microphone for voice recording and pass it."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Lift the white bottom microphone with textured tip and deliver it to the other side."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Take the microphone for voice recording using the right arm and transfer it to the left arm."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Grasp the rounded white tip microphone and switch it to another hand."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Grasp the rounded white tip microphone and switch it to another hand."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Grasp the teal microphone, transfer it, then let go of it smoothly."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Pick up the microphone with white rounded head and hand it to the other side."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Use the right arm to grab the microphone covered with foam tip and transfer it to the left arm."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Lift the small audio microphone and pass it across."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Hold the microphone with cylindrical handle and pass it to the other hand."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Grasp the audio microphone with soft covering and switch it to another hand."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Use the right arm to hold the microphone for voice recording, then give it to the left arm."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Hold the sound microphone with teal body securely and shift it to another arm."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Grab the rounded white tip microphone and give it to the opposite arm."
+      },
+      {
+        "episode": 19,
+        "seed": 100020,
+        "language": "Hold the microphone with textured metal head and shift it to the other arm."
+      }
+    ]
+  },
+  "coverage_group": "HISTORICAL50",
+  "coverage_panel": "historical50",
+  "port_base": 57100,
+  "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+  "assigned_host": "a100-1"
+}
