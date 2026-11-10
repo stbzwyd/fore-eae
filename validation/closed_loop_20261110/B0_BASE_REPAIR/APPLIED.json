@@ -1,0 +1,165 @@
+{
+  "status": "B0_BASE_ONE_RETRY_ARMED",
+  "utc": "2026-11-10T10:44:19.957895+00:00",
+  "jobs": [
+    {
+      "job": "closed1110_B0__core160_r0",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "old_variant": "check",
+      "new_variant": "base",
+      "retry_attempt": 1,
+      "max_additional_attempts": 1,
+      "reason": "B0 server config expected ck_query/ck_out absent from checkpoint; zero scenes executed",
+      "old_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__core160_r0/TERMINAL.json",
+      "archived_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__core160_r0/attempt0/TERMINAL_FAILED_CHECK.json",
+      "terminal_sha256": "828f6bee9e243cf6df4d9bf6b4c72bdf83d5485f482c7b5176f824df3d687f21",
+      "frozen_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+      "frozen_descriptor_sha256": "5a965a51312db90dfeab628510e009cc89dee79035861446f959e0298a8f2a17",
+      "archive": [
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0/BATCH_LAUNCH.json",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__core160_r0/attempt0/failed_output/BATCH_LAUNCH.json",
+          "sha256": "42f85ac33fcbbae36a5372686609e92534bab14bf379ab2fb8f71823bd0e9449",
+          "bytes": 3662
+        },
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0/logs/server3.log",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__core160_r0/attempt0/failed_output/logs/server3.log",
+          "sha256": "73b6273092f3ee43108790eaa0dd8b07c9b8ff9627ce41d554eea8ccf8c7204a",
+          "bytes": 1740
+        },
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0/spec.json",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__core160_r0/attempt0/failed_output/spec.json",
+          "sha256": "f8ad94611147d43d3e5ee425393b519f7b91602517d7d9b94cae608c5ea4e375",
+          "bytes": 974
+        },
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0/status.json",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__core160_r0/attempt0/failed_output/status.json",
+          "sha256": "0b582eb3d2978769a41523b428afbe5bb918aaba2b75dbda802f74f582998044",
+          "bytes": 120
+        },
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0/summary.json",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__core160_r0/attempt0/failed_output/summary.json",
+          "sha256": "292db966cfe23703cded5f130c62a6f8c028585e95998dfbe7f70ce95441bfa1",
+          "bytes": 809
+        }
+      ],
+      "utc": "2026-11-10T10:44:19.695720+00:00"
+    },
+    {
+      "job": "closed1110_B0__held160_r0",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "old_variant": "check",
+      "new_variant": "base",
+      "retry_attempt": 1,
+      "max_additional_attempts": 1,
+      "reason": "B0 server config expected ck_query/ck_out absent from checkpoint; zero scenes executed",
+      "old_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__held160_r0/TERMINAL.json",
+      "archived_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__held160_r0/attempt0/TERMINAL_FAILED_CHECK.json",
+      "terminal_sha256": "995c264295ae748c8fbc839e30194614a7fab6a0384387f78eb0fbc9240adf73",
+      "frozen_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__held160_r0.json",
+      "frozen_descriptor_sha256": "580391c7221fc31a99b336d6956cada45926bda61317076fb2b1553e810a7e3f",
+      "archive": [
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0/BATCH_LAUNCH.json",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__held160_r0/attempt0/failed_output/BATCH_LAUNCH.json",
+          "sha256": "b51426818848d0118f3523a76fb14c3c8c40350e0696787e3d15a195acc03dd0",
+          "bytes": 3921
+        },
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0/logs/server3.log",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__held160_r0/attempt0/failed_output/logs/server3.log",
+          "sha256": "9b9c11ac3d1ef9c2d6eba9eeb29cdcf149b9dc9c9c77ae5c239edbf7348cc559",
+          "bytes": 1740
+        },
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0/spec.json",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__held160_r0/attempt0/failed_output/spec.json",
+          "sha256": "007e689c80371ef919d254cd2545e3f8a34d28895bfb1f5a0e412db90f36afaa",
+          "bytes": 966
+        },
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0/status.json",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__held160_r0/attempt0/failed_output/status.json",
+          "sha256": "088ca5389ffdef1dc654afc6aa0b3b54be2d61aac422eeb8577ca7323387a93e",
+          "bytes": 120
+        },
+        {
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0/summary.json",
+          "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_B0__held160_r0/attempt0/failed_output/summary.json",
+          "sha256": "66e73ad4ec14e951d55521eaa89c0e776ad543ee8015ba3de4a95677aec1b52a",
+          "bytes": 806
+        }
+      ],
+      "utc": "2026-11-10T10:44:19.895184+00:00"
+    }
+  ],
+  "cpu_signalled": [
+    {
+      "pid": 2268322,
+      "start_ticks": 492809993,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/controller.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 2268339,
+      "start_ticks": 492810032,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/controller.py",
+        "--run"
+      ]
+    }
+  ],
+  "new_cpu_supervisor_pid": 2597637,
+  "gpu_pids_before": [
+    1780162,
+    1785127,
+    2358747,
+    2364357,
+    2392719,
+    2397003,
+    2405597,
+    2413965,
+    2470507,
+    2473526,
+    2569721,
+    2571528,
+    2591402,
+    2593687,
+    3250318
+  ],
+  "gpu_pids_after": [
+    1780162,
+    1785127,
+    2358747,
+    2364357,
+    2392719,
+    2397003,
+    2405597,
+    2413965,
+    2470507,
+    2473526,
+    2569721,
+    2571528,
+    2591402,
+    2593687,
+    3250318
+  ],
+  "gpu_pids_signalled": [],
+  "frozen_descriptors_unchanged": true
+}

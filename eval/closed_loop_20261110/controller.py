@@ -11,6 +11,11 @@ def ready(j):
  if not j['requires_verified_return']:return True
  r=c.read(j['verified_receipt']);return r.get('status')=='PARAMS_ASSETS_PROMOTED' and r.get('checkpoint')==str(cp)
 b.checkpoint_ready=ready
+sys.path.insert(0,str(H))
+import b0_retry_20261110
+previous_refresh=b.refresh
+def refresh(job):return b0_retry_20261110.refresh(job,W,c,b.HOST,ready,previous_refresh)
+b.refresh=refresh
 
 def run():
  if b.HOST not in ('a100-1','a100-2','a100-3'):raise ValueError('Closure evaluation uses A100')

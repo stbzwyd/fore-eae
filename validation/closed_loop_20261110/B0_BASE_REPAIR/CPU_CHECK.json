@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": [
+    "only_B0_variant_changes_for_all36_jobs",
+    "B0_base_routes_to_original_plain_launcher",
+    "one_retry_only_and_attempt0_retained"
+  ],
+  "plans": [
+    {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/hard_pool_20261105/launch.py",
+      "job": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+      "effective_variant": "base",
+      "override_model": "B0",
+      "gpu_started": false
+    },
+    {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/hard_pool_20261105/launch.py",
+      "job": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__held160_r0.json",
+      "effective_variant": "base",
+      "override_model": "B0",
+      "gpu_started": false
+    }
+  ],
+  "checked_jobs": 36,
+  "gpu_started": false
+}

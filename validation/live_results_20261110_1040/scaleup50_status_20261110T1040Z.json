@@ -1,0 +1,136 @@
+{
+  "observed_utc": "2026-11-10T10:40:53.775660+00:00",
+  "registered_jobs": 100,
+  "new_results": 0,
+  "new_episodes": 0,
+  "nodes": {
+    "a100-1": {
+      "heartbeat": "2026-11-10T10:40:50.199078+00:00",
+      "heartbeat_age_seconds": 3.6,
+      "controller_pid": 2360844,
+      "watch": {
+        "utc": "2026-11-10T10:40:36.565343+00:00",
+        "pid": 2360844,
+        "restart": 0
+      },
+      "needs_attention": {},
+      "counts": {
+        "PENDING": 2,
+        "WAIT_FIRST_EPISODE": 98
+      }
+    },
+    "a100-2": {
+      "heartbeat": "2026-11-10T10:40:48.280086+00:00",
+      "heartbeat_age_seconds": 5.5,
+      "controller_pid": 2351840,
+      "watch": {
+        "utc": "2026-11-10T10:40:35.300566+00:00",
+        "pid": 2351840,
+        "restart": 0
+      },
+      "needs_attention": {},
+      "counts": {
+        "PENDING": 2,
+        "WAIT_FIRST_EPISODE": 98
+      }
+    },
+    "a100-3": {
+      "heartbeat": "2026-11-10T10:40:35.674379+00:00",
+      "heartbeat_age_seconds": 18.1,
+      "controller_pid": 2043235,
+      "watch": {
+        "utc": "2026-11-10T10:40:20.005314+00:00",
+        "pid": 2043235,
+        "restart": 0
+      },
+      "needs_attention": {},
+      "counts": {
+        "PENDING": 2,
+        "WAIT_FIRST_EPISODE": 98
+      }
+    }
+  },
+  "first_episode_gate": {
+    "expanded_plain": {
+      "job": "hist50_expanded_plain__adjust_bottle",
+      "assigned_host": "a100-1",
+      "higher_priority_ready_jobs": [
+        "small8_20261109_plain_s43__held8_adjust_bottle_r1",
+        "small8_20261109_plain_s43__held8_place_shoe_r0",
+        "small8_20261109_plain_s43__held8_place_shoe_r1",
+        "small8_20261109_plain_s43__held8_place_object_stand_r0",
+        "small8_20261109_plain_s43__held8_place_object_stand_r1",
+        "small8_20261109_plain_s43__held8_stack_blocks_three_r0",
+        "small8_20261109_plain_s43__held8_stack_blocks_three_r1",
+        "small8_20261109_plain_s43__held8_stack_bowls_two_r0",
+        "small8_20261109_plain_s43__held8_stack_bowls_two_r1",
+        "small8_20261109_plain_s43__held8_shake_bottle_r0",
+        "small8_20261109_plain_s43__held8_shake_bottle_r1",
+        "small8_20261109_plain_s43__held8_rotate_qrcode_r0",
+        "small8_20261109_plain_s43__held8_rotate_qrcode_r1",
+        "small8_20261109_plain_s43__held8_move_playingcard_away_r0",
+        "small8_20261109_plain_s43__held8_move_playingcard_away_r1",
+        "small8_20261109_bn_s43__held8_adjust_bottle_r0",
+        "small8_20261109_bn_s43__held8_adjust_bottle_r1",
+        "small8_20261109_bn_s43__held8_place_shoe_r0",
+        "small8_20261109_bn_s43__held8_place_shoe_r1",
+        "small8_20261109_bn_s43__held8_place_object_stand_r0",
+        "small8_20261109_bn_s43__held8_place_object_stand_r1",
+        "small8_20261109_bn_s43__held8_stack_blocks_three_r0",
+        "small8_20261109_bn_s43__held8_stack_blocks_three_r1",
+        "small8_20261109_bn_s43__held8_stack_bowls_two_r0",
+        "small8_20261109_bn_s43__held8_stack_bowls_two_r1",
+        "small8_20261109_bn_s43__held8_shake_bottle_r0",
+        "small8_20261109_bn_s43__held8_shake_bottle_r1",
+        "small8_20261109_bn_s43__held8_rotate_qrcode_r0",
+        "small8_20261109_bn_s43__held8_rotate_qrcode_r1",
+        "small8_20261109_bn_s43__held8_move_playingcard_away_r0",
+        "small8_20261109_bn_s43__held8_move_playingcard_away_r1"
+      ],
+      "attempts_started": 0
+    },
+    "expanded_bn": {
+      "job": "hist50_expanded_bn__adjust_bottle",
+      "assigned_host": "a100-1",
+      "higher_priority_ready_jobs": [
+        "small8_20261109_plain_s43__held8_adjust_bottle_r1",
+        "small8_20261109_plain_s43__held8_place_shoe_r0",
+        "small8_20261109_plain_s43__held8_place_shoe_r1",
+        "small8_20261109_plain_s43__held8_place_object_stand_r0",
+        "small8_20261109_plain_s43__held8_place_object_stand_r1",
+        "small8_20261109_plain_s43__held8_stack_blocks_three_r0",
+        "small8_20261109_plain_s43__held8_stack_blocks_three_r1",
+        "small8_20261109_plain_s43__held8_stack_bowls_two_r0",
+        "small8_20261109_plain_s43__held8_stack_bowls_two_r1",
+        "small8_20261109_plain_s43__held8_shake_bottle_r0",
+        "small8_20261109_plain_s43__held8_shake_bottle_r1",
+        "small8_20261109_plain_s43__held8_rotate_qrcode_r0",
+        "small8_20261109_plain_s43__held8_rotate_qrcode_r1",
+        "small8_20261109_plain_s43__held8_move_playingcard_away_r0",
+        "small8_20261109_plain_s43__held8_move_playingcard_away_r1",
+        "small8_20261109_bn_s43__held8_adjust_bottle_r0",
+        "small8_20261109_bn_s43__held8_adjust_bottle_r1",
+        "small8_20261109_bn_s43__held8_place_shoe_r0",
+        "small8_20261109_bn_s43__held8_place_shoe_r1",
+        "small8_20261109_bn_s43__held8_place_object_stand_r0",
+        "small8_20261109_bn_s43__held8_place_object_stand_r1",
+        "small8_20261109_bn_s43__held8_stack_blocks_three_r0",
+        "small8_20261109_bn_s43__held8_stack_blocks_three_r1",
+        "small8_20261109_bn_s43__held8_stack_bowls_two_r0",
+        "small8_20261109_bn_s43__held8_stack_bowls_two_r1",
+        "small8_20261109_bn_s43__held8_shake_bottle_r0",
+        "small8_20261109_bn_s43__held8_shake_bottle_r1",
+        "small8_20261109_bn_s43__held8_rotate_qrcode_r0",
+        "small8_20261109_bn_s43__held8_rotate_qrcode_r1",
+        "small8_20261109_bn_s43__held8_move_playingcard_away_r0",
+        "small8_20261109_bn_s43__held8_move_playingcard_away_r1"
+      ],
+      "attempts_started": 0
+    }
+  },
+  "technical_failures": [],
+  "counts": {
+    "PENDING": 2,
+    "WAIT_FIRST_EPISODE": 98
+  }
+}
