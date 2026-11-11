@@ -1,0 +1,1116 @@
+{
+  "utc": "2026-11-11T06:59:02.706326+00:00",
+  "host": "a100-1",
+  "jobs": [
+    {
+      "area": "closed_loop_20261110",
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+      "gpu": 4,
+      "owner_verified": true,
+      "owner": {
+        "pid": 1513814,
+        "start_ticks": 501244812,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0",
+          "--",
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0/job.json",
+          "--gpu",
+          "4"
+        ]
+      },
+      "own_gpu_pids": [
+        1513881,
+        1515886
+      ],
+      "child_count": 3,
+      "progress": {
+        "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+        "complete": false,
+        "episodes": 13,
+        "expected": 20,
+        "successes": 12,
+        "success_rate": 0.9230769230769231,
+        "calls": 70,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "click_bell": {
+            "done": 13,
+            "successes": 12
+          }
+        },
+        "time": 1794380324.1067064
+      },
+      "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/summary.json",
+      "last_log_mtime": 1794378875.6773796,
+      "exit": {},
+      "traceback": false
+    },
+    {
+      "area": "closed_loop_20261110",
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+      "gpu": 7,
+      "owner_verified": true,
+      "owner": {
+        "pid": 1526067,
+        "start_ticks": 501323806,
+        "ppid": 1516054,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/attempt0",
+          "--",
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/attempt0/job.json",
+          "--gpu",
+          "7"
+        ]
+      },
+      "own_gpu_pids": [
+        1526073,
+        1527855
+      ],
+      "child_count": 3,
+      "progress": {
+        "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+        "complete": false,
+        "episodes": 2,
+        "expected": 20,
+        "successes": 2,
+        "success_rate": 1.0,
+        "calls": 24,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "handover_block": {
+            "done": 2,
+            "successes": 2
+          }
+        },
+        "time": 1794380328.7878833
+      },
+      "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/summary.json",
+      "last_log_mtime": 1794379665.6206377,
+      "exit": {},
+      "traceback": false
+    },
+    {
+      "area": "scaleup50_reuse_20261110",
+      "name": "hist50_expanded_plain__open_microwave",
+      "gpu": 5,
+      "owner_verified": true,
+      "owner": {
+        "pid": 1385680,
+        "start_ticks": 500713820,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__open_microwave/attempt0",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__open_microwave/attempt0/job.json",
+          "--gpu",
+          "5"
+        ]
+      },
+      "own_gpu_pids": [
+        1385692,
+        1391384
+      ],
+      "child_count": 4,
+      "progress": {
+        "valid_complete": false,
+        "complete": false,
+        "episodes": 11,
+        "expected": 20,
+        "successes": 4,
+        "rows": [
+          {
+            "task": "open_microwave",
+            "episode": 0,
+            "seed": 100000,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode000/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 1,
+            "seed": 100002,
+            "success": true,
+            "steps": 237,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode001/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 2,
+            "seed": 100003,
+            "success": true,
+            "steps": 252,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode002/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 3,
+            "seed": 100006,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode003/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 4,
+            "seed": 100009,
+            "success": true,
+            "steps": 454,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode004/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 5,
+            "seed": 100010,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode005/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 6,
+            "seed": 100012,
+            "success": true,
+            "steps": 438,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode006/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 7,
+            "seed": 100013,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode007/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 8,
+            "seed": 100014,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode008/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 9,
+            "seed": 100015,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode009/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 10,
+            "seed": 100016,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/episodes/open_microwave/episode010/result.json"
+          }
+        ],
+        "actual_host": "deepx-a100-40g-1",
+        "model": "expanded_plain",
+        "task": "open_microwave",
+        "execute_steps": 50,
+        "denoise_steps": 10,
+        "scope": "historical50_reuse_not_fresh_test",
+        "time": 1794380341.3118875
+      },
+      "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/summary.json",
+      "last_log_mtime": 1794373565.7652497,
+      "exit": {},
+      "traceback": false
+    },
+    {
+      "area": "scaleup50_reuse_20261110",
+      "name": "hist50_expanded_bn__open_microwave",
+      "gpu": 0,
+      "owner_verified": true,
+      "owner": {
+        "pid": 1411485,
+        "start_ticks": 500784778,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__open_microwave/attempt0",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__open_microwave/attempt0/job.json",
+          "--gpu",
+          "0"
+        ]
+      },
+      "own_gpu_pids": [
+        1411487,
+        1416838
+      ],
+      "child_count": 4,
+      "progress": {
+        "valid_complete": false,
+        "complete": false,
+        "episodes": 15,
+        "expected": 20,
+        "successes": 11,
+        "rows": [
+          {
+            "task": "open_microwave",
+            "episode": 0,
+            "seed": 100000,
+            "success": true,
+            "steps": 369,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode000/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 1,
+            "seed": 100002,
+            "success": true,
+            "steps": 265,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode001/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 2,
+            "seed": 100003,
+            "success": true,
+            "steps": 419,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode002/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 3,
+            "seed": 100006,
+            "success": true,
+            "steps": 558,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode003/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 4,
+            "seed": 100009,
+            "success": true,
+            "steps": 451,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode004/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 5,
+            "seed": 100010,
+            "success": true,
+            "steps": 411,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode005/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 6,
+            "seed": 100012,
+            "success": true,
+            "steps": 427,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode006/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 7,
+            "seed": 100013,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode007/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 8,
+            "seed": 100014,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode008/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 9,
+            "seed": 100015,
+            "success": true,
+            "steps": 536,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode009/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 10,
+            "seed": 100016,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode010/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 11,
+            "seed": 100018,
+            "success": true,
+            "steps": 401,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode011/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 12,
+            "seed": 100019,
+            "success": true,
+            "steps": 285,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode012/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 13,
+            "seed": 100020,
+            "success": true,
+            "steps": 436,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode013/result.json"
+          },
+          {
+            "task": "open_microwave",
+            "episode": 14,
+            "seed": 100022,
+            "success": false,
+            "steps": 1500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/episodes/open_microwave/episode014/result.json"
+          }
+        ],
+        "actual_host": "deepx-a100-40g-1",
+        "model": "expanded_bn",
+        "task": "open_microwave",
+        "execute_steps": 50,
+        "denoise_steps": 10,
+        "scope": "historical50_reuse_not_fresh_test",
+        "time": 1794380339.8652954
+      },
+      "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/summary.json",
+      "last_log_mtime": 1794374275.3408542,
+      "exit": {},
+      "traceback": false
+    },
+    {
+      "area": "scaleup50_reuse_20261110",
+      "name": "hist50_expanded_plain__place_a2b_right",
+      "gpu": 2,
+      "owner_verified": true,
+      "owner": {
+        "pid": 1493439,
+        "start_ticks": 501118767,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__place_a2b_right/attempt0",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__place_a2b_right/attempt0/job.json",
+          "--gpu",
+          "2"
+        ]
+      },
+      "own_gpu_pids": [
+        1493447,
+        1494890
+      ],
+      "child_count": 4,
+      "progress": {
+        "valid_complete": false,
+        "complete": false,
+        "episodes": 16,
+        "expected": 20,
+        "successes": 10,
+        "rows": [
+          {
+            "task": "place_a2b_right",
+            "episode": 0,
+            "seed": 100000,
+            "success": true,
+            "steps": 160,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode000/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 1,
+            "seed": 100001,
+            "success": true,
+            "steps": 158,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode001/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 2,
+            "seed": 100002,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode002/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 3,
+            "seed": 100003,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode003/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 4,
+            "seed": 100004,
+            "success": true,
+            "steps": 140,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode004/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 5,
+            "seed": 100005,
+            "success": true,
+            "steps": 145,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode005/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 6,
+            "seed": 100006,
+            "success": true,
+            "steps": 161,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode006/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 7,
+            "seed": 100007,
+            "success": true,
+            "steps": 137,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode007/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 8,
+            "seed": 100008,
+            "success": true,
+            "steps": 143,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode008/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 9,
+            "seed": 100009,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode009/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 10,
+            "seed": 100010,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode010/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 11,
+            "seed": 100011,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode011/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 12,
+            "seed": 100015,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode012/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 13,
+            "seed": 100017,
+            "success": true,
+            "steps": 139,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode013/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 14,
+            "seed": 100018,
+            "success": true,
+            "steps": 142,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode014/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 15,
+            "seed": 100019,
+            "success": true,
+            "steps": 132,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/episodes/place_a2b_right/episode015/result.json"
+          }
+        ],
+        "actual_host": "deepx-a100-40g-1",
+        "model": "expanded_plain",
+        "task": "place_a2b_right",
+        "execute_steps": 50,
+        "denoise_steps": 10,
+        "scope": "historical50_reuse_not_fresh_test",
+        "time": 1794380334.5636551
+      },
+      "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/summary.json",
+      "last_log_mtime": 1794377615.2367513,
+      "exit": {},
+      "traceback": false
+    },
+    {
+      "area": "scaleup50_reuse_20261110",
+      "name": "hist50_expanded_bn__place_a2b_right",
+      "gpu": 3,
+      "owner_verified": true,
+      "owner": {
+        "pid": 1496124,
+        "start_ticks": 501137637,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__place_a2b_right/attempt0",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__place_a2b_right/attempt0/job.json",
+          "--gpu",
+          "3"
+        ]
+      },
+      "own_gpu_pids": [
+        1496130,
+        1498572
+      ],
+      "child_count": 4,
+      "progress": {
+        "valid_complete": false,
+        "complete": false,
+        "episodes": 13,
+        "expected": 20,
+        "successes": 7,
+        "rows": [
+          {
+            "task": "place_a2b_right",
+            "episode": 0,
+            "seed": 100000,
+            "success": true,
+            "steps": 141,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode000/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 1,
+            "seed": 100001,
+            "success": true,
+            "steps": 157,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode001/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 2,
+            "seed": 100002,
+            "success": true,
+            "steps": 353,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode002/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 3,
+            "seed": 100003,
+            "success": true,
+            "steps": 153,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode003/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 4,
+            "seed": 100004,
+            "success": true,
+            "steps": 139,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode004/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 5,
+            "seed": 100005,
+            "success": true,
+            "steps": 142,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode005/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 6,
+            "seed": 100006,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode006/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 7,
+            "seed": 100007,
+            "success": true,
+            "steps": 138,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode007/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 8,
+            "seed": 100008,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode008/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 9,
+            "seed": 100009,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode009/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 10,
+            "seed": 100010,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode010/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 11,
+            "seed": 100011,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode011/result.json"
+          },
+          {
+            "task": "place_a2b_right",
+            "episode": 12,
+            "seed": 100015,
+            "success": false,
+            "steps": 400,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/episodes/place_a2b_right/episode012/result.json"
+          }
+        ],
+        "actual_host": "deepx-a100-40g-1",
+        "model": "expanded_bn",
+        "task": "place_a2b_right",
+        "execute_steps": 50,
+        "denoise_steps": 10,
+        "scope": "historical50_reuse_not_fresh_test",
+        "time": 1794380339.0979846
+      },
+      "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/summary.json",
+      "last_log_mtime": 1794377803.9526627,
+      "exit": {},
+      "traceback": false
+    },
+    {
+      "area": "scaleup50_reuse_20261110",
+      "name": "hist50_expanded_plain__place_bread_skillet",
+      "gpu": 1,
+      "owner_verified": true,
+      "owner": {
+        "pid": 1488144,
+        "start_ticks": 501088127,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__place_bread_skillet/attempt0",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__place_bread_skillet/attempt0/job.json",
+          "--gpu",
+          "1"
+        ]
+      },
+      "own_gpu_pids": [
+        1488146,
+        1489939
+      ],
+      "child_count": 4,
+      "progress": {
+        "valid_complete": false,
+        "complete": false,
+        "episodes": 13,
+        "expected": 20,
+        "successes": 8,
+        "rows": [
+          {
+            "task": "place_bread_skillet",
+            "episode": 0,
+            "seed": 100004,
+            "success": true,
+            "steps": 131,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode000/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 1,
+            "seed": 100005,
+            "success": true,
+            "steps": 129,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode001/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 2,
+            "seed": 100011,
+            "success": true,
+            "steps": 138,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode002/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 3,
+            "seed": 100015,
+            "success": false,
+            "steps": 500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode003/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 4,
+            "seed": 100017,
+            "success": false,
+            "steps": 500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode004/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 5,
+            "seed": 100018,
+            "success": true,
+            "steps": 141,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode005/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 6,
+            "seed": 100019,
+            "success": false,
+            "steps": 500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode006/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 7,
+            "seed": 100023,
+            "success": true,
+            "steps": 151,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode007/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 8,
+            "seed": 100024,
+            "success": true,
+            "steps": 129,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode008/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 9,
+            "seed": 100025,
+            "success": true,
+            "steps": 127,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode009/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 10,
+            "seed": 100026,
+            "success": false,
+            "steps": 500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode010/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 11,
+            "seed": 100027,
+            "success": false,
+            "steps": 500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode011/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 12,
+            "seed": 100028,
+            "success": true,
+            "steps": 134,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/episodes/place_bread_skillet/episode012/result.json"
+          }
+        ],
+        "actual_host": "deepx-a100-40g-1",
+        "model": "expanded_plain",
+        "task": "place_bread_skillet",
+        "execute_steps": 50,
+        "denoise_steps": 10,
+        "scope": "historical50_reuse_not_fresh_test",
+        "time": 1794380337.4757304
+      },
+      "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/summary.json",
+      "last_log_mtime": 1794377308.8372574,
+      "exit": {},
+      "traceback": false
+    },
+    {
+      "area": "scaleup50_reuse_20261110",
+      "name": "hist50_expanded_bn__place_bread_skillet",
+      "gpu": 6,
+      "owner_verified": true,
+      "owner": {
+        "pid": 1503823,
+        "start_ticks": 501180741,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__place_bread_skillet/attempt0",
+          "--",
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__place_bread_skillet/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      },
+      "own_gpu_pids": [
+        1503825,
+        1505816
+      ],
+      "child_count": 3,
+      "progress": {
+        "valid_complete": false,
+        "complete": false,
+        "episodes": 12,
+        "expected": 20,
+        "successes": 11,
+        "rows": [
+          {
+            "task": "place_bread_skillet",
+            "episode": 0,
+            "seed": 100004,
+            "success": true,
+            "steps": 133,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode000/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 1,
+            "seed": 100005,
+            "success": true,
+            "steps": 133,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode001/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 2,
+            "seed": 100011,
+            "success": false,
+            "steps": 500,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode002/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 3,
+            "seed": 100015,
+            "success": true,
+            "steps": 127,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode003/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 4,
+            "seed": 100017,
+            "success": true,
+            "steps": 187,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode004/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 5,
+            "seed": 100018,
+            "success": true,
+            "steps": 138,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode005/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 6,
+            "seed": 100019,
+            "success": true,
+            "steps": 139,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode006/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 7,
+            "seed": 100023,
+            "success": true,
+            "steps": 311,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode007/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 8,
+            "seed": 100024,
+            "success": true,
+            "steps": 129,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode008/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 9,
+            "seed": 100025,
+            "success": true,
+            "steps": 127,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode009/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 10,
+            "seed": 100026,
+            "success": true,
+            "steps": 145,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode010/result.json"
+          },
+          {
+            "task": "place_bread_skillet",
+            "episode": 11,
+            "seed": 100027,
+            "success": true,
+            "steps": 168,
+            "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/episodes/place_bread_skillet/episode011/result.json"
+          }
+        ],
+        "actual_host": "deepx-a100-40g-1",
+        "model": "expanded_bn",
+        "task": "place_bread_skillet",
+        "execute_steps": 50,
+        "denoise_steps": 10,
+        "scope": "historical50_reuse_not_fresh_test",
+        "time": 1794380342.142864
+      },
+      "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/summary.json",
+      "last_log_mtime": 1794378234.988559,
+      "exit": {},
+      "traceback": false
+    }
+  ],
+  "nodes": {
+    "closed_loop_20261110": {
+      "utc": "2026-11-11T06:58:48.413992+00:00",
+      "phase": "RUNNING_OR_WAITING",
+      "owner": {
+        "pid": 1516054,
+        "start_ticks": 501260223
+      }
+    },
+    "scaleup50_reuse_20261110": {
+      "utc": "2026-11-11T06:59:02.127438+00:00",
+      "phase": "RUNNING_OR_WAITING",
+      "owner": {
+        "pid": 1514150,
+        "start_ticks": 501247712
+      }
+    },
+    "ioq_20261109": {
+      "utc": "2026-11-11T06:58:46.799286+00:00",
+      "phase": "RUNNING_OR_WAITING",
+      "owner": {
+        "pid": 1514282,
+        "start_ticks": 501249205
+      }
+    }
+  },
+  "deadline": {
+    "utc": "2026-11-11T06:59:02.376045+00:00",
+    "owner": {
+      "pid": 1512078,
+      "start_ticks": 501230968,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/deadline.py",
+        "--watch"
+      ]
+    },
+    "host": "a100-1",
+    "deadline_utc": "2026-11-13T04:00:00+00:00",
+    "phase": "WATCHING_DEADLINE",
+    "gpu_signals_before_deadline": 0
+  },
+  "cards": "0, 14140 MiB, 77 %\n1, 14286 MiB, 51 %\n2, 14652 MiB, 100 %\n3, 14306 MiB, 59 %\n4, 14016 MiB, 65 %\n5, 14015 MiB, 100 %\n6, 10291 MiB, 0 %\n7, 14036 MiB, 100 %\n",
+  "signals_sent": []
+}

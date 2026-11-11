@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-11T07:00:52.953643+00:00",
+  "reason": "Use newly released A100-2 GPU after original core task boundary; no scene/noise/checkpoint change",
+  "original_manifest_sha256": "318fcceb5582f2c4dceaa526fa5a50915464de5bd730688fed8bee9ffd3a0d29",
+  "jobs": {
+    "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_can_pot": {
+      "assigned_host": "a100-2",
+      "original_host": "a100-1",
+      "only_if_never_started": true
+    }
+  }
+}

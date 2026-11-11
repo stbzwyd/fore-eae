@@ -1,0 +1,88 @@
+{
+  "utc": "2026-11-11T07:00:31.879059+00:00",
+  "status": "LIVE_GPU_AND_PROGRESS_CONFIRMED",
+  "nodes": [
+    {
+      "host": "a100-1",
+      "utc": "2026-11-11T06:59:02.706326+00:00",
+      "cards": "0, 14140 MiB, 77 %\n1, 14286 MiB, 51 %\n2, 14652 MiB, 100 %\n3, 14306 MiB, 59 %\n4, 14016 MiB, 65 %\n5, 14015 MiB, 100 %\n6, 10291 MiB, 0 %\n7, 14036 MiB, 100 %\n"
+    },
+    {
+      "host": "a100-2",
+      "utc": "2026-11-11T06:59:02.613261+00:00",
+      "cards": "0, 10444 MiB, 14 %\n1, 10138 MiB, 2 %\n2, 14018 MiB, 78 %\n3, 14273 MiB, 94 %\n4, 14021 MiB, 100 %\n5, 8656 MiB, 0 %\n6, 1 MiB, 0 %\n7, 14530 MiB, 100 %\n"
+    }
+  ],
+  "verified_gpu_jobs": 14,
+  "errors": [],
+  "nocf": {
+    "closed1110_nocf_20261110_bn_s42__core160_r0": {
+      "panel": "core160",
+      "done": 76,
+      "expected": 160,
+      "complete": false,
+      "terminal": "DELEGATED"
+    },
+    "closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0": {
+      "panel": "hard3",
+      "done": 20,
+      "expected": 20,
+      "complete": true,
+      "terminal": "COMPLETE"
+    },
+    "closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0": {
+      "panel": "hard3",
+      "done": 15,
+      "expected": 20,
+      "complete": false,
+      "terminal": null
+    },
+    "closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0": {
+      "panel": "hard3",
+      "done": 20,
+      "expected": 20,
+      "complete": true,
+      "terminal": "COMPLETE"
+    },
+    "closed1110_nocf_20261110_bn_s42__held160_r0": {
+      "panel": "held160",
+      "done": 50,
+      "expected": 160,
+      "complete": false,
+      "terminal": null
+    },
+    "closed1110_nocf_20261110_bn_s42__blank80_original_r0": {
+      "panel": "blank80",
+      "done": 73,
+      "expected": 80,
+      "complete": false,
+      "terminal": null
+    },
+    "closed1110_nocf_20261110_bn_s42__blank80_empty_r0": {
+      "panel": "blank80",
+      "done": 56,
+      "expected": 80,
+      "complete": false,
+      "terminal": null
+    }
+  },
+  "historical50": {
+    "expanded_plain": {
+      "done_scenes": 281,
+      "expected_scenes": 1000,
+      "complete_tasks": 12,
+      "expected_tasks": 50
+    },
+    "expanded_bn": {
+      "done_scenes": 262,
+      "expected_scenes": 1000,
+      "complete_tasks": 11,
+      "expected_tasks": 50
+    }
+  },
+  "notes": [
+    "Queued task shards are distinguished from live jobs",
+    "No new experiments authorized; existing freeze remains active"
+  ],
+  "deadline_live": true
+}

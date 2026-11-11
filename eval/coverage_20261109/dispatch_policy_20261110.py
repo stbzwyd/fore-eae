@@ -28,6 +28,11 @@ def target_host(job, default=None):
         entry = overlay.get('tasks', {}).get(job.get('task'))
         if entry and job.get('name') in entry.get('jobs', []):
             return entry['assigned_host']
+    if job.get('freeze_parent_job') == 'closed1110_nocf_20261110_bn_s42__core160_r0':
+        overlay = read(E / 'validation/closed_loop_20261110/core160_parallel_20261111/PLACEMENT_OVERRIDE_20261111.json')
+        entry = overlay.get('jobs', {}).get(job.get('name'))
+        if entry:
+            return entry['assigned_host']
     return job.get('assigned_host', default)
 
 

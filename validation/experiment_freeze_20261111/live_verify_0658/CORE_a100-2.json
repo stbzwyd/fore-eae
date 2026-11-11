@@ -1,0 +1,1697 @@
+{
+  "utc": "2026-11-11T06:58:55.325464+00:00",
+  "host": "a100-2",
+  "processes": [
+    {
+      "pid": 380657,
+      "ppid": 1,
+      "start_ticks": 501260653,
+      "uid": 1007,
+      "state": "S",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/controller.py",
+        "--supervise",
+        ""
+      ]
+    },
+    {
+      "pid": 380661,
+      "ppid": 380657,
+      "start_ticks": 501260678,
+      "uid": 1007,
+      "state": "S",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/controller.py",
+        "--run",
+        ""
+      ]
+    }
+  ],
+  "gpus": "0, GPU-e99889c2-b241-b7a2-1c7b-ec63b19e1b80, 9811 MiB, 4 %\n1, GPU-5fb05925-b8ca-0963-9a20-14d325f52de9, 9166 MiB, 0 %\n2, GPU-a4f70150-5d03-def8-bbd0-51137f1fa8d3, 14018 MiB, 100 %\n3, GPU-79390dce-3257-01e1-1faa-f16010ab2cb9, 14273 MiB, 80 %\n4, GPU-a415628b-efe0-02d6-8825-ecd9ceff9df0, 14021 MiB, 74 %\n5, GPU-40d7739a-fde4-33b2-c061-d1c41e726dfb, 8656 MiB, 0 %\n6, GPU-e2a54b8c-54f4-8306-6b1e-d740aa150dde, 1 MiB, 0 %\n7, GPU-72bf4a24-823e-7680-95eb-87c175d194e8, 14530 MiB, 100 %\n",
+  "gpu_processes": "GPU-e99889c2-b241-b7a2-1c7b-ec63b19e1b80, 138340, 8650 MiB\nGPU-e99889c2-b241-b7a2-1c7b-ec63b19e1b80, 143167, 1063 MiB\nGPU-5fb05925-b8ca-0963-9a20-14d325f52de9, 323775, 8652 MiB\nGPU-5fb05925-b8ca-0963-9a20-14d325f52de9, 325934, 494 MiB\nGPU-a4f70150-5d03-def8-bbd0-51137f1fa8d3, 396814, 8644 MiB\nGPU-a4f70150-5d03-def8-bbd0-51137f1fa8d3, 403523, 5344 MiB\nGPU-79390dce-3257-01e1-1faa-f16010ab2cb9, 287120, 8644 MiB\nGPU-79390dce-3257-01e1-1faa-f16010ab2cb9, 289265, 5600 MiB\nGPU-a415628b-efe0-02d6-8825-ecd9ceff9df0, 101576, 8648 MiB\nGPU-a415628b-efe0-02d6-8825-ecd9ceff9df0, 107606, 5344 MiB\nGPU-40d7739a-fde4-33b2-c061-d1c41e726dfb, 3250318, 8642 MiB\nGPU-72bf4a24-823e-7680-95eb-87c175d194e8, 200335, 8644 MiB\nGPU-72bf4a24-823e-7680-95eb-87c175d194e8, 203071, 5856 MiB\n",
+  "jobs": [
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+      "assigned_host": "a100-1",
+      "STARTED": {
+        "owner": {
+          "pid": 1513814,
+          "start_ticks": 501244812
+        },
+        "host": "a100-1",
+        "gpu": 4,
+        "utc": "2026-11-11T06:34:35.705710+00:00",
+        "command": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0/job.json",
+          "--gpu",
+          "4"
+        ]
+      },
+      "EXIT": null,
+      "worker": {
+        "phase": "evaluating",
+        "task": "click_bell",
+        "episode": 33,
+        "commands": 250,
+        "calls": 10,
+        "completed": 13,
+        "time": 1794380331.6155481
+      },
+      "summary": {
+        "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+        "complete": false,
+        "episodes": 13,
+        "expected": 20,
+        "successes": 12,
+        "success_rate": 0.9230769230769231,
+        "calls": 70,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "click_bell": {
+            "done": 13,
+            "successes": 12
+          }
+        },
+        "time": 1794380324.1067064
+      },
+      "result_count": 13
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+      "assigned_host": "a100-1",
+      "STARTED": {
+        "owner": {
+          "pid": 1526067,
+          "start_ticks": 501323806
+        },
+        "host": "a100-1",
+        "gpu": 7,
+        "utc": "2026-11-11T06:47:45.650369+00:00",
+        "command": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/attempt0/job.json",
+          "--gpu",
+          "7"
+        ]
+      },
+      "EXIT": null,
+      "worker": {
+        "phase": "evaluating",
+        "task": "handover_block",
+        "episode": 22,
+        "commands": 125,
+        "calls": 5,
+        "completed": 2,
+        "time": 1794380325.7684631
+      },
+      "summary": {
+        "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+        "complete": false,
+        "episodes": 2,
+        "expected": 20,
+        "successes": 2,
+        "success_rate": 1.0,
+        "calls": 24,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "handover_block": {
+            "done": 2,
+            "successes": 2
+          }
+        },
+        "time": 1794380328.7878833
+      },
+      "result_count": 2
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_can_pot",
+      "assigned_host": "a100-1",
+      "STARTED": null,
+      "EXIT": null,
+      "worker": null,
+      "summary": null,
+      "result_count": 0
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_pillbottle_pad",
+      "assigned_host": "a100-1",
+      "STARTED": null,
+      "EXIT": null,
+      "worker": null,
+      "summary": null,
+      "result_count": 0
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_stapler_pad",
+      "assigned_host": "a100-1",
+      "STARTED": null,
+      "EXIT": null,
+      "worker": null,
+      "summary": null,
+      "result_count": 0
+    }
+  ],
+  "handoff": {
+    "utc": "2026-11-11T06:58:20.684989+00:00",
+    "status": "ORIGINAL_TASK_FINISHED_REMAINDER_DELEGATED",
+    "task_completed": "click_alarmclock",
+    "identities": [
+      {
+        "pid": 78680,
+        "start_ticks": 500036465,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0",
+          "--",
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      },
+      {
+        "pid": 78740,
+        "start_ticks": 500036621,
+        "ppid": 78686,
+        "uid": 1007,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+          "--checkpoint",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+          "--variant",
+          "check",
+          "--port",
+          "52266",
+          "--ready",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/server6_ready.json",
+          "--interface",
+          "bottleneck",
+          "--queries",
+          "32"
+        ]
+      },
+      {
+        "pid": 84956,
+        "start_ticks": 500052162,
+        "ppid": 78686,
+        "uid": 1007,
+        "argv": [
+          "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bn42_continue_20261106/worker.py",
+          "--spec",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/spec.json",
+          "--shard",
+          "0",
+          "--num-shards",
+          "1",
+          "--port",
+          "52266"
+        ]
+      },
+      {
+        "pid": 78686,
+        "start_ticks": 500036478,
+        "ppid": 78680,
+        "uid": 1007,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      }
+    ],
+    "original_started": {
+      "owner": {
+        "pid": 78680,
+        "start_ticks": 500036465
+      },
+      "host": "a100-2",
+      "gpu": 6,
+      "utc": "2026-11-11T03:13:07.840682+00:00",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+        "--gpu",
+        "6"
+      ]
+    },
+    "scientific_failure": false,
+    "utc_completed": "2026-11-11T06:58:20.711295+00:00",
+    "signals_sent": [
+      78740,
+      84956,
+      78686,
+      78680
+    ],
+    "results_preserved": true
+  },
+  "handoff_error": null,
+  "parent_summary": {
+    "name": "closed1110_nocf_20261110_bn_s42__core160_r0",
+    "complete": false,
+    "episodes": 75,
+    "expected": 160,
+    "successes": 60,
+    "success_rate": 0.8,
+    "calls": 1083,
+    "aborts": 0,
+    "abort_rate_per_call": 0.0,
+    "tasks": {
+      "beat_block_hammer": {
+        "done": 20,
+        "successes": 18
+      },
+      "blocks_ranking_size": {
+        "done": 20,
+        "successes": 9
+      },
+      "click_alarmclock": {
+        "done": 20,
+        "successes": 19
+      },
+      "click_bell": {
+        "done": 13,
+        "successes": 12
+      },
+      "handover_block": {
+        "done": 2,
+        "successes": 2
+      },
+      "move_can_pot": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_pillbottle_pad": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_stapler_pad": {
+        "done": 0,
+        "successes": 0
+      }
+    },
+    "time": 1794380332.5252333
+  },
+  "controller": {
+    "utc": "2026-11-11T06:58:53.663902+00:00",
+    "host": "a100-2",
+    "owner": {
+      "pid": 380661,
+      "start_ticks": 501260678
+    },
+    "phase": "RUNNING_OR_WAITING",
+    "jobs": {
+      "closed1110_B0__core160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T19:56:22.711373+00:00",
+        "host": "a100-2",
+        "gpu": 7,
+        "attempt": 1,
+        "exit": {
+          "returncode": 0,
+          "finished_epoch": 1794340579.9611602,
+          "trainer_pid": 2713312
+        },
+        "summary": {
+          "name": "closed1110_B0__core160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 107,
+          "success_rate": 0.66875,
+          "calls": 2018,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 12
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 11
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 12
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 16
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 13
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 6
+            }
+          },
+          "time": 1794340579.4775064
+        },
+        "technical_retry": "B0_check_to_base_once",
+        "prior_failed_attempt": 0,
+        "logs_retained": true
+      },
+      "closed1110_B0__held160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T18:55:19.025650+00:00",
+        "host": "a100-2",
+        "gpu": 2,
+        "attempt": 1,
+        "exit": {
+          "returncode": 0,
+          "finished_epoch": 1794336906.7968366,
+          "trainer_pid": 2732720
+        },
+        "summary": {
+          "name": "closed1110_B0__held160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 148,
+          "success_rate": 0.925,
+          "calls": 1562,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 16
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 13
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 20
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_playingcard_away": {
+              "done": 20,
+              "successes": 20
+            }
+          },
+          "time": 1794336906.260563
+        },
+        "technical_retry": "B0_check_to_base_once",
+        "prior_failed_attempt": 0,
+        "logs_retained": true
+      },
+      "closed1110_P9000__held160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T14:28:41.846935+00:00",
+        "host": "a100-2",
+        "gpu": 3,
+        "summary": {
+          "name": "closed1110_P9000__held160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 147,
+          "success_rate": 0.91875,
+          "calls": 1614,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 19
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 17
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 15
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 18
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_playingcard_away": {
+              "done": 20,
+              "successes": 19
+            }
+          },
+          "time": 1794320914.6634202
+        },
+        "attempt": 0
+      },
+      "closed1110_bn9000__held160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T14:59:23.874574+00:00",
+        "host": "a100-2",
+        "gpu": 4,
+        "summary": {
+          "name": "closed1110_bn9000__held160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 143,
+          "success_rate": 0.89375,
+          "calls": 1649,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 15
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 15
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 16
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_playingcard_away": {
+              "done": 20,
+              "successes": 19
+            }
+          },
+          "time": 1794322762.5921392
+        },
+        "attempt": 0
+      },
+      "closed1110_expanded_plain__held160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T15:03:46.913588+00:00",
+        "host": "a100-2",
+        "gpu": 1,
+        "summary": {
+          "name": "closed1110_expanded_plain__held160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 147,
+          "success_rate": 0.91875,
+          "calls": 1642,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 19
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 13
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 19
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_playingcard_away": {
+              "done": 20,
+              "successes": 18
+            }
+          },
+          "time": 1794323012.1417296
+        },
+        "attempt": 0
+      },
+      "closed1110_expanded_bn__held160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T16:18:51.974398+00:00",
+        "host": "a100-2",
+        "gpu": 6,
+        "summary": {
+          "name": "closed1110_expanded_bn__held160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 138,
+          "success_rate": 0.8625,
+          "calls": 1819,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 16
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 19
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 9
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 17
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_playingcard_away": {
+              "done": 20,
+              "successes": 19
+            }
+          },
+          "time": 1794327520.6878946
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__core160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T23:53:44.768364+00:00",
+        "host": "a100-2",
+        "gpu": 6,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__core160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 117,
+          "success_rate": 0.73125,
+          "calls": 1957,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 20
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 10
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 16
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 14
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 7
+            }
+          },
+          "time": 1794354823.495212
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T18:03:44.701025+00:00",
+        "host": "a100-2",
+        "gpu": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 8,
+          "success_rate": 0.4,
+          "calls": 245,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 8
+            }
+          },
+          "time": 1794333813.6883008
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T21:37:33.479344+00:00",
+        "host": "a100-2",
+        "gpu": 1,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 4,
+          "success_rate": 0.2,
+          "calls": 867,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 4
+            }
+          },
+          "time": 1794346645.0176327
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T19:48:47.401370+00:00",
+        "host": "a100-2",
+        "gpu": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 2,
+          "success_rate": 0.1,
+          "calls": 308,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "move_can_pot": {
+              "done": 20,
+              "successes": 2
+            }
+          },
+          "time": 1794340126.38482
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held160_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T00:48:40.229738+00:00",
+        "host": "a100-2",
+        "gpu": 4,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 149,
+          "success_rate": 0.93125,
+          "calls": 1504,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 17
+            },
+            "place_object_stand": {
+              "done": 20,
+              "successes": 20
+            },
+            "stack_blocks_three": {
+              "done": 20,
+              "successes": 15
+            },
+            "stack_bowls_two": {
+              "done": 20,
+              "successes": 20
+            },
+            "shake_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "rotate_qrcode": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_playingcard_away": {
+              "done": 20,
+              "successes": 19
+            }
+          },
+          "time": 1794358111.8525705
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__blank80_original_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T23:33:58.798151+00:00",
+        "host": "a100-2",
+        "gpu": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__blank80_original_r0",
+          "complete": true,
+          "episodes": 80,
+          "expected": 80,
+          "successes": 60,
+          "success_rate": 0.75,
+          "calls": 940,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 10,
+              "successes": 10
+            },
+            "blocks_ranking_size": {
+              "done": 10,
+              "successes": 5
+            },
+            "click_alarmclock": {
+              "done": 10,
+              "successes": 9
+            },
+            "click_bell": {
+              "done": 10,
+              "successes": 7
+            },
+            "handover_block": {
+              "done": 10,
+              "successes": 10
+            },
+            "move_can_pot": {
+              "done": 10,
+              "successes": 7
+            },
+            "move_pillbottle_pad": {
+              "done": 10,
+              "successes": 9
+            },
+            "move_stapler_pad": {
+              "done": 10,
+              "successes": 3
+            }
+          },
+          "time": 1794353627.7696295
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__blank80_empty_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T00:34:46.176576+00:00",
+        "host": "a100-2",
+        "gpu": 7,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__blank80_empty_r0",
+          "complete": true,
+          "episodes": 80,
+          "expected": 80,
+          "successes": 44,
+          "success_rate": 0.55,
+          "calls": 1182,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 10,
+              "successes": 0
+            },
+            "blocks_ranking_size": {
+              "done": 10,
+              "successes": 2
+            },
+            "click_alarmclock": {
+              "done": 10,
+              "successes": 7
+            },
+            "click_bell": {
+              "done": 10,
+              "successes": 10
+            },
+            "handover_block": {
+              "done": 10,
+              "successes": 8
+            },
+            "move_can_pot": {
+              "done": 10,
+              "successes": 5
+            },
+            "move_pillbottle_pad": {
+              "done": 10,
+              "successes": 9
+            },
+            "move_stapler_pad": {
+              "done": 10,
+              "successes": 3
+            }
+          },
+          "time": 1794357273.8714862
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-10T22:44:24.966111+00:00",
+        "host": "a100-2",
+        "gpu": 1,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 218,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "motion": {
+              "rollouts": 40,
+              "successes": 38
+            }
+          },
+          "time": 1794350656.4082808
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T00:32:21.290741+00:00",
+        "host": "a100-2",
+        "gpu": 1,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 360,
+          "conditions": {
+            "task": {
+              "rollouts": 80,
+              "successes": 80
+            },
+            "step": {
+              "rollouts": 80,
+              "successes": 80
+            },
+            "arm": {
+              "rollouts": 80,
+              "successes": 80
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 40
+            },
+            "motion": {
+              "rollouts": 80,
+              "successes": 80
+            }
+          },
+          "time": 1794357137.9568923
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T01:20:23.819177+00:00",
+        "host": "a100-2",
+        "gpu": 6,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 276,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 60
+            },
+            "object": {
+              "rollouts": 40,
+              "successes": 40
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 56
+            }
+          },
+          "time": 1794360020.1918833
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T05:51:56.027635+00:00",
+        "host": "a100-2",
+        "gpu": 1,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 1103,
+          "conditions": {
+            "task": {
+              "rollouts": 240,
+              "successes": 240
+            },
+            "step": {
+              "rollouts": 240,
+              "successes": 240
+            },
+            "arm": {
+              "rollouts": 212,
+              "successes": 212
+            },
+            "object": {
+              "rollouts": 180,
+              "successes": 180
+            },
+            "motion": {
+              "rollouts": 232,
+              "successes": 231
+            }
+          },
+          "time": 1794376309.3766346
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T04:11:34.693054+00:00",
+        "host": "a100-2",
+        "gpu": 7,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 703,
+          "conditions": {
+            "task": {
+              "rollouts": 160,
+              "successes": 160
+            },
+            "step": {
+              "rollouts": 160,
+              "successes": 158
+            },
+            "arm": {
+              "rollouts": 147,
+              "successes": 147
+            },
+            "object": {
+              "rollouts": 99,
+              "successes": 98
+            },
+            "motion": {
+              "rollouts": 141,
+              "successes": 140
+            }
+          },
+          "time": 1794370284.7168727
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T03:37:34.312445+00:00",
+        "host": "a100-2",
+        "gpu": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 143,
+          "conditions": {
+            "task": {
+              "rollouts": 180,
+              "successes": 38
+            },
+            "step": {
+              "rollouts": 180,
+              "successes": 38
+            },
+            "arm": {
+              "rollouts": 180,
+              "successes": 36
+            },
+            "motion": {
+              "rollouts": 180,
+              "successes": 31
+            }
+          },
+          "time": 1794368236.941609
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T01:59:48.380081+00:00",
+        "host": "a100-2",
+        "gpu": 4,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 214,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 57
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 59
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 59
+            },
+            "motion": {
+              "rollouts": 40,
+              "successes": 39
+            }
+          },
+          "time": 1794362378.856732
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T02:28:45.253326+00:00",
+        "host": "a100-2",
+        "gpu": 6,
+        "summary": {
+          "name": "closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 236,
+          "conditions": {
+            "task": {
+              "rollouts": 60,
+              "successes": 59
+            },
+            "step": {
+              "rollouts": 60,
+              "successes": 59
+            },
+            "arm": {
+              "rollouts": 60,
+              "successes": 59
+            },
+            "motion": {
+              "rollouts": 60,
+              "successes": 59
+            }
+          },
+          "time": 1794364107.0481398
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__core160_r0": {
+        "status": "DELEGATED",
+        "host": "a100-2",
+        "gpu": null,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__core160_r0",
+          "complete": false,
+          "episodes": 75,
+          "expected": 160,
+          "successes": 60,
+          "success_rate": 0.8,
+          "calls": 1083,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 18
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 9
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 19
+            },
+            "click_bell": {
+              "done": 13,
+              "successes": 12
+            },
+            "handover_block": {
+              "done": 2,
+              "successes": 2
+            },
+            "move_can_pot": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794380332.5252333
+        },
+        "execution_partition": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/PLAN.json",
+        "original_task": "click_alarmclock",
+        "handoff": "ORIGINAL_TASK_FINISHED_REMAINDER_DELEGATED"
+      },
+      "closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T05:03:30.036088+00:00",
+        "host": "a100-2",
+        "gpu": 2,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__hard3_beat_block_hammer_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 9,
+          "success_rate": 0.45,
+          "calls": 233,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 9
+            }
+          },
+          "time": 1794373403.719362
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 7,
+        "owner": {
+          "pid": 200278,
+          "start_ticks": 500388036
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__hard3_blocks_ranking_size_r0",
+          "complete": false,
+          "episodes": 14,
+          "expected": 20,
+          "successes": 3,
+          "success_rate": 0.21428571428571427,
+          "calls": 613,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "blocks_ranking_size": {
+              "done": 14,
+              "successes": 3
+            }
+          },
+          "time": 1794380310.7409651
+        }
+      },
+      "closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0": {
+        "status": "COMPLETE",
+        "utc": "2026-11-11T06:49:23.543482+00:00",
+        "host": "a100-2",
+        "gpu": 2,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__hard3_move_can_pot_r0",
+          "complete": true,
+          "episodes": 20,
+          "expected": 20,
+          "successes": 1,
+          "success_rate": 0.05,
+          "calls": 310,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "move_can_pot": {
+              "done": 20,
+              "successes": 1
+            }
+          },
+          "time": 1794379743.498426
+        },
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__held160_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 3,
+        "owner": {
+          "pid": 287099,
+          "start_ticks": 500787839
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__held160_r0",
+          "complete": false,
+          "episodes": 50,
+          "expected": 160,
+          "successes": 47,
+          "success_rate": 0.94,
+          "calls": 325,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "adjust_bottle": {
+              "done": 20,
+              "successes": 20
+            },
+            "place_shoe": {
+              "done": 20,
+              "successes": 18
+            },
+            "place_object_stand": {
+              "done": 10,
+              "successes": 9
+            },
+            "stack_blocks_three": {
+              "done": 0,
+              "successes": 0
+            },
+            "stack_bowls_two": {
+              "done": 0,
+              "successes": 0
+            },
+            "shake_bottle": {
+              "done": 0,
+              "successes": 0
+            },
+            "rotate_qrcode": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_playingcard_away": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794380311.7295825
+        }
+      },
+      "closed1110_nocf_20261110_bn_s42__blank80_original_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 4,
+        "owner": {
+          "pid": 101521,
+          "start_ticks": 500091872
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__blank80_original_r0",
+          "complete": false,
+          "episodes": 72,
+          "expected": 80,
+          "successes": 56,
+          "success_rate": 0.7777777777777778,
+          "calls": 888,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 10,
+              "successes": 10
+            },
+            "blocks_ranking_size": {
+              "done": 10,
+              "successes": 5
+            },
+            "click_alarmclock": {
+              "done": 10,
+              "successes": 9
+            },
+            "click_bell": {
+              "done": 10,
+              "successes": 8
+            },
+            "handover_block": {
+              "done": 10,
+              "successes": 8
+            },
+            "move_can_pot": {
+              "done": 10,
+              "successes": 7
+            },
+            "move_pillbottle_pad": {
+              "done": 10,
+              "successes": 9
+            },
+            "move_stapler_pad": {
+              "done": 2,
+              "successes": 0
+            }
+          },
+          "time": 1794380308.392187
+        }
+      },
+      "closed1110_nocf_20261110_bn_s42__blank80_empty_r0": {
+        "status": "RUNNING",
+        "host": "a100-2",
+        "gpu": 0,
+        "owner": {
+          "pid": 138292,
+          "start_ticks": 500183971
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__blank80_empty_r0",
+          "complete": false,
+          "episodes": 54,
+          "expected": 80,
+          "successes": 36,
+          "success_rate": 0.6666666666666666,
+          "calls": 854,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 10,
+              "successes": 4
+            },
+            "blocks_ranking_size": {
+              "done": 10,
+              "successes": 2
+            },
+            "click_alarmclock": {
+              "done": 10,
+              "successes": 10
+            },
+            "click_bell": {
+              "done": 10,
+              "successes": 10
+            },
+            "handover_block": {
+              "done": 10,
+              "successes": 6
+            },
+            "move_can_pot": {
+              "done": 4,
+              "successes": 4
+            },
+            "move_pillbottle_pad": {
+              "done": 0,
+              "successes": 0
+            },
+            "move_stapler_pad": {
+              "done": 0,
+              "successes": 0
+            }
+          },
+          "time": 1794380305.9153042
+        }
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0": {
+        "status": "FROZEN_BY_USER",
+        "utc": "2026-11-11T06:27:47.642520+00:00",
+        "host": "a100-2",
+        "reason": "Unstarted job outside final four nocf panels",
+        "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0.json",
+        "descriptor_sha256": "4e09c9a3c4fb4e4c475c538e073038e8e7d28249cce3a1816225070888915db8",
+        "source_marker": "claude-experiment-freeze-20261111",
+        "results_preserved": true
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0": {
+        "status": "FROZEN_BY_USER",
+        "utc": "2026-11-11T06:27:47.642520+00:00",
+        "host": "a100-2",
+        "reason": "Unstarted job outside final four nocf panels",
+        "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0.json",
+        "descriptor_sha256": "c2e9f6d766e28d49e6b87976925fa83bca27b20303e8f3a97a9243f1dc5af50d",
+        "source_marker": "claude-experiment-freeze-20261111",
+        "results_preserved": true
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0": {
+        "status": "FROZEN_BY_USER",
+        "utc": "2026-11-11T06:27:47.642520+00:00",
+        "host": "a100-2",
+        "reason": "Unstarted job outside final four nocf panels",
+        "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0.json",
+        "descriptor_sha256": "8b48c716df4022b0955ab164748ba3c38e41b416e1847ce510548770f6a4d3a6",
+        "source_marker": "claude-experiment-freeze-20261111",
+        "results_preserved": true
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0": {
+        "status": "FROZEN_BY_USER",
+        "utc": "2026-11-11T06:27:47.642520+00:00",
+        "host": "a100-2",
+        "reason": "Unstarted job outside final four nocf panels",
+        "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0.json",
+        "descriptor_sha256": "3ed12d5c3a69da9809635a2c9b9ee6ef7e707f27f74ec5e80998b20464383c12",
+        "source_marker": "claude-experiment-freeze-20261111",
+        "results_preserved": true
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0": {
+        "status": "FROZEN_BY_USER",
+        "utc": "2026-11-11T06:27:47.642520+00:00",
+        "host": "a100-2",
+        "reason": "Unstarted job outside final four nocf panels",
+        "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0.json",
+        "descriptor_sha256": "80413476b6a8228180dbd3a6459b4dce7c660e50d5abaa294b0cbcad06dbba8e",
+        "source_marker": "claude-experiment-freeze-20261111",
+        "results_preserved": true
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0": {
+        "status": "FROZEN_BY_USER",
+        "utc": "2026-11-11T06:27:47.642520+00:00",
+        "host": "a100-2",
+        "reason": "Unstarted job outside final four nocf panels",
+        "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0.json",
+        "descriptor_sha256": "e1b00fe5deaefc113a09f628c131065e289cf0239b54f3c11e102dddfb653bb1",
+        "source_marker": "claude-experiment-freeze-20261111",
+        "results_preserved": true
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0": {
+        "status": "FROZEN_BY_USER",
+        "utc": "2026-11-11T06:27:47.642520+00:00",
+        "host": "a100-2",
+        "reason": "Unstarted job outside final four nocf panels",
+        "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0.json",
+        "descriptor_sha256": "7d87a6a63a32a41691069abbcd5c43169771f50dff113517158138a6856d5403",
+        "source_marker": "claude-experiment-freeze-20261111",
+        "results_preserved": true
+      },
+      "closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0": {
+        "status": "FROZEN_BY_USER",
+        "utc": "2026-11-11T06:27:47.642520+00:00",
+        "host": "a100-2",
+        "reason": "Unstarted job outside final four nocf panels",
+        "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0.json",
+        "descriptor_sha256": "5a8da4480792a95e049b48b21144846973ee9a4adcffc2833f89c1215f9d4e2e",
+        "source_marker": "claude-experiment-freeze-20261111",
+        "results_preserved": true
+      },
+      "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell": {
+        "status": "RUNNING",
+        "host": "a100-1",
+        "gpu": 4,
+        "owner": {
+          "pid": 1513814,
+          "start_ticks": 501244812
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+          "complete": false,
+          "episodes": 13,
+          "expected": 20,
+          "successes": 12,
+          "success_rate": 0.9230769230769231,
+          "calls": 70,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "click_bell": {
+              "done": 13,
+              "successes": 12
+            }
+          },
+          "time": 1794380324.1067064
+        }
+      },
+      "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block": {
+        "status": "RUNNING",
+        "host": "a100-1",
+        "gpu": 7,
+        "owner": {
+          "pid": 1526067,
+          "start_ticks": 501323806
+        },
+        "attempt": 0,
+        "summary": {
+          "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+          "complete": false,
+          "episodes": 2,
+          "expected": 20,
+          "successes": 2,
+          "success_rate": 1.0,
+          "calls": 24,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "handover_block": {
+              "done": 2,
+              "successes": 2
+            }
+          },
+          "time": 1794380328.7878833
+        }
+      },
+      "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_can_pot": {
+        "status": "PENDING",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_pillbottle_pad": {
+        "status": "PENDING",
+        "attempt": 0
+      },
+      "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_stapler_pad": {
+        "status": "PENDING",
+        "attempt": 0
+      }
+    },
+    "purpose": "R2 B0 / R1 no-CF / CF-unseen held160 original-task closure; no new training",
+    "all_running_preserved": true
+  }
+}

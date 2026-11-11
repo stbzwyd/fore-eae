@@ -1,0 +1,363 @@
+{
+  "utc": "2026-11-11T07:02:38.446445+00:00",
+  "status": "LIVE_EXECUTION_VERIFIED",
+  "parent_status": "DELEGATED",
+  "handoff_status": "ORIGINAL_TASK_FINISHED_REMAINDER_DELEGATED",
+  "handoff_utc": "2026-11-11T06:58:20.711295+00:00",
+  "original_completed_scenes": 60,
+  "merged_summary": {
+    "name": "closed1110_nocf_20261110_bn_s42__core160_r0",
+    "complete": false,
+    "episodes": 77,
+    "expected": 160,
+    "successes": 61,
+    "success_rate": 0.7922077922077922,
+    "calls": 1102,
+    "aborts": 0,
+    "abort_rate_per_call": 0.0,
+    "tasks": {
+      "beat_block_hammer": {
+        "done": 20,
+        "successes": 18
+      },
+      "blocks_ranking_size": {
+        "done": 20,
+        "successes": 9
+      },
+      "click_alarmclock": {
+        "done": 20,
+        "successes": 19
+      },
+      "click_bell": {
+        "done": 15,
+        "successes": 13
+      },
+      "handover_block": {
+        "done": 2,
+        "successes": 2
+      },
+      "move_can_pot": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_pillbottle_pad": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_stapler_pad": {
+        "done": 0,
+        "successes": 0
+      }
+    },
+    "time": 1794380543.968785
+  },
+  "jobs": [
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+      "task": "click_bell",
+      "host": "a100-1",
+      "status": "RUNNING",
+      "gpu": 4,
+      "owner": {
+        "pid": 1513814,
+        "start_ticks": 501244812
+      },
+      "progress": {
+        "phase": "evaluating",
+        "task": "click_bell",
+        "episode": 35,
+        "commands": 150,
+        "calls": 6,
+        "completed": 15,
+        "time": 1794380548.4233968
+      },
+      "summary": {
+        "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+        "complete": false,
+        "episodes": 15,
+        "expected": 20,
+        "successes": 13,
+        "success_rate": 0.8666666666666667,
+        "calls": 89,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "click_bell": {
+            "done": 15,
+            "successes": 13
+          }
+        },
+        "time": 1794380535.6278496
+      },
+      "verified_processes": [
+        {
+          "pid": 1513814,
+          "ppid": 1,
+          "start_ticks": 501244812,
+          "uid": 1007,
+          "state": "S",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0",
+            "--",
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0/job.json",
+            "--gpu",
+            "4",
+            ""
+          ]
+        },
+        {
+          "pid": 1513815,
+          "ppid": 1513814,
+          "start_ticks": 501244822,
+          "uid": 1007,
+          "state": "S",
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0/job.json",
+            "--gpu",
+            "4",
+            ""
+          ]
+        },
+        {
+          "pid": 1513881,
+          "ppid": 1513815,
+          "start_ticks": 501244972,
+          "uid": 1007,
+          "state": "S",
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+            "--variant",
+            "check",
+            "--port",
+            "52264",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/server4_ready.json",
+            "--interface",
+            "bottleneck",
+            "--queries",
+            "32",
+            ""
+          ]
+        },
+        {
+          "pid": 1515886,
+          "ppid": 1513815,
+          "start_ticks": 501258517,
+          "uid": 1007,
+          "state": "R",
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bn42_continue_20261106/worker.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "1",
+            "--port",
+            "52264",
+            ""
+          ]
+        }
+      ],
+      "owner_identity_verified": true
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+      "task": "handover_block",
+      "host": "a100-1",
+      "status": "RUNNING",
+      "gpu": 7,
+      "owner": {
+        "pid": 1526067,
+        "start_ticks": 501323806
+      },
+      "progress": {
+        "phase": "evaluating",
+        "task": "handover_block",
+        "episode": 22,
+        "commands": 550,
+        "calls": 22,
+        "completed": 2,
+        "time": 1794380554.6439958
+      },
+      "summary": {
+        "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+        "complete": false,
+        "episodes": 2,
+        "expected": 20,
+        "successes": 2,
+        "success_rate": 1.0,
+        "calls": 24,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "handover_block": {
+            "done": 2,
+            "successes": 2
+          }
+        },
+        "time": 1794380539.3914988
+      },
+      "verified_processes": [
+        {
+          "pid": 1526067,
+          "ppid": 1516054,
+          "start_ticks": 501323806,
+          "uid": 1007,
+          "state": "S",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/attempt0",
+            "--",
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/attempt0/job.json",
+            "--gpu",
+            "7",
+            ""
+          ]
+        },
+        {
+          "pid": 1526068,
+          "ppid": 1526067,
+          "start_ticks": 501323817,
+          "uid": 1007,
+          "state": "S",
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/attempt0/job.json",
+            "--gpu",
+            "7",
+            ""
+          ]
+        },
+        {
+          "pid": 1526073,
+          "ppid": 1526068,
+          "start_ticks": 501323959,
+          "uid": 1007,
+          "state": "S",
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+            "--variant",
+            "check",
+            "--port",
+            "52267",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/server7_ready.json",
+            "--interface",
+            "bottleneck",
+            "--queries",
+            "32",
+            ""
+          ]
+        },
+        {
+          "pid": 1527855,
+          "ppid": 1526068,
+          "start_ticks": 501336489,
+          "uid": 1007,
+          "state": "R",
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bn42_continue_20261106/worker.py",
+            "--spec",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/spec.json",
+            "--shard",
+            "0",
+            "--num-shards",
+            "1",
+            "--port",
+            "52267",
+            ""
+          ]
+        }
+      ],
+      "owner_identity_verified": true
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_can_pot",
+      "task": "move_can_pot",
+      "host": "a100-2",
+      "status": "PENDING",
+      "gpu": null,
+      "owner": null,
+      "progress": {},
+      "summary": {}
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_pillbottle_pad",
+      "task": "move_pillbottle_pad",
+      "host": "a100-1",
+      "status": "PENDING",
+      "gpu": null,
+      "owner": null,
+      "progress": {},
+      "summary": {}
+    },
+    {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_stapler_pad",
+      "task": "move_stapler_pad",
+      "host": "a100-1",
+      "status": "PENDING",
+      "gpu": null,
+      "owner": null,
+      "progress": {},
+      "summary": {}
+    }
+  ],
+  "technical_errors": [],
+  "idle_slot_assessment": {
+    "a100-1": "All 8 GPUs occupied at direct NVML snapshot",
+    "a100-2": "GPU6 freed by core handoff; historical50 expanded_plain blocks_ranking_rgb acquired lease before CPU pause, PID412139, preserved. move_can_pot now first in line for next true idle GPU."
+  },
+  "repair": "Never-started move_can_pot moved via runtime host overlay only; immutable manifest/descriptor and scientific protocol unchanged",
+  "source_evidence": [
+    "CORE_a100-1.json",
+    "CORE_a100-2.json",
+    "ROUTING_CHECK.json",
+    "CORE_RELOAD_a100-1.json",
+    "CORE_RELOAD_a100-2.json"
+  ],
+  "no_existing_gpu_interrupted": true,
+  "ioq_not_resumed": true
+}
