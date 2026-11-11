@@ -1,0 +1,298 @@
+{
+  "time": 1794408816.909606,
+  "updated_beijing": "2026-11-11T22:53:36.909612+08:00",
+  "terminal_counts": {
+    "NOT_TERMINAL": 24
+  },
+  "terminal_errors": {},
+  "all_jobs_terminal": false,
+  "complete": false,
+  "registered_episodes": 480,
+  "completed": {
+    "B0": 2,
+    "expanded_plain": 0,
+    "expanded_bn": 0
+  },
+  "common_episodes": 0,
+  "expected_common": 160,
+  "historical_execute50": {
+    "common_episodes": 160,
+    "successes": {
+      "B0": 89,
+      "expanded_plain": 93,
+      "expanded_bn": 92
+    },
+    "bn_vs_plain": {
+      "n": 160,
+      "a_successes": 92,
+      "b_successes": 93,
+      "wins": 24,
+      "losses": 25,
+      "ties": 111,
+      "delta_pp": -0.625,
+      "ci95_pp": [
+        -8.75,
+        7.5
+      ],
+      "bootstrap": "5000 resamples within each fixed task, paired scene rows; no independent training-seed claim"
+    }
+  },
+  "execute25": {
+    "successes": {
+      "B0": 0,
+      "expanded_plain": 0,
+      "expanded_bn": 0
+    },
+    "bn_vs_plain": {
+      "n": 0
+    },
+    "bn_vs_B0": {
+      "n": 0
+    }
+  },
+  "by_task": [
+    {
+      "task": "beat_block_hammer",
+      "n": 0,
+      "execute25": {
+        "B0": 0,
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "execute50": {
+        "B0": 16,
+        "expanded_plain": 18,
+        "expanded_bn": 20
+      },
+      "old_n": 20
+    },
+    {
+      "task": "blocks_ranking_size",
+      "n": 0,
+      "execute25": {
+        "B0": 0,
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "execute50": {
+        "B0": 9,
+        "expanded_plain": 7,
+        "expanded_bn": 7
+      },
+      "old_n": 20
+    },
+    {
+      "task": "click_alarmclock",
+      "n": 0,
+      "execute25": {
+        "B0": 0,
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "execute50": {
+        "B0": 12,
+        "expanded_plain": 13,
+        "expanded_bn": 14
+      },
+      "old_n": 20
+    },
+    {
+      "task": "click_bell",
+      "n": 0,
+      "execute25": {
+        "B0": 0,
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "execute50": {
+        "B0": 13,
+        "expanded_plain": 10,
+        "expanded_bn": 13
+      },
+      "old_n": 20
+    },
+    {
+      "task": "handover_block",
+      "n": 0,
+      "execute25": {
+        "B0": 0,
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "execute50": {
+        "B0": 8,
+        "expanded_plain": 13,
+        "expanded_bn": 13
+      },
+      "old_n": 20
+    },
+    {
+      "task": "move_can_pot",
+      "n": 0,
+      "execute25": {
+        "B0": 0,
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "execute50": {
+        "B0": 13,
+        "expanded_plain": 16,
+        "expanded_bn": 10
+      },
+      "old_n": 20
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "n": 0,
+      "execute25": {
+        "B0": 0,
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "execute50": {
+        "B0": 11,
+        "expanded_plain": 12,
+        "expanded_bn": 11
+      },
+      "old_n": 20
+    },
+    {
+      "task": "move_stapler_pad",
+      "n": 0,
+      "execute25": {
+        "B0": 0,
+        "expanded_plain": 0,
+        "expanded_bn": 0
+      },
+      "execute50": {
+        "B0": 7,
+        "expanded_plain": 4,
+        "expanded_bn": 4
+      },
+      "old_n": 20
+    }
+  ],
+  "source_summaries": [
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/beat_block_hammer/summary.json",
+      "episodes": 2,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/beat_block_hammer/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/beat_block_hammer/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/blocks_ranking_size/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/blocks_ranking_size/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/blocks_ranking_size/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/click_alarmclock/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/click_alarmclock/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/click_alarmclock/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/click_bell/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/click_bell/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/click_bell/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/handover_block/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/handover_block/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/handover_block/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_can_pot/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_can_pot/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_can_pot/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_pillbottle_pad/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_pillbottle_pad/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_pillbottle_pad/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_stapler_pad/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_stapler_pad/summary.json",
+      "episodes": 0,
+      "complete": false
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_stapler_pad/summary.json",
+      "episodes": 0,
+      "complete": false
+    }
+  ],
+  "scope": "Same old scenes, checkpoint and native episode limits; only execute50 to25. No training; x100 remains paused until review."
+}

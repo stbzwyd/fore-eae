@@ -1,0 +1,128 @@
+{
+  "name": "exec25_B0__move_pillbottle_pad",
+  "model": "B0",
+  "interface": "base",
+  "task": "move_pillbottle_pad",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+  "checkpoint_step": 30000,
+  "total_optimizer_updates": 30000,
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_pillbottle_pad",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/move_pillbottle_pad.json",
+    "sha256": "2b5fa356739841612468302e613c144e71271d5423ddf28d72cd4eb3fc66dfdf",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100001,
+        "language": "Move the smooth cylindrical bottle with teal ends with one arm to the pad"
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Place the white body bottle with textured cap on the pad after lifting it up."
+      },
+      {
+        "episode": 2,
+        "seed": 100005,
+        "language": "Grab and transfer the plastic bottle with labeled surface with the right arm to pad"
+      },
+      {
+        "episode": 3,
+        "seed": 100006,
+        "language": "Use the right arm to take the teal and white plastic bottle and move it"
+      },
+      {
+        "episode": 4,
+        "seed": 100007,
+        "language": "Pick the orange bottle with blue stripe label up and drop it onto the pad"
+      },
+      {
+        "episode": 5,
+        "seed": 100008,
+        "language": "Move the white body bottle with textured cap to the pad and leave it there"
+      },
+      {
+        "episode": 6,
+        "seed": 100009,
+        "language": "Use the right arm to place the hand-held cylindrical white bottle on the pad"
+      },
+      {
+        "episode": 7,
+        "seed": 100010,
+        "language": "Place the flat base orange bottle onto the pad after picking it."
+      },
+      {
+        "episode": 8,
+        "seed": 100011,
+        "language": "Control the right arm to pick the cylindrical bottle with ridged white lid and set it down"
+      },
+      {
+        "episode": 9,
+        "seed": 100013,
+        "language": "Lift the orange cylindrical bottle with label and carefully place it on pad"
+      },
+      {
+        "episode": 10,
+        "seed": 100015,
+        "language": "Pick the white cap on orange bottle with the right arm and drop it onto the pad."
+      },
+      {
+        "episode": 11,
+        "seed": 100016,
+        "language": "Pick the smooth plastic orange bottle with the left arm and drop it onto the pad."
+      },
+      {
+        "episode": 12,
+        "seed": 100017,
+        "language": "Pick the smooth plastic bottle and place it on the pad"
+      },
+      {
+        "episode": 13,
+        "seed": 100018,
+        "language": "Use the left arm to take the rounded small bottle and move it"
+      },
+      {
+        "episode": 14,
+        "seed": 100020,
+        "language": "Lift the medium-sized pharmacy bottle with the left arm and set it down"
+      },
+      {
+        "episode": 15,
+        "seed": 100021,
+        "language": "Lift the plastic bottle with ridged white cap and set it on the pad"
+      },
+      {
+        "episode": 16,
+        "seed": 100023,
+        "language": "Move the medium-sized white cylindrical container using the right arm and drop it on pad"
+      },
+      {
+        "episode": 17,
+        "seed": 100025,
+        "language": "Lift the smooth plastic bottle using the left arm and position it on the pad."
+      },
+      {
+        "episode": 18,
+        "seed": 100026,
+        "language": "Move the white bottle and position it on the pad"
+      },
+      {
+        "episode": 19,
+        "seed": 100028,
+        "language": "Pick the bottle featuring blue horizontal stripe and place it on the pad"
+      }
+    ]
+  },
+  "coverage_group": "EXEC25_OLDSCENE",
+  "coverage_panel": "core8_oldscene",
+  "port_base": 58100,
+  "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck",
+  "assigned_host": "a100-3",
+  "source_marker": "claude-exec25-oldscene-diag-20261111"
+}

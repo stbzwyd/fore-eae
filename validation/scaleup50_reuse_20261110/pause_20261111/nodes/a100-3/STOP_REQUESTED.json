@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-11T14:45:06.247319+00:00",
+  "host": "a100-3",
+  "source_marker": "claude-pause-scaleup50-exec50-20261111",
+  "cpu": [
+    {
+      "pid": 2343840,
+      "start_ticks": 466076624,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/controller.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 2342506,
+      "start_ticks": 466076386,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/deadline.py",
+        "--watch"
+      ]
+    },
+    {
+      "pid": 3192851,
+      "start_ticks": 466916111,
+      "ppid": 2343840,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/controller.py",
+        "--run"
+      ]
+    }
+  ],
+  "stops": [],
+  "errors": []
+}

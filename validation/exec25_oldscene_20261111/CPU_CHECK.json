@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "jobs": 24,
+  "episodes": 480,
+  "only_rollout_change": "actions[:25]",
+  "all_three_models_same_node_per_task": true,
+  "source_sha256": {
+    "worker.py": "f340c1e85ecddae8d5f758899071e223b722742d9ef4c08a94cab64b7742703c",
+    "start_node.py": "152a3dd2118f8bad3af25fa438cf3bd11867ae443a20cefbe5e3d5ff38d68bd6",
+    "serve.py": "243394eed7432c920129b6c9b44f989f918400eaa45e6ccbd5b5187e573760b4",
+    "report.py": "198f6466a4bfaa25f4fe8294788069a107e3c93b289f348b7b0ef52bf5404d16",
+    "register.py": "843fe737d99d1269d48d487b7b2090d3f6d618e8f8df3d01c6146595704d930c",
+    "launch_job.py": "2ebc9ac65dc7ae1365a0a19d34ad54f384333e4f68a13a49b3beed626283d010",
+    "controller.py": "4b3af9c507b7c55fa7f541f670b19b6472d5cc57cbef0496b25696ff90e5d3cf",
+    "common50.py": "0cd934aa5489b58c9bda945a5f03dc16d3f8b9df325171a71c53de6360a0217e",
+    "check_cpu.py": "4ce9600f54103b931159847aa9ba9d3bdc47de0c21be2f76c57c4cbcf8df3dcc"
+  }
+}

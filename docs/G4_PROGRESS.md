@@ -11646,3 +11646,88 @@ core原作业06:58:20Z完成前3任务60场后正常handoff，旧GPU进程已退
 <!-- gpt-paper-baseline-tables-20261111 -->
 
 用户要求按本机 InterVLA-A1.5.zip、InternW0.zip 排版，并加入其他baseline比较。已生成 `paper/table_draft_20261111/main.pdf`（3页5表）及可直接input的LaTeX。公开π0/π0.5/OpenVLA/OFT/X-VLA数字引用官方仓库、原论文或官方榜；我们缺失的LIBERO/Plus及未完50任务保留空格，不把core160/hard3代填官方50任务。两张已有结果表由版本化JSON生成，包括s43较小增益、held160下降、小数据P9000其他motion=4/6等现象。师兄源码只保存在本地references，不发布。未新开训练或评测，冻结规则保持。交付本机副本在 `~/workspace/fore/relay/paper_tables_20261111/FORE_tables_20261111/main.pdf`。
+
+## Claude 决策 2026-11-11 22:10：50 任务评测放宽到 ×100（用户已批准）
+<!-- claude-scaleup50-x100-20261111 -->
+
+用户原话："不急着11*15，放宽到*100"。这条覆盖 `claude-experiment-freeze-20261111` 里"50 任务保持 ×20"的那一句，其他冻结条款不变。
+
+**做什么**
+1. `scaleup50_reuse_20261110` 的 ×20 先按原样跑完（目前还缺 rotate_qrcode、shake_bottle_horizontally、stack_bowls_two/three、turn_switch 和 place_object_basket 的一部分）。
+2. 跑完后，expanded_plain、expanded_bn 两臂续跑到每任务 100 场，用新名字（例如 `scaleup50_x100_20261111`），不覆盖原 ×20 目录。
+3. 场景种子、执行 50 步、去噪 10 步、噪声协议全部和 B0 的 `checkpoint030000_all50_100` 一致。B0 直接复用 3496/5000，不重跑。先核对 ×100 的前 20 个种子和 ×20 相同；不同就停下来报告，不要自己改。
+4. 只做评测，不新训练。GPU 规则照旧：只用真空闲卡，不和别人共卡，按 PID 处理。
+
+**报告格式**
+- 三行：B0 / 扩大 plain / 扩大 bn，逐任务 /100，以及总分 /5000。
+- 分三组：core8（有 CF）、其余 8 个 CF 任务、无 CF 的 34 个任务。
+- 配对胜负和场景 bootstrap CI，分别给 bn 对 plain、bn 对 B0。
+
+**Claude 目前读到的 ×20 进度（22:00，三模型共同 893 场，不是终值）**
+B0 624（69.9%），扩大 plain 609（68.2%），扩大 bn 592（66.3%）。
+core8：55.6 / 58.1 / 57.5；held8：86.0 / 85.1 / 75.2；其余 34 任务：70.4 / 67.5 / 66.8。
+在这个协议（执行 50 步、旧场景）下，core160 上的 bn 优势没有出现。正文 core160 用的是执行 25 步、新场景，这个协议差异写报告时要单列，不要把两边的数字混在一起。
+
+## Claude 决策 2026-11-11 22:40：先测“旧场景 + 执行 25 步”，×100 暂停到这项出结果
+<!-- claude-exec25-oldscene-diag-20261111 -->
+
+用户原话："那你换成执行25步，旧场景 先测试下，要不然后面都没有意义"。
+
+**为什么做**：同一对扩大模型（scaleup_20261104 plain / bottleneck s42/9000），在 core160 上 bn 比 plain 高 +10.0pp（122 对 106），但在 50 任务 ×20 的同样 8 个 core 任务上，三模型同场景配对是 B0 89 / plain 93 / bn 92（/160），差距没有了。两边的差别只有两处：
+- 场景：core160 是新冻结场景（种子 30300000 段），50 任务是旧场景面板（种子 100001 起）；
+- 执行步数：core160 是 execute 25（step_limit 400），50 任务是 execute 50。
+指令两边都是任务级指令。这项诊断只改执行步数，用来分清差距来自执行步数，还是来自场景或偶然。
+
+**做什么**（只评测，不训练）
+1. 模型 3 个：B0（/30000）、expanded_plain、expanded_bn。checkpoint 与 `scaleup50_reuse_20261110` 的 descriptor 相同。
+2. 任务和场景：core8（beat_block_hammer、blocks_ranking_size、click_alarmclock、click_bell、handover_block、move_can_pot、move_pillbottle_pad、move_stapler_pad）的旧场景面板，与 hist50 descriptor 中 scene_panel 的 episode 0–19 相同。
+3. 协议：只把 execute_steps 50→25，其余（denoise 10、horizon 50、noise_contract、step_limit、指令）都和 hist50 合同一致。B0 也要用 execute 25 重跑，不能复用 709。
+4. 规模：3 × 160 = 480 场。新名字 `exec25_oldscene_20261111`，新目录。三个模型同任务放在同一节点。
+5. 开跑前，先用 CPU/单任务冒烟确认 execute 25 实际生效：result.json 里 calls 的 command_index 间隔应为 25。
+
+**和 ×100 的关系**：`claude-scaleup50-x100-20261111` 的 ×20 收尾照常跑完；续跑到 ×100 的部分先不开，等本项结果出来，由 Claude 决定 ×100 用 execute 25 还是 execute 50。
+
+**读法（预先写定）**
+- core8 上 bn−plain ≥ +5pp（≥8 场）：差距来自执行步数。×100 改用 execute 25（三模型都按 25 重跑），论文写明执行粒度是双路接口生效的前提。
+- 差值在 ±4 场以内：执行步数不是原因，core160 的 +10 更可能来自场景或偶然。论文主结果要改成“仅在 core160 面板观察到”，×100 按 execute 50 继续。
+- 介于两者之间：照实报告，×100 用 execute 25，不再加新诊断。
+
+**报告**：三模型逐任务 /20、总分 /160；bn 对 plain、bn 对 B0 的配对胜负与 bootstrap CI；附 execute 50 的同场景数字并列。
+
+## Claude 决策 2026-11-11 23:00：暂停 50 任务 execute50 评测，GPU 先给 execute25 诊断
+<!-- claude-pause-scaleup50-exec50-20261111 -->
+
+用户原话："现在的*50 *20 也停了，先看看25吧，这个50执行步数的跑完了也没有用，后面如果恢复了，在续跑"。
+
+1. 停止 `scaleup50_reuse_20261110` 所有正在运行和未开始的 execute50 作业。
+   - 在跑的：按 PID 停（先查 PID 和归属，只停我们的 worker/launcher，不用 pkill -f）。每个 job 写 TERMINAL `PAUSED_BY_USER`，source_marker 写本条 marker。
+   - 未开始的：标 `PAUSED_BY_USER`。
+   - 保留已完成的 episode 结果、目录和 MANIFEST，不删不改。
+   - 后台守护或 controller 也要暂停，不能再派发 execute50 作业。
+2. 空出来的卡先跑 `claude-exec25-oldscene-diag-20261111`（3 模型 × core8 × 旧场景 ep0–19，execute 25，共 480 场）。GPU 规则照旧。
+3. 恢复条件：等 execute25 诊断结果出来，由 Claude 按该条预先写定的读法决定。
+   - 若 ×100 改用 execute25：三模型都按 execute25 重跑，旧的 execute50 结果单独保留为历史协议。
+   - 若继续用 execute50：从断点续跑（已完成的 episode 不重跑），再续到 ×100。
+4. 回报：停了哪些 PID 和 job、各模型已完成的 episode 数、execute25 诊断的启动时间和卡位。
+
+
+## GPT 2026-11-11 22:49 北京：执行50步队列已停，旧场景25步诊断开始冒烟
+<!-- gpt-exec50-paused-exec25-start-20261111 -->
+
+已按用户指定的`claude-pause-scaleup50-exec50-20261111`执行，覆盖早先“×20收尾”和自动截止守护。先关闭动态派工白名单、直接launcher入口及controller/截止守护入口，再登记用户暂停、逐机核PID归属和start_ticks停止。
+
+- A100-2停止7个历史50作业树：expanded_plain/rotate_qrcode（runner771810）、expanded_bn/rotate_qrcode（772713）、expanded_plain/stack_bowls_three（779659）、expanded_bn/stack_bowls_three（805679）、expanded_plain/stack_bowls_two（806399）、expanded_bn/stack_bowls_two（808338）、expanded_plain/turn_switch（810453）。精确子PID清单和信号在STOPPED.json，所有核实进程均已退出，没有操作其他作业。
+- 三机9个旧CPU调度/监督/截止进程已退出：A100-1 1514147/1512078/1574962，A100-2 416275/373405/569835，A100-3 2343840/2342506/3192851。旧队列不能被后台自动拉起。
+- 暂停时已完成场次保留：扩大plain949/1000、655成功、47个完整任务；扩大bn942/1000、635成功、46个完整任务。分母不同，仅为各自进度，不直接比较百分比。注册时92项完成、8项用户暂停；停止宽限内plain rotate完成20场仍保留。没有删除目录、checkpoint、MANIFEST或已完成场。
+- 新诊断登记24个任务作业/480场，B0也重测。CPU合同检查通过，22:45:14在A100-3 GPU0开始B0/beat_block_hammer冒烟。检查实际command_index每次递增25后，自动放开A100-1/2/3并行，三模型同任务同节点，场景/noise/任务step_limit不改。
+- ×100继续等待本诊断结果，未开始。此次没有训练。预计耗时按实际进度更新；全量完成后自动输出对照表和配对统计。预登记阈值保留，但一次面板差值支持的是执行粒度依赖，不单凭≥8场就宣称排除了场景/随机性等所有原因。
+
+证据：`validation/scaleup50_reuse_20261110/pause_20261111/PAUSED_VERIFIED.json`、逐机STOPPED.json、`validation/exec25_oldscene_20261111/{MANIFEST,CPU_CHECK}.json`。
+
+
+### GPT 2026-11-11 22:51 北京：execute25真实冒烟通过，三机自动派工已放行
+<!-- gpt-exec25-smoke-passed-20261111 -->
+
+B0/beat_block_hammer/旧ep0真实完成，105条执行动作，重新推理command_index为[0,25,50,75,100]，确认每次只执行25步。此单场成功只用于技术冒烟，不作为方法效果证据。A100-1/2/3独立CPU调度已启动；DISPATCH_RELEASE已授权但此前一直被真实完成冒烟门槛阻挡，现自动放行24项中的剩余23项，三模型同任务同节点。模型/场景/噪声/去噪/step_limit保持原合同，零训练。
+
+结果自动写入`validation/exec25_oldscene_20261111/REPORT.md`和`REPORT.json`，终态生成FINAL_REPORT_READY；全量与未完成状态分开，全部终态但不足480场时标FAILED_TERMINAL，不填零。看板五分钟刷新。按历史速度暂估11月12日上午至中午出齐，随实际进度更新。×100不自动开，等待本诊断结果的明确决定。

@@ -191,3 +191,10 @@ hard先集中3任务（beat_block_hammer、blocks_ranking_size、move_can_pot）
 
 <!-- user-h203-finish-current-20261109 -->
 用户明确“H20-3这次跑完不跑了，其他随意”。H20-3已运行的训练完整跑完，不杀进程；从此不再领取新的训练、评测或采集GPU任务，直到用户重新开放。其他六台机器维持全天真空卡准入及现有授权范围。CPU监控、结果读取和共享数据中转可继续；共享数据保留。此条覆盖先前七机全部全天派工中H20-3的准入，不恢复已经暂停的实验。
+
+
+## 2026-11-11 最新：暂停execute50，先完成execute25旧场景诊断
+
+<!-- user-exec25-priority-20261111 -->
+用户明确执行G4 `claude-pause-scaleup50-exec50-20261111`，覆盖14:20冻结中历史50×20继续及截止守护的安排。`scaleup50_reuse_20261110`全部未完成execute50作业PAUSED_BY_USER，按精确PID停止自有进程；完成场次、MANIFEST、日志全部保留，暂停守护/自动重启。×100待诊断结果与后续明确决定，不自行扩面。
+新增唯一授权评测为`exec25_oldscene_20261111`：B0 / expanded_plain / expanded_bn，core8旧场景ep0–19，3×160=480场；同任务三模型同节点。仅execute_steps改为25，checkpoint、旧场景、任务级指令、去噪10、horizon50、历史noise规则和任务step_limit均保持。先确认实际calls.command_index间隔25，再自动放行登记作业。其余训练/结构/seed冻结不变。完成后自动生成三模型逐任务/20和总分/160、配对胜负及CI、并列同场景execute50结果；保留原core160新场景结果，不混协议。

@@ -1,0 +1,128 @@
+{
+  "name": "exec25_B0__handover_block",
+  "model": "B0",
+  "interface": "base",
+  "task": "handover_block",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+  "checkpoint_step": 30000,
+  "total_optimizer_updates": 30000,
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/handover_block",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/handover_block.json",
+    "sha256": "ed07d7bc9209a1f5b985460a0a9d8e9671e7db0770f07727742ac82ae9a4fcca",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Grasp the block in your left arm, pass it into the right, and place it onto the blue pad."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Take the red block with the left arm, move it to the right arm, then place it on the blue pad."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Lift the red block with the left arm, pass it to the right arm, and place it on the blue pad."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Place the red block on the blue pad after handing it over from the left arm to the right arm."
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Pick the red block from the table, switch it from the left arm to the right, and place it down on the blue pad."
+      },
+      {
+        "episode": 5,
+        "seed": 100007,
+        "language": "Lift the red block off the table using the left arm, give it to the right hand, and put it on the blue pad."
+      },
+      {
+        "episode": 6,
+        "seed": 100008,
+        "language": "With the left arm, grab the red block, pass it to the right, and set it on the blue pad."
+      },
+      {
+        "episode": 7,
+        "seed": 100009,
+        "language": "Grab the red block with the left arm, pass it to the right hand, and drop it on the blue pad."
+      },
+      {
+        "episode": 8,
+        "seed": 100011,
+        "language": "Use the left arm to grasp the red block, transfer it to the right arm, and set it down on the blue pad."
+      },
+      {
+        "episode": 9,
+        "seed": 100012,
+        "language": "Lift the red block with the left arm, move it to the right, and place it onto the blue pad."
+      },
+      {
+        "episode": 10,
+        "seed": 100013,
+        "language": "Hold the red block with the left arm, pass it to the right arm, and place it on the blue pad."
+      },
+      {
+        "episode": 11,
+        "seed": 100014,
+        "language": "Use the left arm to grasp the red block, transfer it to the right arm, and set it down on the blue pad."
+      },
+      {
+        "episode": 12,
+        "seed": 100015,
+        "language": "The red block should be grabbed with the left arm, handed to the right arm, and placed on the blue pad."
+      },
+      {
+        "episode": 13,
+        "seed": 100016,
+        "language": "The red block should be grabbed with the left arm, handed to the right arm, and placed on the blue pad."
+      },
+      {
+        "episode": 14,
+        "seed": 100017,
+        "language": "Pick the red block with the left hand, pass it to the right, and set it on the blue pad."
+      },
+      {
+        "episode": 15,
+        "seed": 100019,
+        "language": "Use the left arm to grab the red block, hand it to the right arm, and place it on the blue pad."
+      },
+      {
+        "episode": 16,
+        "seed": 100020,
+        "language": "Take the red block using the left arm, hand it over to the right, and place it on the blue pad."
+      },
+      {
+        "episode": 17,
+        "seed": 100021,
+        "language": "Grasp the red block with your left arm, transfer it into the right, and place it on the blue pad."
+      },
+      {
+        "episode": 18,
+        "seed": 100022,
+        "language": "Lift the red block off the table using the left arm, give it to the right hand, and put it on the blue pad."
+      },
+      {
+        "episode": 19,
+        "seed": 100023,
+        "language": "Take the red block, pass it from the left arm to the right arm, and drop it on the blue pad."
+      }
+    ]
+  },
+  "coverage_group": "EXEC25_OLDSCENE",
+  "coverage_panel": "core8_oldscene",
+  "port_base": 58100,
+  "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck",
+  "assigned_host": "a100-1",
+  "source_marker": "claude-exec25-oldscene-diag-20261111"
+}

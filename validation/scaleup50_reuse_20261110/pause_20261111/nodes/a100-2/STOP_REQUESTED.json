@@ -1,0 +1,799 @@
+{
+  "utc": "2026-11-11T14:44:28.788457+00:00",
+  "host": "a100-2",
+  "source_marker": "claude-pause-scaleup50-exec50-20261111",
+  "cpu": [
+    {
+      "pid": 416275,
+      "start_ticks": 501413653,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/controller.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 373405,
+      "start_ticks": 501231646,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/deadline.py",
+        "--watch"
+      ]
+    },
+    {
+      "pid": 569835,
+      "start_ticks": 502477961,
+      "ppid": 416275,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/controller.py",
+        "--run"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "name": "hist50_expanded_plain__rotate_qrcode",
+      "run": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__rotate_qrcode/attempt0",
+      "status": "OWNED_TREE_STOP_REQUESTED",
+      "verified_tree": [
+        {
+          "pid": 771810,
+          "start_ticks": 503890324,
+          "ppid": 1,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__rotate_qrcode/attempt0",
+            "--",
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__rotate_qrcode/attempt0/job.json",
+            "--gpu",
+            "6"
+          ]
+        },
+        {
+          "pid": 771811,
+          "start_ticks": 503890334,
+          "ppid": 771810,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__rotate_qrcode/attempt0/job.json",
+            "--gpu",
+            "6"
+          ]
+        },
+        {
+          "pid": 771838,
+          "start_ticks": 503890362,
+          "ppid": 771811,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/serve.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+            "--port",
+            "57114",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__rotate_qrcode/attempt0/official_runtime/server_ready.json"
+          ]
+        },
+        {
+          "pid": 773566,
+          "start_ticks": 503902367,
+          "ppid": 771811,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/worker.py",
+            "--stage",
+            "all",
+            "--shard",
+            "0",
+            "--port",
+            "57114"
+          ]
+        },
+        {
+          "pid": 819728,
+          "start_ticks": 504179499,
+          "ppid": 773566,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-f",
+            "rawvideo",
+            "-pixel_format",
+            "rgb24",
+            "-video_size",
+            "320x240",
+            "-framerate",
+            "10",
+            "-i",
+            "-",
+            "-pix_fmt",
+            "yuv420p",
+            "-vcodec",
+            "libx264",
+            "-crf",
+            "23",
+            "-threads",
+            "1",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/rotate_qrcode/episodes/rotate_qrcode/episode019/.recording-773566.mp4"
+          ]
+        }
+      ],
+      "signalled": [
+        {
+          "pid": 771810,
+          "signal": "SIGTERM"
+        }
+      ]
+    },
+    {
+      "name": "hist50_expanded_bn__rotate_qrcode",
+      "run": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__rotate_qrcode/attempt0",
+      "status": "OWNED_TREE_STOP_REQUESTED",
+      "verified_tree": [
+        {
+          "pid": 772713,
+          "start_ticks": 503897024,
+          "ppid": 1,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__rotate_qrcode/attempt0",
+            "--",
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__rotate_qrcode/attempt0/job.json",
+            "--gpu",
+            "3"
+          ]
+        },
+        {
+          "pid": 772714,
+          "start_ticks": 503897034,
+          "ppid": 772713,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__rotate_qrcode/attempt0/job.json",
+            "--gpu",
+            "3"
+          ]
+        },
+        {
+          "pid": 772715,
+          "start_ticks": 503897060,
+          "ppid": 772714,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/serve.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+            "--port",
+            "57103",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__rotate_qrcode/attempt0/official_runtime/server_ready.json"
+          ]
+        },
+        {
+          "pid": 774330,
+          "start_ticks": 503908564,
+          "ppid": 772714,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/worker.py",
+            "--stage",
+            "all",
+            "--shard",
+            "0",
+            "--port",
+            "57103"
+          ]
+        }
+      ],
+      "signalled": [
+        {
+          "pid": 772713,
+          "signal": "SIGTERM"
+        }
+      ]
+    },
+    {
+      "name": "hist50_expanded_plain__stack_bowls_three",
+      "run": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_three/attempt0",
+      "status": "OWNED_TREE_STOP_REQUESTED",
+      "verified_tree": [
+        {
+          "pid": 779659,
+          "start_ticks": 503934074,
+          "ppid": 1,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_three/attempt0",
+            "--",
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_three/attempt0/job.json",
+            "--gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 779660,
+          "start_ticks": 503934084,
+          "ppid": 779659,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_three/attempt0/job.json",
+            "--gpu",
+            "2"
+          ]
+        },
+        {
+          "pid": 779661,
+          "start_ticks": 503934110,
+          "ppid": 779660,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/serve.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+            "--port",
+            "57102",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_three/attempt0/official_runtime/server_ready.json"
+          ]
+        },
+        {
+          "pid": 783205,
+          "start_ticks": 503946117,
+          "ppid": 779660,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/worker.py",
+            "--stage",
+            "all",
+            "--shard",
+            "0",
+            "--port",
+            "57102"
+          ]
+        },
+        {
+          "pid": 817813,
+          "start_ticks": 504163870,
+          "ppid": 783205,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-f",
+            "rawvideo",
+            "-pixel_format",
+            "rgb24",
+            "-video_size",
+            "320x240",
+            "-framerate",
+            "10",
+            "-i",
+            "-",
+            "-pix_fmt",
+            "yuv420p",
+            "-vcodec",
+            "libx264",
+            "-crf",
+            "23",
+            "-threads",
+            "1",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stack_bowls_three/episodes/stack_bowls_three/episode005/.recording-783205.mp4"
+          ]
+        }
+      ],
+      "signalled": [
+        {
+          "pid": 779659,
+          "signal": "SIGTERM"
+        }
+      ]
+    },
+    {
+      "name": "hist50_expanded_bn__stack_bowls_three",
+      "run": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_three/attempt0",
+      "status": "OWNED_TREE_STOP_REQUESTED",
+      "verified_tree": [
+        {
+          "pid": 805679,
+          "start_ticks": 504099060,
+          "ppid": 1,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_three/attempt0",
+            "--",
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_three/attempt0/job.json",
+            "--gpu",
+            "7"
+          ]
+        },
+        {
+          "pid": 805680,
+          "start_ticks": 504099069,
+          "ppid": 805679,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_three/attempt0/job.json",
+            "--gpu",
+            "7"
+          ]
+        },
+        {
+          "pid": 805681,
+          "start_ticks": 504099096,
+          "ppid": 805680,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/serve.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+            "--port",
+            "57115",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_three/attempt0/official_runtime/server_ready.json"
+          ]
+        },
+        {
+          "pid": 807387,
+          "start_ticks": 504111101,
+          "ppid": 805680,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/worker.py",
+            "--stage",
+            "all",
+            "--shard",
+            "0",
+            "--port",
+            "57115"
+          ]
+        },
+        {
+          "pid": 816975,
+          "start_ticks": 504157691,
+          "ppid": 807387,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-f",
+            "rawvideo",
+            "-pixel_format",
+            "rgb24",
+            "-video_size",
+            "320x240",
+            "-framerate",
+            "10",
+            "-i",
+            "-",
+            "-pix_fmt",
+            "yuv420p",
+            "-vcodec",
+            "libx264",
+            "-crf",
+            "23",
+            "-threads",
+            "1",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stack_bowls_three/episodes/stack_bowls_three/episode001/.recording-807387.mp4"
+          ]
+        }
+      ],
+      "signalled": [
+        {
+          "pid": 805679,
+          "signal": "SIGTERM"
+        }
+      ]
+    },
+    {
+      "name": "hist50_expanded_plain__stack_bowls_two",
+      "run": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_two/attempt0",
+      "status": "OWNED_TREE_STOP_REQUESTED",
+      "verified_tree": [
+        {
+          "pid": 806399,
+          "start_ticks": 504104661,
+          "ppid": 1,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_two/attempt0",
+            "--",
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_two/attempt0/job.json",
+            "--gpu",
+            "0"
+          ]
+        },
+        {
+          "pid": 806400,
+          "start_ticks": 504104670,
+          "ppid": 806399,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_two/attempt0/job.json",
+            "--gpu",
+            "0"
+          ]
+        },
+        {
+          "pid": 806403,
+          "start_ticks": 504104699,
+          "ppid": 806400,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/serve.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+            "--port",
+            "57100",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__stack_bowls_two/attempt0/official_runtime/server_ready.json"
+          ]
+        },
+        {
+          "pid": 808100,
+          "start_ticks": 504115204,
+          "ppid": 806400,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/worker.py",
+            "--stage",
+            "all",
+            "--shard",
+            "0",
+            "--port",
+            "57100"
+          ]
+        },
+        {
+          "pid": 818258,
+          "start_ticks": 504167384,
+          "ppid": 808100,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-f",
+            "rawvideo",
+            "-pixel_format",
+            "rgb24",
+            "-video_size",
+            "320x240",
+            "-framerate",
+            "10",
+            "-i",
+            "-",
+            "-pix_fmt",
+            "yuv420p",
+            "-vcodec",
+            "libx264",
+            "-crf",
+            "23",
+            "-threads",
+            "1",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stack_bowls_two/episodes/stack_bowls_two/episode002/.recording-808100.mp4"
+          ]
+        }
+      ],
+      "signalled": [
+        {
+          "pid": 806399,
+          "signal": "SIGTERM"
+        }
+      ]
+    },
+    {
+      "name": "hist50_expanded_bn__stack_bowls_two",
+      "run": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_two/attempt0",
+      "status": "OWNED_TREE_STOP_REQUESTED",
+      "verified_tree": [
+        {
+          "pid": 808338,
+          "start_ticks": 504116571,
+          "ppid": 1,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_two/attempt0",
+            "--",
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_two/attempt0/job.json",
+            "--gpu",
+            "4"
+          ]
+        },
+        {
+          "pid": 808339,
+          "start_ticks": 504116580,
+          "ppid": 808338,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_two/attempt0/job.json",
+            "--gpu",
+            "4"
+          ]
+        },
+        {
+          "pid": 808340,
+          "start_ticks": 504116610,
+          "ppid": 808339,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/serve.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+            "--port",
+            "57112",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__stack_bowls_two/attempt0/official_runtime/server_ready.json"
+          ]
+        },
+        {
+          "pid": 811799,
+          "start_ticks": 504129114,
+          "ppid": 808339,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/worker.py",
+            "--stage",
+            "all",
+            "--shard",
+            "0",
+            "--port",
+            "57112"
+          ]
+        },
+        {
+          "pid": 819823,
+          "start_ticks": 504179757,
+          "ppid": 811799,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-f",
+            "rawvideo",
+            "-pixel_format",
+            "rgb24",
+            "-video_size",
+            "320x240",
+            "-framerate",
+            "10",
+            "-i",
+            "-",
+            "-pix_fmt",
+            "yuv420p",
+            "-vcodec",
+            "libx264",
+            "-crf",
+            "23",
+            "-threads",
+            "1",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stack_bowls_two/episodes/stack_bowls_two/episode002/.recording-811799.mp4"
+          ]
+        }
+      ],
+      "signalled": [
+        {
+          "pid": 808338,
+          "signal": "SIGTERM"
+        }
+      ]
+    },
+    {
+      "name": "hist50_expanded_plain__turn_switch",
+      "run": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__turn_switch/attempt0",
+      "status": "OWNED_TREE_STOP_REQUESTED",
+      "verified_tree": [
+        {
+          "pid": 810453,
+          "start_ticks": 504126972,
+          "ppid": 1,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+            "--directory",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__turn_switch/attempt0",
+            "--",
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__turn_switch/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        {
+          "pid": 810454,
+          "start_ticks": 504126982,
+          "ppid": 810453,
+          "uid": 1007,
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+            "--job",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__turn_switch/attempt0/job.json",
+            "--gpu",
+            "1"
+          ]
+        },
+        {
+          "pid": 810459,
+          "start_ticks": 504127008,
+          "ppid": 810454,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/serve.py",
+            "--checkpoint",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+            "--port",
+            "57101",
+            "--ready",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__turn_switch/attempt0/official_runtime/server_ready.json"
+          ]
+        },
+        {
+          "pid": 812881,
+          "start_ticks": 504139013,
+          "ppid": 810454,
+          "uid": 1007,
+          "argv": [
+            "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+            "-B",
+            "-u",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/worker.py",
+            "--stage",
+            "all",
+            "--shard",
+            "0",
+            "--port",
+            "57101"
+          ]
+        }
+      ],
+      "signalled": [
+        {
+          "pid": 810453,
+          "signal": "SIGTERM"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
