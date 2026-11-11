@@ -24,7 +24,11 @@ def main():
     import serve_scale
     serve_scale.install(JOB['interface'])
     _,cfg=eae_config.build_config(variant='check',exp_name='historical50_reuse')
-    assert cfg.name == 'pi05_aloha_full_base' and cfg.data.repo_id == REPO_ID
+    # CraftDataFactory keeps the original dataset factory in .base.
+    factory = cfg.data
+    while not hasattr(factory, 'repo_id') and hasattr(factory, 'base'):
+        factory = factory.base
+    assert cfg.name == 'pi05_aloha_full_base' and factory.repo_id == REPO_ID
     from openpi.policies import policy_config
     sys.path.insert(0,str(RUN.parent/'20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50'))
     from official_adapter import Adapter

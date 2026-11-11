@@ -1,0 +1,1808 @@
+{
+  "utc": "2026-11-11T01:47:04.461416+00:00",
+  "machine": "a100-2",
+  "statistical_method": {
+    "bootstrap": "paired scene bootstrap, matching task/episode/seed/replicate, fixed task panel",
+    "samples": 2000,
+    "numpy_rng_seed": 0,
+    "ci": "percentile 95%, same method as eval/e0_v11.py paired_stats",
+    "training_seed": 42,
+    "scope": "within this fixed evaluation panel; not a training-seed CI"
+  },
+  "protocol_note": "All result rows matched task/episode/seed/replicate and execute/arm/rate/candidates/select/step_limit/language. B0 native selector uses variant=base; trained models use variant=check but fixed action, no candidates, no selector, no abort. This is loader compatibility, not guidance. All comparison result paths retain execution batches.",
+  "held160": {
+    "models": {
+      "B0": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 148,
+        "tasks": {
+          "adjust_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "place_shoe": {
+            "done": 20,
+            "successes": 16
+          },
+          "place_object_stand": {
+            "done": 20,
+            "successes": 20
+          },
+          "stack_blocks_three": {
+            "done": 20,
+            "successes": 13
+          },
+          "stack_bowls_two": {
+            "done": 20,
+            "successes": 20
+          },
+          "shake_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "rotate_qrcode": {
+            "done": 20,
+            "successes": 19
+          },
+          "move_playingcard_away": {
+            "done": 20,
+            "successes": 20
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__held160_r0",
+        "summary_time_utc": "2026-11-10T18:55:06.260563+00:00"
+      },
+      "P9000": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 147,
+        "tasks": {
+          "adjust_bottle": {
+            "done": 20,
+            "successes": 19
+          },
+          "place_shoe": {
+            "done": 20,
+            "successes": 17
+          },
+          "place_object_stand": {
+            "done": 20,
+            "successes": 20
+          },
+          "stack_blocks_three": {
+            "done": 20,
+            "successes": 15
+          },
+          "stack_bowls_two": {
+            "done": 20,
+            "successes": 18
+          },
+          "shake_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "rotate_qrcode": {
+            "done": 20,
+            "successes": 19
+          },
+          "move_playingcard_away": {
+            "done": 20,
+            "successes": 19
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/P9000/closed1110_P9000__held160_r0",
+        "summary_time_utc": "2026-11-10T14:28:34.663420+00:00"
+      },
+      "bn9000": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 143,
+        "tasks": {
+          "adjust_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "place_shoe": {
+            "done": 20,
+            "successes": 15
+          },
+          "place_object_stand": {
+            "done": 20,
+            "successes": 20
+          },
+          "stack_blocks_three": {
+            "done": 20,
+            "successes": 15
+          },
+          "stack_bowls_two": {
+            "done": 20,
+            "successes": 16
+          },
+          "shake_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "rotate_qrcode": {
+            "done": 20,
+            "successes": 18
+          },
+          "move_playingcard_away": {
+            "done": 20,
+            "successes": 19
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/bn9000/closed1110_bn9000__held160_r0",
+        "summary_time_utc": "2026-11-10T14:59:22.592139+00:00"
+      },
+      "expanded_plain": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 147,
+        "tasks": {
+          "adjust_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "place_shoe": {
+            "done": 20,
+            "successes": 19
+          },
+          "place_object_stand": {
+            "done": 20,
+            "successes": 20
+          },
+          "stack_blocks_three": {
+            "done": 20,
+            "successes": 13
+          },
+          "stack_bowls_two": {
+            "done": 20,
+            "successes": 19
+          },
+          "shake_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "rotate_qrcode": {
+            "done": 20,
+            "successes": 18
+          },
+          "move_playingcard_away": {
+            "done": 20,
+            "successes": 18
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/expanded_plain/closed1110_expanded_plain__held160_r0",
+        "summary_time_utc": "2026-11-10T15:03:32.141730+00:00"
+      },
+      "expanded_bn": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 138,
+        "tasks": {
+          "adjust_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "place_shoe": {
+            "done": 20,
+            "successes": 16
+          },
+          "place_object_stand": {
+            "done": 20,
+            "successes": 19
+          },
+          "stack_blocks_three": {
+            "done": 20,
+            "successes": 9
+          },
+          "stack_bowls_two": {
+            "done": 20,
+            "successes": 17
+          },
+          "shake_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "rotate_qrcode": {
+            "done": 20,
+            "successes": 18
+          },
+          "move_playingcard_away": {
+            "done": 20,
+            "successes": 19
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/expanded_bn/closed1110_expanded_bn__held160_r0",
+        "summary_time_utc": "2026-11-10T16:18:40.687895+00:00"
+      },
+      "nocf_20261110_plain_s42": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 149,
+        "tasks": {
+          "adjust_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "place_shoe": {
+            "done": 20,
+            "successes": 17
+          },
+          "place_object_stand": {
+            "done": 20,
+            "successes": 20
+          },
+          "stack_blocks_three": {
+            "done": 20,
+            "successes": 15
+          },
+          "stack_bowls_two": {
+            "done": 20,
+            "successes": 20
+          },
+          "shake_bottle": {
+            "done": 20,
+            "successes": 20
+          },
+          "rotate_qrcode": {
+            "done": 20,
+            "successes": 18
+          },
+          "move_playingcard_away": {
+            "done": 20,
+            "successes": 19
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held160_r0",
+        "summary_time_utc": "2026-11-11T00:48:31.852571+00:00"
+      }
+    },
+    "comparisons": {
+      "B0 -> P9000": {
+        "n": 160,
+        "a_successes": 148,
+        "b_successes": 147,
+        "delta_pp": -0.6250000000000089,
+        "ci95_pp": [
+          -5.000000000000004,
+          4.374999999999996
+        ],
+        "b_wins": 7,
+        "b_losses": 8,
+        "sign_p": 1,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 16,
+            "b": 17
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 19,
+            "b": 19
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 13,
+            "b": 15
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 20,
+            "b": 18
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      },
+      "B0 -> bn9000": {
+        "n": 160,
+        "a_successes": 148,
+        "b_successes": 143,
+        "delta_pp": -3.125,
+        "ci95_pp": [
+          -7.500000000000007,
+          1.8749999999999933
+        ],
+        "b_wins": 5,
+        "b_losses": 10,
+        "sign_p": 0.3017578125,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 16,
+            "b": 15
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 19,
+            "b": 18
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 13,
+            "b": 15
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 20,
+            "b": 16
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      },
+      "B0 -> expanded_plain": {
+        "n": 160,
+        "a_successes": 148,
+        "b_successes": 147,
+        "delta_pp": -0.6250000000000089,
+        "ci95_pp": [
+          -4.999999999999993,
+          3.749999999999998
+        ],
+        "b_wins": 6,
+        "b_losses": 7,
+        "sign_p": 1,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 20,
+            "b": 18
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 16,
+            "b": 19
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 19,
+            "b": 18
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 13,
+            "b": 13
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      },
+      "B0 -> expanded_bn": {
+        "n": 160,
+        "a_successes": 148,
+        "b_successes": 138,
+        "delta_pp": -6.25,
+        "ci95_pp": [
+          -11.874999999999991,
+          -1.2499999999999956
+        ],
+        "b_wins": 4,
+        "b_losses": 14,
+        "sign_p": 0.0308837890625,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 16,
+            "b": 16
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 19,
+            "b": 18
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 13,
+            "b": 9
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 20,
+            "b": 17
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      },
+      "B0 -> nocf_20261110_plain_s42": {
+        "n": 160,
+        "a_successes": 148,
+        "b_successes": 149,
+        "delta_pp": 0.6249999999999978,
+        "ci95_pp": [
+          -3.125,
+          4.375000000000007
+        ],
+        "b_wins": 6,
+        "b_losses": 5,
+        "sign_p": 1,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 16,
+            "b": 17
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 19,
+            "b": 18
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 13,
+            "b": 15
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      },
+      "P9000 -> bn9000": {
+        "n": 160,
+        "a_successes": 147,
+        "b_successes": 143,
+        "delta_pp": -2.499999999999991,
+        "ci95_pp": [
+          -7.499999999999996,
+          3.125
+        ],
+        "b_wins": 7,
+        "b_losses": 11,
+        "sign_p": 0.480682373046875,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 19,
+            "b": 20
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 19,
+            "b": 19
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 17,
+            "b": 15
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 19,
+            "b": 18
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 15,
+            "b": 15
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 18,
+            "b": 16
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      },
+      "expanded_plain -> expanded_bn": {
+        "n": 160,
+        "a_successes": 147,
+        "b_successes": 138,
+        "delta_pp": -5.624999999999991,
+        "ci95_pp": [
+          -11.249999999999993,
+          0.0
+        ],
+        "b_wins": 5,
+        "b_losses": 14,
+        "sign_p": 0.063568115234375,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 18,
+            "b": 19
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 19,
+            "b": 16
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 18,
+            "b": 18
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 13,
+            "b": 9
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 19,
+            "b": 17
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      },
+      "nocf_20261110_plain_s42 -> P9000": {
+        "n": 160,
+        "a_successes": 149,
+        "b_successes": 147,
+        "delta_pp": -1.2500000000000067,
+        "ci95_pp": [
+          -6.874999999999998,
+          4.374999999999996
+        ],
+        "b_wins": 9,
+        "b_losses": 11,
+        "sign_p": 0.8238029479980469,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 19,
+            "b": 19
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 17,
+            "b": 17
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 18,
+            "b": 19
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 15,
+            "b": 15
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 20,
+            "b": 18
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      },
+      "nocf_20261110_plain_s42 -> expanded_plain": {
+        "n": 160,
+        "a_successes": 149,
+        "b_successes": 147,
+        "delta_pp": -1.2500000000000067,
+        "ci95_pp": [
+          -6.25,
+          3.749999999999998
+        ],
+        "b_wins": 8,
+        "b_losses": 10,
+        "sign_p": 0.8145294189453125,
+        "tasks": {
+          "adjust_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "move_playingcard_away": {
+            "n": 20,
+            "a": 19,
+            "b": 18
+          },
+          "place_object_stand": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "place_shoe": {
+            "n": 20,
+            "a": 17,
+            "b": 19
+          },
+          "rotate_qrcode": {
+            "n": 20,
+            "a": 18,
+            "b": 18
+          },
+          "shake_bottle": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "stack_blocks_three": {
+            "n": 20,
+            "a": 15,
+            "b": 13
+          },
+          "stack_bowls_two": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          }
+        },
+        "keys_sha256": "c5f0186f3692c3a5caddb5cd3a006a585472e4910da70ff77c46557df304f1f9",
+        "protocol_mismatches": []
+      }
+    },
+    "common_all_six": 160
+  },
+  "core160": {
+    "models": {
+      "B0": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 107,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 19
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 12
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 11
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 12
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 16
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 13
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 18
+          },
+          "move_stapler_pad": {
+            "done": 20,
+            "successes": 6
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/B0/closed1110_B0__core160_r0",
+        "summary_time_utc": "2026-11-10T19:56:19.477506+00:00"
+      },
+      "nocf_20261110_plain_s42": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 117,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 20
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 10
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 16
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 14
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 17
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 14
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 19
+          },
+          "move_stapler_pad": {
+            "done": 20,
+            "successes": 7
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__core160_r0",
+        "summary_time_utc": "2026-11-10T23:53:43.495212+00:00"
+      },
+      "P9000": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 105,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 12
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 7
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 13
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 10
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 16
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 17
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 19
+          },
+          "move_stapler_pad": {
+            "done": 20,
+            "successes": 11
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/core/pnext_20261107_9000_e1_r0",
+        "summary_time_utc": "2026-11-08T16:03:53.139735+00:00"
+      },
+      "bn9000": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 124,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 20
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 8
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 19
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 17
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 15
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 18
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 19
+          },
+          "move_stapler_pad": {
+            "done": 20,
+            "successes": 8
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_continue_20261106/eval_runtime/results/bnext_20261106_9000_e1_r0",
+        "summary_time_utc": "2026-11-06T20:37:14.598917+00:00"
+      },
+      "expanded_plain": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 106,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 18
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 8
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 17
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 6
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 14
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 14
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 20
+          },
+          "move_stapler_pad": {
+            "done": 20,
+            "successes": 9
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_core_e1_r0",
+        "summary_time_utc": "2026-11-09T10:45:13.176491+00:00"
+      },
+      "expanded_bn": {
+        "completed": true,
+        "episodes": 160,
+        "expected": 160,
+        "successes": 122,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 19
+          },
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 6
+          },
+          "click_alarmclock": {
+            "done": 20,
+            "successes": 20
+          },
+          "click_bell": {
+            "done": 20,
+            "successes": 15
+          },
+          "handover_block": {
+            "done": 20,
+            "successes": 15
+          },
+          "move_can_pot": {
+            "done": 20,
+            "successes": 17
+          },
+          "move_pillbottle_pad": {
+            "done": 20,
+            "successes": 20
+          },
+          "move_stapler_pad": {
+            "done": 20,
+            "successes": 10
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_core/expandedbn_20261108_core_e1_r0",
+        "summary_time_utc": "2026-11-08T15:13:29.562695+00:00"
+      }
+    },
+    "comparisons": {
+      "B0 -> nocf_20261110_plain_s42": {
+        "n": 160,
+        "a_successes": 107,
+        "b_successes": 117,
+        "delta_pp": 6.25,
+        "ci95_pp": [
+          0.0,
+          13.124999999999998
+        ],
+        "b_wins": 19,
+        "b_losses": 9,
+        "sign_p": 0.08715855330228806,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 19,
+            "b": 20
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 12,
+            "b": 10
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 11,
+            "b": 16
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 12,
+            "b": 14
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 16,
+            "b": 17
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 13,
+            "b": 14
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 18,
+            "b": 19
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 6,
+            "b": 7
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      },
+      "B0 -> P9000": {
+        "n": 160,
+        "a_successes": 107,
+        "b_successes": 105,
+        "delta_pp": -1.2499999999999956,
+        "ci95_pp": [
+          -9.999999999999998,
+          7.515624999999922
+        ],
+        "b_wins": 27,
+        "b_losses": 29,
+        "sign_p": 0.8938530948350217,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 19,
+            "b": 12
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 12,
+            "b": 7
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 11,
+            "b": 13
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 12,
+            "b": 10
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 16,
+            "b": 16
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 13,
+            "b": 17
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 18,
+            "b": 19
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 6,
+            "b": 11
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      },
+      "B0 -> bn9000": {
+        "n": 160,
+        "a_successes": 107,
+        "b_successes": 124,
+        "delta_pp": 10.625000000000007,
+        "ci95_pp": [
+          2.500000000000002,
+          18.75
+        ],
+        "b_wins": 31,
+        "b_losses": 14,
+        "sign_p": 0.016094360031274846,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 19,
+            "b": 20
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 12,
+            "b": 8
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 11,
+            "b": 19
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 12,
+            "b": 17
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 16,
+            "b": 15
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 13,
+            "b": 18
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 18,
+            "b": 19
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 6,
+            "b": 8
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      },
+      "P9000 -> bn9000": {
+        "n": 160,
+        "a_successes": 105,
+        "b_successes": 124,
+        "delta_pp": 11.875000000000002,
+        "ci95_pp": [
+          4.374999999999996,
+          19.374999999999996
+        ],
+        "b_wins": 31,
+        "b_losses": 12,
+        "sign_p": 0.005401572654591291,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 12,
+            "b": 20
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 7,
+            "b": 8
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 13,
+            "b": 19
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 10,
+            "b": 17
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 16,
+            "b": 15
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 17,
+            "b": 18
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 19,
+            "b": 19
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 11,
+            "b": 8
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      },
+      "expanded_plain -> expanded_bn": {
+        "n": 160,
+        "a_successes": 106,
+        "b_successes": 122,
+        "delta_pp": 9.999999999999998,
+        "ci95_pp": [
+          2.500000000000002,
+          17.499999999999993
+        ],
+        "b_wins": 27,
+        "b_losses": 11,
+        "sign_p": 0.013852965261321515,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 18,
+            "b": 19
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 8,
+            "b": 6
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 17,
+            "b": 20
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 6,
+            "b": 15
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 14,
+            "b": 15
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 14,
+            "b": 17
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 9,
+            "b": 10
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      },
+      "P9000 -> nocf_20261110_plain_s42": {
+        "n": 160,
+        "a_successes": 105,
+        "b_successes": 117,
+        "delta_pp": 7.499999999999996,
+        "ci95_pp": [
+          -0.6249999999999978,
+          15.625
+        ],
+        "b_wins": 29,
+        "b_losses": 17,
+        "sign_p": 0.10380535550410741,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 12,
+            "b": 20
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 7,
+            "b": 10
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 13,
+            "b": 16
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 10,
+            "b": 14
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 16,
+            "b": 17
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 17,
+            "b": 14
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 19,
+            "b": 19
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 11,
+            "b": 7
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      },
+      "expanded_plain -> nocf_20261110_plain_s42": {
+        "n": 160,
+        "a_successes": 106,
+        "b_successes": 117,
+        "delta_pp": 6.874999999999998,
+        "ci95_pp": [
+          -1.2499999999999956,
+          15.000000000000002
+        ],
+        "b_wins": 27,
+        "b_losses": 16,
+        "sign_p": 0.12628947438543037,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 18,
+            "b": 20
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 8,
+            "b": 10
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 17,
+            "b": 16
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 6,
+            "b": 14
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 14,
+            "b": 17
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 14,
+            "b": 14
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 9,
+            "b": 7
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      },
+      "nocf_20261110_plain_s42 -> bn9000": {
+        "n": 160,
+        "a_successes": 117,
+        "b_successes": 124,
+        "delta_pp": 4.375000000000007,
+        "ci95_pp": [
+          -3.125,
+          11.875000000000002
+        ],
+        "b_wins": 23,
+        "b_losses": 16,
+        "sign_p": 0.3367836351899314,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 20,
+            "b": 20
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 10,
+            "b": 8
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 16,
+            "b": 19
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 14,
+            "b": 17
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 17,
+            "b": 15
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 14,
+            "b": 18
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 19,
+            "b": 19
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 7,
+            "b": 8
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      },
+      "nocf_20261110_plain_s42 -> expanded_bn": {
+        "n": 160,
+        "a_successes": 117,
+        "b_successes": 122,
+        "delta_pp": 3.125,
+        "ci95_pp": [
+          -4.375000000000007,
+          11.250000000000004
+        ],
+        "b_wins": 23,
+        "b_losses": 18,
+        "sign_p": 0.5327092552361137,
+        "tasks": {
+          "beat_block_hammer": {
+            "n": 20,
+            "a": 20,
+            "b": 19
+          },
+          "blocks_ranking_size": {
+            "n": 20,
+            "a": 10,
+            "b": 6
+          },
+          "click_alarmclock": {
+            "n": 20,
+            "a": 16,
+            "b": 20
+          },
+          "click_bell": {
+            "n": 20,
+            "a": 14,
+            "b": 15
+          },
+          "handover_block": {
+            "n": 20,
+            "a": 17,
+            "b": 15
+          },
+          "move_can_pot": {
+            "n": 20,
+            "a": 14,
+            "b": 17
+          },
+          "move_pillbottle_pad": {
+            "n": 20,
+            "a": 19,
+            "b": 20
+          },
+          "move_stapler_pad": {
+            "n": 20,
+            "a": 7,
+            "b": 10
+          }
+        },
+        "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+        "protocol_mismatches": []
+      }
+    },
+    "common_all_six": 160
+  },
+  "R1_plain_blank80": {
+    "models": {
+      "original": {
+        "completed": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 60,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 10
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 5
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 9
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 7
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 10
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 7
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 9
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 3
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__blank80_original_r0",
+        "summary_time_utc": "2026-11-10T23:33:47.769629+00:00"
+      },
+      "empty": {
+        "completed": true,
+        "episodes": 80,
+        "expected": 80,
+        "successes": 44,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 10,
+            "successes": 0
+          },
+          "blocks_ranking_size": {
+            "done": 10,
+            "successes": 2
+          },
+          "click_alarmclock": {
+            "done": 10,
+            "successes": 7
+          },
+          "click_bell": {
+            "done": 10,
+            "successes": 10
+          },
+          "handover_block": {
+            "done": 10,
+            "successes": 8
+          },
+          "move_can_pot": {
+            "done": 10,
+            "successes": 5
+          },
+          "move_pillbottle_pad": {
+            "done": 10,
+            "successes": 9
+          },
+          "move_stapler_pad": {
+            "done": 10,
+            "successes": 3
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__blank80_empty_r0",
+        "summary_time_utc": "2026-11-11T00:34:33.871486+00:00"
+      }
+    },
+    "empty_minus_original": {
+      "n": 80,
+      "a_successes": 60,
+      "b_successes": 44,
+      "delta_pp": -19.999999999999996,
+      "ci95_pp": [
+        -32.5,
+        -7.499999999999996
+      ],
+      "b_wins": 7,
+      "b_losses": 23,
+      "sign_p": 0.005222879350185394,
+      "tasks": {
+        "beat_block_hammer": {
+          "n": 10,
+          "a": 10,
+          "b": 0
+        },
+        "blocks_ranking_size": {
+          "n": 10,
+          "a": 5,
+          "b": 2
+        },
+        "click_alarmclock": {
+          "n": 10,
+          "a": 9,
+          "b": 7
+        },
+        "click_bell": {
+          "n": 10,
+          "a": 7,
+          "b": 10
+        },
+        "handover_block": {
+          "n": 10,
+          "a": 10,
+          "b": 8
+        },
+        "move_can_pot": {
+          "n": 10,
+          "a": 7,
+          "b": 5
+        },
+        "move_pillbottle_pad": {
+          "n": 10,
+          "a": 9,
+          "b": 9
+        },
+        "move_stapler_pad": {
+          "n": 10,
+          "a": 3,
+          "b": 3
+        }
+      },
+      "keys_sha256": "49605cde17b8c2041118e9b3346190dea4139243fb5c7c322123a2d081c11da5",
+      "protocol_mismatches": []
+    }
+  },
+  "R1_plain_hard3": {
+    "tasks": {
+      "beat_block_hammer": {
+        "completed": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 8,
+        "tasks": {
+          "beat_block_hammer": {
+            "done": 20,
+            "successes": 8
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__hard3_beat_block_hammer_r0",
+        "summary_time_utc": "2026-11-10T18:03:33.688301+00:00"
+      },
+      "blocks_ranking_size": {
+        "completed": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 4,
+        "tasks": {
+          "blocks_ranking_size": {
+            "done": 20,
+            "successes": 4
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__hard3_blocks_ranking_size_r0",
+        "summary_time_utc": "2026-11-10T21:37:25.017633+00:00"
+      },
+      "move_can_pot": {
+        "completed": true,
+        "episodes": 20,
+        "expected": 20,
+        "successes": 2,
+        "tasks": {
+          "move_can_pot": {
+            "done": 20,
+            "successes": 2
+          }
+        },
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__hard3_move_can_pot_r0",
+        "summary_time_utc": "2026-11-10T19:48:46.384820+00:00"
+      }
+    },
+    "successes": 14,
+    "episodes": 60
+  },
+  "R1_plain_held8_e0_partial": [
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0",
+      "summary_complete": true,
+      "completed_episodes": 20,
+      "expected": 20,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_adjust_bottle_r0"
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0",
+      "summary_complete": true,
+      "completed_episodes": 20,
+      "expected": 20,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_place_shoe_r0"
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0",
+      "summary_complete": true,
+      "completed_episodes": 20,
+      "expected": 20,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_place_object_stand_r0"
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0",
+      "summary_complete": false,
+      "completed_episodes": 4,
+      "expected": 20,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_stack_blocks_three_r0"
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0",
+      "summary_complete": false,
+      "completed_episodes": 6,
+      "expected": 20,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_stack_bowls_two_r0"
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0",
+      "summary_complete": false,
+      "completed_episodes": 6,
+      "expected": 20,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_shake_bottle_r0"
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0",
+      "summary_complete": false,
+      "completed_episodes": 16,
+      "expected": 20,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_rotate_qrcode_r0"
+    },
+    {
+      "name": "closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0",
+      "summary_complete": false,
+      "completed_episodes": 7,
+      "expected": 20,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_plain_s42/closed1110_nocf_20261110_plain_s42__held8_r0_move_playingcard_away_r0"
+    }
+  ]
+}

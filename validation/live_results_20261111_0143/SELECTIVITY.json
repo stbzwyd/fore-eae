@@ -1,0 +1,392 @@
+{
+  "utc": "2026-11-11T01:45:57.269533+00:00",
+  "models": {
+    "P9000": {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/P9000/summary.json",
+      "sha256": "48f680b2eb1723357b94c88a697c1d9ecfb118f7218156542c3ca06d3f0467f8",
+      "panel_sha256": "7e939776dd705563bb010d15afcced5ac1744af6e17b4be1bf43763ede9bdb48",
+      "status": "COMPLETE_CORE_PROXY_ONLY",
+      "summary": {
+        "empty": {
+          "boundary": {
+            "frames": 160,
+            "mean_l2": 1.801676643695632,
+            "mean_rms": 0.0680969763167453,
+            "median_l2": 0.46189084346931275
+          },
+          "mid": {
+            "frames": 160,
+            "mean_l2": 0.987012862989871,
+            "mean_rms": 0.03730557966132952,
+            "median_l2": 0.20293142918517695
+          },
+          "numerator_mean_l2": 1.801676643695632,
+          "denominator_mean_l2": 0.987012862989871,
+          "ratio": 1.8253831446917235
+        },
+        "arm": {
+          "boundary": {
+            "frames": 158,
+            "mean_l2": 6.066469924434563,
+            "mean_rms": 0.22929101080152356,
+            "median_l2": 0.03198148415620539
+          },
+          "mid": {
+            "frames": 152,
+            "mean_l2": 0.12790478938717573,
+            "mean_rms": 0.004834346631608008,
+            "median_l2": 0.03504713976653069
+          },
+          "numerator_mean_l2": 6.066469924434563,
+          "denominator_mean_l2": 0.12790478938717573,
+          "ratio": 47.42957596428217
+        },
+        "object": {
+          "boundary": {
+            "frames": 86,
+            "mean_l2": 2.31384029828452,
+            "mean_rms": 0.08745494289686219,
+            "median_l2": 0.17233619989735915
+          },
+          "mid": {
+            "frames": 84,
+            "mean_l2": 0.8845317874144767,
+            "mean_rms": 0.033432159089002246,
+            "median_l2": 0.21951129170917488
+          },
+          "numerator_mean_l2": 2.31384029828452,
+          "denominator_mean_l2": 0.8845317874144767,
+          "ratio": 2.6158927595445403
+        },
+        "motion": {
+          "boundary": {
+            "frames": 150,
+            "mean_l2": 2.16194578939133,
+            "mean_rms": 0.08171387009618118,
+            "median_l2": 1.2310078411774266
+          },
+          "mid": {
+            "frames": 140,
+            "mean_l2": 3.235715937175263,
+            "mean_rms": 0.1222985669002006,
+            "median_l2": 3.6374959401583187
+          },
+          "numerator_mean_l2": 2.16194578939133,
+          "denominator_mean_l2": 3.235715937175263,
+          "ratio": 0.668150675574655
+        }
+      }
+    },
+    "bn9000": {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/bn9000/summary.json",
+      "sha256": "16acdab5b42d150b231043349d56a19dc452b285020e792a7d8c9faf1e5dfb21",
+      "panel_sha256": "7e939776dd705563bb010d15afcced5ac1744af6e17b4be1bf43763ede9bdb48",
+      "status": "COMPLETE_CORE_PROXY_ONLY",
+      "summary": {
+        "empty": {
+          "boundary": {
+            "frames": 160,
+            "mean_l2": 2.187639873242102,
+            "mean_rms": 0.08268501518239238,
+            "median_l2": 0.7258621384616473
+          },
+          "mid": {
+            "frames": 160,
+            "mean_l2": 0.9949498442381757,
+            "mean_rms": 0.03760556935480948,
+            "median_l2": 0.23673689400472578
+          },
+          "numerator_mean_l2": 2.187639873242102,
+          "denominator_mean_l2": 0.9949498442381757,
+          "ratio": 2.19874387227746
+        },
+        "arm": {
+          "boundary": {
+            "frames": 158,
+            "mean_l2": 5.777899059262216,
+            "mean_rms": 0.21838405730345534,
+            "median_l2": 0.027826628013379828
+          },
+          "mid": {
+            "frames": 152,
+            "mean_l2": 0.09009990966310742,
+            "mean_rms": 0.0034054564873995377,
+            "median_l2": 0.03322322827949888
+          },
+          "numerator_mean_l2": 5.777899059262216,
+          "denominator_mean_l2": 0.09009990966310742,
+          "ratio": 64.12768981529902
+        },
+        "object": {
+          "boundary": {
+            "frames": 86,
+            "mean_l2": 2.4618521255797874,
+            "mean_rms": 0.09304926412714103,
+            "median_l2": 0.28060236215889667
+          },
+          "mid": {
+            "frames": 84,
+            "mean_l2": 0.7615735753338368,
+            "mean_rms": 0.028784775505880666,
+            "median_l2": 0.18638335392336358
+          },
+          "numerator_mean_l2": 2.4618521255797874,
+          "denominator_mean_l2": 0.7615735753338368,
+          "ratio": 3.232586063008595
+        },
+        "motion": {
+          "boundary": {
+            "frames": 150,
+            "mean_l2": 1.4235992411951395,
+            "mean_rms": 0.05380699369746566,
+            "median_l2": 0.6513116474927425
+          },
+          "mid": {
+            "frames": 140,
+            "mean_l2": 2.7199110510403055,
+            "mean_rms": 0.10280297470384223,
+            "median_l2": 2.8676729921402573
+          },
+          "numerator_mean_l2": 1.4235992411951395,
+          "denominator_mean_l2": 2.7199110510403055,
+          "ratio": 0.5233991900766918
+        }
+      }
+    },
+    "ctrl42": {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/ctrl42/summary.json",
+      "sha256": "4ec54cf277d4fa7128d6c3360e407d48bea76a9aba684bd9c82bf9238d34599b",
+      "panel_sha256": "7e939776dd705563bb010d15afcced5ac1744af6e17b4be1bf43763ede9bdb48",
+      "status": "COMPLETE_CORE_PROXY_ONLY",
+      "summary": {
+        "empty": {
+          "boundary": {
+            "frames": 160,
+            "mean_l2": 1.1485336980516205,
+            "mean_rms": 0.043410493391741974,
+            "median_l2": 0.6751799874603277
+          },
+          "mid": {
+            "frames": 160,
+            "mean_l2": 1.0244173205810365,
+            "mean_rms": 0.038719335271493606,
+            "median_l2": 0.3237805792153249
+          },
+          "numerator_mean_l2": 1.1485336980516205,
+          "denominator_mean_l2": 1.0244173205810365,
+          "ratio": 1.1211580231776896
+        },
+        "arm": {
+          "boundary": {
+            "frames": 158,
+            "mean_l2": 0.049508204088966515,
+            "mean_rms": 0.0018712342268119495,
+            "median_l2": 0.025917222663445427
+          },
+          "mid": {
+            "frames": 152,
+            "mean_l2": 0.03493401263886982,
+            "mean_rms": 0.0013203815677148114,
+            "median_l2": 0.018269784237997213
+          },
+          "numerator_mean_l2": 0.049508204088966515,
+          "denominator_mean_l2": 0.03493401263886982,
+          "ratio": 1.4171920243104428
+        },
+        "object": {
+          "boundary": {
+            "frames": 86,
+            "mean_l2": 0.628322829057817,
+            "mean_rms": 0.023748370696450465,
+            "median_l2": 0.2659495141908652
+          },
+          "mid": {
+            "frames": 84,
+            "mean_l2": 0.2994956203550012,
+            "mean_rms": 0.011319870431604963,
+            "median_l2": 0.17330626740030208
+          },
+          "numerator_mean_l2": 0.628322829057817,
+          "denominator_mean_l2": 0.2994956203550012,
+          "ratio": 2.097936618615815
+        },
+        "motion": {
+          "boundary": {
+            "frames": 150,
+            "mean_l2": 1.010456251929317,
+            "mean_rms": 0.0381916564759343,
+            "median_l2": 0.6245681123046514
+          },
+          "mid": {
+            "frames": 140,
+            "mean_l2": 1.0753726664535592,
+            "mean_rms": 0.040645266316464694,
+            "median_l2": 0.30149237589116673
+          },
+          "numerator_mean_l2": 1.010456251929317,
+          "denominator_mean_l2": 1.0753726664535592,
+          "ratio": 0.9396335646708148
+        }
+      }
+    },
+    "expanded_bn": {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/expanded_bn/summary.json",
+      "sha256": "85770d1a06323ae60493ab5bd9012dd788e3dc95e060a47680caaad1c0ea04d1",
+      "panel_sha256": "7e939776dd705563bb010d15afcced5ac1744af6e17b4be1bf43763ede9bdb48",
+      "status": "COMPLETE_CORE_PROXY_ONLY",
+      "summary": {
+        "empty": {
+          "boundary": {
+            "frames": 160,
+            "mean_l2": 2.7703490586562887,
+            "mean_rms": 0.10470935220066328,
+            "median_l2": 1.0113847315862383
+          },
+          "mid": {
+            "frames": 160,
+            "mean_l2": 0.9983380407900153,
+            "mean_rms": 0.03773363114722626,
+            "median_l2": 0.20490479906514641
+          },
+          "numerator_mean_l2": 2.7703490586562887,
+          "denominator_mean_l2": 0.9983380407900153,
+          "ratio": 2.774960930532134
+        },
+        "arm": {
+          "boundary": {
+            "frames": 158,
+            "mean_l2": 6.44845523705459,
+            "mean_rms": 0.243728698539693,
+            "median_l2": 0.08293852759623116
+          },
+          "mid": {
+            "frames": 152,
+            "mean_l2": 0.3060229464608381,
+            "mean_rms": 0.011566580168780163,
+            "median_l2": 0.06850243554565458
+          },
+          "numerator_mean_l2": 6.44845523705459,
+          "denominator_mean_l2": 0.3060229464608381,
+          "ratio": 21.071802986119547
+        },
+        "object": {
+          "boundary": {
+            "frames": 86,
+            "mean_l2": 2.037853096001524,
+            "mean_rms": 0.07702360715004382,
+            "median_l2": 0.16238524864927067
+          },
+          "mid": {
+            "frames": 84,
+            "mean_l2": 0.5601137094694405,
+            "mean_rms": 0.021170308302486045,
+            "median_l2": 0.09823153517890516
+          },
+          "numerator_mean_l2": 2.037853096001524,
+          "denominator_mean_l2": 0.5601137094694405,
+          "ratio": 3.6382846224775514
+        },
+        "motion": {
+          "boundary": {
+            "frames": 150,
+            "mean_l2": 2.028109563218896,
+            "mean_rms": 0.07665533622670041,
+            "median_l2": 1.5063320895108774
+          },
+          "mid": {
+            "frames": 140,
+            "mean_l2": 2.974542556717457,
+            "mean_rms": 0.1124271409893233,
+            "median_l2": 3.3487179749342815
+          },
+          "numerator_mean_l2": 2.028109563218896,
+          "denominator_mean_l2": 2.974542556717457,
+          "ratio": 0.6818223389135193
+        }
+      }
+    },
+    "expanded_plain": {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/results/expanded_plain/summary.json",
+      "sha256": "2fb18e73ab4f6ae43b81725cdcf0007be2087b8dfd92e3a367cf4ee027380c88",
+      "panel_sha256": "7e939776dd705563bb010d15afcced5ac1744af6e17b4be1bf43763ede9bdb48",
+      "status": "COMPLETE_CORE_PROXY_ONLY",
+      "summary": {
+        "empty": {
+          "boundary": {
+            "frames": 160,
+            "mean_l2": 3.165618073901709,
+            "mean_rms": 0.11964911670507443,
+            "median_l2": 0.5167048908260118
+          },
+          "mid": {
+            "frames": 160,
+            "mean_l2": 0.8772120581022064,
+            "mean_rms": 0.03315549932579401,
+            "median_l2": 0.18449766742101908
+          },
+          "numerator_mean_l2": 3.165618073901709,
+          "denominator_mean_l2": 0.8772120581022064,
+          "ratio": 3.608726128036049
+        },
+        "arm": {
+          "boundary": {
+            "frames": 158,
+            "mean_l2": 6.347875801369186,
+            "mean_rms": 0.23992715319925315,
+            "median_l2": 0.03455662971833215
+          },
+          "mid": {
+            "frames": 152,
+            "mean_l2": 0.27974541317156343,
+            "mean_rms": 0.01057338276661385,
+            "median_l2": 0.03972828866052608
+          },
+          "numerator_mean_l2": 6.347875801369186,
+          "denominator_mean_l2": 0.27974541317156343,
+          "ratio": 22.69161710071055
+        },
+        "object": {
+          "boundary": {
+            "frames": 86,
+            "mean_l2": 1.9975750010344269,
+            "mean_rms": 0.07550123825623838,
+            "median_l2": 0.17928701129689148
+          },
+          "mid": {
+            "frames": 84,
+            "mean_l2": 0.6700609675350842,
+            "mean_rms": 0.025325924047845092,
+            "median_l2": 0.14448889630859332
+          },
+          "numerator_mean_l2": 1.9975750010344269,
+          "denominator_mean_l2": 0.6700609675350842,
+          "ratio": 2.981183948652903
+        },
+        "motion": {
+          "boundary": {
+            "frames": 150,
+            "mean_l2": 2.4054634667297385,
+            "mean_rms": 0.09091797315454546,
+            "median_l2": 1.4380732129705691
+          },
+          "mid": {
+            "frames": 140,
+            "mean_l2": 2.8732165193693007,
+            "mean_rms": 0.10859737675848238,
+            "median_l2": 3.223607736524249
+          },
+          "numerator_mean_l2": 2.4054634667297385,
+          "denominator_mean_l2": 2.8732165193693007,
+          "ratio": 0.8372022959333958
+        }
+      }
+    }
+  },
+  "scope": "core320 unique frames, step-boundary proxy versus mid-step; not true counterfactual divergence; actual execution14 dimensions; no held8 RGB",
+  "interpretation": [
+    "Ratio not uniformly greater in bottleneck than plain; expanded empty, arm and motion ratios are lower, object is higher.",
+    "All four CF models have motion boundary/mid mean-L2 ratio below1. This proxy does not support a general only-at-divergence language-response mechanism.",
+    "Small-data arm mean ratios47.43/64.13 coexist with boundary median lower than mid median. Do not interpret mean ratio as response at most boundary frames.",
+    "Offline response magnitude is not direction correctness, rollout success, or a new behavior result."
+  ]
+}

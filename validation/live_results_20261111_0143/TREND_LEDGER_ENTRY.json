@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "core_five_groups_shared_scene_20261111",
+  "name": "core五组配对汇总与plain覆盖趋势",
+  "status": "COMPLETE",
+  "eval_machine": "A100-1/A100-2，复用既有结果",
+  "eval_batch": "core160 / coverage0-4-8-16-35",
+  "seed": "42为主，8任务另含43；不是5独立seed",
+  "data_change": "覆盖包任务与数据量共变；真实正CF覆盖0/4/7/14/29",
+  "eval_set_n": "160共同场景×5组；组间场景共享",
+  "whole": "平均bn−plain+7.875pp，场景共享CI[3.75,12.25]；plain趋势斜率每10覆盖任务−3.659pp",
+  "verdict": "组级sign参考p=.0625非独立；不作跨seed总体/单调/纯数量因果；详见TREND",
+  "observed_utc": "2026-11-11T01:58:42.838482+00:00",
+  "sources": [
+    "validation/live_results_20261111_0143/TREND.json",
+    "validation/live_results_20261111_0143/TREND.md"
+  ]
+}

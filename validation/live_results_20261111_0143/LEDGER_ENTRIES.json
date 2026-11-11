@@ -1,0 +1,488 @@
+[
+  {
+    "evaluation_id": "curveall35_plain_core160_complete_20261111",
+    "name": "curveall35 plain core160",
+    "status": "COMPLETE",
+    "eval_machine": "A100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 42,
+    "data_change": "curveall35普通FM vs 双路瓶颈，同配方",
+    "eval_set_n": "core8×20=160",
+    "whole": "95/160",
+    "verdict": "逐场配对；两侧完整；组内CI不代表训练seedCI"
+  },
+  {
+    "evaluation_id": "curveall35_bn_core160_complete_20261111",
+    "name": "curveall35 bn core160",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 42,
+    "data_change": "curveall35普通FM vs 双路瓶颈，同配方",
+    "eval_set_n": "core8×20=160",
+    "whole": "114/160",
+    "verdict": "逐场配对；两侧完整；组内CI不代表训练seedCI"
+  },
+  {
+    "evaluation_id": "small8_s43_plain_core160_complete_20261111",
+    "name": "small8_s43 plain core160",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 43,
+    "data_change": "small8_s43普通FM vs 双路瓶颈，同配方",
+    "eval_set_n": "core8×20=160",
+    "whole": "110/160",
+    "verdict": "逐场配对；两侧完整；组内CI不代表训练seedCI"
+  },
+  {
+    "evaluation_id": "small8_s43_bn_core160_complete_20261111",
+    "name": "small8_s43 bn core160",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 43,
+    "data_change": "small8_s43普通FM vs 双路瓶颈，同配方",
+    "eval_set_n": "core8×20=160",
+    "whole": "114/160",
+    "verdict": "逐场配对；两侧完整；组内CI不代表训练seedCI"
+  },
+  {
+    "evaluation_id": "B0_core160_complete_20261111",
+    "name": "B0 core160",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "core160 160",
+    "whole": "107/160",
+    "data_change": "B0",
+    "verdict": "原指令整任务；held160是未见CF但基础正常示范见过的8任务；不与core绝对分数混比"
+  },
+  {
+    "evaluation_id": "nocf_20261110_plain_s42_core160_complete_20261111",
+    "name": "nocf_20261110_plain_s42 core160",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "core160 160",
+    "whole": "117/160",
+    "data_change": "R1无CF",
+    "verdict": "原指令整任务；held160是未见CF但基础正常示范见过的8任务；不与core绝对分数混比"
+  },
+  {
+    "evaluation_id": "B0_held160_complete_20261111",
+    "name": "B0 held160",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "held160 160",
+    "whole": "148/160",
+    "data_change": "B0",
+    "verdict": "原指令整任务；held160是未见CF但基础正常示范见过的8任务；不与core绝对分数混比"
+  },
+  {
+    "evaluation_id": "P9000_held160_complete_20261111",
+    "name": "P9000 held160",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "held160 160",
+    "whole": "147/160",
+    "data_change": "P9000",
+    "verdict": "原指令整任务；held160是未见CF但基础正常示范见过的8任务；不与core绝对分数混比"
+  },
+  {
+    "evaluation_id": "bn9000_held160_complete_20261111",
+    "name": "bn9000 held160",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "held160 160",
+    "whole": "143/160",
+    "data_change": "bn9000",
+    "verdict": "原指令整任务；held160是未见CF但基础正常示范见过的8任务；不与core绝对分数混比"
+  },
+  {
+    "evaluation_id": "expanded_plain_held160_complete_20261111",
+    "name": "expanded_plain held160",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "held160 160",
+    "whole": "147/160",
+    "data_change": "expanded_plain",
+    "verdict": "原指令整任务；held160是未见CF但基础正常示范见过的8任务；不与core绝对分数混比"
+  },
+  {
+    "evaluation_id": "expanded_bn_held160_complete_20261111",
+    "name": "expanded_bn held160",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "held160 160",
+    "whole": "138/160",
+    "data_change": "expanded_bn",
+    "verdict": "原指令整任务；held160是未见CF但基础正常示范见过的8任务；不与core绝对分数混比"
+  },
+  {
+    "evaluation_id": "nocf_20261110_plain_s42_held160_complete_20261111",
+    "name": "nocf_20261110_plain_s42 held160",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "held160 160",
+    "whole": "149/160",
+    "data_change": "R1无CF",
+    "verdict": "原指令整任务；held160是未见CF但基础正常示范见过的8任务；不与core绝对分数混比"
+  },
+  {
+    "evaluation_id": "small8_s43_held8_plain_20261111",
+    "name": "small8_s43_held8 plain E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1/A100-2，逐作业见COVERAGE_HOSTS.json",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 43,
+    "eval_set_n": "两轮噪声各完整8任务",
+    "panels": {
+      "arm": "r0: 64/73; r1: 64/73",
+      "object": "r0: 26/78; r1: 26/78",
+      "push": "r0: 74/220; r1: 70/220",
+      "remaining": "r0: 0/80; r1: 0/80",
+      "step": "r0: 674/820; r1: 674/820"
+    },
+    "data_change": "small8_s43_held8",
+    "verdict": "噪声重复分开；实际分母见各面板；IOQ不以部分结果代替最终结论"
+  },
+  {
+    "evaluation_id": "small8_s43_held8_bn_20261111",
+    "name": "small8_s43_held8 bn E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1/A100-2，逐作业见COVERAGE_HOSTS.json",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 43,
+    "eval_set_n": "两轮噪声各完整8任务",
+    "panels": {
+      "arm": "r0: 69/73; r1: 70/73",
+      "object": "r0: 33/78; r1: 33/78",
+      "push": "r0: 86/220; r1: 77/220",
+      "remaining": "r0: 0/80; r1: 0/80",
+      "step": "r0: 672/820; r1: 670/820"
+    },
+    "data_change": "small8_s43_held8",
+    "verdict": "噪声重复分开；实际分母见各面板；IOQ不以部分结果代替最终结论"
+  },
+  {
+    "evaluation_id": "curveall35_held8_plain_20261111",
+    "name": "curveall35_held8 plain E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1/A100-2，逐作业见COVERAGE_HOSTS.json",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "两轮噪声各完整8任务",
+    "panels": {
+      "arm": "r0: 63/73; r1: 63/73",
+      "object": "r0: 43/78; r1: 43/78",
+      "push": "r0: 95/220; r1: 100/220",
+      "remaining": "r0: 8/80; r1: 7/80",
+      "step": "r0: 665/820; r1: 664/820"
+    },
+    "data_change": "curveall35_held8",
+    "verdict": "噪声重复分开；实际分母见各面板；IOQ不以部分结果代替最终结论"
+  },
+  {
+    "evaluation_id": "curveall35_held8_bn_20261111",
+    "name": "curveall35_held8 bn E0",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1/A100-2，逐作业见COVERAGE_HOSTS.json",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "两轮噪声各完整8任务",
+    "panels": {
+      "arm": "r0: 73/73; r1: 73/73",
+      "object": "r0: 51/78; r1: 51/78",
+      "push": "r0: 88/220; r1: 88/220",
+      "remaining": "r0: 3/80; r1: 3/80",
+      "step": "r0: 652/820; r1: 650/820"
+    },
+    "data_change": "curveall35_held8",
+    "verdict": "噪声重复分开；实际分母见各面板；IOQ不以部分结果代替最终结论"
+  },
+  {
+    "evaluation_id": "IOQ_added8_P9000_20261111",
+    "name": "IOQ_added8 P9000 E0",
+    "status": "PARTIAL",
+    "eval_machine": "A100-1/A100-2，逐作业见COVERAGE_HOSTS.json",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "共同完成6/8任务，部分结果",
+    "panels": {
+      "arm": "r0: 32/59; r1: 31/59",
+      "object": "r0: 35/78; r1: 36/78",
+      "push": "r0: 49/220; r1: 49/220",
+      "remaining": "r0: 0/106; r1: 0/106",
+      "step": "r0: 677/710; r1: 683/710"
+    },
+    "data_change": "IOQ_added8",
+    "verdict": "噪声重复分开；实际分母见各面板；IOQ不以部分结果代替最终结论"
+  },
+  {
+    "evaluation_id": "IOQ_added8_bn9000_20261111",
+    "name": "IOQ_added8 bn9000 E0",
+    "status": "PARTIAL",
+    "eval_machine": "A100-1/A100-2，逐作业见COVERAGE_HOSTS.json",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "共同完成6/8任务，部分结果",
+    "panels": {
+      "arm": "r0: 26/59; r1: 26/59",
+      "object": "r0: 30/78; r1: 31/78",
+      "push": "r0: 54/220; r1: 58/220",
+      "remaining": "r0: 0/106; r1: 0/106",
+      "step": "r0: 679/710; r1: 688/710"
+    },
+    "data_change": "IOQ_added8",
+    "verdict": "噪声重复分开；实际分母见各面板；IOQ不以部分结果代替最终结论"
+  },
+  {
+    "evaluation_id": "IOQ_added8_ioq_20261109_bn32_s42_20261111",
+    "name": "IOQ_added8 ioq_20261109_bn32_s42 E0",
+    "status": "PARTIAL",
+    "eval_machine": "A100-1/A100-2，逐作业见COVERAGE_HOSTS.json",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/COVERAGE.json",
+      "validation/live_results_20261111_0143/COVERAGE_HOSTS.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "共同完成6/8任务，部分结果",
+    "panels": {
+      "arm": "r0: 22/59; r1: 21/59",
+      "object": "r0: 19/78; r1: 23/78",
+      "push": "r0: 18/220; r1: 23/220",
+      "remaining": "r0: 2/106; r1: 3/106",
+      "step": "r0: 672/710; r1: 676/710"
+    },
+    "data_change": "IOQ_added8",
+    "verdict": "噪声重复分开；实际分母见各面板；IOQ不以部分结果代替最终结论"
+  },
+  {
+    "evaluation_id": "nocf_plain_blank80_complete_20261111",
+    "name": "R1无CF普通结构 空指令",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "80共同场景 原/空各一次",
+    "whole": "原指令60/80→空指令44/80；−20pp，CI[-32.5,-7.5]",
+    "data_change": "无CF、无瓶颈同配方继续训练",
+    "verdict": "无CF也有语言依赖，不把空指令降幅独归结构"
+  },
+  {
+    "evaluation_id": "nocf_plain_hard3_complete_20261111",
+    "name": "R1无CF普通结构 hard3",
+    "status": "COMPLETE",
+    "eval_machine": "a100-2",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_REPORT.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "3×20=60",
+    "whole": "14/60（锤8、积木4、罐2）",
+    "data_change": "无CF",
+    "verdict": "B0 17；本面板不单因归因"
+  },
+  {
+    "evaluation_id": "nocf_bn_training_complete_20261111",
+    "name": "R1无CF瓶颈训练完成",
+    "status": "TRAIN_COMPLETE_EVAL_PENDING",
+    "eval_machine": "未评测",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/CLOSURE_R1_BN_TRAINING.json"
+    ],
+    "seed": 42,
+    "train_machine_batch": "H20-2 / nocf_20261110",
+    "data_change": "CF=0，同配方1000+9000",
+    "eval_set_n": "无行为结果",
+    "whole": "09:01北京完成；finite=true，exit0；回传中",
+    "verdict": "不把loss当行为结果；唯一回传校验后自动评测"
+  },
+  {
+    "evaluation_id": "P9000_selectivity_proxy_20261111",
+    "name": "P9000 步骤边界/中段语言扰动代理",
+    "status": "COMPLETE",
+    "eval_machine": "A100；原收据见source",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/SELECTIVITY.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "320帧：边界160/中段160",
+    "data_change": "P9000",
+    "whole": "4种扰动响应，完整数值见SELECTIVITY.json",
+    "verdict": "非真实分叉帧；L2幅度不是正确方向；不支持普遍只在分叉点听命令"
+  },
+  {
+    "evaluation_id": "bn9000_selectivity_proxy_20261111",
+    "name": "bn9000 步骤边界/中段语言扰动代理",
+    "status": "COMPLETE",
+    "eval_machine": "A100；原收据见source",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/SELECTIVITY.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "320帧：边界160/中段160",
+    "data_change": "bn9000",
+    "whole": "4种扰动响应，完整数值见SELECTIVITY.json",
+    "verdict": "非真实分叉帧；L2幅度不是正确方向；不支持普遍只在分叉点听命令"
+  },
+  {
+    "evaluation_id": "ctrl42_selectivity_proxy_20261111",
+    "name": "ctrl42 步骤边界/中段语言扰动代理",
+    "status": "COMPLETE",
+    "eval_machine": "A100；原收据见source",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/SELECTIVITY.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "320帧：边界160/中段160",
+    "data_change": "ctrl42",
+    "whole": "4种扰动响应，完整数值见SELECTIVITY.json",
+    "verdict": "非真实分叉帧；L2幅度不是正确方向；不支持普遍只在分叉点听命令"
+  },
+  {
+    "evaluation_id": "expanded_bn_selectivity_proxy_20261111",
+    "name": "expanded_bn 步骤边界/中段语言扰动代理",
+    "status": "COMPLETE",
+    "eval_machine": "A100；原收据见source",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/SELECTIVITY.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "320帧：边界160/中段160",
+    "data_change": "expanded_bn",
+    "whole": "4种扰动响应，完整数值见SELECTIVITY.json",
+    "verdict": "非真实分叉帧；L2幅度不是正确方向；不支持普遍只在分叉点听命令"
+  },
+  {
+    "evaluation_id": "expanded_plain_selectivity_proxy_20261111",
+    "name": "expanded_plain 步骤边界/中段语言扰动代理",
+    "status": "COMPLETE",
+    "eval_machine": "A100；原收据见source",
+    "eval_batch": "live_results_20261111_0143",
+    "observed_utc": "2026-11-11T01:54:45.089135+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/SELECTIVITY.json"
+    ],
+    "seed": 42,
+    "eval_set_n": "320帧：边界160/中段160",
+    "data_change": "expanded_plain",
+    "whole": "4种扰动响应，完整数值见SELECTIVITY.json",
+    "verdict": "非真实分叉帧；L2幅度不是正确方向；不支持普遍只在分叉点听命令"
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "utc": "2026-11-11T01:46:46.206912+00:00",
+  "watch": {
+    "status": "RUNNING_OR_WAITING",
+    "utc": "2026-11-11T01:46:22.819226+00:00",
+    "jobs": {
+      "curve4_20261109_plain_s42": "VERIFIED",
+      "curve4_20261109_bn_s42": "VERIFIED",
+      "curveall_20261109_plain_s42": "VERIFIED",
+      "curveall_20261109_bn_s42": "VERIFIED",
+      "small8_20261109_plain_s43": "VERIFIED",
+      "small8_20261109_bn_s43": "VERIFIED",
+      "qsweep_20261109_bn16_s42": "PAUSED_BY_USER",
+      "qsweep_20261109_bn64_s42": "PAUSED_BY_USER",
+      "qlr3_20261109_bn32_s42": "PAUSED_BY_USER",
+      "muon_20261109_bn32_s42": "PAUSED_BY_USER",
+      "ioq_20261109_bn32_s42": "VERIFIED",
+      "nocf_20261110_plain_s42": "VERIFIED",
+      "nocf_20261110_bn_s42": "RELAY_RUNNING"
+    },
+    "authentication": "Existing fore-remote/fore-run connections only"
+  },
+  "models": {
+    "nocf_20261110_plain_s42": {
+      "VERIFIED.json": {
+        "status": "PARAMS_ASSETS_PROMOTED",
+        "utc": "2026-11-10T16:00:26.373287+00:00",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+        "event": {
+          "status": "EVAL_READY",
+          "utc": "2026-11-10T14:30:52.257400+00:00",
+          "name": "nocf_20261110_plain_s42",
+          "group": "R1",
+          "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+          "model": "plain",
+          "query_count": 0,
+          "training_seed": 42,
+          "stage_steps": 9000,
+          "total_steps": 10000,
+          "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/DATA_MANIFEST.json",
+          "panels": [
+            "core160",
+            "hard3",
+            "blank_original",
+            "blank_empty",
+            "held8_r0",
+            "held160"
+          ],
+          "evaluation_hosts": [
+            "a100-1",
+            "a100-2",
+            "a100-3"
+          ],
+          "source_host": "dsw-256309-594799c9bb-hrf9t",
+          "source_cluster": "h20",
+          "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+          "cf_fraction": 0.0,
+          "base_fraction": 1.0,
+          "zero_cf_receipts": [
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_plain_s42_s1/CF_SAMPLE_AUDIT.json",
+            "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_plain_s42/CF_SAMPLE_AUDIT.json"
+          ],
+          "held8_locked": false,
+          "story_ref": "docs/STORY_CLOSED_LOOP_20261110.md",
+          "preserves_original_results": true
+        },
+        "relay": {
+          "status": "COMPLETE",
+          "utc": "2026-11-10T16:00:23.942267+00:00",
+          "returncode": 0,
+          "attempt": 1,
+          "source": "h20:/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+          "destination": "a100:/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/incoming/nocf_20261110_plain_s42/9000",
+          "verification": "relay_copy source/destination SHA256 per file",
+          "training_host": "h20-2",
+          "relay_alias": "h20",
+          "pid_alive": false
+        },
+        "files": 22,
+        "bytes": 12440391567,
+        "verification": "Existing relay_copy source/destination per-file SHA256; final source/destination inventory; atomic directory promotion",
+        "inventory_sha256": "018d497c2589ab037635b571d964e59f3e43fd3b6ed6728f8c7c51bd34eeb608"
+      },
+      "RELAY_STARTED.json": {
+        "utc": "2026-11-10T14:30:55.710625+00:00",
+        "pid": 1571716
+      },
+      "PROMOTING.json": {
+        "utc": "2026-11-10T16:00:26.255354+00:00",
+        "source": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+        "destination": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+        "file_sizes": {
+          "_CHECKPOINT_METADATA": 426,
+          "assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json": 3360,
+          "params/_sharding": 16029,
+          "params/_METADATA": 24341,
+          "params/manifest.ocdbt": 118,
+          "params/array_metadatas/process_0": 9471,
+          "params/ocdbt.process_0/manifest.ocdbt": 580,
+          "params/ocdbt.process_0/d/50de9bd98c4b759b97f6f54dd7f7a71e": 217,
+          "params/ocdbt.process_0/d/7d01f5af45cf381485ebfa5a191fc6e6": 1131,
+          "params/ocdbt.process_0/d/e5242e0401b166690b59c1ddacd64b0c": 5683,
+          "params/ocdbt.process_0/d/6136c7659ecb81c8f3813412b25112ef": 2924653,
+          "params/ocdbt.process_0/d/fe6b95b85e815ec9cb21a35bfa108a5c": 215226506,
+          "params/ocdbt.process_0/d/c91d2a3d2e3f961f6c8beda8ff89ea49": 356626523,
+          "params/ocdbt.process_0/d/117e0807e7596dd57f4a370eebc9111d": 397263134,
+          "params/ocdbt.process_0/d/be78e7ea8fd20ff60a6124b36b7b2f42": 1009878210,
+          "params/ocdbt.process_0/d/d1f227b4b21fa8d36c83da561a674825": 1284294937,
+          "params/ocdbt.process_0/d/3f761be47a7997c98cb4cfdb65667bec": 2176359984,
+          "params/ocdbt.process_0/d/d27007c0accc0a5d69f8864f7b21ddd0": 2517093043,
+          "params/ocdbt.process_0/d/3eb4a552e31ecd603aad3cd961e15058": 2240396218,
+          "params/ocdbt.process_0/d/a7f2b407fba0a82feab4a91347c09071": 2240237482,
+          "params/ocdbt.process_0/d/f3b0a0344ca73258b1d98a04daeef494": 14753,
+          "params/d/e70b3eda46bea0352037db13c6246669": 14768
+        }
+      },
+      "EVAL_READY.json": {
+        "status": "EVAL_READY",
+        "utc": "2026-11-10T14:30:52.257400+00:00",
+        "name": "nocf_20261110_plain_s42",
+        "group": "R1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_plain_s42/9000",
+        "model": "plain",
+        "query_count": 0,
+        "training_seed": 42,
+        "stage_steps": 9000,
+        "total_steps": 10000,
+        "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/DATA_MANIFEST.json",
+        "panels": [
+          "core160",
+          "hard3",
+          "blank_original",
+          "blank_empty",
+          "held8_r0",
+          "held160"
+        ],
+        "evaluation_hosts": [
+          "a100-1",
+          "a100-2",
+          "a100-3"
+        ],
+        "source_host": "dsw-256309-594799c9bb-hrf9t",
+        "source_cluster": "h20",
+        "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+        "cf_fraction": 0.0,
+        "base_fraction": 1.0,
+        "zero_cf_receipts": [
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_plain_s42_s1/CF_SAMPLE_AUDIT.json",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_plain_s42/CF_SAMPLE_AUDIT.json"
+        ],
+        "held8_locked": false,
+        "story_ref": "docs/STORY_CLOSED_LOOP_20261110.md",
+        "preserves_original_results": true
+      },
+      "incoming_bytes": 0,
+      "incoming_files": 0
+    },
+    "nocf_20261110_bn_s42": {
+      "RELAY_STARTED.json": {
+        "utc": "2026-11-11T01:02:09.661239+00:00",
+        "pid": 1903471
+      },
+      "EVAL_READY.json": {
+        "status": "EVAL_READY",
+        "utc": "2026-11-11T01:01:59.845335+00:00",
+        "name": "nocf_20261110_bn_s42",
+        "group": "R1",
+        "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+        "model": "bottleneck",
+        "query_count": 32,
+        "training_seed": 42,
+        "stage_steps": 9000,
+        "total_steps": 10000,
+        "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/DATA_MANIFEST.json",
+        "panels": [
+          "core160",
+          "hard3",
+          "blank_original",
+          "blank_empty",
+          "held8_r0",
+          "held160"
+        ],
+        "evaluation_hosts": [
+          "a100-1",
+          "a100-2",
+          "a100-3"
+        ],
+        "source_host": "dsw-256309-594799c9bb-hrf9t",
+        "source_cluster": "h20",
+        "service": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+        "cf_fraction": 0.0,
+        "base_fraction": 1.0,
+        "zero_cf_receipts": [
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_bn_s42_s1/CF_SAMPLE_AUDIT.json",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_bn_s42/CF_SAMPLE_AUDIT.json"
+        ],
+        "held8_locked": false,
+        "story_ref": "docs/STORY_CLOSED_LOOP_20261110.md",
+        "preserves_original_results": true
+      },
+      "incoming_bytes": 5056887509,
+      "incoming_files": 12
+    }
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "utc": "2026-11-11T01:56:25.912299+00:00",
+  "panel": "core160",
+  "machine": "A100 matched frozen panel; actual execution host retained per group",
+  "common_scene_count": 160,
+  "matched_fields": [
+    "task",
+    "episode",
+    "seed",
+    "replicate",
+    "execute",
+    "arm",
+    "rate",
+    "candidates",
+    "select",
+    "step_limit",
+    "language"
+  ],
+  "keys_sha256": "6516e34a219672ac1f06fd6d6abe3526f18bd99ca2a80d2cb2cf16b5c7b6643f",
+  "bootstrap_samples": 2000,
+  "numpy_seed": 0,
+  "per_group": {
+    "4_tasks_s42": {
+      "n": 160,
+      "plain": 114,
+      "bottleneck": 119,
+      "delta_pp": 3.125,
+      "ci95_pp": [
+        -5.0,
+        11.875
+      ],
+      "bn_wins": 24,
+      "bn_losses": 19,
+      "scene_sign_p_two_sided": 0.542384011856484,
+      "sources": {
+        "plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curve4_20261109_plain_s42/curve4_20261109_plain_s42__core160_r0",
+        "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curve4_20261109_bn_s42/curve4_20261109_bn_s42__core160_r0",
+        "seed": 42,
+        "nominal_pack_tasks": 4
+      },
+      "tasks": {
+        "beat_block_hammer": {
+          "plain": 16,
+          "bottleneck": 17
+        },
+        "blocks_ranking_size": {
+          "plain": 8,
+          "bottleneck": 13
+        },
+        "click_alarmclock": {
+          "plain": 12,
+          "bottleneck": 17
+        },
+        "click_bell": {
+          "plain": 14,
+          "bottleneck": 15
+        },
+        "handover_block": {
+          "plain": 19,
+          "bottleneck": 13
+        },
+        "move_can_pot": {
+          "plain": 17,
+          "bottleneck": 17
+        },
+        "move_pillbottle_pad": {
+          "plain": 17,
+          "bottleneck": 16
+        },
+        "move_stapler_pad": {
+          "plain": 11,
+          "bottleneck": 11
+        }
+      },
+      "execution_hosts": {
+        "plain": "a100-1",
+        "bottleneck": "a100-2"
+      }
+    },
+    "8_tasks_s42": {
+      "n": 160,
+      "plain": 105,
+      "bottleneck": 124,
+      "delta_pp": 11.875,
+      "ci95_pp": [
+        4.375,
+        19.375
+      ],
+      "bn_wins": 31,
+      "bn_losses": 12,
+      "scene_sign_p_two_sided": 0.005401572654591291,
+      "sources": {
+        "plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/core/pnext_20261107_9000_e1_r0",
+        "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_continue_20261106/eval_runtime/results/bnext_20261106_9000_e1_r0",
+        "seed": 42,
+        "nominal_pack_tasks": 8
+      },
+      "tasks": {
+        "beat_block_hammer": {
+          "plain": 12,
+          "bottleneck": 20
+        },
+        "blocks_ranking_size": {
+          "plain": 7,
+          "bottleneck": 8
+        },
+        "click_alarmclock": {
+          "plain": 13,
+          "bottleneck": 19
+        },
+        "click_bell": {
+          "plain": 10,
+          "bottleneck": 17
+        },
+        "handover_block": {
+          "plain": 16,
+          "bottleneck": 15
+        },
+        "move_can_pot": {
+          "plain": 17,
+          "bottleneck": 18
+        },
+        "move_pillbottle_pad": {
+          "plain": 19,
+          "bottleneck": 19
+        },
+        "move_stapler_pad": {
+          "plain": 11,
+          "bottleneck": 8
+        }
+      },
+      "execution_hosts": {
+        "plain": "a100-2",
+        "bottleneck": "a100-2"
+      }
+    },
+    "8_tasks_s43": {
+      "n": 160,
+      "plain": 110,
+      "bottleneck": 114,
+      "delta_pp": 2.5,
+      "ci95_pp": [
+        -5.0,
+        10.0
+      ],
+      "bn_wins": 22,
+      "bn_losses": 18,
+      "scene_sign_p_two_sided": 0.6358280026288412,
+      "sources": {
+        "plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__core160_r0",
+        "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__core160_r0",
+        "seed": 43,
+        "nominal_pack_tasks": 8
+      },
+      "tasks": {
+        "beat_block_hammer": {
+          "plain": 20,
+          "bottleneck": 20
+        },
+        "blocks_ranking_size": {
+          "plain": 6,
+          "bottleneck": 4
+        },
+        "click_alarmclock": {
+          "plain": 14,
+          "bottleneck": 18
+        },
+        "click_bell": {
+          "plain": 9,
+          "bottleneck": 18
+        },
+        "handover_block": {
+          "plain": 15,
+          "bottleneck": 13
+        },
+        "move_can_pot": {
+          "plain": 19,
+          "bottleneck": 18
+        },
+        "move_pillbottle_pad": {
+          "plain": 18,
+          "bottleneck": 14
+        },
+        "move_stapler_pad": {
+          "plain": 9,
+          "bottleneck": 9
+        }
+      },
+      "execution_hosts": {
+        "plain": "a100-1",
+        "bottleneck": "a100-1"
+      }
+    },
+    "16_tasks_s42": {
+      "n": 160,
+      "plain": 106,
+      "bottleneck": 122,
+      "delta_pp": 10.0,
+      "ci95_pp": [
+        2.5,
+        17.5
+      ],
+      "bn_wins": 27,
+      "bn_losses": 11,
+      "scene_sign_p_two_sided": 0.013852965261321515,
+      "sources": {
+        "plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_core_e1_r0",
+        "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_core/expandedbn_20261108_core_e1_r0",
+        "seed": 42,
+        "nominal_pack_tasks": 16
+      },
+      "tasks": {
+        "beat_block_hammer": {
+          "plain": 18,
+          "bottleneck": 19
+        },
+        "blocks_ranking_size": {
+          "plain": 8,
+          "bottleneck": 6
+        },
+        "click_alarmclock": {
+          "plain": 17,
+          "bottleneck": 20
+        },
+        "click_bell": {
+          "plain": 6,
+          "bottleneck": 15
+        },
+        "handover_block": {
+          "plain": 14,
+          "bottleneck": 15
+        },
+        "move_can_pot": {
+          "plain": 14,
+          "bottleneck": 17
+        },
+        "move_pillbottle_pad": {
+          "plain": 20,
+          "bottleneck": 20
+        },
+        "move_stapler_pad": {
+          "plain": 9,
+          "bottleneck": 10
+        }
+      },
+      "execution_hosts": {
+        "plain": "a100-2",
+        "bottleneck": "a100-2"
+      }
+    },
+    "35_tasks_s42": {
+      "n": 160,
+      "plain": 95,
+      "bottleneck": 114,
+      "delta_pp": 11.875,
+      "ci95_pp": [
+        3.75,
+        20.0
+      ],
+      "bn_wins": 33,
+      "bn_losses": 14,
+      "scene_sign_p_two_sided": 0.007942726509483578,
+      "sources": {
+        "plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__core160_r0",
+        "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__core160_r0",
+        "seed": 42,
+        "nominal_pack_tasks": 35
+      },
+      "tasks": {
+        "beat_block_hammer": {
+          "plain": 19,
+          "bottleneck": 19
+        },
+        "blocks_ranking_size": {
+          "plain": 3,
+          "bottleneck": 5
+        },
+        "click_alarmclock": {
+          "plain": 18,
+          "bottleneck": 20
+        },
+        "click_bell": {
+          "plain": 7,
+          "bottleneck": 16
+        },
+        "handover_block": {
+          "plain": 3,
+          "bottleneck": 12
+        },
+        "move_can_pot": {
+          "plain": 18,
+          "bottleneck": 17
+        },
+        "move_pillbottle_pad": {
+          "plain": 18,
+          "bottleneck": 18
+        },
+        "move_stapler_pad": {
+          "plain": 9,
+          "bottleneck": 7
+        }
+      },
+      "execution_hosts": {
+        "plain": "a100-2",
+        "bottleneck": "a100-1"
+      }
+    }
+  },
+  "pooled": {
+    "groups": 5,
+    "unique_scenes": 160,
+    "nominal_scene_model_pairs": 800,
+    "plain_total": 530,
+    "bn_total": 593,
+    "equal_group_mean_delta_pp": 7.875,
+    "primary_shared_scene_ci95_pp": [
+      3.75,
+      12.25
+    ],
+    "sensitivity_group_stratified_independent_scene_ci95_pp": [
+      4.5,
+      11.25
+    ],
+    "sensitivity_shared_scene_within_task_strata_ci95_pp": [
+      4.25,
+      11.625
+    ],
+    "s42_four_group_mean_delta_pp": 9.21875,
+    "s42_shared_scene_ci95_pp": [
+      4.53125,
+      14.0625
+    ],
+    "group_sign": {
+      "positive": 5,
+      "negative": 0,
+      "ties": 0,
+      "two_sided_reference_p_assuming_independent_exchangeable_groups": 0.0625,
+      "one_sided_reference_p_assuming_independent_exchangeable_groups": 0.03125,
+      "inferential_status": "Descriptive reference only. Same scenes and related configurations, four s42 groups and one s43; not five independent training/seed replications."
+    }
+  },
+  "plain_trend": {
+    "label": "CF-pack task-coverage expansion, not pure data-volume scaling",
+    "seed42_x_nominal_pack_task_count": [
+      0,
+      4,
+      8,
+      16,
+      35
+    ],
+    "seed42_plain_successes": [
+      117,
+      114,
+      105,
+      106,
+      95
+    ],
+    "n_scenes_per_point": 160,
+    "s43_separate": {
+      "coverage8_plain_successes": 110,
+      "coverage8_bn_successes": 114,
+      "note": "Only x=8 has seed43; cannot infer a replicated seed43 coverage trend."
+    },
+    "ols_slope_pp_per_additional_pack_task": -0.3659410844629824,
+    "ols_slope_pp_per_10_pack_tasks": -3.659410844629824,
+    "paired_shared_scene_bootstrap_slope_ci95_pp_per_10_pack_tasks": [
+      -5.946990680396247,
+      -1.2848670490093888
+    ],
+    "shared_scene_task_stratified_slope_ci95_pp_per_10_pack_tasks": [
+      -5.3637415276329525,
+      -1.7901133993743517
+    ],
+    "spearman_rho_across_5_points": -0.8999999999999998,
+    "exact_point_label_permutation_two_sided_p_reference": 0.08333333333333333,
+    "permutation_note": "Descriptive ordering reference only: training configurations/data sources are not randomly exchangeable. Do not read as causal or across-training-seed significance.",
+    "endpoint35_minus0_pp": -13.750000000000002,
+    "endpoint35_minus0_ci95_pp": [
+      -22.5,
+      -5.0
+    ],
+    "not_monotonic": "8→16 moves 105→106; observed overall negative association, not monotonicity.",
+    "scope_note": "Task identities, task coverage, frames and sampling distribution co-vary; x=0 additionally uses base100%, versus base75%/CF25% at positive points. No pure coverage or CF-volume causal claim."
+  },
+  "data_metadata": {
+    "curve4": {
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4.json",
+      "nominal_pack_tasks": 4,
+      "actual_cf_positive_tasks": 4,
+      "segments": 721,
+      "frames": 39153
+    },
+    "small8": {
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8.json",
+      "nominal_pack_tasks": 8,
+      "actual_cf_positive_tasks": 7,
+      "segments": 1627,
+      "frames": 82800
+    },
+    "curveall": {
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curveall.json",
+      "nominal_pack_tasks": 35,
+      "actual_cf_positive_tasks": 29,
+      "segments": 10550,
+      "frames": 511264
+    },
+    "scale16": {
+      "nominal_pack_tasks": 16,
+      "actual_cf_positive_tasks": 14,
+      "segments": 6997,
+      "frames": 342866,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/cf_demos/scale16_s2000000_20261104_plus_existing_push_v1/segments.json"
+    }
+  },
+  "limitations": [
+    "Fixed trained checkpoints and fixed 8-task panel; scene CI does not include training seed or broader task-distribution uncertainty.",
+    "Five groups share exactly 160 scenes, not 800 independent scenes. Primary pooled CI resamples a scene jointly across all groups; independent-within-group result is only sensitivity.",
+    "Group sign reference requires independence/exchangeability not established here, hence not across-seed confirmation.",
+    "Nominal pack coverage4/8/16/35 corresponds to actual positive CF task counts4/7/14/29.",
+    "4-task and 35-task plain/bn execute on different A100 hosts under user-approved result reuse; matching scenes/protocol does not assert host-bitwise equivalence."
+  ]
+}
