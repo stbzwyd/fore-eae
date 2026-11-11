@@ -20,11 +20,13 @@ def refresh(j):
  return deadline.gate_state(j,r)
 b.refresh=refresh
 def run():
+ if deadline.paused():return
  if b.HOST not in ('a100-1','a100-2','a100-3'):raise ValueError('A100 only')
  b.N.mkdir(parents=True,exist_ok=True)
  with (b.N/'queue.lock').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);jobs=c.read(W/'MANIFEST.json')['jobs']
   while True:
+   if deadline.paused():return
    states={j['name']:b.refresh(j) for j in jobs};pending=[j for j in jobs if states[j['name']]['status']=='PENDING' and deadline.allow_new(j) and b.dispatch_policy.target_host(j)==b.HOST]
    free=c.gpu_snapshot()['idle_gpu_indices'] if pending and b.admission.allow_new_work() else []
    for j in sorted(pending,key=b.dispatch_policy.sort_key):
@@ -35,4 +37,5 @@ def run():
    time.sleep(20)
 b.run=run
 if __name__=='__main__':
+ if deadline.paused():raise SystemExit(0)
  p=argparse.ArgumentParser();p.add_argument('--run',action='store_true');p.add_argument('--supervise',action='store_true');a=p.parse_args();b.supervise() if a.supervise else run()

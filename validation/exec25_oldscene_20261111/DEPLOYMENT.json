@@ -1,0 +1,638 @@
+{
+  "utc": "2026-11-11T14:52:09.088523+00:00",
+  "jobs": [
+    {
+      "name": "exec25_B0__beat_block_hammer",
+      "task": "beat_block_hammer",
+      "model": "B0",
+      "assigned_host": "a100-3",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 3375307,
+          "start_ticks": 469033413
+        },
+        "host": "a100-3",
+        "gpu": 0,
+        "utc": "2026-11-11T14:45:14.202669+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_B0__beat_block_hammer/attempt0/job.json",
+          "--gpu",
+          "0"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_plain__beat_block_hammer",
+      "task": "beat_block_hammer",
+      "model": "expanded_plain",
+      "assigned_host": "a100-3",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 3379879,
+          "start_ticks": 469071298
+        },
+        "host": "a100-3",
+        "gpu": 1,
+        "utc": "2026-11-11T14:51:33.050795+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_plain__beat_block_hammer/attempt0/job.json",
+          "--gpu",
+          "1"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_bn__beat_block_hammer",
+      "task": "beat_block_hammer",
+      "model": "expanded_bn",
+      "assigned_host": "a100-3",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 3379929,
+          "start_ticks": 469071749
+        },
+        "host": "a100-3",
+        "gpu": 2,
+        "utc": "2026-11-11T14:51:37.559881+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_bn__beat_block_hammer/attempt0/job.json",
+          "--gpu",
+          "2"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_B0__blocks_ranking_size",
+      "task": "blocks_ranking_size",
+      "model": "B0",
+      "assigned_host": "a100-1",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 1903509,
+          "start_ticks": 504226223
+        },
+        "host": "a100-1",
+        "gpu": 0,
+        "utc": "2026-11-11T14:51:29.819511+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_B0__blocks_ranking_size/attempt0/job.json",
+          "--gpu",
+          "0"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_plain__blocks_ranking_size",
+      "task": "blocks_ranking_size",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 1903532,
+          "start_ticks": 504226641
+        },
+        "host": "a100-1",
+        "gpu": 1,
+        "utc": "2026-11-11T14:51:34.004248+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_plain__blocks_ranking_size/attempt0/job.json",
+          "--gpu",
+          "1"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_bn__blocks_ranking_size",
+      "task": "blocks_ranking_size",
+      "model": "expanded_bn",
+      "assigned_host": "a100-1",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 1903564,
+          "start_ticks": 504227052
+        },
+        "host": "a100-1",
+        "gpu": 2,
+        "utc": "2026-11-11T14:51:38.114584+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_bn__blocks_ranking_size/attempt0/job.json",
+          "--gpu",
+          "2"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_B0__click_alarmclock",
+      "task": "click_alarmclock",
+      "model": "B0",
+      "assigned_host": "a100-2",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 823556,
+          "start_ticks": 504226731
+        },
+        "host": "a100-2",
+        "gpu": 0,
+        "utc": "2026-11-11T14:51:30.494849+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_B0__click_alarmclock/attempt0/job.json",
+          "--gpu",
+          "0"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_plain__click_alarmclock",
+      "task": "click_alarmclock",
+      "model": "expanded_plain",
+      "assigned_host": "a100-2",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 823600,
+          "start_ticks": 504227140
+        },
+        "host": "a100-2",
+        "gpu": 1,
+        "utc": "2026-11-11T14:51:34.593393+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_plain__click_alarmclock/attempt0/job.json",
+          "--gpu",
+          "1"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_bn__click_alarmclock",
+      "task": "click_alarmclock",
+      "model": "expanded_bn",
+      "assigned_host": "a100-2",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 823642,
+          "start_ticks": 504227544
+        },
+        "host": "a100-2",
+        "gpu": 2,
+        "utc": "2026-11-11T14:51:38.633093+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_bn__click_alarmclock/attempt0/job.json",
+          "--gpu",
+          "2"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_B0__click_bell",
+      "task": "click_bell",
+      "model": "B0",
+      "assigned_host": "a100-3",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 3380037,
+          "start_ticks": 469072332
+        },
+        "host": "a100-3",
+        "gpu": 3,
+        "utc": "2026-11-11T14:51:43.392060+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_B0__click_bell/attempt0/job.json",
+          "--gpu",
+          "3"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_plain__click_bell",
+      "task": "click_bell",
+      "model": "expanded_plain",
+      "assigned_host": "a100-3",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 3380115,
+          "start_ticks": 469072843
+        },
+        "host": "a100-3",
+        "gpu": 4,
+        "utc": "2026-11-11T14:51:48.505304+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_plain__click_bell/attempt0/job.json",
+          "--gpu",
+          "4"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_bn__click_bell",
+      "task": "click_bell",
+      "model": "expanded_bn",
+      "assigned_host": "a100-3",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 3380160,
+          "start_ticks": 469073306
+        },
+        "host": "a100-3",
+        "gpu": 5,
+        "utc": "2026-11-11T14:51:53.134911+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_bn__click_bell/attempt0/job.json",
+          "--gpu",
+          "5"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_B0__handover_block",
+      "task": "handover_block",
+      "model": "B0",
+      "assigned_host": "a100-1",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 1903604,
+          "start_ticks": 504227473
+        },
+        "host": "a100-1",
+        "gpu": 3,
+        "utc": "2026-11-11T14:51:42.315691+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_B0__handover_block/attempt0/job.json",
+          "--gpu",
+          "3"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_plain__handover_block",
+      "task": "handover_block",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 1903646,
+          "start_ticks": 504227976
+        },
+        "host": "a100-1",
+        "gpu": 4,
+        "utc": "2026-11-11T14:51:47.354172+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_plain__handover_block/attempt0/job.json",
+          "--gpu",
+          "4"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_bn__handover_block",
+      "task": "handover_block",
+      "model": "expanded_bn",
+      "assigned_host": "a100-1",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 1903691,
+          "start_ticks": 504228444
+        },
+        "host": "a100-1",
+        "gpu": 5,
+        "utc": "2026-11-11T14:51:52.025658+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_bn__handover_block/attempt0/job.json",
+          "--gpu",
+          "5"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_B0__move_can_pot",
+      "task": "move_can_pot",
+      "model": "B0",
+      "assigned_host": "a100-2",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 823682,
+          "start_ticks": 504227960
+        },
+        "host": "a100-2",
+        "gpu": 3,
+        "utc": "2026-11-11T14:51:42.786818+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_B0__move_can_pot/attempt0/job.json",
+          "--gpu",
+          "3"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_plain__move_can_pot",
+      "task": "move_can_pot",
+      "model": "expanded_plain",
+      "assigned_host": "a100-2",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 823722,
+          "start_ticks": 504228425
+        },
+        "host": "a100-2",
+        "gpu": 4,
+        "utc": "2026-11-11T14:51:47.434893+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_plain__move_can_pot/attempt0/job.json",
+          "--gpu",
+          "4"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_bn__move_can_pot",
+      "task": "move_can_pot",
+      "model": "expanded_bn",
+      "assigned_host": "a100-2",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 823768,
+          "start_ticks": 504228866
+        },
+        "host": "a100-2",
+        "gpu": 6,
+        "utc": "2026-11-11T14:51:51.845188+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_bn__move_can_pot/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_B0__move_pillbottle_pad",
+      "task": "move_pillbottle_pad",
+      "model": "B0",
+      "assigned_host": "a100-3",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 3380203,
+          "start_ticks": 469073792
+        },
+        "host": "a100-3",
+        "gpu": 6,
+        "utc": "2026-11-11T14:51:57.986052+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_B0__move_pillbottle_pad/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_plain__move_pillbottle_pad",
+      "task": "move_pillbottle_pad",
+      "model": "expanded_plain",
+      "assigned_host": "a100-3",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 3380257,
+          "start_ticks": 469074301
+        },
+        "host": "a100-3",
+        "gpu": 7,
+        "utc": "2026-11-11T14:52:03.084863+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_plain__move_pillbottle_pad/attempt0/job.json",
+          "--gpu",
+          "7"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_bn__move_pillbottle_pad",
+      "task": "move_pillbottle_pad",
+      "model": "expanded_bn",
+      "assigned_host": "a100-3",
+      "status": "WAIT_IDLE_GPU",
+      "start": {},
+      "exits": []
+    },
+    {
+      "name": "exec25_B0__move_stapler_pad",
+      "task": "move_stapler_pad",
+      "model": "B0",
+      "assigned_host": "a100-1",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 1903939,
+          "start_ticks": 504228880
+        },
+        "host": "a100-1",
+        "gpu": 6,
+        "utc": "2026-11-11T14:51:56.393854+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_B0__move_stapler_pad/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_plain__move_stapler_pad",
+      "task": "move_stapler_pad",
+      "model": "expanded_plain",
+      "assigned_host": "a100-1",
+      "status": "STARTED",
+      "start": {
+        "owner": {
+          "pid": 1903982,
+          "start_ticks": 504229308
+        },
+        "host": "a100-1",
+        "gpu": 7,
+        "utc": "2026-11-11T14:52:00.671897+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/jobs/exec25_expanded_plain__move_stapler_pad/attempt0/job.json",
+          "--gpu",
+          "7"
+        ]
+      },
+      "exits": []
+    },
+    {
+      "name": "exec25_expanded_bn__move_stapler_pad",
+      "task": "move_stapler_pad",
+      "model": "expanded_bn",
+      "assigned_host": "a100-1",
+      "status": "WAIT_IDLE_GPU",
+      "start": {},
+      "exits": []
+    }
+  ],
+  "counts": {
+    "STARTED": 22,
+    "WAIT_IDLE_GPU": 2
+  },
+  "per_host": {
+    "a100-1": 8,
+    "a100-2": 6,
+    "a100-3": 8
+  },
+  "smoke": {
+    "passed": true,
+    "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/beat_block_hammer/episodes/beat_block_hammer/episode000/result.json",
+    "command_indices": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "execute_steps": 25,
+    "episodes": 1,
+    "utc": "2026-11-11T14:51:58.068743+00:00",
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+    "steps": 105,
+    "success": true,
+    "actual_host": "deepx-a100-40g-3"
+  },
+  "node_heartbeats": {
+    "a100-3": "2026-11-11T14:52:03.120222+00:00",
+    "a100-2": "2026-11-11T14:51:51.874858+00:00",
+    "a100-1": "2026-11-11T14:52:00.698136+00:00"
+  },
+  "source_sha256": {
+    "eval/exec25_oldscene_20261111/worker.py": "f340c1e85ecddae8d5f758899071e223b722742d9ef4c08a94cab64b7742703c",
+    "eval/exec25_oldscene_20261111/start_node.py": "152a3dd2118f8bad3af25fa438cf3bd11867ae443a20cefbe5e3d5ff38d68bd6",
+    "eval/exec25_oldscene_20261111/serve.py": "243394eed7432c920129b6c9b44f989f918400eaa45e6ccbd5b5187e573760b4",
+    "eval/exec25_oldscene_20261111/report.py": "198f6466a4bfaa25f4fe8294788069a107e3c93b289f348b7b0ef52bf5404d16",
+    "eval/exec25_oldscene_20261111/register.py": "843fe737d99d1269d48d487b7b2090d3f6d618e8f8df3d01c6146595704d930c",
+    "eval/exec25_oldscene_20261111/launch_job.py": "2ebc9ac65dc7ae1365a0a19d34ad54f384333e4f68a13a49b3beed626283d010",
+    "eval/exec25_oldscene_20261111/controller.py": "4b3af9c507b7c55fa7f541f670b19b6472d5cc57cbef0496b25696ff90e5d3cf",
+    "eval/exec25_oldscene_20261111/common50.py": "0cd934aa5489b58c9bda945a5f03dc16d3f8b9df325171a71c53de6360a0217e",
+    "eval/exec25_oldscene_20261111/check_cpu.py": "4ce9600f54103b931159847aa9ba9d3bdc47de0c21be2f76c57c4cbcf8df3dcc"
+  }
+}

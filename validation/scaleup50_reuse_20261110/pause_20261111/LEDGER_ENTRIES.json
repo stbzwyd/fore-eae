@@ -1,0 +1,36 @@
+[
+  {
+    "evaluation_id": "hist50_expanded_plain_paused_20261111",
+    "name": "历史50×20 execute50 用户暂停",
+    "status": "PAUSED_BY_USER",
+    "eval_machine": "A100-1/2/3",
+    "eval_batch": "scaleup50_reuse_20261110",
+    "seed": 42,
+    "data_change": "扩大16任务CF；旧场景execute50暂停，保留完成场次",
+    "train_machine_batch": "原扩大两臂，未重训",
+    "eval_set_n": "949/1000 completed",
+    "whole": "655/949; 47完整任务",
+    "verdict": "用户暂停非科研失败；两臂分母不同，不直接比较原始比率；×100等待execute25诊断",
+    "observed_utc": "2026-11-11T14:47:26.578085+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/pause_20261111/PAUSED_VERIFIED.json"
+    ]
+  },
+  {
+    "evaluation_id": "hist50_expanded_bn_paused_20261111",
+    "name": "历史50×20 execute50 用户暂停",
+    "status": "PAUSED_BY_USER",
+    "eval_machine": "A100-1/2/3",
+    "eval_batch": "scaleup50_reuse_20261110",
+    "seed": 42,
+    "data_change": "扩大16任务CF；旧场景execute50暂停，保留完成场次",
+    "train_machine_batch": "原扩大两臂，未重训",
+    "eval_set_n": "942/1000 completed",
+    "whole": "635/942; 46完整任务",
+    "verdict": "用户暂停非科研失败；两臂分母不同，不直接比较原始比率；×100等待execute25诊断",
+    "observed_utc": "2026-11-11T14:47:26.578085+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/pause_20261111/PAUSED_VERIFIED.json"
+    ]
+  }
+]

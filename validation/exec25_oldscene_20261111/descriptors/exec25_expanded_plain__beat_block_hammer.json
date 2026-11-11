@@ -1,0 +1,128 @@
+{
+  "name": "exec25_expanded_plain__beat_block_hammer",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "beat_block_hammer",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "checkpoint_step": 9000,
+  "total_optimizer_updates": 10000,
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/beat_block_hammer",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/beat_block_hammer.json",
+    "sha256": "22bfb8cc32db548a93ee7dfe433840b3c47015c001f4f039ffcb9b8b240c4440",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Take the hammer with two-tone handle and hammer the block"
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Use the left arm to grab the plastic handle metal hammer and beat block"
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Grab the nail-driving hammer using the right arm and hit the block"
+      },
+      {
+        "episode": 3,
+        "seed": 100007,
+        "language": "Grab the plastic handle metal hammer using the left arm, then beat the block"
+      },
+      {
+        "episode": 4,
+        "seed": 100008,
+        "language": "Lift the plastic handle metal hammer and hit the block"
+      },
+      {
+        "episode": 5,
+        "seed": 100009,
+        "language": "Pick the plastic handle metal hammer with the right arm and hit the block"
+      },
+      {
+        "episode": 6,
+        "seed": 100010,
+        "language": "Grab the hammer for nails with the right arm and strike block"
+      },
+      {
+        "episode": 7,
+        "seed": 100012,
+        "language": "Grab the hammer with two-tone handle using the right arm and strike the block"
+      },
+      {
+        "episode": 8,
+        "seed": 100013,
+        "language": "Grab the hammer with two-tone handle, then strike the block."
+      },
+      {
+        "episode": 9,
+        "seed": 100014,
+        "language": "Grab the silver hammer and use it to hit"
+      },
+      {
+        "episode": 10,
+        "seed": 100015,
+        "language": "Pick the nail-driving hammer and smash the block"
+      },
+      {
+        "episode": 11,
+        "seed": 100020,
+        "language": "Utilize the left arm to hold the grippy handle hammer and strike."
+      },
+      {
+        "episode": 12,
+        "seed": 100021,
+        "language": "Grab the silver curved hammer head with the left arm and hit the block"
+      },
+      {
+        "episode": 13,
+        "seed": 100022,
+        "language": "Grab the grippy handle hammer using the left arm, then beat the block"
+      },
+      {
+        "episode": 14,
+        "seed": 100023,
+        "language": "Lift the black and yellow hammer grip, then beat the block."
+      },
+      {
+        "episode": 15,
+        "seed": 100025,
+        "language": "Hold the silver hammer then hit the block"
+      },
+      {
+        "episode": 16,
+        "seed": 100026,
+        "language": "Grip the silver hammer firmly and hit the block."
+      },
+      {
+        "episode": 17,
+        "seed": 100027,
+        "language": "Use the left arm to take the hammer for nails and strike"
+      },
+      {
+        "episode": 18,
+        "seed": 100028,
+        "language": "Take the black and yellow hammer grip and smash the block."
+      },
+      {
+        "episode": 19,
+        "seed": 100029,
+        "language": "Pick up the hammer with claw-shaped end and strike the block"
+      }
+    ]
+  },
+  "coverage_group": "EXEC25_OLDSCENE",
+  "coverage_panel": "core8_oldscene",
+  "port_base": 58100,
+  "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck",
+  "assigned_host": "a100-3",
+  "source_marker": "claude-exec25-oldscene-diag-20261111"
+}

@@ -50,7 +50,13 @@ def scope():
     return s
 
 
+def paused():
+    return read(W/'pause_20261111/PAUSE.json').get('status') == 'PAUSED_BY_USER'
+
+
 def allow_new(job, now=None):
+    if paused():
+        return False
     if expired(now) or (W/'deadline_20261111/CLOSED.json').exists():
         return False
     registered = scope()['jobs'].get(job['name'])
@@ -259,6 +265,8 @@ def enforce(host):
 
 
 def watch():
+    if paused():
+        return
     host = 'a100-' + socket.gethostname().rsplit('-', 1)[1]
     assert host in ('a100-1', 'a100-2', 'a100-3')
     out = W/'deadline_20261111/nodes'/host
@@ -267,6 +275,8 @@ def watch():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         scope()
         while True:
+            if paused():
+                return
             result = {}
             try:
                 if expired():

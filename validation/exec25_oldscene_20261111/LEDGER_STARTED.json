@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "exec25_oldscene_20261111",
+  "name": "旧场景core8执行25步三模型诊断",
+  "status": "SMOKE_PASSED_RUNNING",
+  "eval_machine": "A100-1/2/3，同任务三模型同节点",
+  "eval_batch": "exec25_oldscene_20261111",
+  "seed": "B0/expanded plain/bn s42",
+  "data_change": "无训练；与hist50仅执行50→25；保留原scene/noise/denoise10/horizon50/step_limit",
+  "train_machine_batch": "现成B0 30000；扩大两臂9000",
+  "eval_set_n": "24jobs×20=480场；冒烟1场完成",
+  "whole": "完整比较待全部完成，不用1场成功作性能结论",
+  "verdict": "实际command_index [0,25,50,75,100]；通过后自动并行；×100等待",
+  "observed_utc": "2026-11-11T14:51:58.068743+00:00",
+  "sources": [
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/MANIFEST.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/CPU_CHECK.json",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/SMOKE.json"
+  ]
+}

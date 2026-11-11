@@ -1,0 +1,128 @@
+{
+  "name": "exec25_expanded_plain__blocks_ranking_size",
+  "model": "expanded_plain",
+  "interface": "raw_prefix",
+  "task": "blocks_ranking_size",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "checkpoint_step": 9000,
+  "total_optimizer_updates": 10000,
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/blocks_ranking_size",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/blocks_ranking_size.json",
+    "sha256": "9b0af6f03c11f9d2d893f18c6a724274afaf61059407b8420013dbb7a49ca5b8",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Position small block, then medium block, then large block at the center by size."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Place large block, medium block, and small block at the center and sort them from largest to smallest."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Bring large block, medium block, small block to the table's center and position them left to right."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Transfer large block, medium block, small block to the center, aligning from largest to smallest."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Relocate large block, medium block, and small block to the center and arrange them by size."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Bring large block, medium block, and small block to the center, sorting largest to smallest."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Use the left arm, the right arm, the left arm to place large block, medium block, and small block by size at the center."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Move large block with the right arm, medium block with the left arm, and small block with the left arm to arrange them."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Bring large block, medium block, and small block to the center, sorting largest to smallest."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Place large block, medium block, and small block at the center and sort them from largest to smallest."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Take large block with the right arm, medium block with the right arm, and small block with the right arm to the middle."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use the right arm, the left arm, and the left arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Position large block, medium block, and small block centrally, ordered from largest to smallest."
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Grab large block, medium block, and small block and align them by size at the center."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Use the right arm, the right arm, and the left arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Organize large block, medium block, and small block centrally, with the largest leftmost."
+      }
+    ]
+  },
+  "coverage_group": "EXEC25_OLDSCENE",
+  "coverage_panel": "core8_oldscene",
+  "port_base": 58100,
+  "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck",
+  "assigned_host": "a100-1",
+  "source_marker": "claude-exec25-oldscene-diag-20261111"
+}

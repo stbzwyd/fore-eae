@@ -1,0 +1,128 @@
+{
+  "name": "exec25_expanded_bn__click_alarmclock",
+  "model": "expanded_bn",
+  "interface": "bottleneck",
+  "task": "click_alarmclock",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "checkpoint_step": 9000,
+  "total_optimizer_updates": 10000,
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/click_alarmclock",
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "historical_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 25,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261010_v14_benchmarks/evaluation/20261013_padding20/scene_panels/clean/click_alarmclock.json",
+    "sha256": "ee4d9012a23baaa4ddc306379aab1b6a4464cd42bb812a4db428bc3cea2746dc",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Tap the digital screen alarm-clock's top button with the left arm"
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Use the left arm to tap the alarm-clock with rounded edges's top button center"
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Push the button on the compact alarm-clock's top center."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Push the top button of the smooth black alarm-clock using the left arm"
+      },
+      {
+        "episode": 4,
+        "seed": 100007,
+        "language": "Use the left arm to click the top of the alarm-clock with rounded edges"
+      },
+      {
+        "episode": 5,
+        "seed": 100008,
+        "language": "Use the left arm to press the center top of the blue clock with green stripe"
+      },
+      {
+        "episode": 6,
+        "seed": 100009,
+        "language": "Push the central button on the alarm-clock with rounded edges's top side."
+      },
+      {
+        "episode": 7,
+        "seed": 100010,
+        "language": "Press the top middle button of the small alarm-clock"
+      },
+      {
+        "episode": 8,
+        "seed": 100011,
+        "language": "Press the top button in the small clock with rounded edges's center."
+      },
+      {
+        "episode": 9,
+        "seed": 100012,
+        "language": "Push the center area of the digital screen alarm-clock's top"
+      },
+      {
+        "episode": 10,
+        "seed": 100013,
+        "language": "Point the right arm to press the button of the digital screen alarm-clock."
+      },
+      {
+        "episode": 11,
+        "seed": 100014,
+        "language": "Press the top button in the black alarm-clock's center."
+      },
+      {
+        "episode": 12,
+        "seed": 100015,
+        "language": "Activate the compact alarm-clock by clicking its top button"
+      },
+      {
+        "episode": 13,
+        "seed": 100016,
+        "language": "Activate the rectangular alarm-clock by clicking its top button"
+      },
+      {
+        "episode": 14,
+        "seed": 100018,
+        "language": "Press the center top button of the small alarm-clock"
+      },
+      {
+        "episode": 15,
+        "seed": 100019,
+        "language": "Use the left arm to press the white-faced alarm clock's top center button."
+      },
+      {
+        "episode": 16,
+        "seed": 100020,
+        "language": "Click the top center button of the clock with black hands"
+      },
+      {
+        "episode": 17,
+        "seed": 100021,
+        "language": "Push the top button on the black matte alarm-clock"
+      },
+      {
+        "episode": 18,
+        "seed": 100022,
+        "language": "Use the left arm to click the top of the palm-sized alarm-clock"
+      },
+      {
+        "episode": 19,
+        "seed": 100023,
+        "language": "Click the alarm-clock with digital display's top center button using the right arm."
+      }
+    ]
+  },
+  "coverage_group": "EXEC25_OLDSCENE",
+  "coverage_panel": "core8_oldscene",
+  "port_base": 58100,
+  "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck",
+  "assigned_host": "a100-2",
+  "source_marker": "claude-exec25-oldscene-diag-20261111"
+}

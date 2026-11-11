@@ -1,0 +1,667 @@
+{
+  "status": "REGISTERED",
+  "source_marker": "claude-exec25-oldscene-diag-20261111",
+  "jobs": [
+    {
+      "name": "exec25_B0__beat_block_hammer",
+      "model": "B0",
+      "task": "beat_block_hammer",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/beat_block_hammer/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        0,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_plain__beat_block_hammer",
+      "model": "expanded_plain",
+      "task": "beat_block_hammer",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/beat_block_hammer/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        0,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_bn__beat_block_hammer",
+      "model": "expanded_bn",
+      "task": "beat_block_hammer",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/beat_block_hammer/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        0,
+        2
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_B0__blocks_ranking_size",
+      "model": "B0",
+      "task": "blocks_ranking_size",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/blocks_ranking_size/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        1,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_plain__blocks_ranking_size",
+      "model": "expanded_plain",
+      "task": "blocks_ranking_size",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/blocks_ranking_size/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        1,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_bn__blocks_ranking_size",
+      "model": "expanded_bn",
+      "task": "blocks_ranking_size",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/blocks_ranking_size/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        1,
+        2
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_B0__click_alarmclock",
+      "model": "B0",
+      "task": "click_alarmclock",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/click_alarmclock/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        2,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_plain__click_alarmclock",
+      "model": "expanded_plain",
+      "task": "click_alarmclock",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/click_alarmclock/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        2,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_bn__click_alarmclock",
+      "model": "expanded_bn",
+      "task": "click_alarmclock",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/click_alarmclock/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        2,
+        2
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_B0__click_bell",
+      "model": "B0",
+      "task": "click_bell",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/click_bell/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        3,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_plain__click_bell",
+      "model": "expanded_plain",
+      "task": "click_bell",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/click_bell/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        3,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_bn__click_bell",
+      "model": "expanded_bn",
+      "task": "click_bell",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/click_bell/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        3,
+        2
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_B0__handover_block",
+      "model": "B0",
+      "task": "handover_block",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/handover_block/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        4,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_plain__handover_block",
+      "model": "expanded_plain",
+      "task": "handover_block",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/handover_block/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        4,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_bn__handover_block",
+      "model": "expanded_bn",
+      "task": "handover_block",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/handover_block/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        4,
+        2
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_B0__move_can_pot",
+      "model": "B0",
+      "task": "move_can_pot",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_can_pot/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        5,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_plain__move_can_pot",
+      "model": "expanded_plain",
+      "task": "move_can_pot",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_can_pot/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        5,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_bn__move_can_pot",
+      "model": "expanded_bn",
+      "task": "move_can_pot",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_can_pot/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        5,
+        2
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_B0__move_pillbottle_pad",
+      "model": "B0",
+      "task": "move_pillbottle_pad",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_pillbottle_pad/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        6,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_plain__move_pillbottle_pad",
+      "model": "expanded_plain",
+      "task": "move_pillbottle_pad",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_pillbottle_pad/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        6,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_bn__move_pillbottle_pad",
+      "model": "expanded_bn",
+      "task": "move_pillbottle_pad",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_pillbottle_pad/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        6,
+        2
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_B0__move_stapler_pad",
+      "model": "B0",
+      "task": "move_stapler_pad",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_stapler_pad/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        7,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_B0__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_plain__move_stapler_pad",
+      "model": "expanded_plain",
+      "task": "move_stapler_pad",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_stapler_pad/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        7,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_plain__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    },
+    {
+      "name": "exec25_expanded_bn__move_stapler_pad",
+      "model": "expanded_bn",
+      "task": "move_stapler_pad",
+      "group": "EXEC25_OLDSCENE",
+      "panel": "core8_oldscene",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_stapler_pad/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        -5,
+        7,
+        2
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/exec25_oldscene_20261111/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/descriptors/exec25_expanded_bn__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Same historical core8 scenes; isolate execution25 versus execution50; B0/plain/bottleneck"
+    }
+  ],
+  "counts": {
+    "registered": 24,
+    "models": 3,
+    "tasks": 8,
+    "scenes_per_task": 20,
+    "new_episodes": 480
+  },
+  "same_task_models_same_assigned_host": true,
+  "smoke_job": "exec25_B0__beat_block_hammer",
+  "execute_steps": 25,
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "fresh_test": false,
+  "change_only": "execute_steps50_to25; checkpoints, original scenes, instruction, noise function, native step limit and action horizon retained"
+}
