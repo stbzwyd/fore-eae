@@ -1,0 +1,117 @@
+{
+  "utc": "2026-11-11T02:16:52.625202+00:00",
+  "historical_single_model_gpu_hours": 120.86365320376547,
+  "two_models_gpu_hours": 241.72730640753093,
+  "task_hours_range": [
+    1.006111270259652,
+    1.8825471066692585,
+    6.404628201290293
+  ],
+  "longest_tasks": [
+    [
+      "hanging_mug",
+      6.404628201290293
+    ],
+    [
+      "put_bottles_dustbin",
+      6.0946634771702035
+    ],
+    [
+      "blocks_ranking_size",
+      5.672030298037118
+    ],
+    [
+      "stack_blocks_three",
+      4.982753889825997
+    ],
+    [
+      "stack_bowls_three",
+      4.405440868159575
+    ],
+    [
+      "put_object_cabinet",
+      4.26226650308934
+    ],
+    [
+      "place_cans_plasticbox",
+      4.173200494384315
+    ],
+    [
+      "place_can_basket",
+      3.905320751996349
+    ],
+    [
+      "blocks_ranking_rgb",
+      3.8190760747329073
+    ],
+    [
+      "handover_block",
+      3.802530713849442
+    ]
+  ],
+  "allocated_host_gpu_hours": {
+    "a100-1": 73.61075556995375,
+    "a100-2": 77.54903400958749,
+    "a100-3": 90.56751682798973
+  },
+  "current": [
+    {
+      "name": "hist50_expanded_plain__adjust_bottle",
+      "host": "a100-1",
+      "episodes": 13,
+      "seconds": 1338.2989175617695,
+      "old_seconds_same_prefix": 3340.036760771647,
+      "ratio": 0.4006838886565377,
+      "first_s": 147.91414452157915,
+      "mean_postfirst": 99.19873108668253,
+      "successes": 13
+    },
+    {
+      "name": "hist50_expanded_bn__adjust_bottle",
+      "host": "a100-1",
+      "episodes": 13,
+      "seconds": 1336.6103576850146,
+      "old_seconds_same_prefix": 3340.036760771647,
+      "ratio": 0.40017833737141806,
+      "first_s": 147.72883625421673,
+      "mean_postfirst": 99.07346011923316,
+      "successes": 13
+    },
+    {
+      "name": "hist50_expanded_plain__beat_block_hammer",
+      "host": "a100-2",
+      "episodes": 6,
+      "seconds": 671.8019316699356,
+      "old_seconds_same_prefix": 1194.4452267284505,
+      "ratio": 0.5624384581534817,
+      "first_s": 157.96341019496322,
+      "mean_postfirst": 102.76770429499447,
+      "successes": 6
+    },
+    {
+      "name": "hist50_expanded_plain__blocks_ranking_size",
+      "host": "a100-1",
+      "episodes": 1,
+      "seconds": 490.9098126301542,
+      "old_seconds_same_prefix": 683.4655990311876,
+      "ratio": 0.7182655766815752,
+      "first_s": 490.9098126301542,
+      "mean_postfirst": null,
+      "successes": 1
+    },
+    {
+      "name": "hist50_expanded_plain__dump_bin_bigbin",
+      "host": "a100-1",
+      "episodes": 4,
+      "seconds": 772.1261875424534,
+      "old_seconds_same_prefix": 1264.3332324340008,
+      "ratio": 0.6106983252002427,
+      "first_s": 165.43064349889755,
+      "mean_postfirst": 202.23184801451862,
+      "successes": 4
+    }
+  ],
+  "completed_episodes": 37,
+  "history_count": 1000,
+  "historical_same_protocol": true
+}

@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-11T02:18:58.220192+00:00",
+  "timezone": "Asia/Shanghai",
+  "snapshot_beijing": "2026-11-11 10:15",
+  "r1_bn": {
+    "trained_at_beijing": "2026-11-11 09:01",
+    "received_bytes": 8347841940,
+    "total_checkpoint_bytes_approx": 12440391567,
+    "transfer_eta_beijing": "2026-11-11 11:00–11:30",
+    "plain_reference_duration_hours": {
+      "core160": 7.58,
+      "held160": 6.33,
+      "blank80_original": 3.75,
+      "blank80_empty": 4.64
+    },
+    "core160_eta_beijing": "2026-11-11 19:00–22:00",
+    "remaining_main_panels_eta_beijing": "2026-11-11夜间至2026-11-12上午"
+  },
+  "hist50": {
+    "registered_episodes": 2000,
+    "running_jobs_at_1013": 7,
+    "historical_single_model_gpu_hours": 120.9,
+    "historical_double_model_gpu_hours": 241.7,
+    "current_observed_runtime_ratio_to_historical_by_task": {
+      "adjust_bottle": 0.4,
+      "beat_block_hammer": 0.56,
+      "dump_bin_bigbin": 0.61,
+      "blocks_ranking_size_first_episode": 0.72
+    },
+    "working_gpu_hours_estimate": [
+      120,
+      190
+    ],
+    "first_multitask_results_eta_beijing": "2026-11-11下午",
+    "complete_eta_beijing": "2026-11-12白天至晚上",
+    "host_binding_issue": "RESOLVED：32未开始作业成对改派A100-1十任务/A100-2六任务；三机CPU队列重载完成，0 GPU信号，原descriptor不变",
+    "scope": "估计受不同任务耗时与高优先R1竞争影响；不把瓶子任务速度当50任务均速",
+    "reroute_receipt": "validation/eta_20261111_1015/PAIR_PLACEMENT_DEPLOYED.json"
+  }
+}
