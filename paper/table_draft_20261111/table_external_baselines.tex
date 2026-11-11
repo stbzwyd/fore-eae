@@ -1,0 +1,62 @@
+% Main benchmark tables. Published scores and local evaluations are separated.
+% These blocks can be \input into either supplied paper template.
+\begin{table}[ht]
+\centering
+\caption{\textbf{RoboTwin 50-task comparison.} Success rates (\%). The upper
+block contains official Clean2Clean/Clean2Random leaderboard references [R1].
+The lower block is our additional-CF-data setting; its 50-task results are
+pending. The blocks differ in training data and evaluation budget.}
+\label{tab:robotwin-main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Method & Training / evaluation & Clean & Randomized & Average \\
+\midrule
+\multicolumn{5}{l}{\textit{Published: 2,500 clean demos; 100 trials/task; multi-task policies}} \\
+$\pi_{0.5}$ & Official leaderboard & 70.66 & 46.00 & 58.33 \\
+X-VLA & Official leaderboard & 67.96 & 20.95 & 44.46 \\
+\midrule
+\multicolumn{5}{l}{\textit{Our matched setting: base data + same CF package; 20 trials/task}} \\
+$\pi_{0.5}$ plain & Expanded CF / local & -- & -- & -- \\
+\textbf{Dual-route interface} & Expanded CF / local & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Clean 50-task evaluation is in progress. Randomized 50-task evaluation is not
+part of the current frozen run list. Core160 and Hard3 scores must not fill
+these cells. Cross-block differences do not isolate an architecture effect;
+the matched lower block does. B0 is a locally fine-tuned model and is not the
+official leaderboard checkpoint.
+\end{minipage}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{LIBERO comparison.} Published reference success rates (\%)
+from OpenVLA-OFT [R2] and official openpi [R3]. The local matched comparison
+has not yet been run.}
+\label{tab:libero-main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Method & Spatial & Object & Goal & Long & Average \\
+\midrule
+\multicolumn{6}{l}{\textit{Published references; original training recipes}} \\
+$\pi_0$ [R2] & 96.8 & 98.8 & 95.8 & 85.2 & 94.2 \\
+OpenVLA-OFT (per-suite) [R2] & 97.6 & 98.4 & 97.9 & 94.5 & 97.1 \\
+OpenVLA-OFT (all-suite) [R2] & 97.7 & 98.0 & 96.1 & 95.3 & 96.8 \\
+$\pi_{0.5}$ (official, 30k) [R3] & 98.8 & 98.2 & 98.0 & 92.4 & 96.85 \\
+\midrule
+\multicolumn{6}{l}{\textit{Local matched recipe; identical standard LIBERO data}} \\
+$\pi_{0.5}$ plain & -- & -- & -- & -- & -- \\
+\textbf{Dual-route interface} & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Per-suite OFT uses a separate policy for each suite; all-suite OFT uses one
+policy for all four. Published averages retain source precision/rounding.
+No local result or new training is implied by a placeholder row.
+\end{minipage}
+\end{table}

@@ -11639,3 +11639,10 @@ R1在H20-2 main正常，18:42 plain3710/9000、bn880/9000，finite且主段首20
 core原作业06:58:20Z完成前3任务60场后正常handoff，旧GPU进程已退出。A100-1 GPU4/7两个分片正在执行，另外3个等待真空卡。为优先利用A100-2接续空卡，将尚未STARTED的move_can_pot通过runtime overlay改派A100-2；原MANIFEST/descriptor SHA、checkpoint、场景、噪声及160场总量不变。改派检查时GPU6已经被历史50的expanded_plain/blocks_ranking_rgb合法领取，未停止它。改派项保持PENDING并优先下一张空卡，不能报成已运行。A100-2历史50的CPU派工已恢复，重载前后GPU PID集合相同；其余两个move分片仍在A100-1候卡。
 
 依据：`validation/experiment_freeze_20261111/live_verify_0658/`下 `a100-1.json`、`a100-2.json`、`LIVE_CHECK.json`、`PROGRESS_FINAL.json`、`CORE.json`。仅执行现有实验的运行修复，没有恢复IOQ或新增面板/训练。
+
+
+## GPT 2026-11-11 15:29 北京：按师兄LaTeX格式整理主结果与baseline表
+
+<!-- gpt-paper-baseline-tables-20261111 -->
+
+用户要求按本机 InterVLA-A1.5.zip、InternW0.zip 排版，并加入其他baseline比较。已生成 `paper/table_draft_20261111/main.pdf`（3页5表）及可直接input的LaTeX。公开π0/π0.5/OpenVLA/OFT/X-VLA数字引用官方仓库、原论文或官方榜；我们缺失的LIBERO/Plus及未完50任务保留空格，不把core160/hard3代填官方50任务。两张已有结果表由版本化JSON生成，包括s43较小增益、held160下降、小数据P9000其他motion=4/6等现象。师兄源码只保存在本地references，不发布。未新开训练或评测，冻结规则保持。交付本机副本在 `~/workspace/fore/relay/paper_tables_20261111/FORE_tables_20261111/main.pdf`。

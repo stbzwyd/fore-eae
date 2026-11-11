@@ -1,0 +1,39 @@
+\begin{table}[ht]
+\centering
+\caption{\textbf{Fine-grained instruction following on CF-held-out tasks.}
+Each cell gives successful rows in evaluation-noise repeats $r_0/r_1$;
+the denominator in each column applies separately to each repeat.}
+\label{tab:held-e0}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\makecell{CF package\\/ training seed} & Method & \makecell{Arm\\/73} &
+\makecell{Object\\/78} & \makecell{Grasp$\to$Push\\/220} &
+\makecell{Other motion\\/80} & \makecell{Original step\\/820} \\
+\midrule
+0 / 42 & B0 & 1 / 1 & 13 / 13 & 12 / 10 & 0 / 0 & 644 / 646 \\
+\midrule
+8 / 42 & Plain & 65 / 66 & 31 / 30 & 53 / 60 & 4 / 6 & 671 / 673 \\
+8 / 42 & Dual-route & 48 / 49 & 27 / 29 & 89 / 86 & 0 / 0 & 672 / 668 \\
+\midrule
+8 / 43 & Plain & 64 / 64 & 26 / 26 & 74 / 70 & 0 / 0 & 674 / 674 \\
+8 / 43 & Dual-route & 69 / 70 & 33 / 33 & 86 / 77 & 0 / 0 & 672 / 670 \\
+\midrule
+16 / 42 & Plain & 73 / 73 & 45 / 48 & 98 / 96 & 0 / 0 & 665 / 665 \\
+16 / 42 & Dual-route & 73 / 73 & 49 / 48 & 80 / 88 & 2 / 0 & 660 / 663 \\
+\midrule
+35 / 42 & Plain & 63 / 63 & 43 / 43 & 95 / 100 & 8 / 7 & 665 / 664 \\
+35 / 42 & Dual-route & 73 / 73 & 51 / 51 & 88 / 88 & 3 / 3 & 652 / 650 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Held-out refers to CF demonstrations, not standard task demonstrations.
+The two numbers in each cell are noise repeats, not two training seeds.
+Multiple instruction rows may share a scene; row counts are not independent
+scene counts. B0 is the RoboTwin-finetuned $\pi_{0.5}$ checkpoint, not the
+unadapted public model. Plain/Dual rows use the 9000-step main-stage checkpoint.
+In particular, small-data s42 Plain has 4/6 successful other-motion rows;
+these entries must not be replaced by zero.
+\end{minipage}
+\end{table}

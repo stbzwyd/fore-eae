@@ -1,0 +1,134 @@
+{
+  "retrieved_utc": "2026-11-11T07:28:35.454053+00:00",
+  "robotwin": {
+    "source": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
+    "setting_source": "https://robotwin-platform.github.io/leaderboard",
+    "train": "50 clean demos x 50 tasks",
+    "eval": "100 trials per task, clean/randomized",
+    "columns": [
+      "clean",
+      "randomized",
+      "average"
+    ],
+    "rows": {
+      "pi05_cotrain": [
+        70.66,
+        46.0,
+        58.33
+      ],
+      "xvla_cotrain": [
+        67.96,
+        20.95,
+        44.46
+      ]
+    },
+    "average_note": "Arithmetic mean of the displayed clean/randomized percentages, half-up rounding.",
+    "source_json_sha256": "cef0b796937800e7b3de0565a3925da09a20b961bc291be9b0d825379336db73"
+  },
+  "libero": {
+    "columns": [
+      "spatial",
+      "object",
+      "goal",
+      "long",
+      "average"
+    ],
+    "rows": [
+      {
+        "method": "pi0",
+        "values": [
+          96.8,
+          98.8,
+          95.8,
+          85.2,
+          94.2
+        ],
+        "source": "https://arxiv.org/html/2502.19645v2",
+        "table": "I"
+      },
+      {
+        "method": "openvla_oft_per_suite",
+        "values": [
+          97.6,
+          98.4,
+          97.9,
+          94.5,
+          97.1
+        ],
+        "source": "https://arxiv.org/html/2502.19645v2",
+        "table": "I"
+      },
+      {
+        "method": "openvla_oft_all_suite",
+        "values": [
+          97.7,
+          98.0,
+          96.1,
+          95.3,
+          96.8
+        ],
+        "source": "https://arxiv.org/html/2502.19645v2",
+        "table": "XIV"
+      },
+      {
+        "method": "pi05_official_30k",
+        "values": [
+          98.8,
+          98.2,
+          98.0,
+          92.4,
+          96.85
+        ],
+        "source": "https://github.com/Physical-Intelligence/openpi/blob/main/examples/libero/README.md"
+      }
+    ]
+  },
+  "libero_plus": {
+    "source": "https://arxiv.org/html/2510.13626v3#S6.T2",
+    "table": "2",
+    "columns": [
+      "camera",
+      "robot",
+      "language",
+      "light",
+      "background",
+      "noise",
+      "layout",
+      "total"
+    ],
+    "rows": {
+      "openvla": [
+        0.8,
+        3.5,
+        23.0,
+        8.1,
+        34.8,
+        15.2,
+        28.5,
+        15.6
+      ],
+      "pi0": [
+        13.8,
+        6.0,
+        58.8,
+        85.0,
+        81.4,
+        79.0,
+        68.9,
+        53.6
+      ],
+      "openvla_oft": [
+        56.4,
+        31.9,
+        79.5,
+        88.7,
+        93.3,
+        75.8,
+        74.2,
+        69.6
+      ]
+    },
+    "total_note": "Retain source aggregate; do not average the seven category values."
+  },
+  "status": "Published references only. No new local evaluation launched. Local baseline/method rows stay null until evaluated."
+}
