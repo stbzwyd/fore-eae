@@ -1,0 +1,117 @@
+{
+  "utc": "2026-11-11T06:58:20.684989+00:00",
+  "status": "ORIGINAL_TASK_FINISHED_REMAINDER_DELEGATED",
+  "task_completed": "click_alarmclock",
+  "identities": [
+    {
+      "pid": 78680,
+      "start_ticks": 500036465,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+        "--directory",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0",
+        "--",
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+        "--gpu",
+        "6"
+      ]
+    },
+    {
+      "pid": 78740,
+      "start_ticks": 500036621,
+      "ppid": 78686,
+      "uid": 1007,
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+        "--checkpoint",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+        "--variant",
+        "check",
+        "--port",
+        "52266",
+        "--ready",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/server6_ready.json",
+        "--interface",
+        "bottleneck",
+        "--queries",
+        "32"
+      ]
+    },
+    {
+      "pid": 84956,
+      "start_ticks": 500052162,
+      "ppid": 78686,
+      "uid": 1007,
+      "argv": [
+        "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bn42_continue_20261106/worker.py",
+        "--spec",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/spec.json",
+        "--shard",
+        "0",
+        "--num-shards",
+        "1",
+        "--port",
+        "52266"
+      ]
+    },
+    {
+      "pid": 78686,
+      "start_ticks": 500036478,
+      "ppid": 78680,
+      "uid": 1007,
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+        "--gpu",
+        "6"
+      ]
+    }
+  ],
+  "original_started": {
+    "owner": {
+      "pid": 78680,
+      "start_ticks": 500036465
+    },
+    "host": "a100-2",
+    "gpu": 6,
+    "utc": "2026-11-11T03:13:07.840682+00:00",
+    "command": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-B",
+      "-u",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+      "--job",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+      "--gpu",
+      "6"
+    ]
+  },
+  "scientific_failure": false,
+  "utc_completed": "2026-11-11T06:58:20.711295+00:00",
+  "signals_sent": [
+    78740,
+    84956,
+    78686,
+    78680
+  ],
+  "results_preserved": true
+}

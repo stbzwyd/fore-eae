@@ -1,0 +1,475 @@
+{
+  "utc": "2026-11-11T06:58:29.675826+00:00",
+  "PLAN": {
+    "utc": "2026-11-11T06:33:24.900441+00:00",
+    "parent": {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0",
+      "model": "nocf_20261110_bn_s42",
+      "group": "CLOSED_LOOP",
+      "panel": "core160",
+      "kind": "e1",
+      "purpose": "R1 no-CF execution matched control",
+      "priority": [
+        2,
+        21
+      ],
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__core160_r0.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": true,
+      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/summary.json",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__core160_r0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    "parent_descriptor_sha256": "e6ab88cf603c0fb232af9550f93095ddde9dc382f049fcee72bb94824b1387f8",
+    "current_task": "click_alarmclock",
+    "done_at_registration": {
+      "beat_block_hammer": 20,
+      "blocks_ranking_size": 20,
+      "click_alarmclock": 3,
+      "click_bell": 0,
+      "handover_block": 0,
+      "move_can_pot": 0,
+      "move_pillbottle_pad": 0,
+      "move_stapler_pad": 0
+    },
+    "original_out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0",
+    "original_host": "a100-2",
+    "original_started": {
+      "owner": {
+        "pid": 78680,
+        "start_ticks": 500036465
+      },
+      "host": "a100-2",
+      "gpu": 6,
+      "utc": "2026-11-11T03:13:07.840682+00:00",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+        "--gpu",
+        "6"
+      ]
+    },
+    "remaining_tasks": [
+      "click_bell",
+      "handover_block",
+      "move_can_pot",
+      "move_pillbottle_pad",
+      "move_stapler_pad"
+    ],
+    "protocol": "Same checkpoint, core160 scenes, episodes20-39, replicate0, execute25; only execution partition changes",
+    "original_results_preserved": true
+  },
+  "HANDOFF": {
+    "utc": "2026-11-11T06:58:20.684989+00:00",
+    "status": "ORIGINAL_TASK_FINISHED_REMAINDER_DELEGATED",
+    "task_completed": "click_alarmclock",
+    "identities": [
+      {
+        "pid": 78680,
+        "start_ticks": 500036465,
+        "ppid": 1,
+        "uid": 1007,
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+          "--directory",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0",
+          "--",
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      },
+      {
+        "pid": 78740,
+        "start_ticks": 500036621,
+        "ppid": 78686,
+        "uid": 1007,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py",
+          "--checkpoint",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+          "--variant",
+          "check",
+          "--port",
+          "52266",
+          "--ready",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/server6_ready.json",
+          "--interface",
+          "bottleneck",
+          "--queries",
+          "32"
+        ]
+      },
+      {
+        "pid": 84956,
+        "start_ticks": 500052162,
+        "ppid": 78686,
+        "uid": 1007,
+        "argv": [
+          "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bn42_continue_20261106/worker.py",
+          "--spec",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/spec.json",
+          "--shard",
+          "0",
+          "--num-shards",
+          "1",
+          "--port",
+          "52266"
+        ]
+      },
+      {
+        "pid": 78686,
+        "start_ticks": 500036478,
+        "ppid": 78680,
+        "uid": 1007,
+        "argv": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      }
+    ],
+    "original_started": {
+      "owner": {
+        "pid": 78680,
+        "start_ticks": 500036465
+      },
+      "host": "a100-2",
+      "gpu": 6,
+      "utc": "2026-11-11T03:13:07.840682+00:00",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+        "--gpu",
+        "6"
+      ]
+    },
+    "scientific_failure": false,
+    "utc_completed": "2026-11-11T06:58:20.711295+00:00",
+    "signals_sent": [
+      78740,
+      84956,
+      78686,
+      78680
+    ],
+    "results_preserved": true
+  },
+  "HANDOFF_ERROR": null,
+  "MERGE": {
+    "utc": "2026-11-11T06:58:08.529411+00:00",
+    "status": "PARTIAL",
+    "summary": {
+      "name": "closed1110_nocf_20261110_bn_s42__core160_r0",
+      "complete": false,
+      "episodes": 74,
+      "expected": 160,
+      "successes": 59,
+      "success_rate": 0.7972972972972973,
+      "calls": 1080,
+      "aborts": 0,
+      "abort_rate_per_call": 0.0,
+      "tasks": {
+        "beat_block_hammer": {
+          "done": 20,
+          "successes": 18
+        },
+        "blocks_ranking_size": {
+          "done": 20,
+          "successes": 9
+        },
+        "click_alarmclock": {
+          "done": 19,
+          "successes": 18
+        },
+        "click_bell": {
+          "done": 13,
+          "successes": 12
+        },
+        "handover_block": {
+          "done": 2,
+          "successes": 2
+        },
+        "move_can_pot": {
+          "done": 0,
+          "successes": 0
+        },
+        "move_pillbottle_pad": {
+          "done": 0,
+          "successes": 0
+        },
+        "move_stapler_pad": {
+          "done": 0,
+          "successes": 0
+        }
+      },
+      "time": 1794380288.500869
+    },
+    "shard_rows": [
+      {
+        "task": "click_bell",
+        "episode": 20,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode020/result.json",
+        "sha256": "2b216962f734965c9fd2c92afda1ca86ff67c215f8273eb67db3612fcc1280a6",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 21,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode021/result.json",
+        "sha256": "a1a27b4206608343bdfdf8ebf0c1f41b97756e98110330568475c2ca5c128dd1",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 22,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode022/result.json",
+        "sha256": "5f787f369e9d29d7285fc8d62addcb60fce3ea4ea119ee77cf1f6b1ef39549f7",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 23,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode023/result.json",
+        "sha256": "2c7208cceee4bb89ebf80474b804abfbd3380f4fefc1f9d260b6057404075db5",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 24,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode024/result.json",
+        "sha256": "e19b136c463460b29c3686324b51627949ed4972b5c1935c98af58d46f9f5e0a",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 25,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode025/result.json",
+        "sha256": "4d1c4c07e70cd8f5de90b483f31c5388021fdc6efe172c65de56427cdb5b9ae6",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 26,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode026/result.json",
+        "sha256": "5ffbc406a8975394971341d45984dbca01eacdcaa1a5a2d7a0619cfd8f064768",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 27,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode027/result.json",
+        "sha256": "a79f0c54f600d1e22c5f7bd9824bcc04b95d5c5fe385394aa8bc0978e0311287",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 28,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode028/result.json",
+        "sha256": "dc60154434fd79aa06055e56fae3a340e92cb2ea594068311ee508b9c5cb22f8",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 29,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode029/result.json",
+        "sha256": "70970afa611cd84de977756f5c96c8cddc6826b1ab3246f4a61cc71607f4aecf",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 30,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode030/result.json",
+        "sha256": "5c391405b996556363f77869e0cad9079467bf85b7bd37cad9fbd5f5e102100f",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 31,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode031/result.json",
+        "sha256": "c6f8b60f5d2b18aadbd709ce8e0b26b0a6e07145d35b5fc50fb297bd65284471",
+        "host": "a100-1"
+      },
+      {
+        "task": "click_bell",
+        "episode": 32,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/click_bell/episode032/result.json",
+        "sha256": "75fbbe9080c71b4fd3bc33a7235bfbc38c9bf44ff4d95d868a8157e39cd6edc6",
+        "host": "a100-1"
+      },
+      {
+        "task": "handover_block",
+        "episode": 20,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/handover_block/episode020/result.json",
+        "sha256": "e8f47e25fcb86b57c1693875617cc249e4b5434bb053a03c481efdeed3b8eea4",
+        "host": "a100-1"
+      },
+      {
+        "task": "handover_block",
+        "episode": 21,
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/handover_block/episode021/result.json",
+        "sha256": "5edd3c0f9a4bcb6dc53913136c8ecc3fddcfc5b3265875b8a94deaeff2ba3dd8",
+        "host": "a100-1"
+      }
+    ],
+    "unique_task_episode": true
+  },
+  "jobs": [
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+      "terminal": null,
+      "attempts": [
+        {
+          "dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0",
+          "STARTED": {
+            "owner": {
+              "pid": 1513814,
+              "start_ticks": 501244812
+            },
+            "host": "a100-1",
+            "gpu": 4,
+            "utc": "2026-11-11T06:34:35.705710+00:00",
+            "command": [
+              "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+              "-B",
+              "-u",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+              "--job",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0/job.json",
+              "--gpu",
+              "4"
+            ]
+          },
+          "EXIT": null,
+          "log_tail": ""
+        }
+      ],
+      "summary": null,
+      "worker_status": {
+        "worker0.json": {
+          "phase": "evaluating",
+          "task": "click_bell",
+          "episode": 33,
+          "commands": 200,
+          "calls": 8,
+          "completed": 13,
+          "time": 1794380308.9779046
+        }
+      },
+      "log_tails": {
+        "sim0.log": "400\u001b[0m\nstep: \u001b[92m40 / 400\u001b[0m\nstep: \u001b[92m41 / 400\u001b[0m\nstep: \u001b[92m42 / 400\u001b[0m\nstep: \u001b[92m43 / 400\u001b[0m\nstep: \u001b[92m44 / 400\u001b[0m\nstep: \u001b[92m45 / 400\u001b[0m\nstep: \u001b[92m46 / 400\u001b[0m\nstep: \u001b[92m47 / 400\u001b[0m\nstep: \u001b[92m48 / 400\u001b[0m\nstep: \u001b[92m49 / 400\u001b[0m\nstep: \u001b[92m50 / 400\u001b[0m\nstep: \u001b[92m51 / 400\u001b[0m\nstep: \u001b[92m52 / 400\u001b[0m\nstep: \u001b[92m53 / 400\u001b[0m\nstep: \u001b[92m54 / 400\u001b[0m\nstep: \u001b[92m55 / 400\u001b[0m\nstep: \u001b[92m56 / 400\u001b[0m\nstep: \u001b[92m57 / 400\u001b[0m\nstep: \u001b[92m58 / 400\u001b[0m\nstep: \u001b[92m59 / 400\u001b[0m\nstep: \u001b[92m60 / 400\u001b[0m\nstep: \u001b[92m61 / 400\u001b[0m\nstep: \u001b[92m62 / 400\u001b[0m\nstep: \u001b[92m63 / 400\u001b[0m\nstep: \u001b[92m64 / 400\u001b[0m\nstep: \u001b[92m65 / 400\u001b[0m\nstep: \u001b[92m66 / 400\u001b[0m\nstep: \u001b[92m67 / 400\u001b[0m\nstep: \u001b[92m68 / 400\u001b[0m\nstep: \u001b[92m69 / 400\u001b[0m\nstep: \u001b[92m70 / 400\u001b[0m\nstep: \u001b[92m71 / 400\u001b[0m\nstep: \u001b[92m72 / 400\u001b[0m\n",
+        "server4.log": "/home/yandong.wang/.cache/openpi/big_vision/paligemma_tokenizer.model\nINFO:websockets.server:server listening on 127.0.0.1:52264\nINFO:websockets.server:connection open\n"
+      }
+    },
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+      "terminal": null,
+      "attempts": [
+        {
+          "dir": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/attempt0",
+          "STARTED": {
+            "owner": {
+              "pid": 1526067,
+              "start_ticks": 501323806
+            },
+            "host": "a100-1",
+            "gpu": 7,
+            "utc": "2026-11-11T06:47:45.650369+00:00",
+            "command": [
+              "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+              "-B",
+              "-u",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+              "--job",
+              "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block/attempt0/job.json",
+              "--gpu",
+              "7"
+            ]
+          },
+          "EXIT": null,
+          "log_tail": ""
+        }
+      ],
+      "summary": null,
+      "worker_status": {
+        "worker0.json": {
+          "phase": "evaluating",
+          "task": "handover_block",
+          "episode": 22,
+          "commands": 75,
+          "calls": 3,
+          "completed": 2,
+          "time": 1794380304.255161
+        }
+      },
+      "log_tails": {
+        "sim0.log": "",
+        "server7.log": ""
+      }
+    },
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_can_pot",
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_move_can_pot",
+      "terminal": null,
+      "attempts": [],
+      "summary": null,
+      "worker_status": {},
+      "log_tails": {}
+    },
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_pillbottle_pad",
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_move_pillbottle_pad",
+      "terminal": null,
+      "attempts": [],
+      "summary": null,
+      "worker_status": {},
+      "log_tails": {}
+    },
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_stapler_pad",
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_move_stapler_pad",
+      "terminal": null,
+      "attempts": [],
+      "summary": null,
+      "worker_status": {},
+      "log_tails": {}
+    }
+  ]
+}

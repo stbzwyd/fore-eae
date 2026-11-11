@@ -39,7 +39,7 @@ def merge():
     if sha(src)!=sha(dst):raise RuntimeError('Conflicting complete scene: '+str(dst))
    else:
     dst.parent.mkdir(parents=True,exist_ok=True);tmp=dst.with_suffix('.merge_tmp');shutil.copyfile(src,tmp);tmp.replace(dst)
-   added.append(dict(task=t,episode=ep,source=str(src),sha256=sha(src),host=j['assigned_host']))
+   added.append(dict(task=t,episode=ep,source=str(src),sha256=sha(src),host=(read(W/'jobs'/j['name']/'attempt0/STARTED.json').get('host') or j['assigned_host'])))
  # Native summary code is reused; output and original spec are unchanged.
  s=importlib.util.spec_from_file_location('core_summary',E/'eval/eae_launch.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
  summary=m.summarize(read(out/'spec.json'))

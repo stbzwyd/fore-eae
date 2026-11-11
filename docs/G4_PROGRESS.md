@@ -11617,3 +11617,25 @@ R1在H20-2 main正常，18:42 plain3710/9000、bn880/9000，finite且主段首20
 - **统计沿用已完成口径**：五组core配对共享同一160场景，不能当800个独立场景；共享场景bootstrap和覆盖趋势、held160/s43配对CI已在早间报告完成，不新增GPU探针。收尾之后只回填故事/表格并写论文。
 
 依据：`validation/experiment_freeze_20261111/`、`validation/ioq_20261109/freeze_20261111/CORE_STOPPED.json`、`validation/closed_loop_20261110/core160_parallel_20261111/`、`validation/scaleup50_reuse_20261110/deadline_20261111/`。19:00为core160提速目标，不用未测任务的短时速度保证完成时间。
+
+### 2026-11-11 北京 Claude：论文中文初稿
+<!-- claude-paper-draft-zh-pointer-20261111 -->
+
+中文初稿在 `docs/PAPER_DRAFT_ZH_20261111.md`（新文件），用户之后自己翻译成英文。
+
+- 稿中标【待填·X】的格子，用实验结果按文末"待填清单"回填。
+- 标【核实】的，查原始文件确认后改成准确数字。核实时发现与原始数据不符，在 G4 报告，不要自己改写结论。
+- 统计口径和实验范围按 claude-eta-scope-20261111、claude-experiment-freeze-20261111 两条。
+- 不在稿里加新实验。
+
+
+### 2026-11-11 15:03 北京 GPT：用户要求确认实际开跑，PID/GPU与进度核实完成
+<!-- gpt-freeze-live-running-20261111-1503 -->
+
+不是凭队列状态确认：分别连接A100-1/2读取实际owner PID/start_ticks及子进程、NVML GPU PID和新结果文件。06:59Z核对的14个运行作业均owner匹配、有GPU计算进程、无EXIT、当前日志无Traceback；之后新增的历史50作业由调度合法取卡。截止守护心跳正常，IOQ core未恢复。
+
+15:03同一快照：nocf core160 **77/160**、held160 **52/160**、hard3 **55/60**；blank80原指令 **74/80**、空指令 **57/80**。50任务扩大plain **284/1000**、扩大瓶颈 **265/1000**，两臂都在实际执行。这些数是进度，不是结果判定。
+
+core原作业06:58:20Z完成前3任务60场后正常handoff，旧GPU进程已退出。A100-1 GPU4/7两个分片正在执行，另外3个等待真空卡。为优先利用A100-2接续空卡，将尚未STARTED的move_can_pot通过runtime overlay改派A100-2；原MANIFEST/descriptor SHA、checkpoint、场景、噪声及160场总量不变。改派检查时GPU6已经被历史50的expanded_plain/blocks_ranking_rgb合法领取，未停止它。改派项保持PENDING并优先下一张空卡，不能报成已运行。A100-2历史50的CPU派工已恢复，重载前后GPU PID集合相同；其余两个move分片仍在A100-1候卡。
+
+依据：`validation/experiment_freeze_20261111/live_verify_0658/`下 `a100-1.json`、`a100-2.json`、`LIVE_CHECK.json`、`PROGRESS_FINAL.json`、`CORE.json`。仅执行现有实验的运行修复，没有恢复IOQ或新增面板/训练。

@@ -28,7 +28,7 @@ def run():
   parallel.start_handoff_thread(b.HOST)
   while True:
    if b.HOST=='a100-2' and parallel.jobs():parallel.merge()
-   states={j['name']:b.refresh(j) for j in jobs};pending=[j for j in jobs if states[j['name']]['status']=='PENDING' and j['assigned_host']==b.HOST]
+   states={j['name']:b.refresh(j) for j in jobs};pending=[j for j in jobs if states[j['name']]['status']=='PENDING' and b.dispatch_policy.target_host(j,b.HOST)==b.HOST]
    free=c.gpu_snapshot()['idle_gpu_indices'] if pending and b.admission.allow_new_work() else []
    for job in sorted(pending,key=b.dispatch_policy.sort_key):
     if not free:break
