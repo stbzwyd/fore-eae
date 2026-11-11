@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-11T06:29:38.017103+00:00",
+  "checks": {
+    "allowed_original107": true,
+    "held8_not_newly_allowed": true,
+    "invented_jobs_denied": true,
+    "retry_once": true,
+    "fake_unregistered_shard_denied": true,
+    "no_new_training": true,
+    "syntax": true,
+    "training_entrypoints_exit_frozen": true,
+    "five_registered_core_shards_only": true
+  },
+  "gpu_started": 0,
+  "notes": "两个真实worker --help均直接返回FROZEN_BY_USER；分片优先级与五个已登记task一致。"
+}

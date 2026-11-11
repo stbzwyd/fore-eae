@@ -1,0 +1,45 @@
+{
+  "status": "DEPLOYED",
+  "utc": "2026-11-11T06:35:25.275814+00:00",
+  "deadline_utc": "2026-11-13T04:00:00+00:00",
+  "deadline_beijing": "2026-11-13 12:00",
+  "scope_jobs": 100,
+  "models": 2,
+  "tasks_per_model": 50,
+  "scenes_per_task": 20,
+  "nodes": [
+    {
+      "host": "a100-1",
+      "watcher_pid": 1512078,
+      "watcher_utc": "2026-11-11T06:33:37.630872+00:00",
+      "phase": "WATCHING_DEADLINE",
+      "hist50_active_jobs": 7,
+      "all_gpu_pids_unchanged": true,
+      "gpu_pids_signalled": [],
+      "hist50_dispatch_paused": true
+    },
+    {
+      "host": "a100-2",
+      "watcher_pid": 373405,
+      "watcher_utc": "2026-11-11T06:33:39.966787+00:00",
+      "phase": "WATCHING_DEADLINE",
+      "hist50_active_jobs": 0,
+      "all_gpu_pids_unchanged": true,
+      "gpu_pids_signalled": [],
+      "hist50_dispatch_paused": false
+    },
+    {
+      "host": "a100-3",
+      "watcher_pid": 2342506,
+      "watcher_utc": "2026-11-11T06:33:44.461763+00:00",
+      "phase": "WATCHING_DEADLINE",
+      "hist50_active_jobs": 0,
+      "all_gpu_pids_unchanged": true,
+      "gpu_pids_signalled": [],
+      "hist50_dispatch_paused": false
+    }
+  ],
+  "cutoff_report": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/deadline_20261111/CUTOFF_REPORT.json",
+  "scope_sha256": "812321646fe580ec9cf97ff07db794246090dfedfa2845f21b08317baa7c4f1e",
+  "current_gpu_jobs_stopped": 0
+}

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-11T06:33:45.994578+00:00",
+  "host": "a100-3",
+  "active_jobs": 0,
+  "reports": [],
+  "errors": [],
+  "owned_gpu_pids": [],
+  "unrelated_gpu_pids": [
+    3075715,
+    3075716,
+    3075717,
+    3075718,
+    3075719,
+    3075720,
+    3075721,
+    3075722
+  ],
+  "signals_sent": [],
+  "deadline_watcher": {
+    "utc": "2026-11-11T06:33:44.461763+00:00",
+    "owner": {
+      "pid": 2342506,
+      "start_ticks": 466076386,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/deadline.py",
+        "--watch"
+      ]
+    },
+    "host": "a100-3",
+    "deadline_utc": "2026-11-13T04:00:00+00:00",
+    "phase": "WATCHING_DEADLINE",
+    "gpu_signals_before_deadline": 0
+  }
+}

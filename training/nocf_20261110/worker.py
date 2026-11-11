@@ -291,6 +291,9 @@ def supervise(slot):
 
 
 if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/experiment_freeze_20261111'))
+    from experiment_policy import training_guard
+    training_guard()
     parser = argparse.ArgumentParser()
     parser.add_argument('--slot', type=int, required=True)
     parser.add_argument('--run', action='store_true')

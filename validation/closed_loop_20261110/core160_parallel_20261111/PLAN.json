@@ -1,0 +1,73 @@
+{
+  "utc": "2026-11-11T06:33:24.900441+00:00",
+  "parent": {
+    "name": "closed1110_nocf_20261110_bn_s42__core160_r0",
+    "model": "nocf_20261110_bn_s42",
+    "group": "CLOSED_LOOP",
+    "panel": "core160",
+    "kind": "e1",
+    "purpose": "R1 no-CF execution matched control",
+    "priority": [
+      2,
+      21
+    ],
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__core160_r0.json",
+    "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000",
+    "assigned_host": "a100-2",
+    "requires_verified_return": true,
+    "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/nocf_20261110_bn_s42/VERIFIED.json",
+    "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0/summary.json",
+    "command": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-B",
+      "-u",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+      "--job",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_nocf_20261110_bn_s42__core160_r0.json",
+      "--gpu",
+      "{gpu}"
+    ]
+  },
+  "parent_descriptor_sha256": "e6ab88cf603c0fb232af9550f93095ddde9dc382f049fcee72bb94824b1387f8",
+  "current_task": "click_alarmclock",
+  "done_at_registration": {
+    "beat_block_hammer": 20,
+    "blocks_ranking_size": 20,
+    "click_alarmclock": 3,
+    "click_bell": 0,
+    "handover_block": 0,
+    "move_can_pot": 0,
+    "move_pillbottle_pad": 0,
+    "move_stapler_pad": 0
+  },
+  "original_out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/results/nocf_20261110_bn_s42/closed1110_nocf_20261110_bn_s42__core160_r0",
+  "original_host": "a100-2",
+  "original_started": {
+    "owner": {
+      "pid": 78680,
+      "start_ticks": 500036465
+    },
+    "host": "a100-2",
+    "gpu": 6,
+    "utc": "2026-11-11T03:13:07.840682+00:00",
+    "command": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-B",
+      "-u",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+      "--job",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0/attempt0/job.json",
+      "--gpu",
+      "6"
+    ]
+  },
+  "remaining_tasks": [
+    "click_bell",
+    "handover_block",
+    "move_can_pot",
+    "move_pillbottle_pad",
+    "move_stapler_pad"
+  ],
+  "protocol": "Same checkpoint, core160 scenes, episodes20-39, replicate0, execute25; only execution partition changes",
+  "original_results_preserved": true
+}

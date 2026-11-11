@@ -53,7 +53,8 @@ def refresh(job):
             log = run / 'native.log'
             text = log.read_text(errors='replace')[-25000:].lower() if log.exists() else ''
             environment = exited.get('returncode') in (None, -9, -11, -15, 137) or any(x in text for x in ENV_ERRORS)
-            if not environment or attempt == 3:
+            limit = dispatch_policy.experiment_freeze.attempts_allowed(job)
+            if attempt + 1 >= limit or (not environment and not dispatch_policy.experiment_freeze.active()):
                 terminal = dict(status='FAILED', utc=c.utc(), host=started.get('host'),
                     attempt=attempt, exit=exited, environment_failure=environment, logs_retained=True)
                 c.atomic(directory / 'TERMINAL.json', terminal)
@@ -65,6 +66,8 @@ def refresh(job):
             return dict(status='RUNNING', host=started.get('host'), gpu=started.get('gpu'),
                         owner=started.get('owner'), attempt=attempt, summary=c.read(job['summary']))
         external = dispatch_policy.external_assignment(job)
+        if not dispatch_policy.experiment_freeze.allows(job):
+            return dict(status='FROZEN_BY_USER', attempt=attempt, reason='Final experiment scope')
         if external:
             return dict(status='RESERVED_EXTERNAL', attempt=attempt, external_assignment=external)
         return dict(status='PENDING' if checkpoint_ready(job) else 'WAIT_VERIFIED_CHECKPOINT', attempt=attempt)

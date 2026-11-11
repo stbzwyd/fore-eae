@@ -1,5 +1,6 @@
 """One historical task/server, using the original50-action native loop."""
 import argparse,hashlib,json,os,signal,socket,subprocess,sys,time
+import deadline
 from pathlib import Path
 H=Path(__file__).resolve().parent;E=H.parents[1]
 sys.path.insert(0,str(E/'eval'));import eae_launch
@@ -8,6 +9,7 @@ def atomic(p,d):eae_launch.atomic(p,d)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--gpu',type=int,required=True);p.add_argument('--plan',action='store_true');a=p.parse_args();d=read(a.job)
  if a.plan:print(json.dumps(dict(server=str(H/'serve.py'),worker=str(H/'worker.py'),execute_steps=50,denoise_steps=10,noise_contract=d['noise_contract'],task=d['task'],gpu_started=False)));return
+ deadline.check_launch(d)
  fds=tuple(int(x) for x in os.environ.get('CRAFT_LOCK_FDS','').split(',') if x);assert fds,'Durable idle GPU lease required'
  attempt=a.job.parent;runtime=attempt/'official_runtime';runtime.mkdir(exist_ok=True);(runtime/'logs').mkdir(exist_ok=True)
  # The immutable original descriptor identifies all retries; port/runtime do not alter science.
