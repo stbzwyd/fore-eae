@@ -18,6 +18,16 @@ def external_assignment(job):
     return assignment if assignment and assignment.get('status') in ('RESERVED_EXTERNAL', 'ASSIGNED_EXTERNAL') else None
 
 
+def target_host(job, default=None):
+    """Runtime paired placement only; immutable experiment descriptors stay unchanged."""
+    if job.get('group') == 'HISTORICAL50':
+        overlay = read(E / 'validation/scaleup50_reuse_20261110/PAIR_PLACEMENT_20261111.json')
+        entry = overlay.get('tasks', {}).get(job.get('task'))
+        if entry and job.get('name') in entry.get('jobs', []):
+            return entry['assigned_host']
+    return job.get('assigned_host', default)
+
+
 def rank(job):
     # claude-results-readout-20261111: once verified, R1 bottleneck closure first.
     if job.get('model') == 'nocf_20261110_bn_s42':
@@ -96,9 +106,9 @@ def higher_pending(job, host):
                      for area, _, status, owner in states)
     return [other['name'] for area, other, status, _ in states
             if status == 'PENDING' and rank(other) < rank(job)
-            and other.get('assigned_host', host) == host
+            and target_host(other, host) == host
             and not (area == 'ioq_20261109' and ioq_active >= 2)]
 
 
 def allow_new(job, host):
-    return job.get('assigned_host', host) == host and not external_assignment(job) and not higher_pending(job, host)
+    return target_host(job, host) == host and not external_assignment(job) and not higher_pending(job, host)

@@ -24,7 +24,7 @@ def run():
  with (b.N/'queue.lock').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);jobs=c.read(W/'MANIFEST.json')['jobs']
   while True:
-   states={j['name']:b.refresh(j) for j in jobs};pending=[j for j in jobs if states[j['name']]['status']=='PENDING' and j['assigned_host']==b.HOST]
+   states={j['name']:b.refresh(j) for j in jobs};pending=[j for j in jobs if states[j['name']]['status']=='PENDING' and b.dispatch_policy.target_host(j)==b.HOST]
    free=c.gpu_snapshot()['idle_gpu_indices'] if pending and b.admission.allow_new_work() else []
    for j in sorted(pending,key=b.dispatch_policy.sort_key):
     if not free:break

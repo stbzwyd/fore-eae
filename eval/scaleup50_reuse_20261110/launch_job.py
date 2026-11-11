@@ -13,6 +13,15 @@ def main():
  # The immutable original descriptor identifies all retries; port/runtime do not alter science.
  original=E/'validation/scaleup50_reuse_20261110/descriptors'/(d['name']+'.json')
  d.update(runtime=str(runtime),port=d['port_base']+a.gpu,host=socket.gethostname(),immutable_descriptor_sha256=hashlib.sha256(original.read_bytes()).hexdigest())
+ placement_path=E/'validation/scaleup50_reuse_20261110/PAIR_PLACEMENT_20261111.json'
+ placement=read(placement_path).get('tasks',{}).get(d['task']) if placement_path.exists() else None
+ if placement:
+  actual_host='a100-'+socket.gethostname().rsplit('-',1)[1]
+  assert d['name'] in placement['jobs'] and actual_host==placement['assigned_host']
+  d.update(runtime_assigned_host=actual_host,placement_override=placement,
+           placement_override_sha256=hashlib.sha256(placement_path.read_bytes()).hexdigest())
+  atomic(runtime/'PLACEMENT_OVERRIDE.json',dict(original_assigned_host=d['assigned_host'],actual_host=actual_host,
+        paired_task=d['task'],override=placement,source_descriptor_sha256=d['immutable_descriptor_sha256']))
  runtime_job=runtime/'JOB.json';atomic(runtime_job,d)
  norm=Path(d['checkpoint'])/'assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json'
  reg=dict(checkpoint=d['checkpoint'],step=9000,norm_stats_sha256=hashlib.sha256(norm.read_bytes()).hexdigest(),descriptor_sha256=d['immutable_descriptor_sha256'])
