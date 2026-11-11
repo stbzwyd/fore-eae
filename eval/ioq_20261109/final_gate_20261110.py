@@ -164,6 +164,8 @@ def evaluate_added8(jobs):
 
 
 def build_final_jobs(decision, decision_sha):
+    if read(F / 'RETIREMENT.json').get('status') == 'RETIRED_BY_USER':
+        raise ValueError('IOQ held8 expansion was retired by the user')
     if decision.get('status') != 'ADVANCE_FINAL_HELD8':
         raise ValueError('Only an approved positive development decision can build held8 jobs')
     registry = read(W / 'MANIFEST.json')
@@ -201,6 +203,8 @@ def build_final_jobs(decision, decision_sha):
 
 
 def validate_final_job(job):
+    if read(F / 'RETIREMENT.json').get('status') == 'RETIRED_BY_USER':
+        raise ValueError('IOQ held8 expansion was retired by the user')
     receipt = F / 'DECISION.json'
     decision = read(receipt)
     if not (job.get('final_report_only') and not job.get('held8_locked')
@@ -216,6 +220,9 @@ def validate_final_job(job):
 
 
 def once():
+    if read(F / 'RETIREMENT.json').get('status') == 'RETIRED_BY_USER':
+        print(json.dumps(dict(status='RETIRED_BY_USER', held8_jobs=0)), flush=True)
+        return 'RETIRED_BY_USER'
     F.mkdir(parents=True, exist_ok=True)
     with (F / 'gate.lock').open('a') as lock:
         try:
@@ -260,6 +267,6 @@ if __name__ == '__main__':
             error.write_text(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 status='WAIT_TECHNICAL_EVIDENCE', error=repr(exc)), indent=2) + '\n')
             raise
-        if not args.run or status in ('ADVANCE_FINAL_HELD8', 'NO_ADVANCE'):
+        if not args.run or status in ('ADVANCE_FINAL_HELD8', 'NO_ADVANCE', 'RETIRED_BY_USER'):
             break
         time.sleep(60)

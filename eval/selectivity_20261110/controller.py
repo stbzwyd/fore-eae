@@ -1,5 +1,5 @@
 """Low priority A100 probes; shared durable GPU locks, finite retry, no preemption."""
-import argparse,fcntl,hashlib,importlib.util,os,time
+import argparse,fcntl,hashlib,importlib.util,os,sys,time
 from pathlib import Path
 H=Path(__file__).resolve().parent;E=H.parents[1];W=E/'validation/selectivity_20261110'
 s=importlib.util.spec_from_file_location('selectivity_base',E/'eval/coverage_20261109/controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
@@ -12,7 +12,7 @@ def run():
  if b.HOST not in ('a100-1','a100-2','a100-3'):raise ValueError('Selectivity uses existing A100 checkpoints only')
  b.N.mkdir(parents=True,exist_ok=True)
  with (b.N/'queue.lock').open('a') as lock:
-  fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);jobs=c.read(W/'MANIFEST.json')['jobs']
+  fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);jobs=c.read(W/('ACTIVE_MANIFEST.json' if (W/'ACTIVE_MANIFEST.json').exists() else 'MANIFEST.json'))['jobs']
   while True:
    states={j['name']:b.refresh(j) for j in jobs};pending=[j for j in jobs if states[j['name']]['status']=='PENDING']
    active=sum(s['status']=='RUNNING' and s.get('host')==b.HOST for s in states.values())
@@ -27,4 +27,7 @@ def run():
    time.sleep(20)
 b.run=run
 if __name__=='__main__':
+ sys.path.insert(0,str(E/'eval/queue_cleanup_20261111'))
+ from retirement_policy import guard as retirement_guard
+ retirement_guard('selectivity')
  p=argparse.ArgumentParser();p.add_argument('--run',action='store_true');p.add_argument('--supervise',action='store_true');a=p.parse_args();b.supervise() if a.supervise else run()

@@ -185,6 +185,9 @@ def supervise():
     data.drain(False,enabled=False);progress('控制器恢复达到上限；已释放本批调度限制，活动作业仍持GPU锁。')
 
 if __name__=='__main__':
+    sys.path.insert(0,str(E/'eval/queue_cleanup_20261111'))
+    from retirement_policy import guard as retirement_guard
+    retirement_guard('scaleup50_fresh')
     p=argparse.ArgumentParser();p.add_argument('--run',action='store_true');p.add_argument('--supervise',action='store_true');a=p.parse_args()
     if a.supervise:supervise()
     elif a.run:

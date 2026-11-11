@@ -158,6 +158,9 @@ def run():
 
 
 def main():
+    sys.path.insert(0,str(E/'eval/queue_cleanup_20261111'))
+    from retirement_policy import guard as retirement_guard
+    retirement_guard('official_init')
     parser = argparse.ArgumentParser()
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--supervise', action='store_true')

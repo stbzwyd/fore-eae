@@ -22,6 +22,10 @@ def write(name, value):
 
 def main():
     W.mkdir(parents=True, exist_ok=True)
+    retirement = W / 'RETIREMENT.json'
+    if retirement.exists() and json.loads(retirement.read_text()).get('status') == 'RETIRED_BY_USER':
+        write('WATCH.json', dict(status='RETIRED_BY_USER', retirement=str(retirement), gpu_started=False))
+        return
     with (W / 'supervisor.lock').open('a') as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

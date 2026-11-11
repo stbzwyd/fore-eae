@@ -1,0 +1,29 @@
+{
+  "status": "PASS_AND_SHARED_H20_APPLIED",
+  "files": {
+    "eval/queue_cleanup_20261111/RETIREMENTS.json": "e6a5252c6a686fec57af8633269c9fbf1a831f755e88e69a007c726c08083702",
+    "eval/queue_cleanup_20261111/retirement_policy.py": "29d7a00b29a7f15a99f9eb5976c58d48fff73fa786a7ed0b1770db6021a91329",
+    "eval/queue_cleanup_20261111/apply_retirements.py": "9195f288b8e4ee841086677aa8750f30ef3fff0b4d3d35699e00c206c858f414",
+    "training/coverage_20261109/worker.py": "e81ebdf1e356f3bdf3c9e8d5c5823ed9c26cea36f75f068c3b85254f6491ffdd"
+  },
+  "responses": [
+    {
+      "status": "ACTIVE_REGISTRATIONS_REMOVED",
+      "cluster": "h20",
+      "training_removed": 4,
+      "cancelled_eval_removed": 0,
+      "completed_eval_retired": 0
+    },
+    {
+      "status": "H20_SHARED_GUARDS_DEPLOYED",
+      "sha256": {
+        "eval/queue_cleanup_20261111/RETIREMENTS.json": "e6a5252c6a686fec57af8633269c9fbf1a831f755e88e69a007c726c08083702",
+        "eval/queue_cleanup_20261111/retirement_policy.py": "29d7a00b29a7f15a99f9eb5976c58d48fff73fa786a7ed0b1770db6021a91329",
+        "eval/queue_cleanup_20261111/apply_retirements.py": "9195f288b8e4ee841086677aa8750f30ef3fff0b4d3d35699e00c206c858f414",
+        "training/coverage_20261109/worker.py": "e81ebdf1e356f3bdf3c9e8d5c5823ed9c26cea36f75f068c3b85254f6491ffdd"
+      }
+    }
+  ],
+  "gpu_signals": 0,
+  "authentication": "existing_fore_remote_only"
+}

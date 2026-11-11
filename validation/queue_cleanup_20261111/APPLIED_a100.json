@@ -1,0 +1,63 @@
+{
+  "status": "ACTIVE_REGISTRATIONS_REMOVED",
+  "host": "deepx-a100-40g-3",
+  "cluster": "a100",
+  "utc": "2026-11-11T03:09:53.976814+00:00",
+  "removed_training": [
+    "muon_20261109_bn32_s42",
+    "qlr3_20261109_bn32_s42",
+    "qsweep_20261109_bn16_s42",
+    "qsweep_20261109_bn64_s42"
+  ],
+  "removed_evaluation_names": [
+    "qsweep_20261109_bn16_s42__old_dev_r0",
+    "qsweep_20261109_bn16_s42__old_dev_r1",
+    "qsweep_20261109_bn16_s42__core160_r0",
+    "qsweep_20261109_bn64_s42__old_dev_r0",
+    "qsweep_20261109_bn64_s42__old_dev_r1",
+    "qsweep_20261109_bn64_s42__core160_r0",
+    "qlr3_20261109_bn32_s42__old_dev_r0",
+    "qlr3_20261109_bn32_s42__old_dev_r1",
+    "qlr3_20261109_bn32_s42__core160_r0",
+    "muon_20261109_bn32_s42__old_dev_r0",
+    "muon_20261109_bn32_s42__old_dev_r1",
+    "muon_20261109_bn32_s42__core160_r0",
+    "ioq1109_ioq_20261109_bn32_s42__old_dev_r0",
+    "ioq1109_ioq_20261109_bn32_s42__old_dev_r1"
+  ],
+  "completed_eval_removed_from_active": 107,
+  "archives": [
+    {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/REGISTRY.json",
+      "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/queue_cleanup_20261111/archive/a100/training/coverage_20261109/REGISTRY.json",
+      "sha256": "b272257a004dba9c5d20ae8c079204f34c5c979f5114d226000d2346e7047e0f"
+    },
+    {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/READY_H20.json",
+      "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/queue_cleanup_20261111/archive/a100/training/coverage_20261109/READY_H20.json",
+      "sha256": "026df4694f4fb6b35874903b48651463b7f9422343bda66308493fb41df5cc5a"
+    },
+    {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/MANIFEST.json",
+      "sha256": "e25dd750ec829815b548e3e8756ff08a3f74197cd0d1a492c9f97f2fda7c1699",
+      "retained_original": true
+    },
+    {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/selectivity_20261110/MANIFEST.json",
+      "sha256": "cf9fdb50b18972920a2b03936a802b7ebb105ba7f6129c1f8133ec8f2e14bf30",
+      "retained_original": true
+    },
+    {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/official_init_20261104/runtime/CURRENT.json",
+      "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/queue_cleanup_20261111/archive/a100/training/official_init_20261104/runtime/CURRENT.json",
+      "sha256": "faaff9ad6635fea431544ea205a627e39a4deb5c53dbc092d7e2e5edf1cf9b60"
+    },
+    {
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/runtime/CURRENT.json",
+      "archive": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/queue_cleanup_20261111/archive/a100/validation/scaleup_20261104/runtime/CURRENT.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "gpu_signals": 0,
+  "results_checkpoints_source_retained": true
+}

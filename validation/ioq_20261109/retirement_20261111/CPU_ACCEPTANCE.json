@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-11T03:08:42.073145+00:00",
+  "checks": [
+    "retired gate exits before statistics/registration",
+    "held8 build and validation both reject retired queue",
+    "future supervisor start cannot relaunch gate",
+    "only two never-started old-dev jobs removed; 48 added8 plus core retained, no scientific decision fabricated"
+  ],
+  "nodes": {
+    "a100-1": {
+      "utc": "2026-11-11T03:08:41.747638+00:00",
+      "jobs": 49,
+      "retired_still_listed": []
+    },
+    "a100-2": {
+      "utc": "2026-11-11T03:08:23.793649+00:00",
+      "jobs": 49,
+      "retired_still_listed": []
+    }
+  },
+  "source_sha256": {
+    "final_gate_20261110.py": "451617d2f21953dc26359e983a65a1fe08f78693d96d5fe7ce0823c834915764",
+    "watch_final_gate_20261110.py": "102101b2dd42437bece0fdcbb7eae2bc5acac394ea6478b148ec68d3a496dbdc",
+    "controller.py": "aca73df3667748fd6499ffa8239d8bdc4a81647a13dab50a11d99767c6a5ab3b"
+  },
+  "gpu_jobs_stopped": 0,
+  "existing_eval_controllers_restarted": false,
+  "persistent_retirement": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/final_20261110/RETIREMENT.json"
+}

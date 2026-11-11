@@ -1299,60 +1299,6 @@
       ]
     },
     {
-      "name": "ioq1109_ioq_20261109_bn32_s42__old_dev_r0",
-      "model": "ioq_20261109_bn32_s42",
-      "group": "IOQ",
-      "panel": "old_dev",
-      "kind": "e0",
-      "purpose": "Preserve original instruction execution and whole-task ability",
-      "priority": [
-        1,
-        48
-      ],
-      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__old_dev_r0.json",
-      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
-      "requires_verified_return": true,
-      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
-      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__old_dev_r0/summary.json",
-      "command": [
-        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
-        "-B",
-        "-u",
-        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
-        "--job",
-        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__old_dev_r0.json",
-        "--gpu",
-        "{gpu}"
-      ]
-    },
-    {
-      "name": "ioq1109_ioq_20261109_bn32_s42__old_dev_r1",
-      "model": "ioq_20261109_bn32_s42",
-      "group": "IOQ",
-      "panel": "old_dev",
-      "kind": "e0",
-      "purpose": "Preserve original instruction execution and whole-task ability",
-      "priority": [
-        1,
-        49
-      ],
-      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__old_dev_r1.json",
-      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
-      "requires_verified_return": true,
-      "verified_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/transfers/coverage_return_20261109/jobs/ioq_20261109_bn32_s42/VERIFIED.json",
-      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__old_dev_r1/summary.json",
-      "command": [
-        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
-        "-B",
-        "-u",
-        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
-        "--job",
-        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/descriptors/ioq1109_ioq_20261109_bn32_s42__old_dev_r1.json",
-        "--gpu",
-        "{gpu}"
-      ]
-    },
-    {
       "name": "ioq1109_ioq_20261109_bn32_s42__core160_r0",
       "model": "ioq_20261109_bn32_s42",
       "group": "IOQ",
@@ -1800,10 +1746,17 @@
     }
   },
   "counts": {
-    "active_jobs": 51,
+    "active_jobs": 49,
     "reused9000": 0,
     "reference4000": 32,
-    "held8_locked": 8
+    "held8_locked": 8,
+    "cancelled_old_dev": 2,
+    "held8_retired_unregistered": 16
   },
-  "held8_policy": "No held8 job is in the dispatch manifest. Unlock requires a final configuration/report decision."
+  "held8_policy": "Retired by user 2026-11-11; no automatic held8 expansion. Existing descriptors/history preserved.",
+  "retirement_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/final_20261110/RETIREMENT.json",
+  "retired_active_job_names": [
+    "ioq1109_ioq_20261109_bn32_s42__old_dev_r0",
+    "ioq1109_ioq_20261109_bn32_s42__old_dev_r1"
+  ]
 }

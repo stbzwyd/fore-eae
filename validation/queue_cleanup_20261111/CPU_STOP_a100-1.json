@@ -1,0 +1,70 @@
+{
+  "status": "RETIRED_CPU_QUEUES_STOPPED",
+  "utc": "2026-11-11T03:09:47.786506+00:00",
+  "host": "a100-1",
+  "cpu_signalled": [
+    {
+      "pid": 2248956,
+      "start_ticks": 492805239,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/controller.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 2248968,
+      "start_ticks": 492805255,
+      "ppid": 2248956,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/controller.py",
+        "--run"
+      ]
+    }
+  ],
+  "gpu_pids_before": [
+    796927,
+    804135,
+    1083821,
+    1083888,
+    1088997,
+    1089049,
+    1135698,
+    1138839,
+    1140543,
+    1144736,
+    1170310,
+    1173605,
+    1174981,
+    1178796,
+    1181287,
+    1184195
+  ],
+  "gpu_pids_after": [
+    796927,
+    804135,
+    1083821,
+    1083888,
+    1088997,
+    1089049,
+    1135698,
+    1138839,
+    1140543,
+    1144736,
+    1170310,
+    1173605,
+    1174981,
+    1178796,
+    1181287,
+    1184195
+  ],
+  "gpu_pids_signalled": []
+}

@@ -11519,3 +11519,18 @@ R1在H20-2 main正常，18:42 plain3710/9000、bn880/9000，finite且主段首20
 发现50队列32个未开始作业固定A100-3而该机全被他人训练占用，若不处理会无限等待。依据用户已授权“谁有空卡谁评测”，执行最小配对runtime overlay：16任务按两模型整对移到A100-1十对/A100-2六对，只有两侧都未STARTED才迁；保留原manifest/descriptor/SHA和旧分配、不改科学协议、不动在跑GPU；唯一路由检查通过，自有CPU守护重载。来源validation/live_results_20261111_0143/ETA_20261111_0215.json及本轮改派回执。
 
 10:21补充：三机自有CPU守护已真实重载完成，0 GPU信号；改派收据 `validation/eta_20261111_1015/PAIR_PLACEMENT_DEPLOYED.json`。完整50不再依赖A100-3他人训练结束。
+
+
+### 2026-11-11 11:12 北京 GPT：清除近期不需要的等待队列，当前主线继续
+<!-- gpt-retire-unused-queues-20261111 -->
+
+按用户最新“短时间不需要就停止并删除”执行，删除的是活动队列登记及自动恢复入口，全部已有结果/checkpoint/源码保留。统一取消清单 `eval/queue_cleanup_20261111/RETIREMENTS.json`，此条覆盖这些旧臂此前的自动开训批准。
+
+- 取消5个待训练臂：query16+16、query64+64、queryLR×3、Muon、官方π0.5 base初始化瓶颈。A100和H20共享REGISTRY中的C/D四臂都已从10项移到6项，官方初始化入口永久退出等待。
+- 取消14项未启动评测：C/D附属12项，以及IOQ旧dev r0/r1两项；IOQ活动清单51→49，只保留added8和core160收尾。held8后续条件扩面入口关闭，未生成的16项不会自动加入。取消是排期决定，不写科学NO_ADVANCE。
+- 旧fresh50场景/评测链停止，不影响当前复用历史场景的两模型2000场。已全完成的A/B102项与selectivity5项退出活动等待，原清单和结果保留。
+- 只停止对应的自有CPU守候：A100 coverage6进程、旧fresh50两进程；另IOQ gate监督/子进程已结束。操作前核PID/身份，A100三机GPU PID集合前后相同，未向GPU进程发信号。共享controller基类保留可用，R1/historical50仍运行。
+- 看板更新并实查，现在等待栏只剩IOQ收尾、无CF闭环、当前50任务。原有11项单测和CPU契约检查通过，真实刷新回执1773已核对；五分钟自动更新继续。任务标题不再保留“等curveall完成后自动恢复”等过期阶段说明。
+- 总账追加760–780并验证通过；实验结果没有删除或改写。当前R1权重回传/评测、正在运行的IOQ和50任务保持。
+
+来源：validation/queue_cleanup_20261111/下APPLIED_a100、H20_DEPLOYED、CPU_STOP_a100-*、BOARD_LIVE_CHECK、RETIREMENTS_SNAPSHOT；IOQ收据在validation/ioq_20261109/retirement_20261111/。

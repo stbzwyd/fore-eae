@@ -168,7 +168,7 @@ def run():
     N.mkdir(parents=True, exist_ok=True)
     with (N / 'queue.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        jobs = c.read(W / 'MANIFEST.json')['jobs']
+        jobs = c.read(W / ('ACTIVE_MANIFEST.json' if (W / 'ACTIVE_MANIFEST.json').exists() else 'MANIFEST.json'))['jobs']
         while True:
             states = {job['name']: refresh(job) for job in jobs}
             pending = [job for job in jobs if states[job['name']]['status'] == 'PENDING']
@@ -218,6 +218,9 @@ def supervise():
 
 
 if __name__ == '__main__':
+    sys.path.insert(0,str(E/'eval/queue_cleanup_20261111'))
+    from retirement_policy import guard as retirement_guard
+    retirement_guard('coverage')
     p = argparse.ArgumentParser()
     p.add_argument('--run', action='store_true')
     p.add_argument('--supervise', action='store_true')
