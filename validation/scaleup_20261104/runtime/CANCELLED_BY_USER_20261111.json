@@ -1,0 +1,33 @@
+{
+  "status": "RETIRED_BY_USER",
+  "queue": "scaleup50_fresh",
+  "utc": "2026-11-11T03:07:21.588873+00:00",
+  "reason": "User requested removal of queued/stage-transition work not needed soon; preserve results/checkpoints/source and current R1/historical50/running work.",
+  "prior_current": {
+    "phase": "RUNNING",
+    "utc": "2026-11-11T03:09:33.095692+00:00",
+    "owner": {
+      "pid": 1916560,
+      "start_ticks": 457843713
+    },
+    "stage": "generate_scenes",
+    "queued": 42,
+    "lanes": 8,
+    "admission": {
+      "allowed": true,
+      "reason": "ALLOWED_ALL_DAY",
+      "host_key": "a100-3",
+      "mode": "all_day",
+      "timezone": "Asia/Shanghai",
+      "window": "\u5168\u5929",
+      "at_beijing": "2026-11-11T11:09:33.073979+08:00",
+      "next_open_beijing": null,
+      "next_boundary_beijing": null,
+      "seconds_until_open": 0,
+      "existing_work": "finish naturally; no preemption",
+      "policy_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/gpu_pool_20261104/admission_policy.json"
+    },
+    "new_dispatch_paused": true,
+    "dispatch_policy": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/DISPATCH_OVERLAY_20261110.json"
+  }
+}

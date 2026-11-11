@@ -226,7 +226,9 @@ def run(slot):
             continue
         os.environ['COVERAGE_SOURCE_MAP'] = json.dumps(read(HERE/'SOURCE_MAP_H20.json'))
         ready = read(HERE/'READY_H20.json').get('jobs', {})
-        pending = [job for job in registry.get('jobs', []) if not (RUNTIME/'jobs'/job['name']/'TERMINAL.json').exists()]
+        retired_names = set(read(ROOT/'eval/queue_cleanup_20261111/RETIREMENTS.json').get('retired_training_names', []))
+        pending = [job for job in registry.get('jobs', []) if job['name'] not in retired_names
+                   and not (RUNTIME/'jobs'/job['name']/'TERMINAL.json').exists()]
         core.atomic(slotdir/'CURRENT.json', dict(phase='WAIT_READY_OR_FREE_GPU', utc=core.utc(),
             host=HOST, slot=slot, owner=core.identity(os.getpid()), pending=[j['name'] for j in pending]))
         if not pending and registry.get('jobs'):

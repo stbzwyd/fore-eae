@@ -63,7 +63,8 @@ def sort_key(job):
 def entries():
     for area in ('coverage_20261109', 'ioq_20261109', 'closed_loop_20261110', 'scaleup50_reuse_20261110', 'selectivity_20261110'):
         directory = E / 'validation' / area
-        jobs = read(directory / 'MANIFEST.json').get('jobs', [])
+        active = directory / 'ACTIVE_MANIFEST.json'
+        jobs = read(active if active.exists() else directory / 'MANIFEST.json').get('jobs', [])
         if area == 'ioq_20261109':
             jobs += read(directory / 'final_20261110/FINAL_MANIFEST.json').get('jobs', [])
         for job in jobs:

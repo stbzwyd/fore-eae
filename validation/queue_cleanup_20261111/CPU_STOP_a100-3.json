@@ -1,0 +1,80 @@
+{
+  "status": "RETIRED_CPU_QUEUES_STOPPED",
+  "utc": "2026-11-11T03:09:47.899557+00:00",
+  "host": "a100-3",
+  "cpu_signalled": [
+    {
+      "pid": 1025078,
+      "start_ticks": 457649948,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/controller.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 1290919,
+      "start_ticks": 457707175,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/eval_queue.py",
+        "--supervise"
+      ]
+    },
+    {
+      "pid": 1916560,
+      "start_ticks": 457843713,
+      "ppid": 1290919,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup_20261104/eval_queue.py",
+        "--run"
+      ]
+    },
+    {
+      "pid": 4106182,
+      "start_ticks": 464645668,
+      "ppid": 1025078,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/controller.py",
+        "--run"
+      ]
+    }
+  ],
+  "gpu_pids_before": [
+    3075715,
+    3075716,
+    3075717,
+    3075718,
+    3075719,
+    3075720,
+    3075721,
+    3075722
+  ],
+  "gpu_pids_after": [
+    3075715,
+    3075716,
+    3075717,
+    3075718,
+    3075719,
+    3075720,
+    3075721,
+    3075722
+  ],
+  "gpu_pids_signalled": []
+}

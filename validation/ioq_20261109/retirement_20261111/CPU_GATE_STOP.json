@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-11T03:07:30.847314+00:00",
+  "processes": [
+    {
+      "pid": 4081313,
+      "expected_start_ticks": 457407290,
+      "script": "watch_final_gate_20261110.py",
+      "signal": "SIGTERM",
+      "uid": 1007,
+      "start_ticks": 457407290,
+      "command": "/usr/bin/python3 -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/watch_final_gate_20261110.py ",
+      "identity_verified": true,
+      "proc_exists_after": false,
+      "state_after": null
+    },
+    {
+      "pid": 4081345,
+      "expected_start_ticks": 457407304,
+      "script": "final_gate_20261110.py",
+      "signal": "SIGTERM",
+      "uid": 1007,
+      "start_ticks": 457407304,
+      "command": "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python -B -u /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/final_gate_20261110.py --run ",
+      "identity_verified": true,
+      "proc_exists_after": false,
+      "state_after": null
+    }
+  ],
+  "gpu_processes_signaled": [],
+  "running_evaluation_controllers_untouched": true
+}

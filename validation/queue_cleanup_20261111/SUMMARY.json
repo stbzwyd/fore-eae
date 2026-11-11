@@ -1,0 +1,33 @@
+{
+  "status": "RETIRED_AND_DEPLOYED",
+  "utc": "2026-11-11T03:12:42.497071+00:00",
+  "retirements": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/queue_cleanup_20261111/RETIREMENTS.json",
+  "counts": {
+    "training_arms_cancelled": 5,
+    "registered_evaluations_cancelled": 14,
+    "unregistered_IOQ_conditional_expansion_disabled": 16,
+    "completed_evaluations_removed_from_active": 107,
+    "duplicate_fresh50_pipeline_retired": 1,
+    "owned_cpu_processes_stopped": 8
+  },
+  "active_catalogs": {
+    "coverage": 0,
+    "selectivity": 0
+  },
+  "a100_h20_cd_registry_removed": 4,
+  "protected": [
+    "closed_loop R1",
+    "scaleup50_reuse historical2000",
+    "IOQ added8/core",
+    "all already-running GPU work"
+  ],
+  "gpu_pid_sets_unchanged": true,
+  "gpu_process_signals": 0,
+  "preserved": [
+    "all results",
+    "all checkpoints",
+    "all source",
+    "frozen original manifests",
+    "pre-retirement metadata archive"
+  ]
+}

@@ -31,6 +31,19 @@ def read(path):
     return probe.read(path)
 
 
+def retired_work():
+    return read(E/'eval/queue_cleanup_20261111/RETIREMENTS.json')
+
+
+def legacy_queue_key(label, current):
+    source = str(current.get('source', ''))
+    if label == '官方π0.5 base初始化训练' or 'official_init_20261104' in source:
+        return 'official_init'
+    if label == '扩大50任务评测' or 'validation/scaleup_20261104/runtime' in source:
+        return 'scaleup50_fresh'
+    return ''
+
+
 def atomic(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name+f'.{os.getpid()}.partial')
@@ -188,6 +201,9 @@ def collect():
         if current:
             current['source'] = str(E/rel/'CURRENT.json')
             current['verified_child_alive'] = probe.alive(current.get('child', {}))
+            if (legacy_queue_key(label, current) in retired_work().get('retired_queue_keys', [])
+                    and not current['verified_child_alive']):
+                continue
             queues[label] = current
     active = read(E/'training/scaleup_20261104/CF_RECOVERY_ACTIVE.json')
     manifest = read(active.get('manifest', E/'validation/scaleup_20261104/TRAIN_DATA_MANIFEST.json'))
@@ -380,7 +396,10 @@ def coverage_rows(snapshot, now):
             purpose_text = 'Transformer矩阵Muon小试，其余AdamW；仅开发集探索，50步不代表无遗忘'
         host = host_names.get(job.get('host'), job.get('host') or '待派工')
         status, stage = job.get('status'), job.get('stage', '')
-        if status == 'COMPLETE':
+        if status == 'COMPLETE' or str(status).startswith(('CANCELLED', 'RETIRED', 'STOPPED')):
+            continue
+        if (name in retired_work().get('retired_training_names', [])
+                and status not in ('STARTED', 'RUNNING') and not job.get('trainer_pid')):
             continue
         if job.get('dispatch_paused') or str(status).startswith('PAUSED'):
             waits.append([label, '已暂停（不占GPU）', '按当前研究优先级暂停新派工', beijing(observed)])
@@ -469,6 +488,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
     final_manifest = read(queue_root/'final_20261110/FINAL_MANIFEST.json') if group == 'ioq' else {}
     final_decision = read(queue_root/'final_20261110/DECISION.json') if group == 'ioq' else {}
     definitions.update({j['name']: j for j in final_manifest.get('jobs', [])})
+    cleanup = retired_work()
+    retired_names = set(cleanup.get('retired_eval_names', []))
+    definitions = {name: value for name, value in definitions.items() if name not in retired_names}
     selected = {}
     for node in snapshot.get(snapshot_key, []):
         for name, job in node.get('jobs', {}).items():
@@ -480,6 +502,8 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
     counts = {}
     for name, (_, node, job) in selected.items():
         status = job.get('status', 'UNKNOWN')
+        if name in retired_names and status not in ('RUNNING', 'STARTING'):
+            continue
         counts[status] = counts.get(status, 0)+1
         if status not in ('RUNNING', 'STARTING'): continue
         definition = definitions.get(name, {})
@@ -519,23 +543,27 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         else:
             row['eta']='节点心跳过期/非所有者节点；'+row['progress']; uncertain.append(row)
     if selected:
-        waiting = sum(v for k,v in counts.items() if k not in ('RUNNING','STARTING','COMPLETE','FAILED') and not k.startswith('PAUSED'))
-        queue_label = f'IOQ评测（{len(definitions)}项登记）' if group=='ioq' else 'A/B覆盖与种子评测（102项；C/D暂停）'
+        waiting = sum(v for k,v in counts.items() if k not in ('RUNNING','STARTING','COMPLETE','FAILED')
+                      and not k.startswith(('PAUSED', 'CANCELLED', 'STOPPED', 'RETIRED')))
+        queue_label = f'IOQ评测（{len(definitions)}项登记）' if group=='ioq' else 'A/B覆盖与种子评测'
         final_note = ('开发判读已通过，held8两轮已放行' if final_manifest.get('jobs') else '开发判读未晋级，不跑held8' if final_decision.get('status') == 'NO_ADVANCE' else 'held8等added8两轮与core160判读，尚未派工')
+        if 'ioq_held8' in cleanup.get('retired_queue_keys', []):
+            final_note = '仅收尾added8与core160，后续扩面已取消'
         queue_note = ('added8开发比较及原能力保持；'+final_note) if group=='ioq' else '已就绪模型自动评测；当前结果与失败记录分开保留'
         if group == 'closed_loop':
             queue_label = f'闭环补测（{len(definitions)}项登记）'
-            queue_note = 'B0 core→无CF core/hard→held160；无CF权重未就绪不阻塞现有模型'
+            queue_note = '无CF core→blank→hard→held160；权重未就绪不阻塞现有模型'
         elif group == 'selectivity':
             queue_label = '选择性响应离线分析（5模型）'
             queue_note = '低于主线/s43/IOQ；每机至多1卡；held8缺RGB，不算完成'
         elif group == 'scaleup50_reuse':
             queue_label = '50任务整任务扩面（两模型×50项）'
-            queue_note = '旧冻结面板、每模型1000场；每模型真实首场技术通过后自动放余项；不混入25步主表'
-        waits.append([queue_label, f"待派工/待权重 {waiting} 项", queue_note,
-                      beijing(max((node.get('utc','') for node in snapshot.get(snapshot_key,[])),default=None))])
+            queue_note = '旧冻结面板、每模型1000场；按已通过的首场状态持续派工；不混入25步主表'
+        if waiting and group not in cleanup.get('retired_queue_keys', []):
+            waits.append([queue_label, f"待派工/待权重 {waiting} 项", queue_note,
+                          beijing(max((node.get('utc','') for node in snapshot.get(snapshot_key,[])),default=None))])
         for node in snapshot.get(snapshot_key,[]):
-            if str(node.get('resource_gate','')).startswith('WAIT'):
+            if waiting and group not in cleanup.get('retired_queue_keys', []) and str(node.get('resource_gate','')).startswith('WAIT'):
                 waits.append([queue_label+' @ '+node.get('host','?'),node['resource_gate'], '保留整机给扩大覆盖训练；该候卡控制器不占GPU',beijing(node.get('utc'))])
     return running, uncertain, waits
 
@@ -601,6 +629,9 @@ def render(snapshot, now=None):
             (running if fresh else uncertain).append(row)
     for label, current in snapshot.get('queues', {}).items():
         if retired_queue(current, current.get('retired', False)):
+            continue
+        if (legacy_queue_key(label, current) in retired_work().get('retired_queue_keys', [])
+                and not current.get('verified_child_alive')):
             continue
         phase = current.get('phase', '')
         if current.get('new_dispatch_paused'):

@@ -58,7 +58,8 @@ def run():
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
   while True:
    jobs=c.read(W/'MANIFEST.json')['jobs']
-   final=c.read(W/'final_20261110/FINAL_MANIFEST.json')
+   retired=c.read(W/'final_20261110/RETIREMENT.json').get('status')=='RETIRED_BY_USER'
+   final={} if retired else c.read(W/'final_20261110/FINAL_MANIFEST.json')
    jobs+=final.get('jobs',[])
    assert all(j['panel']!='held8' or j.get('final_report_only') for j in jobs)
    states={j['name']:b.refresh(j) for j in jobs}
@@ -75,7 +76,7 @@ def run():
       jobs=states,resource_gate=gate,protected_pending=priority,max_concurrent_jobs=2,held8='LOCKED_FINAL_REPORT',
       no_new_curveall_slot_consumed=True))
    decision=c.read(W/'final_20261110/DECISION.json').get('status')
-   if all(x['status'] in ('COMPLETE','FAILED') for x in states.values()) and (decision=='NO_ADVANCE' or final.get('jobs')):c.atomic(N/'ALL_TERMINAL.json',dict(utc=c.utc(),jobs=states));return
+   if all(x['status'] in ('COMPLETE','FAILED') for x in states.values()) and (retired or decision=='NO_ADVANCE' or final.get('jobs')):c.atomic(N/'ALL_TERMINAL.json',dict(utc=c.utc(),jobs=states));return
    time.sleep(20)
 b.run=run
 if __name__=='__main__':

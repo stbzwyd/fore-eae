@@ -1,0 +1,252 @@
+{
+  "registered_utc": "2026-11-09T03:34:12.412272+00:00",
+  "authorization": [
+    "claude-curve-seed-sweep-20261109",
+    "claude-accept-qlr-muon-20261109"
+  ],
+  "priority": "expanded_plain_core_E1 > A > B > C > D; dispatch ready jobs without blocking on unavailable inputs",
+  "jobs": [
+    {
+      "name": "curve4_20261109_plain_s42",
+      "priority": 0,
+      "group": "A",
+      "dataset": "curve4",
+      "model": "plain",
+      "seed": 42,
+      "query_count": 0,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+      "eval_panels": [
+        "held8_r0",
+        "held8_r1",
+        "core160_e1"
+      ],
+      "held8_locked": false,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25
+    },
+    {
+      "name": "curve4_20261109_bn_s42",
+      "priority": 1,
+      "group": "A",
+      "dataset": "curve4",
+      "model": "bottleneck",
+      "seed": 42,
+      "query_count": 32,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curve4_h20.json",
+      "eval_panels": [
+        "held8_r0",
+        "held8_r1",
+        "core160_e1"
+      ],
+      "held8_locked": false,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25
+    },
+    {
+      "name": "curveall_20261109_plain_s42",
+      "priority": 2,
+      "group": "A",
+      "dataset": "curveall",
+      "model": "plain",
+      "seed": 42,
+      "query_count": 0,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curveall_h20.json",
+      "eval_panels": [
+        "held8_r0",
+        "held8_r1",
+        "core160_e1"
+      ],
+      "held8_locked": false,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25
+    },
+    {
+      "name": "curveall_20261109_bn_s42",
+      "priority": 3,
+      "group": "A",
+      "dataset": "curveall",
+      "model": "bottleneck",
+      "seed": 42,
+      "query_count": 32,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/curveall_h20.json",
+      "eval_panels": [
+        "held8_r0",
+        "held8_r1",
+        "core160_e1"
+      ],
+      "held8_locked": false,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25
+    },
+    {
+      "name": "small8_20261109_plain_s43",
+      "priority": 4,
+      "group": "B",
+      "dataset": "small8",
+      "model": "plain",
+      "seed": 43,
+      "query_count": 0,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+      "eval_panels": [
+        "held8_r0",
+        "held8_r1",
+        "core160_e1"
+      ],
+      "held8_locked": false,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25
+    },
+    {
+      "name": "small8_20261109_bn_s43",
+      "priority": 5,
+      "group": "B",
+      "dataset": "small8",
+      "model": "bottleneck",
+      "seed": 43,
+      "query_count": 32,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+      "eval_panels": [
+        "held8_r0",
+        "held8_r1",
+        "core160_e1"
+      ],
+      "held8_locked": false,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25
+    },
+    {
+      "name": "qsweep_20261109_bn16_s42",
+      "priority": 6,
+      "group": "C",
+      "dataset": "small8",
+      "model": "bottleneck",
+      "seed": 42,
+      "query_count": 16,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+      "eval_panels": [
+        "old_dev_e0_r0",
+        "old_dev_e0_r1",
+        "core160_e1"
+      ],
+      "held8_locked": true,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25,
+      "dispatch_status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+      "dispatch_paused": true,
+      "pause_reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B."
+    },
+    {
+      "name": "qsweep_20261109_bn64_s42",
+      "priority": 7,
+      "group": "C",
+      "dataset": "small8",
+      "model": "bottleneck",
+      "seed": 42,
+      "query_count": 64,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+      "eval_panels": [
+        "old_dev_e0_r0",
+        "old_dev_e0_r1",
+        "core160_e1"
+      ],
+      "held8_locked": true,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25,
+      "dispatch_status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+      "dispatch_paused": true,
+      "pause_reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B."
+    },
+    {
+      "name": "qlr3_20261109_bn32_s42",
+      "priority": 8,
+      "group": "C",
+      "dataset": "small8",
+      "model": "bottleneck",
+      "seed": 42,
+      "query_count": 32,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+      "eval_panels": [
+        "old_dev_e0_r0",
+        "old_dev_e0_r1",
+        "core160_e1"
+      ],
+      "held8_locked": true,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25,
+      "dispatch_status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+      "dispatch_paused": true,
+      "pause_reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B."
+    },
+    {
+      "name": "muon_20261109_bn32_s42",
+      "priority": 9,
+      "group": "D",
+      "dataset": "small8",
+      "model": "bottleneck",
+      "seed": 42,
+      "query_count": 32,
+      "manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/data_manifests/small8_h20.json",
+      "eval_panels": [
+        "old_dev_e0_r0",
+        "old_dev_e0_r1",
+        "core160_e1"
+      ],
+      "held8_locked": true,
+      "steps": [
+        1000,
+        9000
+      ],
+      "batch_size": 64,
+      "fsdp_devices": 4,
+      "cf_fraction": 0.25,
+      "dispatch_status": "PAUSED_BY_USER_RESEARCH_FOCUS_20261109",
+      "dispatch_paused": true,
+      "pause_reason": "User narrowed the research scope: defer query-count, query-LR and Muon sweeps; retain A/B."
+    }
+  ]
+}

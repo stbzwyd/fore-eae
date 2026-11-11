@@ -1,0 +1,52 @@
+{
+  "status": "RETIRED_BY_USER",
+  "utc": "2026-11-11T03:07:21.588873+00:00",
+  "reason": "User requested removal of queued/stage-transition work not needed soon; preserve results/checkpoints/source and current R1/historical50/running work.",
+  "retired_training_names": [
+    "qsweep_20261109_bn16_s42",
+    "qsweep_20261109_bn64_s42",
+    "qlr3_20261109_bn32_s42",
+    "muon_20261109_bn32_s42",
+    "officialinit_20261104_bottleneck_s42"
+  ],
+  "retired_queue_keys": [
+    "official_init",
+    "scaleup50_fresh",
+    "coverage",
+    "selectivity",
+    "ioq_held8"
+  ],
+  "retired_eval_names": [
+    "qsweep_20261109_bn16_s42__old_dev_r0",
+    "qsweep_20261109_bn16_s42__old_dev_r1",
+    "qsweep_20261109_bn16_s42__core160_r0",
+    "qsweep_20261109_bn64_s42__old_dev_r0",
+    "qsweep_20261109_bn64_s42__old_dev_r1",
+    "qsweep_20261109_bn64_s42__core160_r0",
+    "qlr3_20261109_bn32_s42__old_dev_r0",
+    "qlr3_20261109_bn32_s42__old_dev_r1",
+    "qlr3_20261109_bn32_s42__core160_r0",
+    "muon_20261109_bn32_s42__old_dev_r0",
+    "muon_20261109_bn32_s42__old_dev_r1",
+    "muon_20261109_bn32_s42__core160_r0",
+    "ioq1109_ioq_20261109_bn32_s42__old_dev_r0",
+    "ioq1109_ioq_20261109_bn32_s42__old_dev_r1"
+  ],
+  "completed_queues": {
+    "coverage": 102,
+    "selectivity": 5
+  },
+  "cancelled_training_count": 5,
+  "cancelled_registered_evaluation_count": 14,
+  "preserved_queue_keys": [
+    "closed_loop",
+    "scaleup50_reuse",
+    "ioq"
+  ],
+  "source_and_results_preserved": true,
+  "disabled_conditional_unregistered_evaluations": 16,
+  "ioq_retirement_source": "validation/ioq_20261109/final_20261110/RETIREMENT.json",
+  "source_queue_key_aliases": {
+    "ioq_held8": "ioq_final_held8_20261110"
+  }
+}
