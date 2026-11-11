@@ -1,0 +1,34 @@
+\begin{table}[ht]
+\centering
+\caption{\textbf{Matched RoboTwin execution results.} Success rates (\%) on two
+distinct eight-task panels, each with 160 episodes. Each row compares the same
+CF training package, training seed, and recipe. Bold marks the better model
+within each panel and row; it does not denote statistical significance.}
+\label{tab:matched-execution}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{cccccccc}
+\toprule
+\makecell{CF package\\(tasks)} & Seed & \multicolumn{2}{c}{Core160 SR $\uparrow$} &
+\makecell{Dual--Plain\\(pp)} & \makecell{Paired 95\% CI\\(pp)} & \multicolumn{2}{c}{Held160 SR $\uparrow$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){7-8}
+& & Plain & Dual-route & & & Plain & Dual-route \\
+\midrule
+4 & 42 & 71.25 & \textbf{74.38} & +3.13 & [-5.00, +11.88] & -- & -- \\
+8 & 42 & 65.63 & \textbf{77.50} & +11.88 & [+4.38, +19.38] & \textbf{91.88} & 89.38 \\
+8 & 43 & 68.75 & \textbf{71.25} & +2.50 & [-5.00, +10.00] & -- & -- \\
+16 & 42 & 66.25 & \textbf{76.25} & +10.00 & [+2.50, +17.50] & \textbf{91.88} & 86.25 \\
+35 & 42 & 59.38 & \textbf{71.25} & +11.88 & [+3.75, +20.00] & -- & -- \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Core160 and Held160 are not the full RoboTwin 50-task benchmark. Held160
+contains tasks with standard demonstrations but no CF demonstrations in the
+compared 8/16-task packages. Package sizes 4/8/16/35 contain CF-positive
+demonstrations for 4/7/14/29 tasks, respectively; coverage and sample count
+both change. CIs are paired scene-bootstrap intervals at fixed training seeds.
+The same 160 core scenes are reused across rows. ``--'' means no complete result
+in this snapshot. Existing A100 runs are matched by scene/protocol; some pairs
+use different physical nodes (recorded in the provenance file).
+\end{minipage}
+\end{table}

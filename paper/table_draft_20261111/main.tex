@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{booktabs,graphicx,makecell}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{12pt}
+\begin{document}
+{\Large\bfseries Main-result tables and baseline comparisons}\par
+\smallskip
+{\small Review draft -- 11 November 2026. Layout follows the two supplied
+LaTeX projects. Published references, completed local results, and missing
+measurements are explicitly separated.}
+\input{table_external_baselines.tex}
+\clearpage
+{\large\bfseries Generalization and matched architectural comparison}\par
+\input{table_libero_plus.tex}
+\input{table_matched_execution.tex}
+\clearpage
+{\large\bfseries Fine-grained following: completed local results}\par
+\input{table_instruction_following.tex}
+\vspace{6pt}
+{\small\bfseries Sources for the external baseline rows}\par\smallskip
+{\footnotesize
+[R1] \href{https://robotwin-platform.github.io/leaderboard}{RoboTwin official leaderboard},
+\href{https://robotwin-platform.github.io/data/robotwin_leaderboard.json}{machine-readable results},
+board updated 30 October 2026.\par
+[R2] Kim et al., \emph{Fine-Tuning Vision-Language-Action Models: Optimizing Speed
+and Success}, \href{https://arxiv.org/html/2502.19645v2}{Tables I and XIV}.\par
+[R3] Physical Intelligence, \href{https://github.com/Physical-Intelligence/openpi/blob/main/examples/libero/README.md}{official openpi LIBERO results}, $\pi_{0.5}$ at 30k.\par
+[R4] Fei et al., \emph{LIBERO-Plus}, \href{https://arxiv.org/html/2510.13626v3\#S6.T2}{Table 2}.\par
+Local table values and source hashes: \texttt{RESULTS\_DATA.json}.
+Raw result files and prior reports are unchanged.}
+\end{document}

@@ -1,0 +1,354 @@
+{
+  "source_snapshot": "2026-11-11",
+  "units": "core/held percentages; E0 raw counts",
+  "core": [
+    {
+      "group": "4_tasks_s42",
+      "n": 160,
+      "plain": 114,
+      "dual": 119,
+      "delta_pp": 3.125,
+      "ci95_pp": [
+        -5.0,
+        11.875
+      ],
+      "held_counts": null,
+      "execution_hosts": {
+        "plain": "a100-1",
+        "bottleneck": "a100-2"
+      }
+    },
+    {
+      "group": "8_tasks_s42",
+      "n": 160,
+      "plain": 105,
+      "dual": 124,
+      "delta_pp": 11.875,
+      "ci95_pp": [
+        4.375,
+        19.375
+      ],
+      "held_counts": [
+        147,
+        143
+      ],
+      "execution_hosts": {
+        "plain": "a100-2",
+        "bottleneck": "a100-2"
+      }
+    },
+    {
+      "group": "8_tasks_s43",
+      "n": 160,
+      "plain": 110,
+      "dual": 114,
+      "delta_pp": 2.5,
+      "ci95_pp": [
+        -5.0,
+        10.0
+      ],
+      "held_counts": null,
+      "execution_hosts": {
+        "plain": "a100-1",
+        "bottleneck": "a100-1"
+      }
+    },
+    {
+      "group": "16_tasks_s42",
+      "n": 160,
+      "plain": 106,
+      "dual": 122,
+      "delta_pp": 10.0,
+      "ci95_pp": [
+        2.5,
+        17.5
+      ],
+      "held_counts": [
+        147,
+        138
+      ],
+      "execution_hosts": {
+        "plain": "a100-2",
+        "bottleneck": "a100-2"
+      }
+    },
+    {
+      "group": "35_tasks_s42",
+      "n": 160,
+      "plain": 95,
+      "dual": 114,
+      "delta_pp": 11.875,
+      "ci95_pp": [
+        3.75,
+        20.0
+      ],
+      "held_counts": null,
+      "execution_hosts": {
+        "plain": "a100-2",
+        "bottleneck": "a100-1"
+      }
+    }
+  ],
+  "e0": [
+    {
+      "method": "B0",
+      "package": "0",
+      "seed": "42",
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          644,
+          646
+        ]
+      ]
+    },
+    {
+      "method": "Plain",
+      "package": "8",
+      "seed": "42",
+      "counts": [
+        [
+          65,
+          66
+        ],
+        [
+          31,
+          30
+        ],
+        [
+          53,
+          60
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          671,
+          673
+        ]
+      ]
+    },
+    {
+      "method": "Dual-route",
+      "package": "8",
+      "seed": "42",
+      "counts": [
+        [
+          48,
+          49
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          89,
+          86
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          672,
+          668
+        ]
+      ]
+    },
+    {
+      "method": "Plain",
+      "package": "8",
+      "seed": "43",
+      "counts": [
+        [
+          64,
+          64
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          74,
+          70
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          674,
+          674
+        ]
+      ]
+    },
+    {
+      "method": "Dual-route",
+      "package": "8",
+      "seed": "43",
+      "counts": [
+        [
+          69,
+          70
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          86,
+          77
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          672,
+          670
+        ]
+      ]
+    },
+    {
+      "method": "Plain",
+      "package": "16",
+      "seed": "42",
+      "counts": [
+        [
+          73,
+          73
+        ],
+        [
+          45,
+          48
+        ],
+        [
+          98,
+          96
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          665,
+          665
+        ]
+      ]
+    },
+    {
+      "method": "Dual-route",
+      "package": "16",
+      "seed": "42",
+      "counts": [
+        [
+          73,
+          73
+        ],
+        [
+          49,
+          48
+        ],
+        [
+          80,
+          88
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          660,
+          663
+        ]
+      ]
+    },
+    {
+      "method": "Plain",
+      "package": "35",
+      "seed": "42",
+      "counts": [
+        [
+          63,
+          63
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          95,
+          100
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          665,
+          664
+        ]
+      ]
+    },
+    {
+      "method": "Dual-route",
+      "package": "35",
+      "seed": "42",
+      "counts": [
+        [
+          73,
+          73
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          88,
+          88
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          652,
+          650
+        ]
+      ]
+    }
+  ],
+  "e0_denominators": [
+    73,
+    78,
+    220,
+    80,
+    820
+  ],
+  "source_sha256": {
+    "validation/live_results_20261111_0143/TREND.json": "6a2607afa09cbb373e6c9303b8022b623ad8670f2e5d20250f8a855f2e172c9e",
+    "validation/live_results_20261111_0143/CLOSURE_REPORT.json": "bf0c80eca9f90b0900d6c2a5e0c8bd0611b1d887f26d6458c69341bc25185e0b",
+    "validation/live_results_20261111_0143/COVERAGE.json": "a596778380918d4094bd53ad630086f2a0e30f0c8963d1808d63d71b3d0b84a6",
+    "validation/unseen_e0_20261106/reports/r0_eab1dfcef033/SIX_PANEL.json": "4187aa337678a6ed6a2d3d7ac3f3ec31a0231fbe59a77132db63793601c75be7",
+    "validation/unseen_e0_20261106/reports/r1_eab1dfcef033/SIX_PANEL.json": "a8823f7b8d5ee623be32d4756cb978ce0ee2ddda34b1a158b54b168c3ddea330",
+    "validation/p_continue_20261107/reports/HELD8_R0_1a76dd231e5b.json": "3d9059cc3bff7358eca75b95c9db2a7005d84c8c9427d9dd0dc5d999f3ac475b",
+    "validation/p_continue_20261107/reports/HELD8_R1_1a76dd231e5b.json": "e7e4132051540289b9367790a8277f03bb65c993ca87ae939067f59fc0f5e3e2"
+  },
+  "note": "Existing completed results only. No GPU jobs were launched."
+}
