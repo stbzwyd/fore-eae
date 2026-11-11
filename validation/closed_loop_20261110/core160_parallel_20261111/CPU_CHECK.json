@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Five unique unstarted tasks; original current task excluded",
+    "Frozen checkpoint/scenes/noise/execute/task config preserved; user allowlist + rank-4 route accepted",
+    "Original worker noise independent of task/shard scheduling"
+  ],
+  "jobs": 5,
+  "no_gpu": true,
+  "parent_state_check": "PASS: RUNNING(real A100-2) -> DELEGATED -> explicit HANDOFF_ERROR",
+  "native_noise_function": "noise(scene_seed, episode, call, replicate)",
+  "native_worker_sha256": "c68b59ec7078023ec7e7fa7c4fccbcc7b37fcd9d969133c2fdc3c595b07c0049"
+}

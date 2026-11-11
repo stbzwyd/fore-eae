@@ -1,9 +1,12 @@
 """New-allocation policy only; immutable registries and live workers are retained."""
 import json
+import sys
 from pathlib import Path
 
 E = Path(__file__).resolve().parents[2]
 OVERLAY = E / 'validation/coverage_20261109/DISPATCH_OVERLAY_20261110.json'
+sys.path.insert(0, str(E/'eval/experiment_freeze_20261111'))
+import experiment_policy as experiment_freeze
 
 
 def read(path):
@@ -67,6 +70,10 @@ def entries():
         jobs = read(active if active.exists() else directory / 'MANIFEST.json').get('jobs', [])
         if area == 'ioq_20261109':
             jobs += read(directory / 'final_20261110/FINAL_MANIFEST.json').get('jobs', [])
+        if area == 'closed_loop_20261110':
+            # Execution shards of the same frozen 160 scenes, not new experiments.
+            # Their actual job directories remain under closed_loop/jobs.
+            jobs += read(directory / 'core160_parallel_20261111/MANIFEST.json').get('jobs', [])
         for job in jobs:
             yield area, directory, job
 
@@ -85,6 +92,8 @@ def phase(directory, job):
         if started:
             return 'RUNNING', started.get('host')
         break
+    if not experiment_freeze.allows(job):
+        return 'FROZEN_BY_USER', None
     if external_assignment(job):
         return 'RESERVED_EXTERNAL', None
     cp = Path(job['checkpoint'])
@@ -112,4 +121,5 @@ def higher_pending(job, host):
 
 
 def allow_new(job, host):
-    return target_host(job, host) == host and not external_assignment(job) and not higher_pending(job, host)
+    return (experiment_freeze.allows(job) and target_host(job, host) == host
+            and not external_assignment(job) and not higher_pending(job, host))

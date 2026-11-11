@@ -1,0 +1,81 @@
+{
+  "utc": "2026-11-11T06:37:46.254957+00:00",
+  "status": "PARTITION_REGISTERED_AND_DISPATCHED",
+  "jobs": [
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+      "host": "a100-1",
+      "status": "RUNNING",
+      "STARTED": {
+        "owner": {
+          "pid": 1513814,
+          "start_ticks": 501244812
+        },
+        "host": "a100-1",
+        "gpu": 4,
+        "utc": "2026-11-11T06:34:35.705710+00:00",
+        "command": [
+          "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+          "-B",
+          "-u",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/closed_loop_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/attempt0/job.json",
+          "--gpu",
+          "4"
+        ]
+      },
+      "policy_ready": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/core160_parallel_20261111/results/closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell/server4_ready.json"
+      ],
+      "summary": {
+        "name": "closed1110_nocf_20261110_bn_s42__core160_r0__task_click_bell",
+        "complete": false,
+        "episodes": 0,
+        "expected": 20,
+        "successes": 0,
+        "success_rate": 0.0,
+        "calls": 0,
+        "aborts": 0,
+        "abort_rate_per_call": 0.0,
+        "tasks": {
+          "click_bell": {
+            "done": 0,
+            "successes": 0
+          }
+        },
+        "time": 1794379057.8463352
+      }
+    },
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_handover_block",
+      "host": "a100-1",
+      "status": "WAIT",
+      "policy_ready": [],
+      "summary": null
+    },
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_can_pot",
+      "host": "a100-1",
+      "status": "WAIT",
+      "policy_ready": [],
+      "summary": null
+    },
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_pillbottle_pad",
+      "host": "a100-1",
+      "status": "WAIT",
+      "policy_ready": [],
+      "summary": null
+    },
+    {
+      "job": "closed1110_nocf_20261110_bn_s42__core160_r0__task_move_stapler_pad",
+      "host": "a100-1",
+      "status": "WAIT",
+      "policy_ready": [],
+      "summary": null
+    }
+  ],
+  "handoff": "CURRENT_TASK_CONTINUES",
+  "handoff_error": null
+}

@@ -1,0 +1,264 @@
+{
+  "status": "STOPPED_BY_USER",
+  "utc": "2026-11-11T06:30:14.819616+00:00",
+  "job": "ioq1109_ioq_20261109_bn32_s42__core160_r0",
+  "host": "a100-1",
+  "gpu": 4,
+  "owner": {
+    "pid": 1471844,
+    "start_ticks": 501002675,
+    "ppid": 1,
+    "uid": 1007,
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+      "--directory",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/jobs/ioq1109_ioq_20261109_bn32_s42__core160_r0/attempt0",
+      "--",
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-B",
+      "-u",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+      "--job",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/jobs/ioq1109_ioq_20261109_bn32_s42__core160_r0/attempt0/job.json",
+      "--gpu",
+      "4"
+    ]
+  },
+  "tree": [
+    {
+      "pid": 1471890,
+      "start_ticks": 501002816,
+      "ppid": 1471847,
+      "uid": 1007,
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/textquery_20261109/serve.py",
+        "--checkpoint",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/ioq_20261109_bn32_s42/9000",
+        "--variant",
+        "check",
+        "--port",
+        "57504",
+        "--ready",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__core160_r0/server4_ready.json"
+      ]
+    },
+    {
+      "pid": 1471844,
+      "start_ticks": 501002675,
+      "ppid": 1,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/train_runner.py",
+        "--directory",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/jobs/ioq1109_ioq_20261109_bn32_s42__core160_r0/attempt0",
+        "--",
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/jobs/ioq1109_ioq_20261109_bn32_s42__core160_r0/attempt0/job.json",
+        "--gpu",
+        "4"
+      ]
+    },
+    {
+      "pid": 1473999,
+      "start_ticks": 501014842,
+      "ppid": 1471847,
+      "uid": 1007,
+      "argv": [
+        "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bn42_continue_20261106/worker.py",
+        "--spec",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__core160_r0/spec.json",
+        "--shard",
+        "0",
+        "--num-shards",
+        "1",
+        "--port",
+        "57504"
+      ]
+    },
+    {
+      "pid": 1471847,
+      "start_ticks": 501002684,
+      "ppid": 1471844,
+      "uid": 1007,
+      "argv": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/jobs/ioq1109_ioq_20261109_bn32_s42__core160_r0/attempt0/job.json",
+        "--gpu",
+        "4"
+      ]
+    }
+  ],
+  "started": {
+    "owner": {
+      "pid": 1471844,
+      "start_ticks": 501002675
+    },
+    "host": "a100-1",
+    "gpu": 4,
+    "utc": "2026-11-11T05:54:14.337097+00:00",
+    "command": [
+      "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+      "-B",
+      "-u",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/ioq_20261109/launch_job.py",
+      "--job",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/jobs/ioq1109_ioq_20261109_bn32_s42__core160_r0/attempt0/job.json",
+      "--gpu",
+      "4"
+    ]
+  },
+  "summary_before": {
+    "name": "ioq1109_ioq_20261109_bn32_s42__core160_r0",
+    "complete": false,
+    "episodes": 16,
+    "expected": 160,
+    "successes": 14,
+    "success_rate": 0.875,
+    "calls": 117,
+    "aborts": 0,
+    "abort_rate_per_call": 0.0,
+    "tasks": {
+      "beat_block_hammer": {
+        "done": 16,
+        "successes": 14
+      },
+      "blocks_ranking_size": {
+        "done": 0,
+        "successes": 0
+      },
+      "click_alarmclock": {
+        "done": 0,
+        "successes": 0
+      },
+      "click_bell": {
+        "done": 0,
+        "successes": 0
+      },
+      "handover_block": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_can_pot": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_pillbottle_pad": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_stapler_pad": {
+        "done": 0,
+        "successes": 0
+      }
+    },
+    "time": 1794378595.8203552
+  },
+  "summary_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__core160_r0/summary.json",
+  "gpu_pids_before": [
+    1385692,
+    1391384,
+    1411487,
+    1416838,
+    1449662,
+    1452208,
+    1471890,
+    1473999,
+    1488146,
+    1489939,
+    1493447,
+    1494890,
+    1496130,
+    1498572,
+    1503825,
+    1505816
+  ],
+  "utc_completed": "2026-11-11T06:30:15.961667+00:00",
+  "signals_sent": [
+    1471890,
+    1473999,
+    1471847,
+    1471844
+  ],
+  "alive_remaining": [],
+  "gpu_pids_after": [
+    1385692,
+    1391384,
+    1411487,
+    1416838,
+    1449662,
+    1452208,
+    1488146,
+    1489939,
+    1493447,
+    1494890,
+    1496130,
+    1498572,
+    1503825,
+    1505816
+  ],
+  "summary_after": {
+    "name": "ioq1109_ioq_20261109_bn32_s42__core160_r0",
+    "complete": false,
+    "episodes": 16,
+    "expected": 160,
+    "successes": 14,
+    "success_rate": 0.875,
+    "calls": 117,
+    "aborts": 0,
+    "abort_rate_per_call": 0.0,
+    "tasks": {
+      "beat_block_hammer": {
+        "done": 16,
+        "successes": 14
+      },
+      "blocks_ranking_size": {
+        "done": 0,
+        "successes": 0
+      },
+      "click_alarmclock": {
+        "done": 0,
+        "successes": 0
+      },
+      "click_bell": {
+        "done": 0,
+        "successes": 0
+      },
+      "handover_block": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_can_pot": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_pillbottle_pad": {
+        "done": 0,
+        "successes": 0
+      },
+      "move_stapler_pad": {
+        "done": 0,
+        "successes": 0
+      }
+    },
+    "time": 1794378595.8203552
+  },
+  "gpu_snapshot": "0, 14127 MiB, 78 %\n1, 9986 MiB, 42 %\n2, 14654 MiB, 100 %\n3, 14306 MiB, 82 %\n4, 1 MiB, 0 %\n5, 14015 MiB, 100 %\n6, 10247 MiB, 2 %\n7, 14268 MiB, 100 %\n"
+}

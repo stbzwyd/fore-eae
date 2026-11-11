@@ -63,7 +63,8 @@ def run():
    jobs+=final.get('jobs',[])
    assert all(j['panel']!='held8' or j.get('final_report_only') for j in jobs)
    states={j['name']:b.refresh(j) for j in jobs}
-   pending=[j for j in jobs if states[j['name']]['status']=='PENDING' and drain.allow_new('ioq',b.HOST,j)]
+   frozen=c.read(W/'FREEZE_20261111.json').get('new_dispatch_allowed') is False
+   pending=[] if frozen else [j for j in jobs if states[j['name']]['status']=='PENDING' and drain.allow_new('ioq',b.HOST,j)]
    snap=c.gpu_snapshot() if pending else {'cards':[],'idle_gpu_indices':[]}
    gate=resource_gate(snap);priority=priority_waiting();active=sum(s.get('status')=='RUNNING' and s.get('host')==b.HOST for s in states.values())
    free=snap['idle_gpu_indices'][:max(0,2-active)] if gate.startswith('ALLOW') and not priority and b.admission.allow_new_work() else []
@@ -76,7 +77,7 @@ def run():
       jobs=states,resource_gate=gate,protected_pending=priority,max_concurrent_jobs=2,held8='LOCKED_FINAL_REPORT',
       no_new_curveall_slot_consumed=True))
    decision=c.read(W/'final_20261110/DECISION.json').get('status')
-   if all(x['status'] in ('COMPLETE','FAILED') for x in states.values()) and (retired or decision=='NO_ADVANCE' or final.get('jobs')):c.atomic(N/'ALL_TERMINAL.json',dict(utc=c.utc(),jobs=states));return
+   if all(x['status'] in ('COMPLETE','FAILED','FROZEN','STOPPED_BY_USER','CANCELLED_BY_USER') for x in states.values()) and (retired or decision=='NO_ADVANCE' or final.get('jobs')):c.atomic(N/'ALL_TERMINAL.json',dict(utc=c.utc(),jobs=states));return
    time.sleep(20)
 b.run=run
 if __name__=='__main__':

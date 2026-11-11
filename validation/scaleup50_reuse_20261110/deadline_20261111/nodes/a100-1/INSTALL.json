@@ -1,0 +1,69 @@
+{
+  "utc": "2026-11-11T06:32:18.266438+00:00",
+  "host": "a100-1",
+  "watcher_pid": 1512078,
+  "watcher": {
+    "utc": "2026-11-11T06:32:17.353192+00:00",
+    "owner": {
+      "pid": 1512078,
+      "start_ticks": 501230968,
+      "ppid": 1512075,
+      "uid": 1007,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/deadline.py",
+        "--watch"
+      ]
+    },
+    "host": "a100-1",
+    "deadline_utc": "2026-11-13T04:00:00+00:00",
+    "phase": "WATCHING_DEADLINE",
+    "gpu_signals_before_deadline": 0
+  },
+  "controller": [],
+  "cpu_signalled": [],
+  "gpu_pids_before": [
+    1385692,
+    1391384,
+    1411487,
+    1416838,
+    1449662,
+    1452208,
+    1488146,
+    1489939,
+    1493447,
+    1494890,
+    1496130,
+    1498572,
+    1503825,
+    1505816
+  ],
+  "gpu_pids_after": [
+    1385692,
+    1391384,
+    1411487,
+    1416838,
+    1449662,
+    1452208,
+    1488146,
+    1489939,
+    1493447,
+    1494890,
+    1496130,
+    1498572,
+    1503825,
+    1505816
+  ],
+  "gpu_pids_signalled": [],
+  "a1001_remains_paused": true,
+  "deadline_utc": "2026-11-13T04:00:00+00:00",
+  "source_sha256": {
+    "deadline.py": "5b3817f2babf201fcda2ae89cc23e957cc0594211d781b14fe4297ed1e8a796d",
+    "controller.py": "04141eff18a13691703c27c6832e2202155abcd280d8ff99f715e002b647f5ec",
+    "launch_job.py": "237bc99145b2d31f65dd44ef038c659604eca3de371c31f4234266286bd13770",
+    "check_deadline_cpu.py": "70997693b122b12542eca8939e8c6df18fee44d302bf2bc9edad7e5b0a613ace",
+    "SCOPE.json": "812321646fe580ec9cf97ff07db794246090dfedfa2845f21b08317baa7c4f1e"
+  }
+}

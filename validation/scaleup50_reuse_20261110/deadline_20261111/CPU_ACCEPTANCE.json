@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-11T06:31:52.039196+00:00",
+  "checks": [
+    "Fake clock: before allows, exact deadline and later/restart reject",
+    "Frozen exactly 100 x20 jobs; new names/checkpoints and persistent CLOSED deny",
+    "No stop before deadline; exact PID identity only, PID reuse rejected",
+    "Pair by complete 20-scene task intersection; 19-scene partial excluded and retained"
+  ],
+  "gpu_work_started": false,
+  "signals_sent": false,
+  "deadline_utc": "2026-11-13T04:00:00+00:00",
+  "source_sha256": {
+    "deadline.py": "5b3817f2babf201fcda2ae89cc23e957cc0594211d781b14fe4297ed1e8a796d",
+    "controller.py": "04141eff18a13691703c27c6832e2202155abcd280d8ff99f715e002b647f5ec",
+    "launch_job.py": "237bc99145b2d31f65dd44ef038c659604eca3de371c31f4234266286bd13770",
+    "check_deadline_cpu.py": "70997693b122b12542eca8939e8c6df18fee44d302bf2bc9edad7e5b0a613ace",
+    "SCOPE.json": "812321646fe580ec9cf97ff07db794246090dfedfa2845f21b08317baa7c4f1e"
+  }
+}

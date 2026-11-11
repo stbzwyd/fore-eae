@@ -1,0 +1,2815 @@
+{
+  "utc": "2026-11-11T06:29:36.146609+00:00",
+  "authorization": "claude-experiment-freeze-20261111",
+  "deadline_utc": "2026-11-13T04:00:00+00:00",
+  "deadline_beijing": "2026-11-13 12:00:00 +08:00",
+  "models": [
+    "expanded_bn",
+    "expanded_plain"
+  ],
+  "tasks_per_model": 50,
+  "scenes_per_task": 20,
+  "manifest_sha256": "8e475181f52a01a0ecc58e4a6e80f9b7b7d7b646076eb334b6c42125ef2b9e3d",
+  "jobs": {
+    "hist50_expanded_plain__adjust_bottle": {
+      "name": "hist50_expanded_plain__adjust_bottle",
+      "model": "expanded_plain",
+      "task": "adjust_bottle",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__adjust_bottle.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/adjust_bottle/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        0,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__adjust_bottle.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "ef69e7811a433e2b5f954b511358397bee34447a96060218f25aaec29b4e516e"
+    },
+    "hist50_expanded_bn__adjust_bottle": {
+      "name": "hist50_expanded_bn__adjust_bottle",
+      "model": "expanded_bn",
+      "task": "adjust_bottle",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__adjust_bottle.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/adjust_bottle/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        0,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__adjust_bottle.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "79caf6bc3791537d5ca3b66c16327c1a186d8003faa21fc5297327678cc786b0"
+    },
+    "hist50_expanded_plain__beat_block_hammer": {
+      "name": "hist50_expanded_plain__beat_block_hammer",
+      "model": "expanded_plain",
+      "task": "beat_block_hammer",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/beat_block_hammer/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        1,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "e60b6a29cc445743970bca84f5291f964fbaa95f585af172f6c004eb9565d3bb"
+    },
+    "hist50_expanded_bn__beat_block_hammer": {
+      "name": "hist50_expanded_bn__beat_block_hammer",
+      "model": "expanded_bn",
+      "task": "beat_block_hammer",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/beat_block_hammer/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        1,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "e8101efb49b6f81788955d3cb2d79004c5d35bb9de99ff5ed435b9f47beebe8a"
+    },
+    "hist50_expanded_plain__blocks_ranking_rgb": {
+      "name": "hist50_expanded_plain__blocks_ranking_rgb",
+      "model": "expanded_plain",
+      "task": "blocks_ranking_rgb",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__blocks_ranking_rgb.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/blocks_ranking_rgb/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        2,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__blocks_ranking_rgb.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "791082dc466cd4282a4ba265fabe548556784064c3653fe903e9d04295dcee2f"
+    },
+    "hist50_expanded_bn__blocks_ranking_rgb": {
+      "name": "hist50_expanded_bn__blocks_ranking_rgb",
+      "model": "expanded_bn",
+      "task": "blocks_ranking_rgb",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__blocks_ranking_rgb.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/blocks_ranking_rgb/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        2,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__blocks_ranking_rgb.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "8cd7c4f29eb41dd252e8a157dc5dd2c203f8e9facb60dbdd0cd53f55996f4692"
+    },
+    "hist50_expanded_plain__blocks_ranking_size": {
+      "name": "hist50_expanded_plain__blocks_ranking_size",
+      "model": "expanded_plain",
+      "task": "blocks_ranking_size",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/blocks_ranking_size/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        3,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "6c27dec0cd111fb2021d0aa931e94dcce3008ebd33b0f78562acffe5b22e73d5"
+    },
+    "hist50_expanded_bn__blocks_ranking_size": {
+      "name": "hist50_expanded_bn__blocks_ranking_size",
+      "model": "expanded_bn",
+      "task": "blocks_ranking_size",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/blocks_ranking_size/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        3,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "a9dcd22fe59b735706eedd2790cc80933c85f2f8e489ee04e7b071c3a9e28f2c"
+    },
+    "hist50_expanded_plain__click_alarmclock": {
+      "name": "hist50_expanded_plain__click_alarmclock",
+      "model": "expanded_plain",
+      "task": "click_alarmclock",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/click_alarmclock/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        4,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "faa0ed75a8545a25776b9223bf37e53132677be2fca118570dc7ee2f25a6320e"
+    },
+    "hist50_expanded_bn__click_alarmclock": {
+      "name": "hist50_expanded_bn__click_alarmclock",
+      "model": "expanded_bn",
+      "task": "click_alarmclock",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/click_alarmclock/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        4,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "8abaf8d6d157b315951d9cac0438fc7394060c444888c0e1174f3a780ed2e485"
+    },
+    "hist50_expanded_plain__click_bell": {
+      "name": "hist50_expanded_plain__click_bell",
+      "model": "expanded_plain",
+      "task": "click_bell",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/click_bell/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        5,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "33f06417470e9cfacb00400613e358adf8ea0feeab77d466ed5d93f316454eec"
+    },
+    "hist50_expanded_bn__click_bell": {
+      "name": "hist50_expanded_bn__click_bell",
+      "model": "expanded_bn",
+      "task": "click_bell",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/click_bell/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        5,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "ae5fac742149ab064cb5c74280fd5e3e5ac4a39ff5ea3cabdf7ed70e4508d988"
+    },
+    "hist50_expanded_plain__dump_bin_bigbin": {
+      "name": "hist50_expanded_plain__dump_bin_bigbin",
+      "model": "expanded_plain",
+      "task": "dump_bin_bigbin",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__dump_bin_bigbin.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/dump_bin_bigbin/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        6,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__dump_bin_bigbin.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "00e3b9769e0c027fd848b15e54bdc4926220e6146f26bc32ea6da7ffe953f8ee"
+    },
+    "hist50_expanded_bn__dump_bin_bigbin": {
+      "name": "hist50_expanded_bn__dump_bin_bigbin",
+      "model": "expanded_bn",
+      "task": "dump_bin_bigbin",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__dump_bin_bigbin.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/dump_bin_bigbin/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        6,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__dump_bin_bigbin.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "00af07577e1bc5fef760eacd65c809421f85d364d9536c429ad2e60c456087a5"
+    },
+    "hist50_expanded_plain__grab_roller": {
+      "name": "hist50_expanded_plain__grab_roller",
+      "model": "expanded_plain",
+      "task": "grab_roller",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__grab_roller.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/grab_roller/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        7,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__grab_roller.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "6280375def4a76756428e5c0ce4be7b961381cd8daa1bbfdc53fdfed62877d36"
+    },
+    "hist50_expanded_bn__grab_roller": {
+      "name": "hist50_expanded_bn__grab_roller",
+      "model": "expanded_bn",
+      "task": "grab_roller",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__grab_roller.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/grab_roller/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        7,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__grab_roller.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "0d4264bc2bb064e523b0963614ac1f33ebb1dba3765324804cc7c7fdfd2b1973"
+    },
+    "hist50_expanded_plain__handover_block": {
+      "name": "hist50_expanded_plain__handover_block",
+      "model": "expanded_plain",
+      "task": "handover_block",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/handover_block/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        8,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "ba6645346042cbd7f4b60a4868100dd5d56f89054b3b9eee53447f423dd598c0"
+    },
+    "hist50_expanded_bn__handover_block": {
+      "name": "hist50_expanded_bn__handover_block",
+      "model": "expanded_bn",
+      "task": "handover_block",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/handover_block/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        8,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "e6930ad320af1b04cbca13259cf5ef5fb9e98be7af99eb53059e8bd80d7ffe6c"
+    },
+    "hist50_expanded_plain__handover_mic": {
+      "name": "hist50_expanded_plain__handover_mic",
+      "model": "expanded_plain",
+      "task": "handover_mic",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__handover_mic.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/handover_mic/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        9,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__handover_mic.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "0273a6f8c76b82887c133c3e0c8d0031e6cf1043dd08b3b9a7c97c0ae11176fa"
+    },
+    "hist50_expanded_bn__handover_mic": {
+      "name": "hist50_expanded_bn__handover_mic",
+      "model": "expanded_bn",
+      "task": "handover_mic",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__handover_mic.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/handover_mic/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        9,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__handover_mic.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "1208f1611d2743d75ee088ebb0683d688d5863200dd0b3241a7832e9e9db7c61"
+    },
+    "hist50_expanded_plain__hanging_mug": {
+      "name": "hist50_expanded_plain__hanging_mug",
+      "model": "expanded_plain",
+      "task": "hanging_mug",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__hanging_mug.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/hanging_mug/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        10,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__hanging_mug.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "820814d630e9bd29e851018de1b6b1e6b81179c783f59fa1234d3110e138080b"
+    },
+    "hist50_expanded_bn__hanging_mug": {
+      "name": "hist50_expanded_bn__hanging_mug",
+      "model": "expanded_bn",
+      "task": "hanging_mug",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__hanging_mug.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/hanging_mug/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        10,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__hanging_mug.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "bd4de89d23da23cb9179b181c722f8fe9cc37a6b614b9e763c5b457f9d20fe89"
+    },
+    "hist50_expanded_plain__lift_pot": {
+      "name": "hist50_expanded_plain__lift_pot",
+      "model": "expanded_plain",
+      "task": "lift_pot",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__lift_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/lift_pot/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        11,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__lift_pot.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "2ba6c47795293310307e21bde52ccbe3fa7955c79fceb65d8e7e48f1e41e8fbd"
+    },
+    "hist50_expanded_bn__lift_pot": {
+      "name": "hist50_expanded_bn__lift_pot",
+      "model": "expanded_bn",
+      "task": "lift_pot",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__lift_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/lift_pot/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        11,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__lift_pot.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "337d8be11b5a0cee7f01030113858b622d083bf0a400535a3902adad6f9e21fe"
+    },
+    "hist50_expanded_plain__move_can_pot": {
+      "name": "hist50_expanded_plain__move_can_pot",
+      "model": "expanded_plain",
+      "task": "move_can_pot",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/move_can_pot/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        12,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "5d1112560cf4533eacc6b01710e94e70c3bd4406b4f413b390e5501963637748"
+    },
+    "hist50_expanded_bn__move_can_pot": {
+      "name": "hist50_expanded_bn__move_can_pot",
+      "model": "expanded_bn",
+      "task": "move_can_pot",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/move_can_pot/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        12,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "0ee267f72cb97bf11e829bc165cf29c34ec4cb282220822f41d6529389324b36"
+    },
+    "hist50_expanded_plain__move_pillbottle_pad": {
+      "name": "hist50_expanded_plain__move_pillbottle_pad",
+      "model": "expanded_plain",
+      "task": "move_pillbottle_pad",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/move_pillbottle_pad/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        13,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "d41fe4fe26aba3f25d06590037ef2ec11da4eb2bda7437d72bca8c7e824daf32"
+    },
+    "hist50_expanded_bn__move_pillbottle_pad": {
+      "name": "hist50_expanded_bn__move_pillbottle_pad",
+      "model": "expanded_bn",
+      "task": "move_pillbottle_pad",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/move_pillbottle_pad/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        13,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "3db47cf50aea81cb895d9c9284cadb3faf0f6f7383e13accd25cc29c718cf381"
+    },
+    "hist50_expanded_plain__move_playingcard_away": {
+      "name": "hist50_expanded_plain__move_playingcard_away",
+      "model": "expanded_plain",
+      "task": "move_playingcard_away",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__move_playingcard_away.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/move_playingcard_away/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        14,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__move_playingcard_away.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "ca583f7b056e431a5eac448b99b12c2694d0ba02641af829efb9538276e5024c"
+    },
+    "hist50_expanded_bn__move_playingcard_away": {
+      "name": "hist50_expanded_bn__move_playingcard_away",
+      "model": "expanded_bn",
+      "task": "move_playingcard_away",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__move_playingcard_away.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/move_playingcard_away/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        14,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__move_playingcard_away.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "f9a1f17ecfe8a3352a60428d5d6c6396f1d58c73dc70a4457d92b4872671860b"
+    },
+    "hist50_expanded_plain__move_stapler_pad": {
+      "name": "hist50_expanded_plain__move_stapler_pad",
+      "model": "expanded_plain",
+      "task": "move_stapler_pad",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/move_stapler_pad/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        15,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "f84a47d03f97aad5cfe7133ed1bd56661232a810d355755378e7877944e81005"
+    },
+    "hist50_expanded_bn__move_stapler_pad": {
+      "name": "hist50_expanded_bn__move_stapler_pad",
+      "model": "expanded_bn",
+      "task": "move_stapler_pad",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/move_stapler_pad/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        15,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "432f9bf6cf5d4151f8bac484c3ef317d33f70287e76e58aa96646e10ce3800e4"
+    },
+    "hist50_expanded_plain__open_laptop": {
+      "name": "hist50_expanded_plain__open_laptop",
+      "model": "expanded_plain",
+      "task": "open_laptop",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__open_laptop.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_laptop/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        16,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__open_laptop.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "ed3ea407f51144f883633fd98b3850a6951d4fd5d00121da9ebb50c471dc2760"
+    },
+    "hist50_expanded_bn__open_laptop": {
+      "name": "hist50_expanded_bn__open_laptop",
+      "model": "expanded_bn",
+      "task": "open_laptop",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__open_laptop.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_laptop/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        16,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__open_laptop.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "af24c84bec7ad3395dec83f4b2ed2a381ef6ea910e8b00ca4b5f8aac88f7c9e4"
+    },
+    "hist50_expanded_plain__open_microwave": {
+      "name": "hist50_expanded_plain__open_microwave",
+      "model": "expanded_plain",
+      "task": "open_microwave",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__open_microwave.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/open_microwave/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        17,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__open_microwave.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "078e908c3539f4e931a7d3c2ff555c1f281b8b903bb07b404ade87ea680ee4e1"
+    },
+    "hist50_expanded_bn__open_microwave": {
+      "name": "hist50_expanded_bn__open_microwave",
+      "model": "expanded_bn",
+      "task": "open_microwave",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__open_microwave.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        17,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__open_microwave.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "5e10e1c1344611f55237183c3e8da392c13b5015331455342e6f03edd5345d55"
+    },
+    "hist50_expanded_plain__pick_diverse_bottles": {
+      "name": "hist50_expanded_plain__pick_diverse_bottles",
+      "model": "expanded_plain",
+      "task": "pick_diverse_bottles",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__pick_diverse_bottles.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/pick_diverse_bottles/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        18,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__pick_diverse_bottles.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "6d8cc615ff44e5e50184bd96c6049db106e2e1e60d67f1a66e11026dc1462041"
+    },
+    "hist50_expanded_bn__pick_diverse_bottles": {
+      "name": "hist50_expanded_bn__pick_diverse_bottles",
+      "model": "expanded_bn",
+      "task": "pick_diverse_bottles",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__pick_diverse_bottles.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/pick_diverse_bottles/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        18,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__pick_diverse_bottles.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "f0298142ab2ac8ad51726ee12b318a15404b1b38ec585939356a50861d605205"
+    },
+    "hist50_expanded_plain__pick_dual_bottles": {
+      "name": "hist50_expanded_plain__pick_dual_bottles",
+      "model": "expanded_plain",
+      "task": "pick_dual_bottles",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__pick_dual_bottles.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/pick_dual_bottles/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        19,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__pick_dual_bottles.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "40be4ff341ec5cc0454119395a1066a408ec84630084cda49d991a6919d8bc97"
+    },
+    "hist50_expanded_bn__pick_dual_bottles": {
+      "name": "hist50_expanded_bn__pick_dual_bottles",
+      "model": "expanded_bn",
+      "task": "pick_dual_bottles",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__pick_dual_bottles.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/pick_dual_bottles/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        19,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__pick_dual_bottles.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "3f9824b089de6c13daf47be348e848da86ddfaf13987d0c4de01d8cd7a173999"
+    },
+    "hist50_expanded_plain__place_a2b_left": {
+      "name": "hist50_expanded_plain__place_a2b_left",
+      "model": "expanded_plain",
+      "task": "place_a2b_left",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_a2b_left.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_left/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        20,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_a2b_left.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "a03916098f861a18d0ed18d435564790d450c36154704486a0b9690b63219913"
+    },
+    "hist50_expanded_bn__place_a2b_left": {
+      "name": "hist50_expanded_bn__place_a2b_left",
+      "model": "expanded_bn",
+      "task": "place_a2b_left",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_a2b_left.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_left/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        20,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_a2b_left.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "39a101c86d3abd1892c368b55f0c6c9642632cf255f396b993e5767b9ebe3a52"
+    },
+    "hist50_expanded_plain__place_a2b_right": {
+      "name": "hist50_expanded_plain__place_a2b_right",
+      "model": "expanded_plain",
+      "task": "place_a2b_right",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_a2b_right.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_a2b_right/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        21,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_a2b_right.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "ea2ac087a71e9767f196621346427ddcf15f618c6e0fc864df1de69de7ea11d5"
+    },
+    "hist50_expanded_bn__place_a2b_right": {
+      "name": "hist50_expanded_bn__place_a2b_right",
+      "model": "expanded_bn",
+      "task": "place_a2b_right",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_a2b_right.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_a2b_right/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        21,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_a2b_right.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "df4cc03620434584e14aa26d69bea1b1966b53104ae56f825a5756e2a35c6ef0"
+    },
+    "hist50_expanded_plain__place_bread_basket": {
+      "name": "hist50_expanded_plain__place_bread_basket",
+      "model": "expanded_plain",
+      "task": "place_bread_basket",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_bread_basket.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_basket/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        22,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_bread_basket.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "65271d604a9ba9922fc3a773bfff2fec2a1f1f36adad127ed00723b9aeb43eef"
+    },
+    "hist50_expanded_bn__place_bread_basket": {
+      "name": "hist50_expanded_bn__place_bread_basket",
+      "model": "expanded_bn",
+      "task": "place_bread_basket",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_bread_basket.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_basket/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        22,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_bread_basket.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "517d6c6ef5aaccb132886438bf8d4f94048e37190fbeebe5144fd103c1146715"
+    },
+    "hist50_expanded_plain__place_bread_skillet": {
+      "name": "hist50_expanded_plain__place_bread_skillet",
+      "model": "expanded_plain",
+      "task": "place_bread_skillet",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_bread_skillet.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        23,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_bread_skillet.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "184867f8670ab2e756b5f10c6a5f21d452032633a591ba4362eba06c2c4c7ba0"
+    },
+    "hist50_expanded_bn__place_bread_skillet": {
+      "name": "hist50_expanded_bn__place_bread_skillet",
+      "model": "expanded_bn",
+      "task": "place_bread_skillet",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_bread_skillet.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_bread_skillet/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        23,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_bread_skillet.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "609116a2c850d2eae8c470daff00611e07210b20baa872ebcf0b0bf4d86b625d"
+    },
+    "hist50_expanded_plain__place_burger_fries": {
+      "name": "hist50_expanded_plain__place_burger_fries",
+      "model": "expanded_plain",
+      "task": "place_burger_fries",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_burger_fries.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_burger_fries/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        24,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_burger_fries.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "59ba9877dc4a6da3b1bd4d988649826e6bb2b6057dc68b52772954a6fbb888fa"
+    },
+    "hist50_expanded_bn__place_burger_fries": {
+      "name": "hist50_expanded_bn__place_burger_fries",
+      "model": "expanded_bn",
+      "task": "place_burger_fries",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_burger_fries.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_burger_fries/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        24,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_burger_fries.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "d7df076650ddc695b55682e0cdcf708533e44d566ed9e089c52edd6b6b2de51c"
+    },
+    "hist50_expanded_plain__place_can_basket": {
+      "name": "hist50_expanded_plain__place_can_basket",
+      "model": "expanded_plain",
+      "task": "place_can_basket",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_can_basket.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_can_basket/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        25,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_can_basket.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "5618a3a46a259d7c9871ad0201b398bb5c8e8021b2d6edc97099699816c85e2a"
+    },
+    "hist50_expanded_bn__place_can_basket": {
+      "name": "hist50_expanded_bn__place_can_basket",
+      "model": "expanded_bn",
+      "task": "place_can_basket",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_can_basket.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_can_basket/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        25,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_can_basket.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "7c823f03e94e480f4dec0be4f417696b3c87c147a22b7d3ca2cee491687d8924"
+    },
+    "hist50_expanded_plain__place_cans_plasticbox": {
+      "name": "hist50_expanded_plain__place_cans_plasticbox",
+      "model": "expanded_plain",
+      "task": "place_cans_plasticbox",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_cans_plasticbox.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_cans_plasticbox/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        26,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_cans_plasticbox.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "c04a76255866b1d5135356b05d5b1e96064e4c47b46841d9878fe9eafdc955e5"
+    },
+    "hist50_expanded_bn__place_cans_plasticbox": {
+      "name": "hist50_expanded_bn__place_cans_plasticbox",
+      "model": "expanded_bn",
+      "task": "place_cans_plasticbox",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_cans_plasticbox.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_cans_plasticbox/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        26,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_cans_plasticbox.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "48b887c31d0855cd738fa7fbec2ffedaa1dbd6e7e0dbee85cc4e6560ceeeb87d"
+    },
+    "hist50_expanded_plain__place_container_plate": {
+      "name": "hist50_expanded_plain__place_container_plate",
+      "model": "expanded_plain",
+      "task": "place_container_plate",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_container_plate.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_container_plate/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        27,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_container_plate.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "d422de1845a4e4a1d19804ee995ae0c47017d8cfdb7b20031d95f3e2e89c05ea"
+    },
+    "hist50_expanded_bn__place_container_plate": {
+      "name": "hist50_expanded_bn__place_container_plate",
+      "model": "expanded_bn",
+      "task": "place_container_plate",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_container_plate.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_container_plate/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        27,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_container_plate.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "1cf08ef9cd405b68cba5acd9c48b35102b39ce19c5046447a6abe641030e08dc"
+    },
+    "hist50_expanded_plain__place_dual_shoes": {
+      "name": "hist50_expanded_plain__place_dual_shoes",
+      "model": "expanded_plain",
+      "task": "place_dual_shoes",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_dual_shoes.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_dual_shoes/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        28,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_dual_shoes.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "f55192399fd11d1468b078e692d8d4bb24600e524ff888a1f6718d6c2b7f689c"
+    },
+    "hist50_expanded_bn__place_dual_shoes": {
+      "name": "hist50_expanded_bn__place_dual_shoes",
+      "model": "expanded_bn",
+      "task": "place_dual_shoes",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_dual_shoes.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_dual_shoes/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        28,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_dual_shoes.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "3086625aef38577f8c8dd734af66f5c0f7c490ac0acc936ed377e29f16e541c1"
+    },
+    "hist50_expanded_plain__place_empty_cup": {
+      "name": "hist50_expanded_plain__place_empty_cup",
+      "model": "expanded_plain",
+      "task": "place_empty_cup",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_empty_cup.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_empty_cup/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        29,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_empty_cup.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "d0487d6a7e02797e058e10f723afea518f1c89392a09f0b0621314bb0ba805d2"
+    },
+    "hist50_expanded_bn__place_empty_cup": {
+      "name": "hist50_expanded_bn__place_empty_cup",
+      "model": "expanded_bn",
+      "task": "place_empty_cup",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_empty_cup.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_empty_cup/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        29,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_empty_cup.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "eb93e21f5abc3e40d6ec930f878d95474f3ed0cdbb0d69e0427b4b026a12c026"
+    },
+    "hist50_expanded_plain__place_fan": {
+      "name": "hist50_expanded_plain__place_fan",
+      "model": "expanded_plain",
+      "task": "place_fan",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_fan.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_fan/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        30,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_fan.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "9a9cfba9fe2c84ad9a3b91461f831a6cd87ad8c0c0b54cf706314d2273013a43"
+    },
+    "hist50_expanded_bn__place_fan": {
+      "name": "hist50_expanded_bn__place_fan",
+      "model": "expanded_bn",
+      "task": "place_fan",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_fan.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_fan/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        30,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_fan.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "3025e6e112e39c21e2fefbd8c48d7f5395a9ac28367af4007f440b7c8ec5b85d"
+    },
+    "hist50_expanded_plain__place_mouse_pad": {
+      "name": "hist50_expanded_plain__place_mouse_pad",
+      "model": "expanded_plain",
+      "task": "place_mouse_pad",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_mouse_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_mouse_pad/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        31,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_mouse_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "b94d20018aa701ed2f3cc977755da96c7b7511a418c02533b161dc764494491c"
+    },
+    "hist50_expanded_bn__place_mouse_pad": {
+      "name": "hist50_expanded_bn__place_mouse_pad",
+      "model": "expanded_bn",
+      "task": "place_mouse_pad",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_mouse_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_mouse_pad/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        31,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_mouse_pad.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "c8af237e88291e9e48a7f14c9c82635f490a61f38a43ef2fcd43fcc0360f56ea"
+    },
+    "hist50_expanded_plain__place_object_basket": {
+      "name": "hist50_expanded_plain__place_object_basket",
+      "model": "expanded_plain",
+      "task": "place_object_basket",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_object_basket.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_object_basket/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        32,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_object_basket.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "3ba1a5332b03c91310176be868982d8afab28ec1d3935e9ad75f38d7d2f6aa71"
+    },
+    "hist50_expanded_bn__place_object_basket": {
+      "name": "hist50_expanded_bn__place_object_basket",
+      "model": "expanded_bn",
+      "task": "place_object_basket",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_object_basket.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_object_basket/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        32,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_object_basket.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "cfcfd42f434658455ad57345e8f2947692b3475247a71d0aa4c2caf57b3a8056"
+    },
+    "hist50_expanded_plain__place_object_scale": {
+      "name": "hist50_expanded_plain__place_object_scale",
+      "model": "expanded_plain",
+      "task": "place_object_scale",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_object_scale.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_object_scale/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        33,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_object_scale.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "7ce6282966a195ab0948e4bdbc7989a5ab995555f7a259eb7e71a90449578431"
+    },
+    "hist50_expanded_bn__place_object_scale": {
+      "name": "hist50_expanded_bn__place_object_scale",
+      "model": "expanded_bn",
+      "task": "place_object_scale",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_object_scale.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_object_scale/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        33,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_object_scale.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "a547023d7db5785489c6fda599ce489441f4470ad6615f09c00946ae451213d6"
+    },
+    "hist50_expanded_plain__place_object_stand": {
+      "name": "hist50_expanded_plain__place_object_stand",
+      "model": "expanded_plain",
+      "task": "place_object_stand",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_object_stand.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_object_stand/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        34,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_object_stand.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "5f802a2e32bb9c3e9d331d9b257e61b063f226730a2f8ac1bcd88638576bd1f1"
+    },
+    "hist50_expanded_bn__place_object_stand": {
+      "name": "hist50_expanded_bn__place_object_stand",
+      "model": "expanded_bn",
+      "task": "place_object_stand",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_object_stand.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_object_stand/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        34,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_object_stand.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "4874c14cceabeee8035ce7f5c1284f7bfe6ffad2cf00251e7422f412840d0b36"
+    },
+    "hist50_expanded_plain__place_phone_stand": {
+      "name": "hist50_expanded_plain__place_phone_stand",
+      "model": "expanded_plain",
+      "task": "place_phone_stand",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_phone_stand.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_phone_stand/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        35,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_phone_stand.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "89f9935b89e8a074906ab02102ef5e03b5c0d9a2e9dba8fae8be0d6e514378e7"
+    },
+    "hist50_expanded_bn__place_phone_stand": {
+      "name": "hist50_expanded_bn__place_phone_stand",
+      "model": "expanded_bn",
+      "task": "place_phone_stand",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_phone_stand.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_phone_stand/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        35,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_phone_stand.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "a179627293ab716fc40a615e57d570de0b3d88a44545611db5929213844274ef"
+    },
+    "hist50_expanded_plain__place_shoe": {
+      "name": "hist50_expanded_plain__place_shoe",
+      "model": "expanded_plain",
+      "task": "place_shoe",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_shoe.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_shoe/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        36,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_shoe.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "2866829956bf87e576f814305883d0cef24caa2ef6888a1fe158bc8d500da73b"
+    },
+    "hist50_expanded_bn__place_shoe": {
+      "name": "hist50_expanded_bn__place_shoe",
+      "model": "expanded_bn",
+      "task": "place_shoe",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_shoe.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_shoe/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        36,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_shoe.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "6cf9088fa43c120fbb8f233fc0c56f6c9288032799986baa0a0c017c84b0b637"
+    },
+    "hist50_expanded_plain__press_stapler": {
+      "name": "hist50_expanded_plain__press_stapler",
+      "model": "expanded_plain",
+      "task": "press_stapler",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__press_stapler.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/press_stapler/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        37,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__press_stapler.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "906ff92f776174434088554a2913cf400d3a6b304c991f7fbcd0baae0c86e1f4"
+    },
+    "hist50_expanded_bn__press_stapler": {
+      "name": "hist50_expanded_bn__press_stapler",
+      "model": "expanded_bn",
+      "task": "press_stapler",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__press_stapler.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/press_stapler/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        37,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__press_stapler.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "aad8557340ec89f12c718d802a3f4a1c6a7cfdbeaaec17fa060f861966ce753d"
+    },
+    "hist50_expanded_plain__put_bottles_dustbin": {
+      "name": "hist50_expanded_plain__put_bottles_dustbin",
+      "model": "expanded_plain",
+      "task": "put_bottles_dustbin",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__put_bottles_dustbin.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/put_bottles_dustbin/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        38,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__put_bottles_dustbin.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "9c76c928646a91aa11d19edcb7ca172a6865642b84a8db8b3468b7e1e9dd65ff"
+    },
+    "hist50_expanded_bn__put_bottles_dustbin": {
+      "name": "hist50_expanded_bn__put_bottles_dustbin",
+      "model": "expanded_bn",
+      "task": "put_bottles_dustbin",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__put_bottles_dustbin.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/put_bottles_dustbin/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        38,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__put_bottles_dustbin.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "bd40898228bd03f02d3c366aee94e731d95a476caa42a374a7f95a8ef34b1023"
+    },
+    "hist50_expanded_plain__put_object_cabinet": {
+      "name": "hist50_expanded_plain__put_object_cabinet",
+      "model": "expanded_plain",
+      "task": "put_object_cabinet",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__put_object_cabinet.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/put_object_cabinet/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        39,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__put_object_cabinet.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "6927396ab4b3ae5f0f7b85033b2cb9d156239e9fab2f9ee4118d02371ca89dd1"
+    },
+    "hist50_expanded_bn__put_object_cabinet": {
+      "name": "hist50_expanded_bn__put_object_cabinet",
+      "model": "expanded_bn",
+      "task": "put_object_cabinet",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__put_object_cabinet.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/put_object_cabinet/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        39,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__put_object_cabinet.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "d2d75c26e4c9b3a49c150958815e10b87e590483852c2af50912d8a46c3eb5cf"
+    },
+    "hist50_expanded_plain__rotate_qrcode": {
+      "name": "hist50_expanded_plain__rotate_qrcode",
+      "model": "expanded_plain",
+      "task": "rotate_qrcode",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__rotate_qrcode.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/rotate_qrcode/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        40,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__rotate_qrcode.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "0993f6026136b97fc5f2415c9c6809217d0277204ee66a30745fd7cc1f6a91fa"
+    },
+    "hist50_expanded_bn__rotate_qrcode": {
+      "name": "hist50_expanded_bn__rotate_qrcode",
+      "model": "expanded_bn",
+      "task": "rotate_qrcode",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__rotate_qrcode.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/rotate_qrcode/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        40,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__rotate_qrcode.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "7036071c6ab79d0515615de89f2a9180551c053bea00b616454e8a4379737ab0"
+    },
+    "hist50_expanded_plain__scan_object": {
+      "name": "hist50_expanded_plain__scan_object",
+      "model": "expanded_plain",
+      "task": "scan_object",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__scan_object.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/scan_object/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        41,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__scan_object.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "070b4e3a26d93a51bfd81b69987581ad3dd9436bd0861272d0b5d5292252db28"
+    },
+    "hist50_expanded_bn__scan_object": {
+      "name": "hist50_expanded_bn__scan_object",
+      "model": "expanded_bn",
+      "task": "scan_object",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__scan_object.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/scan_object/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        41,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__scan_object.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "0466f4c68497dfe82317f339f34a606df8fa199a5c102fbffb53daea45f99159"
+    },
+    "hist50_expanded_plain__shake_bottle": {
+      "name": "hist50_expanded_plain__shake_bottle",
+      "model": "expanded_plain",
+      "task": "shake_bottle",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__shake_bottle.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/shake_bottle/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        42,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__shake_bottle.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "7409baf1379713f986b6eb82dbd1a074d4915a25a4962d2c0bb57704b94cdecf"
+    },
+    "hist50_expanded_bn__shake_bottle": {
+      "name": "hist50_expanded_bn__shake_bottle",
+      "model": "expanded_bn",
+      "task": "shake_bottle",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__shake_bottle.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/shake_bottle/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        42,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__shake_bottle.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "58bc52e5184d59d74c9b591f37b316302e274b8f822885456d9f29f12e17f82c"
+    },
+    "hist50_expanded_plain__shake_bottle_horizontally": {
+      "name": "hist50_expanded_plain__shake_bottle_horizontally",
+      "model": "expanded_plain",
+      "task": "shake_bottle_horizontally",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__shake_bottle_horizontally.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/shake_bottle_horizontally/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        43,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__shake_bottle_horizontally.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "45ca667a792259d2cb6034b37ee01c110e3d4a7db1ad0d6fdf4430a9860adc44"
+    },
+    "hist50_expanded_bn__shake_bottle_horizontally": {
+      "name": "hist50_expanded_bn__shake_bottle_horizontally",
+      "model": "expanded_bn",
+      "task": "shake_bottle_horizontally",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__shake_bottle_horizontally.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/shake_bottle_horizontally/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        43,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__shake_bottle_horizontally.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "ccedb6cff81a06d542521685bbcef4e2e75676ec350d3d49f42ba1536a462847"
+    },
+    "hist50_expanded_plain__stack_blocks_three": {
+      "name": "hist50_expanded_plain__stack_blocks_three",
+      "model": "expanded_plain",
+      "task": "stack_blocks_three",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stack_blocks_three.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stack_blocks_three/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        44,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stack_blocks_three.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "a1d5ea95c951a059d235e6bb58a6addd9bced0da849ca66b4fd1d7a51e014e24"
+    },
+    "hist50_expanded_bn__stack_blocks_three": {
+      "name": "hist50_expanded_bn__stack_blocks_three",
+      "model": "expanded_bn",
+      "task": "stack_blocks_three",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_blocks_three.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stack_blocks_three/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        44,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_blocks_three.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "061d9269ea8e7db0337a5105f43171244e8976e36d3f8a536a2fcba2b7105a7c"
+    },
+    "hist50_expanded_plain__stack_blocks_two": {
+      "name": "hist50_expanded_plain__stack_blocks_two",
+      "model": "expanded_plain",
+      "task": "stack_blocks_two",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stack_blocks_two.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stack_blocks_two/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        45,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stack_blocks_two.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "441e9cfc23173f1a425af2d166439289a80e0a2c55bcc1fca1b2a0581c6495ac"
+    },
+    "hist50_expanded_bn__stack_blocks_two": {
+      "name": "hist50_expanded_bn__stack_blocks_two",
+      "model": "expanded_bn",
+      "task": "stack_blocks_two",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_blocks_two.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stack_blocks_two/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        45,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_blocks_two.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "720ca4ea839605f8699f66dba21b4ac97fc98cdf8eb2fd051f2c14684b2e2050"
+    },
+    "hist50_expanded_plain__stack_bowls_three": {
+      "name": "hist50_expanded_plain__stack_bowls_three",
+      "model": "expanded_plain",
+      "task": "stack_bowls_three",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stack_bowls_three.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stack_bowls_three/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        46,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stack_bowls_three.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "d8a5f6968adafe2a3c2fbf679a7df95e2102c2e4574abc64636ba86163384d82"
+    },
+    "hist50_expanded_bn__stack_bowls_three": {
+      "name": "hist50_expanded_bn__stack_bowls_three",
+      "model": "expanded_bn",
+      "task": "stack_bowls_three",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_bowls_three.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stack_bowls_three/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        46,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_bowls_three.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "2f935a40e54b9862131db77b61002f9c2ba0455d02b8d23daca34ca8bdc050c3"
+    },
+    "hist50_expanded_plain__stack_bowls_two": {
+      "name": "hist50_expanded_plain__stack_bowls_two",
+      "model": "expanded_plain",
+      "task": "stack_bowls_two",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stack_bowls_two.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stack_bowls_two/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        47,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stack_bowls_two.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "060f37a958643f2d3bcb214c1f0d01ffe3235ab331f457ffdac367be36aaa4d2"
+    },
+    "hist50_expanded_bn__stack_bowls_two": {
+      "name": "hist50_expanded_bn__stack_bowls_two",
+      "model": "expanded_bn",
+      "task": "stack_bowls_two",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_bowls_two.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stack_bowls_two/summary.json",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        47,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_bowls_two.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "23d5b68267a039aaf1b0c2813125d2412b8f1013ba013665b6557aa3bcdcdb8b"
+    },
+    "hist50_expanded_plain__stamp_seal": {
+      "name": "hist50_expanded_plain__stamp_seal",
+      "model": "expanded_plain",
+      "task": "stamp_seal",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stamp_seal.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/stamp_seal/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        48,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__stamp_seal.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "afc8bdb3b6f5a3a7b1b82c46dcc3a5faee6477c766f385272638e64de364f15c"
+    },
+    "hist50_expanded_bn__stamp_seal": {
+      "name": "hist50_expanded_bn__stamp_seal",
+      "model": "expanded_bn",
+      "task": "stamp_seal",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stamp_seal.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stamp_seal/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        48,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stamp_seal.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "e546060fb3c17c88e57c041be87741af91ab5cb3ac7478648042ae54270aa180"
+    },
+    "hist50_expanded_plain__turn_switch": {
+      "name": "hist50_expanded_plain__turn_switch",
+      "model": "expanded_plain",
+      "task": "turn_switch",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__turn_switch.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/turn_switch/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        49,
+        0
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__turn_switch.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "dce33c09c62b90e7b99b337d935232738e15155b99d463733d89ff1b12511898"
+    },
+    "hist50_expanded_bn__turn_switch": {
+      "name": "hist50_expanded_bn__turn_switch",
+      "model": "expanded_bn",
+      "task": "turn_switch",
+      "group": "HISTORICAL50",
+      "panel": "historical50",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__turn_switch.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/turn_switch/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        8.5,
+        49,
+        1
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__turn_switch.json",
+        "--gpu",
+        "{gpu}"
+      ],
+      "purpose": "Expanded plain versus bottleneck across all50 tasks, exact historical B0 scene/text/noise/execute50 protocol",
+      "descriptor_sha256": "87007eb60cb1b21655fd170c349d891c4c162ad6283a061ac3f00100fbe7ce7b"
+    }
+  }
+}

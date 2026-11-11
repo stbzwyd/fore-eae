@@ -396,7 +396,7 @@ def coverage_rows(snapshot, now):
             purpose_text = 'Transformer矩阵Muon小试，其余AdamW；仅开发集探索，50步不代表无遗忘'
         host = host_names.get(job.get('host'), job.get('host') or '待派工')
         status, stage = job.get('status'), job.get('stage', '')
-        if status == 'COMPLETE' or str(status).startswith(('CANCELLED', 'RETIRED', 'STOPPED')):
+        if status == 'COMPLETE' or str(status).startswith(('CANCELLED', 'RETIRED', 'STOPPED', 'FROZEN')):
             continue
         if (name in retired_work().get('retired_training_names', [])
                 and status not in ('STARTED', 'RUNNING') and not job.get('trainer_pid')):
@@ -488,6 +488,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
     final_manifest = read(queue_root/'final_20261110/FINAL_MANIFEST.json') if group == 'ioq' else {}
     final_decision = read(queue_root/'final_20261110/DECISION.json') if group == 'ioq' else {}
     definitions.update({j['name']: j for j in final_manifest.get('jobs', [])})
+    if group == 'closed_loop':
+        definitions.update({j['name']: j for j in read(queue_root/'core160_parallel_20261111/MANIFEST.json').get('jobs', [])})
+    freeze_active = read(E/'eval/experiment_freeze_20261111/FREEZE.json').get('status') == 'EXPERIMENTS_FROZEN_BY_USER'
     cleanup = retired_work()
     retired_names = set(cleanup.get('retired_eval_names', []))
     definitions = {name: value for name, value in definitions.items() if name not in retired_names}
@@ -502,6 +505,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
     counts = {}
     for name, (_, node, job) in selected.items():
         status = job.get('status', 'UNKNOWN')
+        terminal = read(queue_root/'jobs'/name/'TERMINAL.json')
+        if terminal:
+            status = terminal.get('status', status)
         if name in retired_names and status not in ('RUNNING', 'STARTING'):
             continue
         counts[status] = counts.get(status, 0)+1
@@ -524,6 +530,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
                 'hard3':'无CF对照在三个随机化任务上的原能力',
                 'blank80':'无CF对照原/空指令语言依赖',
                 'held8_r0':'无CF对照在CF未见任务上换命令的步骤跟随'}.get(panel, definition.get('purpose','闭环补测'))
+            if definition.get('freeze_parent_job'):
+                label += ' / '+definition.get('task', name.split('__task_')[-1])
+                purpose_text = 'nocf core160原160场按任务并行；场景/噪声不变，非新增实验'
         elif group == 'selectivity':
             label = '选择性响应离线分析 / '+definition.get('model', name)
             purpose_text = 'core步骤边界/中段代理分层；不含held8，不是行为成功率'
@@ -535,6 +544,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
             progress=f"{summary.get('episodes',0)}/{summary.get('expected',20)} 场",
             started=beijing(start.get('utc')), observed=beijing(node.get('utc')),
             eta=eta(dict(progress=summary,started_utc=start.get('utc')), now))
+        if job.get('execution_partition') and not definition.get('freeze_parent_job'):
+            row['eta'] = '已拆为同一160场的任务分片；按分片进度估算'
+            row['purpose'] += '；当前任务结束后交接，其余任务并行'
         if group == 'selectivity':
             row['workload']='offline_probe'
             row['progress']=f"{summary['episodes']}/{summary['expected']} 帧"
@@ -543,22 +555,28 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         else:
             row['eta']='节点心跳过期/非所有者节点；'+row['progress']; uncertain.append(row)
     if selected:
-        waiting = sum(v for k,v in counts.items() if k not in ('RUNNING','STARTING','COMPLETE','FAILED')
-                      and not k.startswith(('PAUSED', 'CANCELLED', 'STOPPED', 'RETIRED')))
+        waiting = sum(v for k,v in counts.items() if k not in ('RUNNING','STARTING','COMPLETE','FAILED','DELEGATED')
+                      and not k.startswith(('PAUSED', 'CANCELLED', 'STOPPED', 'RETIRED', 'FROZEN')))
         queue_label = f'IOQ评测（{len(definitions)}项登记）' if group=='ioq' else 'A/B覆盖与种子评测'
         final_note = ('开发判读已通过，held8两轮已放行' if final_manifest.get('jobs') else '开发判读未晋级，不跑held8' if final_decision.get('status') == 'NO_ADVANCE' else 'held8等added8两轮与core160判读，尚未派工')
         if 'ioq_held8' in cleanup.get('retired_queue_keys', []):
             final_note = '仅收尾added8与core160，后续扩面已取消'
+        if freeze_active:
+            final_note = 'core160用户停止；只让已在跑added8收尾，其余冻结'
         queue_note = ('added8开发比较及原能力保持；'+final_note) if group=='ioq' else '已就绪模型自动评测；当前结果与失败记录分开保留'
         if group == 'closed_loop':
             queue_label = f'闭环补测（{len(definitions)}项登记）'
             queue_note = '无CF core→blank→hard→held160；权重未就绪不阻塞现有模型'
+            if freeze_active:
+                queue_note = '仅nocf瓶颈core160/held160/hard3/blank80；core按任务并行，其余未开始项冻结'
         elif group == 'selectivity':
             queue_label = '选择性响应离线分析（5模型）'
             queue_note = '低于主线/s43/IOQ；每机至多1卡；held8缺RGB，不算完成'
         elif group == 'scaleup50_reuse':
             queue_label = '50任务整任务扩面（两模型×50项）'
             queue_note = '旧冻结面板、每模型1000场；按已通过的首场状态持续派工；不混入25步主表'
+            if freeze_active:
+                queue_note += '；11-13北京12:00停止剩余作业，按完整任务交集报告'
         if waiting and group not in cleanup.get('retired_queue_keys', []):
             waits.append([queue_label, f"待派工/待权重 {waiting} 项", queue_note,
                           beijing(max((node.get('utc','') for node in snapshot.get(snapshot_key,[])),default=None))])
@@ -857,6 +875,8 @@ def render(snapshot, now=None):
              '## 正在运行的实验', '',
              '| 机器 / GPU | 实验 | 要回答的问题或目的 | 当前进度 | 开始（北京） | 预计结束（北京） | 最近确认 |',
              '|---|---|---|---|---|---|---|']
+    if read(E/'eval/experiment_freeze_20261111/FREEZE.json').get('status') == 'EXPERIMENTS_FROZEN_BY_USER':
+        lines[5:5] = ['', '**实验已冻结**：仅nocf四面板、50任务×20和已运行参照收尾；不加训练/seed/结构。50任务截止北京时间11月13日12:00，之后回填数字和写论文。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
             row['progress'], row['started'], row['eta'], row['observed']])+' |')

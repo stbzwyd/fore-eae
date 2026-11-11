@@ -1,0 +1,172 @@
+[
+  {
+    "evaluation_id": "ioq1109_ioq_20261109_bn32_s42__core160_r0",
+    "name": "IOQ core160用户停止，已完成场次保留",
+    "status": "STOPPED_BY_USER",
+    "seed": 42,
+    "data_change": "原IOQ配方未改；根据用户实验冻结精确停止该作业PID树",
+    "train_machine_batch": "原训练记录不变",
+    "eval_machine": "a100-1 GPU4",
+    "eval_batch": "ioq1109 core160 r0",
+    "eval_set_n": "16/160完成；只覆盖beat_block_hammer当前部分，不是完整面板",
+    "whole": "已完成16场中14成功；未完成144场不计失败",
+    "verdict": "用户停止，不是技术失败或完整科学负结果；结果和日志保留；不重启",
+    "observed_utc": "2026-11-11T06:30:15.961667+00:00",
+    "sources": [
+      "validation/ioq_20261109/freeze_20261111/CORE_STOPPED.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0",
+    "name": "未启动no-CF held8 E0按最终范围冻结",
+    "status": "FROZEN_BY_USER",
+    "seed": 42,
+    "data_change": "用户最新范围仅no-CF瓶颈core160/held160/hard3/blank80；此held8尚未开始",
+    "eval_machine": "未启动",
+    "eval_batch": "closed1110",
+    "eval_set_n": "0场；不派GPU",
+    "whole": "未测",
+    "verdict": "排期冻结，非失败或负结果；登记保留",
+    "observed_utc": "2026-11-11T06:27:47.642520+00:00",
+    "sources": [
+      "validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__held8_r0_adjust_bottle_r0/TERMINAL.json",
+      "validation/experiment_freeze_20261111/FROZEN_CLOSURE_JOBS.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0",
+    "name": "未启动no-CF held8 E0按最终范围冻结",
+    "status": "FROZEN_BY_USER",
+    "seed": 42,
+    "data_change": "用户最新范围仅no-CF瓶颈core160/held160/hard3/blank80；此held8尚未开始",
+    "eval_machine": "未启动",
+    "eval_batch": "closed1110",
+    "eval_set_n": "0场；不派GPU",
+    "whole": "未测",
+    "verdict": "排期冻结，非失败或负结果；登记保留",
+    "observed_utc": "2026-11-11T06:27:47.642520+00:00",
+    "sources": [
+      "validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__held8_r0_place_shoe_r0/TERMINAL.json",
+      "validation/experiment_freeze_20261111/FROZEN_CLOSURE_JOBS.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0",
+    "name": "未启动no-CF held8 E0按最终范围冻结",
+    "status": "FROZEN_BY_USER",
+    "seed": 42,
+    "data_change": "用户最新范围仅no-CF瓶颈core160/held160/hard3/blank80；此held8尚未开始",
+    "eval_machine": "未启动",
+    "eval_batch": "closed1110",
+    "eval_set_n": "0场；不派GPU",
+    "whole": "未测",
+    "verdict": "排期冻结，非失败或负结果；登记保留",
+    "observed_utc": "2026-11-11T06:27:47.642520+00:00",
+    "sources": [
+      "validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__held8_r0_place_object_stand_r0/TERMINAL.json",
+      "validation/experiment_freeze_20261111/FROZEN_CLOSURE_JOBS.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0",
+    "name": "未启动no-CF held8 E0按最终范围冻结",
+    "status": "FROZEN_BY_USER",
+    "seed": 42,
+    "data_change": "用户最新范围仅no-CF瓶颈core160/held160/hard3/blank80；此held8尚未开始",
+    "eval_machine": "未启动",
+    "eval_batch": "closed1110",
+    "eval_set_n": "0场；不派GPU",
+    "whole": "未测",
+    "verdict": "排期冻结，非失败或负结果；登记保留",
+    "observed_utc": "2026-11-11T06:27:47.642520+00:00",
+    "sources": [
+      "validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__held8_r0_stack_blocks_three_r0/TERMINAL.json",
+      "validation/experiment_freeze_20261111/FROZEN_CLOSURE_JOBS.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0",
+    "name": "未启动no-CF held8 E0按最终范围冻结",
+    "status": "FROZEN_BY_USER",
+    "seed": 42,
+    "data_change": "用户最新范围仅no-CF瓶颈core160/held160/hard3/blank80；此held8尚未开始",
+    "eval_machine": "未启动",
+    "eval_batch": "closed1110",
+    "eval_set_n": "0场；不派GPU",
+    "whole": "未测",
+    "verdict": "排期冻结，非失败或负结果；登记保留",
+    "observed_utc": "2026-11-11T06:27:47.642520+00:00",
+    "sources": [
+      "validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__held8_r0_stack_bowls_two_r0/TERMINAL.json",
+      "validation/experiment_freeze_20261111/FROZEN_CLOSURE_JOBS.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0",
+    "name": "未启动no-CF held8 E0按最终范围冻结",
+    "status": "FROZEN_BY_USER",
+    "seed": 42,
+    "data_change": "用户最新范围仅no-CF瓶颈core160/held160/hard3/blank80；此held8尚未开始",
+    "eval_machine": "未启动",
+    "eval_batch": "closed1110",
+    "eval_set_n": "0场；不派GPU",
+    "whole": "未测",
+    "verdict": "排期冻结，非失败或负结果；登记保留",
+    "observed_utc": "2026-11-11T06:27:47.642520+00:00",
+    "sources": [
+      "validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__held8_r0_shake_bottle_r0/TERMINAL.json",
+      "validation/experiment_freeze_20261111/FROZEN_CLOSURE_JOBS.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0",
+    "name": "未启动no-CF held8 E0按最终范围冻结",
+    "status": "FROZEN_BY_USER",
+    "seed": 42,
+    "data_change": "用户最新范围仅no-CF瓶颈core160/held160/hard3/blank80；此held8尚未开始",
+    "eval_machine": "未启动",
+    "eval_batch": "closed1110",
+    "eval_set_n": "0场；不派GPU",
+    "whole": "未测",
+    "verdict": "排期冻结，非失败或负结果；登记保留",
+    "observed_utc": "2026-11-11T06:27:47.642520+00:00",
+    "sources": [
+      "validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__held8_r0_rotate_qrcode_r0/TERMINAL.json",
+      "validation/experiment_freeze_20261111/FROZEN_CLOSURE_JOBS.json"
+    ]
+  },
+  {
+    "evaluation_id": "closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0",
+    "name": "未启动no-CF held8 E0按最终范围冻结",
+    "status": "FROZEN_BY_USER",
+    "seed": 42,
+    "data_change": "用户最新范围仅no-CF瓶颈core160/held160/hard3/blank80；此held8尚未开始",
+    "eval_machine": "未启动",
+    "eval_batch": "closed1110",
+    "eval_set_n": "0场；不派GPU",
+    "whole": "未测",
+    "verdict": "排期冻结，非失败或负结果；登记保留",
+    "observed_utc": "2026-11-11T06:27:47.642520+00:00",
+    "sources": [
+      "validation/closed_loop_20261110/jobs/closed1110_nocf_20261110_bn_s42__held8_r0_move_playingcard_away_r0/TERMINAL.json",
+      "validation/experiment_freeze_20261111/FROZEN_CLOSURE_JOBS.json"
+    ]
+  },
+  {
+    "evaluation_id": "historical50-deadline-20261113-noon",
+    "name": "扩大两臂50×20固定截止与配对报告范围",
+    "status": "DEADLINE_INSTALLED",
+    "seed": 42,
+    "data_change": "两模型100项、各1000场；不扩到×100；历史场景执行50步协议不变",
+    "eval_machine": "a100-1/a100-2/a100-3 CPU守护",
+    "eval_batch": "scaleup50_reuse_20261110",
+    "eval_set_n": "50任务×20场×2模型，完整任务交集比较",
+    "whole": "本行为执行规则，非性能结果",
+    "verdict": "2026-11-13北京12:00停止余项，部分结果保留为STOPPED_BY_DEADLINE；仅两模型各20场均完整任务进入配对主表，其余单列",
+    "observed_utc": "2026-11-11T06:37:27.061809+00:00",
+    "sources": [
+      "validation/scaleup50_reuse_20261110/deadline_20261111/DEPLOYMENT_SUMMARY.json",
+      "validation/scaleup50_reuse_20261110/deadline_20261111/CPU_ACCEPTANCE.json"
+    ]
+  }
+]
