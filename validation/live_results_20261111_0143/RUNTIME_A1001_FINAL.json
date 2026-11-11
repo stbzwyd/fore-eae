@@ -1,0 +1,101 @@
+{
+  "utc": "2026-11-11T01:56:12.814631+00:00",
+  "source": "actual_a100_1_process_files",
+  "jobs": [
+    {
+      "job": "hist50_expanded_plain__adjust_bottle",
+      "started": {
+        "owner": {
+          "pid": 1073977,
+          "start_ticks": 499537508
+        },
+        "host": "a100-1",
+        "gpu": 0,
+        "utc": "2026-11-11T01:50:02.674202+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__adjust_bottle/attempt1/job.json",
+          "--gpu",
+          "0"
+        ]
+      },
+      "model_loaded": true,
+      "worker": {
+        "phase": "setup",
+        "stage": "all",
+        "task": "adjust_bottle",
+        "episode": 1,
+        "completed": 1,
+        "time": 1794362165.142061
+      },
+      "exit": {},
+      "latest_console_step": [
+        "47",
+        "400"
+      ],
+      "first_scene_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/adjust_bottle/episodes/adjust_bottle/episode000/result.json",
+      "first_scene": {
+        "complete": true,
+        "success": true,
+        "steps": 127,
+        "execute_steps": 50,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+        "elapsed_s": 147.91414452157915
+      },
+      "technical_error_tail": null
+    },
+    {
+      "job": "hist50_expanded_bn__adjust_bottle",
+      "started": {
+        "owner": {
+          "pid": 1073994,
+          "start_ticks": 499537935
+        },
+        "host": "a100-1",
+        "gpu": 2,
+        "utc": "2026-11-11T01:50:06.936627+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__adjust_bottle/attempt1/job.json",
+          "--gpu",
+          "2"
+        ]
+      },
+      "model_loaded": true,
+      "worker": {
+        "phase": "setup",
+        "stage": "all",
+        "task": "adjust_bottle",
+        "episode": 1,
+        "completed": 1,
+        "time": 1794362164.919641
+      },
+      "exit": {},
+      "latest_console_step": [
+        "50",
+        "400"
+      ],
+      "first_scene_path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/adjust_bottle/episodes/adjust_bottle/episode000/result.json",
+      "first_scene": {
+        "complete": true,
+        "success": true,
+        "steps": 125,
+        "execute_steps": 50,
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+        "elapsed_s": 147.72883625421673
+      },
+      "technical_error_tail": null
+    }
+  ],
+  "queue_status_counts": {
+    "RUNNING": 2,
+    "WAIT_FIRST_EPISODE": 98
+  },
+  "scope": "First scenes still count as technical PASS if task success is false"
+}

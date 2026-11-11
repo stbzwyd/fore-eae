@@ -1,0 +1,96 @@
+{
+  "utc": "2026-11-11T01:56:57.451939+00:00",
+  "status": "BOTH_FIRST_SCENES_COMPLETE_AND_AUTOMATIC_GATE_RELEASED",
+  "counts": {
+    "RUNNING": 2,
+    "PENDING": 98
+  },
+  "current_utc": "2026-11-11T01:56:38.544334+00:00",
+  "new_dispatched_after_first": [
+    {
+      "name": "hist50_expanded_plain__blocks_ranking_size",
+      "started": {
+        "owner": {
+          "pid": 1083818,
+          "start_ticks": 499574924
+        },
+        "host": "a100-1",
+        "gpu": 3,
+        "utc": "2026-11-11T01:56:16.832304+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__blocks_ranking_size/attempt0/job.json",
+          "--gpu",
+          "3"
+        ]
+      }
+    },
+    {
+      "name": "hist50_expanded_bn__blocks_ranking_size",
+      "started": {
+        "owner": {
+          "pid": 1083886,
+          "start_ticks": 499575578
+        },
+        "host": "a100-1",
+        "gpu": 5,
+        "utc": "2026-11-11T01:56:23.371416+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__blocks_ranking_size/attempt0/job.json",
+          "--gpu",
+          "5"
+        ]
+      }
+    },
+    {
+      "name": "hist50_expanded_plain__dump_bin_bigbin",
+      "started": {
+        "owner": {
+          "pid": 1084127,
+          "start_ticks": 499576304
+        },
+        "host": "a100-1",
+        "gpu": 6,
+        "utc": "2026-11-11T01:56:30.628203+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__dump_bin_bigbin/attempt0/job.json",
+          "--gpu",
+          "6"
+        ]
+      }
+    },
+    {
+      "name": "hist50_expanded_bn__dump_bin_bigbin",
+      "started": {
+        "owner": {
+          "pid": 1084629,
+          "start_ticks": 499577093
+        },
+        "host": "a100-1",
+        "gpu": 7,
+        "utc": "2026-11-11T01:56:38.517392+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__dump_bin_bigbin/attempt0/job.json",
+          "--gpu",
+          "7"
+        ]
+      }
+    }
+  ],
+  "gpu_process_signals": 0
+}

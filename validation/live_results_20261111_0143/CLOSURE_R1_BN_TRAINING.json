@@ -1,0 +1,50 @@
+{
+  "utc": "2026-11-11T01:44:39.601199+00:00",
+  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/jobs/nocf_20261110_bn_s42/TERMINAL.json": {
+    "status": "COMPLETE",
+    "utc": "2026-11-11T01:01:59.858665+00:00",
+    "host": "dsw-256309-594799c9bb-hrf9t",
+    "checkpoint": "/data/yandong.wang/workspace/fore/h20_shared_20261104/checkpoints/pi05_aloha_full_base/nocf_20261110_bn_s42/9000"
+  },
+  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/jobs/nocf_20261110_bn_s42/jobs/main/EXIT.json": {
+    "returncode": 0,
+    "finished_epoch": 1794358915.4511893,
+    "trainer_pid": 704498
+  },
+  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_bn_s42/STEP.json": {
+    "step": 9000,
+    "finite": true,
+    "metrics": {
+      "fm_loss": 0.0004946818226017058,
+      "grad_norm": 0.008155565708875656,
+      "loss": 0.0004946818226017058,
+      "param_norm": 1807.8026123046875
+    },
+    "checked_leaves": 564,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-11T01:00:53.434085+00:00"
+  },
+  "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/nocf_20261110/runtime/metrics/nocf_20261110_bn_s42/CF_SAMPLE_AUDIT.json": {
+    "status": "PASS_ZERO_CF_FIRST_200",
+    "utc": "2026-11-10T09:30:14.352772+00:00",
+    "consumed_batches": 200,
+    "consumed_samples": 12800,
+    "cf_samples": 0,
+    "base_samples": 12800,
+    "cf_dataset_constructed": false,
+    "raw_source_checked": true,
+    "scope": "Actual loader batches delivered to trainer; prefetch is not counted"
+  }
+}

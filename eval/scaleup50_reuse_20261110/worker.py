@@ -9,8 +9,9 @@ import traceback
 import numpy as np
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[2].parent/'20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50'))
 from common50 import HERE,CHECKPOINT,MODE,PORT,atomic,sha,source_check,contract,selections,identity,episode_dir,existing
+# Bind this job's common50 before exposing the historical helper directory.
+sys.path.insert(0,str(Path(__file__).resolve().parents[2].parent/'20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50'))
 from official_adapter import noise
 from physical_trace_official import PhysicalTrace
 from official_audit import verify_episode

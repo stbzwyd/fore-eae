@@ -1,0 +1,133 @@
+{
+  "utc": "2026-11-11T01:51:41.823201+00:00",
+  "issue": "Historical50 first-task policy startup used repo_id on CraftDataFactory wrapper",
+  "fixed": [
+    "Unwrap data factory for unchanged repository assertion",
+    "Bind new common50 before adding historical helper import path",
+    "Include exit code and policy log path on startup errors"
+  ],
+  "scientific_protocol_unchanged": {
+    "execute_steps": 50,
+    "denoise_steps": 10,
+    "scene_panel": "historical B0 exact1000",
+    "noise": "numpy_seedsequence_42_scene_episode_call_v1"
+  },
+  "runtime": [
+    {
+      "name": "hist50_expanded_plain__adjust_bottle",
+      "started": {
+        "owner": {
+          "pid": 1073977,
+          "start_ticks": 499537508
+        },
+        "host": "a100-1",
+        "gpu": 0,
+        "utc": "2026-11-11T01:50:02.674202+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__adjust_bottle/attempt1/job.json",
+          "--gpu",
+          "0"
+        ]
+      },
+      "exit": {},
+      "ready": {},
+      "first_scene": {}
+    },
+    {
+      "name": "hist50_expanded_bn__adjust_bottle",
+      "started": {
+        "owner": {
+          "pid": 1073994,
+          "start_ticks": 499537935
+        },
+        "host": "a100-1",
+        "gpu": 2,
+        "utc": "2026-11-11T01:50:06.936627+00:00",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scaleup50_reuse_20261110/launch_job.py",
+          "--job",
+          "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__adjust_bottle/attempt1/job.json",
+          "--gpu",
+          "2"
+        ]
+      },
+      "exit": {},
+      "ready": {},
+      "first_scene": {}
+    }
+  ],
+  "cpu_supervisors": [
+    {
+      "host": "a100-1",
+      "utc": "2026-11-11T01:51:27.431137+00:00",
+      "owner": {
+        "pid": 1073768,
+        "start_ticks": 499536984
+      }
+    },
+    {
+      "host": "a100-2",
+      "utc": "2026-11-11T01:51:38.318389+00:00",
+      "owner": {
+        "pid": 4059832,
+        "start_ticks": 499537431
+      }
+    },
+    {
+      "host": "a100-3",
+      "utc": "2026-11-11T01:51:38.627993+00:00",
+      "owner": {
+        "pid": 2882748,
+        "start_ticks": 464381756
+      }
+    }
+  ],
+  "gpu_process_signals": 0,
+  "preserved_failures": {
+    "status": "TWO_FIRST_TASKS_TECHNICAL_RETRY_ONCE",
+    "jobs": [
+      {
+        "job": "hist50_expanded_plain__adjust_bottle",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+        "retry_attempt": 1,
+        "max_additional_attempts": 1,
+        "reason": "Wrapped CraftDataFactory repo_id access failed before model loading; zero scenes executed",
+        "archived_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__adjust_bottle/attempt0/TERMINAL_FAILED_DATA_FACTORY.json",
+        "old_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__adjust_bottle/TERMINAL.json",
+        "terminal_sha256": "c2dd4666afa35691cc1b00929df9904ac665d02df3eb73644a54475e2d8fa0e7",
+        "policy_failure_log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_plain__adjust_bottle/attempt0/official_runtime/logs/policy.log",
+        "policy_failure_sha256": "786ea9e7eec2800af784e753c18ebc0a7ffa74598423ed1e0add44116e6fbec6",
+        "frozen_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__adjust_bottle.json",
+        "frozen_descriptor_sha256": "ef69e7811a433e2b5f954b511358397bee34447a96060218f25aaec29b4e516e",
+        "utc": "2026-11-11T01:49:48.393631+00:00"
+      },
+      {
+        "job": "hist50_expanded_bn__adjust_bottle",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+        "retry_attempt": 1,
+        "max_additional_attempts": 1,
+        "reason": "Wrapped CraftDataFactory repo_id access failed before model loading; zero scenes executed",
+        "archived_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__adjust_bottle/attempt0/TERMINAL_FAILED_DATA_FACTORY.json",
+        "old_terminal": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__adjust_bottle/TERMINAL.json",
+        "terminal_sha256": "98cf14c0fc8703515953a21b70d2b501788abc4d069116866a2a898758725263",
+        "policy_failure_log": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/jobs/hist50_expanded_bn__adjust_bottle/attempt0/official_runtime/logs/policy.log",
+        "policy_failure_sha256": "786ea9e7eec2800af784e753c18ebc0a7ffa74598423ed1e0add44116e6fbec6",
+        "frozen_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__adjust_bottle.json",
+        "frozen_descriptor_sha256": "79caf6bc3791537d5ca3b66c16327c1a186d8003faa21fc5297327678cc786b0",
+        "utc": "2026-11-11T01:49:48.571784+00:00"
+      }
+    ],
+    "gpu_signals": 0
+  },
+  "selectivity": {
+    "complete_models": 5,
+    "scope": "COMPLETE_CORE_PROXY_ONLY",
+    "changed": false
+  }
+}

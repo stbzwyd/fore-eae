@@ -1,0 +1,19 @@
+[
+  {
+    "evaluation_id": "hist50_data_factory_repair_20261111",
+    "name": "50任务旧协议评测修复与真实首场",
+    "status": "RUNNING_TECHNICAL_REPAIR_VERIFIED",
+    "eval_machine": "A100-1 GPU0/2/3/5/6/7",
+    "eval_batch": "scaleup50_reuse_20261110 attempt1",
+    "seed": 42,
+    "data_change": "扩大plain/bn相同旧50×20场景、execute50",
+    "eval_set_n": "已登记两模型×1000场；首场各1完成",
+    "whole": "首场plain成功127步；bn成功125步；自动6运行/94待派",
+    "verdict": "只确认链路，不能作为50任务性能结果；原2次首场前技术失败保留；无新科学门槛",
+    "observed_utc": "2026-11-11T01:58:18.069365+00:00",
+    "sources": [
+      "validation/live_results_20261111_0143/RUNTIME_GATE_RELEASE.json",
+      "validation/live_results_20261111_0143/RUNTIME_HIST50_REPAIR.json"
+    ]
+  }
+]

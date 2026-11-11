@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-11T01:49:39.731393+00:00",
+  "status": "THREE_OWNED_CPU_QUEUES_STOPPED",
+  "hosts": [
+    {
+      "host": "a100-1",
+      "cpu_pids": [
+        2360837,
+        116084
+      ],
+      "gpu_pid_set_unchanged": true
+    },
+    {
+      "host": "a100-2",
+      "cpu_pids": [
+        2351839,
+        3496276
+      ],
+      "gpu_pid_set_unchanged": true
+    },
+    {
+      "host": "a100-3",
+      "cpu_pids": [
+        2043039,
+        3549832
+      ],
+      "gpu_pid_set_unchanged": true
+    }
+  ],
+  "gpu_signals": 0
+}

@@ -1,0 +1,4415 @@
+{
+  "utc": "2026-11-11T01:45:08.909304+00:00",
+  "notes": [
+    "Only common completed tasks for E0; full160 scenes for core.",
+    "Existing e0_v11 scene bootstrap2000/seed0; noises separate.",
+    "E0 compact per-scene cache keyed by source paths, summary and result file metadata; cache is not publication data."
+  ],
+  "core": {
+    "curveall35": {
+      "by_task": {
+        "beat_block_hammer": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.95,
+            0.95
+          ],
+          "ci95": [
+            [
+              0.85,
+              1.0
+            ],
+            [
+              0.85,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.15000000000000002,
+              0.15000000000000002
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            19,
+            19
+          ]
+        },
+        "blocks_ranking_size": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.15,
+            0.25
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.3
+            ],
+            [
+              0.05,
+              0.45
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.1
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.15000000000000002,
+              0.35000000000000003
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.7265625
+          ],
+          "successes": [
+            3,
+            5
+          ]
+        },
+        "click_alarmclock": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.9,
+            1.0
+          ],
+          "ci95": [
+            [
+              0.75,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.09999999999999998
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.25
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.5
+          ],
+          "successes": [
+            18,
+            20
+          ]
+        },
+        "click_bell": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.35,
+            0.8
+          ],
+          "ci95": [
+            [
+              0.15,
+              0.55
+            ],
+            [
+              0.6,
+              0.95
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.45000000000000007
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.65
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.00390625
+          ],
+          "successes": [
+            7,
+            16
+          ]
+        },
+        "handover_block": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.15,
+            0.6
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.3012499999999932
+            ],
+            [
+              0.35,
+              0.8
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.44999999999999996
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.14999999999999997,
+              0.7000000000000001
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              11,
+              2
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.0224609375
+          ],
+          "successes": [
+            3,
+            12
+          ]
+        },
+        "move_can_pot": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.9,
+            0.85
+          ],
+          "ci95": [
+            [
+              0.75,
+              1.0
+            ],
+            [
+              0.7,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.050000000000000044
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.20000000000000007,
+              0.09999999999999998
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            18,
+            17
+          ]
+        },
+        "move_pillbottle_pad": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.9,
+            0.9
+          ],
+          "ci95": [
+            [
+              0.75,
+              1.0
+            ],
+            [
+              0.75,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.1499999999999999,
+              0.15000000000000002
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            18,
+            18
+          ]
+        },
+        "move_stapler_pad": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.45,
+            0.35
+          ],
+          "ci95": [
+            [
+              0.25,
+              0.65
+            ],
+            [
+              0.15,
+              0.55
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.10000000000000003
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.35000000000000003,
+              0.2
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.7265625
+          ],
+          "successes": [
+            9,
+            7
+          ]
+        }
+      },
+      "roots": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__core160_r0",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__core160_r0"
+      ],
+      "summaries": [
+        {
+          "name": "curveall_20261109_plain_s42__core160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 95,
+          "success_rate": 0.59375,
+          "calls": 2494,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 3
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 18
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 7
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 3
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 9
+            }
+          },
+          "time": 1794316813.953137
+        },
+        {
+          "name": "curveall_20261109_bn_s42__core160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 114,
+          "success_rate": 0.7125,
+          "calls": 2154,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 19
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 5
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 20
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 16
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 12
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 17
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 7
+            }
+          },
+          "time": 1794333378.2859
+        }
+      ],
+      "complete": true,
+      "raw_n": [
+        160,
+        160
+      ],
+      "paired": {
+        "n": 160,
+        "n_scenes": 160,
+        "means": [
+          0.59375,
+          0.7125
+        ],
+        "ci95": [
+          [
+            0.51875,
+            0.66875
+          ],
+          [
+            0.6375,
+            0.78125
+          ]
+        ],
+        "delta_vs_first": [
+          0.0,
+          0.11875000000000002
+        ],
+        "delta_ci95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.03749999999999998,
+            0.19999999999999996
+          ]
+        ],
+        "wins_losses": [
+          [
+            0,
+            0
+          ],
+          [
+            33,
+            14
+          ]
+        ],
+        "sign_p": [
+          1.0,
+          0.007942726509483578
+        ],
+        "successes": [
+          95,
+          114
+        ]
+      },
+      "tasks": {
+        "handover_block": 20,
+        "blocks_ranking_size": 20,
+        "click_alarmclock": 20,
+        "click_bell": 20,
+        "move_pillbottle_pad": 20,
+        "beat_block_hammer": 20,
+        "move_can_pot": 20,
+        "move_stapler_pad": 20
+      },
+      "contract_fields": [
+        "task",
+        "episode",
+        "seed",
+        "language",
+        "execute",
+        "replicate"
+      ]
+    },
+    "small8_s43": {
+      "by_task": {
+        "beat_block_hammer": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            1.0,
+            1.0
+          ],
+          "ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            20,
+            20
+          ]
+        },
+        "blocks_ranking_size": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.3,
+            0.2
+          ],
+          "ci95": [
+            [
+              0.1,
+              0.5
+            ],
+            [
+              0.05,
+              0.4
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.09999999999999998
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.30000000000000004,
+              0.09999999999999998
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.625
+          ],
+          "successes": [
+            6,
+            4
+          ]
+        },
+        "click_alarmclock": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.7,
+            0.9
+          ],
+          "ci95": [
+            [
+              0.5,
+              0.9
+            ],
+            [
+              0.75,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.20000000000000007
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.4
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.21875
+          ],
+          "successes": [
+            14,
+            18
+          ]
+        },
+        "click_bell": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.45,
+            0.9
+          ],
+          "ci95": [
+            [
+              0.25,
+              0.65
+            ],
+            [
+              0.75,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.45
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.19999999999999996,
+              0.7
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.01171875
+          ],
+          "successes": [
+            9,
+            18
+          ]
+        },
+        "handover_block": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.75,
+            0.65
+          ],
+          "ci95": [
+            [
+              0.55,
+              0.9
+            ],
+            [
+              0.45,
+              0.85
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.09999999999999998
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.35,
+              0.15000000000000002
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.6875
+          ],
+          "successes": [
+            15,
+            13
+          ]
+        },
+        "move_can_pot": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.95,
+            0.9
+          ],
+          "ci95": [
+            [
+              0.85,
+              1.0
+            ],
+            [
+              0.75,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.04999999999999993
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.19999999999999996,
+              0.09999999999999998
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            19,
+            18
+          ]
+        },
+        "move_pillbottle_pad": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.9,
+            0.7
+          ],
+          "ci95": [
+            [
+              0.75,
+              1.0
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.20000000000000007
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.44999999999999996,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.21875
+          ],
+          "successes": [
+            18,
+            14
+          ]
+        },
+        "move_stapler_pad": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.45,
+            0.45
+          ],
+          "ci95": [
+            [
+              0.25,
+              0.7
+            ],
+            [
+              0.25,
+              0.65
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.2,
+              0.2
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            9,
+            9
+          ]
+        }
+      },
+      "roots": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__core160_r0",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__core160_r0"
+      ],
+      "summaries": [
+        {
+          "name": "small8_20261109_plain_s43__core160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 110,
+          "success_rate": 0.6875,
+          "calls": 2169,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 20
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 6
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 14
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 9
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 15
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 19
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 9
+            }
+          },
+          "time": 1794325585.8512974
+        },
+        {
+          "name": "small8_20261109_bn_s43__core160_r0",
+          "complete": true,
+          "episodes": 160,
+          "expected": 160,
+          "successes": 114,
+          "success_rate": 0.7125,
+          "calls": 2161,
+          "aborts": 0,
+          "abort_rate_per_call": 0.0,
+          "tasks": {
+            "beat_block_hammer": {
+              "done": 20,
+              "successes": 20
+            },
+            "blocks_ranking_size": {
+              "done": 20,
+              "successes": 4
+            },
+            "click_alarmclock": {
+              "done": 20,
+              "successes": 18
+            },
+            "click_bell": {
+              "done": 20,
+              "successes": 18
+            },
+            "handover_block": {
+              "done": 20,
+              "successes": 13
+            },
+            "move_can_pot": {
+              "done": 20,
+              "successes": 18
+            },
+            "move_pillbottle_pad": {
+              "done": 20,
+              "successes": 14
+            },
+            "move_stapler_pad": {
+              "done": 20,
+              "successes": 9
+            }
+          },
+          "time": 1794327104.1417375
+        }
+      ],
+      "complete": true,
+      "raw_n": [
+        160,
+        160
+      ],
+      "paired": {
+        "n": 160,
+        "n_scenes": 160,
+        "means": [
+          0.6875,
+          0.7125
+        ],
+        "ci95": [
+          [
+            0.61875,
+            0.75625
+          ],
+          [
+            0.64375,
+            0.78125
+          ]
+        ],
+        "delta_vs_first": [
+          0.0,
+          0.025000000000000022
+        ],
+        "delta_ci95": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.050000000000000044,
+            0.10000000000000009
+          ]
+        ],
+        "wins_losses": [
+          [
+            0,
+            0
+          ],
+          [
+            22,
+            18
+          ]
+        ],
+        "sign_p": [
+          1.0,
+          0.6358280026288412
+        ],
+        "successes": [
+          110,
+          114
+        ]
+      },
+      "tasks": {
+        "handover_block": 20,
+        "blocks_ranking_size": 20,
+        "click_alarmclock": 20,
+        "click_bell": 20,
+        "move_pillbottle_pad": 20,
+        "beat_block_hammer": 20,
+        "move_can_pot": 20,
+        "move_stapler_pad": 20
+      },
+      "contract_fields": [
+        "task",
+        "episode",
+        "seed",
+        "language",
+        "execute",
+        "replicate"
+      ]
+    }
+  },
+  "curveall35_held8": {
+    "models": [
+      "plain",
+      "bn"
+    ],
+    "complete": true,
+    "common_complete_tasks": {
+      "0": [
+        "adjust_bottle",
+        "place_shoe",
+        "place_object_stand",
+        "stack_blocks_three",
+        "stack_bowls_two",
+        "shake_bottle",
+        "rotate_qrcode",
+        "move_playingcard_away"
+      ],
+      "1": [
+        "adjust_bottle",
+        "place_shoe",
+        "place_object_stand",
+        "stack_blocks_three",
+        "stack_bowls_two",
+        "shake_bottle",
+        "rotate_qrcode",
+        "move_playingcard_away"
+      ]
+    },
+    "expected_tasks": [
+      "adjust_bottle",
+      "place_shoe",
+      "place_object_stand",
+      "stack_blocks_three",
+      "stack_bowls_two",
+      "shake_bottle",
+      "rotate_qrcode",
+      "move_playingcard_away"
+    ],
+    "replicates": {
+      "0": {
+        "arm": {
+          "n": 73,
+          "n_scenes": 73,
+          "means": [
+            0.863013698630137,
+            1.0
+          ],
+          "ci95": [
+            [
+              0.7808219178082192,
+              0.9452054794520548
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.136986301369863
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0547945205479452,
+              0.2191780821917808
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.001953125
+          ],
+          "successes": [
+            63,
+            73
+          ]
+        },
+        "object": {
+          "n": 78,
+          "n_scenes": 49,
+          "means": [
+            0.5512820512820513,
+            0.6538461538461539
+          ],
+          "ci95": [
+            [
+              0.4545151515151515,
+              0.6623417207792207
+            ],
+            [
+              0.5432098765432098,
+              0.7572016274864373
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.10256410256410253
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.046136363636363587,
+              0.16049382716049382
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.0078125
+          ],
+          "successes": [
+            43,
+            51
+          ]
+        },
+        "original_step": {
+          "n": 820,
+          "n_scenes": 160,
+          "means": [
+            0.8109756097560976,
+            0.7951219512195122
+          ],
+          "ci95": [
+            [
+              0.7432848830253374,
+              0.8715191802417235
+            ],
+            [
+              0.7290588314584712,
+              0.8543721426002979
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.01585365853658538
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.02734839476813311,
+              -0.004841741944496127
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              18
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.010622024536132812
+          ],
+          "successes": [
+            665,
+            652
+          ]
+        },
+        "motion_all": {
+          "n": 300,
+          "n_scenes": 160,
+          "means": [
+            0.3433333333333333,
+            0.30333333333333334
+          ],
+          "ci95": [
+            [
+              0.29469595312107816,
+              0.39862601003064924
+            ],
+            [
+              0.25752508361204013,
+              0.351859542266519
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.03999999999999998
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.08698130576405608,
+              0.011721056840551167
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              32
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.12634707581392135
+          ],
+          "successes": [
+            103,
+            91
+          ]
+        },
+        "push": {
+          "n": 220,
+          "n_scenes": 160,
+          "means": [
+            0.4318181818181818,
+            0.4
+          ],
+          "ci95": [
+            [
+              0.37052342275015737,
+              0.49777777777777776
+            ],
+            [
+              0.3363579067990833,
+              0.4647348402125646
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.0318181818181818
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.09092894005557764,
+              0.03140083571137375
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              19,
+              26
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.3712980344710104
+          ],
+          "successes": [
+            95,
+            88
+          ]
+        },
+        "motion_other": {
+          "n": 80,
+          "n_scenes": 60,
+          "means": [
+            0.1,
+            0.0375
+          ],
+          "ci95": [
+            [
+              0.037037037037037035,
+              0.17285185185185178
+            ],
+            [
+              0.0,
+              0.08433734939759036
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.0625
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.13157894736842105,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.125
+          ],
+          "successes": [
+            8,
+            3
+          ]
+        },
+        "motion/grasp->push": {
+          "n": 220,
+          "n_scenes": 160,
+          "means": [
+            0.4318181818181818,
+            0.4
+          ],
+          "ci95": [
+            [
+              0.37052342275015737,
+              0.49777777777777776
+            ],
+            [
+              0.3363579067990833,
+              0.4647348402125646
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.0318181818181818
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.09092894005557764,
+              0.03140083571137375
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              19,
+              26
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.3712980344710104
+          ],
+          "successes": [
+            95,
+            88
+          ]
+        },
+        "motion/lift->lower": null,
+        "motion/place->pick_from": null,
+        "motion/raise->press": {
+          "n": 60,
+          "n_scenes": 40,
+          "means": [
+            0.016666666666666666,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.05086937463471642
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.016666666666666666
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.050869374634716545,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            1,
+            0
+          ]
+        },
+        "motion/release->close": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.35,
+            0.15
+          ],
+          "ci95": [
+            [
+              0.15,
+              0.55
+            ],
+            [
+              0.0,
+              0.3
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.19999999999999998
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.4,
+              0.04999999999999999
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.21875
+          ],
+          "successes": [
+            7,
+            3
+          ]
+        },
+        "motion/shake->lower": null,
+        "motion/slide->slide": null
+      },
+      "1": {
+        "arm": {
+          "n": 73,
+          "n_scenes": 73,
+          "means": [
+            0.863013698630137,
+            1.0
+          ],
+          "ci95": [
+            [
+              0.7808219178082192,
+              0.9452054794520548
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.136986301369863
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0547945205479452,
+              0.2191780821917808
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.001953125
+          ],
+          "successes": [
+            63,
+            73
+          ]
+        },
+        "object": {
+          "n": 78,
+          "n_scenes": 49,
+          "means": [
+            0.5512820512820513,
+            0.6538461538461539
+          ],
+          "ci95": [
+            [
+              0.4545151515151515,
+              0.6623417207792207
+            ],
+            [
+              0.5432098765432098,
+              0.7572016274864373
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.10256410256410253
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.046136363636363587,
+              0.16049382716049382
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.0078125
+          ],
+          "successes": [
+            43,
+            51
+          ]
+        },
+        "original_step": {
+          "n": 820,
+          "n_scenes": 160,
+          "means": [
+            0.8097560975609757,
+            0.7926829268292683
+          ],
+          "ci95": [
+            [
+              0.7411148440480033,
+              0.8703709208614083
+            ],
+            [
+              0.7267421851316892,
+              0.8522310729322496
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.017073170731707332
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.028501540474475034,
+              -0.006592897124896934
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              18
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.004343509674072266
+          ],
+          "successes": [
+            664,
+            650
+          ]
+        },
+        "motion_all": {
+          "n": 300,
+          "n_scenes": 160,
+          "means": [
+            0.3566666666666667,
+            0.30333333333333334
+          ],
+          "ci95": [
+            [
+              0.3038296971290049,
+              0.41275897286256197
+            ],
+            [
+              0.25835130895185804,
+              0.35228409090909085
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.053333333333333344
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.10169640202200417,
+              -0.006710848241341378
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              17,
+              33
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.032839137564268484
+          ],
+          "successes": [
+            107,
+            91
+          ]
+        },
+        "push": {
+          "n": 220,
+          "n_scenes": 160,
+          "means": [
+            0.45454545454545453,
+            0.4
+          ],
+          "ci95": [
+            [
+              0.38863995243293825,
+              0.5235849056603774
+            ],
+            [
+              0.3378363363363363,
+              0.46397200772200764
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.05454545454545451
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.11364633173843695,
+              0.00454597343295976
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              16,
+              28
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.09614175442061423
+          ],
+          "successes": [
+            100,
+            88
+          ]
+        },
+        "motion_other": {
+          "n": 80,
+          "n_scenes": 60,
+          "means": [
+            0.0875,
+            0.0375
+          ],
+          "ci95": [
+            [
+              0.03404508797653959,
+              0.15791078305519887
+            ],
+            [
+              0.0,
+              0.08433734939759036
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.049999999999999996
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.11250440140845071,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.21875
+          ],
+          "successes": [
+            7,
+            3
+          ]
+        },
+        "motion/grasp->push": {
+          "n": 220,
+          "n_scenes": 160,
+          "means": [
+            0.45454545454545453,
+            0.4
+          ],
+          "ci95": [
+            [
+              0.38863995243293825,
+              0.5235849056603774
+            ],
+            [
+              0.3378363363363363,
+              0.46397200772200764
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.05454545454545451
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.11364633173843695,
+              0.00454597343295976
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              16,
+              28
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.09614175442061423
+          ],
+          "successes": [
+            100,
+            88
+          ]
+        },
+        "motion/lift->lower": null,
+        "motion/place->pick_from": null,
+        "motion/raise->press": {
+          "n": 60,
+          "n_scenes": 40,
+          "means": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0
+          ]
+        },
+        "motion/release->close": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.35,
+            0.15
+          ],
+          "ci95": [
+            [
+              0.15,
+              0.55
+            ],
+            [
+              0.0,
+              0.3
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.19999999999999998
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.4,
+              0.04999999999999999
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.21875
+          ],
+          "successes": [
+            7,
+            3
+          ]
+        },
+        "motion/shake->lower": null,
+        "motion/slide->slide": null
+      }
+    },
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_adjust_bottle_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_adjust_bottle_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_place_shoe_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_place_shoe_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_place_object_stand_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_place_object_stand_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_stack_blocks_three_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_stack_blocks_three_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_stack_bowls_two_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_stack_bowls_two_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_shake_bottle_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_shake_bottle_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_rotate_qrcode_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_rotate_qrcode_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_move_playingcard_away_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_move_playingcard_away_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_adjust_bottle_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_adjust_bottle_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_place_shoe_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_place_shoe_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_place_object_stand_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_place_object_stand_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_stack_blocks_three_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_stack_blocks_three_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_stack_bowls_two_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_stack_bowls_two_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_shake_bottle_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_shake_bottle_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_rotate_qrcode_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_rotate_qrcode_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_plain_s42/curveall_20261109_plain_s42__held8_move_playingcard_away_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/curveall_20261109_bn_s42/curveall_20261109_bn_s42__held8_move_playingcard_away_r1"
+    ]
+  },
+  "small8_s43_held8": {
+    "models": [
+      "plain",
+      "bn"
+    ],
+    "complete": true,
+    "common_complete_tasks": {
+      "0": [
+        "adjust_bottle",
+        "place_shoe",
+        "place_object_stand",
+        "stack_blocks_three",
+        "stack_bowls_two",
+        "shake_bottle",
+        "rotate_qrcode",
+        "move_playingcard_away"
+      ],
+      "1": [
+        "adjust_bottle",
+        "place_shoe",
+        "place_object_stand",
+        "stack_blocks_three",
+        "stack_bowls_two",
+        "shake_bottle",
+        "rotate_qrcode",
+        "move_playingcard_away"
+      ]
+    },
+    "expected_tasks": [
+      "adjust_bottle",
+      "place_shoe",
+      "place_object_stand",
+      "stack_blocks_three",
+      "stack_bowls_two",
+      "shake_bottle",
+      "rotate_qrcode",
+      "move_playingcard_away"
+    ],
+    "replicates": {
+      "0": {
+        "arm": {
+          "n": 73,
+          "n_scenes": 73,
+          "means": [
+            0.8767123287671232,
+            0.9452054794520548
+          ],
+          "ci95": [
+            [
+              0.7945205479452054,
+              0.9452054794520548
+            ],
+            [
+              0.8904109589041096,
+              0.9863013698630136
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.06849315068493156
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.136986301369863
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.125
+          ],
+          "successes": [
+            64,
+            69
+          ]
+        },
+        "object": {
+          "n": 78,
+          "n_scenes": 49,
+          "means": [
+            0.3333333333333333,
+            0.4230769230769231
+          ],
+          "ci95": [
+            [
+              0.2298608226007478,
+              0.45714285714285713
+            ],
+            [
+              0.313953488372093,
+              0.5405686936936935
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.08974358974358976
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.03658536585365857,
+              0.15855867797808398
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.015625
+          ],
+          "successes": [
+            26,
+            33
+          ]
+        },
+        "original_step": {
+          "n": 820,
+          "n_scenes": 160,
+          "means": [
+            0.8219512195121951,
+            0.8195121951219512
+          ],
+          "ci95": [
+            [
+              0.7526213779882853,
+              0.8842228239293681
+            ],
+            [
+              0.7491244379017589,
+              0.8821993857784077
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.0024390243902439046
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.009618309002433056,
+              0.004609366627371106
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.7265625
+          ],
+          "successes": [
+            674,
+            672
+          ]
+        },
+        "motion_all": {
+          "n": 300,
+          "n_scenes": 160,
+          "means": [
+            0.24666666666666667,
+            0.2866666666666667
+          ],
+          "ci95": [
+            [
+              0.20453385899814472,
+              0.2906637307329349
+            ],
+            [
+              0.23960980464044415,
+              0.33210638584791163
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.04000000000000001
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.0034482758620689724,
+              0.08437711148648651
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              20
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.12634707581392135
+          ],
+          "successes": [
+            74,
+            86
+          ]
+        },
+        "push": {
+          "n": 220,
+          "n_scenes": 160,
+          "means": [
+            0.33636363636363636,
+            0.39090909090909093
+          ],
+          "ci95": [
+            [
+              0.2777777777777778,
+              0.3954570707070707
+            ],
+            [
+              0.325685406443354,
+              0.45066086824414137
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.054545454545454564
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.0046511627906976605,
+              0.11353959904724097
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              20
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.12634707581392135
+          ],
+          "successes": [
+            74,
+            86
+          ]
+        },
+        "motion_other": {
+          "n": 80,
+          "n_scenes": 60,
+          "means": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0
+          ]
+        },
+        "motion/grasp->push": {
+          "n": 220,
+          "n_scenes": 160,
+          "means": [
+            0.33636363636363636,
+            0.39090909090909093
+          ],
+          "ci95": [
+            [
+              0.2777777777777778,
+              0.3954570707070707
+            ],
+            [
+              0.325685406443354,
+              0.45066086824414137
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.054545454545454564
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.0046511627906976605,
+              0.11353959904724097
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              20
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.12634707581392135
+          ],
+          "successes": [
+            74,
+            86
+          ]
+        },
+        "motion/lift->lower": null,
+        "motion/place->pick_from": null,
+        "motion/raise->press": {
+          "n": 60,
+          "n_scenes": 40,
+          "means": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0
+          ]
+        },
+        "motion/release->close": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0
+          ]
+        },
+        "motion/shake->lower": null,
+        "motion/slide->slide": null
+      },
+      "1": {
+        "arm": {
+          "n": 73,
+          "n_scenes": 73,
+          "means": [
+            0.8767123287671232,
+            0.958904109589041
+          ],
+          "ci95": [
+            [
+              0.7945205479452054,
+              0.9452054794520548
+            ],
+            [
+              0.9041095890410958,
+              1.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0821917808219178
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.013698630136986356,
+              0.15068493150684936
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.0703125
+          ],
+          "successes": [
+            64,
+            70
+          ]
+        },
+        "object": {
+          "n": 78,
+          "n_scenes": 49,
+          "means": [
+            0.3333333333333333,
+            0.4230769230769231
+          ],
+          "ci95": [
+            [
+              0.2298608226007478,
+              0.45714285714285713
+            ],
+            [
+              0.3181818181818182,
+              0.5428571428571428
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.08974358974358976
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.02468383017163505,
+              0.16418421590676754
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.0390625
+          ],
+          "successes": [
+            26,
+            33
+          ]
+        },
+        "original_step": {
+          "n": 820,
+          "n_scenes": 160,
+          "means": [
+            0.8219512195121951,
+            0.8170731707317073
+          ],
+          "ci95": [
+            [
+              0.7526213779882853,
+              0.8842228239293681
+            ],
+            [
+              0.7462767103425717,
+              0.8795155279503104
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.004878048780487809
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.013017751479289855,
+              0.0025542784163473664
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.34375
+          ],
+          "successes": [
+            674,
+            670
+          ]
+        },
+        "motion_all": {
+          "n": 300,
+          "n_scenes": 160,
+          "means": [
+            0.23333333333333334,
+            0.25666666666666665
+          ],
+          "ci95": [
+            [
+              0.19141914191419143,
+              0.275546938481635
+            ],
+            [
+              0.21153523489932885,
+              0.29808262711864403
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.023333333333333317
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.025275352806038726,
+              0.06667731629392964
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              29,
+              22
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.4010619910279374
+          ],
+          "successes": [
+            70,
+            77
+          ]
+        },
+        "push": {
+          "n": 220,
+          "n_scenes": 160,
+          "means": [
+            0.3181818181818182,
+            0.35
+          ],
+          "ci95": [
+            [
+              0.26026936544013757,
+              0.3744813829787233
+            ],
+            [
+              0.28698082197744784,
+              0.4065444797766316
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0318181818181818
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.03365791062801937,
+              0.09091946865919466
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              29,
+              22
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.4010619910279374
+          ],
+          "successes": [
+            70,
+            77
+          ]
+        },
+        "motion_other": {
+          "n": 80,
+          "n_scenes": 60,
+          "means": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0
+          ]
+        },
+        "motion/grasp->push": {
+          "n": 220,
+          "n_scenes": 160,
+          "means": [
+            0.3181818181818182,
+            0.35
+          ],
+          "ci95": [
+            [
+              0.26026936544013757,
+              0.3744813829787233
+            ],
+            [
+              0.28698082197744784,
+              0.4065444797766316
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0318181818181818
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.03365791062801937,
+              0.09091946865919466
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              29,
+              22
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.4010619910279374
+          ],
+          "successes": [
+            70,
+            77
+          ]
+        },
+        "motion/lift->lower": null,
+        "motion/place->pick_from": null,
+        "motion/raise->press": {
+          "n": 60,
+          "n_scenes": 40,
+          "means": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0
+          ]
+        },
+        "motion/release->close": {
+          "n": 20,
+          "n_scenes": 20,
+          "means": [
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0
+          ]
+        },
+        "motion/shake->lower": null,
+        "motion/slide->slide": null
+      }
+    },
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_adjust_bottle_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_adjust_bottle_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_place_shoe_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_place_shoe_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_place_object_stand_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_place_object_stand_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_stack_blocks_three_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_stack_blocks_three_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_stack_bowls_two_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_stack_bowls_two_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_shake_bottle_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_shake_bottle_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_rotate_qrcode_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_rotate_qrcode_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_move_playingcard_away_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_move_playingcard_away_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_adjust_bottle_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_adjust_bottle_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_place_shoe_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_place_shoe_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_place_object_stand_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_place_object_stand_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_stack_blocks_three_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_stack_blocks_three_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_stack_bowls_two_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_stack_bowls_two_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_shake_bottle_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_shake_bottle_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_rotate_qrcode_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_rotate_qrcode_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_plain_s43/small8_20261109_plain_s43__held8_move_playingcard_away_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/coverage_20261109/results/small8_20261109_bn_s43/small8_20261109_bn_s43__held8_move_playingcard_away_r1"
+    ]
+  },
+  "IOQ_added8": {
+    "models": [
+      "P9000",
+      "bn9000",
+      "ioq_20261109_bn32_s42"
+    ],
+    "complete": false,
+    "common_complete_tasks": {
+      "0": [
+        "blocks_ranking_rgb",
+        "handover_mic",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_container_plate",
+        "place_can_basket"
+      ],
+      "1": [
+        "blocks_ranking_rgb",
+        "handover_mic",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_container_plate",
+        "place_can_basket"
+      ]
+    },
+    "expected_tasks": [
+      "blocks_ranking_rgb",
+      "handover_mic",
+      "place_mouse_pad",
+      "place_object_basket",
+      "place_container_plate",
+      "place_can_basket",
+      "stack_blocks_two",
+      "place_object_scale"
+    ],
+    "replicates": {
+      "0": {
+        "arm": {
+          "n": 59,
+          "n_scenes": 44,
+          "means": [
+            0.5423728813559322,
+            0.4406779661016949,
+            0.3728813559322034
+          ],
+          "ci95": [
+            [
+              0.4426229508196721,
+              0.6363636363636364
+            ],
+            [
+              0.32786885245901637,
+              0.5517241379310345
+            ],
+            [
+              0.265625,
+              0.48214285714285715
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.1016949152542373,
+            -0.1694915254237288
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.1833333333333333,
+              -0.033333333333333326
+            ],
+            [
+              -0.29824561403508776,
+              -0.035072595281306795
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              4,
+              14
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.03125,
+            0.0308837890625
+          ],
+          "successes": [
+            32,
+            26,
+            22
+          ]
+        },
+        "object": {
+          "n": 78,
+          "n_scenes": 59,
+          "means": [
+            0.44871794871794873,
+            0.38461538461538464,
+            0.24358974358974358
+          ],
+          "ci95": [
+            [
+              0.33749623493975905,
+              0.565823841319717
+            ],
+            [
+              0.2705095759233926,
+              0.5211420698101652
+            ],
+            [
+              0.14940587138863,
+              0.35714285714285715
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.0641025641025641,
+            -0.20512820512820515
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.1617746422893482,
+              0.03999999999999998
+            ],
+            [
+              -0.3076923076923077,
+              -0.10666666666666669
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              3,
+              19
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.332305908203125,
+            0.0008554458618164062
+          ],
+          "successes": [
+            35,
+            30,
+            19
+          ]
+        },
+        "original_step": {
+          "n": 710,
+          "n_scenes": 120,
+          "means": [
+            0.9535211267605633,
+            0.956338028169014,
+            0.9464788732394366
+          ],
+          "ci95": [
+            [
+              0.9351925274999499,
+              0.9688448255628761
+            ],
+            [
+              0.9378509097883154,
+              0.9720590289188301
+            ],
+            [
+              0.9283625730994152,
+              0.9623752337323304
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0028169014084507005,
+            -0.007042253521126751
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.006888728606075944,
+              0.012331260755274366
+            ],
+            [
+              -0.018005540166204925,
+              0.004329160723669358
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.79052734375,
+            0.38331031799316406
+          ],
+          "successes": [
+            677,
+            679,
+            672
+          ]
+        },
+        "motion_all": {
+          "n": 326,
+          "n_scenes": 120,
+          "means": [
+            0.15030674846625766,
+            0.1656441717791411,
+            0.06134969325153374
+          ],
+          "ci95": [
+            [
+              0.11730160023170777,
+              0.18413131805623273
+            ],
+            [
+              0.12654228023203928,
+              0.2088235294117647
+            ],
+            [
+              0.03426525222035177,
+              0.091446358281455
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.01533742331288343,
+            -0.08895705521472391
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.02446670794168966,
+              0.05680508371754417
+            ],
+            [
+              -0.12753931544865865,
+              -0.04815275728805585
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              20
+            ],
+            [
+              12,
+              41
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.5514843298025198,
+            8.171334999262925e-05
+          ],
+          "successes": [
+            49,
+            54,
+            20
+          ]
+        },
+        "push": {
+          "n": 220,
+          "n_scenes": 120,
+          "means": [
+            0.22272727272727272,
+            0.24545454545454545,
+            0.08181818181818182
+          ],
+          "ci95": [
+            [
+              0.17411401894636408,
+              0.27105058206263305
+            ],
+            [
+              0.1872146118721461,
+              0.3063230672532997
+            ],
+            [
+              0.04244291130312114,
+              0.1261403937874525
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.022727272727272735,
+            -0.1409090909090909
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.036203208556149745,
+              0.08336267605633785
+            ],
+            [
+              -0.1981991903798071,
+              -0.08181135388216937
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              20
+            ],
+            [
+              10,
+              41
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.5514843298025198,
+            1.4737715885004832e-05
+          ],
+          "successes": [
+            49,
+            54,
+            18
+          ]
+        },
+        "motion_other": {
+          "n": 106,
+          "n_scenes": 80,
+          "means": [
+            0.0,
+            0.0,
+            0.018867924528301886
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.047619047619047616
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0,
+            0.018867924528301886
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.047619047619047616
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0,
+            0.5
+          ],
+          "successes": [
+            0,
+            0,
+            2
+          ]
+        },
+        "motion/carry->lower": null,
+        "motion/close->open": null,
+        "motion/grasp->push": {
+          "n": 220,
+          "n_scenes": 120,
+          "means": [
+            0.22272727272727272,
+            0.24545454545454545,
+            0.08181818181818182
+          ],
+          "ci95": [
+            [
+              0.17411401894636408,
+              0.27105058206263305
+            ],
+            [
+              0.1872146118721461,
+              0.3063230672532997
+            ],
+            [
+              0.04244291130312114,
+              0.1261403937874525
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.022727272727272735,
+            -0.1409090909090909
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.036203208556149745,
+              0.08336267605633785
+            ],
+            [
+              -0.1981991903798071,
+              -0.08181135388216937
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              20
+            ],
+            [
+              10,
+              41
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.5514843298025198,
+            1.4737715885004832e-05
+          ],
+          "successes": [
+            49,
+            54,
+            18
+          ]
+        },
+        "motion/lift->lower": null,
+        "motion/lower->lift": null,
+        "motion/place->pick_from": null,
+        "motion/raise->press": {
+          "n": 46,
+          "n_scenes": 26,
+          "means": [
+            0.0,
+            0.0,
+            0.043478260869565216
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.1111111111111111
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0,
+            0.043478260869565216
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.1111111111111111
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0,
+            0.5
+          ],
+          "successes": [
+            0,
+            0,
+            2
+          ]
+        },
+        "motion/release->close": {
+          "n": 60,
+          "n_scenes": 60,
+          "means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0,
+            0
+          ]
+        },
+        "motion/slide->slide": null
+      },
+      "1": {
+        "arm": {
+          "n": 59,
+          "n_scenes": 44,
+          "means": [
+            0.5254237288135594,
+            0.4406779661016949,
+            0.3559322033898305
+          ],
+          "ci95": [
+            [
+              0.4285189075630252,
+              0.6206896551724138
+            ],
+            [
+              0.32786885245901637,
+              0.5517241379310345
+            ],
+            [
+              0.254537750385208,
+              0.4576271186440678
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.08474576271186446,
+            -0.16949152542372886
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.1694915254237288,
+              0.0
+            ],
+            [
+              -0.2931034482758621,
+              -0.04918032786885246
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              3,
+              13
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.125,
+            0.021270751953125
+          ],
+          "successes": [
+            31,
+            26,
+            21
+          ]
+        },
+        "object": {
+          "n": 78,
+          "n_scenes": 59,
+          "means": [
+            0.46153846153846156,
+            0.3974358974358974,
+            0.2948717948717949
+          ],
+          "ci95": [
+            [
+              0.35133045416550573,
+              0.5857380952380952
+            ],
+            [
+              0.2840909090909091,
+              0.5294117647058824
+            ],
+            [
+              0.19508261211644376,
+              0.41669303797468343
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            -0.06410256410256415,
+            -0.16666666666666669
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.16418855091630458,
+              0.040540540540540515
+            ],
+            [
+              -0.2753861556064073,
+              -0.05882352941176472
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              5,
+              18
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.332305908203125,
+            0.010622024536132812
+          ],
+          "successes": [
+            36,
+            31,
+            23
+          ]
+        },
+        "original_step": {
+          "n": 710,
+          "n_scenes": 120,
+          "means": [
+            0.9619718309859155,
+            0.9690140845070423,
+            0.952112676056338
+          ],
+          "ci95": [
+            [
+              0.9466278667077113,
+              0.9746849549532605
+            ],
+            [
+              0.9540373946690598,
+              0.9815868210532585
+            ],
+            [
+              0.936231080021709,
+              0.9664338010982306
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.007042253521126751,
+            -0.009859154929577563
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.0039845956627428845,
+              0.016644128525196474
+            ],
+            [
+              -0.019663509554873247,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.266845703125,
+            0.11846923828125
+          ],
+          "successes": [
+            683,
+            688,
+            676
+          ]
+        },
+        "motion_all": {
+          "n": 326,
+          "n_scenes": 120,
+          "means": [
+            0.15030674846625766,
+            0.17791411042944785,
+            0.07975460122699386
+          ],
+          "ci95": [
+            [
+              0.11614331258269912,
+              0.1836114090189469
+            ],
+            [
+              0.1399954407294833,
+              0.21808557242990645
+            ],
+            [
+              0.05295564603189291,
+              0.11046591931131954
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.02760736196319019,
+            -0.0705521472392638
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.009433962264150941,
+              0.0691823899371069
+            ],
+            [
+              -0.10671025729174206,
+              -0.03497534048613277
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              28,
+              19
+            ],
+            [
+              13,
+              36
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.24296021728332562,
+            0.001402688503695515
+          ],
+          "successes": [
+            49,
+            58,
+            26
+          ]
+        },
+        "push": {
+          "n": 220,
+          "n_scenes": 120,
+          "means": [
+            0.22272727272727272,
+            0.2636363636363636,
+            0.10454545454545454
+          ],
+          "ci95": [
+            [
+              0.1728889256471756,
+              0.27149321266968324
+            ],
+            [
+              0.20814029151483604,
+              0.32143250471994966
+            ],
+            [
+              0.06541548151158065,
+              0.14733404503105585
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.040909090909090895,
+            -0.11818181818181818
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.013888888888888895,
+              0.10280373831775699
+            ],
+            [
+              -0.17155805675987806,
+              -0.06542056074766354
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              28,
+              19
+            ],
+            [
+              10,
+              36
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.24296021728332562,
+            0.00015641720852954677
+          ],
+          "successes": [
+            49,
+            58,
+            23
+          ]
+        },
+        "motion_other": {
+          "n": 106,
+          "n_scenes": 80,
+          "means": [
+            0.0,
+            0.0,
+            0.02830188679245283
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.06422018348623854
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0,
+            0.02830188679245283
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.06422018348623854
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0,
+            0.25
+          ],
+          "successes": [
+            0,
+            0,
+            3
+          ]
+        },
+        "motion/carry->lower": null,
+        "motion/close->open": null,
+        "motion/grasp->push": {
+          "n": 220,
+          "n_scenes": 120,
+          "means": [
+            0.22272727272727272,
+            0.2636363636363636,
+            0.10454545454545454
+          ],
+          "ci95": [
+            [
+              0.1728889256471756,
+              0.27149321266968324
+            ],
+            [
+              0.20814029151483604,
+              0.32143250471994966
+            ],
+            [
+              0.06541548151158065,
+              0.14733404503105585
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.040909090909090895,
+            -0.11818181818181818
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.013888888888888895,
+              0.10280373831775699
+            ],
+            [
+              -0.17155805675987806,
+              -0.06542056074766354
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              28,
+              19
+            ],
+            [
+              10,
+              36
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            0.24296021728332562,
+            0.00015641720852954677
+          ],
+          "successes": [
+            49,
+            58,
+            23
+          ]
+        },
+        "motion/lift->lower": null,
+        "motion/lower->lift": null,
+        "motion/place->pick_from": null,
+        "motion/raise->press": {
+          "n": 46,
+          "n_scenes": 26,
+          "means": [
+            0.0,
+            0.0,
+            0.06521739130434782
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.14285714285714285
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0,
+            0.06521739130434782
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.14285714285714285
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0,
+            0.25
+          ],
+          "successes": [
+            0,
+            0,
+            3
+          ]
+        },
+        "motion/release->close": {
+          "n": 60,
+          "n_scenes": 60,
+          "means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "delta_vs_first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "wins_losses": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sign_p": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "successes": [
+            0,
+            0,
+            0
+          ]
+        },
+        "motion/slide->slide": null
+      }
+    },
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_blocks_ranking_rgb_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_blocks_ranking_rgb_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_handover_mic_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_handover_mic_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_mouse_pad_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_mouse_pad_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_object_basket_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_object_basket_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_container_plate_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_container_plate_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_can_basket_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_can_basket_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r0",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_blocks_ranking_rgb_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_blocks_ranking_rgb_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_blocks_ranking_rgb_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_handover_mic_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_handover_mic_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_handover_mic_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_mouse_pad_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_mouse_pad_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_mouse_pad_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_object_basket_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_object_basket_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_object_basket_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_container_plate_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_container_plate_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_container_plate_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/P9000/ioq1109_P9000__added8_place_can_basket_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/bn9000/ioq1109_bn9000__added8_place_can_basket_r1",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/ioq_20261109/results/ioq_20261109_bn32_s42/ioq1109_ioq_20261109_bn32_s42__added8_place_can_basket_r1"
+    ]
+  },
+  "finished_utc": "2026-11-11T01:48:27.491991+00:00"
+}

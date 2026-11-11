@@ -19,6 +19,11 @@ def external_assignment(job):
 
 
 def rank(job):
+    # claude-results-readout-20261111: once verified, R1 bottleneck closure first.
+    if job.get('model') == 'nocf_20261110_bn_s42':
+        order = {'core160': -4, 'blank80': -3, 'hard3': -2, 'held160': -1}
+        if job.get('panel') in order:
+            return order[job['panel']]
     if job.get('group') == 'HISTORICAL50':
         return 8.5
     if job.get('group') == 'SCALEUP50':

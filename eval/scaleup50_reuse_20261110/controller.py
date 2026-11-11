@@ -1,5 +1,6 @@
 """Finite historical50 queue using existing durable GPU claims."""
 import argparse,fcntl,importlib.util,os,time
+import technical_retry_20261111 as technical_retry
 from pathlib import Path
 H=Path(__file__).resolve().parent;E=H.parents[1];W=E/'validation/scaleup50_reuse_20261110'
 s=importlib.util.spec_from_file_location('historical50_base',E/'eval/coverage_20261109/controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
@@ -13,7 +14,7 @@ def ready(j):
 b.checkpoint_ready=ready
 original_refresh=b.refresh
 def refresh(j):
- r=original_refresh(j)
+ r=technical_retry.refresh(j,W,c,b.HOST,ready,original_refresh)
  if r['status']=='WAIT_VERIFIED_CHECKPOINT' and not first_ready(j):r['status']='WAIT_FIRST_EPISODE'
  return r
 b.refresh=refresh

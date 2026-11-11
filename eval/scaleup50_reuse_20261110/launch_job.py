@@ -27,7 +27,7 @@ def main():
   server=launch('policy',[str(eae_launch.JAX),'-B','-u',str(H/'serve.py'),'--checkpoint',d['checkpoint'],'--port',str(d['port']),'--ready',str(ready)],server_env)
   born=time.monotonic()
   while not ready.exists():
-   if server.poll() is not None:raise RuntimeError('Policy failed: '+(runtime/'logs/policy.log').read_text(errors='replace')[-4000:])
+   if server.poll() is not None:raise RuntimeError(f'Policy failed rc={server.returncode}; log={runtime / "logs/policy.log"}: '+(runtime/'logs/policy.log').read_text(errors='replace')[-4000:])
    if time.monotonic()-born>3600:raise TimeoutError('Policy load exceeded one hour')
    time.sleep(5)
   worker=launch('worker',[str(eae_launch.SIM),'-B','-u',str(H/'worker.py'),'--stage','all','--shard','0','--port',str(d['port'])],sim_env)
@@ -35,7 +35,7 @@ def main():
    summarize(d)
    if server.poll() is not None:raise RuntimeError('Policy server exited during evaluation')
    time.sleep(10)
-  if worker.returncode:raise RuntimeError('Native worker failed: '+(runtime/'logs/worker.log').read_text(errors='replace')[-4000:])
+  if worker.returncode:raise RuntimeError(f'Native worker failed rc={worker.returncode}; log={runtime / "logs/worker.log"}: '+(runtime/'logs/worker.log').read_text(errors='replace')[-4000:])
   assert summarize(d)['valid_complete'],'Worker exited before20 complete results'
  finally:
   for child in reversed(children):
