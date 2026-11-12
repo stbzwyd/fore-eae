@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "fields_equal": [
+    "official_model_checkpoint",
+    "official_source_commit",
+    "config_name",
+    "repo_id",
+    "action_horizon",
+    "execute_steps",
+    "denoise_steps",
+    "model_action_dim",
+    "robot_action_dim",
+    "noise_contract",
+    "normalization",
+    "state_input",
+    "camera_keys",
+    "policy_api",
+    "custom_padding_constraint",
+    "smoothing"
+  ],
+  "tasks": 50,
+  "first20_exact_scene_seed_language_equal": true,
+  "full_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "full_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "previous20_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50/official_eval_contract.json",
+  "previous20_contract_sha256": "0b02ed1427ed13cae9630d0eb41c2856488cf0dcc7aebb21c2800151de48a77f",
+  "baseline_successes": 3496,
+  "baseline_episodes": 5000
+}

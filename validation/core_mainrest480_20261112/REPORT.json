@@ -1,79 +1,118 @@
 {
-  "utc": "2026-11-12T02:31:08.388394+00:00",
+  "utc": "2026-11-12T03:09:23.327772+00:00",
   "complete": false,
   "registered_episodes": 2400,
   "expected_per_model": 480,
   "completed": {
-    "B0": 5,
-    "expanded_plain": 1,
-    "expanded_bn": 2,
-    "P9000": 0,
-    "bn9000": 0
+    "B0": 99,
+    "expanded_plain": 100,
+    "expanded_bn": 98,
+    "P9000": 46,
+    "bn9000": 59
   },
   "successes_on_own_completed": {
-    "B0": 5,
-    "expanded_plain": 1,
-    "expanded_bn": 2,
-    "P9000": 0,
-    "bn9000": 0
+    "B0": 74,
+    "expanded_plain": 77,
+    "expanded_bn": 87,
+    "P9000": 32,
+    "bn9000": 53
   },
-  "five_model_common_scenes": 0,
+  "five_model_common_scenes": 45,
   "terminal_counts": {
     "NOT_TERMINAL": 40
   },
   "terminal_errors": {},
   "comparisons": {
     "expanded_bn_minus_expanded_plain": {
-      "n": 1,
-      "a_successes": 1,
-      "b_successes": 1,
-      "wins": 0,
-      "losses": 0,
-      "ties": 1,
-      "delta_pp": 0.0,
+      "n": 82,
+      "a_successes": 74,
+      "b_successes": 62,
+      "wins": 16,
+      "losses": 4,
+      "ties": 62,
+      "delta_pp": 14.634146341463415,
       "ci95_pp": [
-        0.0,
-        0.0
+        4.878048780487805,
+        24.390243902439025
       ],
       "bootstrap": "5000 paired resamples within fixed task"
     },
     "bn9000_minus_P9000": {
-      "n": 0
+      "n": 46,
+      "a_successes": 40,
+      "b_successes": 32,
+      "wins": 10,
+      "losses": 2,
+      "ties": 34,
+      "delta_pp": 17.391304347826086,
+      "ci95_pp": [
+        6.521739130434782,
+        30.434782608695652
+      ],
+      "bootstrap": "5000 paired resamples within fixed task"
     },
     "expanded_bn_minus_B0": {
-      "n": 1,
-      "a_successes": 1,
-      "b_successes": 1,
-      "wins": 0,
-      "losses": 0,
-      "ties": 1,
-      "delta_pp": 0.0,
+      "n": 81,
+      "a_successes": 73,
+      "b_successes": 62,
+      "wins": 16,
+      "losses": 5,
+      "ties": 60,
+      "delta_pp": 13.580246913580247,
       "ci95_pp": [
-        0.0,
-        0.0
+        3.7037037037037037,
+        23.45679012345679
       ],
       "bootstrap": "5000 paired resamples within fixed task"
     }
   },
   "pressure_subset": {
     "expanded_bn_minus_expanded_plain": {
-      "n": 0
+      "n": 46,
+      "a_successes": 43,
+      "b_successes": 32,
+      "wins": 13,
+      "losses": 2,
+      "ties": 31,
+      "delta_pp": 23.91304347826087,
+      "ci95_pp": [
+        8.695652173913043,
+        39.130434782608695
+      ],
+      "bootstrap": "5000 paired resamples within fixed task"
     },
     "bn9000_minus_P9000": {
-      "n": 0
+      "n": 20,
+      "a_successes": 19,
+      "b_successes": 11,
+      "wins": 8,
+      "losses": 0,
+      "ties": 12,
+      "delta_pp": 40.0,
+      "ci95_pp": [
+        20.0,
+        60.0
+      ],
+      "bootstrap": "5000 paired resamples within fixed task"
     }
   },
   "combined_main_rest": {
-    "unique_scenes": 0,
-    "paired_observations": 0
+    "unique_scenes": 45,
+    "paired_observations": 90,
+    "delta_pp": 14.444444444444445,
+    "ci95_pp": [
+      5.555555555555555,
+      23.333333333333332
+    ],
+    "bootstrap": "5000 within-task scene resamples; both model-pair differences carried together for each sampled scene. This is not 960/1280 independent scenes."
   },
   "combined_including_original_core": {
-    "unique_scenes": 160,
-    "paired_observations": 320,
-    "delta_pp": 10.9375,
+    "unique_scenes": 205,
+    "paired_observations": 410,
+    "delta_pp": 11.707317073170731,
     "ci95_pp": [
-      5.625,
-      16.25
+      7.073170731707317,
+      16.341463414634145
     ],
     "bootstrap": "5000 within-task scene resamples; both model-pair differences carried together for each sampled scene. This is not 960/1280 independent scenes."
   },
@@ -82,7 +121,7 @@
       "name": "coremainrest_B0__beat_block_hammer",
       "model": "B0",
       "task": "beat_block_hammer",
-      "completed": 5,
+      "completed": 24,
       "expected": 60,
       "assigned_host": "a100-3"
     },
@@ -90,7 +129,7 @@
       "name": "coremainrest_expanded_plain__beat_block_hammer",
       "model": "expanded_plain",
       "task": "beat_block_hammer",
-      "completed": 1,
+      "completed": 23,
       "expected": 60,
       "assigned_host": "a100-3"
     },
@@ -98,7 +137,7 @@
       "name": "coremainrest_expanded_bn__beat_block_hammer",
       "model": "expanded_bn",
       "task": "beat_block_hammer",
-      "completed": 1,
+      "completed": 25,
       "expected": 60,
       "assigned_host": "a100-3"
     },
@@ -106,7 +145,7 @@
       "name": "coremainrest_P9000__beat_block_hammer",
       "model": "P9000",
       "task": "beat_block_hammer",
-      "completed": 0,
+      "completed": 22,
       "expected": 60,
       "assigned_host": "a100-3"
     },
@@ -114,7 +153,7 @@
       "name": "coremainrest_bn9000__beat_block_hammer",
       "model": "bn9000",
       "task": "beat_block_hammer",
-      "completed": 0,
+      "completed": 22,
       "expected": 60,
       "assigned_host": "a100-3"
     },
@@ -122,7 +161,7 @@
       "name": "coremainrest_B0__blocks_ranking_size",
       "model": "B0",
       "task": "blocks_ranking_size",
-      "completed": 0,
+      "completed": 6,
       "expected": 60,
       "assigned_host": "a100-1"
     },
@@ -130,7 +169,7 @@
       "name": "coremainrest_expanded_plain__blocks_ranking_size",
       "model": "expanded_plain",
       "task": "blocks_ranking_size",
-      "completed": 0,
+      "completed": 3,
       "expected": 60,
       "assigned_host": "a100-1"
     },
@@ -138,7 +177,7 @@
       "name": "coremainrest_expanded_bn__blocks_ranking_size",
       "model": "expanded_bn",
       "task": "blocks_ranking_size",
-      "completed": 0,
+      "completed": 4,
       "expected": 60,
       "assigned_host": "a100-1"
     },
@@ -146,7 +185,7 @@
       "name": "coremainrest_P9000__blocks_ranking_size",
       "model": "P9000",
       "task": "blocks_ranking_size",
-      "completed": 0,
+      "completed": 4,
       "expected": 60,
       "assigned_host": "a100-1"
     },
@@ -154,7 +193,7 @@
       "name": "coremainrest_bn9000__blocks_ranking_size",
       "model": "bn9000",
       "task": "blocks_ranking_size",
-      "completed": 0,
+      "completed": 4,
       "expected": 60,
       "assigned_host": "a100-1"
     },
@@ -162,7 +201,7 @@
       "name": "coremainrest_B0__click_alarmclock",
       "model": "B0",
       "task": "click_alarmclock",
-      "completed": 0,
+      "completed": 21,
       "expected": 60,
       "assigned_host": "a100-2"
     },
@@ -170,7 +209,7 @@
       "name": "coremainrest_expanded_plain__click_alarmclock",
       "model": "expanded_plain",
       "task": "click_alarmclock",
-      "completed": 0,
+      "completed": 28,
       "expected": 60,
       "assigned_host": "a100-2"
     },
@@ -178,7 +217,7 @@
       "name": "coremainrest_expanded_bn__click_alarmclock",
       "model": "expanded_bn",
       "task": "click_alarmclock",
-      "completed": 0,
+      "completed": 31,
       "expected": 60,
       "assigned_host": "a100-2"
     },
@@ -186,7 +225,7 @@
       "name": "coremainrest_P9000__click_alarmclock",
       "model": "P9000",
       "task": "click_alarmclock",
-      "completed": 0,
+      "completed": 20,
       "expected": 60,
       "assigned_host": "a100-2"
     },
@@ -194,7 +233,7 @@
       "name": "coremainrest_bn9000__click_alarmclock",
       "model": "bn9000",
       "task": "click_alarmclock",
-      "completed": 0,
+      "completed": 33,
       "expected": 60,
       "assigned_host": "a100-2"
     },
@@ -202,7 +241,7 @@
       "name": "coremainrest_B0__click_bell",
       "model": "B0",
       "task": "click_bell",
-      "completed": 0,
+      "completed": 22,
       "expected": 60,
       "assigned_host": "a100-3"
     },
@@ -210,7 +249,7 @@
       "name": "coremainrest_expanded_plain__click_bell",
       "model": "expanded_plain",
       "task": "click_bell",
-      "completed": 0,
+      "completed": 18,
       "expected": 60,
       "assigned_host": "a100-3"
     },
@@ -218,7 +257,7 @@
       "name": "coremainrest_expanded_bn__click_bell",
       "model": "expanded_bn",
       "task": "click_bell",
-      "completed": 1,
+      "completed": 28,
       "expected": 60,
       "assigned_host": "a100-3"
     },
@@ -242,7 +281,7 @@
       "name": "coremainrest_B0__handover_block",
       "model": "B0",
       "task": "handover_block",
-      "completed": 0,
+      "completed": 11,
       "expected": 60,
       "assigned_host": "a100-1"
     },
@@ -250,7 +289,7 @@
       "name": "coremainrest_expanded_plain__handover_block",
       "model": "expanded_plain",
       "task": "handover_block",
-      "completed": 0,
+      "completed": 10,
       "expected": 60,
       "assigned_host": "a100-1"
     },
@@ -258,7 +297,7 @@
       "name": "coremainrest_expanded_bn__handover_block",
       "model": "expanded_bn",
       "task": "handover_block",
-      "completed": 0,
+      "completed": 10,
       "expected": 60,
       "assigned_host": "a100-1"
     },
@@ -282,7 +321,7 @@
       "name": "coremainrest_B0__move_can_pot",
       "model": "B0",
       "task": "move_can_pot",
-      "completed": 0,
+      "completed": 15,
       "expected": 60,
       "assigned_host": "a100-2"
     },
@@ -290,7 +329,7 @@
       "name": "coremainrest_expanded_plain__move_can_pot",
       "model": "expanded_plain",
       "task": "move_can_pot",
-      "completed": 0,
+      "completed": 18,
       "expected": 60,
       "assigned_host": "a100-2"
     },
@@ -403,92 +442,92 @@
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__beat_block_hammer/summary.json",
       "complete": false,
-      "episodes": 5
+      "episodes": 24
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__beat_block_hammer/summary.json",
       "complete": false,
-      "episodes": 1
+      "episodes": 23
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__beat_block_hammer/summary.json",
       "complete": false,
-      "episodes": 1
+      "episodes": 25
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__beat_block_hammer/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 22
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__beat_block_hammer/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 22
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__blocks_ranking_size/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 6
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__blocks_ranking_size/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 3
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__blocks_ranking_size/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 4
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__blocks_ranking_size/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 4
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__blocks_ranking_size/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 4
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__click_alarmclock/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 21
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__click_alarmclock/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 28
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__click_alarmclock/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 31
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__click_alarmclock/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 20
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__click_alarmclock/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 33
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__click_bell/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 22
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__click_bell/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 18
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__click_bell/summary.json",
       "complete": false,
-      "episodes": 1
+      "episodes": 28
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__click_bell/summary.json",
@@ -503,17 +542,17 @@
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__handover_block/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 11
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__handover_block/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 10
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__handover_block/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 10
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__handover_block/summary.json",
@@ -528,12 +567,12 @@
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__move_can_pot/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 15
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__move_can_pot/summary.json",
       "complete": false,
-      "episodes": 0
+      "episodes": 18
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__move_can_pot/summary.json",

@@ -1,0 +1,554 @@
+{
+  "name": "hist100_expanded_bn__adjust_bottle__first20",
+  "model": "expanded_bn",
+  "task": "adjust_bottle",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/adjust_bottle/first20",
+  "stage": "first20",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/adjust_bottle.json",
+    "sha256": "30cedac25990ab8f8d0facd1c24832f7cef4d5a41206d067404c4482cd4c0505",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100001,
+        "language": "Lift the dark drink bottle with logo head-up from the table."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Pick the bottle with ridges near base and keep it upright"
+      },
+      {
+        "episode": 2,
+        "seed": 100005,
+        "language": "Use the left arm to grab and lift the green bottle with indented base head-up."
+      },
+      {
+        "episode": 3,
+        "seed": 100006,
+        "language": "Pick up the Coca-Cola bottle upright from the table"
+      },
+      {
+        "episode": 4,
+        "seed": 100008,
+        "language": "Lift the bottle with ridges near base from the table and secure upright"
+      },
+      {
+        "episode": 5,
+        "seed": 100010,
+        "language": "Pick the medium green bottle upright from the table"
+      },
+      {
+        "episode": 6,
+        "seed": 100012,
+        "language": "Hold the smooth green plastic bottle upright after lifting with the left arm"
+      },
+      {
+        "episode": 7,
+        "seed": 100013,
+        "language": "Use the right arm to lift the smooth bottle with red lid head-up"
+      },
+      {
+        "episode": 8,
+        "seed": 100015,
+        "language": "Using the right arm, pick the red-capped bottle upright"
+      },
+      {
+        "episode": 9,
+        "seed": 100016,
+        "language": "Using the right arm, pick the narrow-necked bottle upright"
+      },
+      {
+        "episode": 10,
+        "seed": 100021,
+        "language": "Lift the bottle with rounded neck using the right arm and hold upright"
+      },
+      {
+        "episode": 11,
+        "seed": 100022,
+        "language": "Identify the handheld green bottle and grab it with the left arm"
+      },
+      {
+        "episode": 12,
+        "seed": 100023,
+        "language": "Lift the bottle with white neck and red top head-up from the table"
+      },
+      {
+        "episode": 13,
+        "seed": 100024,
+        "language": "Use the left arm to pick up the medium-sized green bottle from the table."
+      },
+      {
+        "episode": 14,
+        "seed": 100025,
+        "language": "Grab the plastic bottle and lift it upright"
+      },
+      {
+        "episode": 15,
+        "seed": 100026,
+        "language": "Pick the plastic bottle head-up and hold it steady."
+      },
+      {
+        "episode": 16,
+        "seed": 100027,
+        "language": "Lift the medium green bottle off the table and hold it upright."
+      },
+      {
+        "episode": 17,
+        "seed": 100028,
+        "language": "Grab the bottle with white neck and red top from the table and hold it head-up."
+      },
+      {
+        "episode": 18,
+        "seed": 100030,
+        "language": "Use the left arm to pick the green bottle with indented base up and keep it head-up."
+      },
+      {
+        "episode": 19,
+        "seed": 100031,
+        "language": "Use the correct arm to pick up the handheld green bottle."
+      },
+      {
+        "episode": 20,
+        "seed": 100033,
+        "language": "Lift the bottle with white neck and red top using the right arm and hold upright"
+      },
+      {
+        "episode": 21,
+        "seed": 100034,
+        "language": "Pick the hand-sized soda bottle upright from the table"
+      },
+      {
+        "episode": 22,
+        "seed": 100035,
+        "language": "Lift the plastic bottle head-up from the table"
+      },
+      {
+        "episode": 23,
+        "seed": 100036,
+        "language": "Grab the plastic bottle from the table and hold it head-up."
+      },
+      {
+        "episode": 24,
+        "seed": 100039,
+        "language": "Raise the green bottle with indented base in a head-up position"
+      },
+      {
+        "episode": 25,
+        "seed": 100040,
+        "language": "Lift the smooth green plastic bottle using the right arm and hold upright"
+      },
+      {
+        "episode": 26,
+        "seed": 100041,
+        "language": "Hold the narrow-necked bottle upright after lifting with the right arm"
+      },
+      {
+        "episode": 27,
+        "seed": 100042,
+        "language": "Lift the bottle with ridges near base from the table with the right arm"
+      },
+      {
+        "episode": 28,
+        "seed": 100043,
+        "language": "Pick the green bottle with indented base upright from the table"
+      },
+      {
+        "episode": 29,
+        "seed": 100044,
+        "language": "Grab the medium green bottle and lift it into a head-up position"
+      },
+      {
+        "episode": 30,
+        "seed": 100045,
+        "language": "Grab the medium green bottle with capped neck and lift it upright"
+      },
+      {
+        "episode": 31,
+        "seed": 100046,
+        "language": "Utilize the right arm to lift the bottle with rounded neck while keeping it head-up."
+      },
+      {
+        "episode": 32,
+        "seed": 100049,
+        "language": "Lift the bottle with narrow top up from the table"
+      },
+      {
+        "episode": 33,
+        "seed": 100051,
+        "language": "Pick the bottle with narrow top head-up and hold it steady."
+      },
+      {
+        "episode": 34,
+        "seed": 100053,
+        "language": "Pick the bottle with ridges on bottom upright from the table"
+      },
+      {
+        "episode": 35,
+        "seed": 100054,
+        "language": "Identify the medium green bottle with capped neck and grab it with the right arm"
+      },
+      {
+        "episode": 36,
+        "seed": 100055,
+        "language": "Raise the Coca-Cola bottle from the table using the correct arm, the right arm."
+      },
+      {
+        "episode": 37,
+        "seed": 100056,
+        "language": "Pick the bottle with ridges near base and keep it upright"
+      },
+      {
+        "episode": 38,
+        "seed": 100057,
+        "language": "Lift the plastic drink bottle from the table and secure upright"
+      },
+      {
+        "episode": 39,
+        "seed": 100058,
+        "language": "Lift the medium dark brown bottle ensuring it remains upright."
+      },
+      {
+        "episode": 40,
+        "seed": 100063,
+        "language": "Grab the handheld green bottle from the table and hold it head-up."
+      },
+      {
+        "episode": 41,
+        "seed": 100064,
+        "language": "Lift the green bottle with indented base head-up from the table."
+      },
+      {
+        "episode": 42,
+        "seed": 100065,
+        "language": "Use the right arm to grab and lift the smooth bottle with red lid head-up."
+      },
+      {
+        "episode": 43,
+        "seed": 100066,
+        "language": "Utilize the right arm to lift the bottle with narrow top while keeping it head-up."
+      },
+      {
+        "episode": 44,
+        "seed": 100067,
+        "language": "Lift the bottle with rounded neck from the table with the right arm"
+      },
+      {
+        "episode": 45,
+        "seed": 100070,
+        "language": "Find the smooth bottle with red lid on the table and raise it using the right arm."
+      },
+      {
+        "episode": 46,
+        "seed": 100071,
+        "language": "Lift the brown bottle with red label from the table."
+      },
+      {
+        "episode": 47,
+        "seed": 100072,
+        "language": "Pick the green bottle with indented base head-up and hold it steady."
+      },
+      {
+        "episode": 48,
+        "seed": 100073,
+        "language": "Using the right arm, pick the bottle with white printed label upright"
+      },
+      {
+        "episode": 49,
+        "seed": 100074,
+        "language": "Pick the red-capped bottle head-up using the right arm"
+      },
+      {
+        "episode": 50,
+        "seed": 100075,
+        "language": "Hold the bottle with ridges near base upright from the table"
+      },
+      {
+        "episode": 51,
+        "seed": 100076,
+        "language": "Lift the brown bottle with red label from the table upright"
+      },
+      {
+        "episode": 52,
+        "seed": 100077,
+        "language": "Pick the medium green bottle with capped neck head-up using the right arm"
+      },
+      {
+        "episode": 53,
+        "seed": 100078,
+        "language": "Pick the smooth green plastic bottle and keep it upright"
+      },
+      {
+        "episode": 54,
+        "seed": 100079,
+        "language": "Lift the brown bottle with red label using the left arm and hold upright"
+      },
+      {
+        "episode": 55,
+        "seed": 100080,
+        "language": "Grab the red-capped bottle and lift it upright"
+      },
+      {
+        "episode": 56,
+        "seed": 100081,
+        "language": "Raise the medium dark brown bottle from the table using the correct arm, the left arm."
+      },
+      {
+        "episode": 57,
+        "seed": 100083,
+        "language": "Use the left arm to pick up the bottle with rounded neck from the table."
+      },
+      {
+        "episode": 58,
+        "seed": 100084,
+        "language": "Utilize the right arm to lift the smooth bottle with red lid while keeping it head-up."
+      },
+      {
+        "episode": 59,
+        "seed": 100085,
+        "language": "Use the right arm to grab and lift the smooth green plastic bottle head-up."
+      },
+      {
+        "episode": 60,
+        "seed": 100087,
+        "language": "Lift the bottle with ridges on bottom head-up from the table"
+      },
+      {
+        "episode": 61,
+        "seed": 100088,
+        "language": "Carefully grab the bottle with white printed label head-up"
+      },
+      {
+        "episode": 62,
+        "seed": 100089,
+        "language": "Lift the medium dark brown bottle upright carefully using the right arm"
+      },
+      {
+        "episode": 63,
+        "seed": 100091,
+        "language": "Pick up the smooth green bottle from the table carefully."
+      },
+      {
+        "episode": 64,
+        "seed": 100092,
+        "language": "Lift the bottle with ridges on bottom up from the table"
+      },
+      {
+        "episode": 65,
+        "seed": 100094,
+        "language": "Pick up the plastic bottle from the table carefully."
+      },
+      {
+        "episode": 66,
+        "seed": 100095,
+        "language": "Secure the hand-sized soda bottle upright with the left arm"
+      },
+      {
+        "episode": 67,
+        "seed": 100096,
+        "language": "Pick the bottle with white neck and red top upright from the table"
+      },
+      {
+        "episode": 68,
+        "seed": 100099,
+        "language": "Hold the smooth green bottle upright after lifting with the left arm"
+      },
+      {
+        "episode": 69,
+        "seed": 100100,
+        "language": "Utilize the right arm to lift the plastic drink bottle while keeping it head-up."
+      },
+      {
+        "episode": 70,
+        "seed": 100101,
+        "language": "Use the left arm to pick up the Coca-Cola bottle from the table."
+      },
+      {
+        "episode": 71,
+        "seed": 100102,
+        "language": "Use the left arm to hold the medium green bottle with capped neck from the table"
+      },
+      {
+        "episode": 72,
+        "seed": 100103,
+        "language": "Lift the bottle with white neck and red top from the table."
+      },
+      {
+        "episode": 73,
+        "seed": 100104,
+        "language": "Find the plastic drink bottle on the table and raise it using the left arm."
+      },
+      {
+        "episode": 74,
+        "seed": 100105,
+        "language": "Lift the medium green bottle with capped neck from the table and secure upright"
+      },
+      {
+        "episode": 75,
+        "seed": 100108,
+        "language": "Lift the handheld green bottle up from the table"
+      },
+      {
+        "episode": 76,
+        "seed": 100109,
+        "language": "Grab the bottle with white printed label head-up using the right arm from the table."
+      },
+      {
+        "episode": 77,
+        "seed": 100111,
+        "language": "Pick up the bottle with ridges near base from the table using the left arm."
+      },
+      {
+        "episode": 78,
+        "seed": 100112,
+        "language": "Lift the smooth green plastic bottle up from the table"
+      },
+      {
+        "episode": 79,
+        "seed": 100113,
+        "language": "Raise the smooth green plastic bottle from the table using the correct arm, the right arm."
+      },
+      {
+        "episode": 80,
+        "seed": 100115,
+        "language": "Grab the bottle with narrow top from the table with the right arm"
+      },
+      {
+        "episode": 81,
+        "seed": 100116,
+        "language": "Hold the medium dark brown bottle head-up after lifting it."
+      },
+      {
+        "episode": 82,
+        "seed": 100117,
+        "language": "Pick up the narrow-necked bottle from the table using the right arm."
+      },
+      {
+        "episode": 83,
+        "seed": 100119,
+        "language": "Lift the long thin bottle from the table and secure upright"
+      },
+      {
+        "episode": 84,
+        "seed": 100120,
+        "language": "Utilize the left arm to lift the plastic drink bottle while keeping it head-up."
+      },
+      {
+        "episode": 85,
+        "seed": 100121,
+        "language": "Use the right arm to grab and lift the bottle with narrow top head-up."
+      },
+      {
+        "episode": 86,
+        "seed": 100123,
+        "language": "Using the left arm, pick the bottle with white neck and red top upright"
+      },
+      {
+        "episode": 87,
+        "seed": 100124,
+        "language": "Grab the medium-sized green bottle and lift it upright"
+      },
+      {
+        "episode": 88,
+        "seed": 100125,
+        "language": "Use the left arm to pick the smooth green bottle up and keep it head-up."
+      },
+      {
+        "episode": 89,
+        "seed": 100126,
+        "language": "Locate the bottle with rounded neck and lift it upright with the left arm."
+      },
+      {
+        "episode": 90,
+        "seed": 100127,
+        "language": "Lift the green bottle with indented base using the right arm and hold upright"
+      },
+      {
+        "episode": 91,
+        "seed": 100128,
+        "language": "Take the red-capped bottle from the table and keep upright"
+      },
+      {
+        "episode": 92,
+        "seed": 100130,
+        "language": "Grab the bottle with ridges on bottom and lift it upright"
+      },
+      {
+        "episode": 93,
+        "seed": 100132,
+        "language": "Pick up the smooth bottle with red lid upright from the table"
+      },
+      {
+        "episode": 94,
+        "seed": 100133,
+        "language": "Lift the bottle with ridges on bottom from the table and secure upright"
+      },
+      {
+        "episode": 95,
+        "seed": 100135,
+        "language": "Take the bottle with rounded neck from the table and keep upright"
+      },
+      {
+        "episode": 96,
+        "seed": 100136,
+        "language": "Lift the brown bottle with red label head-up from the table."
+      },
+      {
+        "episode": 97,
+        "seed": 100138,
+        "language": "Grab the long thin bottle and lift it into a head-up position"
+      },
+      {
+        "episode": 98,
+        "seed": 100139,
+        "language": "Find the bottle with ridges on bottom on the table and raise it using the left arm."
+      },
+      {
+        "episode": 99,
+        "seed": 100140,
+        "language": "Lift the hand-sized soda bottle using the right arm and hold upright"
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "first20",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/adjust_bottle",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__adjust_bottle.json",
+    "descriptor_sha256": "79caf6bc3791537d5ca3b66c16327c1a186d8003faa21fc5297327678cc786b0",
+    "original_job": "hist50_expanded_bn__adjust_bottle"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

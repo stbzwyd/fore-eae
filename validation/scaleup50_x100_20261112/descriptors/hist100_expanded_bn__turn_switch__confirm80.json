@@ -1,0 +1,614 @@
+{
+  "name": "hist100_expanded_bn__turn_switch__confirm80",
+  "model": "expanded_bn",
+  "task": "turn_switch",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/turn_switch/confirm80",
+  "stage": "confirm80",
+  "episodes": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/turn_switch.json",
+    "sha256": "ff90e9c4d08c998eff9d2055878e589faa1785140520fce0d694ab8fd19e39f0",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Activate the switch trapezoid shape brown marking directly"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Press the matte beige switch with flat top using the right arm."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Click on the rectangular switch with slanted sides precisely"
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Engage the black switch with matte coating using the left arm"
+      },
+      {
+        "episode": 4,
+        "seed": 100005,
+        "language": "Engage the toggle switch light gray base using the right arm."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Use the right arm to engage the smooth gray switch"
+      },
+      {
+        "episode": 6,
+        "seed": 100007,
+        "language": "Click the matte beige switch with flat top with robotic precision"
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Operate the red and black electrical switch with the left arm"
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Locate and press the rectangular switch with slanted sides"
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Trigger the smooth gray switch with precision"
+      },
+      {
+        "episode": 10,
+        "seed": 100011,
+        "language": "Engage with the trapezoid-shaped switch smooth surface manually"
+      },
+      {
+        "episode": 11,
+        "seed": 100012,
+        "language": "Set the left arm to press the compact switch with toggle on top"
+      },
+      {
+        "episode": 12,
+        "seed": 100013,
+        "language": "Trigger the angled-edge gray square switch without referencing the right arm"
+      },
+      {
+        "episode": 13,
+        "seed": 100014,
+        "language": "Engage with the black base switch manually"
+      },
+      {
+        "episode": 14,
+        "seed": 100015,
+        "language": "Initiate the gray plastic switch by clicking"
+      },
+      {
+        "episode": 15,
+        "seed": 100016,
+        "language": "Initiate the black switch with slim profile by clicking"
+      },
+      {
+        "episode": 16,
+        "seed": 100017,
+        "language": "Move to the smooth gray switch and click it."
+      },
+      {
+        "episode": 17,
+        "seed": 100018,
+        "language": "Use the right arm to engage the small square switch"
+      },
+      {
+        "episode": 18,
+        "seed": 100019,
+        "language": "Directly interact with the angled switch light tan color"
+      },
+      {
+        "episode": 19,
+        "seed": 100020,
+        "language": "Engage the plastic gray body switch with a press."
+      },
+      {
+        "episode": 20,
+        "seed": 100022,
+        "language": "Click the two-tone red black switch with robotic precision"
+      },
+      {
+        "episode": 21,
+        "seed": 100023,
+        "language": "Press the light tan rectangular switch smooth finish directly"
+      },
+      {
+        "episode": 22,
+        "seed": 100024,
+        "language": "Activate the hand-sized switch tan smooth finish using the right arm"
+      },
+      {
+        "episode": 23,
+        "seed": 100025,
+        "language": "Tap the smooth gray switch to engage it"
+      },
+      {
+        "episode": 24,
+        "seed": 100027,
+        "language": "Trigger the flat switch using the right arm"
+      },
+      {
+        "episode": 25,
+        "seed": 100028,
+        "language": "Move to the electrical switch with protruding toggle and click it."
+      },
+      {
+        "episode": 26,
+        "seed": 100029,
+        "language": "Press the black base switch with red toggle using robotic control"
+      },
+      {
+        "episode": 27,
+        "seed": 100030,
+        "language": "Push the plastic switch with metal prongs via the right arm."
+      },
+      {
+        "episode": 28,
+        "seed": 100031,
+        "language": "Engage with the light gray plastic switch manually"
+      },
+      {
+        "episode": 29,
+        "seed": 100032,
+        "language": "Command the left arm to engage the plastic switch with metal prongs"
+      },
+      {
+        "episode": 30,
+        "seed": 100033,
+        "language": "Press the rectangular switch with smooth surface via automation"
+      },
+      {
+        "episode": 31,
+        "seed": 100035,
+        "language": "Press the handheld switch directly"
+      },
+      {
+        "episode": 32,
+        "seed": 100036,
+        "language": "Move to the handheld switch and click it."
+      },
+      {
+        "episode": 33,
+        "seed": 100038,
+        "language": "Press the tiny matte beige toggle switch with the right arm"
+      },
+      {
+        "episode": 34,
+        "seed": 100040,
+        "language": "Press the gray base with black buttons via automation"
+      },
+      {
+        "episode": 35,
+        "seed": 100041,
+        "language": "Set the left arm to press the switch with a smooth top"
+      },
+      {
+        "episode": 36,
+        "seed": 100042,
+        "language": "Activate the matte beige switch with flat top via the right arm"
+      },
+      {
+        "episode": 37,
+        "seed": 100044,
+        "language": "Switch the rectangular switch to its active state"
+      },
+      {
+        "episode": 38,
+        "seed": 100049,
+        "language": "Activate the square switch with red bar with robotic precision"
+      },
+      {
+        "episode": 39,
+        "seed": 100050,
+        "language": "Set the switch at the switch trapezoid shape brown marking"
+      },
+      {
+        "episode": 40,
+        "seed": 100051,
+        "language": "Toggle the square switch with red bar with the left arm."
+      },
+      {
+        "episode": 41,
+        "seed": 100052,
+        "language": "Initiate the black switch by clicking"
+      },
+      {
+        "episode": 42,
+        "seed": 100053,
+        "language": "Trigger the trapezoid-shaped switch smooth surface with precision"
+      },
+      {
+        "episode": 43,
+        "seed": 100054,
+        "language": "Click the rectangular switch with smooth surface with robotic precision"
+      },
+      {
+        "episode": 44,
+        "seed": 100058,
+        "language": "Press the switch with three metal pins to activate."
+      },
+      {
+        "episode": 45,
+        "seed": 100059,
+        "language": "Engage with the light gray plastic switch manually"
+      },
+      {
+        "episode": 46,
+        "seed": 100060,
+        "language": "Operate the right arm to engage the gray base with black buttons"
+      },
+      {
+        "episode": 47,
+        "seed": 100061,
+        "language": "Click the switch with a smooth top using automated tools"
+      },
+      {
+        "episode": 48,
+        "seed": 100062,
+        "language": "Activate the switch with smooth light gray finish with robotic precision"
+      },
+      {
+        "episode": 49,
+        "seed": 100063,
+        "language": "Move to the switch with brown button and click it."
+      },
+      {
+        "episode": 50,
+        "seed": 100066,
+        "language": "Click the two-button gray switch directly."
+      },
+      {
+        "episode": 51,
+        "seed": 100067,
+        "language": "Activate the trapezoidal base switch via the right arm"
+      },
+      {
+        "episode": 52,
+        "seed": 100068,
+        "language": "Press the switch trapezoid shape brown marking using robotic control"
+      },
+      {
+        "episode": 53,
+        "seed": 100069,
+        "language": "Locate and press the switch for electrical control"
+      },
+      {
+        "episode": 54,
+        "seed": 100070,
+        "language": "Activate the black rectangular control switch by pressing it"
+      },
+      {
+        "episode": 55,
+        "seed": 100071,
+        "language": "Use the right arm for switching the toggle switch light gray base"
+      },
+      {
+        "episode": 56,
+        "seed": 100073,
+        "language": "Initiate the plastic switch with matte buttons by clicking"
+      },
+      {
+        "episode": 57,
+        "seed": 100075,
+        "language": "Approach and tap the switch with trapezoidal base via the left arm"
+      },
+      {
+        "episode": 58,
+        "seed": 100076,
+        "language": "Engage the smooth tan switch with textured sides using the robotic arm"
+      },
+      {
+        "episode": 59,
+        "seed": 100078,
+        "language": "Click on the beige switch with smooth finish precisely"
+      },
+      {
+        "episode": 60,
+        "seed": 100079,
+        "language": "Press the plastic switch with metal prongs via automation"
+      },
+      {
+        "episode": 61,
+        "seed": 100080,
+        "language": "Tap the light gray square switch to engage it"
+      },
+      {
+        "episode": 62,
+        "seed": 100081,
+        "language": "Click the switch with thin red toggle to activate it"
+      },
+      {
+        "episode": 63,
+        "seed": 100083,
+        "language": "Activate the rectangular black plastic switch using the left arm"
+      },
+      {
+        "episode": 64,
+        "seed": 100086,
+        "language": "Trigger the angled-edge gray square switch without referencing the right arm"
+      },
+      {
+        "episode": 65,
+        "seed": 100087,
+        "language": "Locate and press the medium-sized black rectangular switch"
+      },
+      {
+        "episode": 66,
+        "seed": 100089,
+        "language": "Interact with the flat square with raised center directly"
+      },
+      {
+        "episode": 67,
+        "seed": 100090,
+        "language": "Press the small square switch using robotic control"
+      },
+      {
+        "episode": 68,
+        "seed": 100091,
+        "language": "Directly interact with the small trapezoid switch"
+      },
+      {
+        "episode": 69,
+        "seed": 100092,
+        "language": "Activate the switch for electrical control with robotic precision"
+      },
+      {
+        "episode": 70,
+        "seed": 100093,
+        "language": "Click the plastic switch with angled edges directly."
+      },
+      {
+        "episode": 71,
+        "seed": 100095,
+        "language": "Engage the plastic switch with angled edges using the left arm"
+      },
+      {
+        "episode": 72,
+        "seed": 100096,
+        "language": "Trigger the switch for turning circuits on off with precision"
+      },
+      {
+        "episode": 73,
+        "seed": 100097,
+        "language": "Click the hand-sized light beige switch to activate it"
+      },
+      {
+        "episode": 74,
+        "seed": 100100,
+        "language": "Click the switch with brown button directly."
+      },
+      {
+        "episode": 75,
+        "seed": 100101,
+        "language": "Activate the flat switch using the right arm"
+      },
+      {
+        "episode": 76,
+        "seed": 100103,
+        "language": "Use the left arm for switching the light-colored trapezoid-shaped plastic switch"
+      },
+      {
+        "episode": 77,
+        "seed": 100104,
+        "language": "Activate the two-tone red black switch by pressing it"
+      },
+      {
+        "episode": 78,
+        "seed": 100106,
+        "language": "Use the right arm for switching the switch with darker rectangle"
+      },
+      {
+        "episode": 79,
+        "seed": 100107,
+        "language": "Trigger the electric toggle switch with precision"
+      },
+      {
+        "episode": 80,
+        "seed": 100108,
+        "language": "Activate the red-top black switch with robotic precision"
+      },
+      {
+        "episode": 81,
+        "seed": 100110,
+        "language": "Approach and tap the red bar switch via the right arm"
+      },
+      {
+        "episode": 82,
+        "seed": 100111,
+        "language": "Locate and press the rectangular switch with slanted sides"
+      },
+      {
+        "episode": 83,
+        "seed": 100112,
+        "language": "Activate the black rectangular control switch with robotic precision"
+      },
+      {
+        "episode": 84,
+        "seed": 100114,
+        "language": "Engage the compact rectangular black switch using the right arm."
+      },
+      {
+        "episode": 85,
+        "seed": 100115,
+        "language": "Engage the left arm to press the palm-sized light gray switch"
+      },
+      {
+        "episode": 86,
+        "seed": 100116,
+        "language": "Interact with the tiny matte beige toggle switch."
+      },
+      {
+        "episode": 87,
+        "seed": 100118,
+        "language": "Operate the flat switch with the left arm"
+      },
+      {
+        "episode": 88,
+        "seed": 100119,
+        "language": "Operate the tan switch with the left arm"
+      },
+      {
+        "episode": 89,
+        "seed": 100120,
+        "language": "Click the switch with darker rectangle directly."
+      },
+      {
+        "episode": 90,
+        "seed": 100121,
+        "language": "Engage the black switch with slim profile using the right arm."
+      },
+      {
+        "episode": 91,
+        "seed": 100122,
+        "language": "Engage the smooth gray switch using the right arm"
+      },
+      {
+        "episode": 92,
+        "seed": 100124,
+        "language": "Tap the flat square with raised center to engage it"
+      },
+      {
+        "episode": 93,
+        "seed": 100125,
+        "language": "Push the tiny rectangular switch via the left arm."
+      },
+      {
+        "episode": 94,
+        "seed": 100126,
+        "language": "Press the plastic switch with angled edges with the left arm"
+      },
+      {
+        "episode": 95,
+        "seed": 100127,
+        "language": "Press the switch with rectangular dark button via automation"
+      },
+      {
+        "episode": 96,
+        "seed": 100128,
+        "language": "Click the light gray square switch using automated tools"
+      },
+      {
+        "episode": 97,
+        "seed": 100129,
+        "language": "Switch the slanted-edge plastic black switch to its active state"
+      },
+      {
+        "episode": 98,
+        "seed": 100130,
+        "language": "Tap the black switch with metallic connectors to engage it"
+      },
+      {
+        "episode": 99,
+        "seed": 100131,
+        "language": "Engage the small switch using the left arm."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "confirm80",
+  "assigned_host": "a100-2",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/turn_switch",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__turn_switch.json",
+    "descriptor_sha256": "87007eb60cb1b21655fd170c349d891c4c162ad6283a061ac3f00100fbe7ce7b",
+    "original_job": "hist50_expanded_bn__turn_switch"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

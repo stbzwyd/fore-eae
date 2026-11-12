@@ -1,0 +1,614 @@
+{
+  "name": "hist100_expanded_bn__stack_blocks_two__confirm80",
+  "model": "expanded_bn",
+  "task": "stack_blocks_two",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/stack_blocks_two/confirm80",
+  "stage": "confirm80",
+  "episodes": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/stack_blocks_two.json",
+    "sha256": "a03d1e62e3f4abad98151678fffec835d771e751ac076cba59221c0cee310558",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Move red block and green block to the center, using the left arm and the right arm, and stack green block on top of red block."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Move red block and green block to the center; stack green block on top of red block."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "the left arm grabs red block, places it in the center, the left arm stacks green block on red block."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Relocate red block and green block to the table's midpoint, and stack green block on top of red block."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Relocate red block to the middle and place green block on it."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Use the left arm to move red block and the right arm to stack green block."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Move red block and green block to the center, using the right arm and the left arm, and stack green block on top of red block."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Put red block in the center, then add green block above it."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "the right arm moves red block to the center, the left arm stacks green block onto red block."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Shift red block and green block to the center and stack green block on red block."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Place red block in the center, then move green block there and stack green block on red block."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Place red block in the center, then move green block there and stack green block on red block."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Relocate red block and green block to the table's midpoint, and stack green block on top of red block."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Set red block and green block at the center, stacking green block atop red block."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Position red block and green block at the center, then stack green block on red block."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Set red block and green block at the table's center, then stack green block on red block."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Use the left arm to move red block and the right arm to position green block."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Use the right arm to move red block and the left arm to stack green block."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Relocate red block to the middle and place green block on it."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Bring red block to the center, then stack green block over it."
+      },
+      {
+        "episode": 20,
+        "seed": 100020,
+        "language": "the left arm takes red block, sets it in the center, the right arm places green block on red block."
+      },
+      {
+        "episode": 21,
+        "seed": 100021,
+        "language": "Set red block in the center, then position green block on top of it."
+      },
+      {
+        "episode": 22,
+        "seed": 100022,
+        "language": "Place red block and green block at the center and then put green block on red block."
+      },
+      {
+        "episode": 23,
+        "seed": 100023,
+        "language": "Use the right arm to move red block and the right arm to stack green block."
+      },
+      {
+        "episode": 24,
+        "seed": 100024,
+        "language": "Relocate red block and green block to the table's midpoint, and stack green block on top of red block."
+      },
+      {
+        "episode": 25,
+        "seed": 100025,
+        "language": "Position red block and green block at the center, then stack green block on red block."
+      },
+      {
+        "episode": 26,
+        "seed": 100026,
+        "language": "Pick up red block and green block, set them at the center, then position green block above red block."
+      },
+      {
+        "episode": 27,
+        "seed": 100027,
+        "language": "Place red block and green block at the center and then put green block on red block."
+      },
+      {
+        "episode": 28,
+        "seed": 100028,
+        "language": "Utilize the left arm to grab red block and the right arm to grab green block, move them to the middle, and stack green block above red block."
+      },
+      {
+        "episode": 29,
+        "seed": 100029,
+        "language": "Set red block and green block at the table's center, then stack green block on red block."
+      },
+      {
+        "episode": 30,
+        "seed": 100030,
+        "language": "Use the right arm to center red block, then stack green block with the left arm."
+      },
+      {
+        "episode": 31,
+        "seed": 100031,
+        "language": "Center red block using the left arm, then stack green block with the right arm on top."
+      },
+      {
+        "episode": 32,
+        "seed": 100032,
+        "language": "Use the right arm to place red block in the center; stack green block on it with the left arm."
+      },
+      {
+        "episode": 33,
+        "seed": 100033,
+        "language": "Move red block with the right arm, then stack green block on it using the left arm."
+      },
+      {
+        "episode": 34,
+        "seed": 100034,
+        "language": "Move red block and green block to the center, using the right arm and the left arm, and stack green block on top of red block."
+      },
+      {
+        "episode": 35,
+        "seed": 100035,
+        "language": "Move red block and green block to the center, then stack green block above red block."
+      },
+      {
+        "episode": 36,
+        "seed": 100036,
+        "language": "Bring red block to the center, then stack green block over it."
+      },
+      {
+        "episode": 37,
+        "seed": 100037,
+        "language": "Set red block in the center, then position green block on top of it."
+      },
+      {
+        "episode": 38,
+        "seed": 100038,
+        "language": "the left arm relocates red block and the right arm moves green block, then stacks green block on red block."
+      },
+      {
+        "episode": 39,
+        "seed": 100039,
+        "language": "Place red block and green block together at the center, then stack green block on top."
+      },
+      {
+        "episode": 40,
+        "seed": 100040,
+        "language": "Set red block at the center, then stack green block over red block after placing it alongside."
+      },
+      {
+        "episode": 41,
+        "seed": 100041,
+        "language": "Move red block to the center using the left arm, then stack green block on red block using the left arm."
+      },
+      {
+        "episode": 42,
+        "seed": 100042,
+        "language": "Shift red block to the center and place green block on top."
+      },
+      {
+        "episode": 43,
+        "seed": 100043,
+        "language": "Move red block and green block to the center, then stack green block above red block."
+      },
+      {
+        "episode": 44,
+        "seed": 100044,
+        "language": "Position red block and green block at the center, then stack green block on red block."
+      },
+      {
+        "episode": 45,
+        "seed": 100045,
+        "language": "the left arm moves red block to the center, the left arm stacks green block onto red block."
+      },
+      {
+        "episode": 46,
+        "seed": 100046,
+        "language": "Put red block in the center, then add green block above it."
+      },
+      {
+        "episode": 47,
+        "seed": 100047,
+        "language": "Position red block at the center and stack green block above it."
+      },
+      {
+        "episode": 48,
+        "seed": 100048,
+        "language": "Use the right arm for red block, place it in the center, then use the left arm to stack green block above red block."
+      },
+      {
+        "episode": 49,
+        "seed": 100049,
+        "language": "Relocate red block and green block to the table's midpoint, and stack green block on top of red block."
+      },
+      {
+        "episode": 50,
+        "seed": 100050,
+        "language": "Use the right arm to place red block in the center; stack green block on it with the left arm."
+      },
+      {
+        "episode": 51,
+        "seed": 100051,
+        "language": "Place red block and green block centrally, then stack green block on red block."
+      },
+      {
+        "episode": 52,
+        "seed": 100052,
+        "language": "Center red block and green block on the table and stack green block on top of red block."
+      },
+      {
+        "episode": 53,
+        "seed": 100053,
+        "language": "Relocate red block to the middle and place green block on it."
+      },
+      {
+        "episode": 54,
+        "seed": 100054,
+        "language": "Place red block and green block centrally, then stack green block on red block."
+      },
+      {
+        "episode": 55,
+        "seed": 100055,
+        "language": "Move red block to the middle and put green block on top of it."
+      },
+      {
+        "episode": 56,
+        "seed": 100056,
+        "language": "Position red block and green block at the center, then stack green block on red block."
+      },
+      {
+        "episode": 57,
+        "seed": 100057,
+        "language": "Use the right arm to center red block, then stack green block with the left arm."
+      },
+      {
+        "episode": 58,
+        "seed": 100058,
+        "language": "Move red block and green block to the center, using the right arm and the left arm, and stack green block on top of red block."
+      },
+      {
+        "episode": 59,
+        "seed": 100059,
+        "language": "Grab red block, set it in the center, then stack green block over it."
+      },
+      {
+        "episode": 60,
+        "seed": 100060,
+        "language": "Position red block at the center and stack green block above it."
+      },
+      {
+        "episode": 61,
+        "seed": 100061,
+        "language": "Grab red block using the right arm, position it at the center, and do the same for green block using the right arm, stacking green block on red block."
+      },
+      {
+        "episode": 62,
+        "seed": 100062,
+        "language": "the right arm relocates red block and the left arm moves green block, then stacks green block on red block."
+      },
+      {
+        "episode": 63,
+        "seed": 100063,
+        "language": "Put red block in the center, then add green block above it."
+      },
+      {
+        "episode": 64,
+        "seed": 100064,
+        "language": "Center red block using the left arm, then stack green block with the right arm on top."
+      },
+      {
+        "episode": 65,
+        "seed": 100065,
+        "language": "Place red block in the center, then move green block there and stack green block on red block."
+      },
+      {
+        "episode": 66,
+        "seed": 100066,
+        "language": "Grab red block, set it in the center, then stack green block over it."
+      },
+      {
+        "episode": 67,
+        "seed": 100067,
+        "language": "Shift red block and green block to the center and stack green block on red block."
+      },
+      {
+        "episode": 68,
+        "seed": 100068,
+        "language": "Center red block and green block on the table and stack green block on top of red block."
+      },
+      {
+        "episode": 69,
+        "seed": 100069,
+        "language": "Place red block and green block at the center and then put green block on red block."
+      },
+      {
+        "episode": 70,
+        "seed": 100070,
+        "language": "Place red block and green block in the center, then stack green block above red block."
+      },
+      {
+        "episode": 71,
+        "seed": 100071,
+        "language": "Center red block using the right arm, then stack green block with the left arm on top."
+      },
+      {
+        "episode": 72,
+        "seed": 100072,
+        "language": "Place red block and green block centrally, then stack green block on red block."
+      },
+      {
+        "episode": 73,
+        "seed": 100073,
+        "language": "Use the left arm to place red block in the center; stack green block on it with the right arm."
+      },
+      {
+        "episode": 74,
+        "seed": 100074,
+        "language": "Use the right arm to move red block and the left arm to stack green block."
+      },
+      {
+        "episode": 75,
+        "seed": 100075,
+        "language": "Put red block in the center, then add green block above it."
+      },
+      {
+        "episode": 76,
+        "seed": 100076,
+        "language": "Move red block and green block to the center, using the left arm and the right arm, and stack green block on top of red block."
+      },
+      {
+        "episode": 77,
+        "seed": 100077,
+        "language": "Center red block using the right arm, then stack green block with the left arm on top."
+      },
+      {
+        "episode": 78,
+        "seed": 100078,
+        "language": "Use the left arm to place red block in the center; stack green block on it with the right arm."
+      },
+      {
+        "episode": 79,
+        "seed": 100079,
+        "language": "Bring red block to the center, then stack green block over it."
+      },
+      {
+        "episode": 80,
+        "seed": 100080,
+        "language": "Use the right arm to move red block and the left arm to move green block to the center, then place green block onto red block."
+      },
+      {
+        "episode": 81,
+        "seed": 100081,
+        "language": "Shift red block to the center and place green block on top."
+      },
+      {
+        "episode": 82,
+        "seed": 100082,
+        "language": "Relocate red block to the middle and place green block on it."
+      },
+      {
+        "episode": 83,
+        "seed": 100083,
+        "language": "Use the left arm to place red block in the center; stack green block on it with the right arm."
+      },
+      {
+        "episode": 84,
+        "seed": 100084,
+        "language": "Shift red block and green block to the center and stack green block on red block."
+      },
+      {
+        "episode": 85,
+        "seed": 100085,
+        "language": "Set red block at the center, then stack green block over red block after placing it alongside."
+      },
+      {
+        "episode": 86,
+        "seed": 100086,
+        "language": "Place red block and green block in the center, then stack green block above red block."
+      },
+      {
+        "episode": 87,
+        "seed": 100087,
+        "language": "Position red block at the center and stack green block above it."
+      },
+      {
+        "episode": 88,
+        "seed": 100088,
+        "language": "the right arm takes red block, sets it in the center, the right arm places green block on red block."
+      },
+      {
+        "episode": 89,
+        "seed": 100089,
+        "language": "Move red block and green block to the center, then stack green block above red block."
+      },
+      {
+        "episode": 90,
+        "seed": 100090,
+        "language": "Relocate red block to the middle and place green block on it."
+      },
+      {
+        "episode": 91,
+        "seed": 100091,
+        "language": "Shift red block and green block to the middle, then stack green block over red block."
+      },
+      {
+        "episode": 92,
+        "seed": 100092,
+        "language": "Place red block and green block together at the center, then stack green block on top."
+      },
+      {
+        "episode": 93,
+        "seed": 100093,
+        "language": "Set red block and green block at the table's center, then stack green block on red block."
+      },
+      {
+        "episode": 94,
+        "seed": 100094,
+        "language": "Set red block and green block at the table's center, then stack green block on red block."
+      },
+      {
+        "episode": 95,
+        "seed": 100095,
+        "language": "Use the left arm to place red block in the center; stack green block on it with the right arm."
+      },
+      {
+        "episode": 96,
+        "seed": 100096,
+        "language": "Move red block and green block to the center; stack green block on top of red block."
+      },
+      {
+        "episode": 97,
+        "seed": 100097,
+        "language": "Shift red block and green block to the center, then position green block on red block."
+      },
+      {
+        "episode": 98,
+        "seed": 100098,
+        "language": "Place red block in the center, then move green block there and stack green block on red block."
+      },
+      {
+        "episode": 99,
+        "seed": 100099,
+        "language": "Set red block and green block at the center, stacking green block atop red block."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "confirm80",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/stack_blocks_two",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__stack_blocks_two.json",
+    "descriptor_sha256": "720ca4ea839605f8699f66dba21b4ac97fc98cdf8eb2fd051f2c14684b2e2050",
+    "original_job": "hist50_expanded_bn__stack_blocks_two"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

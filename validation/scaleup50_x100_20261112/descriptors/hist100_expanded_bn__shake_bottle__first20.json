@@ -1,0 +1,554 @@
+{
+  "name": "hist100_expanded_bn__shake_bottle__first20",
+  "model": "expanded_bn",
+  "task": "shake_bottle",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/shake_bottle/first20",
+  "stage": "first20",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/shake_bottle.json",
+    "sha256": "0655b947ecbda606c5157bc101026578c5945f9c28ff165996f56fbb50241a97",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Grab the smooth yellow plastic bottle and move it to shake."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use the left arm to grab the smooth plastic bottle and shake it."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Shake the bottle with green cap after grabbing it."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Pick up the bottle with blue cap and shake it well."
+      },
+      {
+        "episode": 4,
+        "seed": 100005,
+        "language": "Catch the medium plastic bottle with cap and shake it instantly."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Shake the green-capped bottle after holding it firmly."
+      },
+      {
+        "episode": 6,
+        "seed": 100009,
+        "language": "Use the left arm to lift and shake the rounded bottle with printed details."
+      },
+      {
+        "episode": 7,
+        "seed": 100013,
+        "language": "Grip the hand-sized bottle with screw cap using the left arm and shake."
+      },
+      {
+        "episode": 8,
+        "seed": 100015,
+        "language": "Using the right arm, shake the bottle with green cap and then place it back."
+      },
+      {
+        "episode": 9,
+        "seed": 100018,
+        "language": "Shake the plastic bottle after holding it firmly."
+      },
+      {
+        "episode": 10,
+        "seed": 100020,
+        "language": "Secure the medium-sized bottle and perform a shake."
+      },
+      {
+        "episode": 11,
+        "seed": 100021,
+        "language": "Shake the medium bottle with glossy surface properly after lifting."
+      },
+      {
+        "episode": 12,
+        "seed": 100023,
+        "language": "Grab the white-capped brown cylindrical bottle with the right arm and shake."
+      },
+      {
+        "episode": 13,
+        "seed": 100025,
+        "language": "Lift the smooth brown bottle with the left arm and give it a shake."
+      },
+      {
+        "episode": 14,
+        "seed": 100027,
+        "language": "Pick the plastic bottle and perform shaking motion."
+      },
+      {
+        "episode": 15,
+        "seed": 100028,
+        "language": "Pick the rectangular bottle with cylindrical neck up using the left arm and shake it."
+      },
+      {
+        "episode": 16,
+        "seed": 100029,
+        "language": "Use the left arm to pick and shake the yellow bottle with a green design."
+      },
+      {
+        "episode": 17,
+        "seed": 100032,
+        "language": "Lift the light gray colored container bottle and shake it gently."
+      },
+      {
+        "episode": 18,
+        "seed": 100033,
+        "language": "Shake the brown bottle with rounded rectangular shape properly after lifting."
+      },
+      {
+        "episode": 19,
+        "seed": 100035,
+        "language": "Grab the smooth brown bottle with the left arm and shake."
+      },
+      {
+        "episode": 20,
+        "seed": 100038,
+        "language": "Grab the plastic bottle with ghost print using the right arm, then shake."
+      },
+      {
+        "episode": 21,
+        "seed": 100039,
+        "language": "Hold the blue bottle with label, shake it briefly."
+      },
+      {
+        "episode": 22,
+        "seed": 100040,
+        "language": "Shake the white and orange plastic bottle properly after lifting."
+      },
+      {
+        "episode": 23,
+        "seed": 100041,
+        "language": "Use the left arm to lift and shake the liquid container with orange body."
+      },
+      {
+        "episode": 24,
+        "seed": 100042,
+        "language": "Use the left arm to grab the bottle with ribbed orange bottom and shake properly."
+      },
+      {
+        "episode": 25,
+        "seed": 100043,
+        "language": "Shake the rectangular brown body with white top after grabbing it."
+      },
+      {
+        "episode": 26,
+        "seed": 100044,
+        "language": "Grab the plastic bottle and shake it steadily."
+      },
+      {
+        "episode": 27,
+        "seed": 100045,
+        "language": "Lift the cylindrical orange and white bottle with the left arm and give it a shake."
+      },
+      {
+        "episode": 28,
+        "seed": 100046,
+        "language": "Lift the medium rectangular yellow bottle and shake it thoroughly."
+      },
+      {
+        "episode": 29,
+        "seed": 100047,
+        "language": "Pick the medium plastic bottle with cap and perform shaking motion."
+      },
+      {
+        "episode": 30,
+        "seed": 100049,
+        "language": "Pick the smooth bottle with rounded edges up with the right arm and shake."
+      },
+      {
+        "episode": 31,
+        "seed": 100050,
+        "language": "Shake the orange cylindrical bottle firmly after grabbing."
+      },
+      {
+        "episode": 32,
+        "seed": 100051,
+        "language": "Take the smooth bottle with rounded edges using the left arm and give it a shake."
+      },
+      {
+        "episode": 33,
+        "seed": 100053,
+        "language": "Shake the plastic bottle with curved sides after grabbing it."
+      },
+      {
+        "episode": 34,
+        "seed": 100056,
+        "language": "Shake the bottle with orange screw cap after lifting it."
+      },
+      {
+        "episode": 35,
+        "seed": 100057,
+        "language": "Hold and shake the medium orange bottle carefully."
+      },
+      {
+        "episode": 36,
+        "seed": 100058,
+        "language": "Grasp the light and medium-sized bottle with the right arm and shake it."
+      },
+      {
+        "episode": 37,
+        "seed": 100059,
+        "language": "Shake the medium cylinder-shaped bottle using the right arm after grabbing."
+      },
+      {
+        "episode": 38,
+        "seed": 100060,
+        "language": "Hold the cylindrical bottle with white label and shake it properly."
+      },
+      {
+        "episode": 39,
+        "seed": 100061,
+        "language": "Grab and shake the smooth plastic bottle using the right arm."
+      },
+      {
+        "episode": 40,
+        "seed": 100062,
+        "language": "Pick the medium green bottle with capped neck up with the left arm and shake."
+      },
+      {
+        "episode": 41,
+        "seed": 100063,
+        "language": "Pick the curved orange soda bottle up using the right arm and shake it."
+      },
+      {
+        "episode": 42,
+        "seed": 100065,
+        "language": "Catch the cylindrical bottle with white label and shake it instantly."
+      },
+      {
+        "episode": 43,
+        "seed": 100066,
+        "language": "Lift the gray bottle with slight shine and shake it thoroughly."
+      },
+      {
+        "episode": 44,
+        "seed": 100068,
+        "language": "Use the right arm to pick and shake the hand-sized bottle with screw cap."
+      },
+      {
+        "episode": 45,
+        "seed": 100069,
+        "language": "Use the right arm to lift and shake the medium bottle with glossy surface."
+      },
+      {
+        "episode": 46,
+        "seed": 100070,
+        "language": "Lift up the smooth yellow plastic bottle using the right arm, then shake."
+      },
+      {
+        "episode": 47,
+        "seed": 100071,
+        "language": "Grab the yellow-capped plastic bottle carefully and shake."
+      },
+      {
+        "episode": 48,
+        "seed": 100073,
+        "language": "Using the left arm, shake the bottle with brown body and white top and then place it back."
+      },
+      {
+        "episode": 49,
+        "seed": 100074,
+        "language": "Use the left arm to lift and shake the red-capped bottle."
+      },
+      {
+        "episode": 50,
+        "seed": 100077,
+        "language": "Use the left arm to lift and shake the bottle with white neck and red top."
+      },
+      {
+        "episode": 51,
+        "seed": 100078,
+        "language": "Shake the white and orange plastic bottle after lifting it."
+      },
+      {
+        "episode": 52,
+        "seed": 100080,
+        "language": "Lift the medium plastic bottle with the right arm and give it a shake."
+      },
+      {
+        "episode": 53,
+        "seed": 100081,
+        "language": "Lift the bottle with printed label with the left arm and shake."
+      },
+      {
+        "episode": 54,
+        "seed": 100083,
+        "language": "Shake the bottle for liquids after grabbing it."
+      },
+      {
+        "episode": 55,
+        "seed": 100084,
+        "language": "Lift the orange drink bottle with label and shake it thoroughly."
+      },
+      {
+        "episode": 56,
+        "seed": 100086,
+        "language": "Grip the smooth yellow plastic bottle using the right arm and shake."
+      },
+      {
+        "episode": 57,
+        "seed": 100087,
+        "language": "Grab the bottle with ridges on bottom firmly, shake it, and put it down."
+      },
+      {
+        "episode": 58,
+        "seed": 100088,
+        "language": "Secure the yellow plastic bottle with white top, shake it, and place it down."
+      },
+      {
+        "episode": 59,
+        "seed": 100089,
+        "language": "Use the right arm to hold the yellow bottle with a green design and shake it."
+      },
+      {
+        "episode": 60,
+        "seed": 100095,
+        "language": "Pick up the smooth plastic bottle and shake it well."
+      },
+      {
+        "episode": 61,
+        "seed": 100096,
+        "language": "Shake the white bottle with blue accents after grabbing it."
+      },
+      {
+        "episode": 62,
+        "seed": 100098,
+        "language": "Grasp the smooth green bottle with the right arm and shake it."
+      },
+      {
+        "episode": 63,
+        "seed": 100099,
+        "language": "Use the left arm to lift and shake the red-capped bottle."
+      },
+      {
+        "episode": 64,
+        "seed": 100100,
+        "language": "Lift the smooth black bottle with ridges and shake it thoroughly."
+      },
+      {
+        "episode": 65,
+        "seed": 100101,
+        "language": "Shake the plastic bottle after grabbing it."
+      },
+      {
+        "episode": 66,
+        "seed": 100102,
+        "language": "Use the left arm to pick and shake the yellow bottle for liquid storage."
+      },
+      {
+        "episode": 67,
+        "seed": 100104,
+        "language": "Lift up the medium-sized bottle using the right arm, then shake."
+      },
+      {
+        "episode": 68,
+        "seed": 100106,
+        "language": "Grab the smooth plastic bottle carefully and shake."
+      },
+      {
+        "episode": 69,
+        "seed": 100107,
+        "language": "Shake the curved orange soda bottle after grabbing it."
+      },
+      {
+        "episode": 70,
+        "seed": 100108,
+        "language": "Pick the rectangular bottle up with the right arm and shake."
+      },
+      {
+        "episode": 71,
+        "seed": 100109,
+        "language": "Secure the bottle with brown and white patterns and perform a shake."
+      },
+      {
+        "episode": 72,
+        "seed": 100113,
+        "language": "Lift the smooth green plastic bottle with the left arm and shake."
+      },
+      {
+        "episode": 73,
+        "seed": 100115,
+        "language": "Shake the bottle with narrow top after grabbing it."
+      },
+      {
+        "episode": 74,
+        "seed": 100116,
+        "language": "Utilize the left arm to hold the medium dark brown bottle and shake it."
+      },
+      {
+        "episode": 75,
+        "seed": 100118,
+        "language": "Hold and shake the smooth cylindrical bottle carefully."
+      },
+      {
+        "episode": 76,
+        "seed": 100119,
+        "language": "Hold and shake the black bottle carefully."
+      },
+      {
+        "episode": 77,
+        "seed": 100120,
+        "language": "Lift the handheld green bottle and shake it thoroughly."
+      },
+      {
+        "episode": 78,
+        "seed": 100122,
+        "language": "Pick up the plastic bottle and shake it well."
+      },
+      {
+        "episode": 79,
+        "seed": 100123,
+        "language": "Using the right arm, shake the bottle with white neck and red top and then place it back."
+      },
+      {
+        "episode": 80,
+        "seed": 100124,
+        "language": "Lift the yellow bottle with a green design with the left arm and give it a shake."
+      },
+      {
+        "episode": 81,
+        "seed": 100126,
+        "language": "Grab the yellow-capped cylindrical bottle using the right arm, then shake."
+      },
+      {
+        "episode": 82,
+        "seed": 100128,
+        "language": "Grab and shake the medium-sized plastic bottle using the right arm."
+      },
+      {
+        "episode": 83,
+        "seed": 100130,
+        "language": "Lift the black cylindrical bottle with ridges with the left arm and give it a shake."
+      },
+      {
+        "episode": 84,
+        "seed": 100132,
+        "language": "Shake the smooth green plastic bottle after holding it firmly."
+      },
+      {
+        "episode": 85,
+        "seed": 100136,
+        "language": "Use the left arm to grab the yellow container with rounded edges and shake it."
+      },
+      {
+        "episode": 86,
+        "seed": 100137,
+        "language": "Use the left arm to hold the medium orange bottle and shake it."
+      },
+      {
+        "episode": 87,
+        "seed": 100138,
+        "language": "Grab the black bottle and shake it steadily."
+      },
+      {
+        "episode": 88,
+        "seed": 100141,
+        "language": "Lift the medium green bottle with the left arm and shake."
+      },
+      {
+        "episode": 89,
+        "seed": 100142,
+        "language": "Pick up the medium plastic bottle with cap and shake it well."
+      },
+      {
+        "episode": 90,
+        "seed": 100143,
+        "language": "Grab the grooved orange drink bottle firmly, shake it, and put it down."
+      },
+      {
+        "episode": 91,
+        "seed": 100145,
+        "language": "Shake the small bottle with bright yellow lid firmly after grabbing."
+      },
+      {
+        "episode": 92,
+        "seed": 100147,
+        "language": "Shake the smooth brown bottle with green label properly after lifting."
+      },
+      {
+        "episode": 93,
+        "seed": 100148,
+        "language": "Grab and shake the cylindrical orange bottle with smooth surface using the left arm."
+      },
+      {
+        "episode": 94,
+        "seed": 100150,
+        "language": "Hold the bottle for holding drinks and shake it properly."
+      },
+      {
+        "episode": 95,
+        "seed": 100151,
+        "language": "Shake the white and orange plastic bottle after grabbing it."
+      },
+      {
+        "episode": 96,
+        "seed": 100154,
+        "language": "Lift the bottle with cute ghost drawing with the left arm and give it a shake."
+      },
+      {
+        "episode": 97,
+        "seed": 100156,
+        "language": "Grab the dark brown bottle with a squared body and shake it steadily."
+      },
+      {
+        "episode": 98,
+        "seed": 100157,
+        "language": "Grasp the yellow plastic bottle with white top with the left arm and shake it."
+      },
+      {
+        "episode": 99,
+        "seed": 100158,
+        "language": "Hold the orange bottle, shake it briefly."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "first20",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/shake_bottle",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__shake_bottle.json",
+    "descriptor_sha256": "58bc52e5184d59d74c9b591f37b316302e274b8f822885456d9f29f12e17f82c",
+    "original_job": "hist50_expanded_bn__shake_bottle"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

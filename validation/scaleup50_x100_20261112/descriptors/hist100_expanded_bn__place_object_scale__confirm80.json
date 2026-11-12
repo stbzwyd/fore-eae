@@ -1,0 +1,614 @@
+{
+  "name": "hist100_expanded_bn__place_object_scale__confirm80",
+  "model": "expanded_bn",
+  "task": "place_object_scale",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/place_object_scale/confirm80",
+  "stage": "confirm80",
+  "episodes": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/place_object_scale.json",
+    "sha256": "0be0e7d1c76b4d44bbe9b34f9385b54c92ade5b462fdf1ca9f53832277977667",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Move the bell with circular body to the black and white electronicscale and leave it there."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "With the left arm, secure the small mouse with smooth surface then release it on the medium electronicscale with gold top"
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Place the white bell carefully on the electronicscale small and rectangular using the right arm"
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Using the left arm, grab the small computer mouse and put it on the electronicscale red accents"
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Set the black stapler with rectangular base on the white electronicscale after grabbing it with the right arm."
+      },
+      {
+        "episode": 5,
+        "seed": 100007,
+        "language": "Place the rounded bell with flat black part onto the electronicscale with a glass display using the left arm."
+      },
+      {
+        "episode": 6,
+        "seed": 100009,
+        "language": "Using the right arm, grab the gray mouse and place on the electronicscale for measuring weights"
+      },
+      {
+        "episode": 7,
+        "seed": 100010,
+        "language": "Using the right arm, pick the brown-bottomed bell then place it on the compact white electronicscale"
+      },
+      {
+        "episode": 8,
+        "seed": 100011,
+        "language": "Pick the paper stapler with silver tray with the right arm and move it to the electronicscale with silver buttons"
+      },
+      {
+        "episode": 9,
+        "seed": 100012,
+        "language": "After grabbing the flat-topped bell, place it on the electronicscale with black weighing pad."
+      },
+      {
+        "episode": 10,
+        "seed": 100015,
+        "language": "Take the rounded bell with flat black part and place it over the electronicscale small and rectangular"
+      },
+      {
+        "episode": 11,
+        "seed": 100016,
+        "language": "Take the dark mouse with logo on top and place it over the electronicscale"
+      },
+      {
+        "episode": 12,
+        "seed": 100019,
+        "language": "Use the left arm to lift the stapler with blue plastic handle onto the white electronicscale"
+      },
+      {
+        "episode": 13,
+        "seed": 100020,
+        "language": "Grab the blue stapler, then place it smoothly on the white electronicscale with red buttons"
+      },
+      {
+        "episode": 14,
+        "seed": 100021,
+        "language": "Pick the white bell up and set it on the white electronicscale."
+      },
+      {
+        "episode": 15,
+        "seed": 100023,
+        "language": "Place the plastic and metal bell on the compact electronicscale with one arm"
+      },
+      {
+        "episode": 16,
+        "seed": 100024,
+        "language": "Place the bell with brown base carefully on the electronicscale with circular gold ring using the left arm"
+      },
+      {
+        "episode": 17,
+        "seed": 100025,
+        "language": "Lift the compact oval-shaped mouse and drop it onto the electronicscale with rubber feet"
+      },
+      {
+        "episode": 18,
+        "seed": 100026,
+        "language": "Hold the blue stapler with the left arm, set it down on the electronicscale digital display"
+      },
+      {
+        "episode": 19,
+        "seed": 100027,
+        "language": "Take the flat-topped bell and put it down on the small weighing electronicscale"
+      },
+      {
+        "episode": 20,
+        "seed": 100028,
+        "language": "Grab the stapler with orange top lever with the left arm and set it on the compact electronicscale"
+      },
+      {
+        "episode": 21,
+        "seed": 100029,
+        "language": "Lift the smooth plastic mouse with the left arm and set it on the electronicscale with black control panel."
+      },
+      {
+        "episode": 22,
+        "seed": 100030,
+        "language": "Lift the black stapler with rectangular base and stick it on the electronicscale with metallic dial carefully"
+      },
+      {
+        "episode": 23,
+        "seed": 100031,
+        "language": "Pick the compact oval-shaped mouse with the left arm and move it to the electronicscale with black pad"
+      },
+      {
+        "episode": 24,
+        "seed": 100034,
+        "language": "Move the bell with metallic top and plastic base to the electronicscale black and white design and leave it there."
+      },
+      {
+        "episode": 25,
+        "seed": 100035,
+        "language": "Place the desk stapler with red body on the electronicscale with silver buttons with one arm"
+      },
+      {
+        "episode": 26,
+        "seed": 100036,
+        "language": "Grab the mouse with two buttons and wheel with the right arm and set it on the electronicscale with rubber feet"
+      },
+      {
+        "episode": 27,
+        "seed": 100037,
+        "language": "Grab the bright blue smooth stapler with the right arm and set it on the electronicscale small and rectangular"
+      },
+      {
+        "episode": 28,
+        "seed": 100038,
+        "language": "Lift the mouse with scroll wheel and position it on the white body electronicscale"
+      },
+      {
+        "episode": 29,
+        "seed": 100042,
+        "language": "Pick up the curved red stapler and set it on the handheld electronicscale"
+      },
+      {
+        "episode": 30,
+        "seed": 100044,
+        "language": "Grab the small black stapler with metal core and drop it on the electronicscale with smooth finish"
+      },
+      {
+        "episode": 31,
+        "seed": 100045,
+        "language": "Lift the handheld stapler and drop it onto the electronicscale"
+      },
+      {
+        "episode": 32,
+        "seed": 100046,
+        "language": "Lift the stapler with silver inner plates with the left arm and position it on the electronicscale with flat rectangular base"
+      },
+      {
+        "episode": 33,
+        "seed": 100048,
+        "language": "After grabbing the dark mouse with slight textured sides, place it on the electronicscale with flat rectangular base."
+      },
+      {
+        "episode": 34,
+        "seed": 100051,
+        "language": "Hold the plastic mouse with smooth finish with the left arm, set it down on the electronicscale with black control panel"
+      },
+      {
+        "episode": 35,
+        "seed": 100052,
+        "language": "Take the black stapler with shiny interior and place it over the electronicscale with black display screen"
+      },
+      {
+        "episode": 36,
+        "seed": 100053,
+        "language": "Using the right arm, pick the red stapler then place it on the electronicscale with black control panel"
+      },
+      {
+        "episode": 37,
+        "seed": 100054,
+        "language": "Place the stapler with curved blue top onto the small rectangular electronicscale using the right arm."
+      },
+      {
+        "episode": 38,
+        "seed": 100055,
+        "language": "Grab the handy blue stapler with metal parts and carefully set it on the handheld electronicscale"
+      },
+      {
+        "episode": 39,
+        "seed": 100057,
+        "language": "Using the left arm, grab the simple stapler and transfer it to the electronicscale with flat rectangular base."
+      },
+      {
+        "episode": 40,
+        "seed": 100059,
+        "language": "Pick the compact stapler with the right arm and move it to the small weighing electronicscale"
+      },
+      {
+        "episode": 41,
+        "seed": 100060,
+        "language": "Utilize the right arm to grab the simple hand bell with black stand and place on the white body electronicscale"
+      },
+      {
+        "episode": 42,
+        "seed": 100061,
+        "language": "Use the left arm to lift the red stapler and place on the electronicscale with smooth surface."
+      },
+      {
+        "episode": 43,
+        "seed": 100062,
+        "language": "Lift the compact stapler with one arm and set on the electronicscale black and white design"
+      },
+      {
+        "episode": 44,
+        "seed": 100063,
+        "language": "Grab the brown-bottomed bell with the left arm and set it on the electronicscale with black weighing pad"
+      },
+      {
+        "episode": 45,
+        "seed": 100064,
+        "language": "Use the right arm to grab the stapler with silver staple tray for the white body electronicscale"
+      },
+      {
+        "episode": 46,
+        "seed": 100065,
+        "language": "Pick the blue stapler and lay it down gently onto the electronicscale red accents"
+      },
+      {
+        "episode": 47,
+        "seed": 100066,
+        "language": "Lift the palm-fitting mouse with the right arm and position it on the electronicscale white main body"
+      },
+      {
+        "episode": 48,
+        "seed": 100067,
+        "language": "Pick up the mouse with sleek design and set it on the electronicscale with black pad"
+      },
+      {
+        "episode": 49,
+        "seed": 100068,
+        "language": "Lift the small lightweight blue stapler with the left arm and set it on the lightweight electronicscale."
+      },
+      {
+        "episode": 50,
+        "seed": 100069,
+        "language": "Using the right arm, grab the white bell with black bottom and place on the electronicscale with digital screen"
+      },
+      {
+        "episode": 51,
+        "seed": 100070,
+        "language": "With the right arm, pick the small mouse with smooth surface and position it on the electronicscale with rubber feet"
+      },
+      {
+        "episode": 52,
+        "seed": 100071,
+        "language": "Move the rounded gray mouse to the position on the electronicscale for measuring weights"
+      },
+      {
+        "episode": 53,
+        "seed": 100072,
+        "language": "Hold the handheld red stapler with the left arm, set it down on the electronicscale portable"
+      },
+      {
+        "episode": 54,
+        "seed": 100073,
+        "language": "Take the mouse with two buttons and a scroll wheel and place it over the electronicscale with flat rectangular base"
+      },
+      {
+        "episode": 55,
+        "seed": 100075,
+        "language": "Pick up the rounded top mouse with glossy logo and drop it on the electronicscale with small LCD screen"
+      },
+      {
+        "episode": 56,
+        "seed": 100076,
+        "language": "Pick up the compact matte gray computer mouse and drop it on the modern electronicscale with durable design."
+      },
+      {
+        "episode": 57,
+        "seed": 100077,
+        "language": "Set the compact office stapler onto the electronicscale portable after grabbing"
+      },
+      {
+        "episode": 58,
+        "seed": 100078,
+        "language": "With the left arm, secure the small blue and brown bell then release it on the electronicscale with metallic dial"
+      },
+      {
+        "episode": 59,
+        "seed": 100079,
+        "language": "Pick the mouse with sleek design up and set it on the electronicscale with black weighing pad."
+      },
+      {
+        "episode": 60,
+        "seed": 100080,
+        "language": "Lift the white bell with black bottom and drop it onto the electronicscale with round weight platform"
+      },
+      {
+        "episode": 61,
+        "seed": 100083,
+        "language": "Place the smooth blue bell carefully on the electronicscale black and white design using the left arm"
+      },
+      {
+        "episode": 62,
+        "seed": 100085,
+        "language": "Pick the black stapler for joining pages and lay it down gently onto the compact white electronicscale"
+      },
+      {
+        "episode": 63,
+        "seed": 100087,
+        "language": "With the left arm, lift the mouse with two buttons and wheel to set it on the electronicscale digital display"
+      },
+      {
+        "episode": 64,
+        "seed": 100088,
+        "language": "Using the left arm, grasp the metal bell with plastic parts and position it on the electronicscale with small LCD screen"
+      },
+      {
+        "episode": 65,
+        "seed": 100089,
+        "language": "Take the wireless dark gray computer mouse and lay it onto the electronicscale small and rectangular"
+      },
+      {
+        "episode": 66,
+        "seed": 100090,
+        "language": "Lift the lightweight red stapler with the left arm and set it on the electronicscale with black display screen."
+      },
+      {
+        "episode": 67,
+        "seed": 100092,
+        "language": "Lift the manual blue stapler with one arm and set on the electronicscale for measuring weights"
+      },
+      {
+        "episode": 68,
+        "seed": 100093,
+        "language": "Lift the small computer mouse with the right arm and position it on the small rectangular electronicscale"
+      },
+      {
+        "episode": 69,
+        "seed": 100094,
+        "language": "Use the left arm to lift the round bell onto the compact white electronicscale"
+      },
+      {
+        "episode": 70,
+        "seed": 100095,
+        "language": "Using the left arm, grab the simple hand bell with black stand and put it on the compact white electronicscale"
+      },
+      {
+        "episode": 71,
+        "seed": 100096,
+        "language": "Using the left arm, pick the bell shaped like half-circle dome then place it on the electronicscale small and rectangular"
+      },
+      {
+        "episode": 72,
+        "seed": 100098,
+        "language": "Pick the metal bell with plastic parts and carefully move it to the white electronicscale"
+      },
+      {
+        "episode": 73,
+        "seed": 100099,
+        "language": "After grabbing the dark gray mouse, place it on the modern electronicscale with durable design."
+      },
+      {
+        "episode": 74,
+        "seed": 100100,
+        "language": "Lift the compact stapler with the right arm and position it on the white body electronicscale"
+      },
+      {
+        "episode": 75,
+        "seed": 100101,
+        "language": "Place the metal bell with plastic parts carefully on the compact electronicscale using the left arm"
+      },
+      {
+        "episode": 76,
+        "seed": 100103,
+        "language": "Move the compact oval-shaped mouse to the position on the medium electronicscale with gold top"
+      },
+      {
+        "episode": 77,
+        "seed": 100104,
+        "language": "With the right arm, pick the stapler with orange button and position it on the electronicscale red accents"
+      },
+      {
+        "episode": 78,
+        "seed": 100105,
+        "language": "Using the left arm, grab the smooth blue bell and transfer it to the white electronicscale with red buttons."
+      },
+      {
+        "episode": 79,
+        "seed": 100106,
+        "language": "Move the stapler for fastening papers to the position on the medium electronicscale with gold top"
+      },
+      {
+        "episode": 80,
+        "seed": 100108,
+        "language": "Lift the dark mouse with logo on top with one arm and set on the electronicscale with visible display"
+      },
+      {
+        "episode": 81,
+        "seed": 100109,
+        "language": "Grab the smooth dark gray computer mouse, then place it smoothly on the white electronicscale"
+      },
+      {
+        "episode": 82,
+        "seed": 100110,
+        "language": "Pick up the black stapler for joining pages and drop it on the electronicscale smooth and glossy"
+      },
+      {
+        "episode": 83,
+        "seed": 100111,
+        "language": "Using the left arm, grab the smooth dark gray computer mouse and place on the electronicscale with digital screen"
+      },
+      {
+        "episode": 84,
+        "seed": 100112,
+        "language": "Lift the mouse with buttons and wheel with one arm and set on the white body electronicscale"
+      },
+      {
+        "episode": 85,
+        "seed": 100113,
+        "language": "Grab the blue stapler with white accents and carefully set it on the small rectangular electronicscale"
+      },
+      {
+        "episode": 86,
+        "seed": 100114,
+        "language": "Pick the dark gray mouse with smooth texture and lay it down gently onto the electronicscale with smooth finish"
+      },
+      {
+        "episode": 87,
+        "seed": 100115,
+        "language": "Set the plastic mouse down on the compact electronicscale using one arm"
+      },
+      {
+        "episode": 88,
+        "seed": 100116,
+        "language": "Use the left arm to hold the small office stapler and drop it on the white body electronicscale"
+      },
+      {
+        "episode": 89,
+        "seed": 100117,
+        "language": "Using the left arm, grab the dark gray palm-sized mouse and place on the compact electronicscale"
+      },
+      {
+        "episode": 90,
+        "seed": 100118,
+        "language": "Using the left arm, grab the blue stapler with ergonomic curve and transfer it to the white electronicscale."
+      },
+      {
+        "episode": 91,
+        "seed": 100119,
+        "language": "Using the left arm, grab the bell shaped like half-circle dome and transfer it to the modern electronicscale with durable design."
+      },
+      {
+        "episode": 92,
+        "seed": 100120,
+        "language": "Lift the blue stapler with ergonomic curve with the right arm and position it on the lightweight electronicscale"
+      },
+      {
+        "episode": 93,
+        "seed": 100121,
+        "language": "Pick the mouse with two buttons and a scroll wheel and lay it down gently onto the white body electronicscale"
+      },
+      {
+        "episode": 94,
+        "seed": 100124,
+        "language": "Lift the smooth blue bell and drop it onto the compact white electronicscale"
+      },
+      {
+        "episode": 95,
+        "seed": 100125,
+        "language": "Lift the rounded computer mouse and stick it on the electronicscale white main body carefully"
+      },
+      {
+        "episode": 96,
+        "seed": 100126,
+        "language": "Lift the metal bell with plastic parts and position it on the electronicscale with silver buttons"
+      },
+      {
+        "episode": 97,
+        "seed": 100127,
+        "language": "Pick the smooth plastic mouse up and set it on the white electronicscale."
+      },
+      {
+        "episode": 98,
+        "seed": 100128,
+        "language": "Use the left arm to lift the stapler with orange top lever and place on the electronicscale with rubber feet."
+      },
+      {
+        "episode": 99,
+        "seed": 100131,
+        "language": "Pick the compact matte gray computer mouse and lay it down gently onto the electronicscale red accents"
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "confirm80",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_object_scale",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_object_scale.json",
+    "descriptor_sha256": "a547023d7db5785489c6fda599ce489441f4470ad6615f09c00946ae451213d6",
+    "original_job": "hist50_expanded_bn__place_object_scale"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

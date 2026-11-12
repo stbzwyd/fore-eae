@@ -1,0 +1,554 @@
+{
+  "name": "hist100_expanded_plain__blocks_ranking_size__first20",
+  "model": "expanded_plain",
+  "task": "blocks_ranking_size",
+  "interface": "raw_prefix",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_plain/blocks_ranking_size/first20",
+  "stage": "first20",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/blocks_ranking_size.json",
+    "sha256": "799932fa2d23ed7aba5be5d0155b228db8e24d53359b561e1ca2e930068f74c5",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Position small block, then medium block, then large block at the center by size."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Place large block, medium block, and small block at the center and sort them from largest to smallest."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Bring large block, medium block, small block to the table's center and position them left to right."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Transfer large block, medium block, small block to the center, aligning from largest to smallest."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Relocate large block, medium block, and small block to the center and arrange them by size."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Bring large block, medium block, and small block to the center, sorting largest to smallest."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Use the left arm, the right arm, the left arm to place large block, medium block, and small block by size at the center."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Move large block with the right arm, medium block with the left arm, and small block with the left arm to arrange them."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Bring large block, medium block, and small block to the center, sorting largest to smallest."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Place large block, medium block, and small block at the center and sort them from largest to smallest."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Take large block with the right arm, medium block with the right arm, and small block with the right arm to the middle."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use the right arm, the left arm, and the left arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Position large block, medium block, and small block centrally, ordered from largest to smallest."
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Grab large block, medium block, and small block and align them by size at the center."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Use the right arm, the right arm, and the left arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Organize large block, medium block, and small block centrally, with the largest leftmost."
+      },
+      {
+        "episode": 20,
+        "seed": 100022,
+        "language": "Use the right arm, the right arm, and the left arm to arrange large block, medium block, and small block centrally by size."
+      },
+      {
+        "episode": 21,
+        "seed": 100023,
+        "language": "Move large block, medium block, and small block to the table center in size order."
+      },
+      {
+        "episode": 22,
+        "seed": 100024,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 23,
+        "seed": 100025,
+        "language": "Position small block, then medium block, then large block at the center by size."
+      },
+      {
+        "episode": 24,
+        "seed": 100026,
+        "language": "Move large block with the left arm, medium block with the left arm, and small block with the right arm to arrange them."
+      },
+      {
+        "episode": 25,
+        "seed": 100028,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 26,
+        "seed": 100029,
+        "language": "Use the right arm, the left arm, and the left arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 27,
+        "seed": 100030,
+        "language": "Move large block, medium block, and small block to the table center in size order."
+      },
+      {
+        "episode": 28,
+        "seed": 100031,
+        "language": "Move large block with the left arm, medium block with the left arm, and small block with the left arm to arrange them."
+      },
+      {
+        "episode": 29,
+        "seed": 100032,
+        "language": "Align large block, medium block, and small block by size from left to right at the center."
+      },
+      {
+        "episode": 30,
+        "seed": 100033,
+        "language": "Align large block, medium block, and small block by size from left to right at the center."
+      },
+      {
+        "episode": 31,
+        "seed": 100035,
+        "language": "Shift large block, medium block, and small block to the center and align by size."
+      },
+      {
+        "episode": 32,
+        "seed": 100037,
+        "language": "Arrange blocks large block, medium block, and small block in decreasing size order."
+      },
+      {
+        "episode": 33,
+        "seed": 100038,
+        "language": "Shift large block, medium block, and small block to the table's center and sort by size."
+      },
+      {
+        "episode": 34,
+        "seed": 100039,
+        "language": "Use the right arm, the left arm, and the right arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 35,
+        "seed": 100040,
+        "language": "Arrange large block, medium block, small block in size order, largest on the left."
+      },
+      {
+        "episode": 36,
+        "seed": 100041,
+        "language": "Transfer large block, medium block, small block to the center, aligning from largest to smallest."
+      },
+      {
+        "episode": 37,
+        "seed": 100042,
+        "language": "Move large block, medium block, and small block to the table center in size order."
+      },
+      {
+        "episode": 38,
+        "seed": 100043,
+        "language": "Grab large block, medium block, small block, and arrange them in size order at the center."
+      },
+      {
+        "episode": 39,
+        "seed": 100044,
+        "language": "Arrange blocks large block, medium block, and small block in decreasing size order."
+      },
+      {
+        "episode": 40,
+        "seed": 100045,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 41,
+        "seed": 100046,
+        "language": "Center large block, medium block, small block with the right arm, the right arm, and the left arm following size order."
+      },
+      {
+        "episode": 42,
+        "seed": 100047,
+        "language": "Move large block with the left arm, medium block with the right arm, and small block with the right arm to sort them."
+      },
+      {
+        "episode": 43,
+        "seed": 100048,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 44,
+        "seed": 100049,
+        "language": "Move large block, medium block, and small block to the center, arranging them by size."
+      },
+      {
+        "episode": 45,
+        "seed": 100050,
+        "language": "Arrange large block, medium block, small block in size order, largest on the left."
+      },
+      {
+        "episode": 46,
+        "seed": 100051,
+        "language": "Grab large block, medium block, small block with the right arm, the left arm, the right arm and organize them by descending size."
+      },
+      {
+        "episode": 47,
+        "seed": 100052,
+        "language": "Place large block, medium block, small block centrally and arrange largest to smallest."
+      },
+      {
+        "episode": 48,
+        "seed": 100053,
+        "language": "Set small block first, medium block second, and large block third at the center."
+      },
+      {
+        "episode": 49,
+        "seed": 100054,
+        "language": "Center large block, medium block, small block with the right arm, the right arm, and the left arm following size order."
+      },
+      {
+        "episode": 50,
+        "seed": 100055,
+        "language": "Move large block, medium block, and small block to the table center in size order."
+      },
+      {
+        "episode": 51,
+        "seed": 100056,
+        "language": "Align large block, medium block, and small block by size from left to right at the center."
+      },
+      {
+        "episode": 52,
+        "seed": 100057,
+        "language": "Grab large block, medium block, small block, move them, and arrange by size centrally."
+      },
+      {
+        "episode": 53,
+        "seed": 100058,
+        "language": "Use the right arm, the left arm, the left arm to place large block, medium block, and small block by size at the center."
+      },
+      {
+        "episode": 54,
+        "seed": 100059,
+        "language": "Use the right arm, the left arm, and the left arm to bring large block, medium block, small block to the center."
+      },
+      {
+        "episode": 55,
+        "seed": 100060,
+        "language": "Position large block, medium block, and small block centrally, ordered from largest to smallest."
+      },
+      {
+        "episode": 56,
+        "seed": 100061,
+        "language": "Grab large block, medium block, small block with the right arm, the left arm, the left arm and organize them by descending size."
+      },
+      {
+        "episode": 57,
+        "seed": 100062,
+        "language": "Put large block, medium block, and small block in the center by size."
+      },
+      {
+        "episode": 58,
+        "seed": 100063,
+        "language": "Grab large block, medium block, and small block, set them centrally, ordered by size."
+      },
+      {
+        "episode": 59,
+        "seed": 100064,
+        "language": "Use the left arm, the left arm, and the right arm to arrange large block, medium block, and small block centrally by size."
+      },
+      {
+        "episode": 60,
+        "seed": 100065,
+        "language": "Organize large block, medium block, and small block centrally, with the largest leftmost."
+      },
+      {
+        "episode": 61,
+        "seed": 100066,
+        "language": "Place large block, medium block, small block centrally and arrange largest to smallest."
+      },
+      {
+        "episode": 62,
+        "seed": 100067,
+        "language": "Place large block, medium block, small block centrally and arrange largest to smallest."
+      },
+      {
+        "episode": 63,
+        "seed": 100068,
+        "language": "Bring large block, medium block, and small block to the center, sorting largest to smallest."
+      },
+      {
+        "episode": 64,
+        "seed": 100069,
+        "language": "Put large block, medium block, and small block in the center by size."
+      },
+      {
+        "episode": 65,
+        "seed": 100070,
+        "language": "Shift large block, medium block, and small block to the table's center and sort by size."
+      },
+      {
+        "episode": 66,
+        "seed": 100071,
+        "language": "Use the right arm, the left arm, and the right arm to bring large block, medium block, small block to the center."
+      },
+      {
+        "episode": 67,
+        "seed": 100072,
+        "language": "Take large block with the left arm, medium block with the left arm, and small block with the right arm to the middle."
+      },
+      {
+        "episode": 68,
+        "seed": 100073,
+        "language": "Set large block, medium block, and small block in the center area, arranging from largest to smallest."
+      },
+      {
+        "episode": 69,
+        "seed": 100074,
+        "language": "Using your tools, align large block, medium block, small block by size in the center."
+      },
+      {
+        "episode": 70,
+        "seed": 100075,
+        "language": "Grab large block, medium block, and small block and align them by size at the center."
+      },
+      {
+        "episode": 71,
+        "seed": 100076,
+        "language": "Bring large block, medium block, small block to the table's center and position them left to right."
+      },
+      {
+        "episode": 72,
+        "seed": 100077,
+        "language": "Place large block, medium block, and small block at the center and sort them from largest to smallest."
+      },
+      {
+        "episode": 73,
+        "seed": 100078,
+        "language": "Use the right arm, the left arm, and the left arm to arrange large block, medium block, and small block centrally by size."
+      },
+      {
+        "episode": 74,
+        "seed": 100079,
+        "language": "Transfer large block, medium block, small block to the center, aligning from largest to smallest."
+      },
+      {
+        "episode": 75,
+        "seed": 100081,
+        "language": "Shift large block, medium block, and small block to the center and align by size."
+      },
+      {
+        "episode": 76,
+        "seed": 100082,
+        "language": "Grab large block, medium block, small block, move them, and arrange by size centrally."
+      },
+      {
+        "episode": 77,
+        "seed": 100083,
+        "language": "Align large block, medium block, and small block by size from left to right at the center."
+      },
+      {
+        "episode": 78,
+        "seed": 100084,
+        "language": "Use the right arm, the left arm, and the left arm to bring large block, medium block, small block to the center."
+      },
+      {
+        "episode": 79,
+        "seed": 100085,
+        "language": "Using your tools, align large block, medium block, small block by size in the center."
+      },
+      {
+        "episode": 80,
+        "seed": 100088,
+        "language": "Grab large block, medium block, small block, and arrange them in size order at the center."
+      },
+      {
+        "episode": 81,
+        "seed": 100089,
+        "language": "Use the right arm, the right arm, and the left arm to arrange large block, medium block, small block in order here."
+      },
+      {
+        "episode": 82,
+        "seed": 100090,
+        "language": "Place large block, medium block, small block centrally and arrange largest to smallest."
+      },
+      {
+        "episode": 83,
+        "seed": 100091,
+        "language": "Using your tools, align large block, medium block, small block by size in the center."
+      },
+      {
+        "episode": 84,
+        "seed": 100092,
+        "language": "Grab large block, medium block, small block with the right arm, the right arm, the left arm and organize them by descending size."
+      },
+      {
+        "episode": 85,
+        "seed": 100093,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 86,
+        "seed": 100094,
+        "language": "Move large block, medium block, and small block to the center, arranging them by size."
+      },
+      {
+        "episode": 87,
+        "seed": 100095,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 88,
+        "seed": 100096,
+        "language": "Move large block with the left arm, medium block with the right arm, and small block with the left arm to arrange them."
+      },
+      {
+        "episode": 89,
+        "seed": 100097,
+        "language": "Move large block, medium block, and small block to the table center in size order."
+      },
+      {
+        "episode": 90,
+        "seed": 100098,
+        "language": "Position large block, medium block, and small block centrally, ordered from largest to smallest."
+      },
+      {
+        "episode": 91,
+        "seed": 100099,
+        "language": "Bring large block, medium block, and small block to the center, sorting largest to smallest."
+      },
+      {
+        "episode": 92,
+        "seed": 100100,
+        "language": "Take large block with the left arm, medium block with the left arm, and small block with the right arm to the middle."
+      },
+      {
+        "episode": 93,
+        "seed": 100101,
+        "language": "Bring large block, medium block, and small block to the center using the left arm, the left arm, and the right arm."
+      },
+      {
+        "episode": 94,
+        "seed": 100103,
+        "language": "Put large block, medium block, and small block in the center by size."
+      },
+      {
+        "episode": 95,
+        "seed": 100104,
+        "language": "Organize large block, medium block, and small block centrally, with the largest leftmost."
+      },
+      {
+        "episode": 96,
+        "seed": 100105,
+        "language": "Move large block, medium block, and small block to the table center in size order."
+      },
+      {
+        "episode": 97,
+        "seed": 100106,
+        "language": "Arrange large block, medium block, small block in size order, largest on the left."
+      },
+      {
+        "episode": 98,
+        "seed": 100107,
+        "language": "Put large block, medium block, and small block in the center by size."
+      },
+      {
+        "episode": 99,
+        "seed": 100108,
+        "language": "Center large block, medium block, small block with the right arm, the right arm, and the left arm following size order."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "first20",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/blocks_ranking_size",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__blocks_ranking_size.json",
+    "descriptor_sha256": "6c27dec0cd111fb2021d0aa931e94dcce3008ebd33b0f78562acffe5b22e73d5",
+    "original_job": "hist50_expanded_plain__blocks_ranking_size"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}
