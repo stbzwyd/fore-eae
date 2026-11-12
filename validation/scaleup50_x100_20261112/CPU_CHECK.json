@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "checks": [
+    "200_stage_jobs_two_models_exact50x100_no_duplicate_episode_ranges_paired_host",
+    "first20_exact_match_B0_3496_of5000_and_unchanged_native_worker_server",
+    "all_present_first20_rows_validated_checkpoint_scene_language_noise_descriptor_SHA_and_reused_in_place",
+    "wrong_scene_and_duplicate_old_new_results_rejected",
+    "dispatch_held_no_h203_core_pending_priority_and_first20_only_selection_rule_frozen",
+    "paired_bootstrap_distribution_matches_exact_two_scene_enumeration",
+    "all_python_syntax_and_two_stage_no_GPU_launch_plans"
+  ],
+  "present_first20": 1891,
+  "all_reused_without_copy": 1891,
+  "missing_first20": 109,
+  "new_confirm80": 8000,
+  "old_queue_pause": {
+    "status": "PAUSED_BY_USER",
+    "utc": "2026-11-11T14:42:34.601835+00:00",
+    "source_marker": "claude-pause-scaleup50-exec50-20261111",
+    "execute_steps": 50,
+    "preserve_completed": true,
+    "automatic_restart_allowed": false,
+    "x100_status": "AWAIT_EXEC25_DECISION"
+  },
+  "gpu_started": false,
+  "code_sha256": {
+    "check_cpu.py": "b4fc7479f0cb33503565429119ef2a0ef8188c0975d6346841d41477b37a97a9",
+    "common50.py": "b83be6ff3ebcd01e720d134b7960e0beaed7b07ae42a2c740a57cb8b63b6da62",
+    "controller.py": "482f653d81d8f0a5ed6d84ba88a6708aca4bd2c2d30c44ede548bb026d999e3e",
+    "guard.py": "b897c4a243edaefb0a2714763a3b54c843fafc0330ba3d87cd51bd4a4bcea4af",
+    "launch_job.py": "dc2a31be9840fa96d525d6a086e16fbbc4252f794051fc2d4d028ae92c875b77",
+    "place.py": "bcd1d3dd97d205cdc7c4fed08d3640d265797132e36f278e03edf7121d77fd1d",
+    "protocol.py": "142bfee9d1ccc0df09b3cb09e5a83872102ec37b7d8d1937b9048c3a9862f4a5",
+    "register.py": "e9d7fda11df59be322271c69e2544bdba584ce1461b0dcfc43db17c3afb7e1cc",
+    "report.py": "60de57f036b156e56e3f3e163c87449786c0071fd2b09858e47fa7293b8b46d0",
+    "serve.py": "5fa8707c797a946bda9456c86919f91d9a175bf8197fe88cde0acd84449ab2f0",
+    "start_node.py": "09d0bf3a0c98eba41c2253ddd9d9a43232ddc8fc1d723ae3d56361232322c7c3",
+    "worker.py": "b533def1773e93cf9d003a332e9bc9af9af30c1d9a4124f48b4403c4c05ba552"
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "name": "hist100_expanded_bn__place_object_basket__first20",
+  "model": "expanded_bn",
+  "task": "place_object_basket",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/place_object_basket/first20",
+  "stage": "first20",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/place_object_basket.json",
+    "sha256": "5f0bb94636823acd1bbf2fdd35d5e513926cf2e359ccf9c94e15b330ce4a9488",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Put the toycar with black wheels in the handheld basket and pull the handheld basket away."
+      },
+      {
+        "episode": 1,
+        "seed": 100003,
+        "language": "Pick up the bright sleek toycar, place it in the yellow basket for carrying stuff, grab the yellow basket for carrying stuff."
+      },
+      {
+        "episode": 2,
+        "seed": 100008,
+        "language": "Take the rectangle-shaped cards box, set it in the handheld basket, shift the handheld basket lightly."
+      },
+      {
+        "episode": 3,
+        "seed": 100009,
+        "language": "Use one arm to place the mini car toy in the carrying basket with black plastic handle."
+      },
+      {
+        "episode": 4,
+        "seed": 100011,
+        "language": "Lift the playingcards storage box, drop it in the basket for carrying things, then slightly relocate the basket for carrying things."
+      },
+      {
+        "episode": 5,
+        "seed": 100012,
+        "language": "Place the palm-sized box for playing cards in the handheld basket, then grab the handheld basket."
+      },
+      {
+        "episode": 6,
+        "seed": 100013,
+        "language": "Use one arm to grab the mini car toy, place it in the basket made of woven wood, then move the basket made of woven wood."
+      },
+      {
+        "episode": 7,
+        "seed": 100014,
+        "language": "Pick up the toycar with purple tinted windows and set it inside the bright yellow basket."
+      },
+      {
+        "episode": 8,
+        "seed": 100015,
+        "language": "Lift the smooth black cards container, place it into the oval-shaped basket with woven body, move the oval-shaped basket with woven body."
+      },
+      {
+        "episode": 9,
+        "seed": 100016,
+        "language": "Grab the blue and gray toycar, drop in the basket for holding items, and move the basket for holding items."
+      },
+      {
+        "episode": 10,
+        "seed": 100017,
+        "language": "Use one arm to place the miniature bright green toycar in the yellow basket, adjust the yellow basket."
+      },
+      {
+        "episode": 11,
+        "seed": 100019,
+        "language": "Place the toycar for kids play in the basket with perforated sides, then grab the basket with perforated sides."
+      },
+      {
+        "episode": 12,
+        "seed": 100020,
+        "language": "Use the left arm to grab the rounded teal car toy, place it in the basket with arched black grip, and move the basket with arched black grip using the right arm."
+      },
+      {
+        "episode": 13,
+        "seed": 100021,
+        "language": "Move the playingcards box with white symbols to the basket with arched black grip, then shift the basket with arched black grip."
+      },
+      {
+        "episode": 14,
+        "seed": 100023,
+        "language": "Set the playingcards storage box in the basket with handle, and shift the basket with handle away."
+      },
+      {
+        "episode": 15,
+        "seed": 100024,
+        "language": "Grab the playingcards pack with blue top with one arm, drop the playingcards pack with blue top in the yellow basket for carrying stuff."
+      },
+      {
+        "episode": 16,
+        "seed": 100025,
+        "language": "Grab the small car toy, drop in the handheld basket, and move the handheld basket."
+      },
+      {
+        "episode": 17,
+        "seed": 100027,
+        "language": "Put the playingcards pack with blue top in the handheld basket and pull the handheld basket away."
+      },
+      {
+        "episode": 18,
+        "seed": 100028,
+        "language": "Pick up the rectangular box for card storage, place it in the basket made of woven wood, grab the basket made of woven wood."
+      },
+      {
+        "episode": 19,
+        "seed": 100029,
+        "language": "Place the blue carton for playingcards into the bright yellow basket and push the bright yellow basket slightly away."
+      },
+      {
+        "episode": 20,
+        "seed": 100031,
+        "language": "Grab the playingcards box with white accents, drop in the rectangular basket with smooth surface, and move the rectangular basket with smooth surface."
+      },
+      {
+        "episode": 21,
+        "seed": 100032,
+        "language": "Use one arm to place the rectangular blue playingcards case in the yellow basket for carrying stuff, adjust the yellow basket for carrying stuff."
+      },
+      {
+        "episode": 22,
+        "seed": 100033,
+        "language": "Place the compact box for playing cards into the basket made of woven wood and push the basket made of woven wood slightly away."
+      },
+      {
+        "episode": 23,
+        "seed": 100034,
+        "language": "Set the toycar with glossy finish in the wooden basket with curved handle, and shift the wooden basket with curved handle away."
+      },
+      {
+        "episode": 24,
+        "seed": 100035,
+        "language": "Use one arm to place the blue and gray toycar in the plastic basket."
+      },
+      {
+        "episode": 25,
+        "seed": 100036,
+        "language": "Set the toycar for kids in the basket with perforated sides, and shift the basket with perforated sides away."
+      },
+      {
+        "episode": 26,
+        "seed": 100037,
+        "language": "Place the toycar for kids into the rectangular yellow basket and push the rectangular yellow basket slightly away."
+      },
+      {
+        "episode": 27,
+        "seed": 100038,
+        "language": "Pick the toycar with black wheels, drop the toycar with black wheels in the yellow basket for carrying stuff, slide the yellow basket for carrying stuff lightly."
+      },
+      {
+        "episode": 28,
+        "seed": 100041,
+        "language": "Take the toycar with black wheels, put the toycar with black wheels into the basket with loop handle, shift the basket with loop handle."
+      },
+      {
+        "episode": 29,
+        "seed": 100042,
+        "language": "Pick up the playingcards pack with blue top and drop it in the yellow basket for carrying stuff, then move the yellow basket for carrying stuff."
+      },
+      {
+        "episode": 30,
+        "seed": 100043,
+        "language": "Grab the pink car with purple windows, drop in the bright yellow basket, and move the bright yellow basket."
+      },
+      {
+        "episode": 31,
+        "seed": 100044,
+        "language": "Use the left arm to grab the small playingcards container, place it in the basket with black handle, and move the basket with black handle using the right arm."
+      },
+      {
+        "episode": 32,
+        "seed": 100045,
+        "language": "Pick the blue and white playingcards packaging, drop the blue and white playingcards packaging in the yellow basket, slide the yellow basket lightly."
+      },
+      {
+        "episode": 33,
+        "seed": 100047,
+        "language": "Place the rounded teal car toy in the carrying basket with black plastic handle, then grab the carrying basket with black plastic handle."
+      },
+      {
+        "episode": 34,
+        "seed": 100048,
+        "language": "Grab the small playingcards container, drop it in the rectangular basket with smooth surface, shift the rectangular basket with smooth surface."
+      },
+      {
+        "episode": 35,
+        "seed": 100049,
+        "language": "Pick up the cardboard playing cards box, put it in the carrying basket with black plastic handle, shift the carrying basket with black plastic handle a little."
+      },
+      {
+        "episode": 36,
+        "seed": 100051,
+        "language": "Pick the toycar with rounded edges, put it inside the plastic basket."
+      },
+      {
+        "episode": 37,
+        "seed": 100053,
+        "language": "Grab the toycar with rounded edges, drop it in the basket for holding items, then move the basket for holding items."
+      },
+      {
+        "episode": 38,
+        "seed": 100057,
+        "language": "Pick the playingcards box with white symbols, drop the playingcards box with white symbols in the woven basket, slide the woven basket lightly."
+      },
+      {
+        "episode": 39,
+        "seed": 100059,
+        "language": "Grab the small pink car with smooth texture with one arm, drop the small pink car with smooth texture in the basket with arched black grip."
+      },
+      {
+        "episode": 40,
+        "seed": 100060,
+        "language": "Grab the blue toycar with white windows with one arm, drop the blue toycar with white windows in the yellow basket."
+      },
+      {
+        "episode": 41,
+        "seed": 100062,
+        "language": "Grab the toycar made from smooth plastic, drop it in the rectangular yellow basket, shift the rectangular yellow basket."
+      },
+      {
+        "episode": 42,
+        "seed": 100064,
+        "language": "Use the left arm to grab the miniature bright green toycar, place it in the yellow basket, and move the yellow basket using the right arm."
+      },
+      {
+        "episode": 43,
+        "seed": 100065,
+        "language": "Put the kids' toycar in bright blue in the wooden basket with curved handle and pull the wooden basket with curved handle away."
+      },
+      {
+        "episode": 44,
+        "seed": 100066,
+        "language": "Grab the toycar with black wheels, drop it in the medium yellow basket with slots, then move the medium yellow basket with slots."
+      },
+      {
+        "episode": 45,
+        "seed": 100067,
+        "language": "Pick the pink car with purple windows, place it in the basket with arched black grip."
+      },
+      {
+        "episode": 46,
+        "seed": 100068,
+        "language": "Grab the box for playingcards, drop in the handheld basket, and move the handheld basket."
+      },
+      {
+        "episode": 47,
+        "seed": 100069,
+        "language": "Pick the small playingcards container, place it in the yellow basket, shift the yellow basket."
+      },
+      {
+        "episode": 48,
+        "seed": 100070,
+        "language": "Grab the small black box with cards, drop it in the basket with loop handle, shift the basket with loop handle."
+      },
+      {
+        "episode": 49,
+        "seed": 100071,
+        "language": "Pick the playingcards box with white accents and position it in the basket for holding items, move the basket for holding items slightly."
+      },
+      {
+        "episode": 50,
+        "seed": 100073,
+        "language": "Pick the small plastic green toycar and position it in the basket with perforated sides, move the basket with perforated sides slightly."
+      },
+      {
+        "episode": 51,
+        "seed": 100074,
+        "language": "Pick the playingcards pack with blue top and position it in the basket for holding items, move the basket for holding items slightly."
+      },
+      {
+        "episode": 52,
+        "seed": 100076,
+        "language": "Place the rectangular blue playingcards case into the basket with loop handle and push the basket with loop handle slightly away."
+      },
+      {
+        "episode": 53,
+        "seed": 100077,
+        "language": "Take the green toycar made from plastic, put the green toycar made from plastic into the basket with black handle, shift the basket with black handle."
+      },
+      {
+        "episode": 54,
+        "seed": 100079,
+        "language": "Take the playingcards box with white accents, set it in the brown basket, shift the brown basket lightly."
+      },
+      {
+        "episode": 55,
+        "seed": 100080,
+        "language": "Move the miniature bright green toycar to the basket with handle, then shift the basket with handle."
+      },
+      {
+        "episode": 56,
+        "seed": 100081,
+        "language": "Grab the small playingcards container, drop in the basket for carrying things, and move the basket for carrying things."
+      },
+      {
+        "episode": 57,
+        "seed": 100084,
+        "language": "Grab the blue pack holding playingcards, drop it in the oval-shaped basket with woven body, shift the oval-shaped basket with woven body."
+      },
+      {
+        "episode": 58,
+        "seed": 100086,
+        "language": "Pick up the glossy blue toycar and drop it in the yellow basket, then move the yellow basket."
+      },
+      {
+        "episode": 59,
+        "seed": 100087,
+        "language": "Set the compact box for playing cards in the basket with handle, and shift the basket with handle away."
+      },
+      {
+        "episode": 60,
+        "seed": 100093,
+        "language": "Pick the small pink car with smooth texture, place it in the plastic basket, shift the plastic basket."
+      },
+      {
+        "episode": 61,
+        "seed": 100095,
+        "language": "Pick and move the glossy rectangular playingcards box, then shift the basket for carrying things."
+      },
+      {
+        "episode": 62,
+        "seed": 100096,
+        "language": "Take the small playingcards container, set it in the wooden basket with curved handle, shift the wooden basket with curved handle lightly."
+      },
+      {
+        "episode": 63,
+        "seed": 100098,
+        "language": "Grab the smooth green toycar, drop in the carrying basket with black plastic handle, and move the carrying basket with black plastic handle."
+      },
+      {
+        "episode": 64,
+        "seed": 100099,
+        "language": "Pick the toycar with black roof and wheels, put it inside the basket with perforated sides."
+      },
+      {
+        "episode": 65,
+        "seed": 100100,
+        "language": "Use one arm to place the black playing cards box in the brown basket."
+      },
+      {
+        "episode": 66,
+        "seed": 100103,
+        "language": "Grab the yellow and red playingcards box, drop in the basket for carrying things, and move the basket for carrying things."
+      },
+      {
+        "episode": 67,
+        "seed": 100104,
+        "language": "Set the rectangular box for card storage in the wooden basket with curved handle, and shift the wooden basket with curved handle away."
+      },
+      {
+        "episode": 68,
+        "seed": 100105,
+        "language": "Grab the toycar with rounded compact shape, drop it in the rectangular yellow basket, shift the rectangular yellow basket."
+      },
+      {
+        "episode": 69,
+        "seed": 100106,
+        "language": "Grab the black box with rectangular shape, drop it in the basket with black handle, shift the basket with black handle."
+      },
+      {
+        "episode": 70,
+        "seed": 100108,
+        "language": "Grab the toycar with shiny wheels, set it into the bright yellow basket."
+      },
+      {
+        "episode": 71,
+        "seed": 100109,
+        "language": "Lift the toycar for kids, place it into the basket with black handle, move the basket with black handle."
+      },
+      {
+        "episode": 72,
+        "seed": 100110,
+        "language": "Pick and move the playful green toycar, then shift the handheld basket."
+      },
+      {
+        "episode": 73,
+        "seed": 100111,
+        "language": "Pick up the blue toycar and set it inside the bright yellow basket."
+      },
+      {
+        "episode": 74,
+        "seed": 100115,
+        "language": "Place the toycar with shiny plastic finish into the rectangular yellow basket and push the rectangular yellow basket slightly away."
+      },
+      {
+        "episode": 75,
+        "seed": 100116,
+        "language": "Pick the palm-sized box for playing cards, put it inside the light brown oval basket."
+      },
+      {
+        "episode": 76,
+        "seed": 100119,
+        "language": "Use one arm to place the compact glossy blue toycar in the basket with loop handle."
+      },
+      {
+        "episode": 77,
+        "seed": 100122,
+        "language": "Put the card box with golden designs in the handheld basket, then move the handheld basket away slightly."
+      },
+      {
+        "episode": 78,
+        "seed": 100123,
+        "language": "Place the compact red playingcards pack into the smooth ribbed light brown basket and push the smooth ribbed light brown basket slightly away."
+      },
+      {
+        "episode": 79,
+        "seed": 100125,
+        "language": "Pick up the miniature teal vehicle toy, put it in the plastic basket, shift the plastic basket a little."
+      },
+      {
+        "episode": 80,
+        "seed": 100126,
+        "language": "Pick the green car-shaped toycar, drop the green car-shaped toycar in the rectangular basket with smooth surface, slide the rectangular basket with smooth surface lightly."
+      },
+      {
+        "episode": 81,
+        "seed": 100128,
+        "language": "Use one arm to place the box for playingcards in the smooth ribbed light brown basket."
+      },
+      {
+        "episode": 82,
+        "seed": 100129,
+        "language": "Pick the green toycar, place it in the yellow basket for carrying stuff."
+      },
+      {
+        "episode": 83,
+        "seed": 100130,
+        "language": "Place the small playingcards container into the light brown oval basket and push the light brown oval basket slightly away."
+      },
+      {
+        "episode": 84,
+        "seed": 100132,
+        "language": "Pick up the small black box with cards and set it inside the oval-shaped basket with woven body."
+      },
+      {
+        "episode": 85,
+        "seed": 100137,
+        "language": "Put the box with cards inside in the rectangular yellow basket and pull the rectangular yellow basket away."
+      },
+      {
+        "episode": 86,
+        "seed": 100138,
+        "language": "Pick the rectangular blue playingcards case, place it in the brown basket with woven ridges."
+      },
+      {
+        "episode": 87,
+        "seed": 100141,
+        "language": "Grab the blue carton for playingcards, drop in the rectangular basket with smooth surface, and move the rectangular basket with smooth surface."
+      },
+      {
+        "episode": 88,
+        "seed": 100142,
+        "language": "Pick the toycar with purple tinted windows, drop the toycar with purple tinted windows in the smooth ribbed light brown basket, slide the smooth ribbed light brown basket lightly."
+      },
+      {
+        "episode": 89,
+        "seed": 100143,
+        "language": "Put the green toycar in the basket with perforated sides and pull the basket with perforated sides away."
+      },
+      {
+        "episode": 90,
+        "seed": 100144,
+        "language": "Pick up the small playingcards container, place it in the basket with perforated sides, grab the basket with perforated sides."
+      },
+      {
+        "episode": 91,
+        "seed": 100146,
+        "language": "Grab the toycar made of plastic material, place it in the oval-shaped basket with woven body, then move the oval-shaped basket with woven body away."
+      },
+      {
+        "episode": 92,
+        "seed": 100147,
+        "language": "Place the red playingcards box in the basket with arched black grip, then grab the basket with arched black grip."
+      },
+      {
+        "episode": 93,
+        "seed": 100149,
+        "language": "Put the smooth playingcards holder in the brown basket, then move the brown basket away slightly."
+      },
+      {
+        "episode": 94,
+        "seed": 100150,
+        "language": "Put the toycar with black wheels in the handheld basket, then move the handheld basket away slightly."
+      },
+      {
+        "episode": 95,
+        "seed": 100152,
+        "language": "Pick the palm-sized box for playing cards, place it in the basket with handle, shift the basket with handle."
+      },
+      {
+        "episode": 96,
+        "seed": 100155,
+        "language": "Grab the pink toycar, drop it in the brown basket, shift the brown basket."
+      },
+      {
+        "episode": 97,
+        "seed": 100156,
+        "language": "Use one arm to grab the toycar with black tires, place it in the bright yellow basket, then move the bright yellow basket."
+      },
+      {
+        "episode": 98,
+        "seed": 100159,
+        "language": "Grab the cardboard playing cards box and drop it in the basket for carrying things."
+      },
+      {
+        "episode": 99,
+        "seed": 100160,
+        "language": "Pick the black playing cards box, drop the black playing cards box in the oval-shaped basket with woven body, slide the oval-shaped basket with woven body lightly."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "first20",
+  "assigned_host": "a100-2",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_object_basket",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_object_basket.json",
+    "descriptor_sha256": "cfcfd42f434658455ad57345e8f2947692b3475247a71d0aa4c2caf57b3a8056",
+    "original_job": "hist50_expanded_bn__place_object_basket"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

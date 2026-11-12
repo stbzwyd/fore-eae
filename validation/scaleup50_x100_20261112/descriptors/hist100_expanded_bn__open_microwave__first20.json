@@ -1,0 +1,554 @@
+{
+  "name": "hist100_expanded_bn__open_microwave__first20",
+  "model": "expanded_bn",
+  "task": "open_microwave",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/open_microwave/first20",
+  "stage": "first20",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/open_microwave.json",
+    "sha256": "575dcf5e7ccfaaa70ce0ffbbb0f667a6b7fad6fe6030c7b29ac2cf9c742f5a33",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Use the left arm to grab and pull the countertop microwave."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Use the left arm to pull the microwave with knobs open."
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Grip the medium microwave's handle and pull it open."
+      },
+      {
+        "episode": 3,
+        "seed": 100006,
+        "language": "Use the left arm to open the microwave with glossy dark gray finish by pulling."
+      },
+      {
+        "episode": 4,
+        "seed": 100009,
+        "language": "Pull and open the gray and yellow microwave with rounded edges."
+      },
+      {
+        "episode": 5,
+        "seed": 100010,
+        "language": "Pull the dark gray slanted microwave box's handle using the left arm."
+      },
+      {
+        "episode": 6,
+        "seed": 100012,
+        "language": "Grasp the microwave with textured top panel's handle and pull to open."
+      },
+      {
+        "episode": 7,
+        "seed": 100013,
+        "language": "Use the left arm to engage the microwave's opening mechanism."
+      },
+      {
+        "episode": 8,
+        "seed": 100014,
+        "language": "Use the left arm to grab and pull the countertop microwave."
+      },
+      {
+        "episode": 9,
+        "seed": 100015,
+        "language": "Grab and pull the gray and glass microwave for cooking using the left arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100016,
+        "language": "Pull and open the microwave with smooth surface."
+      },
+      {
+        "episode": 11,
+        "seed": 100018,
+        "language": "Grip the rectangular microwave with clear glass panel's handle and pull it open."
+      },
+      {
+        "episode": 12,
+        "seed": 100019,
+        "language": "Grab the handle and open the microwave."
+      },
+      {
+        "episode": 13,
+        "seed": 100020,
+        "language": "Pull open the door of the microwave with knobs using the left arm."
+      },
+      {
+        "episode": 14,
+        "seed": 100022,
+        "language": "Pull and open the microwave with knobs."
+      },
+      {
+        "episode": 15,
+        "seed": 100023,
+        "language": "Pull the handle of the yellow-sided microwave with the left arm."
+      },
+      {
+        "episode": 16,
+        "seed": 100028,
+        "language": "Handle the medium microwave and open it with the left arm."
+      },
+      {
+        "episode": 17,
+        "seed": 100031,
+        "language": "Use the left arm to open the microwave with glass top by pulling."
+      },
+      {
+        "episode": 18,
+        "seed": 100032,
+        "language": "Activate the door to open the microwave with patterned top and knobs."
+      },
+      {
+        "episode": 19,
+        "seed": 100033,
+        "language": "Access the inside by opening the rectangular microwave with clear glass panel."
+      },
+      {
+        "episode": 20,
+        "seed": 100034,
+        "language": "Engage the dark gray slanted microwave box's handle and open it."
+      },
+      {
+        "episode": 21,
+        "seed": 100037,
+        "language": "Open the microwave with patterned top and knobs by grasping its handle."
+      },
+      {
+        "episode": 22,
+        "seed": 100039,
+        "language": "Pull the handle of the gray microwave with two control knobs with the left arm."
+      },
+      {
+        "episode": 23,
+        "seed": 100045,
+        "language": "Pull the yellow-panel microwave with smooth sides's handle using the left arm."
+      },
+      {
+        "episode": 24,
+        "seed": 100048,
+        "language": "Open the gray microwave by pulling on its handle."
+      },
+      {
+        "episode": 25,
+        "seed": 100049,
+        "language": "Pull open the door of the gray microwave using the left arm."
+      },
+      {
+        "episode": 26,
+        "seed": 100050,
+        "language": "Activate the door to open the yellow-panel microwave with smooth sides."
+      },
+      {
+        "episode": 27,
+        "seed": 100056,
+        "language": "Pull to open the medium microwave with slanted sides."
+      },
+      {
+        "episode": 28,
+        "seed": 100058,
+        "language": "Pull the handle to open the countertop microwave."
+      },
+      {
+        "episode": 29,
+        "seed": 100064,
+        "language": "Open the microwave with patterned top and knobs by pulling its handle."
+      },
+      {
+        "episode": 30,
+        "seed": 100071,
+        "language": "Use the left arm to pull open the door of the gray and yellow microwave with rounded edges."
+      },
+      {
+        "episode": 31,
+        "seed": 100078,
+        "language": "Engage the dark gray slanted microwave box using the left arm to open."
+      },
+      {
+        "episode": 32,
+        "seed": 100080,
+        "language": "Use the handle to open the countertop microwave."
+      },
+      {
+        "episode": 33,
+        "seed": 100083,
+        "language": "Pull the microwave with knobs's handle using the left arm."
+      },
+      {
+        "episode": 34,
+        "seed": 100092,
+        "language": "Use the left arm to engage the gray microwave with two control knobs's opening mechanism."
+      },
+      {
+        "episode": 35,
+        "seed": 100093,
+        "language": "Use the left arm to engage the gray microwave's opening mechanism."
+      },
+      {
+        "episode": 36,
+        "seed": 100096,
+        "language": "Engage the yellow-sided microwave's handle and open it."
+      },
+      {
+        "episode": 37,
+        "seed": 100100,
+        "language": "Engage the gray and glass microwave for cooking's handle and open it."
+      },
+      {
+        "episode": 38,
+        "seed": 100102,
+        "language": "Pull the handle to open the yellow-sided microwave."
+      },
+      {
+        "episode": 39,
+        "seed": 100108,
+        "language": "Activate the door to open the rectangular microwave."
+      },
+      {
+        "episode": 40,
+        "seed": 100111,
+        "language": "Handle the microwave with textured top panel and open it with the left arm."
+      },
+      {
+        "episode": 41,
+        "seed": 100115,
+        "language": "Grasp the dark gray kitchen microwave's handle and pull to open."
+      },
+      {
+        "episode": 42,
+        "seed": 100123,
+        "language": "Open the microwave by pulling its handle."
+      },
+      {
+        "episode": 43,
+        "seed": 100125,
+        "language": "Get the microwave with knobs open."
+      },
+      {
+        "episode": 44,
+        "seed": 100130,
+        "language": "Grab and pull the countertop microwave using the left arm."
+      },
+      {
+        "episode": 45,
+        "seed": 100132,
+        "language": "Handle the rectangular microwave with clear glass panel and open it with the left arm."
+      },
+      {
+        "episode": 46,
+        "seed": 100136,
+        "language": "Grab and pull the countertop microwave using the left arm."
+      },
+      {
+        "episode": 47,
+        "seed": 100137,
+        "language": "Use the left arm to grab and open the microwave with patterned top and knobs."
+      },
+      {
+        "episode": 48,
+        "seed": 100139,
+        "language": "Pull open the door of the gray and yellow microwave with rounded edges using the left arm."
+      },
+      {
+        "episode": 49,
+        "seed": 100142,
+        "language": "Open the microwave by grasping its handle."
+      },
+      {
+        "episode": 50,
+        "seed": 100143,
+        "language": "Use the left arm to grab and open the gray microwave with two control knobs."
+      },
+      {
+        "episode": 51,
+        "seed": 100144,
+        "language": "Use the left arm to open the countertop microwave by pulling."
+      },
+      {
+        "episode": 52,
+        "seed": 100145,
+        "language": "Grab the handle and open the medium microwave with the left arm."
+      },
+      {
+        "episode": 53,
+        "seed": 100146,
+        "language": "Use the left arm to engage the microwave's opening mechanism."
+      },
+      {
+        "episode": 54,
+        "seed": 100147,
+        "language": "Engage the left arm to open the rectangular microwave."
+      },
+      {
+        "episode": 55,
+        "seed": 100148,
+        "language": "Pull the door of the microwave with glass top to open it."
+      },
+      {
+        "episode": 56,
+        "seed": 100151,
+        "language": "Use the left arm to pull the gray and glass microwave for cooking open."
+      },
+      {
+        "episode": 57,
+        "seed": 100153,
+        "language": "Use the left arm to pull the microwave with knobs open."
+      },
+      {
+        "episode": 58,
+        "seed": 100161,
+        "language": "Open the microwave with patterned top and knobs by pulling with the left arm."
+      },
+      {
+        "episode": 59,
+        "seed": 100165,
+        "language": "Open the microwave for heating food by pulling with the left arm."
+      },
+      {
+        "episode": 60,
+        "seed": 100168,
+        "language": "Use the left arm to pull the countertop microwave open."
+      },
+      {
+        "episode": 61,
+        "seed": 100169,
+        "language": "Use the left arm to pull open the door of the gray microwave."
+      },
+      {
+        "episode": 62,
+        "seed": 100173,
+        "language": "Pull the handle to open the rectangular microwave."
+      },
+      {
+        "episode": 63,
+        "seed": 100178,
+        "language": "Open the microwave with glossy dark gray finish by pulling its door with the left arm."
+      },
+      {
+        "episode": 64,
+        "seed": 100180,
+        "language": "Pull the handle of the yellow-sided microwave with the left arm."
+      },
+      {
+        "episode": 65,
+        "seed": 100181,
+        "language": "Pull the handle to open the dark gray kitchen microwave."
+      },
+      {
+        "episode": 66,
+        "seed": 100182,
+        "language": "Pull to open the rectangular microwave."
+      },
+      {
+        "episode": 67,
+        "seed": 100183,
+        "language": "Pull to open the medium microwave."
+      },
+      {
+        "episode": 68,
+        "seed": 100184,
+        "language": "Get the yellow-sided microwave open."
+      },
+      {
+        "episode": 69,
+        "seed": 100190,
+        "language": "Open the gray microwave using the left arm."
+      },
+      {
+        "episode": 70,
+        "seed": 100196,
+        "language": "Pull to open the microwave with patterned top and knobs."
+      },
+      {
+        "episode": 71,
+        "seed": 100197,
+        "language": "Use the left arm to pull open the door of the microwave with textured top panel."
+      },
+      {
+        "episode": 72,
+        "seed": 100201,
+        "language": "Use the left arm to open the microwave with textured top panel by pulling."
+      },
+      {
+        "episode": 73,
+        "seed": 100204,
+        "language": "Open the yellow-sided microwave by pulling with the left arm."
+      },
+      {
+        "episode": 74,
+        "seed": 100207,
+        "language": "Utilize the left arm to pull the gray and glass microwave for cooking open."
+      },
+      {
+        "episode": 75,
+        "seed": 100210,
+        "language": "Utilize the left arm to pull the microwave with knobs open."
+      },
+      {
+        "episode": 76,
+        "seed": 100212,
+        "language": "Open the rectangular microwave by pulling on its handle."
+      },
+      {
+        "episode": 77,
+        "seed": 100214,
+        "language": "Get the gray microwave open."
+      },
+      {
+        "episode": 78,
+        "seed": 100217,
+        "language": "Use the left arm to grab and open the yellow-sided microwave."
+      },
+      {
+        "episode": 79,
+        "seed": 100227,
+        "language": "Open the medium microwave by pulling with the left arm."
+      },
+      {
+        "episode": 80,
+        "seed": 100232,
+        "language": "Handle the gray and yellow microwave with rounded edges and open it with the left arm."
+      },
+      {
+        "episode": 81,
+        "seed": 100234,
+        "language": "Engage the left arm to open the microwave with patterned top and knobs."
+      },
+      {
+        "episode": 82,
+        "seed": 100235,
+        "language": "Engage the microwave for heating food's handle and open it."
+      },
+      {
+        "episode": 83,
+        "seed": 100236,
+        "language": "Grab the handle and open the yellow-panel microwave with smooth sides with the left arm."
+      },
+      {
+        "episode": 84,
+        "seed": 100237,
+        "language": "Use the left arm to grab and open the gray and yellow microwave with rounded edges."
+      },
+      {
+        "episode": 85,
+        "seed": 100242,
+        "language": "Pull the handle to open the microwave with patterned top and knobs."
+      },
+      {
+        "episode": 86,
+        "seed": 100244,
+        "language": "Open the microwave by pulling on its handle."
+      },
+      {
+        "episode": 87,
+        "seed": 100246,
+        "language": "Pull the handle of the dark gray slanted microwave box to open it."
+      },
+      {
+        "episode": 88,
+        "seed": 100248,
+        "language": "Engage the rectangular microwave's handle and open it."
+      },
+      {
+        "episode": 89,
+        "seed": 100250,
+        "language": "Pull the door to open the countertop microwave."
+      },
+      {
+        "episode": 90,
+        "seed": 100253,
+        "language": "Pull the handle to open the rectangular microwave."
+      },
+      {
+        "episode": 91,
+        "seed": 100255,
+        "language": "Engage the medium microwave's handle and open it."
+      },
+      {
+        "episode": 92,
+        "seed": 100256,
+        "language": "Open the gray microwave by pulling its door with the left arm."
+      },
+      {
+        "episode": 93,
+        "seed": 100260,
+        "language": "Activate the door to open the medium microwave."
+      },
+      {
+        "episode": 94,
+        "seed": 100263,
+        "language": "Grasp the countertop microwave's handle and pull to open."
+      },
+      {
+        "episode": 95,
+        "seed": 100264,
+        "language": "Open the microwave by pulling its door with the left arm."
+      },
+      {
+        "episode": 96,
+        "seed": 100277,
+        "language": "Pull the door of the yellow-sided microwave to open it."
+      },
+      {
+        "episode": 97,
+        "seed": 100283,
+        "language": "Access the inside by opening the rectangular microwave with clear glass panel."
+      },
+      {
+        "episode": 98,
+        "seed": 100285,
+        "language": "Pull the gray microwave's handle to open it."
+      },
+      {
+        "episode": 99,
+        "seed": 100287,
+        "language": "Pull the door to open the microwave with textured top panel."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "first20",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/open_microwave",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__open_microwave.json",
+    "descriptor_sha256": "5e10e1c1344611f55237183c3e8da392c13b5015331455342e6f03edd5345d55",
+    "original_job": "hist50_expanded_bn__open_microwave"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

@@ -1,0 +1,614 @@
+{
+  "name": "hist100_expanded_bn__grab_roller__confirm80",
+  "model": "expanded_bn",
+  "task": "grab_roller",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/grab_roller/confirm80",
+  "stage": "confirm80",
+  "episodes": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/grab_roller.json",
+    "sha256": "02543b36332dda8a7f1434e92d0261d37c952d78ae2fd47b6f0b1cbe3fb27ee9",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Lift the roller with polished surface from its place on the table"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use both arms to grab the smooth light brown roller."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Lift the roller with polished surface from its place on the table"
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Secure the light brown roller using your arms."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Hold the brown roller firmly from the table."
+      },
+      {
+        "episode": 5,
+        "seed": 100006,
+        "language": "Lift the light wood roller off the table with arms."
+      },
+      {
+        "episode": 6,
+        "seed": 100007,
+        "language": "Hold the smooth cylindrical roller with both arms to pick it up"
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Both arms should grab the medium roller with narrower tips now."
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Both arms should grab the roller for smoothing materials now."
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Grasp the cylindrical roller on the table."
+      },
+      {
+        "episode": 10,
+        "seed": 100011,
+        "language": "Reach for the roller with polished surface and grab it firmly."
+      },
+      {
+        "episode": 11,
+        "seed": 100012,
+        "language": "Secure the roller with polished surface on the table using arms."
+      },
+      {
+        "episode": 12,
+        "seed": 100013,
+        "language": "Take both arms to grasp the smooth cylindrical roller."
+      },
+      {
+        "episode": 13,
+        "seed": 100014,
+        "language": "Firmly grip the light brown wooden roller on the table now."
+      },
+      {
+        "episode": 14,
+        "seed": 100015,
+        "language": "Both arms should grab the narrow tapered roller now."
+      },
+      {
+        "episode": 15,
+        "seed": 100016,
+        "language": "Get hold of the long slim roller using your arms"
+      },
+      {
+        "episode": 16,
+        "seed": 100017,
+        "language": "Secure the light wood roller from the table using arms"
+      },
+      {
+        "episode": 17,
+        "seed": 100018,
+        "language": "Securely grab the long slim roller using both arms."
+      },
+      {
+        "episode": 18,
+        "seed": 100019,
+        "language": "Hold the medium-sized roller on the table with hands."
+      },
+      {
+        "episode": 19,
+        "seed": 100020,
+        "language": "Take hold of the roller with smooth and shiny texture."
+      },
+      {
+        "episode": 20,
+        "seed": 100021,
+        "language": "Take hold of the narrow tapered roller."
+      },
+      {
+        "episode": 21,
+        "seed": 100022,
+        "language": "Reach out to grab the cylindrical roller with tapered ends from the table"
+      },
+      {
+        "episode": 22,
+        "seed": 100024,
+        "language": "Secure the cylindrical roller with tapered ends on the table using arms."
+      },
+      {
+        "episode": 23,
+        "seed": 100025,
+        "language": "Grab the brown roller placed on the table."
+      },
+      {
+        "episode": 24,
+        "seed": 100026,
+        "language": "Grasp the wood roller firmly with arms."
+      },
+      {
+        "episode": 25,
+        "seed": 100027,
+        "language": "Grasp the wood roller on the table with arms."
+      },
+      {
+        "episode": 26,
+        "seed": 100028,
+        "language": "Use arms to firmly grab the wooden rolling tool."
+      },
+      {
+        "episode": 27,
+        "seed": 100029,
+        "language": "Take both arms to grasp the light brown wooden roller."
+      },
+      {
+        "episode": 28,
+        "seed": 100030,
+        "language": "Both arms should grab the wooden rolling tool now."
+      },
+      {
+        "episode": 29,
+        "seed": 100031,
+        "language": "Use arms to firmly grab the long slim roller."
+      },
+      {
+        "episode": 30,
+        "seed": 100032,
+        "language": "Take the roller with polished surface directly from the table."
+      },
+      {
+        "episode": 31,
+        "seed": 100033,
+        "language": "Take hold of the long slim roller using your arms."
+      },
+      {
+        "episode": 32,
+        "seed": 100034,
+        "language": "Grasp the palm-sized roller firmly with arms."
+      },
+      {
+        "episode": 33,
+        "seed": 100035,
+        "language": "Hold the palm-sized roller firmly from the table."
+      },
+      {
+        "episode": 34,
+        "seed": 100038,
+        "language": "Hold the light wood roller on the table with hands."
+      },
+      {
+        "episode": 35,
+        "seed": 100039,
+        "language": "Reach for the roller with polished surface and hold it firmly"
+      },
+      {
+        "episode": 36,
+        "seed": 100040,
+        "language": "Hold the narrow tapered roller from the table."
+      },
+      {
+        "episode": 37,
+        "seed": 100041,
+        "language": "Firmly grab the long slim roller using arms."
+      },
+      {
+        "episode": 38,
+        "seed": 100042,
+        "language": "Secure the roller for rolling on the table using arms."
+      },
+      {
+        "episode": 39,
+        "seed": 100043,
+        "language": "Place hands on the roller shaped like cylinder and lift."
+      },
+      {
+        "episode": 40,
+        "seed": 100044,
+        "language": "Pick up the light brown wooden roller from the table."
+      },
+      {
+        "episode": 41,
+        "seed": 100045,
+        "language": "Take both arms to grasp the wood roller."
+      },
+      {
+        "episode": 42,
+        "seed": 100046,
+        "language": "Hold the cylindrical roller from the table."
+      },
+      {
+        "episode": 43,
+        "seed": 100047,
+        "language": "Take hold of the cylindrical roller with tapered ends with arms."
+      },
+      {
+        "episode": 44,
+        "seed": 100048,
+        "language": "Lift the solid wood roller off the table with arms."
+      },
+      {
+        "episode": 45,
+        "seed": 100049,
+        "language": "Reach for the wood roller and hold it firmly"
+      },
+      {
+        "episode": 46,
+        "seed": 100050,
+        "language": "Reach for the roller for smoothing materials and grab it firmly."
+      },
+      {
+        "episode": 47,
+        "seed": 100051,
+        "language": "Reach out to grab the roller with smooth and shiny texture from the table"
+      },
+      {
+        "episode": 48,
+        "seed": 100052,
+        "language": "Reach for the roller shaped like cylinder and hold it firmly"
+      },
+      {
+        "episode": 49,
+        "seed": 100053,
+        "language": "Take both arms to grasp the cylindrical roller with tapered ends."
+      },
+      {
+        "episode": 50,
+        "seed": 100054,
+        "language": "Securely grab the narrow tapered roller using both arms."
+      },
+      {
+        "episode": 51,
+        "seed": 100055,
+        "language": "Place hands on the long slim roller and lift."
+      },
+      {
+        "episode": 52,
+        "seed": 100056,
+        "language": "Firmly grip the roller with smooth texture on the table now."
+      },
+      {
+        "episode": 53,
+        "seed": 100057,
+        "language": "Pick up the narrow tapered roller using both arms equally"
+      },
+      {
+        "episode": 54,
+        "seed": 100058,
+        "language": "Take the solid wood roller directly from the table."
+      },
+      {
+        "episode": 55,
+        "seed": 100059,
+        "language": "Firmly grab the palm-sized roller using arms."
+      },
+      {
+        "episode": 56,
+        "seed": 100060,
+        "language": "Take hold of the light wood roller with both arms."
+      },
+      {
+        "episode": 57,
+        "seed": 100061,
+        "language": "Secure the roller for rolling on the table using arms."
+      },
+      {
+        "episode": 58,
+        "seed": 100062,
+        "language": "Lift the roller shaped like cylinder off the table with arms."
+      },
+      {
+        "episode": 59,
+        "seed": 100063,
+        "language": "Grasp the palm-sized roller on the table."
+      },
+      {
+        "episode": 60,
+        "seed": 100064,
+        "language": "Grip the roller for smoothing materials firmly with arms."
+      },
+      {
+        "episode": 61,
+        "seed": 100065,
+        "language": "Lift the smooth light brown roller from its place on the table"
+      },
+      {
+        "episode": 62,
+        "seed": 100066,
+        "language": "Use arms to hold the cylindrical roller tightly."
+      },
+      {
+        "episode": 63,
+        "seed": 100067,
+        "language": "Place hands on the brown roller and lift."
+      },
+      {
+        "episode": 64,
+        "seed": 100068,
+        "language": "Pick up the medium-sized roller from the table directly."
+      },
+      {
+        "episode": 65,
+        "seed": 100069,
+        "language": "Lift the roller for rolling off the table with both arms"
+      },
+      {
+        "episode": 66,
+        "seed": 100070,
+        "language": "Secure the roller shaped like cylinder with both arms."
+      },
+      {
+        "episode": 67,
+        "seed": 100071,
+        "language": "Grip the palm-length roller firmly with arms."
+      },
+      {
+        "episode": 68,
+        "seed": 100072,
+        "language": "Lift the roller shaped like cylinder off the table with arms."
+      },
+      {
+        "episode": 69,
+        "seed": 100073,
+        "language": "Lift the roller with smooth texture from the table."
+      },
+      {
+        "episode": 70,
+        "seed": 100074,
+        "language": "Use both arms to grip the roller shaped like cylinder tightly."
+      },
+      {
+        "episode": 71,
+        "seed": 100076,
+        "language": "Lift the solid wood roller off the table with both arms"
+      },
+      {
+        "episode": 72,
+        "seed": 100077,
+        "language": "Bring both arms to grab the brown roller."
+      },
+      {
+        "episode": 73,
+        "seed": 100078,
+        "language": "Place hands on the light wood roller and lift."
+      },
+      {
+        "episode": 74,
+        "seed": 100079,
+        "language": "Lift the solid wood roller from the table."
+      },
+      {
+        "episode": 75,
+        "seed": 100080,
+        "language": "Lift the light brown wooden roller from the table."
+      },
+      {
+        "episode": 76,
+        "seed": 100081,
+        "language": "Both arms should grab the light brown wooden roller now."
+      },
+      {
+        "episode": 77,
+        "seed": 100082,
+        "language": "Use both arms to grab the slim wooden roller."
+      },
+      {
+        "episode": 78,
+        "seed": 100083,
+        "language": "Grasp the medium roller with narrower tips firmly from the table."
+      },
+      {
+        "episode": 79,
+        "seed": 100085,
+        "language": "Take hold of the roller with smooth texture using your arms."
+      },
+      {
+        "episode": 80,
+        "seed": 100086,
+        "language": "Take hold of the narrow tapered roller using your arms."
+      },
+      {
+        "episode": 81,
+        "seed": 100087,
+        "language": "Take both arms to grasp the roller with smooth texture."
+      },
+      {
+        "episode": 82,
+        "seed": 100088,
+        "language": "Grasp the brown roller firmly with arms."
+      },
+      {
+        "episode": 83,
+        "seed": 100089,
+        "language": "Reach for the roller with smooth texture and hold it firmly"
+      },
+      {
+        "episode": 84,
+        "seed": 100090,
+        "language": "Grab the long slim roller placed on the table."
+      },
+      {
+        "episode": 85,
+        "seed": 100091,
+        "language": "Use both arms to grab the smooth light brown roller."
+      },
+      {
+        "episode": 86,
+        "seed": 100092,
+        "language": "Take both arms to grasp the cylindrical roller with tapered ends."
+      },
+      {
+        "episode": 87,
+        "seed": 100093,
+        "language": "Hold the wooden rolling tool from the table."
+      },
+      {
+        "episode": 88,
+        "seed": 100094,
+        "language": "Lift the smooth cylindrical roller from its place on the table"
+      },
+      {
+        "episode": 89,
+        "seed": 100095,
+        "language": "Lift the wood roller with your arms."
+      },
+      {
+        "episode": 90,
+        "seed": 100096,
+        "language": "Use both arms to grab the light brown wooden roller."
+      },
+      {
+        "episode": 91,
+        "seed": 100097,
+        "language": "Get hold of the roller for rolling using your arms"
+      },
+      {
+        "episode": 92,
+        "seed": 100098,
+        "language": "Secure the cylindrical roller using your arms."
+      },
+      {
+        "episode": 93,
+        "seed": 100099,
+        "language": "Grasp the wood roller on the table."
+      },
+      {
+        "episode": 94,
+        "seed": 100100,
+        "language": "Pick up the long slim roller using both arms equally"
+      },
+      {
+        "episode": 95,
+        "seed": 100101,
+        "language": "Grip the wooden rolling tool firmly with arms."
+      },
+      {
+        "episode": 96,
+        "seed": 100102,
+        "language": "Take hold of the light brown roller with arms."
+      },
+      {
+        "episode": 97,
+        "seed": 100103,
+        "language": "Grip the brown roller firmly with arms."
+      },
+      {
+        "episode": 98,
+        "seed": 100104,
+        "language": "Secure the palm-length roller with both arms."
+      },
+      {
+        "episode": 99,
+        "seed": 100106,
+        "language": "Bring both arms to grab the medium-sized roller."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "confirm80",
+  "assigned_host": "a100-2",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/grab_roller",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__grab_roller.json",
+    "descriptor_sha256": "0d4264bc2bb064e523b0963614ac1f33ebb1dba3765324804cc7c7fdfd2b1973",
+    "original_job": "hist50_expanded_bn__grab_roller"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

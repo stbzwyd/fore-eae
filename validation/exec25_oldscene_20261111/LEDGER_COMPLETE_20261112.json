@@ -1,0 +1,56 @@
+[
+  {
+    "evaluation_id": "exec25_oldscene_20261111_B0",
+    "name": "旧场景core8执行25步完成",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1/2/3，同任务同机",
+    "eval_batch": "exec25_oldscene_20261111",
+    "seed": 42,
+    "data_change": "无训练；旧场景；执行25；三模型固定权重",
+    "train_machine_batch": "B0 30000 / expanded9000",
+    "eval_set_n": "160/160",
+    "whole": "100/160",
+    "verdict": "三模型全480场完成；bn/plain差-1.875pp，21胜24负，CI[-10,6.25]pp，不能宣称结构普遍优势",
+    "observed_utc": "2026-11-11T17:59:20.944638+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/REPORT.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/FINAL_REPORT_READY.json"
+    ]
+  },
+  {
+    "evaluation_id": "exec25_oldscene_20261111_expanded_plain",
+    "name": "旧场景core8执行25步完成",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1/2/3，同任务同机",
+    "eval_batch": "exec25_oldscene_20261111",
+    "seed": 42,
+    "data_change": "无训练；旧场景；执行25；三模型固定权重",
+    "train_machine_batch": "B0 30000 / expanded9000",
+    "eval_set_n": "160/160",
+    "whole": "113/160",
+    "verdict": "三模型全480场完成；bn/plain差-1.875pp，21胜24负，CI[-10,6.25]pp，不能宣称结构普遍优势",
+    "observed_utc": "2026-11-11T17:59:20.944638+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/REPORT.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/FINAL_REPORT_READY.json"
+    ]
+  },
+  {
+    "evaluation_id": "exec25_oldscene_20261111_expanded_bn",
+    "name": "旧场景core8执行25步完成",
+    "status": "COMPLETE",
+    "eval_machine": "A100-1/2/3，同任务同机",
+    "eval_batch": "exec25_oldscene_20261111",
+    "seed": 42,
+    "data_change": "无训练；旧场景；执行25；三模型固定权重",
+    "train_machine_batch": "B0 30000 / expanded9000",
+    "eval_set_n": "160/160",
+    "whole": "110/160",
+    "verdict": "三模型全480场完成；bn/plain差-1.875pp，21胜24负，CI[-10,6.25]pp，不能宣称结构普遍优势",
+    "observed_utc": "2026-11-11T17:59:20.944638+00:00",
+    "sources": [
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/REPORT.json",
+      "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/FINAL_REPORT_READY.json"
+    ]
+  }
+]

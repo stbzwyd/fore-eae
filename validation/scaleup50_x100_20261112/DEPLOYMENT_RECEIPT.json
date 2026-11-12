@@ -1,0 +1,101 @@
+{
+  "utc": "2026-11-12T02:48:27.362309+00:00",
+  "authorization": "user-complete-50x100-select-cases-20261112",
+  "nodes": {
+    "a100-1": {
+      "supervisor": {
+        "pid": 2289863,
+        "start_ticks": 508513263
+      },
+      "controller": {
+        "pid": 2289864,
+        "start_ticks": 508513285
+      },
+      "heartbeat_utc": "2026-11-12T02:48:04.837149+00:00",
+      "watch": {
+        "utc": "2026-11-12T02:48:20.667799+00:00",
+        "pid": 2289864,
+        "restart": 0
+      },
+      "state_counts": {
+        "COMPLETE": 93,
+        "WAIT_MAINREST_PRIORITY": 107
+      },
+      "mainrest_blockers": [
+        "coremainrest_P9000__handover_block",
+        "coremainrest_bn9000__handover_block",
+        "coremainrest_B0__move_stapler_pad",
+        "coremainrest_expanded_plain__move_stapler_pad",
+        "coremainrest_expanded_bn__move_stapler_pad",
+        "coremainrest_P9000__move_stapler_pad",
+        "coremainrest_bn9000__move_stapler_pad"
+      ]
+    },
+    "a100-2": {
+      "supervisor": {
+        "pid": 1231164,
+        "start_ticks": 508513829
+      },
+      "controller": {
+        "pid": 1231165,
+        "start_ticks": 508513851
+      },
+      "heartbeat_utc": "2026-11-12T02:48:26.613678+00:00",
+      "watch": {
+        "utc": "2026-11-12T02:48:21.937950+00:00",
+        "pid": 1231165,
+        "restart": 0
+      },
+      "state_counts": {
+        "COMPLETE": 93,
+        "WAIT_MAINREST_PRIORITY": 107
+      },
+      "mainrest_blockers": [
+        "coremainrest_expanded_bn__move_can_pot",
+        "coremainrest_P9000__move_can_pot",
+        "coremainrest_bn9000__move_can_pot"
+      ]
+    },
+    "a100-3": {
+      "supervisor": {
+        "pid": 3783162,
+        "start_ticks": 473357847
+      },
+      "controller": {
+        "pid": 3783163,
+        "start_ticks": 473357880
+      },
+      "heartbeat_utc": "2026-11-12T02:48:10.938647+00:00",
+      "watch": {
+        "utc": "2026-11-12T02:48:19.073286+00:00",
+        "pid": 3783163,
+        "restart": 0
+      },
+      "state_counts": {
+        "COMPLETE": 93,
+        "WAIT_MAINREST_PRIORITY": 107
+      },
+      "mainrest_blockers": [
+        "coremainrest_P9000__click_bell",
+        "coremainrest_bn9000__click_bell",
+        "coremainrest_B0__move_pillbottle_pad",
+        "coremainrest_expanded_plain__move_pillbottle_pad",
+        "coremainrest_expanded_bn__move_pillbottle_pad",
+        "coremainrest_P9000__move_pillbottle_pad",
+        "coremainrest_bn9000__move_pillbottle_pad"
+      ]
+    }
+  },
+  "cpu_check": "PASS",
+  "old_pause_preserved": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/pause_20261111/PAUSE.json",
+    "sha256": "3718f371f7b13784192154c61af41a7ba2be80cf32d8bd6e1f40a97069609d03"
+  },
+  "existing_reused": 1891,
+  "first20_missing": 109,
+  "new_final80": 8000,
+  "no_new_gpu_started_by_this_queue": true,
+  "report_entry": "PASS",
+  "report_error_present": false,
+  "note": "Actual CPU supervisors/controllers running; queue waits for higher-priority core jobs and uses only idle GPUs. No old queue restart, no new training, no H20-3 work."
+}

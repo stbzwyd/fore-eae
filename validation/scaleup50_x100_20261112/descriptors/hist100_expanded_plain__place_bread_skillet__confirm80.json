@@ -1,0 +1,614 @@
+{
+  "name": "hist100_expanded_plain__place_bread_skillet__confirm80",
+  "model": "expanded_plain",
+  "task": "place_bread_skillet",
+  "interface": "raw_prefix",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_plain/place_bread_skillet/confirm80",
+  "stage": "confirm80",
+  "episodes": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/place_bread_skillet.json",
+    "sha256": "123bf686392b4d69f94a78e217a39334ad2b0a604816f45783b60e55e8b76f7a",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100004,
+        "language": "Move the soft square bread into the skillet for frying food while keeping the skillet raised."
+      },
+      {
+        "episode": 1,
+        "seed": 100005,
+        "language": "Keep the black pan with curved edges lifted while putting the golden bread loaf into it."
+      },
+      {
+        "episode": 2,
+        "seed": 100011,
+        "language": "Raise the skillet with looped handle with the left arm; the other arm places the bread with warm golden color."
+      },
+      {
+        "episode": 3,
+        "seed": 100015,
+        "language": "Raise the gray skillet for stovetop cooking, then place the soft brown bread inside with the other arm."
+      },
+      {
+        "episode": 4,
+        "seed": 100017,
+        "language": "Put the soft bread into the center of the gray cooking pan with handle."
+      },
+      {
+        "episode": 5,
+        "seed": 100018,
+        "language": "Place the light brown bread with ridges from the table into the lifted the skillet with black cooking surface."
+      },
+      {
+        "episode": 6,
+        "seed": 100019,
+        "language": "Transfer the bread with golden-brown crust into the metal skillet."
+      },
+      {
+        "episode": 7,
+        "seed": 100023,
+        "language": "Hold the round cooking pan up and transfer the brown loaf into it."
+      },
+      {
+        "episode": 8,
+        "seed": 100024,
+        "language": "Hold the smooth round cooking skillet in the right arm while the other arm transfers the bread with golden-brown crust."
+      },
+      {
+        "episode": 9,
+        "seed": 100025,
+        "language": "Hold the dark pan with sturdy grip up and transfer the fluffy baked bread into it."
+      },
+      {
+        "episode": 10,
+        "seed": 100026,
+        "language": "Transfer the soft golden baked bread into the metal skillet."
+      },
+      {
+        "episode": 11,
+        "seed": 100027,
+        "language": "Take the soft brown bread from the table to the versatile skillet for stovetop cooking."
+      },
+      {
+        "episode": 12,
+        "seed": 100028,
+        "language": "Raise the versatile skillet for stovetop cooking, then place the bread loaf with square shape inside with the other arm."
+      },
+      {
+        "episode": 13,
+        "seed": 100029,
+        "language": "Set the golden brown bread inside the round skillet with handle."
+      },
+      {
+        "episode": 14,
+        "seed": 100030,
+        "language": "Take the bread with golden surface color from the table to the gray skillet for stovetop cooking."
+      },
+      {
+        "episode": 15,
+        "seed": 100031,
+        "language": "Keep the versatile skillet for stovetop cooking steady with the right arm while placing the smooth loaf with rounded edges inside."
+      },
+      {
+        "episode": 16,
+        "seed": 100038,
+        "language": "Raise the skillet with wide round base with the right arm; the other arm places the bread loaf with bumpy surface."
+      },
+      {
+        "episode": 17,
+        "seed": 100042,
+        "language": "Support the solid dark-colored round pan with the left arm; the other arm sets the soft bread inside."
+      },
+      {
+        "episode": 18,
+        "seed": 100046,
+        "language": "Lift and hold the dark pan with sturdy grip with the right arm while placing the bread block with light patches inside."
+      },
+      {
+        "episode": 19,
+        "seed": 100048,
+        "language": "Hold the skillet for frying food in one arm; place the smooth loaf with rounded edges with the other."
+      },
+      {
+        "episode": 20,
+        "seed": 100052,
+        "language": "Hold the gray skillet for stovetop cooking with the left arm; the other arm places the light brown porous bread."
+      },
+      {
+        "episode": 21,
+        "seed": 100053,
+        "language": "Keep the medium-sized frying skillet lifted while putting the smooth loaf with rounded edges into it."
+      },
+      {
+        "episode": 22,
+        "seed": 100055,
+        "language": "Pick up the light brown bread with ridges and set it inside the held the metal skillet with comfortable grip."
+      },
+      {
+        "episode": 23,
+        "seed": 100059,
+        "language": "Support the skillet with extended grip handle with the right arm; the other arm sets the medium-sized bread piece inside."
+      },
+      {
+        "episode": 24,
+        "seed": 100060,
+        "language": "Hold the round cooking pan up and transfer the fluffy baked bread into it."
+      },
+      {
+        "episode": 25,
+        "seed": 100062,
+        "language": "Grab the golden baked bread and place it in the skillet with extended grip handle."
+      },
+      {
+        "episode": 26,
+        "seed": 100063,
+        "language": "Move and hold the metal skillet, then place the golden bread inside."
+      },
+      {
+        "episode": 27,
+        "seed": 100064,
+        "language": "Hold the metal skillet with the right arm; the other arm places the golden baked bread."
+      },
+      {
+        "episode": 28,
+        "seed": 100065,
+        "language": "Place the square loaf of bread inside the dark gray skillet."
+      },
+      {
+        "episode": 29,
+        "seed": 100066,
+        "language": "Take the bread with rounded edges from the table to the versatile skillet for stovetop cooking."
+      },
+      {
+        "episode": 30,
+        "seed": 100067,
+        "language": "Lift both objects and set the golden bread inside the smooth non-stick skillet."
+      },
+      {
+        "episode": 31,
+        "seed": 100068,
+        "language": "Move the brown loaf from the table into the flat-bottomed skillet with long handle."
+      },
+      {
+        "episode": 32,
+        "seed": 100073,
+        "language": "Move and hold the smooth round pan made of iron, then place the bread with soft texture inside."
+      },
+      {
+        "episode": 33,
+        "seed": 100076,
+        "language": "Put the light brown bread with ridges into the center of the skillet for frying food."
+      },
+      {
+        "episode": 34,
+        "seed": 100082,
+        "language": "Move the square-shaped bread into the black cooking tool skillet while keeping the skillet raised."
+      },
+      {
+        "episode": 35,
+        "seed": 100087,
+        "language": "Lift and hold the smooth round pan made of iron with the left arm while placing the fluffy baked bread inside."
+      },
+      {
+        "episode": 36,
+        "seed": 100089,
+        "language": "Set the light brown loaf with smooth sides inside the medium-sized frying skillet."
+      },
+      {
+        "episode": 37,
+        "seed": 100093,
+        "language": "Hold the versatile skillet for stovetop cooking in one arm; place the light brown loaf with smooth sides with the other."
+      },
+      {
+        "episode": 38,
+        "seed": 100095,
+        "language": "Use the right arm for the dark pan with sturdy grip; the other arm moves the bread with warm golden color."
+      },
+      {
+        "episode": 39,
+        "seed": 100104,
+        "language": "Grab the golden brown loaf-shaped bread and place it in the flat-bottom skillet."
+      },
+      {
+        "episode": 40,
+        "seed": 100113,
+        "language": "Lift the round skillet with open handle end with the left arm while the other arm places the square-shaped bread piece."
+      },
+      {
+        "episode": 41,
+        "seed": 100116,
+        "language": "Raise the versatile skillet for stovetop cooking, then place the bread with rough texture inside with the other arm."
+      },
+      {
+        "episode": 42,
+        "seed": 100120,
+        "language": "Lift both objects and set the light brown loaf with smooth sides inside the skillet for frying food."
+      },
+      {
+        "episode": 43,
+        "seed": 100124,
+        "language": "Pick up the smooth loaf with rounded edges and put it in the skillet with black cooking surface."
+      },
+      {
+        "episode": 44,
+        "seed": 100125,
+        "language": "Support the metal skillet with comfortable grip with the left arm; the other arm sets the square loaf of bread inside."
+      },
+      {
+        "episode": 45,
+        "seed": 100132,
+        "language": "Lift the bread with rough texture and place it inside the skillet with extended grip handle."
+      },
+      {
+        "episode": 46,
+        "seed": 100133,
+        "language": "Raise the versatile skillet for stovetop cooking with the right arm; the other arm places the golden baked bread."
+      },
+      {
+        "episode": 47,
+        "seed": 100134,
+        "language": "Use the right arm for the medium skillet with rough outside and the other arm for the soft square bread."
+      },
+      {
+        "episode": 48,
+        "seed": 100138,
+        "language": "Take the bread with rough texture from the table to the skillet for frying food."
+      },
+      {
+        "episode": 49,
+        "seed": 100143,
+        "language": "Keep the metal skillet lifted while putting the hand-sized oval loaf into it."
+      },
+      {
+        "episode": 50,
+        "seed": 100144,
+        "language": "Lift the round skillet with handle with the left arm while the other arm places the light golden brown bread."
+      },
+      {
+        "episode": 51,
+        "seed": 100151,
+        "language": "Move the rounded square loaf into the dark gray skillet while keeping the skillet raised."
+      },
+      {
+        "episode": 52,
+        "seed": 100154,
+        "language": "Grab the bread with rough texture and place it in the round cooking pan."
+      },
+      {
+        "episode": 53,
+        "seed": 100156,
+        "language": "Hold the gray skillet for stovetop cooking up and transfer the golden baked bread into it."
+      },
+      {
+        "episode": 54,
+        "seed": 100158,
+        "language": "Keep the black cooking tool skillet steady with the left arm while placing the golden bread loaf inside."
+      },
+      {
+        "episode": 55,
+        "seed": 100159,
+        "language": "Pick up the medium-sized bread piece and set it inside the held the round skillet with handle."
+      },
+      {
+        "episode": 56,
+        "seed": 100160,
+        "language": "Lift the smooth non-stick skillet with the right arm while the other arm places the golden brown bread."
+      },
+      {
+        "episode": 57,
+        "seed": 100164,
+        "language": "Raise the skillet with black cooking surface, then place the soft golden baked bread inside with the other arm."
+      },
+      {
+        "episode": 58,
+        "seed": 100165,
+        "language": "Hold the round cooking pan with the right arm; the other arm places the medium-sized bread piece."
+      },
+      {
+        "episode": 59,
+        "seed": 100169,
+        "language": "Hold the dark pan with sturdy grip up and transfer the bread with golden-brown crust into it."
+      },
+      {
+        "episode": 60,
+        "seed": 100170,
+        "language": "Take the golden crusted bread slice from the table to the skillet for frying food."
+      },
+      {
+        "episode": 61,
+        "seed": 100171,
+        "language": "Pick up the square-shaped bread piece and set it inside the held the black pan with curved edges."
+      },
+      {
+        "episode": 62,
+        "seed": 100174,
+        "language": "Raise the gray cooking pan with handle with the right arm; the other arm places the smooth loaf with rounded edges."
+      },
+      {
+        "episode": 63,
+        "seed": 100179,
+        "language": "Hold the flat-bottom skillet in the right arm while the other arm transfers the golden bread loaf."
+      },
+      {
+        "episode": 64,
+        "seed": 100181,
+        "language": "Lift the skillet the skillet with black cooking surface and place the small golden brown bread inside it."
+      },
+      {
+        "episode": 65,
+        "seed": 100183,
+        "language": "Move the small golden brown bread from the table into the medium-sized frying skillet."
+      },
+      {
+        "episode": 66,
+        "seed": 100184,
+        "language": "Hold the skillet with black cooking surface in the right arm while the other arm transfers the bread with firm crust edges."
+      },
+      {
+        "episode": 67,
+        "seed": 100186,
+        "language": "Support the skillet with extended grip handle with the left arm; the other arm sets the round bread with braided top inside."
+      },
+      {
+        "episode": 68,
+        "seed": 100187,
+        "language": "Use the left arm for the heavy black cooking skillet and the other arm for the soft doughy bread."
+      },
+      {
+        "episode": 69,
+        "seed": 100189,
+        "language": "Lift the skillet the flat-bottom skillet and place the bread loaf with bumpy surface inside it."
+      },
+      {
+        "episode": 70,
+        "seed": 100191,
+        "language": "Hold the round skillet with handle in the right arm while the other arm transfers the soft golden bread."
+      },
+      {
+        "episode": 71,
+        "seed": 100195,
+        "language": "Set the bread block with light patches inside the flat-bottomed skillet with long handle."
+      },
+      {
+        "episode": 72,
+        "seed": 100198,
+        "language": "Hold the round pan with hole in handle in one arm; place the square-shaped bread with the other."
+      },
+      {
+        "episode": 73,
+        "seed": 100199,
+        "language": "Hold the medium-sized frying skillet in one arm; place the bread loaf with uneven edges with the other."
+      },
+      {
+        "episode": 74,
+        "seed": 100201,
+        "language": "Support the round skillet with handle with the right arm; the other arm sets the hand-sized bread block inside."
+      },
+      {
+        "episode": 75,
+        "seed": 100202,
+        "language": "Lift the skillet with black cooking surface with the right arm while the other arm places the golden bread."
+      },
+      {
+        "episode": 76,
+        "seed": 100203,
+        "language": "Hold the skillet with black cooking surface in the right arm while the other arm transfers the small golden brown bread."
+      },
+      {
+        "episode": 77,
+        "seed": 100208,
+        "language": "Keep the black-surfaced skillet with gray sides steady with the right arm while placing the bread with rounded edges inside."
+      },
+      {
+        "episode": 78,
+        "seed": 100209,
+        "language": "Pick up the hand-sized oval loaf and put it in the solid dark-colored round pan."
+      },
+      {
+        "episode": 79,
+        "seed": 100211,
+        "language": "Move the light brown porous bread from the table into the flat-bottom skillet."
+      },
+      {
+        "episode": 80,
+        "seed": 100214,
+        "language": "Support the black cooking tool skillet with the right arm; the other arm sets the light brown porous bread inside."
+      },
+      {
+        "episode": 81,
+        "seed": 100216,
+        "language": "Lift the skillet the black-surfaced skillet with gray sides and place the soft doughy bread inside it."
+      },
+      {
+        "episode": 82,
+        "seed": 100220,
+        "language": "Hold the gray cooking pan with handle up and transfer the round bread with braided top into it."
+      },
+      {
+        "episode": 83,
+        "seed": 100223,
+        "language": "Transfer the slice-shaped bread into the skillet for frying food."
+      },
+      {
+        "episode": 84,
+        "seed": 100229,
+        "language": "Place the golden bread loaf from the table into the lifted the round skillet with handle."
+      },
+      {
+        "episode": 85,
+        "seed": 100232,
+        "language": "Transfer the brown loaf into the versatile skillet for stovetop cooking."
+      },
+      {
+        "episode": 86,
+        "seed": 100236,
+        "language": "Hold the medium-sized frying skillet in one arm; place the golden bread loaf with soft inside with the other."
+      },
+      {
+        "episode": 87,
+        "seed": 100237,
+        "language": "Put the golden brown bread with braided design into the center of the flat-bottomed skillet with long handle."
+      },
+      {
+        "episode": 88,
+        "seed": 100240,
+        "language": "Grab the bread with golden crust and place it in the heavy black cooking skillet."
+      },
+      {
+        "episode": 89,
+        "seed": 100242,
+        "language": "Lift the light brown loaf with smooth sides and place it inside the gray skillet for stovetop cooking."
+      },
+      {
+        "episode": 90,
+        "seed": 100243,
+        "language": "Position the sponge-textured golden bread inside the medium black pan with handle."
+      },
+      {
+        "episode": 91,
+        "seed": 100244,
+        "language": "Use the right arm for the round skillet with handle and the other arm for the soft brown bread."
+      },
+      {
+        "episode": 92,
+        "seed": 100247,
+        "language": "Pick up the bread with rough texture and put it in the solid dark-colored round pan."
+      },
+      {
+        "episode": 93,
+        "seed": 100250,
+        "language": "Use the right arm for the round cooking pan; the other arm moves the bread with rough texture."
+      },
+      {
+        "episode": 94,
+        "seed": 100251,
+        "language": "Move the doughy and soft bread from the table into the dark gray skillet."
+      },
+      {
+        "episode": 95,
+        "seed": 100257,
+        "language": "Hold the round pan with hole in handle with the right arm; the other arm places the soft golden baked bread."
+      },
+      {
+        "episode": 96,
+        "seed": 100258,
+        "language": "Keep the flat-bottomed skillet with long handle lifted while putting the bread with firm crust edges into it."
+      },
+      {
+        "episode": 97,
+        "seed": 100259,
+        "language": "Move the light brown bread with ridges into the black skillet with smooth base while keeping the skillet raised."
+      },
+      {
+        "episode": 98,
+        "seed": 100260,
+        "language": "Hold the smooth non-stick skillet in the right arm while the other arm transfers the light brown bread with ridges."
+      },
+      {
+        "episode": 99,
+        "seed": 100262,
+        "language": "Lift the solid dark-colored round pan with the left arm while the other arm places the brown loaf."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "confirm80",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_bread_skillet",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_bread_skillet.json",
+    "descriptor_sha256": "184867f8670ab2e756b5f10c6a5f21d452032633a591ba4362eba06c2c4c7ba0",
+    "original_job": "hist50_expanded_plain__place_bread_skillet"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

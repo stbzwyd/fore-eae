@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "evaluation_id": "scaleup50_x100_20261112__expanded_plain__queued",
+      "name": "expanded_plain historical50\u00d7100 queued",
+      "status": "QUEUED",
+      "seed": 42,
+      "observed_utc": "2026-11-12T02:48:27.362309+00:00",
+      "eval_machine": "A1001/2/3; paired runtime placement",
+      "eval_batch": "scaleup50_x100_20261112",
+      "data_change": "No new training. Historical execute50 contract; immutable old first20 reused.",
+      "train_machine_batch": "Existing scaleup_20261104 s42/9000 checkpoint",
+      "eval_set_n": "Target5000; reused949; remaining4051 waiting for idle GPU after core main_rest",
+      "whole": "QUEUED; no new evaluation success claim",
+      "verdict": "CPU controllers live on three A100 nodes; old queue remains paused. All50 retained; first20 selection and final80 confirmation separate.",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/MANIFEST.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/DEPLOYMENT_RECEIPT.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/CPU_CHECK.json"
+      ]
+    },
+    {
+      "evaluation_id": "scaleup50_x100_20261112__expanded_bn__queued",
+      "name": "expanded_bn historical50\u00d7100 queued",
+      "status": "QUEUED",
+      "seed": 42,
+      "observed_utc": "2026-11-12T02:48:27.362309+00:00",
+      "eval_machine": "A1001/2/3; paired runtime placement",
+      "eval_batch": "scaleup50_x100_20261112",
+      "data_change": "No new training. Historical execute50 contract; immutable old first20 reused.",
+      "train_machine_batch": "Existing scaleup_20261104 s42/9000 checkpoint",
+      "eval_set_n": "Target5000; reused942; remaining4058 waiting for idle GPU after core main_rest",
+      "whole": "QUEUED; no new evaluation success claim",
+      "verdict": "CPU controllers live on three A100 nodes; old queue remains paused. All50 retained; first20 selection and final80 confirmation separate.",
+      "sources": [
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/MANIFEST.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/DEPLOYMENT_RECEIPT.json",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/CPU_CHECK.json"
+      ]
+    }
+  ]
+}

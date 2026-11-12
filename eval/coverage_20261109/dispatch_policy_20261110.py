@@ -23,6 +23,11 @@ def external_assignment(job):
 
 def target_host(job, default=None):
     """Runtime paired placement only; immutable experiment descriptors stay unchanged."""
+    if job.get('group') == 'HISTORICAL50_X100':
+        overlay = read(E / 'validation/scaleup50_x100_20261112/PAIR_PLACEMENT.json')
+        entry = overlay.get('jobs', {}).get(job.get('name'))
+        if entry:
+            return entry['assigned_host']
     if job.get('group') == 'HISTORICAL50':
         overlay = read(E / 'validation/scaleup50_reuse_20261110/PAIR_PLACEMENT_20261111.json')
         entry = overlay.get('tasks', {}).get(job.get('task'))
@@ -37,12 +42,14 @@ def target_host(job, default=None):
 
 
 def rank(job):
+    if job.get('group') == 'CORE_MAINREST':
+        return -10
     # claude-results-readout-20261111: once verified, R1 bottleneck closure first.
     if job.get('model') == 'nocf_20261110_bn_s42':
         order = {'core160': -4, 'blank80': -3, 'hard3': -2, 'held160': -1}
         if job.get('panel') in order:
             return order[job['panel']]
-    if job.get('group') == 'HISTORICAL50':
+    if job.get('group') in ('HISTORICAL50', 'HISTORICAL50_X100'):
         return 8.5
     if job.get('group') == 'SCALEUP50':
         return 10
@@ -69,7 +76,7 @@ def sort_key(job):
 
 
 def entries():
-    for area in ('coverage_20261109', 'ioq_20261109', 'closed_loop_20261110', 'scaleup50_reuse_20261110', 'selectivity_20261110'):
+    for area in ('coverage_20261109', 'ioq_20261109', 'closed_loop_20261110', 'core_mainrest480_20261112', 'scaleup50_x100_20261112', 'scaleup50_reuse_20261110', 'selectivity_20261110'):
         directory = E / 'validation' / area
         active = directory / 'ACTIVE_MANIFEST.json'
         jobs = read(active if active.exists() else directory / 'MANIFEST.json').get('jobs', [])

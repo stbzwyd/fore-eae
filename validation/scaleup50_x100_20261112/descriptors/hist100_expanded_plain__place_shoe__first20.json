@@ -1,0 +1,554 @@
+{
+  "name": "hist100_expanded_plain__place_shoe__first20",
+  "model": "expanded_plain",
+  "task": "place_shoe",
+  "interface": "raw_prefix",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_plain/place_shoe/first20",
+  "stage": "first20",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/place_shoe.json",
+    "sha256": "bbc2ddc7e162f5a57b202d7172291c69c15265b0aa97c4a4950850f069068b3c",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Retrieve the rounded tip leather shoe from the table and set it on the mat"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Use the left arm to grab the medium-sized walking shoe and put it on the mat"
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Grab the shoe with rounded and open form using the left arm and drop it on the mat"
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Lift the smooth leather shoe off the table using the right arm and drop it on the mat"
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Use the right arm to pick the shoe with grooved bottom and position it on the mat"
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick the red shoe rounded at front from the table and place it gently on the mat"
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Move the shoe with lace-up front from the table and place it down on the mat"
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Pick up the synthetic leather white shoe with the left arm from the table and place it on the mat"
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Pick the dual-tone shoe with sleek design up from the table and put it on the mat"
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Grab the rubber sole shoe from the table with the right arm and place it on the mat"
+      },
+      {
+        "episode": 10,
+        "seed": 100011,
+        "language": "Using the right arm, grasp the rubber-soled black-striped shoe from the table and place it onto the mat"
+      },
+      {
+        "episode": 11,
+        "seed": 100012,
+        "language": "Use the right arm to lift the shoe with flat rubber sole from the table and set it on the mat"
+      },
+      {
+        "episode": 12,
+        "seed": 100013,
+        "language": "Lift the smooth-textured red shoe from the table and gently place it onto the mat"
+      },
+      {
+        "episode": 13,
+        "seed": 100014,
+        "language": "Using the right arm, grasp the sports shoe from the table and place it onto the mat"
+      },
+      {
+        "episode": 14,
+        "seed": 100015,
+        "language": "Lift the sleek white walking shoe and place it on the mat"
+      },
+      {
+        "episode": 15,
+        "seed": 100016,
+        "language": "Lift the shoe with textured bottom and place it on the mat"
+      },
+      {
+        "episode": 16,
+        "seed": 100017,
+        "language": "Lift the rubber sole shoe from the table using the right arm and place it on the mat"
+      },
+      {
+        "episode": 17,
+        "seed": 100018,
+        "language": "Move the rounded front shoe from the table and place it down on the mat"
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Grab the smooth white shoe on the table and move it to the mat"
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Use the left arm to pick up the medium-sized adult shoe from the table and drop it on the mat"
+      },
+      {
+        "episode": 20,
+        "seed": 100023,
+        "language": "Use the right arm to pick the comfortable white and red shoe off the table and move it onto the mat"
+      },
+      {
+        "episode": 21,
+        "seed": 100024,
+        "language": "Lift the shoe with curved sole off the table using the right arm and drop it on the mat"
+      },
+      {
+        "episode": 22,
+        "seed": 100025,
+        "language": "Take the sports shoe and put it on the mat"
+      },
+      {
+        "episode": 23,
+        "seed": 100026,
+        "language": "Use the left arm to grab the white shoe from the table and set it on the mat"
+      },
+      {
+        "episode": 24,
+        "seed": 100028,
+        "language": "Lift the shoe for walking with rubber grip from the table using the left arm and place it on the mat"
+      },
+      {
+        "episode": 25,
+        "seed": 100030,
+        "language": "Lift the synthetic leather white shoe from the table and place it onto the mat"
+      },
+      {
+        "episode": 26,
+        "seed": 100031,
+        "language": "Using the left arm, grasp the single red shoe from the table and place it onto the mat"
+      },
+      {
+        "episode": 27,
+        "seed": 100032,
+        "language": "Use the right arm to lift the medium-sized black and white shoe from the table and set it on the mat"
+      },
+      {
+        "episode": 28,
+        "seed": 100033,
+        "language": "Use the right arm to pick up the comfortable white and red shoe from the table and drop it on the mat"
+      },
+      {
+        "episode": 29,
+        "seed": 100034,
+        "language": "Retrieve the white shoe with curved top from the table and set it on the mat"
+      },
+      {
+        "episode": 30,
+        "seed": 100037,
+        "language": "Lift the white sneaker with red accents from the table using the right arm and place it on the mat"
+      },
+      {
+        "episode": 31,
+        "seed": 100038,
+        "language": "Grab the black shoe with white accents from the table and place it on the mat"
+      },
+      {
+        "episode": 32,
+        "seed": 100040,
+        "language": "Use the right arm to pick up the small brown footwear replica from the table and drop it on the mat"
+      },
+      {
+        "episode": 33,
+        "seed": 100041,
+        "language": "Use the left arm to lift the shoe for everyday wear from the table and set it on the mat"
+      },
+      {
+        "episode": 34,
+        "seed": 100042,
+        "language": "Pick up the medium-sized walking shoe and move it to the mat"
+      },
+      {
+        "episode": 35,
+        "seed": 100043,
+        "language": "Grab the shoe with thick rubber sole from the table with the left arm and place it on the mat"
+      },
+      {
+        "episode": 36,
+        "seed": 100044,
+        "language": "Pick the shoe for walking up from the table and drop it directly on the mat"
+      },
+      {
+        "episode": 37,
+        "seed": 100045,
+        "language": "Take the shoe for walking with rubber grip and put it on the mat"
+      },
+      {
+        "episode": 38,
+        "seed": 100046,
+        "language": "Pick the white shoe with curved top off the table and position it on the mat"
+      },
+      {
+        "episode": 39,
+        "seed": 100047,
+        "language": "Remove the shoe with patterned bottom from the table and lay it on the mat"
+      },
+      {
+        "episode": 40,
+        "seed": 100048,
+        "language": "Use the right arm to lift the red sneaker from the table and set it on the mat"
+      },
+      {
+        "episode": 41,
+        "seed": 100049,
+        "language": "Grab the shoe for everyday walking using the right arm, move it from the table to the mat"
+      },
+      {
+        "episode": 42,
+        "seed": 100050,
+        "language": "Take the shoe with flat rubber sole from the table and carefully drop it on the mat"
+      },
+      {
+        "episode": 43,
+        "seed": 100051,
+        "language": "Use the left arm to grab the smooth surface white shoe from the table and set it on the mat"
+      },
+      {
+        "episode": 44,
+        "seed": 100052,
+        "language": "Lift the sports shoe and place it on the mat"
+      },
+      {
+        "episode": 45,
+        "seed": 100053,
+        "language": "Grab the white shoe with rubber sole from the table with the right arm and place it on the mat"
+      },
+      {
+        "episode": 46,
+        "seed": 100054,
+        "language": "Pick up the white and black combination shoe with the right arm from the table and place it on the mat"
+      },
+      {
+        "episode": 47,
+        "seed": 100055,
+        "language": "With the left arm, pick the plastic brown shoe up from the table and put it on the mat"
+      },
+      {
+        "episode": 48,
+        "seed": 100056,
+        "language": "Grab the shoe with textured sole using the left arm and drop it on the mat"
+      },
+      {
+        "episode": 49,
+        "seed": 100057,
+        "language": "Pick the shoe with lace holes up from the table and put it on the mat"
+      },
+      {
+        "episode": 50,
+        "seed": 100058,
+        "language": "Use the right arm to lift the white shoe with black lines from the table and set it on the mat"
+      },
+      {
+        "episode": 51,
+        "seed": 100059,
+        "language": "Using the right arm, grasp the smooth white shoe from the table and place it onto the mat"
+      },
+      {
+        "episode": 52,
+        "seed": 100060,
+        "language": "Take the white shoe with curved sole from the table and position it on the mat"
+      },
+      {
+        "episode": 53,
+        "seed": 100061,
+        "language": "Take the shoe for everyday wear from the table and put it on the mat"
+      },
+      {
+        "episode": 54,
+        "seed": 100062,
+        "language": "Grab the white and black combination shoe using the left arm, move it from the table to the mat"
+      },
+      {
+        "episode": 55,
+        "seed": 100064,
+        "language": "Use the left arm to grab the shoe with patterned bottom and put it on the mat"
+      },
+      {
+        "episode": 56,
+        "seed": 100065,
+        "language": "Pick the white shoe with curved sole from the table and place it gently on the mat"
+      },
+      {
+        "episode": 57,
+        "seed": 100067,
+        "language": "Pick up the shoe with black heel patch and move it to the mat"
+      },
+      {
+        "episode": 58,
+        "seed": 100070,
+        "language": "Using the right arm, lift the sports shoe white and black from the table and place it onto the mat"
+      },
+      {
+        "episode": 59,
+        "seed": 100072,
+        "language": "Use the left arm to grab the synthetic leather white shoe from the table and set it on the mat"
+      },
+      {
+        "episode": 60,
+        "seed": 100073,
+        "language": "Lift the light brown shoe with white sole and place it on the mat"
+      },
+      {
+        "episode": 61,
+        "seed": 100074,
+        "language": "Lift the medium white shoe using the right arm from the table and place it on the mat"
+      },
+      {
+        "episode": 62,
+        "seed": 100075,
+        "language": "Pick up the dual-tone shoe with sleek design from the table and set it on the mat"
+      },
+      {
+        "episode": 63,
+        "seed": 100076,
+        "language": "Use the left arm to grab the rounded shoe with visible straps from the table and move it to the mat"
+      },
+      {
+        "episode": 64,
+        "seed": 100077,
+        "language": "Lift the medium-sized rounded white shoe using the right arm from the table and place it on the mat"
+      },
+      {
+        "episode": 65,
+        "seed": 100078,
+        "language": "Grab the smooth green shoe with laces using the left arm and drop it on the mat"
+      },
+      {
+        "episode": 66,
+        "seed": 100079,
+        "language": "Use the right arm to pick up the medium-sized black and white shoe from the table and drop it on the mat"
+      },
+      {
+        "episode": 67,
+        "seed": 100080,
+        "language": "Take the medium white shoe and put it on the mat"
+      },
+      {
+        "episode": 68,
+        "seed": 100083,
+        "language": "Lift the shoe with colorful stripes off the table using the left arm and drop it on the mat"
+      },
+      {
+        "episode": 69,
+        "seed": 100084,
+        "language": "Pick the smooth green shoe with laces off the table and position it on the mat"
+      },
+      {
+        "episode": 70,
+        "seed": 100086,
+        "language": "Lift the sports shoe white and black from the table and gently place it onto the mat"
+      },
+      {
+        "episode": 71,
+        "seed": 100088,
+        "language": "Take the rubber-soled shoe with lace-up top with the right arm and place it carefully on the mat"
+      },
+      {
+        "episode": 72,
+        "seed": 100089,
+        "language": "Move the black shoe with white accents from the table to the mat"
+      },
+      {
+        "episode": 73,
+        "seed": 100091,
+        "language": "Move the rounded front shoe from the table to the mat"
+      },
+      {
+        "episode": 74,
+        "seed": 100092,
+        "language": "Grab the light brown shoe with white sole using the right arm, move it from the table to the mat"
+      },
+      {
+        "episode": 75,
+        "seed": 100095,
+        "language": "Use the left arm to pick the shoe with black heel patch and position it on the mat"
+      },
+      {
+        "episode": 76,
+        "seed": 100096,
+        "language": "Grab the medium-sized rounded white shoe from the table with the left arm and place it on the mat"
+      },
+      {
+        "episode": 77,
+        "seed": 100097,
+        "language": "With the right arm, pick the white shoe with curved top up from the table and put it on the mat"
+      },
+      {
+        "episode": 78,
+        "seed": 100098,
+        "language": "Use the right arm to lift the rounded-top white shoe from the table and set it on the mat"
+      },
+      {
+        "episode": 79,
+        "seed": 100099,
+        "language": "Use the left arm to lift the sleek white walking shoe from the table and set it on the mat"
+      },
+      {
+        "episode": 80,
+        "seed": 100101,
+        "language": "Lift the shoe with curved sole off the table using the left arm and drop it on the mat"
+      },
+      {
+        "episode": 81,
+        "seed": 100102,
+        "language": "Lift the footwear with red top white sole from the table and place it carefully on the mat"
+      },
+      {
+        "episode": 82,
+        "seed": 100103,
+        "language": "Transfer the medium-sized rounded white shoe from the table to the mat"
+      },
+      {
+        "episode": 83,
+        "seed": 100104,
+        "language": "Using the right arm, lift the smooth white shoe from the table and place it onto the mat"
+      },
+      {
+        "episode": 84,
+        "seed": 100105,
+        "language": "Pick the shoe with smooth top and grippy sole up from the table and put it on the mat"
+      },
+      {
+        "episode": 85,
+        "seed": 100106,
+        "language": "Transfer the shoe with black accents from the table to the mat"
+      },
+      {
+        "episode": 86,
+        "seed": 100108,
+        "language": "Grab the shoe with black accents using the right arm, move it from the table to the mat"
+      },
+      {
+        "episode": 87,
+        "seed": 100110,
+        "language": "Pick up the shoe for walking from the table and set it on the mat"
+      },
+      {
+        "episode": 88,
+        "seed": 100111,
+        "language": "Pick up the white bottom sports shoe with the left arm, move it from the table, and set it on the mat"
+      },
+      {
+        "episode": 89,
+        "seed": 100112,
+        "language": "Grab the synthetic leather shoe using the right arm, move it from the table to the mat"
+      },
+      {
+        "episode": 90,
+        "seed": 100113,
+        "language": "With the left arm, pick the white shoe with curved sole up from the table and put it on the mat"
+      },
+      {
+        "episode": 91,
+        "seed": 100114,
+        "language": "Pick the shoe with textured sole from the table and place it gently on the mat"
+      },
+      {
+        "episode": 92,
+        "seed": 100115,
+        "language": "Take the wearable foot protector shoe from the table and place it on the mat"
+      },
+      {
+        "episode": 93,
+        "seed": 100116,
+        "language": "Take the white shoe with black lines from the table using the left arm and drop it on the mat"
+      },
+      {
+        "episode": 94,
+        "seed": 100117,
+        "language": "Pick up the wearable foot protector shoe with the left arm, move it from the table, and set it on the mat"
+      },
+      {
+        "episode": 95,
+        "seed": 100118,
+        "language": "Pick the plastic brown shoe up from the table and put it on the mat"
+      },
+      {
+        "episode": 96,
+        "seed": 100119,
+        "language": "Pick the white shoe up from the table and put it on the mat"
+      },
+      {
+        "episode": 97,
+        "seed": 100120,
+        "language": "Pick the smooth white shoe off the table and position it on the mat"
+      },
+      {
+        "episode": 98,
+        "seed": 100121,
+        "language": "Pick the white sneaker shoe from the table and place it gently on the mat"
+      },
+      {
+        "episode": 99,
+        "seed": 100122,
+        "language": "Use the right arm to pick the rounded front shoe and position it on the mat"
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "first20",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/place_shoe",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__place_shoe.json",
+    "descriptor_sha256": "2866829956bf87e576f814305883d0cef24caa2ef6888a1fe158bc8d500da73b",
+    "original_job": "hist50_expanded_plain__place_shoe"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

@@ -1,19 +1,19 @@
 {
-  "time": 1794408816.909606,
-  "updated_beijing": "2026-11-11T22:53:36.909612+08:00",
+  "time": 1794419960.9446383,
+  "updated_beijing": "2026-11-12T01:59:20.944642+08:00",
   "terminal_counts": {
-    "NOT_TERMINAL": 24
+    "COMPLETE": 24
   },
   "terminal_errors": {},
-  "all_jobs_terminal": false,
-  "complete": false,
+  "all_jobs_terminal": true,
+  "complete": true,
   "registered_episodes": 480,
   "completed": {
-    "B0": 2,
-    "expanded_plain": 0,
-    "expanded_bn": 0
+    "B0": 160,
+    "expanded_plain": 160,
+    "expanded_bn": 160
   },
-  "common_episodes": 0,
+  "common_episodes": 160,
   "expected_common": 160,
   "historical_execute50": {
     "common_episodes": 160,
@@ -39,25 +39,47 @@
   },
   "execute25": {
     "successes": {
-      "B0": 0,
-      "expanded_plain": 0,
-      "expanded_bn": 0
+      "B0": 100,
+      "expanded_plain": 113,
+      "expanded_bn": 110
     },
     "bn_vs_plain": {
-      "n": 0
+      "n": 160,
+      "a_successes": 110,
+      "b_successes": 113,
+      "wins": 21,
+      "losses": 24,
+      "ties": 115,
+      "delta_pp": -1.875,
+      "ci95_pp": [
+        -10.0,
+        6.25
+      ],
+      "bootstrap": "5000 resamples within each fixed task, paired scene rows; no independent training-seed claim"
     },
     "bn_vs_B0": {
-      "n": 0
+      "n": 160,
+      "a_successes": 110,
+      "b_successes": 100,
+      "wins": 32,
+      "losses": 22,
+      "ties": 106,
+      "delta_pp": 6.25,
+      "ci95_pp": [
+        -1.875,
+        15.0
+      ],
+      "bootstrap": "5000 resamples within each fixed task, paired scene rows; no independent training-seed claim"
     }
   },
   "by_task": [
     {
       "task": "beat_block_hammer",
-      "n": 0,
+      "n": 20,
       "execute25": {
-        "B0": 0,
-        "expanded_plain": 0,
-        "expanded_bn": 0
+        "B0": 18,
+        "expanded_plain": 20,
+        "expanded_bn": 19
       },
       "execute50": {
         "B0": 16,
@@ -68,11 +90,11 @@
     },
     {
       "task": "blocks_ranking_size",
-      "n": 0,
+      "n": 20,
       "execute25": {
-        "B0": 0,
-        "expanded_plain": 0,
-        "expanded_bn": 0
+        "B0": 9,
+        "expanded_plain": 6,
+        "expanded_bn": 6
       },
       "execute50": {
         "B0": 9,
@@ -83,11 +105,11 @@
     },
     {
       "task": "click_alarmclock",
-      "n": 0,
+      "n": 20,
       "execute25": {
-        "B0": 0,
-        "expanded_plain": 0,
-        "expanded_bn": 0
+        "B0": 7,
+        "expanded_plain": 14,
+        "expanded_bn": 18
       },
       "execute50": {
         "B0": 12,
@@ -98,11 +120,11 @@
     },
     {
       "task": "click_bell",
-      "n": 0,
+      "n": 20,
       "execute25": {
-        "B0": 0,
-        "expanded_plain": 0,
-        "expanded_bn": 0
+        "B0": 13,
+        "expanded_plain": 12,
+        "expanded_bn": 15
       },
       "execute50": {
         "B0": 13,
@@ -113,11 +135,11 @@
     },
     {
       "task": "handover_block",
-      "n": 0,
+      "n": 20,
       "execute25": {
-        "B0": 0,
-        "expanded_plain": 0,
-        "expanded_bn": 0
+        "B0": 11,
+        "expanded_plain": 15,
+        "expanded_bn": 14
       },
       "execute50": {
         "B0": 8,
@@ -128,11 +150,11 @@
     },
     {
       "task": "move_can_pot",
-      "n": 0,
+      "n": 20,
       "execute25": {
-        "B0": 0,
-        "expanded_plain": 0,
-        "expanded_bn": 0
+        "B0": 15,
+        "expanded_plain": 16,
+        "expanded_bn": 15
       },
       "execute50": {
         "B0": 13,
@@ -143,11 +165,11 @@
     },
     {
       "task": "move_pillbottle_pad",
-      "n": 0,
+      "n": 20,
       "execute25": {
-        "B0": 0,
-        "expanded_plain": 0,
-        "expanded_bn": 0
+        "B0": 18,
+        "expanded_plain": 19,
+        "expanded_bn": 15
       },
       "execute50": {
         "B0": 11,
@@ -158,11 +180,11 @@
     },
     {
       "task": "move_stapler_pad",
-      "n": 0,
+      "n": 20,
       "execute25": {
-        "B0": 0,
-        "expanded_plain": 0,
-        "expanded_bn": 0
+        "B0": 9,
+        "expanded_plain": 11,
+        "expanded_bn": 8
       },
       "execute50": {
         "B0": 7,
@@ -175,124 +197,150 @@
   "source_summaries": [
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/beat_block_hammer/summary.json",
-      "episodes": 2,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "98d7841253b94e98993548b4c0f851f5c47cf8ab18a4993884b78d9911acc59c"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/beat_block_hammer/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "6c696ebfcc9d447e2c1b95a487ff8c5eec3b351d3b07c428ab8e336a663f1062"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/beat_block_hammer/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "adf52164280749ed481d45dc5f7b24bbbb81a66300c87c5b452e4d8fda795725"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/blocks_ranking_size/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "7974d7cdf22e1570ded8653cef4b828b22ba4e678797c6966f1500e101fcd7dd"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/blocks_ranking_size/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "d47423f3d61c75de7d27915d15111509e59cc5c06395645f79420cdd6e8f9d97"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/blocks_ranking_size/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "ee40395afb5bb72fc7c65efe10eccc3dbf8a7e522d3c2828dae20bb066319965"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/click_alarmclock/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "b9229262d7906307096a4aa2081a9886272e5fd556998d141663ea86f580e382"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/click_alarmclock/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "303ce0b46dcaa3d33f6084e9c9ec0e180accf3ec2b2c51fb29b43c3ebde07003"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/click_alarmclock/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "e848e5f9290eefe3db3e2fecddc1cc781bc70484f0bf1c1fe07f1a39fefb1889"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/click_bell/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "88851e109773f718dda156ef1a7374606d7970a7fc49830a76348640550d9f3f"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/click_bell/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "49d3308e60f968137866654622bb4574f13be23b9559e348de8a195fa6b5c040"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/click_bell/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "b8ba769b55d71c8151cae6e7b793c19ab060cde867312e116ad2b1dd176acdbc"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/handover_block/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "1a0eb71dc99f51d1ffbdab054c394fa8ab7bb7633f1fe1d39d9dae5b5c36cfe5"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/handover_block/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "253df306dfd96f0b736ce5cfd360d5c42b7fa2b9da308d15e46338c9f9637c0b"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/handover_block/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "6bf8939c2a7971cf582eb16d472cd0fb3f5fcbaf39d02acb4917ce46966f91f5"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_can_pot/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "a0244e07e8bcc421a683bdbf35031528bbf0538fd763c434ef3a80b56d5cef44"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_can_pot/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "9ff452705da12584e780b6d577f8d387121fb09f5bc37673e503313a1a5f5fa8"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_can_pot/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "794bb9b9293062432cefb8afaade4ef4e49b1fcc7caee6c2dd8f4f1075df61f0"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_pillbottle_pad/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "fd7bff738770f1c6988be57ac424c27a2d69288369c584f65951e2e32e369861"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_pillbottle_pad/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "5f0e17f500863d12d2b221be1e6d6d28fd3ff82513fa53728e8d8c90b74208de"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_pillbottle_pad/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "2df5881fb69249f912f75cfbe1ea1fa2146fdc60663bfae468a69662542fbfec"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/B0/move_stapler_pad/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "db0722c8ecff4bed735e26134fc63c0c97d891ffb4a1ed91ba1e605b9cffdee2"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_plain/move_stapler_pad/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "6e60ab7f0f864c361d93eb7f62052558ced8a47c4a406b5240867b691a800a5a"
     },
     {
       "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/exec25_oldscene_20261111/results/expanded_bn/move_stapler_pad/summary.json",
-      "episodes": 0,
-      "complete": false
+      "episodes": 20,
+      "complete": true,
+      "sha256": "23c088b54f9293e223683f42392d72852823ec013ab57ca77bda80840f422835"
     }
   ],
-  "scope": "Same old scenes, checkpoint and native episode limits; only execute50 to25. No training; x100 remains paused until review."
+  "scope": "Same old scenes, checkpoint and native episode limits; only execute50 to25. No training; x100 remains paused until review.",
+  "registered_decision_band": "WITHIN_PLUS_MINUS_4",
+  "followup": "Await Claude/user interpretation; never auto-launch x100."
 }

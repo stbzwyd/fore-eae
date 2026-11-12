@@ -1,0 +1,554 @@
+{
+  "name": "hist100_expanded_bn__place_phone_stand__first20",
+  "model": "expanded_bn",
+  "task": "place_phone_stand",
+  "interface": "bottleneck",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_bn/place_phone_stand/first20",
+  "stage": "first20",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/place_phone_stand.json",
+    "sha256": "b35673e8593b1a341f2582a247553b74bd49db915bcb87c53b16bc657c5c9d84",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Lift the phone with smooth back panel onto the phonestand with silver bar."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Move the black and white phone onto the angled green phone support."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Move the black phone onto the compact plastic phonestand."
+      },
+      {
+        "episode": 3,
+        "seed": 100005,
+        "language": "Take the silver phone to the light brown phone holder."
+      },
+      {
+        "episode": 4,
+        "seed": 100006,
+        "language": "Put the rectangle-shaped communication phone atop the flat base phonestand."
+      },
+      {
+        "episode": 5,
+        "seed": 100008,
+        "language": "Take the multi-camera black phone to the metal adjustable phone clamp."
+      },
+      {
+        "episode": 6,
+        "seed": 100010,
+        "language": "Take the sleek black phone to the light brown phone holder."
+      },
+      {
+        "episode": 7,
+        "seed": 100012,
+        "language": "Put the black shiny rectangle phone atop the phonestand for holding phones."
+      },
+      {
+        "episode": 8,
+        "seed": 100014,
+        "language": "Lift the silver phone with black screen onto the small plastic phonestand."
+      },
+      {
+        "episode": 9,
+        "seed": 100015,
+        "language": "Take the glass and metal smartphone to the angled green phone support."
+      },
+      {
+        "episode": 10,
+        "seed": 100016,
+        "language": "Take the lightweight phone to the light brown phonestand."
+      },
+      {
+        "episode": 11,
+        "seed": 100017,
+        "language": "Take the rectangular glossy black phone to the dark green holder with clamp."
+      },
+      {
+        "episode": 12,
+        "seed": 100018,
+        "language": "Carry the phone with screen and side buttons to the angled holder for phones."
+      },
+      {
+        "episode": 13,
+        "seed": 100019,
+        "language": "Carry the phone with smooth glass front to the metal adjustable phone clamp."
+      },
+      {
+        "episode": 14,
+        "seed": 100020,
+        "language": "Lift the rectangular phone onto the compact plastic phonestand."
+      },
+      {
+        "episode": 15,
+        "seed": 100021,
+        "language": "Carry the phone with smooth glass front to the phone holder with cutout underneath."
+      },
+      {
+        "episode": 16,
+        "seed": 100025,
+        "language": "Take the glass-front black phone to the phonestand with smooth texture."
+      },
+      {
+        "episode": 17,
+        "seed": 100026,
+        "language": "Carry the palm-sized phone to the smooth brown phone holder."
+      },
+      {
+        "episode": 18,
+        "seed": 100027,
+        "language": "Carry the thin metallic phone to the angled holder for phones."
+      },
+      {
+        "episode": 19,
+        "seed": 100029,
+        "language": "Carry the metallic phone with glass screen front to the green phone rack."
+      },
+      {
+        "episode": 20,
+        "seed": 100031,
+        "language": "Move the glass-front black phone onto the angled green phone support."
+      },
+      {
+        "episode": 21,
+        "seed": 100032,
+        "language": "Carry the phone with black touchscreen to the green phone rack."
+      },
+      {
+        "episode": 22,
+        "seed": 100035,
+        "language": "Put the phone with smooth back panel atop the flat base phonestand."
+      },
+      {
+        "episode": 23,
+        "seed": 100036,
+        "language": "Take the thin phone with smooth texture to the metal adjustable phone clamp."
+      },
+      {
+        "episode": 24,
+        "seed": 100037,
+        "language": "Take the phone with screen and side buttons to the light brown phonestand."
+      },
+      {
+        "episode": 25,
+        "seed": 100038,
+        "language": "Lift the silver phone onto the compact plastic phonestand."
+      },
+      {
+        "episode": 26,
+        "seed": 100040,
+        "language": "Put the silver phone with black screen atop the small green and silver stand."
+      },
+      {
+        "episode": 27,
+        "seed": 100042,
+        "language": "Lift the phone with smooth glass front onto the light brown phonestand."
+      },
+      {
+        "episode": 28,
+        "seed": 100043,
+        "language": "Put the phone with smooth glass front atop the metal adjustable phone clamp."
+      },
+      {
+        "episode": 29,
+        "seed": 100044,
+        "language": "Carry the phone with black touchscreen to the metal adjustable phone clamp."
+      },
+      {
+        "episode": 30,
+        "seed": 100046,
+        "language": "Move the black phone onto the dark green holder with clamp."
+      },
+      {
+        "episode": 31,
+        "seed": 100047,
+        "language": "Move the smooth black phone onto the small plastic phonestand."
+      },
+      {
+        "episode": 32,
+        "seed": 100048,
+        "language": "Take the phone with smooth back panel to the angled holder for phones."
+      },
+      {
+        "episode": 33,
+        "seed": 100049,
+        "language": "Lift the black phone onto the angled holder for phones."
+      },
+      {
+        "episode": 34,
+        "seed": 100050,
+        "language": "Carry the silver-edged phone to the light brown phonestand."
+      },
+      {
+        "episode": 35,
+        "seed": 100053,
+        "language": "Put the palm-sized black and white phone atop the dark green holder with clamp."
+      },
+      {
+        "episode": 36,
+        "seed": 100054,
+        "language": "Lift the black shiny rectangle phone onto the metal adjustable phone clamp."
+      },
+      {
+        "episode": 37,
+        "seed": 100057,
+        "language": "Carry the lightweight phone to the small green and silver stand."
+      },
+      {
+        "episode": 38,
+        "seed": 100058,
+        "language": "Lift the sleek rectangular phone onto the green phone rack."
+      },
+      {
+        "episode": 39,
+        "seed": 100060,
+        "language": "Move the black phone onto the green plastic holder."
+      },
+      {
+        "episode": 40,
+        "seed": 100061,
+        "language": "Lift the rectangular phone onto the green phone rack."
+      },
+      {
+        "episode": 41,
+        "seed": 100062,
+        "language": "Lift the thin phone with smooth texture onto the compact adjustable phone holder."
+      },
+      {
+        "episode": 42,
+        "seed": 100064,
+        "language": "Move the thin metallic phone onto the light brown phone holder."
+      },
+      {
+        "episode": 43,
+        "seed": 100066,
+        "language": "Carry the glass-front black phone to the phonestand with slot."
+      },
+      {
+        "episode": 44,
+        "seed": 100067,
+        "language": "Lift the phone with smooth back panel onto the light brown phonestand."
+      },
+      {
+        "episode": 45,
+        "seed": 100069,
+        "language": "Carry the black shiny rectangle phone to the phonestand with silver bar."
+      },
+      {
+        "episode": 46,
+        "seed": 100070,
+        "language": "Carry the sleek black-faced smartphone to the phonestand with smooth texture."
+      },
+      {
+        "episode": 47,
+        "seed": 100071,
+        "language": "Move the sleek black-faced smartphone onto the phone holder with cutout underneath."
+      },
+      {
+        "episode": 48,
+        "seed": 100072,
+        "language": "Take the phone with smooth glass front to the phonestand with slot."
+      },
+      {
+        "episode": 49,
+        "seed": 100073,
+        "language": "Put the phone with smooth glass front atop the light brown phonestand."
+      },
+      {
+        "episode": 50,
+        "seed": 100074,
+        "language": "Move the phone with smooth glossy screen onto the phonestand with curved edges."
+      },
+      {
+        "episode": 51,
+        "seed": 100076,
+        "language": "Take the glass and metal smartphone to the angled green phone support."
+      },
+      {
+        "episode": 52,
+        "seed": 100077,
+        "language": "Put the multi-camera black phone atop the curved phonestand with phone slot."
+      },
+      {
+        "episode": 53,
+        "seed": 100078,
+        "language": "Put the multi-camera black phone atop the compact adjustable phone holder."
+      },
+      {
+        "episode": 54,
+        "seed": 100079,
+        "language": "Move the phone with digital display onto the dark green holder with clamp."
+      },
+      {
+        "episode": 55,
+        "seed": 100080,
+        "language": "Take the flat phone to the smooth brown phone holder."
+      },
+      {
+        "episode": 56,
+        "seed": 100081,
+        "language": "Take the phone featuring glass and silver frame to the small plastic phonestand."
+      },
+      {
+        "episode": 57,
+        "seed": 100082,
+        "language": "Put the phone with smooth back panel atop the phonestand with smooth texture."
+      },
+      {
+        "episode": 58,
+        "seed": 100083,
+        "language": "Carry the metallic phone with glass screen front to the phonestand with smooth texture."
+      },
+      {
+        "episode": 59,
+        "seed": 100084,
+        "language": "Move the flat phone onto the phonestand with smooth texture."
+      },
+      {
+        "episode": 60,
+        "seed": 100085,
+        "language": "Move the phone with screen and side buttons onto the light brown phonestand."
+      },
+      {
+        "episode": 61,
+        "seed": 100086,
+        "language": "Carry the phone with glass front and back to the curved phonestand with phone slot."
+      },
+      {
+        "episode": 62,
+        "seed": 100087,
+        "language": "Lift the phone with buttons and screen onto the phonestand for holding phones."
+      },
+      {
+        "episode": 63,
+        "seed": 100089,
+        "language": "Move the glass and metal smartphone onto the curved phonestand with phone slot."
+      },
+      {
+        "episode": 64,
+        "seed": 100090,
+        "language": "Take the smooth black phone to the compact adjustable phone holder."
+      },
+      {
+        "episode": 65,
+        "seed": 100091,
+        "language": "Move the silver phone onto the light brown phone holder."
+      },
+      {
+        "episode": 66,
+        "seed": 100092,
+        "language": "Put the compact phone with shiny texture atop the phonestand with curved edges."
+      },
+      {
+        "episode": 67,
+        "seed": 100094,
+        "language": "Take the palm-sized phone to the phone holder with cutout underneath."
+      },
+      {
+        "episode": 68,
+        "seed": 100095,
+        "language": "Lift the black phone onto the phonestand with slot."
+      },
+      {
+        "episode": 69,
+        "seed": 100096,
+        "language": "Put the palm-sized black and white phone atop the phonestand with slot."
+      },
+      {
+        "episode": 70,
+        "seed": 100097,
+        "language": "Put the rectangular phone atop the small plastic phonestand."
+      },
+      {
+        "episode": 71,
+        "seed": 100098,
+        "language": "Move the phone with black touchscreen onto the phonestand with green hooks."
+      },
+      {
+        "episode": 72,
+        "seed": 100099,
+        "language": "Put the phone with screen and side buttons atop the metal adjustable phone clamp."
+      },
+      {
+        "episode": 73,
+        "seed": 100101,
+        "language": "Lift the rectangle-shaped communication phone onto the angled holder for phones."
+      },
+      {
+        "episode": 74,
+        "seed": 100102,
+        "language": "Carry the phone with glass front and back to the phone holder with cutout underneath."
+      },
+      {
+        "episode": 75,
+        "seed": 100103,
+        "language": "Lift the black front phone with silver sides onto the phonestand with green hooks."
+      },
+      {
+        "episode": 76,
+        "seed": 100104,
+        "language": "Lift the phone with digital display onto the angled holder for phones."
+      },
+      {
+        "episode": 77,
+        "seed": 100105,
+        "language": "Lift the phone with metallic body onto the green plastic holder."
+      },
+      {
+        "episode": 78,
+        "seed": 100108,
+        "language": "Lift the metallic phone with glass screen front onto the compact plastic phonestand."
+      },
+      {
+        "episode": 79,
+        "seed": 100109,
+        "language": "Lift the black phone onto the small plastic phonestand."
+      },
+      {
+        "episode": 80,
+        "seed": 100110,
+        "language": "Lift the silver phone with black screen onto the phonestand with smooth texture."
+      },
+      {
+        "episode": 81,
+        "seed": 100111,
+        "language": "Put the phone with black touchscreen atop the curved phonestand with phone slot."
+      },
+      {
+        "episode": 82,
+        "seed": 100112,
+        "language": "Move the glass-front black phone onto the angled holder for phones."
+      },
+      {
+        "episode": 83,
+        "seed": 100113,
+        "language": "Carry the phone with smooth back panel to the angled holder for phones."
+      },
+      {
+        "episode": 84,
+        "seed": 100114,
+        "language": "Carry the smooth black phone to the phonestand with green hooks."
+      },
+      {
+        "episode": 85,
+        "seed": 100116,
+        "language": "Lift the palm-sized black and white phone onto the phonestand with slot."
+      },
+      {
+        "episode": 86,
+        "seed": 100117,
+        "language": "Take the glass-faced phone to the green phone rack."
+      },
+      {
+        "episode": 87,
+        "seed": 100118,
+        "language": "Carry the compact phone with flat design to the phonestand with silver bar."
+      },
+      {
+        "episode": 88,
+        "seed": 100119,
+        "language": "Lift the phone for calls and apps onto the light brown phonestand."
+      },
+      {
+        "episode": 89,
+        "seed": 100120,
+        "language": "Take the lightweight phone to the small green and silver stand."
+      },
+      {
+        "episode": 90,
+        "seed": 100121,
+        "language": "Take the glass-front black phone to the dark green holder with clamp."
+      },
+      {
+        "episode": 91,
+        "seed": 100122,
+        "language": "Put the phone with smooth back panel atop the light brown phone holder."
+      },
+      {
+        "episode": 92,
+        "seed": 100124,
+        "language": "Take the palm-sized phone to the small plastic phonestand."
+      },
+      {
+        "episode": 93,
+        "seed": 100125,
+        "language": "Take the thin phone with smooth texture to the light brown phonestand."
+      },
+      {
+        "episode": 94,
+        "seed": 100126,
+        "language": "Lift the metallic phone with glass screen front onto the compact plastic phonestand."
+      },
+      {
+        "episode": 95,
+        "seed": 100128,
+        "language": "Carry the glass-faced phone to the compact phonestand."
+      },
+      {
+        "episode": 96,
+        "seed": 100129,
+        "language": "Carry the metallic phone with glass screen front to the green phone rack."
+      },
+      {
+        "episode": 97,
+        "seed": 100130,
+        "language": "Take the phone featuring glass and silver frame to the angled green phone support."
+      },
+      {
+        "episode": 98,
+        "seed": 100132,
+        "language": "Carry the sleek rectangular phone to the flat base phonestand."
+      },
+      {
+        "episode": 99,
+        "seed": 100133,
+        "language": "Put the silver-edged phone atop the metal adjustable phone clamp."
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "first20",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_bn/place_phone_stand",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_bn__place_phone_stand.json",
+    "descriptor_sha256": "a179627293ab716fc40a615e57d570de0b3d88a44545611db5929213844274ef",
+    "original_job": "hist50_expanded_bn__place_phone_stand"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}

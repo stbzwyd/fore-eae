@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-12T02:17:17.240609+00:00",
+  "jobs": 40,
+  "episodes": 2400,
+  "unique_scenes": 480,
+  "cpu_only": true,
+  "models": {
+    "B0": {
+      "launcher": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/hard_pool_20261105/launch.py",
+      "interface": "raw_prefix",
+      "service": "plain",
+      "variant": "base"
+    },
+    "expanded_plain": {
+      "launcher": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/launch_job.py",
+      "interface": "raw_prefix",
+      "service": "coverage",
+      "variant": "check"
+    },
+    "expanded_bn": {
+      "launcher": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/launch_job.py",
+      "interface": "bottleneck",
+      "service": "coverage",
+      "variant": "check"
+    },
+    "P9000": {
+      "launcher": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/launch_job.py",
+      "interface": "raw_prefix",
+      "service": "coverage",
+      "variant": "check"
+    },
+    "bn9000": {
+      "launcher": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/launch_job.py",
+      "interface": "bottleneck",
+      "service": "coverage",
+      "variant": "check"
+    }
+  },
+  "source_sha256": {
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_launch.py": "8a1e878562333fa74211fefeefd8bc606c2c390793a4db9cd9d39f6ff006a464",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/eae_run.py": "c68b59ec7078023ec7e7fa7c4fccbcc7b37fcd9d969133c2fdc3c595b07c0049",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/hard_pool_20261105/launch.py": "d2e2dd5da1348fe6215808f93a597c1061d477b14a005e7c5ce471474e27d5a2",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/coverage_20261109/launch_job.py": "d6985093af99f0a6486aa883dd6265d95a1b6956bef0a9e261b6ae942acb87ae",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/coverage_20261109/serve_coverage.py": "c660ea2e629802b42925f868ee0e7921d8390efc9e1bfc62bdc7e0c439476539",
+    "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/scaleup_20261104/serve_scale.py": "5443bfed587a826fbd4ab6b09014983170de07bc4cd1225fa959214ae9941792"
+  },
+  "checks": [
+    "unique 2400 model/scenes",
+    "exact frozen main_rest SHA",
+    "same task fixed host across all five models",
+    "checkpoint assets ready",
+    "core original worker/noise/scene text/task limits",
+    "effective B0 base config",
+    "physical existing Python",
+    "new modules syntax"
+  ]
+}

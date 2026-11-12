@@ -1,0 +1,554 @@
+{
+  "name": "hist100_expanded_plain__lift_pot__first20",
+  "model": "expanded_plain",
+  "task": "lift_pot",
+  "interface": "raw_prefix",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_x100_20261112/results/expanded_plain/lift_pot/first20",
+  "stage": "first20",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/lift_pot.json",
+    "sha256": "36de37bb9bcbc136cd6000365ac30c2e36aa9eef66a1d33d362f54fedf3e00d2",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Lift the medium kitchenpot made of metal up together"
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Hold and raise the kitchenpot with smooth exterior together"
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Grab the cylindrical kitchenpot and lift it up"
+      },
+      {
+        "episode": 3,
+        "seed": 100005,
+        "language": "Lift the gray cylindrical metal kitchenpot carefully using both arms."
+      },
+      {
+        "episode": 4,
+        "seed": 100009,
+        "language": "Hold the kitchenpot with smooth exterior firmly and lift it"
+      },
+      {
+        "episode": 5,
+        "seed": 100012,
+        "language": "Lift the medium kitchenpot made of metal steadily using arms"
+      },
+      {
+        "episode": 6,
+        "seed": 100014,
+        "language": "Use arms to lift the gray kitchenpot upward"
+      },
+      {
+        "episode": 7,
+        "seed": 100019,
+        "language": "Raise the medium-sized kitchenpot together using arms"
+      },
+      {
+        "episode": 8,
+        "seed": 100020,
+        "language": "Lift the smooth gray kitchenpot using both arms now."
+      },
+      {
+        "episode": 9,
+        "seed": 100022,
+        "language": "Hold the smooth gray kitchenpot with both arms"
+      },
+      {
+        "episode": 10,
+        "seed": 100024,
+        "language": "Grab the round kitchenpot with handles and lift it up"
+      },
+      {
+        "episode": 11,
+        "seed": 100028,
+        "language": "Secure the kitchenpot for boiling and cooking and lift upward."
+      },
+      {
+        "episode": 12,
+        "seed": 100029,
+        "language": "Bring the round kitchenpot with handles up together"
+      },
+      {
+        "episode": 13,
+        "seed": 100030,
+        "language": "With arms, raise the gray cylindrical metal kitchenpot upward slowly."
+      },
+      {
+        "episode": 14,
+        "seed": 100032,
+        "language": "Raise the gray cylindrical metal kitchenpot steadily using arms"
+      },
+      {
+        "episode": 15,
+        "seed": 100037,
+        "language": "Secure the cooking kitchenpot with side grips and lift upward."
+      },
+      {
+        "episode": 16,
+        "seed": 100039,
+        "language": "Pick up the gray cylindrical metal kitchenpot with careful lifting"
+      },
+      {
+        "episode": 17,
+        "seed": 100044,
+        "language": "Lift the metal kitchenpot up using your arms"
+      },
+      {
+        "episode": 18,
+        "seed": 100045,
+        "language": "Raise the kitchenpot for boiling and cooking with strong support"
+      },
+      {
+        "episode": 19,
+        "seed": 100047,
+        "language": "Pick up the gray cylindrical metal kitchenpot with both arms"
+      },
+      {
+        "episode": 20,
+        "seed": 100048,
+        "language": "Lift the metal kitchenpot steadily using arms"
+      },
+      {
+        "episode": 21,
+        "seed": 100049,
+        "language": "Take hold of the medium-sized kitchenpot and lift up"
+      },
+      {
+        "episode": 22,
+        "seed": 100050,
+        "language": "Lift the medium kitchenpot made of metal upward with both arms"
+      },
+      {
+        "episode": 23,
+        "seed": 100051,
+        "language": "Hold the medium-sized kitchenpot firmly and move upward."
+      },
+      {
+        "episode": 24,
+        "seed": 100053,
+        "language": "Securely lift the cooking kitchenpot with side grips together"
+      },
+      {
+        "episode": 25,
+        "seed": 100058,
+        "language": "Grasp the round kitchenpot with handles and elevate together."
+      },
+      {
+        "episode": 26,
+        "seed": 100064,
+        "language": "Hold the gray cylindrical metal kitchenpot firmly, then lift."
+      },
+      {
+        "episode": 27,
+        "seed": 100068,
+        "language": "Bring the medium kitchenpot made of metal up together"
+      },
+      {
+        "episode": 28,
+        "seed": 100071,
+        "language": "Lift the gray cylindrical metal kitchenpot upward and hold it"
+      },
+      {
+        "episode": 29,
+        "seed": 100076,
+        "language": "Raise the gray cylindrical metal kitchenpot using both arms"
+      },
+      {
+        "episode": 30,
+        "seed": 100079,
+        "language": "Raise the gray cylindrical metal kitchenpot evenly with arms"
+      },
+      {
+        "episode": 31,
+        "seed": 100080,
+        "language": "Raise the cylindrical kitchenpot with strong support"
+      },
+      {
+        "episode": 32,
+        "seed": 100083,
+        "language": "Grab the dark gray stove kitchenpot and lift it up"
+      },
+      {
+        "episode": 33,
+        "seed": 100093,
+        "language": "Place hands on the dark gray stove kitchenpot, then lift."
+      },
+      {
+        "episode": 34,
+        "seed": 100095,
+        "language": "Both arms lift the dark gray stove kitchenpot upright"
+      },
+      {
+        "episode": 35,
+        "seed": 100096,
+        "language": "Securely lift the kitchenpot for boiling and cooking together"
+      },
+      {
+        "episode": 36,
+        "seed": 100099,
+        "language": "Lift the cylindrical kitchenpot steadily using arms"
+      },
+      {
+        "episode": 37,
+        "seed": 100101,
+        "language": "Grab the metal kitchenpot and lift it up"
+      },
+      {
+        "episode": 38,
+        "seed": 100102,
+        "language": "Bring the kitchenpot for boiling and cooking up together"
+      },
+      {
+        "episode": 39,
+        "seed": 100104,
+        "language": "Raise the smooth gray kitchenpot together with arms"
+      },
+      {
+        "episode": 40,
+        "seed": 100106,
+        "language": "Lift the smooth gray kitchenpot upward and hold it"
+      },
+      {
+        "episode": 41,
+        "seed": 100108,
+        "language": "Take hold of the smooth gray kitchenpot and lift up"
+      },
+      {
+        "episode": 42,
+        "seed": 100110,
+        "language": "Lift the metal kitchenpot carefully using arms"
+      },
+      {
+        "episode": 43,
+        "seed": 100111,
+        "language": "Hold the kitchenpot with smooth exterior firmly and lift it"
+      },
+      {
+        "episode": 44,
+        "seed": 100118,
+        "language": "Raise and hold the metal kitchenpot together"
+      },
+      {
+        "episode": 45,
+        "seed": 100123,
+        "language": "Grab the kitchenpot for boiling and cooking and lift together"
+      },
+      {
+        "episode": 46,
+        "seed": 100125,
+        "language": "With arms, raise the cylindrical kitchenpot upward slowly."
+      },
+      {
+        "episode": 47,
+        "seed": 100126,
+        "language": "Hold the dark gray stove kitchenpot and lift upward"
+      },
+      {
+        "episode": 48,
+        "seed": 100130,
+        "language": "Raise the cooking kitchenpot with side grips with strong support"
+      },
+      {
+        "episode": 49,
+        "seed": 100131,
+        "language": "Lift the metal kitchenpot carefully using both arms."
+      },
+      {
+        "episode": 50,
+        "seed": 100136,
+        "language": "Hold the gray cylindrical metal kitchenpot firmly, then lift."
+      },
+      {
+        "episode": 51,
+        "seed": 100139,
+        "language": "Raise the cooking kitchenpot with side grips together with arms"
+      },
+      {
+        "episode": 52,
+        "seed": 100143,
+        "language": "Carry the dark gray stove kitchenpot securely using arms"
+      },
+      {
+        "episode": 53,
+        "seed": 100144,
+        "language": "Lift the dark gray stove kitchenpot carefully using arms"
+      },
+      {
+        "episode": 54,
+        "seed": 100145,
+        "language": "Lift the kitchenpot with smooth exterior upward with both arms"
+      },
+      {
+        "episode": 55,
+        "seed": 100146,
+        "language": "Lift the gray kitchenpot up together"
+      },
+      {
+        "episode": 56,
+        "seed": 100147,
+        "language": "Raise the medium kitchenpot made of metal evenly with arms"
+      },
+      {
+        "episode": 57,
+        "seed": 100153,
+        "language": "Raise and hold the round kitchenpot with handles together"
+      },
+      {
+        "episode": 58,
+        "seed": 100156,
+        "language": "Lift the kitchenpot with smooth exterior up using your arms"
+      },
+      {
+        "episode": 59,
+        "seed": 100160,
+        "language": "Lift the metal kitchenpot carefully using both arms."
+      },
+      {
+        "episode": 60,
+        "seed": 100162,
+        "language": "Hold the kitchenpot for boiling and cooking firmly and lift it"
+      },
+      {
+        "episode": 61,
+        "seed": 100169,
+        "language": "Raise the kitchenpot for boiling and cooking using both arms"
+      },
+      {
+        "episode": 62,
+        "seed": 100172,
+        "language": "Raise the kitchenpot for boiling and cooking upward with both hands"
+      },
+      {
+        "episode": 63,
+        "seed": 100177,
+        "language": "Both arms lift the kitchenpot with smooth exterior upright"
+      },
+      {
+        "episode": 64,
+        "seed": 100180,
+        "language": "Carry the gray cylindrical metal kitchenpot securely using arms"
+      },
+      {
+        "episode": 65,
+        "seed": 100182,
+        "language": "Lift the medium-sized kitchenpot up using your arms"
+      },
+      {
+        "episode": 66,
+        "seed": 100183,
+        "language": "Support the kitchenpot for boiling and cooking and raise it upward"
+      },
+      {
+        "episode": 67,
+        "seed": 100184,
+        "language": "Grip the gray cylindrical metal kitchenpot firmly and lift"
+      },
+      {
+        "episode": 68,
+        "seed": 100186,
+        "language": "Pick up the dark gray stove kitchenpot with careful lifting"
+      },
+      {
+        "episode": 69,
+        "seed": 100188,
+        "language": "Raise the cylindrical kitchenpot using both arms"
+      },
+      {
+        "episode": 70,
+        "seed": 100190,
+        "language": "Take hold of the medium-sized kitchenpot and lift up"
+      },
+      {
+        "episode": 71,
+        "seed": 100191,
+        "language": "Pick up the gray kitchenpot with both arms"
+      },
+      {
+        "episode": 72,
+        "seed": 100196,
+        "language": "Hold the cylindrical kitchenpot firmly and move upward."
+      },
+      {
+        "episode": 73,
+        "seed": 100197,
+        "language": "Both arms lift the kitchenpot for boiling and cooking upright"
+      },
+      {
+        "episode": 74,
+        "seed": 100201,
+        "language": "Lift the cooking kitchenpot with side grips upward with both arms"
+      },
+      {
+        "episode": 75,
+        "seed": 100209,
+        "language": "Hold and raise the gray cylindrical metal kitchenpot together"
+      },
+      {
+        "episode": 76,
+        "seed": 100210,
+        "language": "Raise the cylindrical kitchenpot evenly with arms"
+      },
+      {
+        "episode": 77,
+        "seed": 100212,
+        "language": "Grab the cylindrical kitchenpot and lift it up"
+      },
+      {
+        "episode": 78,
+        "seed": 100213,
+        "language": "Lift the gray cylindrical metal kitchenpot up using your arms"
+      },
+      {
+        "episode": 79,
+        "seed": 100214,
+        "language": "Both arms lift the cooking kitchenpot with side grips upright"
+      },
+      {
+        "episode": 80,
+        "seed": 100215,
+        "language": "Raise the cylindrical kitchenpot using both arms"
+      },
+      {
+        "episode": 81,
+        "seed": 100217,
+        "language": "Grab the medium-sized kitchenpot and lift together"
+      },
+      {
+        "episode": 82,
+        "seed": 100223,
+        "language": "Place hands on the medium kitchenpot made of metal, then lift."
+      },
+      {
+        "episode": 83,
+        "seed": 100226,
+        "language": "Both arms lift the dark gray stove kitchenpot upright"
+      },
+      {
+        "episode": 84,
+        "seed": 100227,
+        "language": "Hold the kitchenpot for boiling and cooking firmly and lift it"
+      },
+      {
+        "episode": 85,
+        "seed": 100231,
+        "language": "Lift the gray kitchenpot carefully using arms"
+      },
+      {
+        "episode": 86,
+        "seed": 100232,
+        "language": "Lift the kitchenpot for boiling and cooking carefully using arms"
+      },
+      {
+        "episode": 87,
+        "seed": 100233,
+        "language": "Bring the kitchenpot with smooth exterior up together"
+      },
+      {
+        "episode": 88,
+        "seed": 100234,
+        "language": "Lift the metal kitchenpot using both arms now."
+      },
+      {
+        "episode": 89,
+        "seed": 100236,
+        "language": "Raise the cooking kitchenpot with side grips upward with both hands"
+      },
+      {
+        "episode": 90,
+        "seed": 100237,
+        "language": "Secure the kitchenpot with smooth exterior and lift it up"
+      },
+      {
+        "episode": 91,
+        "seed": 100238,
+        "language": "Grab the medium kitchenpot made of metal and lift it upwards"
+      },
+      {
+        "episode": 92,
+        "seed": 100250,
+        "language": "Grasp the round kitchenpot with handles and elevate together."
+      },
+      {
+        "episode": 93,
+        "seed": 100253,
+        "language": "Bring the medium kitchenpot made of metal up together"
+      },
+      {
+        "episode": 94,
+        "seed": 100255,
+        "language": "Hold and raise the kitchenpot with smooth exterior together"
+      },
+      {
+        "episode": 95,
+        "seed": 100257,
+        "language": "Hold the medium kitchenpot made of metal with both arms"
+      },
+      {
+        "episode": 96,
+        "seed": 100260,
+        "language": "Lift the gray cylindrical metal kitchenpot carefully using arms"
+      },
+      {
+        "episode": 97,
+        "seed": 100262,
+        "language": "Raise the gray kitchenpot using both arms"
+      },
+      {
+        "episode": 98,
+        "seed": 100263,
+        "language": "Lift the medium-sized kitchenpot carefully using arms"
+      },
+      {
+        "episode": 99,
+        "seed": 100264,
+        "language": "Raise the smooth gray kitchenpot evenly with arms"
+      }
+    ]
+  },
+  "noise_contract": "np.default_rng(SeedSequence([42,scene_seed,original_episode_index,call])).standard_normal((50,32)).astype(float32)",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 58300,
+  "coverage_group": "HISTORICAL50_X100",
+  "coverage_panel": "first20",
+  "assigned_host": "a100-1",
+  "reuse_first20": {
+    "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/results/expanded_plain/lift_pot",
+    "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/scaleup50_reuse_20261110/descriptors/hist50_expanded_plain__lift_pot.json",
+    "descriptor_sha256": "2ba6c47795293310307e21bde52ccbe3fa7955c79fceb65d8e7e48f1e41e8fbd",
+    "original_job": "hist50_expanded_plain__lift_pot"
+  },
+  "purpose": "Complete exact historical50x100 without rerunning old completed episodes; first20 discovery then frozen-task final80 confirmation"
+}
