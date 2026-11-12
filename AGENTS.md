@@ -198,3 +198,9 @@ hard先集中3任务（beat_block_hammer、blocks_ranking_size、move_can_pot）
 <!-- user-exec25-priority-20261111 -->
 用户明确执行G4 `claude-pause-scaleup50-exec50-20261111`，覆盖14:20冻结中历史50×20继续及截止守护的安排。`scaleup50_reuse_20261110`全部未完成execute50作业PAUSED_BY_USER，按精确PID停止自有进程；完成场次、MANIFEST、日志全部保留，暂停守护/自动重启。×100待诊断结果与后续明确决定，不自行扩面。
 新增唯一授权评测为`exec25_oldscene_20261111`：B0 / expanded_plain / expanded_bn，core8旧场景ep0–19，3×160=480场；同任务三模型同节点。仅execute_steps改为25，checkpoint、旧场景、任务级指令、去噪10、horizon50、历史noise规则和任务step_limit均保持。先确认实际calls.command_index间隔25，再自动放行登记作业。其余训练/结构/seed冻结不变。完成后自动生成三模型逐任务/20和总分/160、配对胜负及CI、并列同场景execute50结果；保留原core160新场景结果，不混协议。
+
+
+## 2026-11-12 用户要求：原core场景池独立复核
+<!-- user-core-independent-confirm-20261112 -->
+用户要求回到原core场景检查先前执行提升，按G4 `claude-core-mainrest480-confirm-20261112` 使用同一场景池main_rest ep40–99，B0/扩大plain/扩大bn/P9000/bn9000各480场，共2400。沿用原core执行器/指令/噪声/各任务实际步数上限/execute25，不训练。同任务五模型同节点，只用真空卡；新目录，不覆盖原core160或旧场景execute25结果。主比较扩大和小数据两对各自报告；合并bootstrap共享场景索引，不能把相同场景的两组模型差当独立场景。
+旧场景execute25已480/480完成（B0100、plain113、bn110，各/160）。其它冻结继续。自动审批拒绝本轮同时恢复50×100，故本轮只执行core复核；历史execute50及×100保持PAUSED_BY_USER，不因G4较早恢复文字自动拉起。

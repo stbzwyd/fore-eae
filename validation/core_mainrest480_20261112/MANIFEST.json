@@ -1,0 +1,1155 @@
+{
+  "authorization": "claude-core-mainrest480-confirm-20261112",
+  "group": "CORE_MAINREST",
+  "jobs": [
+    {
+      "name": "coremainrest_B0__beat_block_hammer",
+      "model": "B0",
+      "task": "beat_block_hammer",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        0,
+        0
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__beat_block_hammer/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_plain__beat_block_hammer",
+      "model": "expanded_plain",
+      "task": "beat_block_hammer",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        0,
+        1
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__beat_block_hammer/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_bn__beat_block_hammer",
+      "model": "expanded_bn",
+      "task": "beat_block_hammer",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        0,
+        2
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__beat_block_hammer/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_P9000__beat_block_hammer",
+      "model": "P9000",
+      "task": "beat_block_hammer",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        0,
+        3
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__beat_block_hammer/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_bn9000__beat_block_hammer",
+      "model": "bn9000",
+      "task": "beat_block_hammer",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        0,
+        4
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__beat_block_hammer.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__beat_block_hammer/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__beat_block_hammer.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_B0__blocks_ranking_size",
+      "model": "B0",
+      "task": "blocks_ranking_size",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        1,
+        0
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__blocks_ranking_size/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_plain__blocks_ranking_size",
+      "model": "expanded_plain",
+      "task": "blocks_ranking_size",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        1,
+        1
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__blocks_ranking_size/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_bn__blocks_ranking_size",
+      "model": "expanded_bn",
+      "task": "blocks_ranking_size",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        1,
+        2
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__blocks_ranking_size/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_P9000__blocks_ranking_size",
+      "model": "P9000",
+      "task": "blocks_ranking_size",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        1,
+        3
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__blocks_ranking_size/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_bn9000__blocks_ranking_size",
+      "model": "bn9000",
+      "task": "blocks_ranking_size",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        1,
+        4
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__blocks_ranking_size.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__blocks_ranking_size/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_B0__click_alarmclock",
+      "model": "B0",
+      "task": "click_alarmclock",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        2,
+        0
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__click_alarmclock/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_plain__click_alarmclock",
+      "model": "expanded_plain",
+      "task": "click_alarmclock",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        2,
+        1
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__click_alarmclock/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_bn__click_alarmclock",
+      "model": "expanded_bn",
+      "task": "click_alarmclock",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        2,
+        2
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__click_alarmclock/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_P9000__click_alarmclock",
+      "model": "P9000",
+      "task": "click_alarmclock",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        2,
+        3
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__click_alarmclock/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_bn9000__click_alarmclock",
+      "model": "bn9000",
+      "task": "click_alarmclock",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        2,
+        4
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__click_alarmclock.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__click_alarmclock/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_B0__click_bell",
+      "model": "B0",
+      "task": "click_bell",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        3,
+        0
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__click_bell/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_plain__click_bell",
+      "model": "expanded_plain",
+      "task": "click_bell",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        3,
+        1
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__click_bell/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_bn__click_bell",
+      "model": "expanded_bn",
+      "task": "click_bell",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        3,
+        2
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__click_bell/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_P9000__click_bell",
+      "model": "P9000",
+      "task": "click_bell",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        3,
+        3
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__click_bell/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_bn9000__click_bell",
+      "model": "bn9000",
+      "task": "click_bell",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        3,
+        4
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__click_bell.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__click_bell/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_B0__handover_block",
+      "model": "B0",
+      "task": "handover_block",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        4,
+        0
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__handover_block/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_plain__handover_block",
+      "model": "expanded_plain",
+      "task": "handover_block",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        4,
+        1
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__handover_block/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_bn__handover_block",
+      "model": "expanded_bn",
+      "task": "handover_block",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        4,
+        2
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__handover_block/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_P9000__handover_block",
+      "model": "P9000",
+      "task": "handover_block",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        4,
+        3
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__handover_block/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_bn9000__handover_block",
+      "model": "bn9000",
+      "task": "handover_block",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        4,
+        4
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__handover_block.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__handover_block/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__handover_block.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_B0__move_can_pot",
+      "model": "B0",
+      "task": "move_can_pot",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        5,
+        0
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__move_can_pot/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_plain__move_can_pot",
+      "model": "expanded_plain",
+      "task": "move_can_pot",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        5,
+        1
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__move_can_pot/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_bn__move_can_pot",
+      "model": "expanded_bn",
+      "task": "move_can_pot",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        5,
+        2
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__move_can_pot/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_P9000__move_can_pot",
+      "model": "P9000",
+      "task": "move_can_pot",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        5,
+        3
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__move_can_pot/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_bn9000__move_can_pot",
+      "model": "bn9000",
+      "task": "move_can_pot",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        5,
+        4
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__move_can_pot.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__move_can_pot/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__move_can_pot.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_B0__move_pillbottle_pad",
+      "model": "B0",
+      "task": "move_pillbottle_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        6,
+        0
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__move_pillbottle_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_plain__move_pillbottle_pad",
+      "model": "expanded_plain",
+      "task": "move_pillbottle_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        6,
+        1
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__move_pillbottle_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_bn__move_pillbottle_pad",
+      "model": "expanded_bn",
+      "task": "move_pillbottle_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        6,
+        2
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__move_pillbottle_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_P9000__move_pillbottle_pad",
+      "model": "P9000",
+      "task": "move_pillbottle_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        6,
+        3
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__move_pillbottle_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_bn9000__move_pillbottle_pad",
+      "model": "bn9000",
+      "task": "move_pillbottle_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        6,
+        4
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-3",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__move_pillbottle_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__move_pillbottle_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__move_pillbottle_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_B0__move_stapler_pad",
+      "model": "B0",
+      "task": "move_stapler_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        7,
+        0
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__move_stapler_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_B0__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_plain__move_stapler_pad",
+      "model": "expanded_plain",
+      "task": "move_stapler_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        7,
+        1
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__move_stapler_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_plain__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_expanded_bn__move_stapler_pad",
+      "model": "expanded_bn",
+      "task": "move_stapler_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        7,
+        2
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__move_stapler_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_expanded_bn__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_P9000__move_stapler_pad",
+      "model": "P9000",
+      "task": "move_stapler_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        7,
+        3
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__move_stapler_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_P9000__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "coremainrest_bn9000__move_stapler_pad",
+      "model": "bn9000",
+      "task": "move_stapler_pad",
+      "group": "CORE_MAINREST",
+      "panel": "core_mainrest480",
+      "kind": "e1",
+      "priority": [
+        7,
+        4
+      ],
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__move_stapler_pad.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__move_stapler_pad/summary.json",
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "command": [
+        "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/descriptors/coremainrest_bn9000__move_stapler_pad.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    }
+  ],
+  "models": [
+    "B0",
+    "expanded_plain",
+    "expanded_bn",
+    "P9000",
+    "bn9000"
+  ],
+  "task_hosts": {
+    "beat_block_hammer": "a100-3",
+    "blocks_ranking_size": "a100-1",
+    "click_alarmclock": "a100-2",
+    "click_bell": "a100-3",
+    "handover_block": "a100-1",
+    "move_can_pot": "a100-2",
+    "move_pillbottle_pad": "a100-3",
+    "move_stapler_pad": "a100-1"
+  },
+  "smoke_job": "coremainrest_B0__beat_block_hammer",
+  "smoke_episode": 40,
+  "episodes_per_job": 60,
+  "episodes_per_model": 480,
+  "total_episodes": 2400,
+  "scene_ready": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/READY.json",
+  "scene_ready_sha256": "62b7cd4b53f95fdf09e7176fc8d2c08e8eb5115e8de5d76010c975fc512a03b4",
+  "scene_manifest": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/MANIFEST.json",
+  "scene_manifest_sha256": "a4b15485fe4d39ad7680da948d86be7e58a64d933b4e0077cce4839b441546d2",
+  "unique_scene_count": 480,
+  "no_training": true,
+  "source_contract": "closed_loop_20261110 core160, including effective B0 base override"
+}

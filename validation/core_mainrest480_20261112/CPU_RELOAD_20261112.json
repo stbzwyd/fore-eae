@@ -1,0 +1,100 @@
+{
+  "utc": "2026-11-12T02:27:34.412641+00:00",
+  "stopped_cpu_only": [
+    {
+      "owner": {
+        "pid": 3751485,
+        "start_ticks": 473185804
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/controller.py",
+        "--supervise",
+        ""
+      ]
+    },
+    {
+      "owner": {
+        "pid": 3751486,
+        "start_ticks": 473185824
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/core_mainrest480_20261112/controller.py",
+        "--run",
+        ""
+      ]
+    }
+  ],
+  "gpu_runners_retained": [
+    {
+      "name": "coremainrest_expanded_plain__click_bell",
+      "owner": {
+        "pid": 3756321,
+        "start_ticks": 473225627
+      },
+      "alive": true
+    },
+    {
+      "name": "coremainrest_expanded_plain__beat_block_hammer",
+      "owner": {
+        "pid": 3755913,
+        "start_ticks": 473222831
+      },
+      "alive": true
+    },
+    {
+      "name": "coremainrest_expanded_bn__click_bell",
+      "owner": {
+        "pid": 3756378,
+        "start_ticks": 473226186
+      },
+      "alive": true
+    },
+    {
+      "name": "coremainrest_expanded_bn__beat_block_hammer",
+      "owner": {
+        "pid": 3755959,
+        "start_ticks": 473223350
+      },
+      "alive": true
+    },
+    {
+      "name": "coremainrest_bn9000__beat_block_hammer",
+      "owner": {
+        "pid": 3756111,
+        "start_ticks": 473224519
+      },
+      "alive": true
+    },
+    {
+      "name": "coremainrest_P9000__beat_block_hammer",
+      "owner": {
+        "pid": 3756005,
+        "start_ticks": 473223881
+      },
+      "alive": true
+    },
+    {
+      "name": "coremainrest_B0__click_bell",
+      "owner": {
+        "pid": 3756232,
+        "start_ticks": 473225067
+      },
+      "alive": true
+    },
+    {
+      "name": "coremainrest_B0__beat_block_hammer",
+      "owner": {
+        "pid": 3751541,
+        "start_ticks": 473186561
+      },
+      "alive": true
+    }
+  ],
+  "reason": "Reload report per-scene reader and terminal ledger callback; no GPU job signalled"
+}

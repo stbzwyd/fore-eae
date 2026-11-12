@@ -1,0 +1,611 @@
+{
+  "utc": "2026-11-12T02:31:08.388394+00:00",
+  "complete": false,
+  "registered_episodes": 2400,
+  "expected_per_model": 480,
+  "completed": {
+    "B0": 5,
+    "expanded_plain": 1,
+    "expanded_bn": 2,
+    "P9000": 0,
+    "bn9000": 0
+  },
+  "successes_on_own_completed": {
+    "B0": 5,
+    "expanded_plain": 1,
+    "expanded_bn": 2,
+    "P9000": 0,
+    "bn9000": 0
+  },
+  "five_model_common_scenes": 0,
+  "terminal_counts": {
+    "NOT_TERMINAL": 40
+  },
+  "terminal_errors": {},
+  "comparisons": {
+    "expanded_bn_minus_expanded_plain": {
+      "n": 1,
+      "a_successes": 1,
+      "b_successes": 1,
+      "wins": 0,
+      "losses": 0,
+      "ties": 1,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "bootstrap": "5000 paired resamples within fixed task"
+    },
+    "bn9000_minus_P9000": {
+      "n": 0
+    },
+    "expanded_bn_minus_B0": {
+      "n": 1,
+      "a_successes": 1,
+      "b_successes": 1,
+      "wins": 0,
+      "losses": 0,
+      "ties": 1,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "bootstrap": "5000 paired resamples within fixed task"
+    }
+  },
+  "pressure_subset": {
+    "expanded_bn_minus_expanded_plain": {
+      "n": 0
+    },
+    "bn9000_minus_P9000": {
+      "n": 0
+    }
+  },
+  "combined_main_rest": {
+    "unique_scenes": 0,
+    "paired_observations": 0
+  },
+  "combined_including_original_core": {
+    "unique_scenes": 160,
+    "paired_observations": 320,
+    "delta_pp": 10.9375,
+    "ci95_pp": [
+      5.625,
+      16.25
+    ],
+    "bootstrap": "5000 within-task scene resamples; both model-pair differences carried together for each sampled scene. This is not 960/1280 independent scenes."
+  },
+  "progress": [
+    {
+      "name": "coremainrest_B0__beat_block_hammer",
+      "model": "B0",
+      "task": "beat_block_hammer",
+      "completed": 5,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_expanded_plain__beat_block_hammer",
+      "model": "expanded_plain",
+      "task": "beat_block_hammer",
+      "completed": 1,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_expanded_bn__beat_block_hammer",
+      "model": "expanded_bn",
+      "task": "beat_block_hammer",
+      "completed": 1,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_P9000__beat_block_hammer",
+      "model": "P9000",
+      "task": "beat_block_hammer",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_bn9000__beat_block_hammer",
+      "model": "bn9000",
+      "task": "beat_block_hammer",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_B0__blocks_ranking_size",
+      "model": "B0",
+      "task": "blocks_ranking_size",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_expanded_plain__blocks_ranking_size",
+      "model": "expanded_plain",
+      "task": "blocks_ranking_size",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_expanded_bn__blocks_ranking_size",
+      "model": "expanded_bn",
+      "task": "blocks_ranking_size",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_P9000__blocks_ranking_size",
+      "model": "P9000",
+      "task": "blocks_ranking_size",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_bn9000__blocks_ranking_size",
+      "model": "bn9000",
+      "task": "blocks_ranking_size",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_B0__click_alarmclock",
+      "model": "B0",
+      "task": "click_alarmclock",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_expanded_plain__click_alarmclock",
+      "model": "expanded_plain",
+      "task": "click_alarmclock",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_expanded_bn__click_alarmclock",
+      "model": "expanded_bn",
+      "task": "click_alarmclock",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_P9000__click_alarmclock",
+      "model": "P9000",
+      "task": "click_alarmclock",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_bn9000__click_alarmclock",
+      "model": "bn9000",
+      "task": "click_alarmclock",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_B0__click_bell",
+      "model": "B0",
+      "task": "click_bell",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_expanded_plain__click_bell",
+      "model": "expanded_plain",
+      "task": "click_bell",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_expanded_bn__click_bell",
+      "model": "expanded_bn",
+      "task": "click_bell",
+      "completed": 1,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_P9000__click_bell",
+      "model": "P9000",
+      "task": "click_bell",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_bn9000__click_bell",
+      "model": "bn9000",
+      "task": "click_bell",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_B0__handover_block",
+      "model": "B0",
+      "task": "handover_block",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_expanded_plain__handover_block",
+      "model": "expanded_plain",
+      "task": "handover_block",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_expanded_bn__handover_block",
+      "model": "expanded_bn",
+      "task": "handover_block",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_P9000__handover_block",
+      "model": "P9000",
+      "task": "handover_block",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_bn9000__handover_block",
+      "model": "bn9000",
+      "task": "handover_block",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_B0__move_can_pot",
+      "model": "B0",
+      "task": "move_can_pot",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_expanded_plain__move_can_pot",
+      "model": "expanded_plain",
+      "task": "move_can_pot",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_expanded_bn__move_can_pot",
+      "model": "expanded_bn",
+      "task": "move_can_pot",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_P9000__move_can_pot",
+      "model": "P9000",
+      "task": "move_can_pot",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_bn9000__move_can_pot",
+      "model": "bn9000",
+      "task": "move_can_pot",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-2"
+    },
+    {
+      "name": "coremainrest_B0__move_pillbottle_pad",
+      "model": "B0",
+      "task": "move_pillbottle_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_expanded_plain__move_pillbottle_pad",
+      "model": "expanded_plain",
+      "task": "move_pillbottle_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_expanded_bn__move_pillbottle_pad",
+      "model": "expanded_bn",
+      "task": "move_pillbottle_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_P9000__move_pillbottle_pad",
+      "model": "P9000",
+      "task": "move_pillbottle_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_bn9000__move_pillbottle_pad",
+      "model": "bn9000",
+      "task": "move_pillbottle_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-3"
+    },
+    {
+      "name": "coremainrest_B0__move_stapler_pad",
+      "model": "B0",
+      "task": "move_stapler_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_expanded_plain__move_stapler_pad",
+      "model": "expanded_plain",
+      "task": "move_stapler_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_expanded_bn__move_stapler_pad",
+      "model": "expanded_bn",
+      "task": "move_stapler_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_P9000__move_stapler_pad",
+      "model": "P9000",
+      "task": "move_stapler_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    },
+    {
+      "name": "coremainrest_bn9000__move_stapler_pad",
+      "model": "bn9000",
+      "task": "move_stapler_pad",
+      "completed": 0,
+      "expected": 60,
+      "assigned_host": "a100-1"
+    }
+  ],
+  "source_summaries": [
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__beat_block_hammer/summary.json",
+      "complete": false,
+      "episodes": 5
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__beat_block_hammer/summary.json",
+      "complete": false,
+      "episodes": 1
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__beat_block_hammer/summary.json",
+      "complete": false,
+      "episodes": 1
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__beat_block_hammer/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__beat_block_hammer/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__blocks_ranking_size/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__blocks_ranking_size/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__blocks_ranking_size/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__blocks_ranking_size/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__blocks_ranking_size/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__click_alarmclock/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__click_alarmclock/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__click_alarmclock/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__click_alarmclock/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__click_alarmclock/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__click_bell/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__click_bell/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__click_bell/summary.json",
+      "complete": false,
+      "episodes": 1
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__click_bell/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__click_bell/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__handover_block/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__handover_block/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__handover_block/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__handover_block/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__handover_block/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__move_can_pot/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__move_can_pot/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__move_can_pot/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__move_can_pot/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__move_can_pot/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__move_pillbottle_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__move_pillbottle_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__move_pillbottle_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__move_pillbottle_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__move_pillbottle_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__move_stapler_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__move_stapler_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__move_stapler_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__move_stapler_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    },
+    {
+      "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__move_stapler_pad/summary.json",
+      "complete": false,
+      "episodes": 0
+    }
+  ],
+  "original_core_sources": {
+    "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_plain_core/expandedplain_20261109_core_e1_r0/summary.json",
+    "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/expanded_core/expandedbn_20261108_core_e1_r0/summary.json",
+    "P9000": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/results/core/pnext_20261107_9000_e1_r0/summary.json",
+    "bn9000": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bn42_continue_20261106/eval_runtime/results/bnext_20261106_9000_e1_r0/summary.json"
+  },
+  "scope": "Frozen core8 main_rest ep40\u201399, execute25. All main_rest results retained. Original core160 is separately identified; original + new is an expanded estimate, not independent replication."
+}

@@ -245,6 +245,7 @@ def collect():
                 selectivity_eval=[read(p) for p in (E/"validation/selectivity_20261110/nodes").glob("*/CURRENT.json")],
                 scaleup50_reuse_eval=[read(p) for p in (E/"validation/scaleup50_reuse_20261110/nodes").glob("*/CURRENT.json")],
                 exec25_oldscene_eval=[read(p) for p in (E/"validation/exec25_oldscene_20261111/nodes").glob("*/CURRENT.json")],
+                core_mainrest480_eval=[read(p) for p in (E/"validation/core_mainrest480_20261112/nodes").glob("*/CURRENT.json")],
                 unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
                     progress=read(E/'validation/unseen_e0_20261106/PROGRESS.json')),
                 p_continuation=read(E/'training/p_continue_20261107/runtime/CURRENT.json'),
@@ -483,7 +484,7 @@ def coverage_rows(snapshot, now):
 
 def ioq_eval_rows(snapshot, now, group='ioq'):
     """Read the existing shared A100 node receipts; never start eval or SSH."""
-    date = '20261111' if group == 'exec25_oldscene' else '20261110' if group in ('closed_loop','selectivity','scaleup50_reuse') else '20261109'
+    date = '20261112' if group == 'core_mainrest480' else '20261111' if group == 'exec25_oldscene' else '20261110' if group in ('closed_loop','selectivity','scaleup50_reuse') else '20261109'
     queue_root = E/'validation'/f'{group}_{date}'
     snapshot_key = group+'_eval'
     definitions = {j['name']:j for j in read(queue_root/'MANIFEST.json').get('jobs', [])}
@@ -503,7 +504,7 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
             priority = (owner_node, coverage_probe.timestamp(node.get('utc')))
             if name not in selected or priority > selected[name][0]:
                 selected[name] = (priority, node, job)
-    if group == 'exec25_oldscene':
+    if group in ('exec25_oldscene','core_mainrest480'):
         # Registration alone is not a live worker. Show unobserved jobs as waiting.
         for name, definition in definitions.items():
             if name not in selected:
@@ -550,6 +551,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         elif group == 'exec25_oldscene':
             label = '旧场景执行25步 / '+definition.get('model',name)+' / '+definition.get('task',name)
             purpose_text = 'B0/扩大plain/扩大瓶颈同旧场景，只改执行50→25步；区分执行粒度与场景影响'
+        elif group == 'core_mainrest480':
+            label = 'core独立复核 / '+definition.get('model',name)+' / '+definition.get('task',name)
+            purpose_text = '原core场景池ep40–99；五模型同任务同机，复核执行增益能否推广到未评场景'
         row = dict(host=job.get('host', node.get('host','?')), gpu=str(job.get('gpu','?')),
             name=label, workload='eval', purpose=purpose_text,
             progress=f"{summary.get('episodes',0)}/{summary.get('expected',20)} 场",
@@ -597,6 +601,9 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
                 queue_note += '；冒烟通过，等待全量派工放行'
             elif counts.get('WAIT_CONTROLLER'):
                 queue_note += '；已登记，尚未取得节点运行心跳'
+        if group == 'core_mainrest480':
+            queue_label = 'core独立复核（五模型各480场）'
+            queue_note = '原core场景池ep40–99，execute25；旧结果全部保留，50×100仍暂停'
         if waiting and group not in cleanup.get('retired_queue_keys', []):
             waits.append([queue_label, f"待派工/待权重 {waiting} 项", queue_note,
                           beijing(max((node.get('utc','') for node in snapshot.get(snapshot_key,[])),default=None))])
@@ -625,6 +632,8 @@ def render(snapshot, now=None):
     running.extend(large_running); uncertain.extend(large_uncertain); waits.extend(large_waits)
     exec25_running, exec25_uncertain, exec25_waits = ioq_eval_rows(snapshot, now, group='exec25_oldscene')
     running.extend(exec25_running); uncertain.extend(exec25_uncertain); waits.extend(exec25_waits)
+    core_running,core_uncertain,core_waits=ioq_eval_rows(snapshot,now,group='core_mainrest480')
+    running.extend(core_running); uncertain.extend(core_uncertain); waits.extend(core_waits)
     coverage = {}
     for host, native in snapshot.get('native', {}).items():
         fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')
@@ -899,7 +908,9 @@ def render(snapshot, now=None):
              '|---|---|---|---|---|---|---|']
     freeze = read(E/'eval/experiment_freeze_20261111/FREEZE.json')
     if freeze.get('status') == 'EXPERIMENTS_FROZEN_BY_USER':
-        if freeze.get('historical50_status') == 'PAUSED_BY_USER':
+        if freeze.get('core_mainrest_authorized_marker'):
+            lines[5:5] = ['', '**当前安排**：原core场景池ep40–99独立复核，五模型各480场。旧场景execute25已完成，结果保留；execute50及50×100保持暂停，不新训练。']
+        elif freeze.get('historical50_status') == 'PAUSED_BY_USER':
             lines[5:5] = ['', '**当前安排**：50任务 execute50 已按用户要求暂停（PAUSED_BY_USER），已有结果保留，不计待派工作业。优先旧场景 execute25 诊断：B0、扩大plain、扩大瓶颈各160场，共480场；×100等待诊断结果后的决定，尚未开测。其余冻结条款不变。']
         else:
             lines[5:5] = ['', '**实验已冻结**：仅nocf四面板、50任务×20和已运行参照收尾；不加训练/seed/结构。50任务截止北京时间11月13日12:00，之后回填数字和写论文。']

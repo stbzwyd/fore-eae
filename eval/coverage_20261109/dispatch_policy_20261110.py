@@ -37,6 +37,8 @@ def target_host(job, default=None):
 
 
 def rank(job):
+    if job.get('group') == 'CORE_MAINREST':
+        return -10
     # claude-results-readout-20261111: once verified, R1 bottleneck closure first.
     if job.get('model') == 'nocf_20261110_bn_s42':
         order = {'core160': -4, 'blank80': -3, 'hard3': -2, 'held160': -1}
@@ -69,7 +71,7 @@ def sort_key(job):
 
 
 def entries():
-    for area in ('coverage_20261109', 'ioq_20261109', 'closed_loop_20261110', 'scaleup50_reuse_20261110', 'selectivity_20261110'):
+    for area in ('coverage_20261109', 'ioq_20261109', 'closed_loop_20261110', 'core_mainrest480_20261112', 'scaleup50_reuse_20261110', 'selectivity_20261110'):
         directory = E / 'validation' / area
         active = directory / 'ACTIVE_MANIFEST.json'
         jobs = read(active if active.exists() else directory / 'MANIFEST.json').get('jobs', [])
