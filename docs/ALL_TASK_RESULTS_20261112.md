@@ -284,3 +284,7 @@ core8执行25步原轮另为B0 531/800、双路586/800，+6.875pp；其场景范
 - 本节仅汇总已有结果，没有新开评测。所有原轮与复测均保留，不以最高分替换原轮。
 
 来源：`validation/scaleup50_x100_20261112/REPORT.json`；`validation/hist50_decline_repeat_20261113/REPORT.json`；`validation/core_decline_repeats_20261112/REPORT.json`。
+
+
+<!-- user-selected-case-link-20261116 -->
+另见用户要求的[主表之外：B0/普通worst case与瓶颈best case](SELECTED_WORST_BEST_CASES_20261116.md)：任务排名、同场景三模型视频及独立rep1进度。主表原数字不变。

@@ -12007,3 +12007,8 @@ B组冻结8任务×30旧场景、5任务对双向、0/25/50%专家轨迹观测�
 LIBERO官方数据34.94GB已完整就绪。首次smoke因冻结train.py给新版data_loader传num_workers额外参数失败，随后queue记录错误时重复传utc导致二次异常。新wrapper局部适配worker参数、修复状态更新；冻结源码未动，原日志与检查点目录保留于technical_history及原smoke目录，attempt2独立目录重新从base开始。12:12八卡smoke初始化中，HF数据索引约12万/27.3万，尚未完成首个优化器步骤，正式30K未启动。不把初始化称作训练完成。
 
 看板已接入新增两队列，5分钟刷新。训练修复候选仍等B结果和具体方案，不提前启动。CPU调度重载仅按核实的controller PID，未杀已有GPU worker；所有技术失败日志保留。
+
+
+## GPT 2026-11-16：用户指定worst/best展示表
+<!-- gpt-selected-worst-best-cases-20261116 -->
+已生成docs/SELECTED_WORST_BEST_CASES_20261116.md，原轮统一execute50各100场：分别列B0最差8任务、plain最差8任务、bn绝对最好8任务，以及bn同时高于两种基线的前8任务。按原轮逐场标签找到236个B0失败/plain失败/bn成功的同场景候选，选15组可用三模型视频链接供查看，完整来源在validation/selected_cases_20261116/CASES_AND_RANKINGS.json。均为事后illustrative挑选，不拼接最差基线轮次和最好方法轮次、不替换主表、不将结果标签当成已盲审的失败机制。rep1只按共同完成场景另表报告，B0未复测。CPU有限刷新器每5分钟更新，批次终态后停止，不占GPU、不加实验。
