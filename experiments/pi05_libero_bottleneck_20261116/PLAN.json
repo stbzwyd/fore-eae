@@ -1,0 +1,32 @@
+{
+  "status": "PREPARING_DATA_AND_LIBERO_ADAPTER",
+  "authorized_by": "user 2026-11-16: from base, check GPUs and restore dashboard",
+  "initialization": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params",
+  "official_baseline": "/data/yandong.wang/workspace/fore/checkpoints/pi05_libero_official",
+  "train_dataset": "physical-intelligence/libero",
+  "data_root": "/data/yandong.wang/workspace/fore/v2/runs/20261116_pi05_libero_bottleneck/data/physical-intelligence/libero",
+  "target_host": "a100-3",
+  "train_steps": 30000,
+  "global_batch": 256,
+  "seed": 42,
+  "action_horizon": 10,
+  "discrete_state_input": false,
+  "queries": [
+    32,
+    32
+  ],
+  "loss": "FM only",
+  "lr": {
+    "warmup_steps": 10000,
+    "peak_lr": 5e-05,
+    "decay_steps": 1000000,
+    "decay_lr": 5e-05
+  },
+  "optimizer": "AdamW",
+  "ema_decay": 0.999,
+  "official_plain_retraining": false,
+  "cf_data": false,
+  "plus_training": false,
+  "training_started": false,
+  "utc": "2026-11-16T03:08:08.673527+00:00"
+}

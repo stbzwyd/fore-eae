@@ -170,6 +170,13 @@ def retired_queue(current, retired_marker=False):
 
 def collect():
     fleet = read(E/'validation/gpu_pool_20261104/fleet/STATUS.json')
+    # Fleet publishes one host at a time. Retain only missing hosts from the
+    # prior dashboard snapshot with their ORIGINAL timestamps; normal expiry applies.
+    previous_hosts = read(RUNTIME/'LAST_FLEET_HOSTS.json') or read(RUNTIME/'SNAPSHOT.json').get('fleet', {}).get('hosts', {})
+    for host, previous in previous_hosts.items():
+        fleet.setdefault('hosts', {}).setdefault(host, previous)
+    atomic(RUNTIME/'LAST_FLEET_HOSTS.json', fleet.get('hosts', {}))
+
     local = probe.collect(E, 'eval/a100_eval_20261030', 'a100-3')
     pilot_root = E/'eval/pilots_a100_20261105'
     pilot_state = read(pilot_root/'runtime/CURRENT.json')
@@ -245,6 +252,8 @@ def collect():
                 selectivity_eval=[read(p) for p in (E/"validation/selectivity_20261110/nodes").glob("*/CURRENT.json")],
                 scaleup50_reuse_eval=[read(p) for p in (E/"validation/scaleup50_reuse_20261110/nodes").glob("*/CURRENT.json")],
                 exec25_oldscene_eval=[read(p) for p in (E/"validation/exec25_oldscene_20261111/nodes").glob("*/CURRENT.json")],
+                hist50_decline_repeat_eval=[read(p) for p in (E/"validation/hist50_decline_repeat_20261113/nodes").glob("*/CURRENT.json")],
+                core_decline_repeats_eval=[read(p) for p in (E/"validation/core_decline_repeats_20261112/nodes").glob("*/CURRENT.json")],
                 core_mainrest480_eval=[read(p) for p in (E/"validation/core_mainrest480_20261112/nodes").glob("*/CURRENT.json")],
                 scaleup50_x100_eval=[read(p) for p in (E/"validation/scaleup50_x100_20261112/nodes").glob("*/CURRENT.json")],
                 unseen_e0=dict(nodes=[read(p) for co in ['unseen_e0_20261106','added8_e0_20261106'] for p in (E/'validation'/co/'nodes').glob('*/CURRENT.json')],
@@ -485,10 +494,10 @@ def coverage_rows(snapshot, now):
 
 def ioq_eval_rows(snapshot, now, group='ioq'):
     """Read the existing shared A100 node receipts; never start eval or SSH."""
-    date = '20261112' if group in ('core_mainrest480','scaleup50_x100') else '20261111' if group == 'exec25_oldscene' else '20261110' if group in ('closed_loop','selectivity','scaleup50_reuse') else '20261109'
+    date = '20261113' if group == 'hist50_decline_repeat' else '20261112' if group in ('core_mainrest480','scaleup50_x100','core_decline_repeats') else '20261111' if group == 'exec25_oldscene' else '20261110' if group in ('closed_loop','selectivity','scaleup50_reuse') else '20261109'
     queue_root = E/'validation'/f'{group}_{date}'
     snapshot_key = group+'_eval'
-    definitions = {j['name']:j for j in read(queue_root/'MANIFEST.json').get('jobs', [])}
+    definitions = {j['name']:j for j in read(queue_root/('ACTIVE_MANIFEST.json' if group == 'hist50_decline_repeat' else 'MANIFEST.json')).get('jobs', [])}
     final_manifest = read(queue_root/'final_20261110/FINAL_MANIFEST.json') if group == 'ioq' else {}
     final_decision = read(queue_root/'final_20261110/DECISION.json') if group == 'ioq' else {}
     definitions.update({j['name']: j for j in final_manifest.get('jobs', [])})
@@ -505,7 +514,7 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
             priority = (owner_node, coverage_probe.timestamp(node.get('utc')))
             if name not in selected or priority > selected[name][0]:
                 selected[name] = (priority, node, job)
-    if group in ('exec25_oldscene','core_mainrest480','scaleup50_x100'):
+    if group in ('exec25_oldscene','core_mainrest480','scaleup50_x100','core_decline_repeats','hist50_decline_repeat'):
         # Registration alone is not a live worker. Show unobserved jobs as waiting.
         for name, definition in definitions.items():
             if name not in selected:
@@ -555,6 +564,12 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
         elif group == 'scaleup50_x100':
             label = '50×100 / '+definition.get('model',name)+' / '+definition.get('task',name)+' / '+('补齐前20' if definition.get('stage')=='first20' else '后80')
             purpose_text = '固定权重与execute50历史协议；先保留完整总表，再验证前20选出的亮点任务'
+        elif group == 'hist50_decline_repeat':
+            label = 'execute50退化复测 / '+definition.get('model',name)+' / '+definition.get('task',name)+' / r1'
+            purpose_text = '原100场下降至少10pp任务；仅双路新噪声一次，B0/普通引用历史'
+        elif group == 'core_decline_repeats':
+            label = '下降任务复测 / '+definition.get('model',name)+' / '+definition.get('task',name)+' / 噪声r'+str(definition.get('replicate','?'))
+            purpose_text = '四任务同100场景、三模型，新噪声重复1/2；区分原退化是否稳定，保留所有轮次'
         elif group == 'core_mainrest480':
             label = 'core独立复核 / '+definition.get('model',name)+' / '+definition.get('task',name)
             purpose_text = '原core场景池ep40–99；五模型同任务同机，复核执行增益能否推广到未评场景'
@@ -605,6 +620,12 @@ def ioq_eval_rows(snapshot, now, group='ioq'):
                 queue_note += '；冒烟通过，等待全量派工放行'
             elif counts.get('WAIT_CONTROLLER'):
                 queue_note += '；已登记，尚未取得节点运行心跳'
+        if group == 'hist50_decline_repeat':
+            queue_label = 'execute50退化任务仅双路复测（5项/500场）'
+            queue_note = 'RGB排序/交接积木/交接麦克风/药瓶/多瓶抓取，仅双路新噪声；B0和普通复用历史'
+        if group == 'core_decline_repeats':
+            queue_label = '下降任务两轮复测（24项/2400场）'
+            queue_note = '交接/药瓶/订书机/大小排序，B0与扩大两臂，execute25；同场景新噪声，等待真空卡'
         if group == 'core_mainrest480':
             queue_label = 'core独立复核（五模型各480场）'
             queue_note = '原core场景池ep40–99，execute25；五模型各480场，当前第一优先，旧结果全部保留'
@@ -643,6 +664,10 @@ def render(snapshot, now=None):
     running.extend(core_running); uncertain.extend(core_uncertain); waits.extend(core_waits)
     x100_running,x100_uncertain,x100_waits=ioq_eval_rows(snapshot,now,group='scaleup50_x100')
     running.extend(x100_running); uncertain.extend(x100_uncertain); waits.extend(x100_waits)
+    decline_running,decline_uncertain,decline_waits=ioq_eval_rows(snapshot,now,group='core_decline_repeats')
+    running.extend(decline_running); uncertain.extend(decline_uncertain); waits.extend(decline_waits)
+    repeat50_running,repeat50_uncertain,repeat50_waits=ioq_eval_rows(snapshot,now,group='hist50_decline_repeat')
+    running.extend(repeat50_running); uncertain.extend(repeat50_uncertain); waits.extend(repeat50_waits)
     coverage = {}
     for host, native in snapshot.get('native', {}).items():
         fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')
@@ -899,6 +924,21 @@ def render(snapshot, now=None):
         if value.get('scene') and not fresh:
             data_unknown_hosts.add(host)
         (running if fresh else uncertain).append(row)
+    libero_root = E.parent/'20261116_pi05_libero_bottleneck'
+    ls = read(libero_root/'STATUS.json')
+    phase = ls.get('status', '')
+    if phase in ('SMOKE_RUNNING', 'TRAINING_RUNNING') and age(ls.get('utc'), now) <= MAX_AGE:
+        pid = ls.get('trainer_pid')
+        try:
+            live = str(libero_root/'launch.py') in Path('/proc', str(pid), 'cmdline').read_bytes().decode()
+        except OSError:
+            live = False
+        if live:
+            step = read(libero_root/'STEP.json').get('step', 0)
+            running.append(dict(host='a100-3', gpu='0,1,2,3,4,5,6,7', name='LIBERO 双路 · '+phase,
+                workload='train' if step else 'train_init', purpose='官方base初始化；同官方数据配方，检验双路结构',
+                progress=str(step)+('/50' if phase=='SMOKE_RUNNING' else '/30000'),
+                started='见本轮日志', eta='待实测步速', observed=beijing(ls.get('utc'))))
     training_count = sum(row.get('workload') == 'train' for row in running)
     initializing_count = sum(row.get('workload') == 'train_init' for row in running)
     eval_count = sum(row.get('workload') == 'eval' for row in running)
@@ -925,11 +965,30 @@ def render(snapshot, now=None):
             lines[5:5] = ['', '**当前安排**：50任务 execute50 已按用户要求暂停（PAUSED_BY_USER），已有结果保留，不计待派工作业。优先旧场景 execute25 诊断：B0、扩大plain、扩大瓶颈各160场，共480场；×100等待诊断结果后的决定，尚未开测。其余冻结条款不变。']
         else:
             lines[5:5] = ['', '**实验已冻结**：仅nocf四面板、50任务×20和已运行参照收尾；不加训练/seed/结构。50任务截止北京时间11月13日12:00，之后回填数字和写论文。']
+    libero_plan = read(E.parent/'20261116_pi05_libero_bottleneck/STATUS.json')
+    if libero_plan:
+        lines = [line for line in lines if not line.startswith('**当前安排**') and not line.startswith('**实验已冻结**')]
+        lines[5:5] = ['', '**当前安排**：RoboTwin 50×100和追加复测均完成。用户新批准LIBERO双路从官方base训练；复用官方LIBERO基线，不重训普通。当前状态：' + str(libero_plan.get('status', '待确认')) + '。正式训练启动：' + ('是' if libero_plan.get('training_started') else '否') + '。详情：`../20261116_pi05_libero_bottleneck/STATUS.json`。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
             row['progress'], row['started'], row['eta'], row['observed']])+' |')
     if not running:
         lines.append('| — | 当前没有核实到正在运行的实验 | — | — | — | — | — |')
+    if phase.startswith(('FETCHING_', 'PREPARING_', 'DATA_', 'CHECKING_', 'WAITING_', 'CONFIGURATION_', 'FAILED_', 'QUEUE_FAILED')):
+        src = read(libero_root/'DATA_SOURCE.json')
+        files = src.get('files', [])
+        completed = 0; done_bytes = 0
+        for item in files:
+            try:
+                size = (libero_root/'data/physical-intelligence/libero'/item['path']).stat().st_size
+                if size == item.get('size'):
+                    completed += 1; done_bytes += size
+            except OSError:
+                pass
+        total_bytes = sum(item.get('size', 0) or 0 for item in files)
+        lines += ['', '## LIBERO 训练准备（不占GPU）', '',
+                  f'- 状态：{phase}；已完成文件 {completed}/{len(files)}，{done_bytes/1e9:.2f}/{total_bytes/1e9:.2f} GB。',
+                  '- 流程：官方LeRobot数据就绪 → 八卡50步冒烟 → 从base正式30000步。失败保留日志并停止该链，不启动旧实验。']
     if uncertain:
         lines += ['', '## 待读取确认', '', '以下不是已确认仍在运行的任务；连接失败或进程状态未核实。', '',
                   '| 机器 | 实验 | 最后确认 | 原因 |', '|---|---|---|---|']
