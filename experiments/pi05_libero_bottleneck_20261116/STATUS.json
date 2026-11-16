@@ -1,5 +1,5 @@
 {
-  "status": "SMOKE_RUNNING",
+  "status": "TRAINING_RUNNING",
   "authorized_by": "user 2026-11-16: from base, check GPUs and restore dashboard",
   "initialization": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params",
   "official_baseline": "/data/yandong.wang/workspace/fore/checkpoints/pi05_libero_official",
@@ -27,11 +27,11 @@
   "official_plain_retraining": false,
   "cf_data": false,
   "plus_training": false,
-  "training_started": false,
-  "utc": "2026-11-16T04:14:55.461614+00:00",
+  "training_started": true,
+  "utc": "2026-11-16T06:31:11.493574+00:00",
   "controller_pid": 4148941,
-  "trainer_pid": 4149961,
-  "phase": "smoke50",
+  "trainer_pid": 4166989,
+  "phase": "train30000",
   "gpu_indices": [
     0,
     1,
@@ -42,5 +42,19 @@
     6,
     7
   ],
-  "progress": {}
+  "progress": {
+    "step": 935,
+    "metrics": {
+      "fm_loss": 0.0275,
+      "grad_norm": 0.2966,
+      "loss": 0.0275,
+      "param_norm": 1803.4948
+    },
+    "metrics_step": 930,
+    "smoke": false,
+    "phase": "train30000",
+    "seconds_per_step": 6.8,
+    "utc": "2026-11-16T06:27:26.987466+00:00",
+    "source": "Parsed existing trainer pbar/stdout; no trainer restart"
+  }
 }

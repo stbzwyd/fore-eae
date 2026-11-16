@@ -52,7 +52,8 @@ def run():
         while True:
             states = {j['name']: refresh(j) for j in jobs}
             pending = [j for j in jobs if states[j['name']]['status'] == 'PENDING' and j['assigned_host'] == b.HOST]
-            free = [g for g in c.gpu_snapshot()['idle_gpu_indices'] if g < 6] if pending and b.admission.allow_new_work() else []
+            probe_done = all(c.read(E/'validation/sibling_swap_probe_20261116/results'/m/'RESULT.json').get('complete') for m in ['expanded_plain','expanded_bn','P9000','bn9000','B0'])
+            free = [g for g in c.gpu_snapshot()['idle_gpu_indices'] if g < 6 or probe_done] if pending and b.admission.allow_new_work() else []
             for j in sorted(pending, key=lambda x: x['priority']):
                 if not free:
                     break

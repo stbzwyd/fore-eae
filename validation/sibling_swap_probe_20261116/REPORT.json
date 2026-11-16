@@ -1,353 +1,737 @@
 {
-  "utc": "2026-11-16T04:14:37.021905+00:00",
-  "models": {
-    "expanded_plain": {
-      "rows": 0,
+  "paired": {
+    "expanded_bn-minus-expanded_plain": {
       "sibling": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 717,
+        "scenes": 179,
+        "median": 0.0003306098050845918,
+        "ci95": [
+          -0.018643027161828835,
+          0.02065587116277884
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "control": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 180,
+        "scenes": 60,
+        "median": -0.2734082883504678,
+        "ci95": [
+          -0.46720071562662413,
+          -0.19025927716517238
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
+      },
+      "metric": "median paired per-observation ratio difference, not difference of medians"
+    },
+    "bn9000-minus-P9000": {
+      "sibling": {
+        "n": 717,
+        "scenes": 179,
+        "median": -0.033382477108000796,
+        "ci95": [
+          -0.04839557845929038,
+          -0.015328769990005098
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
+      },
+      "control": {
+        "n": 180,
+        "scenes": 60,
+        "median": -0.4825282663940798,
+        "ci95": [
+          -0.5754253963091759,
+          -0.38315988408856133
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
+      },
+      "metric": "median paired per-observation ratio difference, not difference of medians"
+    }
+  },
+  "utc": "2026-11-16T06:25:57.446522+00:00",
+  "models": {
+    "expanded_plain": {
+      "rows": 897,
+      "sibling": {
+        "n": 717,
+        "scenes": 179,
+        "median": 0.5054607486436332,
+        "ci95": [
+          0.4425313397110773,
+          0.5583372378297998
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
+      },
+      "control": {
+        "n": 180,
+        "scenes": 60,
+        "median": 1.4079105676866372,
+        "ci95": [
+          1.233538811719399,
+          1.6098215739515775
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "per_direction": {
         "stack_blocks_three->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.4015617991898903,
+          "ci95": [
+            0.3401146893785908,
+            0.5582297294046714
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_three": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.4040226702424573,
+          "ci95": [
+            0.3114569632614339,
+            0.49257993410940815
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "stack_blocks_two->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.7529565464615426,
+          "ci95": [
+            0.547977061022814,
+            0.9416663408342758
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_two": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.41323516883392014,
+          "ci95": [
+            0.31109524683901824,
+            0.5518808980268435
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_size->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 87,
+          "scenes": 29,
+          "median": 0.7827378038800125,
+          "ci95": [
+            0.528996245513123,
+            1.0730561516034456
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->blocks_ranking_size": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.7325478818133089,
+          "ci95": [
+            0.43995574372017776,
+            0.9164562174916393
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_diverse_bottles->pick_dual_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.46440032520048014,
+          "ci95": [
+            0.38061649737701847,
+            0.5634776224469681
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_dual_bottles->pick_diverse_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.5099178555737338,
+          "ci95": [
+            0.39576486507990577,
+            0.6349562312384598
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_bell->click_alarmclock": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 1.2875856207925427,
+          "ci95": [
+            1.0436803906895649,
+            1.6656401314336098
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_alarmclock->click_bell": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 1.4868487453231967,
+          "ci95": [
+            1.3279067364636703,
+            1.9426319952895215
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         }
       }
     },
     "expanded_bn": {
-      "rows": 0,
+      "rows": 897,
       "sibling": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 717,
+        "scenes": 179,
+        "median": 0.4943622578484702,
+        "ci95": [
+          0.4486674728414942,
+          0.5581657916395616
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "control": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 180,
+        "scenes": 60,
+        "median": 1.0129126471635024,
+        "ci95": [
+          0.9052980867954175,
+          1.1627592961281463
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "per_direction": {
         "stack_blocks_three->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.38589366660049074,
+          "ci95": [
+            0.2841469640519365,
+            0.4497811420106278
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_three": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.42600639095453796,
+          "ci95": [
+            0.2896072255402392,
+            0.545842552338356
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "stack_blocks_two->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.7407854157785488,
+          "ci95": [
+            0.5593560361250023,
+            0.9340898208092522
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_two": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.5218109603643241,
+          "ci95": [
+            0.38849150312216163,
+            0.6701749631853797
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_size->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 87,
+          "scenes": 29,
+          "median": 0.9432708427791168,
+          "ci95": [
+            0.6834051598007064,
+            1.274416185290598
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->blocks_ranking_size": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.5344746477518876,
+          "ci95": [
+            0.34432059250789127,
+            0.8219650253056806
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_diverse_bottles->pick_dual_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.4233967791389721,
+          "ci95": [
+            0.3362931472856661,
+            0.4991300467061001
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_dual_bottles->pick_diverse_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.4557084558808087,
+          "ci95": [
+            0.3719485184255825,
+            0.5140206086928237
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_bell->click_alarmclock": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 1.0725036187885222,
+          "ci95": [
+            0.9052980867954175,
+            1.2678517293772977
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_alarmclock->click_bell": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.9727150869809895,
+          "ci95": [
+            0.829480283827137,
+            1.1590172414591657
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         }
       }
     },
     "P9000": {
-      "rows": 0,
+      "rows": 897,
       "sibling": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 717,
+        "scenes": 179,
+        "median": 0.5059834288611166,
+        "ci95": [
+          0.46141822775688435,
+          0.5474733724311149
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "control": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 180,
+        "scenes": 60,
+        "median": 1.4269134080429704,
+        "ci95": [
+          1.255593137335507,
+          1.6753243280838492
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "per_direction": {
         "stack_blocks_three->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.413607291650237,
+          "ci95": [
+            0.3249676287722858,
+            0.501621965564361
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_three": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.4125273049850291,
+          "ci95": [
+            0.3324052280698646,
+            0.4730014424156733
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "stack_blocks_two->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.617173340558868,
+          "ci95": [
+            0.45091727085724326,
+            0.6815715864130926
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_two": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.5108260644878986,
+          "ci95": [
+            0.3793513648736404,
+            0.5334008255088716
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_size->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 87,
+          "scenes": 29,
+          "median": 1.0108744408855992,
+          "ci95": [
+            0.7372731818283197,
+            1.3387677977158603
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->blocks_ranking_size": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.6620594263510018,
+          "ci95": [
+            0.5722788559514813,
+            0.8667048679786957
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_diverse_bottles->pick_dual_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.4624401458593036,
+          "ci95": [
+            0.39489677859570427,
+            0.5460373389477531
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_dual_bottles->pick_diverse_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.43124677399353484,
+          "ci95": [
+            0.376587485661885,
+            0.5171120478322624
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_bell->click_alarmclock": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 1.3127067723516395,
+          "ci95": [
+            1.1690800689474465,
+            1.7066594853395058
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_alarmclock->click_bell": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 1.5422527948034497,
+          "ci95": [
+            1.3650111277406665,
+            1.7925547016510546
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         }
       }
     },
     "bn9000": {
-      "rows": 0,
+      "rows": 897,
       "sibling": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 717,
+        "scenes": 179,
+        "median": 0.47156020706971263,
+        "ci95": [
+          0.41456217910959947,
+          0.5300071715600049
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "control": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 180,
+        "scenes": 60,
+        "median": 0.9151154426326005,
+        "ci95": [
+          0.8262518114933749,
+          1.0973370687431028
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "per_direction": {
         "stack_blocks_three->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.3794111954427887,
+          "ci95": [
+            0.307708419215181,
+            0.4453894164413591
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_three": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.35491649997416663,
+          "ci95": [
+            0.2667254178657197,
+            0.457236768253681
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "stack_blocks_two->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.6313514655684485,
+          "ci95": [
+            0.47964921654022685,
+            0.8219687904364118
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_two": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.427132968518071,
+          "ci95": [
+            0.30890317605587664,
+            0.580651032750946
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_size->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 87,
+          "scenes": 29,
+          "median": 1.1498638648934048,
+          "ci95": [
+            0.9032717635182437,
+            1.598917047583495
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->blocks_ranking_size": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.4995982756287635,
+          "ci95": [
+            0.3655733252972199,
+            0.6558457933829046
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_diverse_bottles->pick_dual_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.44595534881452414,
+          "ci95": [
+            0.39830114125216975,
+            0.5026496750401832
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_dual_bottles->pick_diverse_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.3811327862900178,
+          "ci95": [
+            0.3427360699096822,
+            0.4950092875036083
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_bell->click_alarmclock": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.8987097487875046,
+          "ci95": [
+            0.8094010417773914,
+            1.1304266439527073
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_alarmclock->click_bell": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.9408459547254859,
+          "ci95": [
+            0.7140961199670501,
+            1.1193859279770197
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         }
       }
     },
     "B0": {
-      "rows": 0,
+      "rows": 897,
       "sibling": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 717,
+        "scenes": 179,
+        "median": 0.7064755643723694,
+        "ci95": [
+          0.6105467049505694,
+          0.7886456462504186
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "control": {
-        "n": 0,
-        "median": null,
-        "ci95": null
+        "n": 180,
+        "scenes": 60,
+        "median": 1.7221173966907393,
+        "ci95": [
+          1.4795720652454971,
+          2.0303009166832853
+        ],
+        "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
       },
       "per_direction": {
         "stack_blocks_three->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.6484061920383607,
+          "ci95": [
+            0.3823258531254623,
+            0.924351624019315
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_three": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.6116032443342776,
+          "ci95": [
+            0.49173896511442206,
+            0.7289612233205139
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "stack_blocks_two->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.9351727507474263,
+          "ci95": [
+            0.8359414856404616,
+            1.3057765064622315
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->stack_blocks_two": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.6817428619650443,
+          "ci95": [
+            0.5044688058913525,
+            1.0008160728746183
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_size->blocks_ranking_rgb": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 87,
+          "scenes": 29,
+          "median": 0.9366564161184302,
+          "ci95": [
+            0.6155894529368452,
+            1.3671593832215228
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "blocks_ranking_rgb->blocks_ranking_size": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.7184781509042277,
+          "ci95": [
+            0.5470312988738836,
+            1.1368124179047903
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_diverse_bottles->pick_dual_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.6212063542984535,
+          "ci95": [
+            0.564233961934171,
+            0.7742661189862028
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "pick_dual_bottles->pick_diverse_bottles": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 0.604825625381229,
+          "ci95": [
+            0.5228960096585743,
+            0.7678921221060282
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_bell->click_alarmclock": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 1.699335425102876,
+          "ci95": [
+            1.425225227764829,
+            2.07643207234016
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         },
         "click_alarmclock->click_bell": {
-          "n": 0,
-          "median": null,
-          "ci95": null
+          "n": 90,
+          "scenes": 30,
+          "median": 1.7610064686673133,
+          "ci95": [
+            1.4612423139645072,
+            2.126743775789798
+          ],
+          "bootstrap": "scene clusters; retain 3 frames and sibling comparisons together"
         }
       }
     }
   },
   "inputs": {
-    "blocks_ranking_rgb": {},
+    "blocks_ranking_rgb": {
+      "task": "blocks_ranking_rgb",
+      "finished": 30,
+      "expected": 30,
+      "ready": 30,
+      "errors": 0
+    },
     "blocks_ranking_size": {
       "task": "blocks_ranking_size",
-      "finished": 6,
+      "finished": 30,
       "expected": 30,
-      "ready": 6,
+      "ready": 29,
+      "errors": 1
+    },
+    "click_alarmclock": {
+      "task": "click_alarmclock",
+      "finished": 30,
+      "expected": 30,
+      "ready": 30,
       "errors": 0
     },
-    "click_alarmclock": {},
     "click_bell": {
       "task": "click_bell",
-      "finished": 8,
+      "finished": 30,
       "expected": 30,
-      "ready": 8,
+      "ready": 30,
       "errors": 0
     },
-    "pick_diverse_bottles": {},
-    "pick_dual_bottles": {},
-    "stack_blocks_three": {},
-    "stack_blocks_two": {}
+    "pick_diverse_bottles": {
+      "task": "pick_diverse_bottles",
+      "finished": 30,
+      "expected": 30,
+      "ready": 30,
+      "errors": 0
+    },
+    "pick_dual_bottles": {
+      "task": "pick_dual_bottles",
+      "finished": 30,
+      "expected": 30,
+      "ready": 30,
+      "errors": 0
+    },
+    "stack_blocks_three": {
+      "task": "stack_blocks_three",
+      "finished": 30,
+      "expected": 30,
+      "ready": 30,
+      "errors": 0
+    },
+    "stack_blocks_two": {
+      "task": "stack_blocks_two",
+      "finished": 30,
+      "expected": 30,
+      "ready": 30,
+      "errors": 0
+    }
   },
   "missing_inputs_reported": true,
   "first_grasp_metric": "omitted: cannot infer physical grasp target reliably from offline joint chunks"

@@ -925,6 +925,14 @@ def render(snapshot, now=None):
             data_unknown_hosts.add(host)
         (running if fresh else uncertain).append(row)
     libero_root = E.parent/'20261116_pi05_libero_bottleneck'
+    # Native trainer uses pbar.write rather than logging for Step metrics.
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('libero_log_progress', libero_root/'monitor_progress.py')
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        module.refresh()
+    except Exception:
+        pass
     ls = read(libero_root/'STATUS.json')
     phase = ls.get('status', '')
     if phase in ('SMOKE_RUNNING', 'TRAINING_RUNNING') and age(ls.get('utc'), now) <= MAX_AGE:
