@@ -13,7 +13,10 @@ def build():
  gain=lambda x:min(count(x,'expanded_bn')-count(x,'B0'),count(x,'expanded_bn')-count(x,'expanded_plain'))
  groups={'相对两种基线都有优势的瓶颈任务':sorted([x for x in table if gain(x)>0],key=lambda x:(-gain(x),x['task']))[:8], 'B0成功率最低的8个任务':sorted(table,key=lambda x:(count(x,'B0'),x['task']))[:8], '普通结构成功率最低的8个任务':sorted(table,key=lambda x:(count(x,'expanded_plain'),x['task']))[:8], '瓶颈绝对成功率最高的8个任务':sorted(table,key=lambda x:(-count(x,'expanded_bn'),x['task']))[:8]}
  now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d %H:%M 北京')
- lines=['# B0 / 普通 worst case 与瓶颈 best case（主表之外）','',f'更新时间：{now}。用户指定的事后挑选展示表。','', '统一使用原轮50任务×100、execute50、rep0；每格为成功数/100，也等于百分比。这里的普通、瓶颈都是扩大数据s42模型。先展示相对优势，再分别列绝对高低排名。排名相同时按任务名排序。','', '“任务最差/最好”与“同一场景里基线失败、瓶颈成功”分开。没有把不同重复轮次的最低B0/普通分数与最高瓶颈分数拼成一轮。原完整主表不改。']
+ lines=['# B0 / 普通 worst case 与瓶颈 best case（主表之外）','',f'更新时间：{now}。用户指定的事后挑选展示表。','', '统一使用原轮50任务×100、execute50、rep0；每格为成功数/100，也等于百分比。这里的普通、瓶颈都是扩大数据s42模型。先展示相对优势，再分别列绝对高低排名。排名相同时按任务名排序。','', '“任务最差/最好”与“同一场景里基线失败、瓶颈成功”分开。按用户最新要求，新增下面的跨轮次最低基线/最高瓶颈表；其后仍保留原轮排名与同轮视频。原完整主表不改。']
+ from extrema import render
+ extreme_lines,extreme_data=render(table)
+ lines+=extreme_lines
  for title,rows in groups.items():
   lines+=['','## '+title,'','|任务|B0 /100|普通 /100|瓶颈 /100|瓶颈−B0 pp|瓶颈−普通 pp|','|---|---:|---:|---:|---:|---:|']
   for r in rows:
@@ -57,7 +60,7 @@ def build():
   delta=f'{100*(b-p)/n:+.1f}' if n else '—'
   lines.append(f'|{task}|{n}/100|{p if n else "—"}|{b if n else "—"}|{delta}|'+('完成' if n==100 else '进行中，不参与原轮排名')+'|')
  lines+=['','来源：`validation/scaleup50_x100_20261112/REPORT.json`与逐场summary；历史B0的`checkpoint030000_all50_100/summary.json`；新复测`validation/bigdiff_rep1_20261116/`。','', '本表只作用户挑选案例和任务分析；全50任务的总体结论仍以[完整主表](ALL_TASK_RESULTS_20261112.md)为准。']
- result=dict(updated=now,primary_report=str(source),primary_report_sha256=sha(source),baseline_summary_sha256=sha(B/'summary.json'),selection='Post-hoc requested display; original rep0 only; top8 task lists; first2 episode indices per advantaged task',rankings=groups,all_three_way_cases=candidates,displayed_cases=selected,primary_results_unchanged=True)
+ result=dict(cross_repeat_extrema=extreme_data,updated=now,primary_report=str(source),primary_report_sha256=sha(source),baseline_summary_sha256=sha(B/'summary.json'),selection='Post-hoc requested display; original rep0 only; top8 task lists; first2 episode indices per advantaged task',rankings=groups,all_three_way_cases=candidates,displayed_cases=selected,primary_results_unchanged=True)
  atomic(W/'CASES_AND_RANKINGS.json',json.dumps(result,ensure_ascii=False,indent=2)+'\n');atomic(DOC,'\n'.join(lines)+'\n');return result
 if __name__=='__main__':
  r=build();print(json.dumps(dict(status='WRITTEN',path=str(DOC),all_cases=len(r['all_three_way_cases']),displayed=len(r['displayed_cases'])),ensure_ascii=False))

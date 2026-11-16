@@ -12012,3 +12012,8 @@ LIBERO官方数据34.94GB已完整就绪。首次smoke因冻结train.py给新版
 ## GPT 2026-11-16：用户指定worst/best展示表
 <!-- gpt-selected-worst-best-cases-20261116 -->
 已生成docs/SELECTED_WORST_BEST_CASES_20261116.md，原轮统一execute50各100场：分别列B0最差8任务、plain最差8任务、bn绝对最好8任务，以及bn同时高于两种基线的前8任务。按原轮逐场标签找到236个B0失败/plain失败/bn成功的同场景候选，选15组可用三模型视频链接供查看，完整来源在validation/selected_cases_20261116/CASES_AND_RANKINGS.json。均为事后illustrative挑选，不拼接最差基线轮次和最好方法轮次、不替换主表、不将结果标签当成已盲审的失败机制。rep1只按共同完成场景另表报告，B0未复测。CPU有限刷新器每5分钟更新，批次终态后停止，不占GPU、不加实验。
+
+
+## GPT 2026-11-16：按用户澄清新增跨轮次极值拼接
+<!-- user-cross-repeat-extrema-20261116 -->
+用户明确要求在主表外，把B0/普通各轮最低分与瓶颈各轮最高分拼接。已在SELECTED_WORST_BEST_CASES_20261116.md最前新增独立极值表，标各单元格轮次和可选轮数；只选同checkpoint、execute50、同100场景的完整轮次，B0目前仅r0。该表是有意非对称的事后展示，不是同噪声配对证据，不用于配对CI或取代原主表。现有rep1完成后CPU刷新器自动纳入；不新增GPU实验、不挑选单场混成虚构一轮。原轮排名和视频对照保留。
