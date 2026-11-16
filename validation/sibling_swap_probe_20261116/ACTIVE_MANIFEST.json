@@ -1,0 +1,337 @@
+{
+  "jobs": [
+    {
+      "name": "siblings_collect_blocks_ranking_rgb",
+      "model": "expert",
+      "task": "blocks_ranking_rgb",
+      "kind": "collect",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "expert_inputs",
+      "priority": [
+        0,
+        0
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/blocks_ranking_rgb/COMPLETE.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_blocks_ranking_rgb.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_blocks_ranking_rgb.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_collect_blocks_ranking_size",
+      "model": "expert",
+      "task": "blocks_ranking_size",
+      "kind": "collect",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "expert_inputs",
+      "priority": [
+        0,
+        1
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/blocks_ranking_size/COMPLETE.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_blocks_ranking_size.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_blocks_ranking_size.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_collect_click_alarmclock",
+      "model": "expert",
+      "task": "click_alarmclock",
+      "kind": "collect",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "expert_inputs",
+      "priority": [
+        0,
+        2
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/click_alarmclock/COMPLETE.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_click_alarmclock.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_click_alarmclock.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_collect_click_bell",
+      "model": "expert",
+      "task": "click_bell",
+      "kind": "collect",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "expert_inputs",
+      "priority": [
+        0,
+        3
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/click_bell/COMPLETE.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_click_bell.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_click_bell.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_collect_pick_diverse_bottles",
+      "model": "expert",
+      "task": "pick_diverse_bottles",
+      "kind": "collect",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "expert_inputs",
+      "priority": [
+        0,
+        4
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/pick_diverse_bottles/COMPLETE.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_pick_diverse_bottles.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_pick_diverse_bottles.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_collect_pick_dual_bottles",
+      "model": "expert",
+      "task": "pick_dual_bottles",
+      "kind": "collect",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "expert_inputs",
+      "priority": [
+        0,
+        5
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/pick_dual_bottles/COMPLETE.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_pick_dual_bottles.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_pick_dual_bottles.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_collect_stack_blocks_three",
+      "model": "expert",
+      "task": "stack_blocks_three",
+      "kind": "collect",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "expert_inputs",
+      "priority": [
+        0,
+        6
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/stack_blocks_three/COMPLETE.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_stack_blocks_three.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_stack_blocks_three.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_collect_stack_blocks_two",
+      "model": "expert",
+      "task": "stack_blocks_two",
+      "kind": "collect",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "expert_inputs",
+      "priority": [
+        0,
+        7
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/stack_blocks_two/COMPLETE.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_stack_blocks_two.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_collect_stack_blocks_two.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_probe_expanded_plain",
+      "model": "expanded_plain",
+      "kind": "probe",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "offline",
+      "priority": [
+        1,
+        0
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/results/expanded_plain/RESULT.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_expanded_plain.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_expanded_plain.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_probe_expanded_bn",
+      "model": "expanded_bn",
+      "kind": "probe",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "offline",
+      "priority": [
+        1,
+        1
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/results/expanded_bn/RESULT.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_expanded_bn.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_expanded_bn.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_probe_P9000",
+      "model": "P9000",
+      "kind": "probe",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "offline",
+      "priority": [
+        1,
+        2
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/results/P9000/RESULT.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_P9000.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_P9000.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_probe_bn9000",
+      "model": "bn9000",
+      "kind": "probe",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "offline",
+      "priority": [
+        1,
+        3
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/results/bn9000/RESULT.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_bn9000.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_bn9000.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "siblings_probe_B0",
+      "model": "B0",
+      "kind": "probe",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "assigned_host": "a100-2",
+      "group": "SIBLING_SWAP",
+      "panel": "offline",
+      "priority": [
+        1,
+        4
+      ],
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/results/B0/RESULT.json",
+      "requires_verified_return": false,
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_B0.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/sibling_swap_probe_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/descriptors/siblings_probe_B0.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    }
+  ]
+}

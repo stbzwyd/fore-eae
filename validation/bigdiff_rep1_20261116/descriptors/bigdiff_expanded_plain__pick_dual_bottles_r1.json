@@ -1,0 +1,631 @@
+{
+  "name": "bigdiff_expanded_plain__pick_dual_bottles_r1",
+  "model": "expanded_plain",
+  "task": "pick_dual_bottles",
+  "interface": "raw_prefix",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__pick_dual_bottles_r1",
+  "stage": "repeat100",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/pick_dual_bottles.json",
+    "sha256": "aa1f18bbf7160306a7d87a5969cf0a36f594d75a5233179475751a9adc56fd2b",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Reach for the dark drink bottle with logo and the smooth green plastic bottle with both arms simultaneously."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Raise both bottles together, the brown bottle with red label and the medium green bottle with capped neck."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Each arm should lift one bottle: the hand-sized soda bottle and the medium-sized green bottle."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use both arms to lift the hand-sized soda bottle and the bottle with rounded neck together."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Take the plastic drink bottle and the plastic bottle together, one per arm."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Grab both bottles at once: the red-capped bottle and the handheld green bottle."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Use one arm for the long thin bottle and the other for the handheld green bottle."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Grasp the plastic drink bottle and the plastic bottle at the same time."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Each arm should lift one bottle: the Coca-Cola bottle and the bottle with rounded neck."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Take the bottle with ridges on bottom and the bottle with narrow top together, one per arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Use each arm to secure one bottle, the medium dark brown bottle and the smooth green bottle."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Catch the narrow-necked bottle and the smooth green plastic bottle in parallel."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Catch the red-capped bottle and the green bottle with indented base in parallel."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use each arm to secure one bottle, the medium dark brown bottle and the smooth green bottle."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Lift the bottle with ridges on bottom and the handheld green bottle together with both arms."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Reach for the smooth bottle with red lid and the medium green bottle with both arms simultaneously."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Simultaneously grasp and lift the narrow-necked bottle and the bottle with rounded neck."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Grab the brown bottle with red label and the plastic bottle together."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Pick the dark drink bottle with logo as the other arm picks the bottle with ridges near base."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use one arm for the long thin bottle and the other for the green bottle with indented base."
+      },
+      {
+        "episode": 20,
+        "seed": 100020,
+        "language": "Take hold of the Coca-Cola bottle and the bottle with narrow top at once."
+      },
+      {
+        "episode": 21,
+        "seed": 100021,
+        "language": "Raise both the bottle with ridges on bottom and the smooth green plastic bottle simultaneously."
+      },
+      {
+        "episode": 22,
+        "seed": 100022,
+        "language": "Lift the narrow-necked bottle with one arm and the smooth green bottle with the other."
+      },
+      {
+        "episode": 23,
+        "seed": 100023,
+        "language": "Hold both the long thin bottle and the plastic bottle, one in each arm."
+      },
+      {
+        "episode": 24,
+        "seed": 100025,
+        "language": "Hold both the Coca-Cola bottle and the smooth green bottle, one in each arm."
+      },
+      {
+        "episode": 25,
+        "seed": 100026,
+        "language": "Use one arm for the long thin bottle and the other for the bottle with narrow top."
+      },
+      {
+        "episode": 26,
+        "seed": 100027,
+        "language": "Lift the bottle with white neck and red top with one arm and the medium green bottle with the other."
+      },
+      {
+        "episode": 27,
+        "seed": 100028,
+        "language": "Reach for the bottle with white neck and red top and the bottle with ridges near base with both arms simultaneously."
+      },
+      {
+        "episode": 28,
+        "seed": 100029,
+        "language": "Raise both the hand-sized soda bottle and the handheld green bottle simultaneously."
+      },
+      {
+        "episode": 29,
+        "seed": 100030,
+        "language": "Lift the smooth bottle with red lid with one arm and the medium green bottle with capped neck with the other."
+      },
+      {
+        "episode": 30,
+        "seed": 100031,
+        "language": "Pick up both the bottle with white neck and red top and the bottle with white printed label using separate arms."
+      },
+      {
+        "episode": 31,
+        "seed": 100032,
+        "language": "Pick up the brown bottle with red label and the smooth green plastic bottle in one synchronized motion."
+      },
+      {
+        "episode": 32,
+        "seed": 100034,
+        "language": "Each arm should lift one bottle: the medium dark brown bottle and the green bottle with indented base."
+      },
+      {
+        "episode": 33,
+        "seed": 100035,
+        "language": "Use each arm to grab one of the bottle with ridges on bottom and the plastic bottle."
+      },
+      {
+        "episode": 34,
+        "seed": 100036,
+        "language": "Use each arm to grab one of the red-capped bottle and the medium green bottle."
+      },
+      {
+        "episode": 35,
+        "seed": 100037,
+        "language": "Take hold of the red-capped bottle and the smooth green plastic bottle at once."
+      },
+      {
+        "episode": 36,
+        "seed": 100038,
+        "language": "Catch the hand-sized soda bottle and the bottle with white printed label in parallel."
+      },
+      {
+        "episode": 37,
+        "seed": 100039,
+        "language": "Grasp both bottles, the narrow-necked bottle and the bottle with white printed label, simultaneously."
+      },
+      {
+        "episode": 38,
+        "seed": 100041,
+        "language": "Hold both the medium dark brown bottle and the plastic bottle, one in each arm."
+      },
+      {
+        "episode": 39,
+        "seed": 100042,
+        "language": "Hold the hand-sized soda bottle in one arm and the plastic bottle in the other."
+      },
+      {
+        "episode": 40,
+        "seed": 100043,
+        "language": "Secure the long thin bottle and the medium-sized green bottle simultaneously with separate arms."
+      },
+      {
+        "episode": 41,
+        "seed": 100044,
+        "language": "Grasp both bottles, the plastic drink bottle and the bottle with narrow top, simultaneously."
+      },
+      {
+        "episode": 42,
+        "seed": 100045,
+        "language": "Use separate arms to grasp the narrow-necked bottle and the smooth green bottle simultaneously."
+      },
+      {
+        "episode": 43,
+        "seed": 100046,
+        "language": "Use both arms together to pick the Coca-Cola bottle and the medium green bottle with capped neck."
+      },
+      {
+        "episode": 44,
+        "seed": 100047,
+        "language": "Use one arm for the narrow-necked bottle and the other for the medium green bottle with capped neck."
+      },
+      {
+        "episode": 45,
+        "seed": 100048,
+        "language": "Pick up the plastic drink bottle and the bottle with white printed label in one synchronized motion."
+      },
+      {
+        "episode": 46,
+        "seed": 100049,
+        "language": "Use separate arms to grasp the medium dark brown bottle and the medium green bottle with capped neck simultaneously."
+      },
+      {
+        "episode": 47,
+        "seed": 100050,
+        "language": "Secure the medium dark brown bottle and the bottle with rounded neck simultaneously with separate arms."
+      },
+      {
+        "episode": 48,
+        "seed": 100051,
+        "language": "Lift the plastic drink bottle and the smooth green bottle together with both arms."
+      },
+      {
+        "episode": 49,
+        "seed": 100052,
+        "language": "Each arm should lift one bottle: the smooth bottle with red lid and the bottle with ridges near base."
+      },
+      {
+        "episode": 50,
+        "seed": 100053,
+        "language": "Grab both bottles at once: the medium dark brown bottle and the bottle with white printed label."
+      },
+      {
+        "episode": 51,
+        "seed": 100054,
+        "language": "Raise both the dark drink bottle with logo and the medium green bottle with capped neck simultaneously."
+      },
+      {
+        "episode": 52,
+        "seed": 100055,
+        "language": "Use separate arms to grasp the bottle with ridges on bottom and the bottle with ridges near base simultaneously."
+      },
+      {
+        "episode": 53,
+        "seed": 100056,
+        "language": "Lift the medium dark brown bottle and the bottle with white printed label together with both arms."
+      },
+      {
+        "episode": 54,
+        "seed": 100057,
+        "language": "Simultaneously grasp and lift the red-capped bottle and the bottle with white printed label."
+      },
+      {
+        "episode": 55,
+        "seed": 100058,
+        "language": "Use both arms together to pick the bottle with white neck and red top and the bottle with narrow top."
+      },
+      {
+        "episode": 56,
+        "seed": 100059,
+        "language": "Hold the brown bottle with red label in one arm and the smooth green plastic bottle in the other."
+      },
+      {
+        "episode": 57,
+        "seed": 100060,
+        "language": "Hold both the long thin bottle and the smooth green bottle, one in each arm."
+      },
+      {
+        "episode": 58,
+        "seed": 100061,
+        "language": "Pick the Coca-Cola bottle and the bottle with narrow top up in parallel."
+      },
+      {
+        "episode": 59,
+        "seed": 100063,
+        "language": "Use each arm to secure one bottle, the long thin bottle and the medium green bottle."
+      },
+      {
+        "episode": 60,
+        "seed": 100064,
+        "language": "Each arm should lift one bottle: the long thin bottle and the handheld green bottle."
+      },
+      {
+        "episode": 61,
+        "seed": 100065,
+        "language": "Pick up the Coca-Cola bottle and the handheld green bottle simultaneously."
+      },
+      {
+        "episode": 62,
+        "seed": 100066,
+        "language": "Lift the bottle with white neck and red top with one arm and the medium-sized green bottle with the other."
+      },
+      {
+        "episode": 63,
+        "seed": 100067,
+        "language": "Raise both bottles together, the narrow-necked bottle and the medium green bottle."
+      },
+      {
+        "episode": 64,
+        "seed": 100068,
+        "language": "Lift the bottle with ridges on bottom and the plastic bottle together with both arms."
+      },
+      {
+        "episode": 65,
+        "seed": 100069,
+        "language": "Raise both the plastic drink bottle and the plastic bottle simultaneously."
+      },
+      {
+        "episode": 66,
+        "seed": 100070,
+        "language": "Grasp the narrow-necked bottle and the bottle with narrow top at the same time."
+      },
+      {
+        "episode": 67,
+        "seed": 100071,
+        "language": "Lift the bottle with ridges on bottom and the plastic bottle together with both arms."
+      },
+      {
+        "episode": 68,
+        "seed": 100074,
+        "language": "Grab both bottles at once: the bottle with white neck and red top and the medium-sized green bottle."
+      },
+      {
+        "episode": 69,
+        "seed": 100075,
+        "language": "Hold both the narrow-necked bottle and the medium green bottle, one in each arm."
+      },
+      {
+        "episode": 70,
+        "seed": 100076,
+        "language": "Grab the plastic drink bottle and the bottle with ridges near base together."
+      },
+      {
+        "episode": 71,
+        "seed": 100078,
+        "language": "Lift the smooth bottle with red lid with one arm and the bottle with white printed label with the other."
+      },
+      {
+        "episode": 72,
+        "seed": 100079,
+        "language": "Pick up the plastic drink bottle and the medium green bottle simultaneously."
+      },
+      {
+        "episode": 73,
+        "seed": 100080,
+        "language": "Take the brown bottle with red label and the smooth green bottle together, one per arm."
+      },
+      {
+        "episode": 74,
+        "seed": 100081,
+        "language": "Use one arm for the plastic drink bottle and the other for the smooth green plastic bottle."
+      },
+      {
+        "episode": 75,
+        "seed": 100082,
+        "language": "Take the plastic drink bottle and the bottle with narrow top together, one per arm."
+      },
+      {
+        "episode": 76,
+        "seed": 100084,
+        "language": "Secure the plastic drink bottle and the bottle with narrow top simultaneously with separate arms."
+      },
+      {
+        "episode": 77,
+        "seed": 100085,
+        "language": "Pick the long thin bottle as the other arm picks the bottle with narrow top."
+      },
+      {
+        "episode": 78,
+        "seed": 100086,
+        "language": "Use both arms together to pick the hand-sized soda bottle and the green bottle with indented base."
+      },
+      {
+        "episode": 79,
+        "seed": 100087,
+        "language": "Use both arms together to pick the smooth bottle with red lid and the smooth green bottle."
+      },
+      {
+        "episode": 80,
+        "seed": 100088,
+        "language": "Catch the dark drink bottle with logo and the bottle with ridges near base in parallel."
+      },
+      {
+        "episode": 81,
+        "seed": 100089,
+        "language": "Raise both the medium dark brown bottle and the medium green bottle with capped neck simultaneously."
+      },
+      {
+        "episode": 82,
+        "seed": 100090,
+        "language": "Grab both bottles at once: the brown bottle with red label and the bottle with ridges near base."
+      },
+      {
+        "episode": 83,
+        "seed": 100091,
+        "language": "Lift the long thin bottle with one arm and the smooth green plastic bottle with the other."
+      },
+      {
+        "episode": 84,
+        "seed": 100092,
+        "language": "Use both arms together to pick the brown bottle with red label and the bottle with white printed label."
+      },
+      {
+        "episode": 85,
+        "seed": 100094,
+        "language": "Secure the long thin bottle and the medium-sized green bottle simultaneously with separate arms."
+      },
+      {
+        "episode": 86,
+        "seed": 100095,
+        "language": "Take hold of the Coca-Cola bottle and the smooth green plastic bottle at once."
+      },
+      {
+        "episode": 87,
+        "seed": 100096,
+        "language": "Use each arm to grab one of the plastic drink bottle and the green bottle with indented base."
+      },
+      {
+        "episode": 88,
+        "seed": 100097,
+        "language": "Use separate arms to grasp the bottle with white neck and red top and the medium green bottle simultaneously."
+      },
+      {
+        "episode": 89,
+        "seed": 100098,
+        "language": "Simultaneously grasp and lift the brown bottle with red label and the medium green bottle."
+      },
+      {
+        "episode": 90,
+        "seed": 100099,
+        "language": "Lift the two bottles the bottle with ridges on bottom and the medium green bottle together."
+      },
+      {
+        "episode": 91,
+        "seed": 100100,
+        "language": "Pick up both the Coca-Cola bottle and the plastic bottle using separate arms."
+      },
+      {
+        "episode": 92,
+        "seed": 100101,
+        "language": "Grab both bottles at once: the Coca-Cola bottle and the smooth green plastic bottle."
+      },
+      {
+        "episode": 93,
+        "seed": 100103,
+        "language": "Grasp both bottles, the dark drink bottle with logo and the medium green bottle, simultaneously."
+      },
+      {
+        "episode": 94,
+        "seed": 100104,
+        "language": "Pick the red-capped bottle and the bottle with white printed label up in parallel."
+      },
+      {
+        "episode": 95,
+        "seed": 100105,
+        "language": "Lift the medium dark brown bottle and the smooth green plastic bottle together with both arms."
+      },
+      {
+        "episode": 96,
+        "seed": 100106,
+        "language": "Raise both bottles together, the narrow-necked bottle and the medium-sized green bottle."
+      },
+      {
+        "episode": 97,
+        "seed": 100107,
+        "language": "Pick up the red-capped bottle and the green bottle with indented base in one synchronized motion."
+      },
+      {
+        "episode": 98,
+        "seed": 100108,
+        "language": "Reach for the dark drink bottle with logo and the handheld green bottle with both arms simultaneously."
+      },
+      {
+        "episode": 99,
+        "seed": 100109,
+        "language": "Grasp the red-capped bottle and the bottle with narrow top at the same time."
+      }
+    ]
+  },
+  "noise_contract": "numpy_seedsequence_42_scene_episode_call_replicate_v1",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 55256,
+  "coverage_group": "BIGDIFF_REPEAT",
+  "coverage_panel": "repeat100",
+  "assigned_host": "a100-1",
+  "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+  "replicate": 1,
+  "step": 9000,
+  "total_optimizer_updates": 10000
+}

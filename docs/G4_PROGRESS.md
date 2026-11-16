@@ -11949,3 +11949,61 @@ execute50下降任务仅双路一轮复测已到终态，见validation/hist50_de
 反向22022已存在，但两层旧共享代理均MANUAL_RECOVERY_REQUIRED/EOF且active=0。新建一次无交互A100控制连接、电脑端代理复用既有mux socket，七机全部返回OK，没有重新要求密码/OTP。旧记录保留在transfers/ssh_pipe_pool_20261028/recovery_20261116/及电脑同名目录。
 
 11:06北京实查：A100-1空8，A100-2空0/1/2/3/4/6/7，A100-3空8；H20-1/2空8，H20-4当时空3/4/7，H20-3空8但维持暂停派工。空卡随时变化，开训时重新查。task_runing已改当前安排和LIBERO下载/训练展示，修复fleet逐机发布时暂缺条目导致的假未知，旧主机记录保留原时间戳并正常过期。
+
+
+## 2026-11-16：A100 空卡尽力用于已批准主线
+<!-- user-a100-maximize-20261116 -->
+用户明确“A卡可以随便占用，尽力用”。A100-1/2/3全天使用真正空闲GPU，优先并行推进当前LIBERO训练与评测准备；不抢占其他进程、不启动占位程序、不恢复已取消的RoboTwin实验。A100-3承担官方π0.5 base初始化的双路训练，数据就绪后8卡50步冒烟再正式训练；其它A卡可分配已批准的官方LIBERO基线和方法评测。H20-3暂停新派工的规则不变。
+
+## Claude 决策 2026-11-16 12:00：大差异任务新噪声复测（挑 good case）+ 指令互换离线验证（用户已批准）
+<!-- claude-bigdiff-rerun-and-swap-probe-20261116 -->
+
+用户原话："把这几个差别太大的重新跑呢，然后挑选good case；按照你说的不训练再验证也可以的，你可以直接启动"。
+
+**Claude 对 50×100 掉点的读法**（证据：`~/workspace/fore_docs/decline_analysis_20261116/` 中 10 对同场景录像，4090 本地）
+- 同画面积木 4 任务（stack_blocks_two/three、blocks_ranking_rgb/size）：bn−plain −20.0pp。
+- 同画面瓶子 2 任务（pick_diverse/dual_bottles）：−19.0pp。
+- 交接 2 任务：−12.5pp。
+- 其余 42 任务：+0.8pp。
+- 录像里 bn 的失败是做成姊妹任务（叠三块做成排一排、先抓错块），或者两只手抢同一个物体、交接卡住；不是放偏这类精度问题。
+- 假设：无指令的状态通路把“同一画面下的默认动作”学成了几个姊妹任务的混合，技能通路没有把任务区分补回来。
+
+### A. 大差异任务新噪声复测（只评测，execute50，与 50×100 同场景 ep0–99）
+1. 任务 12 个：
+   - 掉点 8 个：stack_blocks_three、blocks_ranking_rgb、pick_diverse_bottles、stack_blocks_two、pick_dual_bottles、move_pillbottle_pad、handover_block、handover_mic；
+   - 涨点 4 个：click_bell、place_cans_plasticbox、press_stapler、stack_bowls_three。
+2. 模型：扩大 plain 和扩大 bn。用一个新的噪声 rep1（与 `hist50_decline_repeat_20261113` 的 rep1 公式相同），两个模型同噪声配对。bn 已在那 5 个任务上做过 rep1 的直接复用，不重跑；plain 12 个任务全跑，bn 补其余 7 个任务。B0 不重跑。
+3. 用途：
+   - 正文主表仍是原轮，不替换、不平均。
+   - rep1 单列在附录，涨点任务和掉点任务对称复测，配对报告。
+   - good case 从原轮和 rep1 一起挑：同场景同噪声下 bn 成功、plain 失败，每任务列出全部候选和视频路径，标注 illustrative。另外，掉点任务也要挑出 plain 成功、bn 失败的 bad case，供分析用。
+4. 新目录 `bigdiff_rep1_20261116`。GPU 规则照旧。
+
+### B. 指令互换离线验证（只推理，不训练）
+复用之前离线语言敏感度工具（S 的中位 L2 0.26 就是用它算的），不改 step_eval / eae_* / pi0 / train。
+1. 模型：扩大 plain、扩大 bn、P9000、bn9000、B0。
+2. 观测：每个任务 30 个场景（ep0–29 的旧场景），取专家轨迹第 0 帧以及 25%、50% 处的观测。
+3. 对每个观测，用同一个 noise 推理三次：
+   - 原任务指令 → chunk a；
+   - 姊妹任务指令 → chunk b；
+   - 原指令换一个 noise 种子 → chunk c，作为噪声基线。
+   - 姊妹任务对：stack_blocks_three↔blocks_ranking_rgb、stack_blocks_two↔blocks_ranking_rgb、blocks_ranking_size↔blocks_ranking_rgb、pick_diverse_bottles↔pick_dual_bottles。
+   - 对照组：click_bell↔click_alarmclock（画面不同）。
+4. 指标：比值 ‖a−b‖ / ‖a−c‖，只算前 25 步的 14 维执行坐标，报中位数和 bootstrap CI。另报“预测的第一个抓取手和目标物体是否随指令改变”（能自动判就判，判不了就省略）。
+5. 预期：若假设成立，bn 在姊妹任务对上的比值明显低于 plain（指令换了，动作几乎不变），在对照组上差别不大。结果不论好坏都报告。
+6. 新目录 `sibling_swap_probe_20261116`。
+
+### 修复训练
+等 B 的结果出来，由 Claude 写修复方案；用户已授权训练，方案写出后直接开。候选是让任务级指令进入状态通路（只把步骤级命令隔离在技能通路之外），以及增加技能 query 数。B 出结果前不开训。
+
+
+## GPT 2026-11-16 12:13 北京：执行新增推理实验，LIBERO兼容修复
+<!-- gpt-bigdiff-sibling-launched-20261116 -->
+
+已按claude-bigdiff-rerun-and-swap-probe-20261116注册并启动有限队列。A组12任务：新增plain12+bn7=1900场；旧bn5项rep1=500场按原路径/SHA与机器标签复用，共2400配对观察。保持execute50、原ep0–99场景、rep1噪声公式，B0不重跑；原主表不替换。A100-1八项、A100-2五项已进入模型/仿真进程，其余候卡；A100-2最初7项遇共享目录可见性错误，失败attempt0保留，预创建目录后按attempt1恢复，未改协议。CPU实际source_check已覆盖全部19个新作业；复用500行已核实rep1合同。报告validation/bigdiff_rep1_20261116/REPORT.md，正反案例完整候选在CASES.json。
+
+B组冻结8任务×30旧场景、5任务对双向、0/25/50%专家轨迹观测。5模型：扩大plain/bn、P9000/bn9000、B0；每模型请求900条三次推理比较，仅统计前25步14维。A100-2 GPU6/7已运行专家回放，12:12首7个场景成功（size3、bell4），零观测错误；其它场景继续，不用策略轨迹替代专家。完成观测后自动加载5模型；当前尚无离线动作比值结果。场景失败按缺失报告。CI以场景聚类；另报两对bn/plain配对比值差。仅joint chunk不能可靠判断真实抓取物体，按允许省略该可选项。报告validation/sibling_swap_probe_20261116/REPORT.md。
+
+LIBERO官方数据34.94GB已完整就绪。首次smoke因冻结train.py给新版data_loader传num_workers额外参数失败，随后queue记录错误时重复传utc导致二次异常。新wrapper局部适配worker参数、修复状态更新；冻结源码未动，原日志与检查点目录保留于technical_history及原smoke目录，attempt2独立目录重新从base开始。12:12八卡smoke初始化中，HF数据索引约12万/27.3万，尚未完成首个优化器步骤，正式30K未启动。不把初始化称作训练完成。
+
+看板已接入新增两队列，5分钟刷新。训练修复候选仍等B结果和具体方案，不提前启动。CPU调度重载仅按核实的controller PID，未杀已有GPU worker；所有技术失败日志保留。

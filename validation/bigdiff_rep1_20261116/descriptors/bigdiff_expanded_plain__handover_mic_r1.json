@@ -1,0 +1,631 @@
+{
+  "name": "bigdiff_expanded_plain__handover_mic_r1",
+  "model": "expanded_plain",
+  "task": "handover_mic",
+  "interface": "raw_prefix",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__handover_mic_r1",
+  "stage": "repeat100",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/handover_mic.json",
+    "sha256": "1c390aac708453d63f07fa5a6d1a95298e6e8370de7bdcbdd59cac6a0e4534ef",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Hold the microphone with cylindrical handle with the right arm and give it to the left arm."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Pick up the compact size microphone and transfer it to the opposite side."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Hold the gray and dark blue microphone with the left arm and give it to the right arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Lift the sound microphone with teal body, then pass it across without delay."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Grasp the small audio microphone and pass it across."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Use one hand to grab the microphone for voice recording and pass it."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Lift the white bottom microphone with textured tip and deliver it to the other side."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Take the microphone for voice recording using the right arm and transfer it to the left arm."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Grasp the rounded white tip microphone and switch it to another hand."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Grasp the rounded white tip microphone and switch it to another hand."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Grasp the teal microphone, transfer it, then let go of it smoothly."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Pick up the microphone with white rounded head and hand it to the other side."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Use the right arm to grab the microphone covered with foam tip and transfer it to the left arm."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Lift the small audio microphone and pass it across."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Hold the microphone with cylindrical handle and pass it to the other hand."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Grasp the audio microphone with soft covering and switch it to another hand."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Use the right arm to hold the microphone for voice recording, then give it to the left arm."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Hold the sound microphone with teal body securely and shift it to another arm."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Grab the rounded white tip microphone and give it to the opposite arm."
+      },
+      {
+        "episode": 19,
+        "seed": 100020,
+        "language": "Hold the microphone with textured metal head and shift it to the other arm."
+      },
+      {
+        "episode": 20,
+        "seed": 100021,
+        "language": "Hold the audio microphone with soft covering and shift it to the other arm."
+      },
+      {
+        "episode": 21,
+        "seed": 100022,
+        "language": "Lift the small audio microphone and hand it over to the other side."
+      },
+      {
+        "episode": 22,
+        "seed": 100025,
+        "language": "Reach for the microphone with slider switch and move it to the other hand."
+      },
+      {
+        "episode": 23,
+        "seed": 100026,
+        "language": "Seize the teal microphone and offer it to the other arm"
+      },
+      {
+        "episode": 24,
+        "seed": 100027,
+        "language": "Lift the medium microphone with two-tone color and hand it to someone else."
+      },
+      {
+        "episode": 25,
+        "seed": 100030,
+        "language": "Grasp the gray stem microphone with foam top and switch it to another hand."
+      },
+      {
+        "episode": 26,
+        "seed": 100031,
+        "language": "Use one hand to grab the metal head microphone and pass it."
+      },
+      {
+        "episode": 27,
+        "seed": 100032,
+        "language": "Hold the microphone for voice recording and deliver it to another side."
+      },
+      {
+        "episode": 28,
+        "seed": 100033,
+        "language": "Pick the sound microphone with teal body and transfer it to the other arm."
+      },
+      {
+        "episode": 29,
+        "seed": 100034,
+        "language": "Seize the smooth plastic microphone handle and offer it to the other arm"
+      },
+      {
+        "episode": 30,
+        "seed": 100035,
+        "language": "Grasp the dark blue microphone and pass it across."
+      },
+      {
+        "episode": 31,
+        "seed": 100038,
+        "language": "Secure the white bottom microphone with textured tip using one arm and transfer it."
+      },
+      {
+        "episode": 32,
+        "seed": 100039,
+        "language": "Pick the microphone with white rounded head from the surface and switch hands."
+      },
+      {
+        "episode": 33,
+        "seed": 100040,
+        "language": "Take the microphone for recording sound and pass it to another hand"
+      },
+      {
+        "episode": 34,
+        "seed": 100041,
+        "language": "Take the textured white microphone head, pass it, and release it to complete the task."
+      },
+      {
+        "episode": 35,
+        "seed": 100042,
+        "language": "Use the right arm to grab the dark blue microphone and transfer it to the left arm."
+      },
+      {
+        "episode": 36,
+        "seed": 100043,
+        "language": "Pick up the smooth plastic microphone handle, pass it to the other arm, and release."
+      },
+      {
+        "episode": 37,
+        "seed": 100044,
+        "language": "Grab the rounded white tip microphone and smoothly give it to the other arm."
+      },
+      {
+        "episode": 38,
+        "seed": 100045,
+        "language": "Lift the long microphone with smooth teal grip and pass it across."
+      },
+      {
+        "episode": 39,
+        "seed": 100046,
+        "language": "Take the microphone for recording sound and pass it to another hand"
+      },
+      {
+        "episode": 40,
+        "seed": 100047,
+        "language": "Pick up the round head microphone and move it to the opposite side"
+      },
+      {
+        "episode": 41,
+        "seed": 100048,
+        "language": "Lift the handheld teal microphone and deliver it to the other side."
+      },
+      {
+        "episode": 42,
+        "seed": 100050,
+        "language": "Pick up the long microphone with smooth teal grip and hand it to the other side."
+      },
+      {
+        "episode": 43,
+        "seed": 100051,
+        "language": "Lift the microphone for recording sound and hand it over to the other side."
+      },
+      {
+        "episode": 44,
+        "seed": 100052,
+        "language": "Pick the mesh-patterned microphone head from the surface and switch hands."
+      },
+      {
+        "episode": 45,
+        "seed": 100053,
+        "language": "Lift the mesh-patterned microphone head and pass it across."
+      },
+      {
+        "episode": 46,
+        "seed": 100054,
+        "language": "Grab the round head microphone and give it to the opposite arm."
+      },
+      {
+        "episode": 47,
+        "seed": 100055,
+        "language": "Pick up the microphone with textured metal head, pass it to the other arm, and release."
+      },
+      {
+        "episode": 48,
+        "seed": 100056,
+        "language": "Hold the microphone with rounded mesh head and pass it to the other hand."
+      },
+      {
+        "episode": 49,
+        "seed": 100057,
+        "language": "Grasp the dark blue microphone and shift it to the opposite hand."
+      },
+      {
+        "episode": 50,
+        "seed": 100058,
+        "language": "Hold the microphone with slider switch and deliver it to another side."
+      },
+      {
+        "episode": 51,
+        "seed": 100059,
+        "language": "Take the mesh-patterned microphone head, pass it, and release it to complete the task."
+      },
+      {
+        "episode": 52,
+        "seed": 100061,
+        "language": "Use the left arm to grab the microphone with round foam head and transfer it to the right arm."
+      },
+      {
+        "episode": 53,
+        "seed": 100062,
+        "language": "Lift the microphone for recording sound and deliver it to the other side."
+      },
+      {
+        "episode": 54,
+        "seed": 100063,
+        "language": "Grasp the mesh-patterned microphone head, transfer it, then let go of it smoothly."
+      },
+      {
+        "episode": 55,
+        "seed": 100064,
+        "language": "Use one arm to pick up the metal head microphone and give it to the other."
+      },
+      {
+        "episode": 56,
+        "seed": 100066,
+        "language": "Lift the microphone with cylindrical handle and hand it to the other side easily."
+      },
+      {
+        "episode": 57,
+        "seed": 100067,
+        "language": "Pick up the compact size microphone, pass it to the other arm, and release."
+      },
+      {
+        "episode": 58,
+        "seed": 100068,
+        "language": "Secure the microphone for recording sound from the table and transfer it."
+      },
+      {
+        "episode": 59,
+        "seed": 100069,
+        "language": "Lift the textured white microphone head using the right arm and pass it to the left arm."
+      },
+      {
+        "episode": 60,
+        "seed": 100070,
+        "language": "Grab the microphone with round foam head using the right arm and pass it over to the left arm."
+      },
+      {
+        "episode": 61,
+        "seed": 100074,
+        "language": "Take the handheld microphone and move it to the other hand."
+      },
+      {
+        "episode": 62,
+        "seed": 100075,
+        "language": "Take the microphone with textured metal head, shift it, and release it to the other side."
+      },
+      {
+        "episode": 63,
+        "seed": 100076,
+        "language": "Lift the microphone with dark blue padding using the left arm and pass it to the right arm."
+      },
+      {
+        "episode": 64,
+        "seed": 100077,
+        "language": "Take the microphone with smooth gray stem, shift it, and release it to the other side."
+      },
+      {
+        "episode": 65,
+        "seed": 100078,
+        "language": "Pick up the handheld microphone, pass it to the other arm, and release."
+      },
+      {
+        "episode": 66,
+        "seed": 100079,
+        "language": "Grab the gray stem microphone with foam top and transfer it to another hand"
+      },
+      {
+        "episode": 67,
+        "seed": 100081,
+        "language": "Grasp the microphone with textured metal head and switch it to another hand."
+      },
+      {
+        "episode": 68,
+        "seed": 100082,
+        "language": "Pick up the microphone with black tip and white body and transfer it to the opposite side."
+      },
+      {
+        "episode": 69,
+        "seed": 100085,
+        "language": "Pick the black and white microphone and transfer it to the other arm."
+      },
+      {
+        "episode": 70,
+        "seed": 100087,
+        "language": "Lift the microphone for recording sound and pass it across."
+      },
+      {
+        "episode": 71,
+        "seed": 100088,
+        "language": "Seize the smooth plastic microphone handle and offer it to the other arm"
+      },
+      {
+        "episode": 72,
+        "seed": 100090,
+        "language": "Reach for the metal head microphone and move it to the other hand."
+      },
+      {
+        "episode": 73,
+        "seed": 100091,
+        "language": "Pick up the microphone with rounded mesh head and transfer it to the opposite side."
+      },
+      {
+        "episode": 74,
+        "seed": 100092,
+        "language": "Lift the long microphone with smooth teal grip and pass it across."
+      },
+      {
+        "episode": 75,
+        "seed": 100093,
+        "language": "Take the medium microphone with two-tone color and pass it to another hand"
+      },
+      {
+        "episode": 76,
+        "seed": 100095,
+        "language": "Hold the dark blue microphone with one hand and transfer it"
+      },
+      {
+        "episode": 77,
+        "seed": 100096,
+        "language": "Pick up the black and white microphone and transfer it to the opposite side."
+      },
+      {
+        "episode": 78,
+        "seed": 100097,
+        "language": "Use the left arm to hold the audio microphone with soft covering, then give it to the right arm."
+      },
+      {
+        "episode": 79,
+        "seed": 100098,
+        "language": "Lift the mesh-patterned microphone head, then pass it across without delay."
+      },
+      {
+        "episode": 80,
+        "seed": 100099,
+        "language": "Grasp the white bottom microphone with textured tip, transfer it, then let go of it smoothly."
+      },
+      {
+        "episode": 81,
+        "seed": 100100,
+        "language": "Grasp the long microphone with smooth teal grip and shift it to the opposite hand."
+      },
+      {
+        "episode": 82,
+        "seed": 100101,
+        "language": "Use one arm to pick up the gray stem microphone with foam top and give it to the other."
+      },
+      {
+        "episode": 83,
+        "seed": 100103,
+        "language": "Use one arm to pick up the small audio microphone and give it to the other."
+      },
+      {
+        "episode": 84,
+        "seed": 100105,
+        "language": "Seize the handheld microphone and offer it to the other arm"
+      },
+      {
+        "episode": 85,
+        "seed": 100106,
+        "language": "Take the metal head microphone, shift it, and release it to the other side."
+      },
+      {
+        "episode": 86,
+        "seed": 100107,
+        "language": "Use the right arm to hold the plastic teal microphone with slider, then give it to the left arm."
+      },
+      {
+        "episode": 87,
+        "seed": 100108,
+        "language": "Pick up the textured white microphone head and hand it to the other side."
+      },
+      {
+        "episode": 88,
+        "seed": 100109,
+        "language": "Hold the long microphone with smooth teal grip with the left arm and give it to the right arm."
+      },
+      {
+        "episode": 89,
+        "seed": 100110,
+        "language": "Seize the microphone with cylindrical handle and offer it to the other arm"
+      },
+      {
+        "episode": 90,
+        "seed": 100111,
+        "language": "Pick the white microphone handle black accents and transfer it to the other arm."
+      },
+      {
+        "episode": 91,
+        "seed": 100112,
+        "language": "Grasp the plastic teal microphone with slider and switch it to another hand."
+      },
+      {
+        "episode": 92,
+        "seed": 100113,
+        "language": "Lift the compact size microphone and deliver it to the other side."
+      },
+      {
+        "episode": 93,
+        "seed": 100114,
+        "language": "Pick up the teal microphone and move it to the opposite side"
+      },
+      {
+        "episode": 94,
+        "seed": 100115,
+        "language": "Pick the microphone with dark blue padding from the surface and switch hands."
+      },
+      {
+        "episode": 95,
+        "seed": 100116,
+        "language": "Hold the dark blue microphone and pass it to the other hand."
+      },
+      {
+        "episode": 96,
+        "seed": 100117,
+        "language": "Take the white bottom microphone with textured tip using the right arm and transfer it to the left arm."
+      },
+      {
+        "episode": 97,
+        "seed": 100118,
+        "language": "Grasp the round head microphone, transfer it, then let go of it smoothly."
+      },
+      {
+        "episode": 98,
+        "seed": 100119,
+        "language": "Reach for the round head microphone and move it to the other hand."
+      },
+      {
+        "episode": 99,
+        "seed": 100120,
+        "language": "Take the small audio microphone using the right arm and transfer it to the left arm."
+      }
+    ]
+  },
+  "noise_contract": "numpy_seedsequence_42_scene_episode_call_replicate_v1",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 55448,
+  "coverage_group": "BIGDIFF_REPEAT",
+  "coverage_panel": "repeat100",
+  "assigned_host": "a100-2",
+  "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+  "replicate": 1,
+  "step": 9000,
+  "total_optimizer_updates": 10000
+}

@@ -1,5 +1,5 @@
 {
-  "status": "FETCHING_OFFICIAL_LEROBOT_DATA",
+  "status": "SMOKE_RUNNING",
   "authorized_by": "user 2026-11-16: from base, check GPUs and restore dashboard",
   "initialization": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/assets/pi05_base_official_jax/params",
   "official_baseline": "/data/yandong.wang/workspace/fore/checkpoints/pi05_libero_official",
@@ -28,8 +28,19 @@
   "cf_data": false,
   "plus_training": false,
   "training_started": false,
-  "utc": "2026-11-16T03:17:54.954176+00:00",
-  "pid": 4122354,
-  "dataset_revision": "a4336d589d589045d1c56423ffdf3b88a0e19b1f",
-  "expected_bytes": 34938927454
+  "utc": "2026-11-16T04:14:55.461614+00:00",
+  "controller_pid": 4148941,
+  "trainer_pid": 4149961,
+  "phase": "smoke50",
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "progress": {}
 }

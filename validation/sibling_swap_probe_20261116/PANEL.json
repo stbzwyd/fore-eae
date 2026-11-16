@@ -1,0 +1,1874 @@
+{
+  "authorization": "claude-bigdiff-rerun-and-swap-probe-20261116",
+  "pairs": [
+    [
+      "stack_blocks_three",
+      "blocks_ranking_rgb"
+    ],
+    [
+      "stack_blocks_two",
+      "blocks_ranking_rgb"
+    ],
+    [
+      "blocks_ranking_size",
+      "blocks_ranking_rgb"
+    ],
+    [
+      "pick_diverse_bottles",
+      "pick_dual_bottles"
+    ],
+    [
+      "click_bell",
+      "click_alarmclock"
+    ]
+  ],
+  "tasks": [
+    "blocks_ranking_rgb",
+    "blocks_ranking_size",
+    "click_alarmclock",
+    "click_bell",
+    "pick_diverse_bottles",
+    "pick_dual_bottles",
+    "stack_blocks_three",
+    "stack_blocks_two"
+  ],
+  "models": {
+    "expanded_plain": {
+      "name": "coremainrest_expanded_plain__beat_block_hammer",
+      "kind": "e1",
+      "case": "expanded_plain",
+      "model_group": "CORE_MAINREST",
+      "training_seed": 42,
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "checkpoint_layout": "native",
+      "service": "coverage",
+      "guidance_scale": 1.0,
+      "replicate": 0,
+      "tasks": [
+        "beat_block_hammer"
+      ],
+      "episodes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_plain/coremainrest_expanded_plain__beat_block_hammer",
+      "batch_id": "core_mainrest480_20261112",
+      "machine": "a100-3",
+      "panel": "main_rest",
+      "smoke": false,
+      "gpus_per_job": 1,
+      "OMP_NUM_THREADS": 8,
+      "port_base": 46016,
+      "max_retries": 0,
+      "phase": 1,
+      "schedule_priority": [
+        0,
+        0,
+        1,
+        1.0
+      ],
+      "wait_original_drop15": false,
+      "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels",
+      "test_locked": true,
+      "comparison_protocol": "Five models per task on one host; core execute25, original scene text/noise/task limits; no training",
+      "total_training_updates": 10000,
+      "task": "9000_clean_e1",
+      "gpu_count": 1,
+      "sims_per_gpu": 1,
+      "variant": "check",
+      "task_config": "demo_clean",
+      "observe_inputs": true,
+      "interface": "raw_prefix",
+      "model": "expanded_plain",
+      "coverage_group": "CORE_MAINREST",
+      "coverage_panel": "core_mainrest480",
+      "held8_locked": false,
+      "query_count": 32,
+      "query_count_for_service": 32,
+      "stage_training_updates": 10000,
+      "template_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/pnext_20261107_9000_e1_r0.json",
+      "template_sha256": "18e6f3d83f41770df22bf2cb5ec297ccfd2270df44b52159f84c784a4eadc55d",
+      "closure_panel": "core160",
+      "condition": "original",
+      "execute": 25,
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "source_original_job": "closed1110_B0__core160_r0",
+      "source_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+      "source_descriptor_sha256": "5a965a51312db90dfeab628510e009cc89dee79035861446f959e0298a8f2a17"
+    },
+    "expanded_bn": {
+      "name": "coremainrest_expanded_bn__beat_block_hammer",
+      "kind": "e1",
+      "case": "expanded_bn",
+      "model_group": "CORE_MAINREST",
+      "training_seed": 42,
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "checkpoint_layout": "native",
+      "service": "coverage",
+      "guidance_scale": 1.0,
+      "replicate": 0,
+      "tasks": [
+        "beat_block_hammer"
+      ],
+      "episodes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/expanded_bn/coremainrest_expanded_bn__beat_block_hammer",
+      "batch_id": "core_mainrest480_20261112",
+      "machine": "a100-3",
+      "panel": "main_rest",
+      "smoke": false,
+      "gpus_per_job": 1,
+      "OMP_NUM_THREADS": 8,
+      "port_base": 46032,
+      "max_retries": 0,
+      "phase": 1,
+      "schedule_priority": [
+        0,
+        0,
+        1,
+        1.0
+      ],
+      "wait_original_drop15": false,
+      "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels",
+      "test_locked": true,
+      "comparison_protocol": "Five models per task on one host; core execute25, original scene text/noise/task limits; no training",
+      "total_training_updates": 10000,
+      "task": "9000_clean_e1",
+      "gpu_count": 1,
+      "sims_per_gpu": 1,
+      "variant": "check",
+      "task_config": "demo_clean",
+      "observe_inputs": true,
+      "interface": "bottleneck",
+      "model": "expanded_bn",
+      "coverage_group": "CORE_MAINREST",
+      "coverage_panel": "core_mainrest480",
+      "held8_locked": false,
+      "query_count": 32,
+      "query_count_for_service": 32,
+      "stage_training_updates": 10000,
+      "template_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/pnext_20261107_9000_e1_r0.json",
+      "template_sha256": "18e6f3d83f41770df22bf2cb5ec297ccfd2270df44b52159f84c784a4eadc55d",
+      "closure_panel": "core160",
+      "condition": "original",
+      "execute": 25,
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "source_original_job": "closed1110_B0__core160_r0",
+      "source_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+      "source_descriptor_sha256": "5a965a51312db90dfeab628510e009cc89dee79035861446f959e0298a8f2a17"
+    },
+    "P9000": {
+      "name": "coremainrest_P9000__beat_block_hammer",
+      "kind": "e1",
+      "case": "P9000",
+      "model_group": "CORE_MAINREST",
+      "training_seed": 42,
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/pnext_20261107_plain_s42_to9000/9000",
+      "checkpoint_layout": "native",
+      "service": "coverage",
+      "guidance_scale": 1.0,
+      "replicate": 0,
+      "tasks": [
+        "beat_block_hammer"
+      ],
+      "episodes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/P9000/coremainrest_P9000__beat_block_hammer",
+      "batch_id": "core_mainrest480_20261112",
+      "machine": "a100-3",
+      "panel": "main_rest",
+      "smoke": false,
+      "gpus_per_job": 1,
+      "OMP_NUM_THREADS": 8,
+      "port_base": 46048,
+      "max_retries": 0,
+      "phase": 1,
+      "schedule_priority": [
+        0,
+        0,
+        1,
+        1.0
+      ],
+      "wait_original_drop15": false,
+      "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels",
+      "test_locked": true,
+      "comparison_protocol": "Five models per task on one host; core execute25, original scene text/noise/task limits; no training",
+      "total_training_updates": 10000,
+      "task": "9000_clean_e1",
+      "gpu_count": 1,
+      "sims_per_gpu": 1,
+      "variant": "check",
+      "task_config": "demo_clean",
+      "observe_inputs": true,
+      "interface": "raw_prefix",
+      "model": "P9000",
+      "coverage_group": "CORE_MAINREST",
+      "coverage_panel": "core_mainrest480",
+      "held8_locked": false,
+      "query_count": 32,
+      "query_count_for_service": 32,
+      "stage_training_updates": 10000,
+      "template_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/pnext_20261107_9000_e1_r0.json",
+      "template_sha256": "18e6f3d83f41770df22bf2cb5ec297ccfd2270df44b52159f84c784a4eadc55d",
+      "closure_panel": "core160",
+      "condition": "original",
+      "execute": 25,
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "source_original_job": "closed1110_B0__core160_r0",
+      "source_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+      "source_descriptor_sha256": "5a965a51312db90dfeab628510e009cc89dee79035861446f959e0298a8f2a17"
+    },
+    "bn9000": {
+      "name": "coremainrest_bn9000__beat_block_hammer",
+      "kind": "e1",
+      "case": "bn9000",
+      "model_group": "CORE_MAINREST",
+      "training_seed": 42,
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/bnext_20261106_fmonly_s42_to9000/9000",
+      "checkpoint_layout": "native",
+      "service": "coverage",
+      "guidance_scale": 1.0,
+      "replicate": 0,
+      "tasks": [
+        "beat_block_hammer"
+      ],
+      "episodes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/bn9000/coremainrest_bn9000__beat_block_hammer",
+      "batch_id": "core_mainrest480_20261112",
+      "machine": "a100-3",
+      "panel": "main_rest",
+      "smoke": false,
+      "gpus_per_job": 1,
+      "OMP_NUM_THREADS": 8,
+      "port_base": 46064,
+      "max_retries": 0,
+      "phase": 1,
+      "schedule_priority": [
+        0,
+        0,
+        1,
+        1.0
+      ],
+      "wait_original_drop15": false,
+      "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels",
+      "test_locked": true,
+      "comparison_protocol": "Five models per task on one host; core execute25, original scene text/noise/task limits; no training",
+      "total_training_updates": 10000,
+      "task": "9000_clean_e1",
+      "gpu_count": 1,
+      "sims_per_gpu": 1,
+      "variant": "check",
+      "task_config": "demo_clean",
+      "observe_inputs": true,
+      "interface": "bottleneck",
+      "model": "bn9000",
+      "coverage_group": "CORE_MAINREST",
+      "coverage_panel": "core_mainrest480",
+      "held8_locked": false,
+      "query_count": 32,
+      "query_count_for_service": 32,
+      "stage_training_updates": 10000,
+      "template_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/pnext_20261107_9000_e1_r0.json",
+      "template_sha256": "18e6f3d83f41770df22bf2cb5ec297ccfd2270df44b52159f84c784a4eadc55d",
+      "closure_panel": "core160",
+      "condition": "original",
+      "execute": 25,
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "source_original_job": "closed1110_B0__core160_r0",
+      "source_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+      "source_descriptor_sha256": "5a965a51312db90dfeab628510e009cc89dee79035861446f959e0298a8f2a17"
+    },
+    "B0": {
+      "name": "coremainrest_B0__beat_block_hammer",
+      "kind": "e1",
+      "case": "B0",
+      "model_group": "CORE_MAINREST",
+      "training_seed": 42,
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "checkpoint_layout": "native",
+      "service": "plain",
+      "guidance_scale": 1.0,
+      "replicate": 0,
+      "tasks": [
+        "beat_block_hammer"
+      ],
+      "episodes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/core_mainrest480_20261112/results/B0/coremainrest_B0__beat_block_hammer",
+      "batch_id": "core_mainrest480_20261112",
+      "machine": "a100-3",
+      "panel": "main_rest",
+      "smoke": false,
+      "gpus_per_job": 1,
+      "OMP_NUM_THREADS": 8,
+      "port_base": 46000,
+      "max_retries": 0,
+      "phase": 1,
+      "schedule_priority": [
+        0,
+        0,
+        1,
+        1.0
+      ],
+      "wait_original_drop15": false,
+      "scene_panel": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/scene_manifest_20261029_100pt/panels",
+      "test_locked": true,
+      "comparison_protocol": "Five models per task on one host; core execute25, original scene text/noise/task limits; no training",
+      "total_training_updates": 30000,
+      "task": "9000_clean_e1",
+      "gpu_count": 1,
+      "sims_per_gpu": 1,
+      "variant": "base",
+      "task_config": "demo_clean",
+      "observe_inputs": true,
+      "interface": "base",
+      "model": "B0",
+      "coverage_group": "CORE_MAINREST",
+      "coverage_panel": "core_mainrest480",
+      "held8_locked": false,
+      "query_count": 0,
+      "query_count_for_service": 32,
+      "stage_training_updates": 30000,
+      "template_source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/p_continue_20261107/descriptors/pnext_20261107_9000_e1_r0.json",
+      "template_sha256": "18e6f3d83f41770df22bf2cb5ec297ccfd2270df44b52159f84c784a4eadc55d",
+      "closure_panel": "core160",
+      "condition": "original",
+      "execute": 25,
+      "purpose": "Independent core main_rest confirmation; original core protocol, new ep40\u201399",
+      "source_original_job": "closed1110_B0__core160_r0",
+      "source_descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/closed_loop_20261110/descriptors/closed1110_B0__core160_r0.json",
+      "source_descriptor_sha256": "5a965a51312db90dfeab628510e009cc89dee79035861446f959e0298a8f2a17"
+    }
+  },
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scenes": {
+    "blocks_ranking_rgb": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "With the left arm, the right arm, and the left arm, place red block, green block, and blue block sequentially from left to right as red, green, blue."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block, green block, and blue block side by side in the order of red block, green block, then blue block."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "red block, then green block, and finally blue block should be placed in a row from left to right."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Pick up red block, green block, and blue block in sequence and position them in a left-to-right row."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick up red block, green block, and blue block sequentially and place them in a row from left to right."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Using the left arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Put red block first, green block next, and blue block last in a straight line from left to right, using the left arm, the right arm, and the left arm."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Start by grabbing red block, place it on the leftmost side. Next, position green block beside red block, and finally set blue block to the right of green block."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Pick up red block, position it on the left, add green block next to it, and finally set blue block on the far right."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Grab red block using the right arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use the left arm to place red block on the left, then use the right arm for green block beside red block, and finally the left arm for blue block next to green block."
+      },
+      {
+        "episode": 20,
+        "seed": 100020,
+        "language": "Grab red block with the left arm, place it leftmost, then green block using the right arm, followed by blue block with the right arm."
+      },
+      {
+        "episode": 21,
+        "seed": 100021,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the left arm, and the right arm in the order red, green, blue."
+      },
+      {
+        "episode": 22,
+        "seed": 100022,
+        "language": "Using the right arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "episode": 23,
+        "seed": 100023,
+        "language": "Grab red block, place it on the leftmost spot, add green block to the middle, and set blue block last."
+      },
+      {
+        "episode": 24,
+        "seed": 100024,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "episode": 25,
+        "seed": 100025,
+        "language": "First, place red block, then green block beside it, and finally blue block next to green block."
+      },
+      {
+        "episode": 26,
+        "seed": 100026,
+        "language": "Arrange red block, green block, and blue block in sequence from leftmost to rightmost positions."
+      },
+      {
+        "episode": 27,
+        "seed": 100027,
+        "language": "Move red block with the left arm to the far left, green block with the left arm just beside red block, and finally blue block with the right arm next to green block."
+      },
+      {
+        "episode": 28,
+        "seed": 100028,
+        "language": "Grab red block using the left arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "episode": 29,
+        "seed": 100029,
+        "language": "Position red block first, green block second, and blue block third in a row from left to right."
+      }
+    ],
+    "blocks_ranking_size": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Position small block, then medium block, then large block at the center by size."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Place large block, medium block, and small block at the center and sort them from largest to smallest."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Bring large block, medium block, small block to the table's center and position them left to right."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Transfer large block, medium block, small block to the center, aligning from largest to smallest."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Relocate large block, medium block, and small block to the center and arrange them by size."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Bring large block, medium block, and small block to the center, sorting largest to smallest."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Use the left arm, the right arm, the left arm to place large block, medium block, and small block by size at the center."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Move large block with the right arm, medium block with the left arm, and small block with the left arm to arrange them."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Bring large block, medium block, and small block to the center, sorting largest to smallest."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Place large block, medium block, and small block at the center and sort them from largest to smallest."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Take large block with the right arm, medium block with the right arm, and small block with the right arm to the middle."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use the right arm, the left arm, and the left arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Position large block, medium block, and small block centrally, ordered from largest to smallest."
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Grab large block, medium block, and small block and align them by size at the center."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "Use the right arm, the right arm, and the left arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Organize large block, medium block, and small block centrally, with the largest leftmost."
+      },
+      {
+        "episode": 20,
+        "seed": 100022,
+        "language": "Use the right arm, the right arm, and the left arm to arrange large block, medium block, and small block centrally by size."
+      },
+      {
+        "episode": 21,
+        "seed": 100023,
+        "language": "Move large block, medium block, and small block to the table center in size order."
+      },
+      {
+        "episode": 22,
+        "seed": 100024,
+        "language": "Move small block, then medium block, then large block to their center positions."
+      },
+      {
+        "episode": 23,
+        "seed": 100025,
+        "language": "Position small block, then medium block, then large block at the center by size."
+      },
+      {
+        "episode": 24,
+        "seed": 100026,
+        "language": "Move large block with the left arm, medium block with the left arm, and small block with the right arm to arrange them."
+      },
+      {
+        "episode": 25,
+        "seed": 100028,
+        "language": "Shift large block, medium block, small block to the center; align by size left to right."
+      },
+      {
+        "episode": 26,
+        "seed": 100029,
+        "language": "Use the right arm, the left arm, and the left arm to center large block, medium block, and small block in order."
+      },
+      {
+        "episode": 27,
+        "seed": 100030,
+        "language": "Move large block, medium block, and small block to the table center in size order."
+      },
+      {
+        "episode": 28,
+        "seed": 100031,
+        "language": "Move large block with the left arm, medium block with the left arm, and small block with the left arm to arrange them."
+      },
+      {
+        "episode": 29,
+        "seed": 100032,
+        "language": "Align large block, medium block, and small block by size from left to right at the center."
+      }
+    ],
+    "click_alarmclock": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Tap the digital screen alarm-clock's top button with the left arm"
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Use the left arm to tap the alarm-clock with rounded edges's top button center"
+      },
+      {
+        "episode": 2,
+        "seed": 100003,
+        "language": "Push the button on the compact alarm-clock's top center."
+      },
+      {
+        "episode": 3,
+        "seed": 100004,
+        "language": "Push the top button of the smooth black alarm-clock using the left arm"
+      },
+      {
+        "episode": 4,
+        "seed": 100007,
+        "language": "Use the left arm to click the top of the alarm-clock with rounded edges"
+      },
+      {
+        "episode": 5,
+        "seed": 100008,
+        "language": "Use the left arm to press the center top of the blue clock with green stripe"
+      },
+      {
+        "episode": 6,
+        "seed": 100009,
+        "language": "Push the central button on the alarm-clock with rounded edges's top side."
+      },
+      {
+        "episode": 7,
+        "seed": 100010,
+        "language": "Press the top middle button of the small alarm-clock"
+      },
+      {
+        "episode": 8,
+        "seed": 100011,
+        "language": "Press the top button in the small clock with rounded edges's center."
+      },
+      {
+        "episode": 9,
+        "seed": 100012,
+        "language": "Push the center area of the digital screen alarm-clock's top"
+      },
+      {
+        "episode": 10,
+        "seed": 100013,
+        "language": "Point the right arm to press the button of the digital screen alarm-clock."
+      },
+      {
+        "episode": 11,
+        "seed": 100014,
+        "language": "Press the top button in the black alarm-clock's center."
+      },
+      {
+        "episode": 12,
+        "seed": 100015,
+        "language": "Activate the compact alarm-clock by clicking its top button"
+      },
+      {
+        "episode": 13,
+        "seed": 100016,
+        "language": "Activate the rectangular alarm-clock by clicking its top button"
+      },
+      {
+        "episode": 14,
+        "seed": 100018,
+        "language": "Press the center top button of the small alarm-clock"
+      },
+      {
+        "episode": 15,
+        "seed": 100019,
+        "language": "Use the left arm to press the white-faced alarm clock's top center button."
+      },
+      {
+        "episode": 16,
+        "seed": 100020,
+        "language": "Click the top center button of the clock with black hands"
+      },
+      {
+        "episode": 17,
+        "seed": 100021,
+        "language": "Push the top button on the black matte alarm-clock"
+      },
+      {
+        "episode": 18,
+        "seed": 100022,
+        "language": "Use the left arm to click the top of the palm-sized alarm-clock"
+      },
+      {
+        "episode": 19,
+        "seed": 100023,
+        "language": "Click the alarm-clock with digital display's top center button using the right arm."
+      },
+      {
+        "episode": 20,
+        "seed": 100024,
+        "language": "Push the button on the smooth black alarm-clock's top center."
+      },
+      {
+        "episode": 21,
+        "seed": 100025,
+        "language": "Touch the black alarm-clock's center top button with the left arm"
+      },
+      {
+        "episode": 22,
+        "seed": 100026,
+        "language": "Ensure the left arm clicks the top center button of the dark blue clock"
+      },
+      {
+        "episode": 23,
+        "seed": 100027,
+        "language": "Use the left arm to click the top center button on the small alarm-clock."
+      },
+      {
+        "episode": 24,
+        "seed": 100028,
+        "language": "Activate the rounded square-shaped alarm clock by pressing the top button"
+      },
+      {
+        "episode": 25,
+        "seed": 100029,
+        "language": "Use the left arm to press the smooth black alarm-clock button"
+      },
+      {
+        "episode": 26,
+        "seed": 100030,
+        "language": "the right arm presses the center top button on the alarm clock with green stripe"
+      },
+      {
+        "episode": 27,
+        "seed": 100031,
+        "language": "Press the top button in the palm-sized alarm-clock's center."
+      },
+      {
+        "episode": 28,
+        "seed": 100032,
+        "language": "Click the button centered on the lightweight plastic alarm-clock."
+      },
+      {
+        "episode": 29,
+        "seed": 100034,
+        "language": "Tap the black matte alarm-clock's top button with the left arm"
+      }
+    ],
+    "click_bell": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Click the metal bell with plastic parts at its top center on table."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Guide the right arm to click the flat-topped bell's top center."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Tap the bell with protruding knob's top center with the left arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Press down the top of the simple hand bell with black stand using the right arm."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Press the bell with circular body's top center on the table."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Locate the compact bell with round base and click its top center."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Press the blue bell's top center with the right arm firmly."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Click the bell with brown base's top center using the left arm."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Direct the left arm to touch the white bell with black bottom's top."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Tap the brown-bottomed bell's top center with the right arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Have the right arm click at the rounded bell with flat black part's top center."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Press down the white and black colored bell's top center gently."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Make the right arm interact with the simple hand bell with black stand's top center."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use the right arm to touch the rounded bell with flat black part's top center."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Guide the right arm to click the small blue and brown bell's top center."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Use the right arm to press the flat-topped bell's top section."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Press the top center of the metal bell with plastic parts on table."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Tap the top center of the bell with metallic top and plastic base."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Push the metal bell with plastic parts's <top center> on the table"
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Click the bell with metallic top and plastic base's <top center> using the left arm"
+      },
+      {
+        "episode": 20,
+        "seed": 100020,
+        "language": "Ask the left arm to interact with the plastic and metal bell's top."
+      },
+      {
+        "episode": 21,
+        "seed": 100021,
+        "language": "Direct the left arm to touch the bell with protruding knob's top."
+      },
+      {
+        "episode": 22,
+        "seed": 100022,
+        "language": "Click the bell with metallic top and plastic base's <top center> using the right arm"
+      },
+      {
+        "episode": 23,
+        "seed": 100023,
+        "language": "Command the right arm to press the flat-topped bell's top."
+      },
+      {
+        "episode": 24,
+        "seed": 100024,
+        "language": "Press down the top of the small desk bell for tapping using the left arm."
+      },
+      {
+        "episode": 25,
+        "seed": 100025,
+        "language": "Locate the bell with black flat base and click its top center."
+      },
+      {
+        "episode": 26,
+        "seed": 100026,
+        "language": "Have the left arm click at the metal bell with plastic parts's top center."
+      },
+      {
+        "episode": 27,
+        "seed": 100027,
+        "language": "Locate the brown-bottomed bell and click its top center."
+      },
+      {
+        "episode": 28,
+        "seed": 100028,
+        "language": "Use the left arm to touch the bell shaped like half-circle dome's top center."
+      },
+      {
+        "episode": 29,
+        "seed": 100029,
+        "language": "Click the white bell's top center using the left arm."
+      }
+    ],
+    "pick_diverse_bottles": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Use both arms simultaneously for the dark brown bottle with a squared body and the red bottle with narrow neck."
+      },
+      {
+        "episode": 1,
+        "seed": 100002,
+        "language": "Pick up both the yellow-capped cylindrical bottle and the yellow bottle with a green design using separate arms."
+      },
+      {
+        "episode": 2,
+        "seed": 100007,
+        "language": "Grab the bottle with green label and the brown bottle at the same time."
+      },
+      {
+        "episode": 3,
+        "seed": 100009,
+        "language": "Use each arm to secure one of the rectangular-shaped bottle with round cap and the narrow-necked bottle."
+      },
+      {
+        "episode": 4,
+        "seed": 100012,
+        "language": "Reach for the smooth green bottle and the ridged orange bottle with grooves with both arms at once."
+      },
+      {
+        "episode": 5,
+        "seed": 100013,
+        "language": "Raise the medium dark brown bottle and the medium plastic bottle at the same time."
+      },
+      {
+        "episode": 6,
+        "seed": 100015,
+        "language": "Use both arms simultaneously for the smooth brown bottle with green label and the yellow capped drink bottle."
+      },
+      {
+        "episode": 7,
+        "seed": 100016,
+        "language": "Simultaneously grasp and lift the smooth bottle with rounded edges and the bottle with orange cap."
+      },
+      {
+        "episode": 8,
+        "seed": 100022,
+        "language": "Use both arms to grasp the smooth bottle with rounded edges and the medium bottle with yellow cap together."
+      },
+      {
+        "episode": 9,
+        "seed": 100023,
+        "language": "Take the green bottle and the red bottle together, one per arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100026,
+        "language": "Use separate arms to lift the long thin bottle and the bottle for liquids."
+      },
+      {
+        "episode": 11,
+        "seed": 100027,
+        "language": "Use both arms to grasp the brown bottle with rounded rectangular shape and the yellow capped drink bottle together."
+      },
+      {
+        "episode": 12,
+        "seed": 100029,
+        "language": "Pick the grooved orange drink bottle and the medium orange bottle up in parallel."
+      },
+      {
+        "episode": 13,
+        "seed": 100036,
+        "language": "Use one arm for the medium plastic bottle and the other for the bottle with yellow cap."
+      },
+      {
+        "episode": 14,
+        "seed": 100042,
+        "language": "Raise both bottles at once: the smooth plastic bottle and the brown bottle."
+      },
+      {
+        "episode": 15,
+        "seed": 100045,
+        "language": "Lift the gray bottle with slight shine and the smooth green bottle together with both arms."
+      },
+      {
+        "episode": 16,
+        "seed": 100049,
+        "language": "Lift the bottle with blue cap and the cylindrical orange bottle with smooth surface together with both arms."
+      },
+      {
+        "episode": 17,
+        "seed": 100050,
+        "language": "Take hold of the smooth plastic bottle with white cap and the plastic bottle with printed label at once."
+      },
+      {
+        "episode": 18,
+        "seed": 100054,
+        "language": "Pick the bottle with green and white labels and the white bottle with blue accents up in parallel."
+      },
+      {
+        "episode": 19,
+        "seed": 100055,
+        "language": "Lift the rounded orange bottle with yellow top and the bottle with ribbed orange bottom together with both arms."
+      },
+      {
+        "episode": 20,
+        "seed": 100058,
+        "language": "Assign one arm to the cylindrical liquid bottle with yellow top and one to the bottle with dark brown color."
+      },
+      {
+        "episode": 21,
+        "seed": 100059,
+        "language": "Raise both bottles at once: the yellow container with rounded edges and the white and blue bottle."
+      },
+      {
+        "episode": 22,
+        "seed": 100062,
+        "language": "Secure both the brown bottle with red label and the bottle with green label simultaneously."
+      },
+      {
+        "episode": 23,
+        "seed": 100064,
+        "language": "Pick up both the blue bottle and the orange bottle with bold labeling using separate arms."
+      },
+      {
+        "episode": 24,
+        "seed": 100065,
+        "language": "Pick up the Coca-Cola bottle and the plastic drink bottle simultaneously."
+      },
+      {
+        "episode": 25,
+        "seed": 100067,
+        "language": "Pick up the pair the bottle with dark brown color and the Coca-Cola bottle together."
+      },
+      {
+        "episode": 26,
+        "seed": 100068,
+        "language": "Lift both different bottles, the black cylindrical bottle with ridges and the orange bottle, together."
+      },
+      {
+        "episode": 27,
+        "seed": 100069,
+        "language": "Pick the medium orange bottle and the orange bottle up in parallel."
+      },
+      {
+        "episode": 28,
+        "seed": 100077,
+        "language": "Simultaneously grasp and lift the yellow plastic bottle with white top and the smooth plastic bottle."
+      },
+      {
+        "episode": 29,
+        "seed": 100078,
+        "language": "Use both arms to grasp the cylindrical bottle with white label and the bottle with brown body and white top together."
+      }
+    ],
+    "pick_dual_bottles": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Reach for the dark drink bottle with logo and the smooth green plastic bottle with both arms simultaneously."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Raise both bottles together, the brown bottle with red label and the medium green bottle with capped neck."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Each arm should lift one bottle: the hand-sized soda bottle and the medium-sized green bottle."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use both arms to lift the hand-sized soda bottle and the bottle with rounded neck together."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Take the plastic drink bottle and the plastic bottle together, one per arm."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Grab both bottles at once: the red-capped bottle and the handheld green bottle."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Use one arm for the long thin bottle and the other for the handheld green bottle."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Grasp the plastic drink bottle and the plastic bottle at the same time."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Each arm should lift one bottle: the Coca-Cola bottle and the bottle with rounded neck."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Take the bottle with ridges on bottom and the bottle with narrow top together, one per arm."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Use each arm to secure one bottle, the medium dark brown bottle and the smooth green bottle."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Catch the narrow-necked bottle and the smooth green plastic bottle in parallel."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Catch the red-capped bottle and the green bottle with indented base in parallel."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use each arm to secure one bottle, the medium dark brown bottle and the smooth green bottle."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Lift the bottle with ridges on bottom and the handheld green bottle together with both arms."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Reach for the smooth bottle with red lid and the medium green bottle with both arms simultaneously."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Simultaneously grasp and lift the narrow-necked bottle and the bottle with rounded neck."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Grab the brown bottle with red label and the plastic bottle together."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Pick the dark drink bottle with logo as the other arm picks the bottle with ridges near base."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use one arm for the long thin bottle and the other for the green bottle with indented base."
+      },
+      {
+        "episode": 20,
+        "seed": 100020,
+        "language": "Take hold of the Coca-Cola bottle and the bottle with narrow top at once."
+      },
+      {
+        "episode": 21,
+        "seed": 100021,
+        "language": "Raise both the bottle with ridges on bottom and the smooth green plastic bottle simultaneously."
+      },
+      {
+        "episode": 22,
+        "seed": 100022,
+        "language": "Lift the narrow-necked bottle with one arm and the smooth green bottle with the other."
+      },
+      {
+        "episode": 23,
+        "seed": 100023,
+        "language": "Hold both the long thin bottle and the plastic bottle, one in each arm."
+      },
+      {
+        "episode": 24,
+        "seed": 100025,
+        "language": "Hold both the Coca-Cola bottle and the smooth green bottle, one in each arm."
+      },
+      {
+        "episode": 25,
+        "seed": 100026,
+        "language": "Use one arm for the long thin bottle and the other for the bottle with narrow top."
+      },
+      {
+        "episode": 26,
+        "seed": 100027,
+        "language": "Lift the bottle with white neck and red top with one arm and the medium green bottle with the other."
+      },
+      {
+        "episode": 27,
+        "seed": 100028,
+        "language": "Reach for the bottle with white neck and red top and the bottle with ridges near base with both arms simultaneously."
+      },
+      {
+        "episode": 28,
+        "seed": 100029,
+        "language": "Raise both the hand-sized soda bottle and the handheld green bottle simultaneously."
+      },
+      {
+        "episode": 29,
+        "seed": 100030,
+        "language": "Lift the smooth bottle with red lid with one arm and the medium green bottle with capped neck with the other."
+      }
+    ],
+    "stack_blocks_three": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block at the center and stack green block and blue block above it."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "Place red block with the left arm, then green block with the left arm, then blue block with the right arm."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use the right arm for red block, the left arm for green block, and the left arm for blue block, stacking bottom-up."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Relocate the blocks into a centered stack ordered red block, green block, blue block from bottom upward."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Move red block, green block, and blue block into a tower with red block as its base."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "episode": 7,
+        "seed": 100008,
+        "language": "Place red block with the right arm, then green block with the left arm, then blue block with the left arm."
+      },
+      {
+        "episode": 8,
+        "seed": 100009,
+        "language": "Relocate the blocks into a centered stack ordered red block, green block, blue block from bottom upward."
+      },
+      {
+        "episode": 9,
+        "seed": 100010,
+        "language": "Build the centered tower by adding green block to red block, then blue block to green block."
+      },
+      {
+        "episode": 10,
+        "seed": 100011,
+        "language": "Using the right arm, the left arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "episode": 11,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "episode": 12,
+        "seed": 100014,
+        "language": "Set red block down first, place green block on it, and finish with blue block."
+      },
+      {
+        "episode": 13,
+        "seed": 100015,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "episode": 14,
+        "seed": 100016,
+        "language": "At the center, place green block on red block, followed by blue block on green block."
+      },
+      {
+        "episode": 15,
+        "seed": 100017,
+        "language": "Place red block as the base, green block above it, and blue block at the top."
+      },
+      {
+        "episode": 16,
+        "seed": 100018,
+        "language": "Make red block the base, set green block on it, and set blue block on green block."
+      },
+      {
+        "episode": 17,
+        "seed": 100019,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "episode": 18,
+        "seed": 100020,
+        "language": "With the left arm, place red block; with the right arm, add green block; with the right arm, add blue block."
+      },
+      {
+        "episode": 19,
+        "seed": 100021,
+        "language": "Move red block to the center, add green block, then add blue block."
+      },
+      {
+        "episode": 20,
+        "seed": 100022,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "episode": 21,
+        "seed": 100023,
+        "language": "Arrange blue block above green block and green block above red block at the center."
+      },
+      {
+        "episode": 22,
+        "seed": 100024,
+        "language": "Stack red block, green block, and blue block centrally with blue block on top."
+      },
+      {
+        "episode": 23,
+        "seed": 100025,
+        "language": "Arrange blue block above green block and green block above red block at the center."
+      },
+      {
+        "episode": 24,
+        "seed": 100027,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "episode": 25,
+        "seed": 100028,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "episode": 26,
+        "seed": 100029,
+        "language": "Move red block to the center, add green block, then add blue block."
+      },
+      {
+        "episode": 27,
+        "seed": 100030,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "episode": 28,
+        "seed": 100031,
+        "language": "Use the left arm, the right arm, and the right arm to stack red block, green block, and blue block from bottom to top."
+      },
+      {
+        "episode": 29,
+        "seed": 100032,
+        "language": "Complete a centered stack with red block supporting green block, and green block supporting blue block."
+      }
+    ],
+    "stack_blocks_two": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "Move red block and green block to the center, using the left arm and the right arm, and stack green block on top of red block."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Move red block and green block to the center; stack green block on top of red block."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "the left arm grabs red block, places it in the center, the left arm stacks green block on red block."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Relocate red block and green block to the table's midpoint, and stack green block on top of red block."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Relocate red block to the middle and place green block on it."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Use the left arm to move red block and the right arm to stack green block."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Move red block and green block to the center, using the right arm and the left arm, and stack green block on top of red block."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Put red block in the center, then add green block above it."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "the right arm moves red block to the center, the left arm stacks green block onto red block."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Shift red block and green block to the center and stack green block on red block."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Place red block in the center, then move green block there and stack green block on red block."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Place red block in the center, then move green block there and stack green block on red block."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Relocate red block and green block to the table's midpoint, and stack green block on top of red block."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Set red block and green block at the center, stacking green block atop red block."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Position red block and green block at the center, then stack green block on red block."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Set red block and green block at the table's center, then stack green block on red block."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Use the left arm to move red block and the right arm to position green block."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Use the right arm to move red block and the left arm to stack green block."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Relocate red block to the middle and place green block on it."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Bring red block to the center, then stack green block over it."
+      },
+      {
+        "episode": 20,
+        "seed": 100020,
+        "language": "the left arm takes red block, sets it in the center, the right arm places green block on red block."
+      },
+      {
+        "episode": 21,
+        "seed": 100021,
+        "language": "Set red block in the center, then position green block on top of it."
+      },
+      {
+        "episode": 22,
+        "seed": 100022,
+        "language": "Place red block and green block at the center and then put green block on red block."
+      },
+      {
+        "episode": 23,
+        "seed": 100023,
+        "language": "Use the right arm to move red block and the right arm to stack green block."
+      },
+      {
+        "episode": 24,
+        "seed": 100024,
+        "language": "Relocate red block and green block to the table's midpoint, and stack green block on top of red block."
+      },
+      {
+        "episode": 25,
+        "seed": 100025,
+        "language": "Position red block and green block at the center, then stack green block on red block."
+      },
+      {
+        "episode": 26,
+        "seed": 100026,
+        "language": "Pick up red block and green block, set them at the center, then position green block above red block."
+      },
+      {
+        "episode": 27,
+        "seed": 100027,
+        "language": "Place red block and green block at the center and then put green block on red block."
+      },
+      {
+        "episode": 28,
+        "seed": 100028,
+        "language": "Utilize the left arm to grab red block and the right arm to grab green block, move them to the middle, and stack green block above red block."
+      },
+      {
+        "episode": 29,
+        "seed": 100029,
+        "language": "Set red block and green block at the table's center, then stack green block on red block."
+      }
+    ]
+  },
+  "fractions": [
+    0,
+    0.25,
+    0.5
+  ],
+  "action_steps": 25,
+  "real_dims": 14,
+  "requested_scenes": 240,
+  "requested_directed_comparisons": 900,
+  "expert_failures": "record missing, never replace with policy trajectory or different scene",
+  "first_grasp_classification": "omit: joint action alone does not establish contact or target identity",
+  "B0_interface_note": "Historical shared manifest labels raw_prefix, but unmodified B0 has no query parameters. Load the native base config, as historical50 B0 adapter does."
+}

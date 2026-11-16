@@ -1,0 +1,582 @@
+{
+  "authorization": "claude-bigdiff-rerun-and-swap-probe-20261116; user execute latest experiments",
+  "jobs": [
+    {
+      "name": "bigdiff_expanded_plain__stack_blocks_three_r1",
+      "model": "expanded_plain",
+      "task": "stack_blocks_three",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__stack_blocks_three_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__stack_blocks_three_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        0,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__stack_blocks_three_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_bn__stack_blocks_three_r1",
+      "model": "expanded_bn",
+      "task": "stack_blocks_three",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__stack_blocks_three_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__stack_blocks_three_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        0,
+        1
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__stack_blocks_three_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__blocks_ranking_rgb_r1",
+      "model": "expanded_plain",
+      "task": "blocks_ranking_rgb",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__blocks_ranking_rgb_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__blocks_ranking_rgb_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        1,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__blocks_ranking_rgb_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__pick_diverse_bottles_r1",
+      "model": "expanded_plain",
+      "task": "pick_diverse_bottles",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__pick_diverse_bottles_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__pick_diverse_bottles_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        2,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__pick_diverse_bottles_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__stack_blocks_two_r1",
+      "model": "expanded_plain",
+      "task": "stack_blocks_two",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__stack_blocks_two_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__stack_blocks_two_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        3,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__stack_blocks_two_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_bn__stack_blocks_two_r1",
+      "model": "expanded_bn",
+      "task": "stack_blocks_two",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__stack_blocks_two_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__stack_blocks_two_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        3,
+        1
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__stack_blocks_two_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__pick_dual_bottles_r1",
+      "model": "expanded_plain",
+      "task": "pick_dual_bottles",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__pick_dual_bottles_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__pick_dual_bottles_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        4,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__pick_dual_bottles_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_bn__pick_dual_bottles_r1",
+      "model": "expanded_bn",
+      "task": "pick_dual_bottles",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__pick_dual_bottles_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__pick_dual_bottles_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        4,
+        1
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__pick_dual_bottles_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__move_pillbottle_pad_r1",
+      "model": "expanded_plain",
+      "task": "move_pillbottle_pad",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__move_pillbottle_pad_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__move_pillbottle_pad_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        5,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__move_pillbottle_pad_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__handover_block_r1",
+      "model": "expanded_plain",
+      "task": "handover_block",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__handover_block_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__handover_block_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        6,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__handover_block_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__handover_mic_r1",
+      "model": "expanded_plain",
+      "task": "handover_mic",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__handover_mic_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__handover_mic_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        7,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__handover_mic_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__click_bell_r1",
+      "model": "expanded_plain",
+      "task": "click_bell",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__click_bell_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__click_bell_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__click_bell_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_bn__click_bell_r1",
+      "model": "expanded_bn",
+      "task": "click_bell",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__click_bell_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__click_bell_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        8,
+        1
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__click_bell_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__place_cans_plasticbox_r1",
+      "model": "expanded_plain",
+      "task": "place_cans_plasticbox",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__place_cans_plasticbox_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__place_cans_plasticbox_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        9,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__place_cans_plasticbox_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_bn__place_cans_plasticbox_r1",
+      "model": "expanded_bn",
+      "task": "place_cans_plasticbox",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__place_cans_plasticbox_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__place_cans_plasticbox_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        9,
+        1
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__place_cans_plasticbox_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__press_stapler_r1",
+      "model": "expanded_plain",
+      "task": "press_stapler",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__press_stapler_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__press_stapler_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        10,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__press_stapler_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_bn__press_stapler_r1",
+      "model": "expanded_bn",
+      "task": "press_stapler",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__press_stapler_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__press_stapler_r1/summary.json",
+      "assigned_host": "a100-1",
+      "requires_verified_return": false,
+      "priority": [
+        10,
+        1
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__press_stapler_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_plain__stack_bowls_three_r1",
+      "model": "expanded_plain",
+      "task": "stack_bowls_three",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__stack_bowls_three_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__stack_bowls_three_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        11,
+        0
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_plain__stack_bowls_three_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    },
+    {
+      "name": "bigdiff_expanded_bn__stack_bowls_three_r1",
+      "model": "expanded_bn",
+      "task": "stack_bowls_three",
+      "replicate": 1,
+      "group": "BIGDIFF_REPEAT",
+      "panel": "repeat100",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__stack_bowls_three_r1.json",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__stack_bowls_three_r1/summary.json",
+      "assigned_host": "a100-2",
+      "requires_verified_return": false,
+      "priority": [
+        11,
+        1
+      ],
+      "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/bigdiff_rep1_20261116/launch_job.py",
+        "--job",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/descriptors/bigdiff_expanded_bn__stack_bowls_three_r1.json",
+        "--gpu",
+        "{gpu}"
+      ]
+    }
+  ],
+  "tasks": [
+    "stack_blocks_three",
+    "blocks_ranking_rgb",
+    "pick_diverse_bottles",
+    "stack_blocks_two",
+    "pick_dual_bottles",
+    "move_pillbottle_pad",
+    "handover_block",
+    "handover_mic",
+    "click_bell",
+    "place_cans_plasticbox",
+    "press_stapler",
+    "stack_bowls_three"
+  ],
+  "reused": [
+    {
+      "task": "blocks_ranking_rgb",
+      "model": "expanded_bn",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__blocks_ranking_rgb_r1/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/descriptors/histdecline_expanded_bn__blocks_ranking_rgb_r1.json",
+      "actual_hosts": [
+        "deepx-a100-40g-3"
+      ]
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "model": "expanded_bn",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__pick_diverse_bottles_r1/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/descriptors/histdecline_expanded_bn__pick_diverse_bottles_r1.json",
+      "actual_hosts": [
+        "deepx-a100-40g-3"
+      ]
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "model": "expanded_bn",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__move_pillbottle_pad_r1/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/descriptors/histdecline_expanded_bn__move_pillbottle_pad_r1.json",
+      "actual_hosts": [
+        "deepx-a100-40g-3"
+      ]
+    },
+    {
+      "task": "handover_block",
+      "model": "expanded_bn",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__handover_block_r1/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/descriptors/histdecline_expanded_bn__handover_block_r1.json",
+      "actual_hosts": [
+        "deepx-a100-40g-3"
+      ]
+    },
+    {
+      "task": "handover_mic",
+      "model": "expanded_bn",
+      "summary": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__handover_mic_r1/summary.json",
+      "descriptor": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/descriptors/histdecline_expanded_bn__handover_mic_r1.json",
+      "actual_hosts": [
+        "deepx-a100-40g-3"
+      ]
+    }
+  ],
+  "new_episodes": 1900,
+  "total_paired_episodes": 2400,
+  "replicate": 1
+}

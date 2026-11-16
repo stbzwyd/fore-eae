@@ -939,6 +939,40 @@ def render(snapshot, now=None):
                 workload='train' if step else 'train_init', purpose='官方base初始化；同官方数据配方，检验双路结构',
                 progress=str(step)+('/50' if phase=='SMOKE_RUNNING' else '/30000'),
                 started='见本轮日志', eta='待实测步速', observed=beijing(ls.get('utc'))))
+    # User-authorized inference batches, shared A100 receipts (2026-11-16).
+    for area in ('bigdiff_rep1_20261116', 'sibling_swap_probe_20261116'):
+        root = E/'validation'/area
+        definitions = {j['name']: j for j in read(root/'ACTIVE_MANIFEST.json').get('jobs', [])}
+        seen = set()
+        for nodepath in (root/'nodes').glob('*/CURRENT.json'):
+            node = read(nodepath)
+            for name, state in node.get('jobs', {}).items():
+                if name in seen or state.get('host') != node.get('host') or state.get('status') != 'RUNNING':
+                    continue
+                if read(root/'jobs'/name/'TERMINAL.json'):
+                    continue
+                seen.add(name); job = definitions.get(name, {})
+                summary = read(job.get('summary', '/nonexistent'))
+                kind = job.get('kind', 'eval')
+                if kind == 'collect':
+                    progress = read(root/'inputs'/job['task']/'PROGRESS.json')
+                    count = progress.get('finished', 0); total = 30
+                    title = '指令互换观测回放 · '+job['task']
+                    why = '提取同场景专家轨迹0/25/50%观测；五模型共用'
+                elif kind == 'probe':
+                    progress = read(root/'results'/job['model']/'PROGRESS.json')
+                    count = progress.get('done', 0); total = 900
+                    title = '姊妹指令互换 · '+job['model']
+                    why = '同观测同噪声的指令敏感度，对照换噪声差异'
+                else:
+                    count = summary.get('episodes', 0); total = 100
+                    title = '大差异rep1 · '+job.get('model', '')+' · '+job.get('task', '')
+                    why = '涨跌任务对称复测；保留原轮，整理同噪声正反案例'
+                row = dict(host=node['host'], gpu=str(state.get('gpu', '?')), name=title,
+                    workload='data' if kind=='collect' else 'offline_probe' if kind=='probe' else 'eval',
+                    purpose=why, progress=f'{count}/{total}', started='见运行回执', eta='待实测速度',
+                    observed=beijing(node.get('utc')))
+                (running if age(node.get('utc'), now)<=MAX_AGE else uncertain).append(row)
     training_count = sum(row.get('workload') == 'train' for row in running)
     initializing_count = sum(row.get('workload') == 'train_init' for row in running)
     eval_count = sum(row.get('workload') == 'eval' for row in running)
@@ -968,7 +1002,7 @@ def render(snapshot, now=None):
     libero_plan = read(E.parent/'20261116_pi05_libero_bottleneck/STATUS.json')
     if libero_plan:
         lines = [line for line in lines if not line.startswith('**当前安排**') and not line.startswith('**实验已冻结**')]
-        lines[5:5] = ['', '**当前安排**：RoboTwin 50×100和追加复测均完成。用户新批准LIBERO双路从官方base训练；复用官方LIBERO基线，不重训普通。当前状态：' + str(libero_plan.get('status', '待确认')) + '。正式训练启动：' + ('是' if libero_plan.get('training_started') else '否') + '。详情：`../20261116_pi05_libero_bottleneck/STATUS.json`。']
+        lines[5:5] = ['', '**当前安排**：RoboTwin原50×100已完成；新增12任务rep1与姊妹指令互换验证已登记并调度。LIBERO双路从官方base训练；复用官方LIBERO基线，不重训普通。当前状态：' + str(libero_plan.get('status', '待确认')) + '。正式训练启动：' + ('是' if libero_plan.get('training_started') else '否') + '。详情：`../20261116_pi05_libero_bottleneck/STATUS.json`。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
             row['progress'], row['started'], row['eta'], row['observed']])+' |')

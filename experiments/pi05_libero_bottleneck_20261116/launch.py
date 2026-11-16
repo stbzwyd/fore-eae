@@ -56,7 +56,7 @@ def configure(smoke=False):
         assets=config.AssetsConfig(assets_dir=str(Path(plan['official_baseline'])/'assets'),
                                    asset_id=plan['train_dataset']))
     return config.TrainConfig(name='pi05_libero_bottleneck',
-        exp_name='bn32x32_base_s42_smoke50' if smoke else 'bn32x32_base_s42_30k',
+        exp_name='bn32x32_base_s42_smoke50_attempt2' if smoke else 'bn32x32_base_s42_30k',
         model=model, data=data, batch_size=256, num_train_steps=50 if smoke else 30000,
         lr_schedule=optimizer.CosineDecaySchedule(**plan['lr']),
         optimizer=optimizer.AdamW(clip_gradient_norm=1.0), ema_decay=.999, seed=42,
@@ -88,6 +88,15 @@ def main():
     if not (HERE/'DATA_READY.json').exists():
         raise RuntimeError('Official LeRobot dataset preparation is not complete')
     import train
+    # This frozen trainer passes num_workers explicitly; the newer loader reads
+    # it from config. Adapt this process only, preserving the same worker count.
+    from openpi.training import data_loader
+    native_loader = data_loader.create_data_loader
+    def compatible_loader(config, *, num_workers=None, **kwargs):
+        if num_workers is not None:
+            config = dataclasses.replace(config, num_workers=num_workers)
+        return native_loader(config, **kwargs)
+    data_loader.create_data_loader = compatible_loader
     import logging
     import re
     import math

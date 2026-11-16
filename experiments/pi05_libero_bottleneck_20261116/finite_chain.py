@@ -23,7 +23,8 @@ def read(p):
 def state(status, **extra):
     value = read(HERE/'PLAN.json')
     value.update(status=status, utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                 controller_pid=os.getpid(), **extra)
+                 controller_pid=os.getpid())
+    value.update(extra)
     tmp = HERE/'STATUS.queue.pending.json'
     tmp.write_text(json.dumps(value, indent=2)); os.replace(tmp, HERE/'STATUS.json')
 

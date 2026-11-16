@@ -1,0 +1,631 @@
+{
+  "name": "bigdiff_expanded_plain__blocks_ranking_rgb_r1",
+  "model": "expanded_plain",
+  "task": "blocks_ranking_rgb",
+  "interface": "raw_prefix",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+  "out": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__blocks_ranking_rgb_r1",
+  "stage": "repeat100",
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "scene_panel": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/blocks_ranking_rgb.json",
+    "sha256": "f0a77b6d138418690a6ed5186d50a52ff7c84e4fecc81253952cb8c4fdabd48b",
+    "scenes": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "language": "With the left arm, the right arm, and the left arm, place red block, green block, and blue block sequentially from left to right as red, green, blue."
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block, green block, and blue block side by side in the order of red block, green block, then blue block."
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "language": "red block, then green block, and finally blue block should be placed in a row from left to right."
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "language": "Pick up red block, green block, and blue block in sequence and position them in a left-to-right row."
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick up red block, green block, and blue block sequentially and place them in a row from left to right."
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "language": "Using the left arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "language": "Put red block first, green block next, and blue block last in a straight line from left to right, using the left arm, the right arm, and the left arm."
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "language": "Start by grabbing red block, place it on the leftmost side. Next, position green block beside red block, and finally set blue block to the right of green block."
+      },
+      {
+        "episode": 10,
+        "seed": 100010,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "episode": 11,
+        "seed": 100011,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "episode": 12,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "episode": 13,
+        "seed": 100013,
+        "language": "Pick up red block, position it on the left, add green block next to it, and finally set blue block on the far right."
+      },
+      {
+        "episode": 14,
+        "seed": 100014,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "episode": 15,
+        "seed": 100015,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "episode": 16,
+        "seed": 100016,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "episode": 17,
+        "seed": 100017,
+        "language": "Grab red block using the right arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "episode": 18,
+        "seed": 100018,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use the left arm to place red block on the left, then use the right arm for green block beside red block, and finally the left arm for blue block next to green block."
+      },
+      {
+        "episode": 20,
+        "seed": 100020,
+        "language": "Grab red block with the left arm, place it leftmost, then green block using the right arm, followed by blue block with the right arm."
+      },
+      {
+        "episode": 21,
+        "seed": 100021,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the left arm, and the right arm in the order red, green, blue."
+      },
+      {
+        "episode": 22,
+        "seed": 100022,
+        "language": "Using the right arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "episode": 23,
+        "seed": 100023,
+        "language": "Grab red block, place it on the leftmost spot, add green block to the middle, and set blue block last."
+      },
+      {
+        "episode": 24,
+        "seed": 100024,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "episode": 25,
+        "seed": 100025,
+        "language": "First, place red block, then green block beside it, and finally blue block next to green block."
+      },
+      {
+        "episode": 26,
+        "seed": 100026,
+        "language": "Arrange red block, green block, and blue block in sequence from leftmost to rightmost positions."
+      },
+      {
+        "episode": 27,
+        "seed": 100027,
+        "language": "Move red block with the left arm to the far left, green block with the left arm just beside red block, and finally blue block with the right arm next to green block."
+      },
+      {
+        "episode": 28,
+        "seed": 100028,
+        "language": "Grab red block using the left arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "episode": 29,
+        "seed": 100029,
+        "language": "Position red block first, green block second, and blue block third in a row from left to right."
+      },
+      {
+        "episode": 30,
+        "seed": 100030,
+        "language": "Use the right arm for red block, then the left arm for green block, and the right arm for blue block, arranging them left to right."
+      },
+      {
+        "episode": 31,
+        "seed": 100031,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "episode": 32,
+        "seed": 100032,
+        "language": "Use the right arm to grab red block, set it on the left, follow with the left arm for green block, and end with the left arm for blue block."
+      },
+      {
+        "episode": 33,
+        "seed": 100033,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the right arm, and the left arm in the order red, green, blue."
+      },
+      {
+        "episode": 34,
+        "seed": 100034,
+        "language": "With the left arm, the right arm, and the left arm, place red block, green block, and blue block sequentially from left to right as red, green, blue."
+      },
+      {
+        "episode": 35,
+        "seed": 100035,
+        "language": "Grab red block, place it on the leftmost spot, add green block to the middle, and set blue block last."
+      },
+      {
+        "episode": 36,
+        "seed": 100036,
+        "language": "Grab red block using the right arm, green block with the left arm, and blue block with the right arm, aligning them consecutively in a row."
+      },
+      {
+        "episode": 37,
+        "seed": 100037,
+        "language": "Grab red block using the right arm, green block with the left arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "episode": 38,
+        "seed": 100038,
+        "language": "First, use the left arm to grab red block and place it on the left. Then grab green block with the right arm and position it next to red block, followed by grabbing blue block with the right arm and placing it next to green block."
+      },
+      {
+        "episode": 39,
+        "seed": 100039,
+        "language": "Arrange red block, green block, and blue block in a row using the left arm, the right arm, and the left arm, keeping the left-to-right order."
+      },
+      {
+        "episode": 40,
+        "seed": 100040,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the right arm, and the left arm in the order red, green, blue."
+      },
+      {
+        "episode": 41,
+        "seed": 100041,
+        "language": "Using the left arm, the left arm, and the left arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "episode": 42,
+        "seed": 100042,
+        "language": "Grab and place red block first, followed by green block, and finish with blue block in a row."
+      },
+      {
+        "episode": 43,
+        "seed": 100043,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "episode": 44,
+        "seed": 100044,
+        "language": "Grab red block, set it on the leftmost side, add green block to its right, and complete with blue block on the far right."
+      },
+      {
+        "episode": 45,
+        "seed": 100045,
+        "language": "First, place red block, then green block beside it, and finally blue block next to green block."
+      },
+      {
+        "episode": 46,
+        "seed": 100046,
+        "language": "Start with red block, followed by green block and blue block, placing them in order left to right."
+      },
+      {
+        "episode": 47,
+        "seed": 100047,
+        "language": "Move red block with the right arm to the far left, green block with the left arm just beside red block, and finally blue block with the left arm next to green block."
+      },
+      {
+        "episode": 48,
+        "seed": 100048,
+        "language": "Using the right arm, the left arm, and the left arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "episode": 49,
+        "seed": 100049,
+        "language": "Pick up red block using the right arm, set it on the left, repeat the placement with the left arm for green block, and the right arm for blue block."
+      },
+      {
+        "episode": 50,
+        "seed": 100050,
+        "language": "Arrange red block at the left edge, green block to the right of it, and blue block next to green block forming a row."
+      },
+      {
+        "episode": 51,
+        "seed": 100051,
+        "language": "Arrange red block, green block, and blue block in sequence from leftmost to rightmost positions."
+      },
+      {
+        "episode": 52,
+        "seed": 100052,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "episode": 53,
+        "seed": 100053,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "episode": 54,
+        "seed": 100054,
+        "language": "Using the right arm, the right arm, and the left arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "episode": 55,
+        "seed": 100055,
+        "language": "Start with red block on the left, followed by green block next to red block, and end with blue block on the far right."
+      },
+      {
+        "episode": 56,
+        "seed": 100056,
+        "language": "red block, then green block, and finally blue block should be placed in a row from left to right."
+      },
+      {
+        "episode": 57,
+        "seed": 100057,
+        "language": "Put red block first, green block next, and blue block last in a straight line from left to right, using the left arm, the right arm, and the left arm."
+      },
+      {
+        "episode": 58,
+        "seed": 100058,
+        "language": "Position red block, green block, and blue block from left to right in the specified sequence."
+      },
+      {
+        "episode": 59,
+        "seed": 100059,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "episode": 60,
+        "seed": 100060,
+        "language": "Pick red block using the right arm, place it far left. Then grab green block with the left arm, position next to red block. Lastly, grab blue block using the right arm and set right of green block."
+      },
+      {
+        "episode": 61,
+        "seed": 100061,
+        "language": "First, grab red block, then green block, then blue block with the left arm, the right arm, and the right arm, and place them in order left to right."
+      },
+      {
+        "episode": 62,
+        "seed": 100062,
+        "language": "Pick up red block using the right arm, set it on the left, repeat the placement with the right arm for green block, and the left arm for blue block."
+      },
+      {
+        "episode": 63,
+        "seed": 100063,
+        "language": "Grab red block using the left arm, green block with the right arm, and blue block with the right arm, aligning them consecutively in a row."
+      },
+      {
+        "episode": 64,
+        "seed": 100064,
+        "language": "Set red block, green block, and blue block side by side in the order of red block, green block, then blue block."
+      },
+      {
+        "episode": 65,
+        "seed": 100065,
+        "language": "Pick up red block, green block, and blue block sequentially and place them in a row from left to right."
+      },
+      {
+        "episode": 66,
+        "seed": 100066,
+        "language": "Start with red block, followed by green block and blue block, placing them in order left to right."
+      },
+      {
+        "episode": 67,
+        "seed": 100067,
+        "language": "Grab and place red block first, followed by green block, and finish with blue block in a row."
+      },
+      {
+        "episode": 68,
+        "seed": 100068,
+        "language": "Position red block first, green block second, and blue block third in a row from left to right."
+      },
+      {
+        "episode": 69,
+        "seed": 100069,
+        "language": "Start by grabbing red block, place it on the leftmost side. Next, position green block beside red block, and finally set blue block to the right of green block."
+      },
+      {
+        "episode": 70,
+        "seed": 100070,
+        "language": "Place red block first on the far left, green block next to it, and blue block last on the far right."
+      },
+      {
+        "episode": 71,
+        "seed": 100071,
+        "language": "Use the right arm for red block to set it leftmost, continue with the left arm to position green block next to red block, and finish by placing blue block using the left arm to the right of green block."
+      },
+      {
+        "episode": 72,
+        "seed": 100072,
+        "language": "Arrange red block, green block, and blue block in sequence from leftmost to rightmost positions."
+      },
+      {
+        "episode": 73,
+        "seed": 100073,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "episode": 74,
+        "seed": 100074,
+        "language": "First, place red block on the far left, then green block in the middle, and finish with blue block on the right."
+      },
+      {
+        "episode": 75,
+        "seed": 100075,
+        "language": "Start with red block on the left, add green block next to it, and then place blue block on the right."
+      },
+      {
+        "episode": 76,
+        "seed": 100076,
+        "language": "Place red block to the left, green block in the middle, and blue block on the right in a linear fashion."
+      },
+      {
+        "episode": 77,
+        "seed": 100077,
+        "language": "First, place red block on the far left, then green block in the middle, and finish with blue block on the right."
+      },
+      {
+        "episode": 78,
+        "seed": 100078,
+        "language": "red block, then green block, and finally blue block should be placed in a row from left to right."
+      },
+      {
+        "episode": 79,
+        "seed": 100079,
+        "language": "Arrange red block, green block, and blue block from left to right using the right arm, the right arm, and the right arm in the order red, green, blue."
+      },
+      {
+        "episode": 80,
+        "seed": 100080,
+        "language": "First, place red block, then green block beside it, and finally blue block next to green block."
+      },
+      {
+        "episode": 81,
+        "seed": 100081,
+        "language": "Start with red block on the left, followed by green block next to red block, and end with blue block on the far right."
+      },
+      {
+        "episode": 82,
+        "seed": 100082,
+        "language": "Use the right arm for red block, then the right arm for green block, and the left arm for blue block, arranging them left to right."
+      },
+      {
+        "episode": 83,
+        "seed": 100083,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "episode": 84,
+        "seed": 100084,
+        "language": "Start with red block, followed by green block and blue block, placing them in order left to right."
+      },
+      {
+        "episode": 85,
+        "seed": 100085,
+        "language": "Pick up red block, green block, and blue block sequentially and place them in a row from left to right."
+      },
+      {
+        "episode": 86,
+        "seed": 100086,
+        "language": "Pick up red block, position it on the left, add green block next to it, and finally set blue block on the far right."
+      },
+      {
+        "episode": 87,
+        "seed": 100087,
+        "language": "Using the left arm, the right arm, and the left arm, align red block, green block, and blue block in a row from left to right."
+      },
+      {
+        "episode": 88,
+        "seed": 100088,
+        "language": "Place red block first, set green block beside it, and complete the row by positioning blue block."
+      },
+      {
+        "episode": 89,
+        "seed": 100089,
+        "language": "With the left arm, the right arm, and the right arm, arrange red block, green block, and blue block sequentially in a horizontal row."
+      },
+      {
+        "episode": 90,
+        "seed": 100090,
+        "language": "Position red block first, green block second, and blue block third in a row from left to right."
+      },
+      {
+        "episode": 91,
+        "seed": 100091,
+        "language": "Use the right arm to place red block on the left, then use the left arm for green block beside red block, and finally the right arm for blue block next to green block."
+      },
+      {
+        "episode": 92,
+        "seed": 100092,
+        "language": "Pick up red block using the right arm, set it on the left, repeat the placement with the left arm for green block, and the right arm for blue block."
+      },
+      {
+        "episode": 93,
+        "seed": 100093,
+        "language": "Start with red block, followed by green block and blue block, placing them in order left to right."
+      },
+      {
+        "episode": 94,
+        "seed": 100094,
+        "language": "Use the right arm to place red block on the left, then use the left arm for green block beside red block, and finally the left arm for blue block next to green block."
+      },
+      {
+        "episode": 95,
+        "seed": 100095,
+        "language": "Pick up red block, green block, and blue block in sequence and position them in a left-to-right row."
+      },
+      {
+        "episode": 96,
+        "seed": 100096,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "episode": 97,
+        "seed": 100097,
+        "language": "Start with red block on the left, followed by green block next to red block, and end with blue block on the far right."
+      },
+      {
+        "episode": 98,
+        "seed": 100098,
+        "language": "Position red block, green block, and blue block from left to right in the specified sequence."
+      },
+      {
+        "episode": 99,
+        "seed": 100099,
+        "language": "Using the left arm, the right arm, and the right arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      }
+    ]
+  },
+  "noise_contract": "numpy_seedsequence_42_scene_episode_call_replicate_v1",
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "horizon": 50,
+  "port_base": 55064,
+  "coverage_group": "BIGDIFF_REPEAT",
+  "coverage_panel": "repeat100",
+  "assigned_host": "a100-2",
+  "purpose": "Symmetric positive/negative task repeat1; original main table retained",
+  "replicate": 1,
+  "step": 9000,
+  "total_optimizer_updates": 10000
+}
