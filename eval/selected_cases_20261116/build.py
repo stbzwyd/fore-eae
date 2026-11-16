@@ -8,6 +8,8 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def atomic(p,text):
  p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_name(p.name+f'.{os.getpid()}.tmp');tmp.write_text(text);tmp.replace(p)
 def build():
+ from all_task_backfill import append_completed
+ append_completed()
  source=S/'REPORT.json';report=read(source);table=report['per_task']['complete100'];assert len(table)==50 and all(all(x['models'][m]['completed']==100 for m in ['B0','expanded_plain','expanded_bn']) for x in table)
  count=lambda x,m:x['models'][m]['successes']
  gain=lambda x:min(count(x,'expanded_bn')-count(x,'B0'),count(x,'expanded_bn')-count(x,'expanded_plain'))
