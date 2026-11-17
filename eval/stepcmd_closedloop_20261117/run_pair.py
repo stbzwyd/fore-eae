@@ -4,7 +4,7 @@ import argparse,subprocess,sys,socket,time
 sys.path.insert(0,str(E/'eval'));import eae_launch
 
 def run(model,task,gpu):
- p=panel();root=W/'runs'/model/task;root.mkdir(parents=True,exist_ok=True)
+ p=panel();root=W/'runs'/model/task;root.mkdir(parents=True,exist_ok=True);(root/'logs').mkdir(exist_ok=True)
  fds=tuple(int(x) for x in os.environ['CRAFT_LOCK_FDS'].split(',') if x)
  job=dict(p['models'][model],model=model,task=task,port=28170+gpu,host=socket.gethostname(),runtime=str(root),step=30000 if model=='B0' else 9000,episodes=list(range(50)),condition='taskcmd',out=str(root/'taskcmd'))
  assert read(W/'experts'/task/'VALIDATION_LATCH.json').get('status')=='PASS','Expert gate not passed'
