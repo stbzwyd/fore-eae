@@ -7,7 +7,7 @@ def run(model,task,gpu):
  p=panel();root=W/'runs'/model/task;root.mkdir(parents=True,exist_ok=True)
  fds=tuple(int(x) for x in os.environ['CRAFT_LOCK_FDS'].split(',') if x)
  job=dict(p['models'][model],model=model,task=task,port=28170+gpu,host=socket.gethostname(),runtime=str(root),step=30000 if model=='B0' else 9000,episodes=list(range(50)),condition='taskcmd',out=str(root/'taskcmd'))
- assert read(W/'experts'/task/'VALIDATION.json').get('status')=='PASS','Expert gate not passed'
+ assert read(W/'experts'/task/'VALIDATION_LATCH.json').get('status')=='PASS','Expert gate not passed'
  atomic(root/'JOB.json',job);norm=Path(job['checkpoint'])/'assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json'
  atomic(root/'official_registration.json',dict(checkpoint=job['checkpoint'],norm_stats_sha256=sha(norm)))
  atomic(root/'official_launcher_ready.json',dict(ready=True,authorization=p['authorization']))

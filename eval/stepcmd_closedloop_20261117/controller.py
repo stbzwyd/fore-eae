@@ -21,14 +21,14 @@ def run():
    if (W/'STOP_REQUEST.json').exists():return
    todo=[]
    for name,kind,payload in jobs:
-    complete=read(W/'experts'/name/'VALIDATION.json').get('status')=='PASS' if kind=='expert' else read(W/'runs'/payload[0]/payload[1]/'COMPLETE.json').get('complete')
+    complete=read(W/'experts'/name/'VALIDATION_LATCH.json').get('status')=='PASS' if kind=='expert' else read(W/'runs'/payload[0]/payload[1]/'COMPLETE.json').get('complete')
     if not complete:todo.append((name,kind,payload))
    running={}
    while todo or running:
     for name,(proc,handles,log,kind,payload) in list(running.items()):
      if proc.poll() is not None:
       ok=proc.returncode==0
-      if kind=='expert':ok=ok and read(W/'experts'/name/'VALIDATION.json').get('status')=='PASS'
+      if kind=='expert':ok=ok and read(W/'experts'/name/'VALIDATION_LATCH.json').get('status')=='PASS'
       if not ok:failed.append(name)
       atomic(root/(name+'.EXIT.json'),dict(returncode=proc.returncode,accepted=ok,utc=now()));log.close()
       for x in handles:x.close()

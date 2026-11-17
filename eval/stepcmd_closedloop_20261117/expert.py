@@ -12,7 +12,7 @@ def run(task,limit=50):
  args.update(eval_mode=True,render_freq=0,eval_video_log=False,save_data=False)
  for scene in panel()['scenes'][task][:limit]:
   ep=scene['episode'];out=W/'experts'/task/f'episode{ep:03d}';out.mkdir(parents=True,exist_ok=True)
-  if (out/'GATE.json').exists():continue
+  if (out/'GATE_LATCH.json').exists():continue
   def build(paths=None):
    env=official.class_decorator(task)
    if paths is None:env.setup_demo(now_ep_num=ep,seed=scene['seed'],is_test=True,**copy.deepcopy(args))
@@ -55,16 +55,16 @@ def run(task,limit=50):
      for action in qpos[start:start+50]:
       if official.is_episode_end(env):break
       env.take_action(np.asarray(action).copy(),action_type='qpos');commands+=1
-     monitor.advance(env,commands)
+      monitor.advance(env,commands)
      if official.is_episode_end(env):break
-    success=bool(env.check_success());gate=success and monitor.k>=len(steps)-1
-    atomic(out/'GATE.json',dict(scene=scene,pass_gate=gate,task_success=success,commands=commands,expert_action_count=len(qpos),**monitor.report(),utc=now(),protocol='recorded_expert_drive_targets_native_qpos_execute50'))
+    success=bool(env.check_success());gate=success and monitor.k==len(steps)
+    atomic(out/'GATE_LATCH.json',dict(scene=scene,pass_gate=gate,task_success=success,commands=commands,expert_action_count=len(qpos),**monitor.report(),utc=now(),protocol='native_qpos_execute50_per_action_latch_v1'))
    finally:official.safe_close_env(env,clear_cache=True)
   except Exception:
-   atomic(out/'GATE.json',dict(scene=scene,pass_gate=False,technical_error=traceback.format_exc(),utc=now()))
-  rows=[read(W/'experts'/task/f'episode{i:03d}'/'GATE.json') for i in range(limit)]
+   atomic(out/'GATE_LATCH.json',dict(scene=scene,pass_gate=False,technical_error=traceback.format_exc(),utc=now()))
+  rows=[read(W/'experts'/task/f'episode{i:03d}'/'GATE_LATCH.json') for i in range(limit)]
   atomic(W/'experts'/task/'STATUS.json',dict(utc=now(),completed=sum(bool(x) for x in rows),passed=sum(x.get('pass_gate',False) for x in rows),expected=limit))
- rows=[read(W/'experts'/task/f'episode{i:03d}'/'GATE.json') for i in range(limit)]
- atomic(W/'experts'/task/('VALIDATION.json' if limit==50 else 'PILOT.json'),dict(utc=now(),complete=all(rows),passed=sum(x.get('pass_gate',False) for x in rows),expected=limit,status='PASS' if sum(x.get('pass_gate',False) for x in rows)>=(45 if limit==50 else limit) else 'FAIL',rows=rows))
+ rows=[read(W/'experts'/task/f'episode{i:03d}'/'GATE_LATCH.json') for i in range(limit)]
+ atomic(W/'experts'/task/('VALIDATION_LATCH.json' if limit==50 else 'PILOT_LATCH.json'),dict(utc=now(),complete=all(rows),passed=sum(x.get('pass_gate',False) for x in rows),expected=limit,status='PASS' if sum(x.get('pass_gate',False) for x in rows)>=(45 if limit==50 else limit) else 'FAIL',rows=rows))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--task',required=True);p.add_argument('--limit',type=int,default=50);a=p.parse_args();run(a.task,a.limit)

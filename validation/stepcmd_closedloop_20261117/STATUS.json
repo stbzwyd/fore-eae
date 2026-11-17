@@ -1,7 +1,16 @@
 {
-  "utc": "2026-11-17T08:44:31.319644+00:00",
-  "status": "STOPPED_EXPERT_PILOT_GATE",
-  "reason": "Expert task succeeds but execute50 boundary-only step judge misses transient grasp completion; stop by G4 acceptance rule.",
-  "model_rollouts_started": false,
-  "remaining_pilots": "already-running single scene pilots allowed to finish"
+  "utc": "2026-11-17T09:24:52.335166+00:00",
+  "host": "deepx-a100-40g-2",
+  "pid": 1254757,
+  "status": "RUNNING",
+  "stage": "expert_validation",
+  "running": {
+    "blocks_ranking_rgb": 1254766,
+    "stack_blocks_three": 1254771,
+    "pick_diverse_bottles": 1254776,
+    "pick_dual_bottles": 1254781,
+    "click_bell": 1254786
+  },
+  "pending": [],
+  "failed": []
 }

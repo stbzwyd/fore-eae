@@ -1,0 +1,379 @@
+{
+  "utc": "2026-11-17T09:22:16.612607+00:00",
+  "status": {
+    "utc": "2026-11-17T09:22:12.094857+00:00",
+    "host": "deepx-a100-40g-2",
+    "pid": 1254757,
+    "status": "RUNNING",
+    "stage": "expert_validation",
+    "running": {
+      "blocks_ranking_rgb": 1254766,
+      "stack_blocks_three": 1254771,
+      "pick_diverse_bottles": 1254776,
+      "pick_dual_bottles": 1254781,
+      "click_bell": 1254786
+    },
+    "pending": [],
+    "failed": []
+  },
+  "completed": 0,
+  "expected": 1500,
+  "rows": [
+    {
+      "task": "blocks_ranking_rgb",
+      "model": "expanded_plain",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "model": "expanded_plain",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "model": "expanded_bn",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "model": "expanded_bn",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "model": "B0",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "model": "B0",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "stack_blocks_three",
+      "model": "expanded_plain",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "stack_blocks_three",
+      "model": "expanded_plain",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "stack_blocks_three",
+      "model": "expanded_bn",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "stack_blocks_three",
+      "model": "expanded_bn",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "stack_blocks_three",
+      "model": "B0",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "stack_blocks_three",
+      "model": "B0",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "model": "expanded_plain",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "model": "expanded_plain",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "model": "expanded_bn",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "model": "expanded_bn",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "model": "B0",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "model": "B0",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_dual_bottles",
+      "model": "expanded_plain",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_dual_bottles",
+      "model": "expanded_plain",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_dual_bottles",
+      "model": "expanded_bn",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_dual_bottles",
+      "model": "expanded_bn",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_dual_bottles",
+      "model": "B0",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "pick_dual_bottles",
+      "model": "B0",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "click_bell",
+      "model": "expanded_plain",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "click_bell",
+      "model": "expanded_plain",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "click_bell",
+      "model": "expanded_bn",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "click_bell",
+      "model": "expanded_bn",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "click_bell",
+      "model": "B0",
+      "condition": "taskcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    },
+    {
+      "task": "click_bell",
+      "model": "B0",
+      "condition": "stepcmd",
+      "completed": 0,
+      "success": 0,
+      "expected": 50,
+      "failed_max_k": {}
+    }
+  ],
+  "comparisons": [
+    {
+      "task": "blocks_ranking_rgb",
+      "condition": "taskcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "condition": "stepcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "stack_blocks_three",
+      "condition": "taskcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "stack_blocks_three",
+      "condition": "stepcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "condition": "taskcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "condition": "stepcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "pick_dual_bottles",
+      "condition": "taskcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "pick_dual_bottles",
+      "condition": "stepcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "click_bell",
+      "condition": "taskcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    },
+    {
+      "task": "click_bell",
+      "condition": "stepcmd",
+      "paired": 0,
+      "delta_pp": null,
+      "ci95": null
+    }
+  ],
+  "interaction": {
+    "complete": false,
+    "delta_pp": null,
+    "ci95": null
+  },
+  "stalled_video_review_first10": [],
+  "failed_relation_checks": [],
+  "expert_gates": {
+    "blocks_ranking_rgb": {},
+    "stack_blocks_three": {},
+    "pick_diverse_bottles": {},
+    "pick_dual_bottles": {},
+    "click_bell": {}
+  }
+}

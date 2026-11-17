@@ -1,0 +1,1258 @@
+{
+  "authorization": "claude-reorder-closedloop-20261117",
+  "status": "WAIT_PRIOR_1500",
+  "depends_on": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/stepcmd_closedloop_20261117/STATUS.json",
+  "tasks": [
+    "stack_blocks_three",
+    "blocks_ranking_rgb",
+    "click_bell",
+    "handover_block"
+  ],
+  "models": {
+    "expanded_plain": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "interface": "raw_prefix"
+    },
+    "expanded_bn": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "interface": "bottleneck"
+    },
+    "B0": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "interface": "base"
+    }
+  },
+  "scenes": {
+    "stack_blocks_three": [
+      {
+        "task": "stack_blocks_three",
+        "episode": 0,
+        "seed": 100000,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block at the center and stack green block and blue block above it."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 2,
+        "seed": 100002,
+        "language": "Place red block with the left arm, then green block with the left arm, then blue block with the right arm."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use the right arm for red block, the left arm for green block, and the left arm for blue block, stacking bottom-up."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 4,
+        "seed": 100004,
+        "language": "Relocate the blocks into a centered stack ordered red block, green block, blue block from bottom upward."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 5,
+        "seed": 100005,
+        "language": "Move red block, green block, and blue block into a tower with red block as its base."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 6,
+        "seed": 100006,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 7,
+        "seed": 100008,
+        "language": "Place red block with the right arm, then green block with the left arm, then blue block with the left arm."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 8,
+        "seed": 100009,
+        "language": "Relocate the blocks into a centered stack ordered red block, green block, blue block from bottom upward."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 9,
+        "seed": 100010,
+        "language": "Build the centered tower by adding green block to red block, then blue block to green block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 10,
+        "seed": 100011,
+        "language": "Using the right arm, the left arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 11,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 12,
+        "seed": 100014,
+        "language": "Set red block down first, place green block on it, and finish with blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 13,
+        "seed": 100015,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 14,
+        "seed": 100016,
+        "language": "At the center, place green block on red block, followed by blue block on green block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 15,
+        "seed": 100017,
+        "language": "Place red block as the base, green block above it, and blue block at the top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 16,
+        "seed": 100018,
+        "language": "Make red block the base, set green block on it, and set blue block on green block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 17,
+        "seed": 100019,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 18,
+        "seed": 100020,
+        "language": "With the left arm, place red block; with the right arm, add green block; with the right arm, add blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 19,
+        "seed": 100021,
+        "language": "Move red block to the center, add green block, then add blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 20,
+        "seed": 100022,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 21,
+        "seed": 100023,
+        "language": "Arrange blue block above green block and green block above red block at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 22,
+        "seed": 100024,
+        "language": "Stack red block, green block, and blue block centrally with blue block on top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 23,
+        "seed": 100025,
+        "language": "Arrange blue block above green block and green block above red block at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 24,
+        "seed": 100027,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 25,
+        "seed": 100028,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 26,
+        "seed": 100029,
+        "language": "Move red block to the center, add green block, then add blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 27,
+        "seed": 100030,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 28,
+        "seed": 100031,
+        "language": "Use the left arm, the right arm, and the right arm to stack red block, green block, and blue block from bottom to top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 29,
+        "seed": 100032,
+        "language": "Complete a centered stack with red block supporting green block, and green block supporting blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 30,
+        "seed": 100034,
+        "language": "Place red block with the right arm, then green block with the left arm, then blue block with the left arm."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 31,
+        "seed": 100035,
+        "language": "Build a centered stack with red block below green block and green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 32,
+        "seed": 100036,
+        "language": "Build a centered stack with red block below green block and green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 33,
+        "seed": 100038,
+        "language": "Using the left arm, the right arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 34,
+        "seed": 100039,
+        "language": "Move red block, green block, and blue block using the left arm, the left arm, and the right arm to form a centered stack."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 35,
+        "seed": 100040,
+        "language": "Move red block, green block, and blue block into a tower with red block as its base."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 36,
+        "seed": 100041,
+        "language": "Arrange blue block above green block and green block above red block at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 37,
+        "seed": 100043,
+        "language": "Build upward from red block to green block to blue block at the table's center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 38,
+        "seed": 100044,
+        "language": "Move red block, green block, and blue block using the right arm, the left arm, and the left arm to form a centered stack."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 39,
+        "seed": 100045,
+        "language": "Position red block centrally and build upward with green block and then blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 40,
+        "seed": 100046,
+        "language": "Put red block at the base and stack green block and blue block above it in order."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 41,
+        "seed": 100047,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 42,
+        "seed": 100048,
+        "language": "Complete a centered stack with red block supporting green block, and green block supporting blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 43,
+        "seed": 100049,
+        "language": "Position red block centrally and build upward with green block and then blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 44,
+        "seed": 100050,
+        "language": "Build upward from red block to green block to blue block at the table's center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 45,
+        "seed": 100051,
+        "language": "Set red block down first, place green block on it, and finish with blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 46,
+        "seed": 100052,
+        "language": "Place red block with the right arm, then green block with the left arm, then blue block with the left arm."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 47,
+        "seed": 100053,
+        "language": "Move red block, green block, and blue block into a tower with red block as its base."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 48,
+        "seed": 100054,
+        "language": "Move red block to the center, add green block, then add blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 49,
+        "seed": 100056,
+        "language": "Set red block down first, place green block on it, and finish with blue block."
+      }
+    ],
+    "blocks_ranking_rgb": [
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 0,
+        "seed": 100000,
+        "language": "With the left arm, the right arm, and the left arm, place red block, green block, and blue block sequentially from left to right as red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block, green block, and blue block side by side in the order of red block, green block, then blue block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 2,
+        "seed": 100002,
+        "language": "red block, then green block, and finally blue block should be placed in a row from left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 3,
+        "seed": 100003,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 4,
+        "seed": 100004,
+        "language": "Pick up red block, green block, and blue block in sequence and position them in a left-to-right row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick up red block, green block, and blue block sequentially and place them in a row from left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 6,
+        "seed": 100006,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 7,
+        "seed": 100007,
+        "language": "Using the left arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 8,
+        "seed": 100008,
+        "language": "Put red block first, green block next, and blue block last in a straight line from left to right, using the left arm, the right arm, and the left arm."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 9,
+        "seed": 100009,
+        "language": "Start by grabbing red block, place it on the leftmost side. Next, position green block beside red block, and finally set blue block to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 10,
+        "seed": 100010,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 11,
+        "seed": 100011,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 12,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 13,
+        "seed": 100013,
+        "language": "Pick up red block, position it on the left, add green block next to it, and finally set blue block on the far right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 14,
+        "seed": 100014,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 15,
+        "seed": 100015,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 16,
+        "seed": 100016,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 17,
+        "seed": 100017,
+        "language": "Grab red block using the right arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 18,
+        "seed": 100018,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use the left arm to place red block on the left, then use the right arm for green block beside red block, and finally the left arm for blue block next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 20,
+        "seed": 100020,
+        "language": "Grab red block with the left arm, place it leftmost, then green block using the right arm, followed by blue block with the right arm."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 21,
+        "seed": 100021,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the left arm, and the right arm in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 22,
+        "seed": 100022,
+        "language": "Using the right arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 23,
+        "seed": 100023,
+        "language": "Grab red block, place it on the leftmost spot, add green block to the middle, and set blue block last."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 24,
+        "seed": 100024,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 25,
+        "seed": 100025,
+        "language": "First, place red block, then green block beside it, and finally blue block next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 26,
+        "seed": 100026,
+        "language": "Arrange red block, green block, and blue block in sequence from leftmost to rightmost positions."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 27,
+        "seed": 100027,
+        "language": "Move red block with the left arm to the far left, green block with the left arm just beside red block, and finally blue block with the right arm next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 28,
+        "seed": 100028,
+        "language": "Grab red block using the left arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 29,
+        "seed": 100029,
+        "language": "Position red block first, green block second, and blue block third in a row from left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 30,
+        "seed": 100030,
+        "language": "Use the right arm for red block, then the left arm for green block, and the right arm for blue block, arranging them left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 31,
+        "seed": 100031,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 32,
+        "seed": 100032,
+        "language": "Use the right arm to grab red block, set it on the left, follow with the left arm for green block, and end with the left arm for blue block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 33,
+        "seed": 100033,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the right arm, and the left arm in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 34,
+        "seed": 100034,
+        "language": "With the left arm, the right arm, and the left arm, place red block, green block, and blue block sequentially from left to right as red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 35,
+        "seed": 100035,
+        "language": "Grab red block, place it on the leftmost spot, add green block to the middle, and set blue block last."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 36,
+        "seed": 100036,
+        "language": "Grab red block using the right arm, green block with the left arm, and blue block with the right arm, aligning them consecutively in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 37,
+        "seed": 100037,
+        "language": "Grab red block using the right arm, green block with the left arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 38,
+        "seed": 100038,
+        "language": "First, use the left arm to grab red block and place it on the left. Then grab green block with the right arm and position it next to red block, followed by grabbing blue block with the right arm and placing it next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 39,
+        "seed": 100039,
+        "language": "Arrange red block, green block, and blue block in a row using the left arm, the right arm, and the left arm, keeping the left-to-right order."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 40,
+        "seed": 100040,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the right arm, and the left arm in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 41,
+        "seed": 100041,
+        "language": "Using the left arm, the left arm, and the left arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 42,
+        "seed": 100042,
+        "language": "Grab and place red block first, followed by green block, and finish with blue block in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 43,
+        "seed": 100043,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 44,
+        "seed": 100044,
+        "language": "Grab red block, set it on the leftmost side, add green block to its right, and complete with blue block on the far right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 45,
+        "seed": 100045,
+        "language": "First, place red block, then green block beside it, and finally blue block next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 46,
+        "seed": 100046,
+        "language": "Start with red block, followed by green block and blue block, placing them in order left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 47,
+        "seed": 100047,
+        "language": "Move red block with the right arm to the far left, green block with the left arm just beside red block, and finally blue block with the left arm next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 48,
+        "seed": 100048,
+        "language": "Using the right arm, the left arm, and the left arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 49,
+        "seed": 100049,
+        "language": "Pick up red block using the right arm, set it on the left, repeat the placement with the left arm for green block, and the right arm for blue block."
+      }
+    ],
+    "click_bell": [
+      {
+        "task": "click_bell",
+        "episode": 0,
+        "seed": 100000,
+        "language": "Click the metal bell with plastic parts at its top center on table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 1,
+        "seed": 100001,
+        "language": "Guide the right arm to click the flat-topped bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 2,
+        "seed": 100002,
+        "language": "Tap the bell with protruding knob's top center with the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 3,
+        "seed": 100003,
+        "language": "Press down the top of the simple hand bell with black stand using the right arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 4,
+        "seed": 100004,
+        "language": "Press the bell with circular body's top center on the table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 5,
+        "seed": 100005,
+        "language": "Locate the compact bell with round base and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 6,
+        "seed": 100006,
+        "language": "Press the blue bell's top center with the right arm firmly."
+      },
+      {
+        "task": "click_bell",
+        "episode": 7,
+        "seed": 100007,
+        "language": "Click the bell with brown base's top center using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 8,
+        "seed": 100008,
+        "language": "Direct the left arm to touch the white bell with black bottom's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 9,
+        "seed": 100009,
+        "language": "Tap the brown-bottomed bell's top center with the right arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 10,
+        "seed": 100010,
+        "language": "Have the right arm click at the rounded bell with flat black part's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 11,
+        "seed": 100011,
+        "language": "Press down the white and black colored bell's top center gently."
+      },
+      {
+        "task": "click_bell",
+        "episode": 12,
+        "seed": 100012,
+        "language": "Make the right arm interact with the simple hand bell with black stand's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use the right arm to touch the rounded bell with flat black part's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 14,
+        "seed": 100014,
+        "language": "Guide the right arm to click the small blue and brown bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 15,
+        "seed": 100015,
+        "language": "Use the right arm to press the flat-topped bell's top section."
+      },
+      {
+        "task": "click_bell",
+        "episode": 16,
+        "seed": 100016,
+        "language": "Press the top center of the metal bell with plastic parts on table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 17,
+        "seed": 100017,
+        "language": "Tap the top center of the bell with metallic top and plastic base."
+      },
+      {
+        "task": "click_bell",
+        "episode": 18,
+        "seed": 100018,
+        "language": "Push the metal bell with plastic parts's <top center> on the table"
+      },
+      {
+        "task": "click_bell",
+        "episode": 19,
+        "seed": 100019,
+        "language": "Click the bell with metallic top and plastic base's <top center> using the left arm"
+      },
+      {
+        "task": "click_bell",
+        "episode": 20,
+        "seed": 100020,
+        "language": "Ask the left arm to interact with the plastic and metal bell's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 21,
+        "seed": 100021,
+        "language": "Direct the left arm to touch the bell with protruding knob's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 22,
+        "seed": 100022,
+        "language": "Click the bell with metallic top and plastic base's <top center> using the right arm"
+      },
+      {
+        "task": "click_bell",
+        "episode": 23,
+        "seed": 100023,
+        "language": "Command the right arm to press the flat-topped bell's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 24,
+        "seed": 100024,
+        "language": "Press down the top of the small desk bell for tapping using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 25,
+        "seed": 100025,
+        "language": "Locate the bell with black flat base and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 26,
+        "seed": 100026,
+        "language": "Have the left arm click at the metal bell with plastic parts's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 27,
+        "seed": 100027,
+        "language": "Locate the brown-bottomed bell and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 28,
+        "seed": 100028,
+        "language": "Use the left arm to touch the bell shaped like half-circle dome's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 29,
+        "seed": 100029,
+        "language": "Click the white bell's top center using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 30,
+        "seed": 100030,
+        "language": "Click the top center of the blue dome-shaped bell on table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 31,
+        "seed": 100031,
+        "language": "Push the center of the smooth blue bell using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 32,
+        "seed": 100032,
+        "language": "Press the bell shaped like half-circle dome's top center with the right arm firmly."
+      },
+      {
+        "task": "click_bell",
+        "episode": 33,
+        "seed": 100033,
+        "language": "Press the top center of the bell with black flat base on table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 34,
+        "seed": 100034,
+        "language": "Guide the left arm to click the compact tabletop bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 35,
+        "seed": 100035,
+        "language": "Push the round bell's <top center> on the table"
+      },
+      {
+        "task": "click_bell",
+        "episode": 36,
+        "seed": 100036,
+        "language": "Pinpoint the small blue and brown bell and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 37,
+        "seed": 100037,
+        "language": "Press the center of the round bell using the right arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 38,
+        "seed": 100038,
+        "language": "Tap the small desk bell for tapping's top center with the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 39,
+        "seed": 100039,
+        "language": "Push the blue dome-shaped bell's <top center> on the table"
+      },
+      {
+        "task": "click_bell",
+        "episode": 40,
+        "seed": 100040,
+        "language": "Push the center of the metal bell with plastic parts using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 41,
+        "seed": 100041,
+        "language": "Locate the white and black colored bell and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 42,
+        "seed": 100042,
+        "language": "Pinpoint the white and black colored bell and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 43,
+        "seed": 100043,
+        "language": "Use the left arm to touch the round bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 44,
+        "seed": 100044,
+        "language": "Push the center of the small desk bell for tapping using the right arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 45,
+        "seed": 100045,
+        "language": "Ask the left arm to interact with the compact tabletop bell's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 46,
+        "seed": 100046,
+        "language": "Press down the bell with circular body's top center gently."
+      },
+      {
+        "task": "click_bell",
+        "episode": 47,
+        "seed": 100047,
+        "language": "Guide the right arm to click the brown-bottomed bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 48,
+        "seed": 100048,
+        "language": "Direct the right arm to touch the white bell's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 49,
+        "seed": 100049,
+        "language": "Activate the blue bell by pressing its top center."
+      }
+    ],
+    "handover_block": [
+      {
+        "task": "handover_block",
+        "episode": 0,
+        "seed": 100000,
+        "language": "Grasp the block in your left arm, pass it into the right, and place it onto the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 1,
+        "seed": 100002,
+        "language": "Take the red block with the left arm, move it to the right arm, then place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 2,
+        "seed": 100003,
+        "language": "Lift the red block with the left arm, pass it to the right arm, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 3,
+        "seed": 100004,
+        "language": "Place the red block on the blue pad after handing it over from the left arm to the right arm."
+      },
+      {
+        "task": "handover_block",
+        "episode": 4,
+        "seed": 100006,
+        "language": "Pick the red block from the table, switch it from the left arm to the right, and place it down on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 5,
+        "seed": 100007,
+        "language": "Lift the red block off the table using the left arm, give it to the right hand, and put it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 6,
+        "seed": 100008,
+        "language": "With the left arm, grab the red block, pass it to the right, and set it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 7,
+        "seed": 100009,
+        "language": "Grab the red block with the left arm, pass it to the right hand, and drop it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 8,
+        "seed": 100011,
+        "language": "Use the left arm to grasp the red block, transfer it to the right arm, and set it down on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 9,
+        "seed": 100012,
+        "language": "Lift the red block with the left arm, move it to the right, and place it onto the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 10,
+        "seed": 100013,
+        "language": "Hold the red block with the left arm, pass it to the right arm, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 11,
+        "seed": 100014,
+        "language": "Use the left arm to grasp the red block, transfer it to the right arm, and set it down on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 12,
+        "seed": 100015,
+        "language": "The red block should be grabbed with the left arm, handed to the right arm, and placed on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 13,
+        "seed": 100016,
+        "language": "The red block should be grabbed with the left arm, handed to the right arm, and placed on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 14,
+        "seed": 100017,
+        "language": "Pick the red block with the left hand, pass it to the right, and set it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 15,
+        "seed": 100019,
+        "language": "Use the left arm to grab the red block, hand it to the right arm, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 16,
+        "seed": 100020,
+        "language": "Take the red block using the left arm, hand it over to the right, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 17,
+        "seed": 100021,
+        "language": "Grasp the red block with your left arm, transfer it into the right, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 18,
+        "seed": 100022,
+        "language": "Lift the red block off the table using the left arm, give it to the right hand, and put it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 19,
+        "seed": 100023,
+        "language": "Take the red block, pass it from the left arm to the right arm, and drop it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 20,
+        "seed": 100024,
+        "language": "Lift the red block with the left arm, pass it to the right arm, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 21,
+        "seed": 100025,
+        "language": "Hand the red block over from the left arm to the right arm and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 22,
+        "seed": 100026,
+        "language": "Grab the red block and transfer it from the left arm to the right, setting it down on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 23,
+        "seed": 100028,
+        "language": "Pick the red block with the left hand, pass it to the right, and set it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 24,
+        "seed": 100029,
+        "language": "With the left arm grab the red block, hand it to the right arm, then position it onto the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 25,
+        "seed": 100030,
+        "language": "Move the red block from the left arm into the right arm and place it down on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 26,
+        "seed": 100031,
+        "language": "Use the left arm to grasp the red block, transfer it to the right arm, and set it down on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 27,
+        "seed": 100032,
+        "language": "Grab the red block with the left arm, hand it to the right arm, and then set it down on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 28,
+        "seed": 100033,
+        "language": "Grasp the red block with your left arm, transfer it into the right, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 29,
+        "seed": 100034,
+        "language": "Grasp the block in your left arm, pass it into the right, and place it onto the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 30,
+        "seed": 100035,
+        "language": "Take the red block, pass it from the left arm to the right arm, and drop it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 31,
+        "seed": 100036,
+        "language": "Pick the red block with the left hand, pass it to the right, and set it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 32,
+        "seed": 100037,
+        "language": "Pick the red block with the left hand, pass it to the right, and set it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 33,
+        "seed": 100038,
+        "language": "Grab the red block on the table with the left arm, switch to the right arm, and drop it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 34,
+        "seed": 100039,
+        "language": "Pick the red block with the left arm and transfer it to the right arm before setting it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 35,
+        "seed": 100040,
+        "language": "Grasp the red block with your left arm, transfer it into the right, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 36,
+        "seed": 100042,
+        "language": "Move the red block from the left hand to the right arm and onto the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 37,
+        "seed": 100044,
+        "language": "Grab the red block with the left arm and pass it to the right, dropping it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 38,
+        "seed": 100045,
+        "language": "Hand the red block over from the left arm to the right arm and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 39,
+        "seed": 100046,
+        "language": "Hand over the red block from the left arm to the right arm and place it onto the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 40,
+        "seed": 100047,
+        "language": "Pick up the red block using the left arm, give it to the right arm, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 41,
+        "seed": 100048,
+        "language": "Lift the red block with the left arm, move it to the right, and place it onto the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 42,
+        "seed": 100049,
+        "language": "Use the left arm to grab the red block, give it to the right arm, and put it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 43,
+        "seed": 100050,
+        "language": "Lift the block with the left arm, pass it over to the right arm, and place it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 44,
+        "seed": 100051,
+        "language": "Grab the red block and transfer it from the left arm to the right, setting it down on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 45,
+        "seed": 100052,
+        "language": "The red block should be grabbed with the left arm, handed to the right arm, and placed on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 46,
+        "seed": 100053,
+        "language": "Lift the red block with your left arm, hand it to the right arm, and set it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 47,
+        "seed": 100054,
+        "language": "Lift the red block off the table using the left arm, give it to the right hand, and put it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 48,
+        "seed": 100055,
+        "language": "Pick the red block up with the left arm, hand it to the right arm, and set it on the blue pad."
+      },
+      {
+        "task": "handover_block",
+        "episode": 49,
+        "seed": 100056,
+        "language": "Take the red block with the left arm, move it to the right arm, then place it on the blue pad."
+      }
+    ]
+  },
+  "execute_steps": 50,
+  "denoise_steps": 10,
+  "replicate": 0,
+  "maximum_policy_episodes": 600,
+  "selection": "ep0-49: retain expert-feasible scenes only; report actual N; no substitutions outside matched original panel",
+  "permutation": {
+    "block1": "block3",
+    "block2": "block2",
+    "block3": "block1"
+  },
+  "original_stepcmd_control": {
+    "available_tasks": [
+      "stack_blocks_three",
+      "blocks_ranking_rgb",
+      "click_bell"
+    ],
+    "missing_tasks": [
+      "handover_block"
+    ],
+    "missing_reason": "handover_block is not in the approved 1500; do not invent or add original rollouts"
+  },
+  "success": "semantic sequence goal separate from step switch; original goal reported independently",
+  "no_training": true
+}

@@ -1005,6 +1005,26 @@ def render(snapshot, now=None):
                    workload='offline_probe',purpose='首场3帧检查特征维度与输出；不更新策略',progress='初始化/3帧',
                    started=beijing(sm.get('utc')),eta='待实测',observed=beijing(dh.get('utc')))
         (running if age(dh.get('utc'),now)<=MAX_AGE and dh.get('smoke_alive') else uncertain).append(row)
+    for area, label in [('stepcmd_closedloop_20261117','分步命令闭环1500'),('reorder_closedloop_20261117','改顺序闭环600')]:
+        cr = E/'validation'/area
+        cs = read(cr/'STATUS.json')
+        if cs.get('status') == 'WAIT_PRIOR_1500':
+            waits.append([label, 'WAIT_PRIOR_1500（不占卡）', '前批通过并结束后，置换专家可行性→三模型评测', beijing(cs.get('utc'))])
+        for name, pid in cs.get('running', {}).items():
+            start = read(cr/'nodes'/cs.get('host','')/(name+'.STARTED.json'))
+            if start.get('pid') != pid: continue
+            if start.get('kind') == 'expert':
+                suffix = 'GATE_LATCH.json' if area.startswith('stepcmd') else 'FEASIBILITY.json'
+                count = len(list((cr/'experts'/name).glob('episode*/'+suffix)))
+                progress = str(count)+'/50 专家场景'
+            else:
+                model, task = name.split('__',1)
+                progress_data = read(cr/'runs'/model/task/'STATUS.json')
+                progress = progress_data.get('condition','加载模型')+' '+str(progress_data.get('completed',0))+'/50'
+            row = dict(host=cs.get('host','a100-2'),gpu=str(start.get('gpu','?')),name=label+' · '+name,
+                workload='data' if start.get('kind')=='expert' else 'eval',purpose='验证步骤切换和连续命令执行；仅推理不训练',
+                progress=progress,started=beijing(start.get('utc')),eta='按实际完成场景更新',observed=beijing(cs.get('utc')))
+            (running if age(cs.get('utc'),now)<=MAX_AGE else uncertain).append(row)
     training_count = sum(row.get('workload') == 'train' for row in running)
     initializing_count = sum(row.get('workload') == 'train_init' for row in running)
     eval_count = sum(row.get('workload') == 'eval' for row in running)
@@ -1034,7 +1054,7 @@ def render(snapshot, now=None):
     libero_plan = read(E.parent/'20261116_pi05_libero_bottleneck/STATUS.json')
     if libero_plan:
         lines = [line for line in lines if not line.startswith('**当前安排**') and not line.startswith('**实验已冻结**')]
-        lines[5:5] = ['', '**当前安排**：RoboTwin原50×100已完成；新增12任务rep1与姊妹指令互换验证已登记并调度。LIBERO双路从官方base训练；复用官方LIBERO基线，不重训普通。当前状态：' + str(libero_plan.get('status', '待确认')) + '。正式训练启动：' + ('是' if libero_plan.get('training_started') else '否') + '。详情：`../20261116_pi05_libero_bottleneck/STATUS.json`。']
+        lines[5:5] = ['', '**当前安排**：RoboTwin原50×100已完成；12任务rep1与姊妹指令互换已完成；当前推进分步命令闭环1500场，改顺序600场排在后面。LIBERO双路从官方base训练；复用官方LIBERO基线，不重训普通。当前状态：' + str(libero_plan.get('status', '待确认')) + '。正式训练启动：' + ('是' if libero_plan.get('training_started') else '否') + '。详情：`../20261116_pi05_libero_bottleneck/STATUS.json`。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
             row['progress'], row['started'], row['eta'], row['observed']])+' |')

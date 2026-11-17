@@ -5,11 +5,13 @@ sys.path.insert(0,str(E/'eval'))
 import step_eval
 class Monitor:
  def __init__(self,env,initial,log,steps):
-  self.log,self.steps=log,steps;self.k=0;self.events=[]
+  self.log,self.steps=log,steps;self.k=0;self.events=[];self.trace=[]
   self.objects=[o for o in initial if o not in step_eval.step_captions.SCENERY]
   self.before=step_eval.snapshot(env,self.objects)[1]
  def caption(self):return self.steps[min(self.k,len(self.steps)-1)]['caption']
  def advance(self,env,command_count):
+  state,poses=step_eval.snapshot(env,self.objects)
+  self.trace.append(dict(commands=command_count,k=self.k,state=state,objects=poses))
   if self.k>=len(self.steps):return
   k=self.k
   if step_eval.step_success(env,self.log[k],self.steps[k]['frames'],self.before,self.objects,final=k==len(self.steps)-1):
