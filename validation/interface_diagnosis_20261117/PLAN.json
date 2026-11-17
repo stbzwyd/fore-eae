@@ -1,0 +1,73 @@
+{
+  "tasks": [
+    "blocks_ranking_rgb",
+    "stack_blocks_three",
+    "pick_diverse_bottles",
+    "pick_dual_bottles"
+  ],
+  "models": [
+    "expanded_plain",
+    "expanded_bn"
+  ],
+  "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "fractions": [
+    0,
+    0.25,
+    0.5
+  ],
+  "representations": [
+    "plain_prefix",
+    "bn_state32",
+    "bn_skill32",
+    "bn_all64"
+  ],
+  "decoder": "CPU ridge regression / one-hot ridge linear classifier; model weights frozen",
+  "features": "last-layer hidden output, fixed CountSketch to 1024 and 4096 dims; compare equal decoder capacity; final K/V is multi-layer so a negative last-layer probe is not proof of information absence",
+  "split": "5 outer folds by episode modulo5 across all frames and tasks; next fold validation; remaining3 train; alpha selected only on validation",
+  "alphas": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100,
+    1000
+  ],
+  "position_targets": "world xyz per canonical object; report cm Euclidean error per object and fraction; block1/2/3 = expert red/green/blue order; bottles are simultaneous so do not call them first/second manipulation",
+  "identity_targets": "color / model ID of spatial left-to-right slots; report varying classes only; fixed identity slots not scored",
+  "baseline": "train-set mean position / majority class; shuffled train-label control; object-slot identity constant and language-correlated labels explicitly flagged",
+  "prediction": "bn_state error gap to plain is larger for block2/3 than block1; also test bn_all64; if combined is preserved reject lost-across-interface explanation",
+  "failure_cases": "poor plain decoding or shuffle parity makes probe inconclusive; no inference of zero information from linear failure",
+  "no_repair_training": true,
+  "created": "2026-11-17T05:52:13.064561+00:00"
+}

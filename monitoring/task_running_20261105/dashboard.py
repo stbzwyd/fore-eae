@@ -981,6 +981,30 @@ def render(snapshot, now=None):
                     purpose=why, progress=f'{count}/{total}', started='见运行回执', eta='待实测速度',
                     observed=beijing(node.get('utc')))
                 (running if age(node.get('utc'), now)<=MAX_AGE else uncertain).append(row)
+    diagroot = E/'validation/interface_diagnosis_20261117'
+    dh = read(diagroot/'HEARTBEAT.json')
+    ds = dh.get('pipeline', {})
+    if ds.get('status') == 'RUNNING':
+        stage = ds.get('stage', '')
+        if stage.startswith('labels_'):
+            dp = read(diagroot/'inputs'/stage.removeprefix('labels_')/'PROGRESS.json')
+            count = str(dp.get('ready', 0))+'/30 场，错误 '+str(dp.get('errors', 0))
+        elif stage.startswith('features_'):
+            dp = read(diagroot/'features'/stage.removeprefix('features_')/'PROGRESS.json')
+            count = str(dp.get('rows', 0))+'/360 观测'
+        else:
+            count = 'CPU线性解码'
+        row = dict(host=ds.get('host', 'a100-2'),gpu=str(ds.get('gpu', 'CPU')),name='接口诊断 · '+stage,
+                   workload='data' if stage.startswith('labels_') else 'offline_probe',
+                   purpose='检验物体信息在线性读取下是否丢失；冻结策略、不训练模型',progress=count,
+                   started=beijing(ds.get('utc')),eta='待实测',observed=beijing(dh.get('utc')))
+        (running if age(dh.get('utc'),now)<=MAX_AGE and dh.get('child_alive') else uncertain).append(row)
+    sm = dh.get('smoke', {})
+    if sm.get('status') == 'RUNNING':
+        row = dict(host=ds.get('host','a100-2'),gpu=str(sm.get('gpu','?')),name='接口探针提取小试 · '+sm.get('model',''),
+                   workload='offline_probe',purpose='首场3帧检查特征维度与输出；不更新策略',progress='初始化/3帧',
+                   started=beijing(sm.get('utc')),eta='待实测',observed=beijing(dh.get('utc')))
+        (running if age(dh.get('utc'),now)<=MAX_AGE and dh.get('smoke_alive') else uncertain).append(row)
     training_count = sum(row.get('workload') == 'train' for row in running)
     initializing_count = sum(row.get('workload') == 'train_init' for row in running)
     eval_count = sum(row.get('workload') == 'eval' for row in running)
