@@ -1,0 +1,58 @@
+{
+  "utc": "2026-11-17T08:48:45.169992+00:00",
+  "task": "pick_dual_bottles",
+  "scene": {
+    "task": "pick_dual_bottles",
+    "episode": 0,
+    "seed": 100000,
+    "language": "Reach for the dark drink bottle with logo and the smooth green plastic bottle with both arms simultaneously."
+  },
+  "task_success": true,
+  "boundary": {
+    "max_k": 0,
+    "total_steps": 3,
+    "step_events": []
+  },
+  "event_monitor": {
+    "max_k": 3,
+    "total_steps": 3,
+    "step_events": [
+      {
+        "step": 0,
+        "commands": 67,
+        "caption": "grasp the left bottle with the left arm and grasp the right bottle with the right arm"
+      },
+      {
+        "step": 1,
+        "commands": 86,
+        "caption": "lift the left bottle with the left arm and lift the right bottle with the right arm"
+      },
+      {
+        "step": 2,
+        "commands": 108,
+        "caption": "move the left bottle to the middle of the table with the left arm and move the right bottle to the middle of the table with the right arm"
+      }
+    ]
+  },
+  "first_step_pass_commands": [
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+  ],
+  "diagnostic_only": true,
+  "model_protocol_unchanged": true
+}
