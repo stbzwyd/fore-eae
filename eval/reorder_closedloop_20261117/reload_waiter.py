@@ -1,7 +1,7 @@
 from reorder_common import *
 import signal,time,subprocess
 s=read(W/'STATUS.json');pid=s.get('pid')
-if s.get('status')!='WAIT_PRIOR_1500':raise SystemExit('Not a CPU-only waiter; no reload')
+if s.get('status') not in ['WAIT_PRIOR_1500','WAIT_PRIMARY_STEPCMD']:raise SystemExit('Not a CPU-only waiter; no reload')
 try:args=(Path('/proc')/str(pid)/'cmdline').read_bytes().split(b'\0')
 except FileNotFoundError:args=[]
 if str(H/'controller.py').encode() in args:

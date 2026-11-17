@@ -20,7 +20,7 @@ def block_goal(positions,order,stack,open_grippers):
 
 class Goals:
  def __init__(self,env,task):
-  self.env,self.task=env,task;self.changed_seen=False;self.default_seen=False;self.last_holder=None;self.grasps=[]
+  self.env,self.task=env,task;self.changed_seen=False;self.default_seen=False;self.last_holder=None;self.grasps=[];self.first_grasp=None
   self.default_arm=('left' if (env.bell if task=='click_bell' else env.box).get_pose().p[0]<0 else 'right') if task not in ['stack_blocks_three','blocks_ranking_rgb'] else None
   self.requested_arm=('right' if self.default_arm=='left' else 'left') if self.default_arm else None
   self.requested_receiver=self.default_arm if task=='handover_block' else None
@@ -50,6 +50,24 @@ class Goals:
    default=placed and self.last_holder==receiver and getattr(e,'is_'+receiver+'_gripper_open')()
   self.changed_seen|=bool(changed);self.default_seen|=bool(default)
   return bool(changed),bool(default)
+ def sample_first_grasp(self,steps,command):
+  if self.first_grasp is not None or self.task=='click_bell':return
+  expected=next(([dict(arm=f['arm'],object=f['obj']) for f in step['frames'] if f['verb']=='grasp'] for step in steps if any(f['verb']=='grasp' for f in step['frames'])),[])
+  objects=['block1','block2','block3'] if self.task in ['stack_blocks_three','blocks_ranking_rgb'] else ['box']
+  observed=[]
+  for arm in ['left','right']:
+   if not getattr(self.env,'is_'+arm+'_gripper_close')():continue
+   for key in objects:
+    actor=getattr(self.env,key);entity=actor.actor
+    links=[x[0].child_link for x in getattr(self.env.robot,arm+'_gripper')];hit=set()
+    for c in self.env.scene.get_contacts():
+     if not c.points:continue
+     a,b=[x.entity for x in c.bodies];other=b if a==entity else a if b==entity else None
+     for i,link in enumerate(links):
+      if other==link:hit.add(i)
+    if len(hit)>=2:observed.append(dict(arm=arm,object=key))
+  if observed:
+   self.first_grasp=dict(command=command,observed=observed,expected=expected,compliant=bool(expected and sorted((x['arm'],x['object']) for x in observed)==sorted((x['arm'],x['object']) for x in expected)),criterion='closed gripper and contact with both finger entities; independent of monitor.k')
  def record_grasp(self,step,frames,command):
   for f in frames:
    if f['verb']!='grasp':continue
@@ -59,4 +77,4 @@ class Goals:
    self.grasps.append(dict(step=step,command=command,arm=arm,object=f['obj'],correct_contact=correct,other_block_contact=wrong,compliant=bool(correct and not wrong)))
  def report(self):
   changed,default=self.sample()
-  return dict(changed_sequence_success=self.changed_seen if self.task=='click_bell' else changed,default_sequence_success=self.default_seen if self.task=='click_bell' else default,changed_ever=self.changed_seen,default_ever=self.default_seen,last_sole_holder=self.last_holder,grasp_events=self.grasps)
+  return dict(changed_sequence_success=self.changed_seen if self.task=='click_bell' else changed,default_sequence_success=self.default_seen if self.task=='click_bell' else default,changed_ever=self.changed_seen,default_ever=self.default_seen,last_sole_holder=self.last_holder,grasp_events=self.grasps,first_grasp=self.first_grasp,grasp_applicable=self.task!='click_bell')

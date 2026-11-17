@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-17T11:02:07.577707+00:00",
+  "authorization": "claude-stepcmd-replan-priority-20261117",
+  "stepcmd_results_before_change": 0,
+  "execution_schedule": "step_advance_immediate_replan_v2",
+  "max_chunk": 50,
+  "taskcmd_schedule_unchanged": true,
+  "expert_recheck_per_task": 10,
+  "taskcmd_prefix": 20,
+  "priority": [
+    "plain/bn stepcmd500",
+    "reorder and handover control if feasible>=20",
+    "B0 stepcmd250",
+    "remaining taskcmd to50 each"
+  ],
+  "first_grasp_definition": "first closed gripper contacting both finger entities of the same physical actor, sampled every action independent of Monitor.k",
+  "first_grasp_absent_counted_in_scene_denominator": true,
+  "grasp_compliance_denominator": "planned_grasp_events",
+  "bell_grasp": "n/a",
+  "handover_minimum": 20,
+  "training_unchanged": true
+}

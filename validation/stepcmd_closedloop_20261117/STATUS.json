@@ -1,27 +1,24 @@
 {
-  "utc": "2026-11-17T10:37:25.504572+00:00",
+  "utc": "2026-11-17T11:02:09.990885+00:00",
   "host": "deepx-a100-40g-2",
-  "pid": 1330728,
+  "pid": 1343730,
   "status": "RUNNING",
-  "stage": "model_closed_loop",
+  "stage": "replan_validation",
   "running": {
-    "expanded_plain__blocks_ranking_rgb": 1301719,
-    "expanded_bn__blocks_ranking_rgb": 1301725,
-    "B0__blocks_ranking_rgb": 1301732,
     "expanded_plain__stack_blocks_three": 1301738,
+    "expanded_plain__pick_diverse_bottles": 1301757,
+    "expanded_plain__blocks_ranking_rgb": 1301719,
     "expanded_bn__stack_blocks_three": 1301744,
+    "expanded_bn__blocks_ranking_rgb": 1301725,
     "B0__stack_blocks_three": 1301750,
-    "expanded_plain__pick_diverse_bottles": 1301757
+    "B0__blocks_ranking_rgb": 1301732
   },
   "pending": [
-    "expanded_bn__pick_diverse_bottles",
-    "B0__pick_diverse_bottles",
-    "expanded_plain__pick_dual_bottles",
-    "expanded_bn__pick_dual_bottles",
-    "B0__pick_dual_bottles",
-    "expanded_plain__click_bell",
-    "expanded_bn__click_bell",
-    "B0__click_bell"
+    "blocks_ranking_rgb",
+    "stack_blocks_three",
+    "pick_diverse_bottles",
+    "pick_dual_bottles",
+    "click_bell"
   ],
   "failed": []
 }

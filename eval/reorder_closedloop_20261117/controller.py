@@ -16,8 +16,8 @@ def run():
    try:
     pilot=(root/'pilot.lock').open('a');fcntl.flock(pilot,fcntl.LOCK_EX|fcntl.LOCK_NB);pilot.close();break
    except BlockingIOError:pilot.close();time.sleep(10)
-  while read(PRIOR/'STATUS.json').get('status')!='COMPLETE':
-   atomic(W/'STATUS.json',dict(utc=now(),status='WAIT_PRIOR_1500',prior=read(PRIOR/'STATUS.json').get('status'),pid=os.getpid()))
+  while not read(PRIOR/'PRIMARY_STEPCMD_COMPLETE.json').get('complete'):
+   atomic(W/'STATUS.json',dict(utc=now(),status='WAIT_PRIMARY_STEPCMD',prior=read(PRIOR/'STATUS.json').get('status'),pid=os.getpid()))
    if time.monotonic()-waiting_since>72*3600:
     atomic(W/'STATUS.json',dict(utc=now(),status='WAIT_PRIOR_EXPIRED'));return
    time.sleep(60)

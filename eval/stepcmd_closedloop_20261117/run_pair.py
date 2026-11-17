@@ -3,7 +3,8 @@ from closed_common import *
 import argparse,subprocess,sys,socket,time
 sys.path.insert(0,str(E/'eval'));import eae_launch
 
-def run(model,task,gpu):
+def run(model,task,gpu,phase="primary"):
+ conditions={"primary":["taskcmd","stepcmd"],"b0_step":["stepcmd"],"taskcmd_tail":["taskcmd"]}[phase]
  p=panel();root=W/'runs'/model/task;root.mkdir(parents=True,exist_ok=True);(root/'logs').mkdir(exist_ok=True)
  fds=tuple(int(x) for x in os.environ['CRAFT_LOCK_FDS'].split(',') if x)
  job=dict(p['models'][model],model=model,task=task,port=28170+gpu,host=socket.gethostname(),runtime=str(root),step=30000 if model=='B0' else 9000,episodes=list(range(50)),condition='taskcmd',out=str(root/'taskcmd'))
@@ -22,7 +23,9 @@ def run(model,task,gpu):
    if server.poll() is not None:raise RuntimeError('Server exited; see policy log')
    if time.monotonic()-born>3600:raise TimeoutError('Server load timeout')
    time.sleep(5)
-  for condition in p['conditions']:
+  for condition in conditions:
+   limit=20 if condition=='taskcmd' and phase=='primary' else 50
+   job['episodes']=list(range(limit))
    job.update(condition=condition,out=str(root/condition));atomic(root/'JOB.json',job)
    with (root/f'{condition}.{time.time_ns()}.log').open('w') as simlog:
     worker=subprocess.Popen([str(eae_launch.SIM),'-B','-u',str(H/'worker.py'),'--stage','all','--shard','0','--port',str(job['port'])],cwd=E,env=eae_launch.sim_environment(env,gpu),stdout=simlog,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,pass_fds=fds)
@@ -33,9 +36,9 @@ def run(model,task,gpu):
     if worker.returncode:raise RuntimeError(f'{condition} worker failed {worker.returncode}')
    if condition=='taskcmd' and model!='B0':
     from runner_gate import evaluate
-    gate=evaluate(model,task)
+    gate=evaluate(model,task,limit=limit)
     if gate['status']!='PASS':raise RuntimeError('Paired taskcmd difference CI excludes zero; stepcmd blocked')
-  atomic(root/'COMPLETE.json',dict(utc=now(),complete=True))
+  atomic(root/(phase.upper()+'_COMPLETE.json'),dict(utc=now(),complete=True))
  finally:
   for c in [worker,server]:
    if c is not None and c.poll() is None:
@@ -44,4 +47,4 @@ def run(model,task,gpu):
     except subprocess.TimeoutExpired:c.kill();c.wait()
   log.close()
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--model',required=True);p.add_argument('--task',required=True);p.add_argument('--gpu',type=int,required=True);a=p.parse_args();run(a.model,a.task,a.gpu)
+ p=argparse.ArgumentParser();p.add_argument('--model',required=True);p.add_argument('--task',required=True);p.add_argument('--gpu',type=int,required=True);p.add_argument('--phase',choices=['primary','b0_step','taskcmd_tail'],default='primary');a=p.parse_args();run(a.model,a.task,a.gpu,a.phase)

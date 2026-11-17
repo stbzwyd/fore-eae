@@ -1005,18 +1005,20 @@ def render(snapshot, now=None):
                    workload='offline_probe',purpose='首场3帧检查特征维度与输出；不更新策略',progress='初始化/3帧',
                    started=beijing(sm.get('utc')),eta='待实测',observed=beijing(dh.get('utc')))
         (running if age(dh.get('utc'),now)<=MAX_AGE and dh.get('smoke_alive') else uncertain).append(row)
-    for area, label in [('stepcmd_closedloop_20261117','分步命令闭环1500'),('reorder_closedloop_20261117','改顺序闭环600')]:
+    for area, label in [('stepcmd_closedloop_20261117','分步命令闭环1500'),('reorder_closedloop_20261117','改顺序闭环最多750')]:
         cr = E/'validation'/area
         cs = read(cr/'STATUS.json')
-        if cs.get('status') == 'WAIT_PRIOR_1500':
-            waits.append([label, 'WAIT_PRIOR_1500（不占卡）', '前批通过并结束后，置换专家可行性→三模型评测', beijing(cs.get('utc'))])
+        if cs.get('status') in ['WAIT_PRIOR_1500','WAIT_PRIMARY_STEPCMD','WAIT_REORDER']:
+            waits.append([label, cs.get('status')+'（不占卡）', '普通/双路步骤优先→改顺序→B0步骤→整任务余量', beijing(cs.get('utc'))])
         for name, pid in cs.get('running', {}).items():
             start = read(cr/'nodes'/cs.get('host','')/(name+'.STARTED.json'))
+            if start.get('pid') != pid:
+                start = next((read(f) for f in (cr/'nodes'/cs.get('host','')).glob(name+'.*.STARTED.json') if read(f).get('pid')==pid), {})
             if start.get('pid') != pid: continue
             if start.get('kind') == 'expert':
-                suffix = 'GATE_LATCH.json' if area.startswith('stepcmd') else 'FEASIBILITY.json'
+                suffix = ('GATE_REPLAN10.json' if cs.get('stage')=='replan_validation' else 'GATE_LATCH.json') if area.startswith('stepcmd') else 'FEASIBILITY.json'
                 count = len(list((cr/'experts'/name).glob('episode*/'+suffix)))
-                progress = str(count)+'/50 专家场景'
+                progress = str(count)+('/10 专家重规划复验' if suffix=='GATE_REPLAN10.json' else '/50 专家场景')
             else:
                 model, task = name.split('__',1)
                 progress_data = read(cr/'runs'/model/task/'STATUS.json')

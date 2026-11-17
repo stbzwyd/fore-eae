@@ -56,8 +56,11 @@ def run(task):
  atomic(W/'experts'/task/'FEASIBILITY_COMPLETE.json',dict(utc=now(),complete=all(rows),episodes=[r['scene']['episode'] for r in rows if r.get('feasible')],rows=rows))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--task',required=True);a=p.parse_args()
+ run(a.task)
  if a.task=='handover_block':
+  receipt=read(W/'experts'/a.task/'FEASIBILITY_COMPLETE.json')
+  if len(receipt['episodes'])<20:
+   atomic(W/'experts'/a.task/'EXCLUDED.json',dict(utc=now(),feasible=len(receipt['episodes']),minimum=20,reason='Cross-arm feasibility below authorized minimum; geometry unchanged'));raise SystemExit(0)
   import subprocess
   subprocess.run([sys.executable,'-B','-u',str(H/'normal_expert.py')],check=True)
-  assert read(W/'original_control/experts'/'handover_block'/'VALIDATION_LATCH.json').get('status')=='PASS','Original handover expert gate failed'
- run(a.task)
+  assert read(W/'original_control/experts'/a.task/'VALIDATION_LATCH.json').get('status')=='PASS','Original handover expert gate failed'

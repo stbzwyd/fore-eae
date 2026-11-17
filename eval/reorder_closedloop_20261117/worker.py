@@ -17,6 +17,7 @@ from physical_trace_official import PhysicalTrace
 from official_audit import verify_episode
 import run_native
 from step_monitor import Monitor
+from replan import should_replan, RULE
 from semantics import Goals
 run_native.HERE=HERE
 load_runtime=run_native.load_runtime
@@ -95,14 +96,19 @@ def main():
                         old_k=monitor.k
                         monitor.advance(env,len(commands))
                         goals.sample()
+                        goals.sample_first_grasp(expert['steps'],len(commands))
                         if monitor.k>old_k:goals.record_grasp(old_k,expert['steps'][old_k]['frames'],len(commands))
                         obs=env.get_obs()
+                        if should_replan(JOB['condition'],old_k,monitor.k):
+                            calls[-1]['discarded_tail']=50-(len(commands)-calls[-1]['command_index'])
+                            calls[-1]['replan_at_command']=len(commands)
+                            break
                     atomic(status,dict(phase='evaluating',stage=args.stage,task=task,episode=episode,
                         commands=len(commands),calls=len(calls),physics_steps=trace.physics_tick,completed=completed,
                         time=time.time(),renderer=renderer))
                 movie=recorder.finish(out/'evaluation.mp4');recorder=None
                 physical=trace.save(out)
-                atomic(out/'step_state_trace.json',dict(trace=monitor.trace,expert_steps=expert['steps'],expert_log=expert['log'],events=monitor.events,protocol='per_action_latch_v1'))
+                atomic(out/'step_state_trace.json',dict(trace=monitor.trace,expert_steps=expert['steps'],expert_log=expert['log'],events=monitor.events,protocol=RULE if JOB['condition']!='taskcmd' else 'execute50_taskcmd'))
                 with (out/'trajectory.npz').open('wb') as stream:np.savez_compressed(stream,commands=np.asarray(commands),states=np.asarray(states))
                 assert physical['complete'] and physical['command_count']==len(commands)
                 success=bool(env.eval_success)
@@ -110,7 +116,7 @@ def main():
                 artifacts=['evaluation.mp4','trajectory.npz','physical_trajectory.npz','physical_trajectory.json','first_inputs.npz']
                 sem=goals.report();sem['expected_grasp_events']=sum(f['verb']=='grasp' for step in expert['steps'] for f in step['frames'])
                 row=dict(identity(scene,reg),**monitor.report(),semantic=sem,complete=True,success=success,steps=len(commands),calls=calls,
-                    elapsed_s=time.monotonic()-started,official_step_limit=int(env.step_lim),video=movie,
+                    policy_call_count=len(calls),execution_schedule=RULE if JOB['condition']!='taskcmd' else 'fixed50',max_execute_steps=50,elapsed_s=time.monotonic()-started,official_step_limit=int(env.step_lim),video=movie,
                     video_audit=video_audit,telemetry_audit=telemetry_audit,physical_trajectory=physical,
                     renderer=renderer,server_metadata=meta,artifact_sha256={name:sha(out/name) for name in artifacts},
                     official_take_action_recording=True,extra_simulation_steps=0,extra_observations=0,extra_renders=0)
