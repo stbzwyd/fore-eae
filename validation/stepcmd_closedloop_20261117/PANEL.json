@@ -1,0 +1,1547 @@
+{
+  "authorization": "claude-stepcmd-closedloop-20261117",
+  "tasks": [
+    "blocks_ranking_rgb",
+    "stack_blocks_three",
+    "pick_diverse_bottles",
+    "pick_dual_bottles",
+    "click_bell"
+  ],
+  "models": {
+    "expanded_plain": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "interface": "raw_prefix"
+    },
+    "expanded_bn": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "interface": "bottleneck"
+    },
+    "B0": {
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+      "interface": "base"
+    }
+  },
+  "scenes": {
+    "blocks_ranking_rgb": [
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 0,
+        "seed": 100000,
+        "language": "With the left arm, the right arm, and the left arm, place red block, green block, and blue block sequentially from left to right as red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block, green block, and blue block side by side in the order of red block, green block, then blue block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 2,
+        "seed": 100002,
+        "language": "red block, then green block, and finally blue block should be placed in a row from left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 3,
+        "seed": 100003,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 4,
+        "seed": 100004,
+        "language": "Pick up red block, green block, and blue block in sequence and position them in a left-to-right row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 5,
+        "seed": 100005,
+        "language": "Pick up red block, green block, and blue block sequentially and place them in a row from left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 6,
+        "seed": 100006,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 7,
+        "seed": 100007,
+        "language": "Using the left arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 8,
+        "seed": 100008,
+        "language": "Put red block first, green block next, and blue block last in a straight line from left to right, using the left arm, the right arm, and the left arm."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 9,
+        "seed": 100009,
+        "language": "Start by grabbing red block, place it on the leftmost side. Next, position green block beside red block, and finally set blue block to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 10,
+        "seed": 100010,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 11,
+        "seed": 100011,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 12,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 13,
+        "seed": 100013,
+        "language": "Pick up red block, position it on the left, add green block next to it, and finally set blue block on the far right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 14,
+        "seed": 100014,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 15,
+        "seed": 100015,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 16,
+        "seed": 100016,
+        "language": "Line up the objects in the order red block, green block, and blue block, starting from the left."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 17,
+        "seed": 100017,
+        "language": "Grab red block using the right arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 18,
+        "seed": 100018,
+        "language": "Grab red block, green block, and blue block, and place them steadily from left to right in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use the left arm to place red block on the left, then use the right arm for green block beside red block, and finally the left arm for blue block next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 20,
+        "seed": 100020,
+        "language": "Grab red block with the left arm, place it leftmost, then green block using the right arm, followed by blue block with the right arm."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 21,
+        "seed": 100021,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the left arm, and the right arm in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 22,
+        "seed": 100022,
+        "language": "Using the right arm, the right arm, and the right arm, arrange red block, green block, and blue block from left to right in the given order."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 23,
+        "seed": 100023,
+        "language": "Grab red block, place it on the leftmost spot, add green block to the middle, and set blue block last."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 24,
+        "seed": 100024,
+        "language": "Grab red block, position it on the left. Next, grab green block to place beside red block, then grab blue block and set it to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 25,
+        "seed": 100025,
+        "language": "First, place red block, then green block beside it, and finally blue block next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 26,
+        "seed": 100026,
+        "language": "Arrange red block, green block, and blue block in sequence from leftmost to rightmost positions."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 27,
+        "seed": 100027,
+        "language": "Move red block with the left arm to the far left, green block with the left arm just beside red block, and finally blue block with the right arm next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 28,
+        "seed": 100028,
+        "language": "Grab red block using the left arm, green block with the right arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 29,
+        "seed": 100029,
+        "language": "Position red block first, green block second, and blue block third in a row from left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 30,
+        "seed": 100030,
+        "language": "Use the right arm for red block, then the left arm for green block, and the right arm for blue block, arranging them left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 31,
+        "seed": 100031,
+        "language": "Position red block in the first spot, then set green block to the right of red block, and finish by placing blue block to the right of green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 32,
+        "seed": 100032,
+        "language": "Use the right arm to grab red block, set it on the left, follow with the left arm for green block, and end with the left arm for blue block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 33,
+        "seed": 100033,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the right arm, and the left arm in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 34,
+        "seed": 100034,
+        "language": "With the left arm, the right arm, and the left arm, place red block, green block, and blue block sequentially from left to right as red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 35,
+        "seed": 100035,
+        "language": "Grab red block, place it on the leftmost spot, add green block to the middle, and set blue block last."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 36,
+        "seed": 100036,
+        "language": "Grab red block using the right arm, green block with the left arm, and blue block with the right arm, aligning them consecutively in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 37,
+        "seed": 100037,
+        "language": "Grab red block using the right arm, green block with the left arm, and blue block with the left arm, aligning them consecutively in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 38,
+        "seed": 100038,
+        "language": "First, use the left arm to grab red block and place it on the left. Then grab green block with the right arm and position it next to red block, followed by grabbing blue block with the right arm and placing it next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 39,
+        "seed": 100039,
+        "language": "Arrange red block, green block, and blue block in a row using the left arm, the right arm, and the left arm, keeping the left-to-right order."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 40,
+        "seed": 100040,
+        "language": "Arrange red block, green block, and blue block from left to right using the left arm, the right arm, and the left arm in the order red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 41,
+        "seed": 100041,
+        "language": "Using the left arm, the left arm, and the left arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 42,
+        "seed": 100042,
+        "language": "Grab and place red block first, followed by green block, and finish with blue block in a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 43,
+        "seed": 100043,
+        "language": "Position red block, green block, and blue block in a left-to-right sequence, forming a row."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 44,
+        "seed": 100044,
+        "language": "Grab red block, set it on the leftmost side, add green block to its right, and complete with blue block on the far right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 45,
+        "seed": 100045,
+        "language": "First, place red block, then green block beside it, and finally blue block next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 46,
+        "seed": 100046,
+        "language": "Start with red block, followed by green block and blue block, placing them in order left to right."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 47,
+        "seed": 100047,
+        "language": "Move red block with the right arm to the far left, green block with the left arm just beside red block, and finally blue block with the left arm next to green block."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 48,
+        "seed": 100048,
+        "language": "Using the right arm, the left arm, and the left arm, set red block, green block, and blue block from left to right in the sequence red, green, blue."
+      },
+      {
+        "task": "blocks_ranking_rgb",
+        "episode": 49,
+        "seed": 100049,
+        "language": "Pick up red block using the right arm, set it on the left, repeat the placement with the left arm for green block, and the right arm for blue block."
+      }
+    ],
+    "stack_blocks_three": [
+      {
+        "task": "stack_blocks_three",
+        "episode": 0,
+        "seed": 100000,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 1,
+        "seed": 100001,
+        "language": "Set red block at the center and stack green block and blue block above it."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 2,
+        "seed": 100002,
+        "language": "Place red block with the left arm, then green block with the left arm, then blue block with the right arm."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use the right arm for red block, the left arm for green block, and the left arm for blue block, stacking bottom-up."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 4,
+        "seed": 100004,
+        "language": "Relocate the blocks into a centered stack ordered red block, green block, blue block from bottom upward."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 5,
+        "seed": 100005,
+        "language": "Move red block, green block, and blue block into a tower with red block as its base."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 6,
+        "seed": 100006,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 7,
+        "seed": 100008,
+        "language": "Place red block with the right arm, then green block with the left arm, then blue block with the left arm."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 8,
+        "seed": 100009,
+        "language": "Relocate the blocks into a centered stack ordered red block, green block, blue block from bottom upward."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 9,
+        "seed": 100010,
+        "language": "Build the centered tower by adding green block to red block, then blue block to green block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 10,
+        "seed": 100011,
+        "language": "Using the right arm, the left arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 11,
+        "seed": 100012,
+        "language": "Using the right arm, the right arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 12,
+        "seed": 100014,
+        "language": "Set red block down first, place green block on it, and finish with blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 13,
+        "seed": 100015,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 14,
+        "seed": 100016,
+        "language": "At the center, place green block on red block, followed by blue block on green block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 15,
+        "seed": 100017,
+        "language": "Place red block as the base, green block above it, and blue block at the top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 16,
+        "seed": 100018,
+        "language": "Make red block the base, set green block on it, and set blue block on green block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 17,
+        "seed": 100019,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 18,
+        "seed": 100020,
+        "language": "With the left arm, place red block; with the right arm, add green block; with the right arm, add blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 19,
+        "seed": 100021,
+        "language": "Move red block to the center, add green block, then add blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 20,
+        "seed": 100022,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 21,
+        "seed": 100023,
+        "language": "Arrange blue block above green block and green block above red block at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 22,
+        "seed": 100024,
+        "language": "Stack red block, green block, and blue block centrally with blue block on top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 23,
+        "seed": 100025,
+        "language": "Arrange blue block above green block and green block above red block at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 24,
+        "seed": 100027,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 25,
+        "seed": 100028,
+        "language": "Place red block beneath green block and green block beneath blue block in one centered tower."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 26,
+        "seed": 100029,
+        "language": "Move red block to the center, add green block, then add blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 27,
+        "seed": 100030,
+        "language": "Arrange red block, green block, and blue block as a bottom-to-top stack at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 28,
+        "seed": 100031,
+        "language": "Use the left arm, the right arm, and the right arm to stack red block, green block, and blue block from bottom to top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 29,
+        "seed": 100032,
+        "language": "Complete a centered stack with red block supporting green block, and green block supporting blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 30,
+        "seed": 100034,
+        "language": "Place red block with the right arm, then green block with the left arm, then blue block with the left arm."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 31,
+        "seed": 100035,
+        "language": "Build a centered stack with red block below green block and green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 32,
+        "seed": 100036,
+        "language": "Build a centered stack with red block below green block and green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 33,
+        "seed": 100038,
+        "language": "Using the left arm, the right arm, and the right arm, build a stack with red block below green block below blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 34,
+        "seed": 100039,
+        "language": "Move red block, green block, and blue block using the left arm, the left arm, and the right arm to form a centered stack."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 35,
+        "seed": 100040,
+        "language": "Move red block, green block, and blue block into a tower with red block as its base."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 36,
+        "seed": 100041,
+        "language": "Arrange blue block above green block and green block above red block at the center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 37,
+        "seed": 100043,
+        "language": "Build upward from red block to green block to blue block at the table's center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 38,
+        "seed": 100044,
+        "language": "Move red block, green block, and blue block using the right arm, the left arm, and the left arm to form a centered stack."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 39,
+        "seed": 100045,
+        "language": "Position red block centrally and build upward with green block and then blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 40,
+        "seed": 100046,
+        "language": "Put red block at the base and stack green block and blue block above it in order."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 41,
+        "seed": 100047,
+        "language": "Create a stack with red block at the bottom, green block in the middle, and blue block on top."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 42,
+        "seed": 100048,
+        "language": "Complete a centered stack with red block supporting green block, and green block supporting blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 43,
+        "seed": 100049,
+        "language": "Position red block centrally and build upward with green block and then blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 44,
+        "seed": 100050,
+        "language": "Build upward from red block to green block to blue block at the table's center."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 45,
+        "seed": 100051,
+        "language": "Set red block down first, place green block on it, and finish with blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 46,
+        "seed": 100052,
+        "language": "Place red block with the right arm, then green block with the left arm, then blue block with the left arm."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 47,
+        "seed": 100053,
+        "language": "Move red block, green block, and blue block into a tower with red block as its base."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 48,
+        "seed": 100054,
+        "language": "Move red block to the center, add green block, then add blue block."
+      },
+      {
+        "task": "stack_blocks_three",
+        "episode": 49,
+        "seed": 100056,
+        "language": "Set red block down first, place green block on it, and finish with blue block."
+      }
+    ],
+    "pick_diverse_bottles": [
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 0,
+        "seed": 100000,
+        "language": "Use both arms simultaneously for the dark brown bottle with a squared body and the red bottle with narrow neck."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 1,
+        "seed": 100002,
+        "language": "Pick up both the yellow-capped cylindrical bottle and the yellow bottle with a green design using separate arms."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 2,
+        "seed": 100007,
+        "language": "Grab the bottle with green label and the brown bottle at the same time."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 3,
+        "seed": 100009,
+        "language": "Use each arm to secure one of the rectangular-shaped bottle with round cap and the narrow-necked bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 4,
+        "seed": 100012,
+        "language": "Reach for the smooth green bottle and the ridged orange bottle with grooves with both arms at once."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 5,
+        "seed": 100013,
+        "language": "Raise the medium dark brown bottle and the medium plastic bottle at the same time."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 6,
+        "seed": 100015,
+        "language": "Use both arms simultaneously for the smooth brown bottle with green label and the yellow capped drink bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 7,
+        "seed": 100016,
+        "language": "Simultaneously grasp and lift the smooth bottle with rounded edges and the bottle with orange cap."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 8,
+        "seed": 100022,
+        "language": "Use both arms to grasp the smooth bottle with rounded edges and the medium bottle with yellow cap together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 9,
+        "seed": 100023,
+        "language": "Take the green bottle and the red bottle together, one per arm."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 10,
+        "seed": 100026,
+        "language": "Use separate arms to lift the long thin bottle and the bottle for liquids."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 11,
+        "seed": 100027,
+        "language": "Use both arms to grasp the brown bottle with rounded rectangular shape and the yellow capped drink bottle together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 12,
+        "seed": 100029,
+        "language": "Pick the grooved orange drink bottle and the medium orange bottle up in parallel."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 13,
+        "seed": 100036,
+        "language": "Use one arm for the medium plastic bottle and the other for the bottle with yellow cap."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 14,
+        "seed": 100042,
+        "language": "Raise both bottles at once: the smooth plastic bottle and the brown bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 15,
+        "seed": 100045,
+        "language": "Lift the gray bottle with slight shine and the smooth green bottle together with both arms."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 16,
+        "seed": 100049,
+        "language": "Lift the bottle with blue cap and the cylindrical orange bottle with smooth surface together with both arms."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 17,
+        "seed": 100050,
+        "language": "Take hold of the smooth plastic bottle with white cap and the plastic bottle with printed label at once."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 18,
+        "seed": 100054,
+        "language": "Pick the bottle with green and white labels and the white bottle with blue accents up in parallel."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 19,
+        "seed": 100055,
+        "language": "Lift the rounded orange bottle with yellow top and the bottle with ribbed orange bottom together with both arms."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 20,
+        "seed": 100058,
+        "language": "Assign one arm to the cylindrical liquid bottle with yellow top and one to the bottle with dark brown color."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 21,
+        "seed": 100059,
+        "language": "Raise both bottles at once: the yellow container with rounded edges and the white and blue bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 22,
+        "seed": 100062,
+        "language": "Secure both the brown bottle with red label and the bottle with green label simultaneously."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 23,
+        "seed": 100064,
+        "language": "Pick up both the blue bottle and the orange bottle with bold labeling using separate arms."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 24,
+        "seed": 100065,
+        "language": "Pick up the Coca-Cola bottle and the plastic drink bottle simultaneously."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 25,
+        "seed": 100067,
+        "language": "Pick up the pair the bottle with dark brown color and the Coca-Cola bottle together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 26,
+        "seed": 100068,
+        "language": "Lift both different bottles, the black cylindrical bottle with ridges and the orange bottle, together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 27,
+        "seed": 100069,
+        "language": "Pick the medium orange bottle and the orange bottle up in parallel."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 28,
+        "seed": 100077,
+        "language": "Simultaneously grasp and lift the yellow plastic bottle with white top and the smooth plastic bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 29,
+        "seed": 100078,
+        "language": "Use both arms to grasp the cylindrical bottle with white label and the bottle with brown body and white top together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 30,
+        "seed": 100080,
+        "language": "Use each arm to secure one of the red bottle with curved grooves and the handheld bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 31,
+        "seed": 100081,
+        "language": "Use separate arms to lift the handheld green bottle and the red bottle with narrow neck."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 32,
+        "seed": 100083,
+        "language": "Each arm should grab one bottle: the smooth green plastic bottle and the small brown plastic bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 33,
+        "seed": 100085,
+        "language": "Pick the orange bottle while the other arm picks the beverage bottle with black body."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 34,
+        "seed": 100086,
+        "language": "Assign one arm to the red bottle with screw cap and one to the rectangular brown body with white top."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 35,
+        "seed": 100087,
+        "language": "Assign one arm to the red bottle with narrow neck and one to the smooth orange bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 36,
+        "seed": 100090,
+        "language": "Hold both the brown bottle with red label and the black plastic bottle with Pepsi logo, one in each arm."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 37,
+        "seed": 100091,
+        "language": "Use both arms to grasp the brown bottle and the white and blue bottle together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 38,
+        "seed": 100095,
+        "language": "Lift the yellow capped drink bottle and the white and blue bottle in one synchronized motion."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 39,
+        "seed": 100102,
+        "language": "Each arm should grab one bottle: the plastic bottle and the red bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 40,
+        "seed": 100104,
+        "language": "Secure both the bottle with yellow cap and the cylindrical orange plastic bottle simultaneously."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 41,
+        "seed": 100106,
+        "language": "Pick up the pair the smooth bottle with rounded edges and the medium-sized green bottle together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 42,
+        "seed": 100107,
+        "language": "Grasp the handheld bottle as the other arm grasps the brown bottle with red label."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 43,
+        "seed": 100111,
+        "language": "Use one arm for the bottle with white neck and red top and the other for the Coca-Cola bottle."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 44,
+        "seed": 100117,
+        "language": "Secure both the bottle with ribbed orange bottom and the white-capped bottle simultaneously."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 45,
+        "seed": 100119,
+        "language": "Lift both different bottles, the medium bottle with glossy surface and the bottle with red cap, together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 46,
+        "seed": 100123,
+        "language": "Lift both different bottles, the round-bottom bottle with white cap and the plastic bottle with bright red color, together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 47,
+        "seed": 100124,
+        "language": "Use one arm for the bottle with ribbed orange bottom and the other for the bottle with ridges on bottom."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 48,
+        "seed": 100131,
+        "language": "Catch the yellow capped drink bottle and the yellow bottle with flower design together."
+      },
+      {
+        "task": "pick_diverse_bottles",
+        "episode": 49,
+        "seed": 100135,
+        "language": "Pick up both the bottle with narrow top and the plastic bottle using separate arms."
+      }
+    ],
+    "pick_dual_bottles": [
+      {
+        "task": "pick_dual_bottles",
+        "episode": 0,
+        "seed": 100000,
+        "language": "Reach for the dark drink bottle with logo and the smooth green plastic bottle with both arms simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 1,
+        "seed": 100001,
+        "language": "Raise both bottles together, the brown bottle with red label and the medium green bottle with capped neck."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 2,
+        "seed": 100002,
+        "language": "Each arm should lift one bottle: the hand-sized soda bottle and the medium-sized green bottle."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 3,
+        "seed": 100003,
+        "language": "Use both arms to lift the hand-sized soda bottle and the bottle with rounded neck together."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 4,
+        "seed": 100004,
+        "language": "Take the plastic drink bottle and the plastic bottle together, one per arm."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 5,
+        "seed": 100005,
+        "language": "Grab both bottles at once: the red-capped bottle and the handheld green bottle."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 6,
+        "seed": 100006,
+        "language": "Use one arm for the long thin bottle and the other for the handheld green bottle."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 7,
+        "seed": 100007,
+        "language": "Grasp the plastic drink bottle and the plastic bottle at the same time."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 8,
+        "seed": 100008,
+        "language": "Each arm should lift one bottle: the Coca-Cola bottle and the bottle with rounded neck."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 9,
+        "seed": 100009,
+        "language": "Take the bottle with ridges on bottom and the bottle with narrow top together, one per arm."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 10,
+        "seed": 100010,
+        "language": "Use each arm to secure one bottle, the medium dark brown bottle and the smooth green bottle."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 11,
+        "seed": 100011,
+        "language": "Catch the narrow-necked bottle and the smooth green plastic bottle in parallel."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 12,
+        "seed": 100012,
+        "language": "Catch the red-capped bottle and the green bottle with indented base in parallel."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use each arm to secure one bottle, the medium dark brown bottle and the smooth green bottle."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 14,
+        "seed": 100014,
+        "language": "Lift the bottle with ridges on bottom and the handheld green bottle together with both arms."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 15,
+        "seed": 100015,
+        "language": "Reach for the smooth bottle with red lid and the medium green bottle with both arms simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 16,
+        "seed": 100016,
+        "language": "Simultaneously grasp and lift the narrow-necked bottle and the bottle with rounded neck."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 17,
+        "seed": 100017,
+        "language": "Grab the brown bottle with red label and the plastic bottle together."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 18,
+        "seed": 100018,
+        "language": "Pick the dark drink bottle with logo as the other arm picks the bottle with ridges near base."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 19,
+        "seed": 100019,
+        "language": "Use one arm for the long thin bottle and the other for the green bottle with indented base."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 20,
+        "seed": 100020,
+        "language": "Take hold of the Coca-Cola bottle and the bottle with narrow top at once."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 21,
+        "seed": 100021,
+        "language": "Raise both the bottle with ridges on bottom and the smooth green plastic bottle simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 22,
+        "seed": 100022,
+        "language": "Lift the narrow-necked bottle with one arm and the smooth green bottle with the other."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 23,
+        "seed": 100023,
+        "language": "Hold both the long thin bottle and the plastic bottle, one in each arm."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 24,
+        "seed": 100025,
+        "language": "Hold both the Coca-Cola bottle and the smooth green bottle, one in each arm."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 25,
+        "seed": 100026,
+        "language": "Use one arm for the long thin bottle and the other for the bottle with narrow top."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 26,
+        "seed": 100027,
+        "language": "Lift the bottle with white neck and red top with one arm and the medium green bottle with the other."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 27,
+        "seed": 100028,
+        "language": "Reach for the bottle with white neck and red top and the bottle with ridges near base with both arms simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 28,
+        "seed": 100029,
+        "language": "Raise both the hand-sized soda bottle and the handheld green bottle simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 29,
+        "seed": 100030,
+        "language": "Lift the smooth bottle with red lid with one arm and the medium green bottle with capped neck with the other."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 30,
+        "seed": 100031,
+        "language": "Pick up both the bottle with white neck and red top and the bottle with white printed label using separate arms."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 31,
+        "seed": 100032,
+        "language": "Pick up the brown bottle with red label and the smooth green plastic bottle in one synchronized motion."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 32,
+        "seed": 100034,
+        "language": "Each arm should lift one bottle: the medium dark brown bottle and the green bottle with indented base."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 33,
+        "seed": 100035,
+        "language": "Use each arm to grab one of the bottle with ridges on bottom and the plastic bottle."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 34,
+        "seed": 100036,
+        "language": "Use each arm to grab one of the red-capped bottle and the medium green bottle."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 35,
+        "seed": 100037,
+        "language": "Take hold of the red-capped bottle and the smooth green plastic bottle at once."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 36,
+        "seed": 100038,
+        "language": "Catch the hand-sized soda bottle and the bottle with white printed label in parallel."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 37,
+        "seed": 100039,
+        "language": "Grasp both bottles, the narrow-necked bottle and the bottle with white printed label, simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 38,
+        "seed": 100041,
+        "language": "Hold both the medium dark brown bottle and the plastic bottle, one in each arm."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 39,
+        "seed": 100042,
+        "language": "Hold the hand-sized soda bottle in one arm and the plastic bottle in the other."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 40,
+        "seed": 100043,
+        "language": "Secure the long thin bottle and the medium-sized green bottle simultaneously with separate arms."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 41,
+        "seed": 100044,
+        "language": "Grasp both bottles, the plastic drink bottle and the bottle with narrow top, simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 42,
+        "seed": 100045,
+        "language": "Use separate arms to grasp the narrow-necked bottle and the smooth green bottle simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 43,
+        "seed": 100046,
+        "language": "Use both arms together to pick the Coca-Cola bottle and the medium green bottle with capped neck."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 44,
+        "seed": 100047,
+        "language": "Use one arm for the narrow-necked bottle and the other for the medium green bottle with capped neck."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 45,
+        "seed": 100048,
+        "language": "Pick up the plastic drink bottle and the bottle with white printed label in one synchronized motion."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 46,
+        "seed": 100049,
+        "language": "Use separate arms to grasp the medium dark brown bottle and the medium green bottle with capped neck simultaneously."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 47,
+        "seed": 100050,
+        "language": "Secure the medium dark brown bottle and the bottle with rounded neck simultaneously with separate arms."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 48,
+        "seed": 100051,
+        "language": "Lift the plastic drink bottle and the smooth green bottle together with both arms."
+      },
+      {
+        "task": "pick_dual_bottles",
+        "episode": 49,
+        "seed": 100052,
+        "language": "Each arm should lift one bottle: the smooth bottle with red lid and the bottle with ridges near base."
+      }
+    ],
+    "click_bell": [
+      {
+        "task": "click_bell",
+        "episode": 0,
+        "seed": 100000,
+        "language": "Click the metal bell with plastic parts at its top center on table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 1,
+        "seed": 100001,
+        "language": "Guide the right arm to click the flat-topped bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 2,
+        "seed": 100002,
+        "language": "Tap the bell with protruding knob's top center with the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 3,
+        "seed": 100003,
+        "language": "Press down the top of the simple hand bell with black stand using the right arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 4,
+        "seed": 100004,
+        "language": "Press the bell with circular body's top center on the table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 5,
+        "seed": 100005,
+        "language": "Locate the compact bell with round base and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 6,
+        "seed": 100006,
+        "language": "Press the blue bell's top center with the right arm firmly."
+      },
+      {
+        "task": "click_bell",
+        "episode": 7,
+        "seed": 100007,
+        "language": "Click the bell with brown base's top center using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 8,
+        "seed": 100008,
+        "language": "Direct the left arm to touch the white bell with black bottom's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 9,
+        "seed": 100009,
+        "language": "Tap the brown-bottomed bell's top center with the right arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 10,
+        "seed": 100010,
+        "language": "Have the right arm click at the rounded bell with flat black part's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 11,
+        "seed": 100011,
+        "language": "Press down the white and black colored bell's top center gently."
+      },
+      {
+        "task": "click_bell",
+        "episode": 12,
+        "seed": 100012,
+        "language": "Make the right arm interact with the simple hand bell with black stand's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 13,
+        "seed": 100013,
+        "language": "Use the right arm to touch the rounded bell with flat black part's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 14,
+        "seed": 100014,
+        "language": "Guide the right arm to click the small blue and brown bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 15,
+        "seed": 100015,
+        "language": "Use the right arm to press the flat-topped bell's top section."
+      },
+      {
+        "task": "click_bell",
+        "episode": 16,
+        "seed": 100016,
+        "language": "Press the top center of the metal bell with plastic parts on table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 17,
+        "seed": 100017,
+        "language": "Tap the top center of the bell with metallic top and plastic base."
+      },
+      {
+        "task": "click_bell",
+        "episode": 18,
+        "seed": 100018,
+        "language": "Push the metal bell with plastic parts's <top center> on the table"
+      },
+      {
+        "task": "click_bell",
+        "episode": 19,
+        "seed": 100019,
+        "language": "Click the bell with metallic top and plastic base's <top center> using the left arm"
+      },
+      {
+        "task": "click_bell",
+        "episode": 20,
+        "seed": 100020,
+        "language": "Ask the left arm to interact with the plastic and metal bell's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 21,
+        "seed": 100021,
+        "language": "Direct the left arm to touch the bell with protruding knob's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 22,
+        "seed": 100022,
+        "language": "Click the bell with metallic top and plastic base's <top center> using the right arm"
+      },
+      {
+        "task": "click_bell",
+        "episode": 23,
+        "seed": 100023,
+        "language": "Command the right arm to press the flat-topped bell's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 24,
+        "seed": 100024,
+        "language": "Press down the top of the small desk bell for tapping using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 25,
+        "seed": 100025,
+        "language": "Locate the bell with black flat base and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 26,
+        "seed": 100026,
+        "language": "Have the left arm click at the metal bell with plastic parts's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 27,
+        "seed": 100027,
+        "language": "Locate the brown-bottomed bell and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 28,
+        "seed": 100028,
+        "language": "Use the left arm to touch the bell shaped like half-circle dome's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 29,
+        "seed": 100029,
+        "language": "Click the white bell's top center using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 30,
+        "seed": 100030,
+        "language": "Click the top center of the blue dome-shaped bell on table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 31,
+        "seed": 100031,
+        "language": "Push the center of the smooth blue bell using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 32,
+        "seed": 100032,
+        "language": "Press the bell shaped like half-circle dome's top center with the right arm firmly."
+      },
+      {
+        "task": "click_bell",
+        "episode": 33,
+        "seed": 100033,
+        "language": "Press the top center of the bell with black flat base on table."
+      },
+      {
+        "task": "click_bell",
+        "episode": 34,
+        "seed": 100034,
+        "language": "Guide the left arm to click the compact tabletop bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 35,
+        "seed": 100035,
+        "language": "Push the round bell's <top center> on the table"
+      },
+      {
+        "task": "click_bell",
+        "episode": 36,
+        "seed": 100036,
+        "language": "Pinpoint the small blue and brown bell and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 37,
+        "seed": 100037,
+        "language": "Press the center of the round bell using the right arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 38,
+        "seed": 100038,
+        "language": "Tap the small desk bell for tapping's top center with the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 39,
+        "seed": 100039,
+        "language": "Push the blue dome-shaped bell's <top center> on the table"
+      },
+      {
+        "task": "click_bell",
+        "episode": 40,
+        "seed": 100040,
+        "language": "Push the center of the metal bell with plastic parts using the left arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 41,
+        "seed": 100041,
+        "language": "Locate the white and black colored bell and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 42,
+        "seed": 100042,
+        "language": "Pinpoint the white and black colored bell and click its top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 43,
+        "seed": 100043,
+        "language": "Use the left arm to touch the round bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 44,
+        "seed": 100044,
+        "language": "Push the center of the small desk bell for tapping using the right arm."
+      },
+      {
+        "task": "click_bell",
+        "episode": 45,
+        "seed": 100045,
+        "language": "Ask the left arm to interact with the compact tabletop bell's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 46,
+        "seed": 100046,
+        "language": "Press down the bell with circular body's top center gently."
+      },
+      {
+        "task": "click_bell",
+        "episode": 47,
+        "seed": 100047,
+        "language": "Guide the right arm to click the brown-bottomed bell's top center."
+      },
+      {
+        "task": "click_bell",
+        "episode": 48,
+        "seed": 100048,
+        "language": "Direct the right arm to touch the white bell's top."
+      },
+      {
+        "task": "click_bell",
+        "episode": 49,
+        "seed": 100049,
+        "language": "Activate the blue bell by pressing its top center."
+      }
+    ]
+  },
+  "historical_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+  "historical_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+  "execute": 50,
+  "denoise": 10,
+  "conditions": [
+    "taskcmd",
+    "stepcmd"
+  ],
+  "expected": 1500,
+  "expert_gate": 45,
+  "taskcmd_agreement_gate": 0.85
+}

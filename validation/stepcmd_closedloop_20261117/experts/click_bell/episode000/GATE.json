@@ -1,0 +1,28 @@
+{
+  "scene": {
+    "task": "click_bell",
+    "episode": 0,
+    "seed": 100000,
+    "language": "Click the metal bell with plastic parts at its top center on table."
+  },
+  "pass_gate": true,
+  "task_success": true,
+  "commands": 63,
+  "expert_action_count": 78,
+  "max_k": 2,
+  "total_steps": 3,
+  "step_events": [
+    {
+      "step": 0,
+      "commands": 50,
+      "caption": "move the right gripper above the bell"
+    },
+    {
+      "step": 1,
+      "commands": 63,
+      "caption": "press the bell with the right arm"
+    }
+  ],
+  "utc": "2026-11-17T08:41:58.989752+00:00",
+  "protocol": "recorded_expert_drive_targets_native_qpos_execute50"
+}

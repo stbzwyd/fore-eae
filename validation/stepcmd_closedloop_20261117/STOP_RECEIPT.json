@@ -1,0 +1,70 @@
+{
+  "utc": "2026-11-17T08:44:31.218704+00:00",
+  "reason": "Expert task succeeds but execute50 boundary-only step judge misses transient grasp completion; stop by G4 acceptance rule.",
+  "owned_processes": [
+    {
+      "pid": 1244249,
+      "args": [
+        "/usr/bin/python3",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/stepcmd_closedloop_20261117/controller.py"
+      ]
+    },
+    {
+      "pid": 1245146,
+      "args": [
+        "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/stepcmd_closedloop_20261117/expert.py",
+        "--task",
+        "blocks_ranking_rgb"
+      ]
+    },
+    {
+      "pid": 1245160,
+      "args": [
+        "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/stepcmd_closedloop_20261117/expert.py",
+        "--task",
+        "stack_blocks_three"
+      ]
+    },
+    {
+      "pid": 1245165,
+      "args": [
+        "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/stepcmd_closedloop_20261117/expert.py",
+        "--task",
+        "pick_diverse_bottles"
+      ]
+    },
+    {
+      "pid": 1245170,
+      "args": [
+        "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/stepcmd_closedloop_20261117/expert.py",
+        "--task",
+        "pick_dual_bottles"
+      ]
+    },
+    {
+      "pid": 1245175,
+      "args": [
+        "/data/yandong.wang/workspace/fore/benchmarks/envs/robotwin-sim/bin/python",
+        "-B",
+        "-u",
+        "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/eval/stepcmd_closedloop_20261117/expert.py",
+        "--task",
+        "click_bell"
+      ]
+    }
+  ]
+}
