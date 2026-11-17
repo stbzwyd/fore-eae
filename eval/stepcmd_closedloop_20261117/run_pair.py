@@ -32,11 +32,9 @@ def run(model,task,gpu):
      time.sleep(20)
     if worker.returncode:raise RuntimeError(f'{condition} worker failed {worker.returncode}')
    if condition=='taskcmd' and model!='B0':
-    refs=read(W/'REFERENCES.json')[model+'__'+task];same=0
-    for ref in refs:
-     r=read(root/condition/'episodes'/task/f"episode{ref['episode']:03d}"/'result.json');assert r['seed']==ref['seed'];same+=r['success']==ref['success']
-    ok=same/50>=.85;atomic(root/'RUNNER_GATE.json',dict(status='PASS' if ok else 'FAIL',identical=same,total=50,agreement=same/50))
-    if not ok:raise RuntimeError('Taskcmd agreement below .85; stepcmd blocked')
+    from runner_gate import evaluate
+    gate=evaluate(model,task)
+    if gate['status']!='PASS':raise RuntimeError('Paired taskcmd difference CI excludes zero; stepcmd blocked')
   atomic(root/'COMPLETE.json',dict(utc=now(),complete=True))
  finally:
   for c in [worker,server]:

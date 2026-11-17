@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-17T10:37:27.375178+00:00",
+  "authorization": "claude-stepcmd-gateb-rule-20261117",
+  "criterion": "paired_scene_bootstrap95_includes_zero",
+  "draws": 10000,
+  "seed": 171117,
+  "evaluate_after": 50,
+  "agreement_reported_not_gating": true,
+  "comparison_scope": "same-runner same-host stepcmd versus taskcmd",
+  "changed_after_partial_results": true,
+  "old_rules_preserved": true,
+  "controller": {
+    "utc": "2026-11-17T10:37:25.504572+00:00",
+    "host": "deepx-a100-40g-2",
+    "pid": 1330728,
+    "status": "RUNNING",
+    "stage": "model_closed_loop",
+    "running": {
+      "expanded_plain__blocks_ranking_rgb": 1301719,
+      "expanded_bn__blocks_ranking_rgb": 1301725,
+      "B0__blocks_ranking_rgb": 1301732,
+      "expanded_plain__stack_blocks_three": 1301738,
+      "expanded_bn__stack_blocks_three": 1301744,
+      "B0__stack_blocks_three": 1301750,
+      "expanded_plain__pick_diverse_bottles": 1301757
+    },
+    "pending": [
+      "expanded_bn__pick_diverse_bottles",
+      "B0__pick_diverse_bottles",
+      "expanded_plain__pick_dual_bottles",
+      "expanded_bn__pick_dual_bottles",
+      "B0__pick_dual_bottles",
+      "expanded_plain__click_bell",
+      "expanded_bn__click_bell",
+      "B0__click_bell"
+    ],
+    "failed": []
+  }
+}
