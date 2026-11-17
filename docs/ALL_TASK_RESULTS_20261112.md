@@ -294,3 +294,111 @@ core8执行25步原轮另为B0 531/800、双路586/800，+6.875pp；其场景范
 ## 2026-11-16 新噪声复测：完成后自动回填
 
 每5分钟检查一次，仅两模型同任务均完成100场时追加；原轮结果保留。扩大普通与扩大双路均为s42，execute50，评测噪声rep1，A100-1/2；其中5项双路复用已完成rep1（来源机器以原记录为准）。B0本轮未复测，不将历史B0冒充rep1。进行中进度见 [运行看板](../task_runing.md)，跨轮最低/最高另见 [案例表](SELECTED_WORST_BEST_CASES_20261116.md)。
+
+<!-- rep1-complete-20261116:pick_diverse_bottles -->
+### pick_diverse_bottles · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|pick_diverse_bottles|73|46|-27|3/30|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__pick_diverse_bottles_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__pick_diverse_bottles_r1/summary.json`。
+
+<!-- rep1-complete-20261116:pick_dual_bottles -->
+### pick_dual_bottles · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|pick_dual_bottles|88|68|-20|2/22|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__pick_dual_bottles_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__pick_dual_bottles_r1/summary.json`。
+
+<!-- rep1-complete-20261116:move_pillbottle_pad -->
+### move_pillbottle_pad · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|move_pillbottle_pad|58|48|-10|9/19|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__move_pillbottle_pad_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__move_pillbottle_pad_r1/summary.json`。
+
+<!-- rep1-complete-20261116:click_bell -->
+### click_bell · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|click_bell|34|71|+37|38/1|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__click_bell_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__click_bell_r1/summary.json`。
+
+<!-- rep1-complete-20261116:handover_mic -->
+### handover_mic · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|handover_mic|91|88|-3|6/9|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__handover_mic_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__handover_mic_r1/summary.json`。
+
+<!-- rep1-complete-20261116:stack_blocks_two -->
+### stack_blocks_two · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|stack_blocks_two|81|80|-1|10/11|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__stack_blocks_two_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__stack_blocks_two_r1/summary.json`。
+
+<!-- rep1-complete-20261116:press_stapler -->
+### press_stapler · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|press_stapler|76|86|+10|16/6|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__press_stapler_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__press_stapler_r1/summary.json`。
+
+<!-- rep1-complete-20261116:handover_block -->
+### handover_block · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|handover_block|53|41|-12|9/21|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__handover_block_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__handover_block_r1/summary.json`。
+
+<!-- rep1-complete-20261116:blocks_ranking_rgb -->
+### blocks_ranking_rgb · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|blocks_ranking_rgb|67|49|-18|15/33|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__blocks_ranking_rgb_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/hist50_decline_repeat_20261113/results/expanded_bn/histdecline_expanded_bn__blocks_ranking_rgb_r1/summary.json`。
+
+<!-- rep1-complete-20261116:place_cans_plasticbox -->
+### place_cans_plasticbox · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|place_cans_plasticbox|39|71|+32|38/6|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__place_cans_plasticbox_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__place_cans_plasticbox_r1/summary.json`。
+
+<!-- rep1-complete-20261116:stack_blocks_three -->
+### stack_blocks_three · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|stack_blocks_three|51|20|-31|8/39|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__stack_blocks_three_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__stack_blocks_three_r1/summary.json`。
+
+<!-- rep1-complete-20261116:stack_bowls_three -->
+### stack_bowls_three · rep1 完整100场
+
+|任务|普通成功/100|双路成功/100|双路−普通 pp|双路赢/输|
+|---|---:|---:|---:|---:|
+|stack_bowls_three|62|67|+5|22/17|
+
+来源：普通 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_plain/bigdiff_expanded_plain__stack_bowls_three_r1/summary.json`；双路 `/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/bigdiff_rep1_20261116/results/expanded_bn/bigdiff_expanded_bn__stack_bowls_three_r1/summary.json`。
