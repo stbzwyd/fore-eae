@@ -14,3 +14,9 @@
 - 看板：../20261020_eae/task_runing.md，5分钟刷新。
 
 环境：/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python。数据准备未完成前不占GPU。Plus仅评测，不使用Plus训练数据。
+
+## 标准 LIBERO 评测，40 任务 × 10 场
+
+A100-3 的 CPU 等待程序在训练成功退出、最终权重写完且 GPU 释放后启动评测。先测官方在 LIBERO 上微调的 π0.5，再测双路的 30000 步 checkpoint。两模型都跑 Spatial、Object、Goal 和 Long（libero_10），每套 10 个任务，每任务使用官方前 10 个初态。逐场配对初态和采样噪声，按官方示例每 5 个动作重规划。每个模型 400 场。
+
+训练进度看 STEP.json。两模型已完成数、成功数和派工状态见 [评测回执](eval40x10/STATUS.json)，场景与初态摘要见 [冻结面板](eval40x10/scenes.json)。
