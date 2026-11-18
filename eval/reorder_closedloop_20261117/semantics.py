@@ -11,6 +11,15 @@ def touches(env,arm,actor):
   if any(other==link for link in links):return True
  return False
 
+def bell_gripper_links(env,arm):
+ # Native RoboTwin bell success includes fixed gripper links as well as finger joints.
+ links=[g[0].child_link for g in getattr(env.robot,arm+'_gripper')]
+ entity=getattr(env.robot,arm+'_entity')
+ for name in getattr(env.robot,arm+'_fix_gripper_name'):
+  link=entity.find_link_by_name(name)
+  if link is not None and not any(link==x for x in links):links.append(link)
+ return links
+
 def block_goal(positions,order,stack,open_grippers):
  p=np.asarray([positions[k] for k in order]);delta=np.diff(p,axis=0)
  if not open_grippers:return False
@@ -32,7 +41,7 @@ class Goals:
   elif t=='click_bell':
    point=np.asarray(e.bell.get_contact_point(0)[:3]);closed={a:bool(getattr(e,'is_'+a+'_gripper_close')()) for a in ['left','right']}
    near={a:float(np.linalg.norm(np.asarray(e.get_arm_pose(a))[:3]-point)) for a in closed};closest=min(near,key=near.get)
-   hit={a:False for a in closed};links={a:[g[0].child_link for g in getattr(e.robot,a+'_gripper')] for a in closed}
+   hit={a:False for a in closed};links={a:bell_gripper_links(e,a) for a in closed}
    for c in e.scene.get_contacts():
     x,y=[b.entity for b in c.bodies];other=y if x==e.bell.actor else x if y==e.bell.actor else None
     for a in closed:

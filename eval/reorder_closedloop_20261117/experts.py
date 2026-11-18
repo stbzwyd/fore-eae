@@ -16,7 +16,7 @@ def changed_play(env,task,goals):
  elif task=='click_bell':
   arm=ArmTag(goals.requested_arm)
   env.move(env.grasp_actor(env.bell,arm_tag=arm,pre_grasp_dis=.1,grasp_dis=.1,contact_point_id=0))
-  env.move(env.move_by_displacement(arm,z=-.045));env.move(env.move_by_displacement(arm,z=.045))
+  env.move(env.move_by_displacement(arm,z=-.045));goals.sample();env.move(env.move_by_displacement(arm,z=.045));goals.sample()
  else:
   original=type(env).play_once
   def flipped(value):return ArmTag(value).opposite
@@ -49,7 +49,11 @@ def run(task):
     finally:official.safe_close_env(env,clear_cache=True)
     if ok:break
    atomic(out/'FEASIBILITY.json',dict(scene=scene,feasible=ok,trials=trials,utc=now(),label_space='physical red=block1 green=block2 blue=block3; no actor alias swapping'))
-  except Exception:atomic(out/'FEASIBILITY.json',dict(scene=scene,feasible=False,technical_error=traceback.format_exc(),utc=now()))
+  except Exception as exc:
+   detail=traceback.format_exc()
+   if isinstance(exc,AssertionError) and str(exc)=='target_pose cannot be None for move action.' and 'grasp_actor' in detail:
+    atomic(out/'FEASIBILITY.json',dict(scene=scene,feasible=False,planning_failure='no_candidate_grasp_pose',exception_trace=detail,utc=now()))
+   else:atomic(out/'FEASIBILITY.json',dict(scene=scene,feasible=False,technical_error=detail,utc=now()))
   receipts=[read(W/'experts'/task/f"episode{s['episode']:03d}"/'FEASIBILITY.json') for s in plan['scenes'][task]]
   atomic(W/'experts'/task/'STATUS.json',dict(utc=now(),completed=sum(bool(x) for x in receipts),feasible=sum(x.get('feasible',False) for x in receipts),expected=50))
  rows=[read(W/'experts'/task/f"episode{s['episode']:03d}"/'FEASIBILITY.json') for s in plan['scenes'][task]]

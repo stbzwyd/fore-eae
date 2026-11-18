@@ -21,7 +21,7 @@ def run():
    if time.monotonic()-waiting_since>72*3600:
     atomic(W/'STATUS.json',dict(utc=now(),status='WAIT_PRIOR_EXPIRED'));return
    time.sleep(60)
-  stages=[[(t,'expert',None) for t in TASKS],[(m+'__'+t,'pair',(m,t)) for t in TASKS for m in MODELS]]
+  stages=[[(m+'__'+t,'pair',(m,t)) for t in ['stack_blocks_three','blocks_ranking_rgb'] for m in MODELS]+[('click_bell','expert',None)],[(m+'__'+t,'pair',(m,t)) for t in ['click_bell','handover_block'] for m in MODELS]]
   deadline=time.monotonic()+72*3600;failed=[]
   for stage,jobs in enumerate(stages):
    if (W/'STOP_REQUEST.json').exists():return
