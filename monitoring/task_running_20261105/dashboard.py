@@ -60,7 +60,8 @@ def beijing(stamp):
 
 def age(stamp, now):
     try:
-        return max(0, now-dt.datetime.fromisoformat(stamp).timestamp())
+        elapsed = now-dt.datetime.fromisoformat(stamp).timestamp()
+        return max(0, elapsed) if elapsed >= -MAX_AGE else float('inf')
     except (TypeError, ValueError):
         return float('inf')
 
@@ -1005,9 +1006,40 @@ def render(snapshot, now=None):
                    workload='offline_probe',purpose='首场3帧检查特征维度与输出；不更新策略',progress='初始化/3帧',
                    started=beijing(sm.get('utc')),eta='待实测',observed=beijing(dh.get('utc')))
         (running if age(dh.get('utc'),now)<=MAX_AGE and dh.get('smoke_alive') else uncertain).append(row)
+    semantic_root = E/'validation/semantic_step_gate_20261118'
+    semantic = read(semantic_root/'STATUS.json')
+    retired_dispatch = read(semantic_root/'LEGACY_DRAIN.json').get('stopped_idle_dispatch')
+    semantic_labels = {'reorder': '改顺序', 'goalstep': '整任务＋当前步骤', 'taskcmd': '仅整任务指令'}
+    for name, pid in semantic.get('running', {}).items():
+        condition, model, task = name.split('/')
+        cell = semantic_root/'runs'/condition/model/task
+        start = read(cell/'STARTED.json')
+        if start.get('pid') != pid or read(cell/'COMPLETE.json').get('complete'):
+            continue
+        episodes = read(cell/'JOB.json').get('episodes', [])
+        count = sum(1 for _ in (cell/'episodes'/task).glob('episode*/result.json'))
+        if condition == 'taskcmd' and episodes:
+            count += 50-len(episodes)
+        row = dict(host=start['host'], gpu=str(start['gpu']), workload='eval',
+                   name='语义步骤切换 · '+semantic_labels[condition]+' · '+model+' · '+task,
+                   purpose='核对新指令下的连续执行与整任务成功', progress=f'{count}/50',
+                   started=beijing(start['utc']), eta='按实际完成场景更新', observed=beijing(semantic.get('utc')))
+        (running if age(semantic.get('utc'), now)<=MAX_AGE else uncertain).append(row)
+    replay = read(semantic_root/'OFFLINE_REPLAY_STATUS.json')
+    if replay.get('status') == 'RUNNING':
+        verified = list((semantic_root/'offline_replay').rglob('*.json'))
+        latest = max((path.stat().st_mtime for path in verified), default=0)
+        last_result = dt.datetime.fromtimestamp(latest, dt.timezone.utc).isoformat()
+        stamp = min((last_result, replay.get('utc')), key=lambda value: age(value, now))
+        row = dict(host=replay['host'], gpu=str(replay['gpu']), workload='offline_probe', name='旧轨迹接触回放',
+                   purpose='用已保存动作和场景复核旧切换器的卡步', progress=f'{len(verified)} 场已写回放记录',
+                   started='见回放运行回执', eta='按实际回放更新', observed=beijing(stamp))
+        (running if age(stamp, now)<=MAX_AGE else uncertain).append(row)
     for area, label in [('stepcmd_closedloop_20261117','分步命令闭环1500'),('reorder_closedloop_20261117','改顺序闭环最多750')]:
         cr = E/'validation'/area
         cs = read(cr/'STATUS.json')
+        if retired_dispatch and cs.get('pid') == retired_dispatch and not cs.get('running'):
+            continue
         if cs.get('status') in ['WAIT_PRIOR_1500','WAIT_PRIMARY_STEPCMD','WAIT_REORDER']:
             waits.append([label, cs.get('status')+'（不占卡）', '普通/双路步骤优先→改顺序→B0步骤→整任务余量', beijing(cs.get('utc'))])
         for name, pid in cs.get('running', {}).items():
@@ -1056,7 +1088,9 @@ def render(snapshot, now=None):
     libero_plan = read(E.parent/'20261116_pi05_libero_bottleneck/STATUS.json')
     if libero_plan:
         lines = [line for line in lines if not line.startswith('**当前安排**') and not line.startswith('**实验已冻结**')]
-        lines[5:5] = ['', '**当前安排**：RoboTwin原50×100已完成；12任务rep1与姊妹指令互换已完成；当前推进分步命令闭环1500场，改顺序600场排在后面。LIBERO双路从官方base训练；复用官方LIBERO基线，不重训普通。当前状态：' + str(libero_plan.get('status', '待确认')) + '。正式训练启动：' + ('是' if libero_plan.get('training_started') else '否') + '。详情：`../20261116_pi05_libero_bottleneck/STATUS.json`。']
+        protocol = ('语义步骤切换器，依次跑改序、整任务加当前步骤、仅整任务指令'
+                    if semantic else '分步命令闭环与改序评测')
+        lines[5:5] = ['', '**当前安排**：RoboTwin '+protocol+'。LIBERO 双路从官方 base 训练，复用官方 LIBERO 基线。当前状态 '+str(libero_plan.get('status','待确认'))+'。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
             row['progress'], row['started'], row['eta'], row['observed']])+' |')

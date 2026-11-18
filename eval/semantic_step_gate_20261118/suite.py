@@ -1,5 +1,6 @@
 """Frozen panels and paths shared by the semantic closed-loop jobs and reporter."""
 from pathlib import Path
+from rgb_order import DIRECTIONAL, RGB
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -34,7 +35,9 @@ def legacy_directory(condition, model, task):
 
 def scenes(condition, task):
     normal = PANEL['scenes'][task]
-    if condition != 'reorder':
+    if condition == DIRECTIONAL and task != RGB:
+        raise ValueError(f'{DIRECTIONAL} only applies to {RGB}')
+    if condition not in ('reorder', DIRECTIONAL):
         return normal
     changed = PLAN['scenes'][task]
     assert [(s['episode'],s['seed']) for s in normal] == [(s['episode'],s['seed']) for s in changed]

@@ -1,5 +1,6 @@
 """Lease owner launches a pinned policy server and its matching simulation worker."""
 import os
+from rgb_order import DIRECTIONAL, RGB
 import socket
 import subprocess
 import sys
@@ -19,7 +20,9 @@ def run(condition, model, task, gpu):
     root.mkdir(parents=True,exist_ok=True)
     (root/'logs').mkdir(exist_ok=True)
     ids = set(range(50))
-    if condition == 'reorder':
+    if condition == DIRECTIONAL and task != RGB:
+        raise ValueError(f'{DIRECTIONAL} only applies to {RGB}')
+    if condition in ('reorder', DIRECTIONAL):
         feasible = read(REORDER/'experts'/task/'FEASIBILITY_COMPLETE.json')
         assert feasible.get('complete') and set(feasible['episodes'])==ids
     if condition == 'taskcmd':

@@ -1,12 +1,15 @@
 """Publish paired semantic-gate results, preserving the frozen legacy metric meanings."""
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+import json
 import os
+import subprocess
+import sys
 import random
 from statistics import mean
 
-from suite import (BLOCKS, CONDITIONS, E, MODELS, OUT, PANEL, TASKS, atomic, cells,
-                   completed, directory, legacy_directory, now, read, scenes, taskcmd_reference)
+from suite import (BLOCKS, CONDITIONS, E, MODELS, OUT, PANEL, TASKS, HERE, atomic, cells,
+                   completed, directory, legacy_directory, now, read, scenes, sha, taskcmd_reference)
 
 LEGACY = "reorder_contact_v2"
 LABELS = {"B0":"B0", "expanded_plain":"扩大普通", "expanded_bn":"扩大双路"}
@@ -19,6 +22,8 @@ def value(row, metric):
     sem = row["semantic"]
     if metric == "first_grasp":
         return int(bool((sem.get("first_grasp") or {}).get("compliant")))
+    if metric == "default_ever":
+        return int(sem["default_ever"])
     if metric in ("changed_success", "default_success"):
         return int(sem[metric.replace("_success", "_sequence_success")])
     raise ValueError(metric)
@@ -63,7 +68,7 @@ def summarize(condition,model,task,data,reference_count):
     r = dict(condition=condition,model=model,task=task,completed=len(data),planned=50,
              reused_reference=reference_count,episodes=sorted(data))
     metrics = ("first_grasp",) if condition == LEGACY else (
-        ("official","first_grasp","changed_success","default_success") if condition == "reorder" else ("official",))
+        ("official","first_grasp","changed_success","default_success","default_ever") if condition == "reorder" else ("official",))
     r.update({key:sum(value(x,key) for x in data.values()) for key in metrics})
     if condition == "reorder":
         r["grasp_compliant"] = sum(g["compliant"] for x in data.values() for g in x["semantic"]["grasp_events"])
@@ -87,7 +92,7 @@ def summary():
             common = sorted(p.keys() & b.keys())
             if any(p[i]["seed"] != b[i]["seed"] for i in common):
                 raise ValueError(f"Unpaired seeds for {condition}/{task}")
-            metrics = {"reorder":("official","changed_success","default_success","first_grasp"),
+            metrics = {"reorder":("official","changed_success","default_success","first_grasp","default_ever"),
                        LEGACY:("first_grasp",)}.get(condition,("official",))
             for metric in metrics:
                 diff = [value(b[i],metric)-value(p[i],metric) for i in common]
@@ -115,12 +120,66 @@ def summary():
                     counts[model] += value(group[ep],metric)
         common_totals[condition] = dict(n=total, successes=counts, metric=metric)
     offline = read(OUT/"OFFLINE_REPORT.json")
-    return dict(utc=now(), planned_per_cell=50, rows=rows,comparisons=comparisons,common_totals=common_totals,
+    diagnostics = optional_compound_stalls(raw)
+    return dict(**diagnostics, utc=now(), planned_per_cell=50, rows=rows,comparisons=comparisons,common_totals=common_totals,
                 interaction_goalstep_minus_taskcmd=interactions, bootstrap=dict(unit="matched scene",draws=REPS,seed=20261118),
                 legacy_validity={"first_grasp":"formal", "changed_success":"旧切换器，无效",
                                  "stepcmd500":"绝对位姿切换器，原始500场仅作离线核对"},
                 expert=read(OUT/"EXPERT_ACCEPTANCE.json"),
                 offline={k:offline[k] for k in ("utc","status","available","terminal_by_cell") if k in offline})
+
+
+def compound_stalls(raw):
+    # Load just the terminal compound steps; immutable per-episode measurements are cached.
+    candidates = {}
+    for (condition, model, task), trials in raw.items():
+        if condition not in ("reorder", "goalstep"):
+            continue
+        metric = "changed_success" if condition == "reorder" else "official"
+        for ep, row in trials.items():
+            blocked = row["blocked_step"]
+            if value(row, metric) or not blocked or len(blocked["frames"]) < 2:
+                continue
+            folder = directory(condition, model, task) / "episodes" / task / f"episode{ep:03d}"
+            candidates[str(folder)] = dict(finished_utc=row["finished_utc"], condition=condition,
+                                           model=model, task=task, episode=ep)
+    cache_path = OUT / "COMPOUND_STALL_DETAILS.json"
+    previous = read(cache_path)
+    code_files = [HERE / "compound_stalls.py", HERE / "semantic_monitor.py"]
+    version = [sha(p) for p in code_files]
+    cached = previous.get("episodes", {}) if previous.get("version") == version else {}
+    missing = [path for path, row in candidates.items()
+               if cached.get(path, {}).get("finished_utc") != row["finished_utc"] or "error" in cached[path]]
+    if missing:
+        sys.path.insert(0, str(E / "eval"))
+        import eae_launch
+        result = subprocess.run([str(eae_launch.SIM), "-B", str(code_files[0])],
+                                input=json.dumps(missing), text=True, capture_output=True)
+        if result.returncode:
+            raise RuntimeError(f"Terminal step trace analysis failed: {result.stderr}")
+        for path, detail in json.loads(result.stdout).items():
+            cached[path] = dict(**candidates[path], **detail)
+        atomic(cache_path, dict(version=version, episodes=cached))
+    groups = {}
+    for path, row in candidates.items():
+        group = row["condition"], row["model"], row["task"]
+        counts = groups.setdefault(group, {"outcomes":Counter(), "retreat":Counter(), "errors":[]})
+        detail = cached[path]
+        counts["outcomes"][detail["outcome"]] += 1
+        if "error" in detail:
+            counts["errors"].append(dict(episode=row["episode"], error=detail["error"]))
+        for retreat in detail["retreat"].values():
+            counts["retreat"][retreat] += 1
+    return [dict(condition=c, model=m, task=t, **counts) for (c,m,t), counts in groups.items()]
+
+
+def optional_compound_stalls(raw):
+    # The live dispatcher refreshes this report. Optional archive diagnostics
+    # must not prevent it from saving the pre-registered scores or issuing work.
+    try:
+        return dict(compound_stalls=compound_stalls(raw), compound_stall_error=None)
+    except Exception as exc:
+        return dict(compound_stalls=[], compound_stall_error=f"{type(exc).__name__}: {exc}")
 
 
 def rate(row, name, denom="completed"):
@@ -141,9 +200,10 @@ def write_markdown(report):
     lines += [f"北京时间 {stamp:%Y-%m-%d %H:%M}。首次抓对要求指定手和物体同时正确，分母为所有已完成的场景。","",
               "### 语义切换器下的模型表现",""]
     lines += table([(r["task"],LABELS[r["model"]],rate(r,"official"),rate(r,"first_grasp"),rate(r,"changed_success"),
-                     rate(r,"default_success"),rate(r,"grasp_compliant","planned_grasp_events"),f"{r['completed']}/50")
+                     rate(r,"default_success"),rate(r,"default_ever"),rate(r,"grasp_compliant","planned_grasp_events"),f"{r['completed']}/50")
                     for r in rows if r["condition"]=="reorder"],
-                   ["改序任务","模型","官方成功","first_grasp","changed_success","default_success","逐步抓对／计划抓取","进度"])
+                   ["改序任务","模型","官方成功","first_grasp","changed_success","default_success（终态）","default_ever（曾做到）","逐步抓对／计划抓取","进度"])
+    lines += ["RGB 改序原批次的后两条摆放命令只说「放在旁边」，终局按蓝、绿、红从左到右判分。首抓单列；终局分数包含对未明说摆放方向的推断。方向明确版使用独立批次。",""]
     lines += table([(r["condition"],r["task"],LABELS[r["model"]],rate(r,"official"),f"{r['completed']}/50",r["reused_reference"])
                     for r in rows if r["condition"] in ("taskcmd","goalstep")],
                    ["指令条件","任务","模型","官方成功／已完成","进度","复用原 taskcmd 场次"])
@@ -160,6 +220,19 @@ def write_markdown(report):
                "，".join(f"{v} {n}" for v,n in sorted(r["failure_verbs"].items())) or "—")
               for r in rows if "failure_verbs" in r and r["completed"]]
     lines += table(failrows,["条件","任务","模型","失败场次","终点动词（同一步的动词合并）"])
+    if report["compound_stall_error"]:
+        lines += ["逐动作复核暂不可用；本次正式成功数已按逐场回执汇总。",
+                  report["compound_stall_error"], ""]
+    if report["compound_stalls"]:
+        lines += ["复合步骤逐动作复核。每场在卡住的整步内逐动作检查两只手；退回项分别统计发出开爪指令且末端实际抬高 4 cm，以及仅靠 30 动作超时放行。",""]
+        for group in report["compound_stalls"]:
+            outcomes = "；".join(f"{label} {n} 场" for label,n in sorted(group["outcomes"].items()))
+            retreat = "；".join(f"{label} {n} 场" for label,n in sorted(group["retreat"].items()))
+            lines += [f'- {group["condition"]} / {group["task"]} / {LABELS[group["model"]]}：{outcomes}。'
+                      + (f"退回判定：{retreat}。" if retreat else "")]
+            for issue in group["errors"]:
+                lines.append(f'  - 场景 {issue["episode"]} 的复核异常：{issue["error"]}')
+        lines += [""]
     lines += ["改序按改后序列成功统计失败。taskcmd 全程使用固定指令，停步动词为 n/a。","",
               "### 专家验收和旧轨迹复判",""]
     exp=report["expert"]

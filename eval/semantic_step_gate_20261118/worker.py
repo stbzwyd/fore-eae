@@ -10,6 +10,7 @@ import numpy as np
 from suite import (HERE, E, OLD, REORDER, OUT, NATIVE, PANEL, atomic, now, read,
                    sha, scenes, directory)
 from semantic_monitor import Monitor
+from rgb_order import DIRECTIONAL, directional_steps
 from semantics import Goals
 
 sys.path.insert(0, str(NATIVE))
@@ -22,10 +23,13 @@ def rollout(env, video, official, client, meta, config, scene, out):
     condition, model, task = config['condition'], config['model'], scene['task']
     episode = scene['episode']
     root = directory(condition, model, task)
-    expert_root = REORDER if condition == 'reorder' else OLD
+    reordered = condition in ('reorder', DIRECTIONAL)
+    expert_root = REORDER if reordered else OLD
     expert = read(expert_root/'experts'/task/f'episode{episode:03d}'/'STEPS.json')
+    if condition == DIRECTIONAL:
+        expert = dict(expert, steps=directional_steps(expert['steps']))
     monitor = Monitor(env, expert['initial'], expert['log'], expert['steps'])
-    goals = Goals(env, task) if condition == 'reorder' else None
+    goals = Goals(env, task) if reordered else None
     official_success_seen = False
     if goals:
         native_success = env.check_success
@@ -55,7 +59,7 @@ def rollout(env, video, official, client, meta, config, scene, out):
             instruction = scene['language']
             if condition == 'goalstep':
                 instruction += ' Current step: ' + monitor.caption()
-            elif condition == 'reorder':
+            elif reordered:
                 instruction = monitor.caption()
             env.set_instruction(instruction=instruction)
             answer = client.predict_action(dict(image=images,state=state,lang=instruction,noise=eps_noise))

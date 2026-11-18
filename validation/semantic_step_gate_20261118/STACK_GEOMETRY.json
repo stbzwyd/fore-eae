@@ -1,0 +1,1958 @@
+{
+  "snapshot_utc": "2026-11-18T11:32:54.376249+00:00",
+  "run_root": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs",
+  "task": "stack_blocks_three",
+  "condition": "reorder",
+  "sampling": "One measurement after each policy action. Start is the first recorded boundary. Green grasp entry is the action advancing k=3 to 4. Changing x side describes position, not whether the prescribed hand can reach.",
+  "distance_units": "metres; xy Euclidean; positive x is the robot right",
+  "green_on_blue": {
+    "xy_less_than_m": 0.03,
+    "dz_target_m": 0.05,
+    "dz_tolerance_m": 0.012
+  },
+  "models": {
+    "B0": {
+      "summary": {
+        "episodes": 33,
+        "first_correct": 3,
+        "completed_steps_hist": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "4": 19,
+          "5": 1,
+          "6": 9
+        },
+        "blue_placed": 29,
+        "blue_expert_xy_error_median_m": 0.09231512383472397,
+        "blue_expert_xy_error_gt_5cm": 25,
+        "at_green_grasp": 29,
+        "green_displacement_median_m": 0.20641053321591382,
+        "green_displacement_gt_10cm": 23,
+        "green_side_changed": 4,
+        "green_side_different_from_planned_hand": 4,
+        "median_green_displacement_m_by_grasp_advanced": {
+          "False": 0.22460021450870188,
+          "True": 0.06967827032833354
+        },
+        "green_on_blue_observed": 9,
+        "green_blue_min_xy_median_m": 0.18288839735124088,
+        "green_on_blue_counts": {
+          "xy_ever": 1,
+          "height_ever": 9,
+          "open_ever": 9,
+          "geometry_simultaneous_ever": 0,
+          "open_and_geometry_simultaneous_ever": 0
+        }
+      },
+      "episodes": [
+        {
+          "episode": 0,
+          "seed": 100000,
+          "finished_utc": "2026-11-18T06:15:09.266677+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 60,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 122,
+            "1": 825,
+            "2": 881,
+            "3": 891
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode000/result.json",
+          "blue_table_place": {
+            "command": 881,
+            "caption": "place the blue block in the middle of the table with the left arm",
+            "error_from_expert_xy_m": 0.07257348663515667,
+            "moved_from_start_xy_m": 0.22113915305622764
+          },
+          "green_grasp_entry": {
+            "command": 891,
+            "original_xy_m": [
+              0.239385724067688,
+              0.01774773560464382
+            ],
+            "live_xy_m": [
+              0.014993038028478622,
+              -0.12757880985736847
+            ],
+            "moved_from_start_xy_m": 0.26734225697374053,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 1,
+          "seed": 100001,
+          "finished_utc": "2026-11-18T06:25:09.047528+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 68,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block2"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 400,
+            "1": 419,
+            "2": 474,
+            "3": 485
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode001/result.json",
+          "blue_table_place": {
+            "command": 474,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.12012623282922995,
+            "moved_from_start_xy_m": 0.13252382157267875
+          },
+          "green_grasp_entry": {
+            "command": 485,
+            "original_xy_m": [
+              0.2298264354467392,
+              0.02730672061443329
+            ],
+            "live_xy_m": [
+              0.03882034122943878,
+              -0.13040120899677277
+            ],
+            "moved_from_start_xy_m": 0.24769965500662564,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 2,
+          "seed": 100002,
+          "finished_utc": "2026-11-18T06:35:12.806898+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 64,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 210,
+            "1": 230,
+            "2": 281,
+            "3": 289,
+            "4": 350,
+            "5": 371
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode002/result.json",
+          "blue_table_place": {
+            "command": 281,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.006263369902059178,
+            "moved_from_start_xy_m": 0.20836011792773498
+          },
+          "green_grasp_entry": {
+            "command": 289,
+            "original_xy_m": [
+              -0.2780584990978241,
+              -0.047313589602708817
+            ],
+            "live_xy_m": [
+              -0.2780584990978241,
+              -0.047313589602708817
+            ],
+            "moved_from_start_xy_m": 0.0,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 829,
+            "min_xy_m": 0.04919187930831099,
+            "xy_ever": false,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 3,
+          "seed": 100003,
+          "finished_utc": "2026-11-18T06:45:02.082666+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 87,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block2"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 335,
+            "1": 355,
+            "2": 416,
+            "3": 430
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode003/result.json",
+          "blue_table_place": {
+            "command": 416,
+            "caption": "place the blue block next to the red block with the left arm",
+            "error_from_expert_xy_m": 0.13654648978117584,
+            "moved_from_start_xy_m": 0.16758003022662205
+          },
+          "green_grasp_entry": {
+            "command": 430,
+            "original_xy_m": [
+              -0.17356020212173462,
+              0.04603515937924385
+            ],
+            "live_xy_m": [
+              -0.04297937452793121,
+              -0.17043572664260864
+            ],
+            "moved_from_start_xy_m": 0.2528062440490117,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 4,
+          "seed": 100004,
+          "finished_utc": "2026-11-18T06:54:39.365332+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 60,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 345,
+            "1": 588,
+            "2": 648,
+            "3": 658
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode004/result.json",
+          "blue_table_place": {
+            "command": 648,
+            "caption": "place the blue block next to the red block with the right arm",
+            "error_from_expert_xy_m": 0.10444097453056404,
+            "moved_from_start_xy_m": 0.26528010011471365
+          },
+          "green_grasp_entry": {
+            "command": 658,
+            "original_xy_m": [
+              0.15919531881809235,
+              -0.0349644273519516
+            ],
+            "live_xy_m": [
+              0.005586974322795868,
+              -0.18018104135990143
+            ],
+            "moved_from_start_xy_m": 0.21138445657739258,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 5,
+          "seed": 100005,
+          "finished_utc": "2026-11-18T07:04:15.123713+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 73,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block2"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 125,
+            "1": 476,
+            "2": 552,
+            "3": 582
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode005/result.json",
+          "blue_table_place": {
+            "command": 552,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.14941342672080254,
+            "moved_from_start_xy_m": 0.11204771478859506
+          },
+          "green_grasp_entry": {
+            "command": 582,
+            "original_xy_m": [
+              0.26865482330322266,
+              0.005823120940476656
+            ],
+            "live_xy_m": [
+              0.023700732737779617,
+              -0.143842414021492
+            ],
+            "moved_from_start_xy_m": 0.2870579712186992,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 6,
+          "seed": 100006,
+          "finished_utc": "2026-11-18T07:13:59.678487+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 81,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 385,
+            "1": 403,
+            "2": 476,
+            "3": 482,
+            "4": 752,
+            "5": 770
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode006/result.json",
+          "blue_table_place": {
+            "command": 476,
+            "caption": "place the blue block next to the green block with the left arm",
+            "error_from_expert_xy_m": 0.13657919437215088,
+            "moved_from_start_xy_m": 0.3399658510051515
+          },
+          "green_grasp_entry": {
+            "command": 482,
+            "original_xy_m": [
+              -0.15728870034217834,
+              -0.07379257678985596
+            ],
+            "live_xy_m": [
+              -0.1214558556675911,
+              -0.14079788327217102
+            ],
+            "moved_from_start_xy_m": 0.07598489227643919,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 430,
+            "min_xy_m": 0.2257673943581684,
+            "xy_ever": false,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 7,
+          "seed": 100008,
+          "finished_utc": "2026-11-18T07:23:10.255720+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 71,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": true,
+          "default_ever": true,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 381,
+            "1": 399,
+            "2": 477,
+            "3": 507,
+            "4": 628,
+            "5": 749
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode007/result.json",
+          "blue_table_place": {
+            "command": 477,
+            "caption": "place the blue block in the middle of the table with the left arm",
+            "error_from_expert_xy_m": 0.07456412688142773,
+            "moved_from_start_xy_m": 0.21599171828374322
+          },
+          "green_grasp_entry": {
+            "command": 507,
+            "original_xy_m": [
+              -0.20821236073970795,
+              -0.07409648597240448
+            ],
+            "live_xy_m": [
+              0.006449288688600063,
+              -0.12226936221122742
+            ],
+            "moved_from_start_xy_m": 0.22000056759109227,
+            "planned_hand": "left",
+            "side_changed": true,
+            "live_side": "right",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 451,
+            "min_xy_m": 0.19600242324104336,
+            "xy_ever": false,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 8,
+          "seed": 100009,
+          "finished_utc": "2026-11-18T07:32:50.980035+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 62,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 382,
+            "1": 401,
+            "2": 461,
+            "3": 473
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode008/result.json",
+          "blue_table_place": {
+            "command": 461,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.08131085774235924,
+            "moved_from_start_xy_m": 0.15417708678682318
+          },
+          "green_grasp_entry": {
+            "command": 473,
+            "original_xy_m": [
+              0.25318974256515503,
+              0.026577765122056007
+            ],
+            "live_xy_m": [
+              0.0013008485548198223,
+              -0.12548145651817322
+            ],
+            "moved_from_start_xy_m": 0.29422783996689067,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 9,
+          "seed": 100010,
+          "finished_utc": "2026-11-18T07:42:15.722177+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 64,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 382,
+            "1": 402,
+            "2": 463,
+            "3": 472
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode009/result.json",
+          "blue_table_place": {
+            "command": 463,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.10788581933669471,
+            "moved_from_start_xy_m": 0.25368451963531163
+          },
+          "green_grasp_entry": {
+            "command": 472,
+            "original_xy_m": [
+              -0.25125789642333984,
+              -0.0034651895985007286
+            ],
+            "live_xy_m": [
+              -0.05279947817325592,
+              -0.12356672435998917
+            ],
+            "moved_from_start_xy_m": 0.23197008950808778,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 10,
+          "seed": 100011,
+          "finished_utc": "2026-11-18T07:51:53.496410+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 65,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 392,
+            "1": 410,
+            "2": 460,
+            "3": 472,
+            "4": 756,
+            "5": 853
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode010/result.json",
+          "blue_table_place": {
+            "command": 460,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.09231512383472397,
+            "moved_from_start_xy_m": 0.0891091860511845
+          },
+          "green_grasp_entry": {
+            "command": 472,
+            "original_xy_m": [
+              -0.25113222002983093,
+              0.02046084962785244
+            ],
+            "live_xy_m": [
+              -0.10288409888744354,
+              -0.1270400434732437
+            ],
+            "moved_from_start_xy_m": 0.2091268009793794,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 347,
+            "min_xy_m": 0.18288839735124088,
+            "xy_ever": false,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 11,
+          "seed": 100012,
+          "finished_utc": "2026-11-18T08:01:22.262217+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 65,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 1,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 588
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode011/result.json"
+        },
+        {
+          "episode": 12,
+          "seed": 100014,
+          "finished_utc": "2026-11-18T08:10:46.353601+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 60,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 386,
+            "1": 405,
+            "2": 462,
+            "3": 473,
+            "4": 1045,
+            "5": 1136
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode012/result.json",
+          "blue_table_place": {
+            "command": 462,
+            "caption": "place the blue block next to the red block with the right arm",
+            "error_from_expert_xy_m": 0.08027417726566885,
+            "moved_from_start_xy_m": 0.22571288911013787
+          },
+          "green_grasp_entry": {
+            "command": 473,
+            "original_xy_m": [
+              -0.2725127935409546,
+              -0.006773241795599461
+            ],
+            "live_xy_m": [
+              -0.10977118462324142,
+              -0.14332954585552216
+            ],
+            "moved_from_start_xy_m": 0.21244400544998193,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 64,
+            "min_xy_m": 0.19503936173772451,
+            "xy_ever": false,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 13,
+          "seed": 100015,
+          "finished_utc": "2026-11-18T08:20:17.491627+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 67,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 380,
+            "1": 400,
+            "2": 453,
+            "3": 475
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode013/result.json",
+          "blue_table_place": {
+            "command": 453,
+            "caption": "place the blue block next to the green block with the right arm",
+            "error_from_expert_xy_m": 0.10966060459011044,
+            "moved_from_start_xy_m": 0.0937149515824015
+          },
+          "green_grasp_entry": {
+            "command": 475,
+            "original_xy_m": [
+              -0.16381652653217316,
+              -0.03448466956615448
+            ],
+            "live_xy_m": [
+              -0.052751701325178146,
+              -0.1300252377986908
+            ],
+            "moved_from_start_xy_m": 0.1465039097650854,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 14,
+          "seed": 100016,
+          "finished_utc": "2026-11-18T08:29:09.011889+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 66,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": true,
+          "default_ever": true,
+          "completed_steps": 2,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 372,
+            "1": 390
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode014/result.json"
+        },
+        {
+          "episode": 15,
+          "seed": 100017,
+          "finished_utc": "2026-11-18T08:38:48.162053+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 66,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": true,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 66,
+            "1": 83,
+            "2": 140,
+            "3": 150,
+            "4": 398,
+            "5": 418
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode015/result.json",
+          "blue_table_place": {
+            "command": 140,
+            "caption": "place the blue block next to the green block with the left arm",
+            "error_from_expert_xy_m": 0.09514080956243585,
+            "moved_from_start_xy_m": 0.2240678366281208
+          },
+          "green_grasp_entry": {
+            "command": 150,
+            "original_xy_m": [
+              -0.15475206077098846,
+              -0.019630026072263718
+            ],
+            "live_xy_m": [
+              -0.1547519862651825,
+              -0.019629966467618942
+            ],
+            "moved_from_start_xy_m": 9.541398640621973e-08,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 782,
+            "min_xy_m": 0.09913992017899402,
+            "xy_ever": false,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 16,
+          "seed": 100018,
+          "finished_utc": "2026-11-18T08:48:57.855200+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 67,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 458,
+            "1": 476,
+            "2": 534,
+            "3": 546
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode016/result.json",
+          "blue_table_place": {
+            "command": 534,
+            "caption": "place the blue block next to the green block with the right arm",
+            "error_from_expert_xy_m": 0.09884975855720332,
+            "moved_from_start_xy_m": 0.3593352210150807
+          },
+          "green_grasp_entry": {
+            "command": 546,
+            "original_xy_m": [
+              0.14980840682983398,
+              -0.05163317173719406
+            ],
+            "live_xy_m": [
+              0.08487152308225632,
+              -0.13561230897903442
+            ],
+            "moved_from_start_xy_m": 0.10615693271157695,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 17,
+          "seed": 100019,
+          "finished_utc": "2026-11-18T08:58:34.656746+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 61,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": true,
+          "default_ever": true,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 361,
+            "1": 378,
+            "2": 464,
+            "3": 494
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode017/result.json",
+          "blue_table_place": {
+            "command": 464,
+            "caption": "place the blue block in the middle of the table with the left arm",
+            "error_from_expert_xy_m": 0.21690029439735256,
+            "moved_from_start_xy_m": 0.09207971800173251
+          },
+          "green_grasp_entry": {
+            "command": 494,
+            "original_xy_m": [
+              -0.2646447420120239,
+              0.020815154537558556
+            ],
+            "live_xy_m": [
+              -0.11266478151082993,
+              -0.14455518126487732
+            ],
+            "moved_from_start_xy_m": 0.22460021450870188,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 18,
+          "seed": 100020,
+          "finished_utc": "2026-11-18T09:08:21.903101+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 60,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 533,
+            "1": 551,
+            "2": 609,
+            "3": 620
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode018/result.json",
+          "blue_table_place": {
+            "command": 609,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.10057396851434967,
+            "moved_from_start_xy_m": 0.17285396237063289
+          },
+          "green_grasp_entry": {
+            "command": 620,
+            "original_xy_m": [
+              0.16383403539657593,
+              0.04006580635905266
+            ],
+            "live_xy_m": [
+              0.02108762599527836,
+              -0.10624843835830688
+            ],
+            "moved_from_start_xy_m": 0.2044123176429792,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 19,
+          "seed": 100021,
+          "finished_utc": "2026-11-18T09:17:54.734245+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 61,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 361,
+            "1": 378,
+            "2": 429,
+            "3": 441
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode019/result.json",
+          "blue_table_place": {
+            "command": 429,
+            "caption": "place the blue block next to the green block with the right arm",
+            "error_from_expert_xy_m": 0.08573972785677321,
+            "moved_from_start_xy_m": 0.1481711887196862
+          },
+          "green_grasp_entry": {
+            "command": 441,
+            "original_xy_m": [
+              -0.14816688001155853,
+              -0.040649596601724625
+            ],
+            "live_xy_m": [
+              0.0047998069785535336,
+              -0.1470835655927658
+            ],
+            "moved_from_start_xy_m": 0.1863518099829375,
+            "planned_hand": "left",
+            "side_changed": true,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 20,
+          "seed": 100022,
+          "finished_utc": "2026-11-18T09:27:54.579500+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 67,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": true,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 67,
+            "1": 86,
+            "2": 148,
+            "3": 159,
+            "4": 593,
+            "5": 611
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode020/result.json",
+          "blue_table_place": {
+            "command": 148,
+            "caption": "place the blue block in the middle of the table with the left arm",
+            "error_from_expert_xy_m": 0.0135363677595365,
+            "moved_from_start_xy_m": 0.3085140002032552
+          },
+          "green_grasp_entry": {
+            "command": 159,
+            "original_xy_m": [
+              0.2186359018087387,
+              0.025027206167578697
+            ],
+            "live_xy_m": [
+              0.2186359018087387,
+              0.025027206167578697
+            ],
+            "moved_from_start_xy_m": 0.0,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 589,
+            "min_xy_m": 0.02299989926673224,
+            "xy_ever": true,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 21,
+          "seed": 100023,
+          "finished_utc": "2026-11-18T09:37:45.481131+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 63,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 210,
+            "1": 712,
+            "2": 766,
+            "3": 783
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode021/result.json",
+          "blue_table_place": {
+            "command": 766,
+            "caption": "place the blue block next to the red block with the left arm",
+            "error_from_expert_xy_m": 0.09979556293225704,
+            "moved_from_start_xy_m": 0.1007989281114921
+          },
+          "green_grasp_entry": {
+            "command": 783,
+            "original_xy_m": [
+              0.2795797884464264,
+              -0.06435933709144592
+            ],
+            "live_xy_m": [
+              -0.006282259244471788,
+              -0.13545401394367218
+            ],
+            "moved_from_start_xy_m": 0.29457013322255843,
+            "planned_hand": "right",
+            "side_changed": true,
+            "live_side": "left",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 22,
+          "seed": 100024,
+          "finished_utc": "2026-11-18T09:47:29.725559+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 66,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 416,
+            "1": 435,
+            "2": 495,
+            "3": 510
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode022/result.json",
+          "blue_table_place": {
+            "command": 495,
+            "caption": "place the blue block in the middle of the table with the left arm",
+            "error_from_expert_xy_m": 0.11243790428515126,
+            "moved_from_start_xy_m": 0.16174243208787567
+          },
+          "green_grasp_entry": {
+            "command": 510,
+            "original_xy_m": [
+              0.18771393597126007,
+              0.0066328770481050014
+            ],
+            "live_xy_m": [
+              0.02435418963432312,
+              -0.09646240621805191
+            ],
+            "moved_from_start_xy_m": 0.1931710230728137,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 23,
+          "seed": 100025,
+          "finished_utc": "2026-11-18T09:57:01.326982+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 75,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": true,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 75,
+            "1": 392,
+            "2": 445,
+            "3": 456
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode023/result.json",
+          "blue_table_place": {
+            "command": 445,
+            "caption": "place the blue block in the middle of the table with the left arm",
+            "error_from_expert_xy_m": 0.08777882186116423,
+            "moved_from_start_xy_m": 0.1312239003930824
+          },
+          "green_grasp_entry": {
+            "command": 456,
+            "original_xy_m": [
+              0.2586634159088135,
+              -0.0010750411311164498
+            ],
+            "live_xy_m": [
+              0.02922433242201805,
+              -0.14276640117168427
+            ],
+            "moved_from_start_xy_m": 0.26966411430037646,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 24,
+          "seed": 100027,
+          "finished_utc": "2026-11-18T10:07:09.543300+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 66,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 231,
+            "1": 250,
+            "2": 303,
+            "3": 313,
+            "4": 380,
+            "5": 398
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode024/result.json",
+          "blue_table_place": {
+            "command": 303,
+            "caption": "place the blue block next to the green block with the right arm",
+            "error_from_expert_xy_m": 0.032848100656075026,
+            "moved_from_start_xy_m": 0.21907651242450527
+          },
+          "green_grasp_entry": {
+            "command": 313,
+            "original_xy_m": [
+              -0.13543935120105743,
+              -0.011915854178369045
+            ],
+            "live_xy_m": [
+              -0.13543935120105743,
+              -0.011915854178369045
+            ],
+            "moved_from_start_xy_m": 0.0,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 802,
+            "min_xy_m": 0.05695427549614702,
+            "xy_ever": false,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 25,
+          "seed": 100028,
+          "finished_utc": "2026-11-18T10:16:33.738809+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 64,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 358,
+            "1": 377,
+            "2": 435,
+            "3": 446
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode025/result.json",
+          "blue_table_place": {
+            "command": 435,
+            "caption": "place the blue block next to the green block with the right arm",
+            "error_from_expert_xy_m": 0.08881890382548825,
+            "moved_from_start_xy_m": 0.1585483953280059
+          },
+          "green_grasp_entry": {
+            "command": 446,
+            "original_xy_m": [
+              0.14310434460639954,
+              -0.04288622736930847
+            ],
+            "live_xy_m": [
+              0.00632464000955224,
+              -0.09802260994911194
+            ],
+            "moved_from_start_xy_m": 0.14747443260981635,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 26,
+          "seed": 100029,
+          "finished_utc": "2026-11-18T10:26:23.312097+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 60,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 0,
+          "changed_success": false,
+          "advance_commands": {},
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode026/result.json"
+        },
+        {
+          "episode": 27,
+          "seed": 100030,
+          "finished_utc": "2026-11-18T10:36:02.044091+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 67,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 6,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 382,
+            "1": 401,
+            "2": 460,
+            "3": 468,
+            "4": 603,
+            "5": 692
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode027/result.json",
+          "blue_table_place": {
+            "command": 460,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.08215470746633832,
+            "moved_from_start_xy_m": 0.24552690640459118
+          },
+          "green_grasp_entry": {
+            "command": 468,
+            "original_xy_m": [
+              -0.2639085054397583,
+              0.0026949732564389706
+            ],
+            "live_xy_m": [
+              -0.11553185433149338,
+              -0.13196247816085815
+            ],
+            "moved_from_start_xy_m": 0.20037030672309086,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": true
+          },
+          "green_on_blue": {
+            "observed_actions": 508,
+            "min_xy_m": 0.18776014229656288,
+            "xy_ever": false,
+            "height_ever": true,
+            "open_ever": true,
+            "geometry_simultaneous_ever": false,
+            "open_and_geometry_simultaneous_ever": false
+          }
+        },
+        {
+          "episode": 28,
+          "seed": 100031,
+          "finished_utc": "2026-11-18T10:45:54.577419+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 67,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 370,
+            "1": 388,
+            "2": 450,
+            "3": 463
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode028/result.json",
+          "blue_table_place": {
+            "command": 450,
+            "caption": "place the blue block in the middle of the table with the right arm",
+            "error_from_expert_xy_m": 0.09662247760349904,
+            "moved_from_start_xy_m": 0.168883373730948
+          },
+          "green_grasp_entry": {
+            "command": 463,
+            "original_xy_m": [
+              0.16109037399291992,
+              -0.004289532545953989
+            ],
+            "live_xy_m": [
+              0.007682052906602621,
+              -0.14238803088665009
+            ],
+            "moved_from_start_xy_m": 0.20641053321591382,
+            "planned_hand": "right",
+            "side_changed": false,
+            "live_side": "right",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 29,
+          "seed": 100032,
+          "finished_utc": "2026-11-18T10:54:52.042707+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 62,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": true,
+          "default_ever": true,
+          "completed_steps": 2,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 420,
+            "1": 440
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode029/result.json"
+        },
+        {
+          "episode": 30,
+          "seed": 100034,
+          "finished_utc": "2026-11-18T11:04:48.836046+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 69,
+            "observed": [
+              {
+                "arm": "right",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 5,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 442,
+            "1": 604,
+            "2": 667,
+            "3": 677,
+            "4": 776
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode030/result.json",
+          "blue_table_place": {
+            "command": 667,
+            "caption": "place the blue block in the middle of the table with the left arm",
+            "error_from_expert_xy_m": 0.05533011850248133,
+            "moved_from_start_xy_m": 0.3102083260989096
+          },
+          "green_grasp_entry": {
+            "command": 677,
+            "original_xy_m": [
+              -0.1900472640991211,
+              -0.05201049521565437
+            ],
+            "live_xy_m": [
+              -0.15318942070007324,
+              -0.10356110334396362
+            ],
+            "moved_from_start_xy_m": 0.06337164838022788,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": true
+          }
+        },
+        {
+          "episode": 31,
+          "seed": 100035,
+          "finished_utc": "2026-11-18T11:14:42.609664+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 60,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block1"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "left",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": true,
+          "default_ever": true,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 394,
+            "1": 412,
+            "2": 483,
+            "3": 513
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode031/result.json",
+          "blue_table_place": {
+            "command": 483,
+            "caption": "place the blue block in the middle of the table with the left arm",
+            "error_from_expert_xy_m": 0.07433654207991319,
+            "moved_from_start_xy_m": 0.1336236646506382
+          },
+          "green_grasp_entry": {
+            "command": 513,
+            "original_xy_m": [
+              0.22398217022418976,
+              0.012773344293236732
+            ],
+            "live_xy_m": [
+              -0.13090595602989197,
+              -0.135366290807724
+            ],
+            "moved_from_start_xy_m": 0.3845659028618877,
+            "planned_hand": "right",
+            "side_changed": true,
+            "live_side": "left",
+            "grasp_advanced": false
+          }
+        },
+        {
+          "episode": 32,
+          "seed": 100036,
+          "finished_utc": "2026-11-18T11:25:01.316052+00:00",
+          "gate_version": "semantic_step_gate_20261118_v1",
+          "first_grasp": {
+            "command": 61,
+            "observed": [
+              {
+                "arm": "left",
+                "object": "block2"
+              }
+            ],
+            "expected": [
+              {
+                "arm": "right",
+                "object": "block3"
+              }
+            ],
+            "compliant": false,
+            "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+          },
+          "native_success": false,
+          "default_ever": false,
+          "completed_steps": 4,
+          "changed_success": false,
+          "advance_commands": {
+            "0": 341,
+            "1": 360,
+            "2": 417,
+            "3": 423
+          },
+          "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode032/result.json",
+          "blue_table_place": {
+            "command": 417,
+            "caption": "place the blue block next to the red block with the right arm",
+            "error_from_expert_xy_m": 0.02801806039114174,
+            "moved_from_start_xy_m": 0.22897759882559904
+          },
+          "green_grasp_entry": {
+            "command": 423,
+            "original_xy_m": [
+              -0.21184422075748444,
+              -0.07703228294849396
+            ],
+            "live_xy_m": [
+              -0.07087189704179764,
+              -0.16592468321323395
+            ],
+            "moved_from_start_xy_m": 0.16665849776902208,
+            "planned_hand": "left",
+            "side_changed": false,
+            "live_side": "left",
+            "grasp_advanced": false
+          }
+        }
+      ]
+    },
+    "expanded_plain": {
+      "summary": {
+        "episodes": 0,
+        "first_correct": 0,
+        "completed_steps_hist": {},
+        "blue_placed": 0,
+        "blue_expert_xy_error_median_m": null,
+        "blue_expert_xy_error_gt_5cm": 0,
+        "at_green_grasp": 0,
+        "green_displacement_median_m": null,
+        "green_displacement_gt_10cm": 0,
+        "green_side_changed": 0,
+        "green_side_different_from_planned_hand": 0,
+        "median_green_displacement_m_by_grasp_advanced": {
+          "False": null,
+          "True": null
+        },
+        "green_on_blue_observed": 0,
+        "green_blue_min_xy_median_m": null,
+        "green_on_blue_counts": {
+          "xy_ever": 0,
+          "height_ever": 0,
+          "open_ever": 0,
+          "geometry_simultaneous_ever": 0,
+          "open_and_geometry_simultaneous_ever": 0
+        }
+      },
+      "episodes": []
+    },
+    "expanded_bn": {
+      "summary": {
+        "episodes": 0,
+        "first_correct": 0,
+        "completed_steps_hist": {},
+        "blue_placed": 0,
+        "blue_expert_xy_error_median_m": null,
+        "blue_expert_xy_error_gt_5cm": 0,
+        "at_green_grasp": 0,
+        "green_displacement_median_m": null,
+        "green_displacement_gt_10cm": 0,
+        "green_side_changed": 0,
+        "green_side_different_from_planned_hand": 0,
+        "median_green_displacement_m_by_grasp_advanced": {
+          "False": null,
+          "True": null
+        },
+        "green_on_blue_observed": 0,
+        "green_blue_min_xy_median_m": null,
+        "green_on_blue_counts": {
+          "xy_ever": 0,
+          "height_ever": 0,
+          "open_ever": 0,
+          "geometry_simultaneous_ever": 0,
+          "open_and_geometry_simultaneous_ever": 0
+        }
+      },
+      "episodes": []
+    }
+  }
+}
