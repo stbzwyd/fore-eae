@@ -1,22 +1,14 @@
 {
-  "compound_stalls": [
-    {
-      "condition": "reorder",
-      "model": "B0",
-      "task": "stack_blocks_three",
-      "outcomes": {
-        "全程未满足 left grasp": 4,
-        "全程未满足 right grasp": 5
-      },
-      "retreat": {
-        "仅超时放行": 7,
-        "开爪指令且末端抬高达标": 2
-      },
-      "errors": []
-    }
-  ],
+  "compound_stalls": [],
   "compound_stall_error": null,
-  "utc": "2026-11-18T11:36:58.876396+00:00",
+  "green_geometry": {
+    "status": "waiting",
+    "counts": {
+      "expanded_plain": 3,
+      "expanded_bn": 4
+    }
+  },
+  "utc": "2026-11-18T12:16:55.747608+00:00",
   "planned_per_cell": 50,
   "rows": [
     {
@@ -78,6 +70,7 @@
         48,
         49
       ],
+      "use": "旧接触批，仅首抓",
       "first_grasp": 6
     },
     {
@@ -139,13 +132,14 @@
         48,
         49
       ],
+      "use": "旧接触批，仅首抓",
       "first_grasp": 49
     },
     {
       "condition": "reorder_contact_v2",
       "model": "expanded_bn",
       "task": "stack_blocks_three",
-      "completed": 49,
+      "completed": 50,
       "planned": 50,
       "reused_reference": 0,
       "episodes": [
@@ -197,9 +191,11 @@
         45,
         46,
         47,
-        48
+        48,
+        49
       ],
-      "first_grasp": 49
+      "use": "旧接触批，仅首抓",
+      "first_grasp": 50
     },
     {
       "condition": "reorder_contact_v2",
@@ -260,6 +256,7 @@
         48,
         49
       ],
+      "use": "旧接触批，仅首抓",
       "first_grasp": 10
     },
     {
@@ -321,6 +318,7 @@
         48,
         49
       ],
+      "use": "旧接触批，仅首抓",
       "first_grasp": 50
     },
     {
@@ -382,13 +380,14 @@
         48,
         49
       ],
+      "use": "旧接触批，仅首抓",
       "first_grasp": 50
     },
     {
       "condition": "reorder",
       "model": "B0",
       "task": "stack_blocks_three",
-      "completed": 34,
+      "completed": 37,
       "planned": 50,
       "reused_reference": 0,
       "episodes": [
@@ -425,81 +424,120 @@
         30,
         31,
         32,
-        33
+        33,
+        34,
+        35,
+        36
       ],
-      "official": 5,
-      "first_grasp": 3,
-      "changed_success": 0,
-      "default_success": 2,
-      "default_ever": 5,
-      "grasp_compliant": 41,
-      "planned_grasp_events": 102,
-      "failure_verbs": {
-        "grasp": 12,
-        "grasp+retract": 9,
-        "lift": 2,
-        "place": 11
-      }
+      "use": "B0 已冻结，仅首抓",
+      "first_grasp": 3
     },
     {
       "condition": "reorder",
       "model": "expanded_plain",
       "task": "stack_blocks_three",
-      "completed": 0,
+      "completed": 3,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "use": "正式",
       "official": 0,
-      "first_grasp": 0,
+      "first_grasp": 3,
       "changed_success": 0,
       "default_success": 0,
       "default_ever": 0,
-      "grasp_compliant": 0,
-      "planned_grasp_events": 0,
-      "failure_verbs": {}
+      "grasp_compliant": 7,
+      "planned_grasp_events": 9,
+      "failure_verbs": {
+        "place": 3
+      }
     },
     {
       "condition": "reorder",
       "model": "expanded_bn",
       "task": "stack_blocks_three",
-      "completed": 0,
+      "completed": 4,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "use": "正式",
       "official": 0,
-      "first_grasp": 0,
+      "first_grasp": 4,
       "changed_success": 0,
       "default_success": 0,
       "default_ever": 0,
-      "grasp_compliant": 0,
-      "planned_grasp_events": 0,
-      "failure_verbs": {}
+      "grasp_compliant": 8,
+      "planned_grasp_events": 12,
+      "failure_verbs": {
+        "grasp": 1,
+        "place": 2,
+        "lift": 1
+      }
     },
     {
       "condition": "reorder",
       "model": "B0",
       "task": "blocks_ranking_rgb",
-      "completed": 0,
+      "completed": 3,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
-      "official": 0,
-      "first_grasp": 0,
-      "changed_success": 0,
-      "default_success": 0,
-      "default_ever": 0,
-      "grasp_compliant": 0,
-      "planned_grasp_events": 0,
-      "failure_verbs": {}
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "use": "原 RGB 措辞有歧义，仅首抓",
+      "first_grasp": 0
     },
     {
       "condition": "reorder",
+      "model": "expanded_plain",
+      "task": "blocks_ranking_rgb",
+      "completed": 4,
+      "planned": 50,
+      "reused_reference": 0,
+      "episodes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "use": "原 RGB 措辞有歧义，仅首抓",
+      "first_grasp": 4
+    },
+    {
+      "condition": "reorder",
+      "model": "expanded_bn",
+      "task": "blocks_ranking_rgb",
+      "completed": 3,
+      "planned": 50,
+      "reused_reference": 0,
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "use": "原 RGB 措辞有歧义，仅首抓",
+      "first_grasp": 3
+    },
+    {
+      "condition": "reorder_rgb_directional_v1",
       "model": "expanded_plain",
       "task": "blocks_ranking_rgb",
       "completed": 0,
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "first_grasp": 0,
       "changed_success": 0,
@@ -510,13 +548,14 @@
       "failure_verbs": {}
     },
     {
-      "condition": "reorder",
+      "condition": "reorder_rgb_directional_v1",
       "model": "expanded_bn",
       "task": "blocks_ranking_rgb",
       "completed": 0,
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "first_grasp": 0,
       "changed_success": 0,
@@ -534,6 +573,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -545,6 +585,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -556,6 +597,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -567,6 +609,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -578,6 +621,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -589,6 +633,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -600,6 +645,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -611,6 +657,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -622,6 +669,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -633,6 +681,7 @@
       "planned": 50,
       "reused_reference": 0,
       "episodes": [],
+      "use": "正式",
       "official": 0,
       "failure_verbs": {}
     },
@@ -665,6 +714,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 7
     },
     {
@@ -696,6 +746,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 5
     },
     {
@@ -727,6 +778,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 13
     },
     {
@@ -758,6 +810,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 9
     },
     {
@@ -789,6 +842,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 11
     },
     {
@@ -820,6 +874,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 7
     },
     {
@@ -851,6 +906,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 15
     },
     {
@@ -882,6 +938,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 12
     },
     {
@@ -913,6 +970,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 13
     },
     {
@@ -944,6 +1002,7 @@
         18,
         19
       ],
+      "use": "正式",
       "official": 14
     }
   ],
@@ -1001,13 +1060,14 @@
         45,
         46,
         47,
-        48
+        48,
+        49
       ],
-      "n": 49,
-      "delta_pp": 2.0408163265306123,
+      "n": 50,
+      "delta_pp": 2.0,
       "ci95_pp": [
         0.0,
-        6.122448979591836
+        6.0
       ]
     },
     {
@@ -1077,49 +1137,100 @@
       "condition": "reorder",
       "task": "stack_blocks_three",
       "metric": "official",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "delta_pp": 0,
+      "ci95_pp": [
+        0,
+        0
+      ]
     },
     {
       "condition": "reorder",
       "task": "stack_blocks_three",
       "metric": "changed_success",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "delta_pp": 0,
+      "ci95_pp": [
+        0,
+        0
+      ]
     },
     {
       "condition": "reorder",
       "task": "stack_blocks_three",
       "metric": "default_success",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "delta_pp": 0,
+      "ci95_pp": [
+        0,
+        0
+      ]
     },
     {
       "condition": "reorder",
       "task": "stack_blocks_three",
       "metric": "first_grasp",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "delta_pp": 0,
+      "ci95_pp": [
+        0,
+        0
+      ]
     },
     {
       "condition": "reorder",
       "task": "stack_blocks_three",
       "metric": "default_ever",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "delta_pp": 0,
+      "ci95_pp": [
+        0,
+        0
+      ]
     },
     {
       "condition": "reorder",
+      "task": "blocks_ranking_rgb",
+      "metric": "first_grasp",
+      "episodes": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "delta_pp": 0,
+      "ci95_pp": [
+        0,
+        0
+      ]
+    },
+    {
+      "condition": "reorder_rgb_directional_v1",
       "task": "blocks_ranking_rgb",
       "metric": "official",
       "episodes": [],
@@ -1128,7 +1239,7 @@
       "ci95_pp": null
     },
     {
-      "condition": "reorder",
+      "condition": "reorder_rgb_directional_v1",
       "task": "blocks_ranking_rgb",
       "metric": "changed_success",
       "episodes": [],
@@ -1137,7 +1248,7 @@
       "ci95_pp": null
     },
     {
-      "condition": "reorder",
+      "condition": "reorder_rgb_directional_v1",
       "task": "blocks_ranking_rgb",
       "metric": "default_success",
       "episodes": [],
@@ -1146,7 +1257,7 @@
       "ci95_pp": null
     },
     {
-      "condition": "reorder",
+      "condition": "reorder_rgb_directional_v1",
       "task": "blocks_ranking_rgb",
       "metric": "first_grasp",
       "episodes": [],
@@ -1155,7 +1266,7 @@
       "ci95_pp": null
     },
     {
-      "condition": "reorder",
+      "condition": "reorder_rgb_directional_v1",
       "task": "blocks_ranking_rgb",
       "metric": "default_ever",
       "episodes": [],
@@ -1376,18 +1487,17 @@
   ],
   "common_totals": {
     "reorder_contact_v2": {
-      "n": 99,
+      "n": 100,
       "successes": {
         "B0": 16,
-        "expanded_plain": 98,
-        "expanded_bn": 99
+        "expanded_plain": 99,
+        "expanded_bn": 100
       },
       "metric": "first_grasp"
     },
-    "reorder": {
-      "n": 0,
+    "semantic_cf_reorder": {
+      "n": 3,
       "successes": {
-        "B0": 0,
         "expanded_plain": 0,
         "expanded_bn": 0
       },
@@ -1398,6 +1508,22 @@
     {
       "task": "stack_blocks_three",
       "episodes": [],
+      "goalstep": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "taskcmd": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "counts": {
+        "goal_bn": 0,
+        "goal_plain": 0,
+        "task_bn": 0,
+        "task_plain": 0
+      },
       "n": 0,
       "delta_pp": null,
       "ci95_pp": null
@@ -1405,6 +1531,22 @@
     {
       "task": "blocks_ranking_rgb",
       "episodes": [],
+      "goalstep": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "taskcmd": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "counts": {
+        "goal_bn": 0,
+        "goal_plain": 0,
+        "task_bn": 0,
+        "task_plain": 0
+      },
       "n": 0,
       "delta_pp": null,
       "ci95_pp": null
@@ -1412,6 +1554,22 @@
     {
       "task": "pick_diverse_bottles",
       "episodes": [],
+      "goalstep": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "taskcmd": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "counts": {
+        "goal_bn": 0,
+        "goal_plain": 0,
+        "task_bn": 0,
+        "task_plain": 0
+      },
       "n": 0,
       "delta_pp": null,
       "ci95_pp": null
@@ -1419,6 +1577,22 @@
     {
       "task": "pick_dual_bottles",
       "episodes": [],
+      "goalstep": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "taskcmd": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "counts": {
+        "goal_bn": 0,
+        "goal_plain": 0,
+        "task_bn": 0,
+        "task_plain": 0
+      },
       "n": 0,
       "delta_pp": null,
       "ci95_pp": null
@@ -1426,6 +1600,22 @@
     {
       "task": "click_bell",
       "episodes": [],
+      "goalstep": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "taskcmd": {
+        "n": 0,
+        "delta_pp": null,
+        "ci95_pp": null
+      },
+      "counts": {
+        "goal_bn": 0,
+        "goal_plain": 0,
+        "task_bn": 0,
+        "task_plain": 0
+      },
       "n": 0,
       "delta_pp": null,
       "ci95_pp": null
@@ -1748,11 +1938,11 @@
     }
   },
   "offline": {
-    "utc": "2026-11-18T11:25:03Z",
+    "utc": "2026-11-18T11:42:44Z",
     "status": "SNAPSHOT_COMPLETE",
     "available": {
       "stepcmd500": 500,
-      "reorder_contact_v2": 294
+      "reorder_contact_v2": 300
     },
     "terminal_by_cell": [
       {
@@ -1770,9 +1960,9 @@
         "source": "reorder_contact_v2",
         "task": "blocks_ranking_rgb",
         "model": "expanded_bn",
-        "scenes": 49,
-        "true": 26,
-        "any_step_positive_scenes": 27,
+        "scenes": 50,
+        "true": 27,
+        "any_step_positive_scenes": 28,
         "false": 17,
         "unknown": 4,
         "no_observed_terminal_stall": 2
@@ -1781,9 +1971,9 @@
         "source": "reorder_contact_v2",
         "task": "blocks_ranking_rgb",
         "model": "expanded_plain",
-        "scenes": 49,
-        "true": 38,
-        "any_step_positive_scenes": 43,
+        "scenes": 50,
+        "true": 39,
+        "any_step_positive_scenes": 44,
         "false": 7,
         "unknown": 4
       },
@@ -1791,8 +1981,8 @@
         "source": "reorder_contact_v2",
         "task": "stack_blocks_three",
         "model": "B0",
-        "scenes": 49,
-        "unknown": 43,
+        "scenes": 50,
+        "unknown": 44,
         "any_step_positive_scenes": 3,
         "true": 3,
         "false": 3
@@ -1801,9 +1991,9 @@
         "source": "reorder_contact_v2",
         "task": "stack_blocks_three",
         "model": "expanded_bn",
-        "scenes": 48,
-        "true": 43,
-        "any_step_positive_scenes": 45,
+        "scenes": 50,
+        "true": 45,
+        "any_step_positive_scenes": 47,
         "false": 2,
         "unknown": 2,
         "no_observed_terminal_stall": 1
@@ -1812,10 +2002,10 @@
         "source": "reorder_contact_v2",
         "task": "stack_blocks_three",
         "model": "expanded_plain",
-        "scenes": 49,
+        "scenes": 50,
         "true": 35,
-        "any_step_positive_scenes": 41,
-        "unknown": 5,
+        "any_step_positive_scenes": 42,
+        "unknown": 6,
         "false": 7,
         "no_observed_terminal_stall": 2
       },
@@ -1874,10 +2064,9 @@
         "model": "expanded_plain",
         "scenes": 50,
         "no_observed_terminal_stall": 13,
-        "any_step_positive_scenes": 15,
-        "false": 6,
-        "true": 15,
-        "unknown": 16
+        "any_step_positive_scenes": 26,
+        "false": 11,
+        "true": 26
       },
       {
         "source": "stepcmd500",
@@ -1895,9 +2084,10 @@
         "model": "expanded_plain",
         "scenes": 50,
         "no_observed_terminal_stall": 21,
-        "any_step_positive_scenes": 0,
-        "unknown": 24,
-        "false": 5
+        "any_step_positive_scenes": 7,
+        "true": 7,
+        "false": 7,
+        "unknown": 15
       },
       {
         "source": "stepcmd500",

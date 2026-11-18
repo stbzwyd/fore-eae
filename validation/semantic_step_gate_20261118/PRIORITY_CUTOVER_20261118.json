@@ -1,0 +1,78 @@
+{
+  "utc": "2026-11-18T12:12:15.456749+00:00",
+  "state": "PAUSED_FOR_GOALSTEP",
+  "host": "deepx-a100-40g-2",
+  "old_controller": 1994685,
+  "old_status": {
+    "utc": "2026-11-18T12:11:58.800127+00:00",
+    "status": "RUNNING",
+    "stage": "reorder",
+    "running": {
+      "reorder/B0/stack_blocks_three": 2001494,
+      "reorder/expanded_plain/stack_blocks_three": 2184787,
+      "reorder/expanded_bn/stack_blocks_three": 2184792,
+      "reorder/B0/blocks_ranking_rgb": 2187477,
+      "reorder/expanded_plain/blocks_ranking_rgb": 2187751,
+      "reorder/expanded_bn/blocks_ranking_rgb": 2199344
+    },
+    "pending": [],
+    "errors": []
+  },
+  "counts_before": {
+    "reorder/B0/stack_blocks_three": 37,
+    "reorder/expanded_plain/stack_blocks_three": 3,
+    "reorder/expanded_bn/stack_blocks_three": 4,
+    "reorder/B0/blocks_ranking_rgb": 3,
+    "reorder/expanded_plain/blocks_ranking_rgb": 4,
+    "reorder/expanded_bn/blocks_ranking_rgb": 3
+  },
+  "all_signalled": [
+    1994685,
+    2001494,
+    2001519,
+    2002866,
+    2184787,
+    2184793,
+    2186402,
+    2184792,
+    2184794,
+    2186403,
+    2187477,
+    2187479,
+    2190965,
+    2187751,
+    2187760,
+    2191000,
+    2199344,
+    2199345,
+    2200688,
+    1994802,
+    2164891
+  ],
+  "offline_prior": {
+    "status": "PAUSED_FOR_GOALSTEP",
+    "utc": "2026-11-18T12:12:15.350642+00:00",
+    "host": "deepx-a100-40g-2",
+    "controller_pid": 1994802,
+    "pilot": "stepcmd500/expanded_bn/pick_diverse_bottles/episode020",
+    "phase": "offline_contacts.py",
+    "arguments": [
+      "--terminal-only"
+    ],
+    "gpu": 3,
+    "child_pid": 2164891,
+    "completed": 94,
+    "prior_controller_pid": 1994802,
+    "prior_child_pid": 2164891,
+    "reason": "Newest G4 goalstep has priority on GPU3"
+  },
+  "still_exiting": [],
+  "counts_after": {
+    "reorder/B0/stack_blocks_three": 37,
+    "reorder/expanded_plain/stack_blocks_three": 3,
+    "reorder/expanded_bn/stack_blocks_three": 4,
+    "reorder/B0/blocks_ranking_rgb": 3,
+    "reorder/expanded_plain/blocks_ranking_rgb": 4,
+    "reorder/expanded_bn/blocks_ranking_rgb": 3
+  }
+}

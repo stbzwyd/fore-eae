@@ -5,12 +5,14 @@ import socket
 import subprocess
 import sys
 import time
-from suite import E, HERE, OLD, REORDER, OUT, PANEL, atomic, now, read, sha, directory, taskcmd_reference
+from suite import E, HERE, OLD, REORDER, OUT, PANEL, atomic, now, read, sha, directory, taskcmd_reference, mandatory_cells, cells
 
 sys.path.insert(0,str(E/'eval'))
 import eae_launch
 
 def run(condition, model, task, gpu):
+    if (condition, model, task) not in mandatory_cells() + cells('taskcmd'):
+        raise ValueError(f'Cell retired or outside current dispatch: {condition}/{model}/{task}')
     receipt = read(OUT/'EXPERT_ACCEPTANCE.json')
     if receipt.get('status') != 'PASS':
         raise RuntimeError('Expert acceptance is not PASS')

@@ -948,6 +948,23 @@ def render(snapshot, now=None):
                 workload='train' if step else 'train_init', purpose='官方base初始化；同官方数据配方，检验双路结构',
                 progress=str(step)+('/50' if phase=='SMOKE_RUNNING' else '/30000'),
                 started='见本轮日志', eta='待实测步速', observed=beijing(ls.get('utc'))))
+    libero_eval = read(libero_root/'eval40x10/STATUS.json')
+    eval_phase = libero_eval.get('status')
+    title = 'LIBERO 标准评测 · 官方 π0.5 与双路'
+    if eval_phase in ('WAIT_TRAINING_COMPLETE', 'WAIT_EIGHT_FREE_A100'):
+        why = ('等待双路训练写出最终 checkpoint' if eval_phase == 'WAIT_TRAINING_COMPLETE'
+               else '训练已结束，等待 A100-3 八张卡释放')
+        waits.append([title, why, '两模型同场景，各40任务×10场', beijing(libero_eval.get('utc'))])
+    elif eval_phase == 'RUNNING':
+        done = libero_eval.get('completed', {})
+        row = dict(host='a100-3', gpu='0,1,2,3,4,5,6,7', workload='eval', name=title,
+                   purpose='同一批初始状态、同一执行协议比较标准任务成功率',
+                   progress=f"官方 {done.get('official', 0)}/400，双路 {done.get('bottleneck', 0)}/400",
+                   started='见评测回执', eta='按实际完成场景更新', observed=beijing(libero_eval.get('utc')))
+        (running if age(libero_eval.get('utc'), now)<=MAX_AGE else uncertain).append(row)
+    elif eval_phase == 'FAILED':
+        waits.append([title, '评测中断', str(libero_eval.get('error', '见 eval40x10/STATUS.json')),
+                      beijing(libero_eval.get('utc'))])
     # User-authorized inference batches, shared A100 receipts (2026-11-16).
     for area in ('bigdiff_rep1_20261116', 'sibling_swap_probe_20261116'):
         root = E/'validation'/area
@@ -1009,7 +1026,7 @@ def render(snapshot, now=None):
     semantic_root = E/'validation/semantic_step_gate_20261118'
     semantic = read(semantic_root/'STATUS.json')
     retired_dispatch = read(semantic_root/'LEGACY_DRAIN.json').get('stopped_idle_dispatch')
-    semantic_labels = {'reorder': '改顺序', 'goalstep': '整任务＋当前步骤', 'taskcmd': '仅整任务指令'}
+    semantic_labels = {'reorder': '改顺序', 'reorder_rgb_directional_v1': '改顺序（明确左右方向）', 'goalstep': '整任务＋当前步骤', 'taskcmd': '仅整任务指令'}
     for name, pid in semantic.get('running', {}).items():
         condition, model, task = name.split('/')
         cell = semantic_root/'runs'/condition/model/task
@@ -1088,7 +1105,7 @@ def render(snapshot, now=None):
     libero_plan = read(E.parent/'20261116_pi05_libero_bottleneck/STATUS.json')
     if libero_plan:
         lines = [line for line in lines if not line.startswith('**当前安排**') and not line.startswith('**实验已冻结**')]
-        protocol = ('语义步骤切换器，依次跑改序、整任务加当前步骤、仅整任务指令'
+        protocol = ('整任务加当前步骤优先（普通和双路共500场），随后仅这两模型跑叠块改序和方向明确的RGB改序，原任务指令余量最后补'
                     if semantic else '分步命令闭环与改序评测')
         lines[5:5] = ['', '**当前安排**：RoboTwin '+protocol+'。LIBERO 双路从官方 base 训练，复用官方 LIBERO 基线。当前状态 '+str(libero_plan.get('status','待确认'))+'。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):

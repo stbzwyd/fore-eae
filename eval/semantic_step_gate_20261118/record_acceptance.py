@@ -37,15 +37,24 @@ def record():
 def record_finished(report):
     from suite import atomic
     rows = report['rows']
-    for group, selected in [('legacy_first_grasp',[r for r in rows if r['condition']=='reorder_contact_v2']),
-                            ('semantic_suite',[r for r in rows if r['condition']!='reorder_contact_v2'])]:
+    from rgb_order import DIRECTIONAL
+    groups = {
+        'legacy_first_grasp':[r for r in rows if r['condition']=='reorder_contact_v2'],
+        'goalstep':[r for r in rows if r['condition']=='goalstep'],
+        'confirmed_reorder':[r for r in rows if r['condition'] in ('reorder',DIRECTIONAL) and 'changed_success' in r],
+        'taskcmd50':[r for r in rows if r['condition']=='taskcmd']}
+    for group, selected in groups.items():
         done = OUT/(group+'.REGISTERED.json')
         if done.exists() or not selected or any(r['completed']!=r['planned'] for r in selected):
             continue
         snapshot = OUT/(group+'.FINAL.json')
         if not snapshot.exists():
-            conditions = {r['condition'] for r in selected}
-            atomic(snapshot, dict(utc=report['utc'],rows=selected,comparisons=[c for c in report['comparisons'] if c['condition'] in conditions]))
+            keys = {(r['condition'],r['task']) for r in selected}
+            result = dict(utc=report['utc'], rows=selected, comparisons=[
+                c for c in report['comparisons'] if (c['condition'],c['task']) in keys])
+            if group in ('goalstep','taskcmd50'):
+                result['interaction_goalstep_minus_taskcmd'] = report['interaction_goalstep_minus_taskcmd']
+            atomic(snapshot,result)
         sys.path.insert(0,str(E/'eval'))
         import results_ledger_20261030 as ledger
         inputs = [dict(evaluation_id=f"semantic-20261118-{r['condition']}-{r['model']}-{r['task']}",

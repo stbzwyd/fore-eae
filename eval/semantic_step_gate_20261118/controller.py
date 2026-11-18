@@ -8,7 +8,7 @@ import sys
 import time
 import traceback
 
-from suite import HERE, E, OUT, REORDER, BLOCKS, MODELS, cells, directory, atomic, now, read
+from suite import HERE, E, OUT, REORDER, BLOCKS, MODELS, cells, mandatory_cells, directory, atomic, now, read
 sys.path.insert(0,str(E/'eval'))
 import eae_launch
 
@@ -41,8 +41,8 @@ def offline_final():
     assert receipt.get('available') == {'stepcmd500':500, 'reorder_contact_v2':300}, receipt.get('available')
     atomic(guard,dict(utc=now(),original_stepcmd=500,legacy_reorder=300,report=str(OUT/'OFFLINE_REPORT.json')))
 
-def run_stage(condition, pool):
-    pending = [cell for cell in cells(condition) if not read(directory(*cell)/'COMPLETE.json').get('complete')]
+def run_stage(ordered_cells, pool, *, spare_only=False):
+    pending = [cell for cell in ordered_cells if not read(directory(*cell)/'COMPLETE.json').get('complete')]
     live = {}
     errors = []
     reported = 0
@@ -95,8 +95,13 @@ def run_stage(condition, pool):
             atomic(root/'STARTED.json',dict(utc=now(),cell=cell,pid=proc.pid,gpu=gpu,host=socket.gethostname()))
             if not pending:
                 break
+        if spare_only and pending and not live:
+            atomic(OUT/'OPTIONAL_TASKCMD_DEFERRED.json',dict(utc=now(),cells=pending,
+                   reason='No available lease for optional top-ups; retain paired taskcmd references.'))
+            break
+        stages = list(dict.fromkeys(cell[0] for cell in (*live, *pending)))
         atomic(OUT/'STATUS.json',dict(utc=now(),status='RUNNING' if not errors else 'DRAINING_AFTER_ERROR',
-               stage=condition,running={'/'.join(c):v[0].pid for c,v in live.items()},pending=pending,errors=errors))
+               stage=stages[0] if stages else 'stage_complete',running={'/'.join(c):v[0].pid for c,v in live.items()},pending=pending,errors=errors))
         if time.monotonic()-reported >= 240:
             refresh()
             reported = time.monotonic()
@@ -138,8 +143,8 @@ def run():
             break
         time.sleep(25)
     pool = gpu_pool()
-    for condition in ('reorder','goalstep','taskcmd'):
-        run_stage(condition,pool)
+    run_stage(mandatory_cells(), pool)
+    run_stage(cells('taskcmd'), pool, spare_only=True)
     while not legacy_done():
         refresh()
         time.sleep(120)

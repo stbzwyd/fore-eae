@@ -25,6 +25,12 @@ def cells(condition):
     tasks, models = (BLOCKS, MODELS) if condition == 'reorder' else (TASKS, MODELS[1:])
     return [(condition, model, task) for task in tasks for model in models]
 
+def mandatory_cells():
+    comparison = MODELS[1:]
+    stacking = [('reorder', model, 'stack_blocks_three') for model in comparison]
+    sorting = [(DIRECTIONAL, model, RGB) for model in comparison]
+    return cells('goalstep') + stacking + sorting
+
 def directory(condition, model, task):
     return OUT/'runs'/condition/model/task
 

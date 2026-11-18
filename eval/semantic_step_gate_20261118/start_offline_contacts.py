@@ -35,7 +35,7 @@ def supervise():
     except BlockingIOError:
         return
     receipt=W/"OFFLINE_REPLAY_STATUS.json"
-    if receipt.exists() and json.loads(receipt.read_text()).get("status") in ("PILOT_DIVERGED","RUN_COMPLETE"):
+    if receipt.exists() and json.loads(receipt.read_text()).get("status") in ("PILOT_DIVERGED","RUN_COMPLETE","PAUSED_FOR_GOALSTEP"):
         return
     spec=importlib.util.spec_from_file_location("coverage_pool",E/"eval/coverage_20261109/controller.py")
     pool=importlib.util.module_from_spec(spec)

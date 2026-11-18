@@ -8,7 +8,8 @@ import sys
 import random
 from statistics import mean
 
-from suite import (BLOCKS, CONDITIONS, E, MODELS, OUT, PANEL, TASKS, HERE, atomic, cells,
+from rgb_order import RGB, DIRECTIONAL
+from suite import (BLOCKS, E, MODELS, OUT, PANEL, TASKS, HERE, atomic, cells,
                    completed, directory, legacy_directory, now, read, scenes, sha, taskcmd_reference)
 
 LEGACY = "reorder_contact_v2"
@@ -67,22 +68,30 @@ def failure_verb(row):
 def summarize(condition,model,task,data,reference_count):
     r = dict(condition=condition,model=model,task=task,completed=len(data),planned=50,
              reused_reference=reference_count,episodes=sorted(data))
-    metrics = ("first_grasp",) if condition == LEGACY else (
-        ("official","first_grasp","changed_success","default_success","default_ever") if condition == "reorder" else ("official",))
+    archive = (condition == LEGACY or
+               condition == "reorder" and (model == "B0" or task == RGB))
+    r["use"] = ("旧接触批，仅首抓" if condition == LEGACY else
+                "原 RGB 措辞有歧义，仅首抓" if condition == "reorder" and task == RGB else
+                "B0 已冻结，仅首抓" if archive else "正式")
+    reorder = condition in ("reorder", DIRECTIONAL)
+    metrics = (("first_grasp",) if archive else
+               ("official","first_grasp","changed_success","default_success","default_ever") if reorder else ("official",))
     r.update({key:sum(value(x,key) for x in data.values()) for key in metrics})
-    if condition == "reorder":
+    if reorder and not archive:
         r["grasp_compliant"] = sum(g["compliant"] for x in data.values() for g in x["semantic"]["grasp_events"])
         r["planned_grasp_events"] = sum(x["semantic"]["planned_grasp_events"] for x in data.values())
-    if condition in ("goalstep","reorder"):
-        primary = "changed_success" if condition == "reorder" else "official"
+    if (reorder or condition == "goalstep") and not archive:
+        primary = "changed_success" if reorder else "official"
         r["failure_verbs"] = dict(Counter(failure_verb(x) for x in data.values() if not value(x,primary)))
     return r
 
 
 def summary():
     raw, rows, comparisons, interactions = {}, [], [], []
-    for condition in (LEGACY,*CONDITIONS):
+    for condition in (LEGACY,"reorder",DIRECTIONAL,"goalstep","taskcmd"):
         these = cells("reorder" if condition == LEGACY else condition)
+        if condition == DIRECTIONAL:
+            these = [(condition, model, RGB) for model in MODELS[1:]]
         for _,model,task in these:
             data, reused = load_cell(condition,model,task)
             raw[condition,model,task] = data
@@ -92,8 +101,9 @@ def summary():
             common = sorted(p.keys() & b.keys())
             if any(p[i]["seed"] != b[i]["seed"] for i in common):
                 raise ValueError(f"Unpaired seeds for {condition}/{task}")
-            metrics = {"reorder":("official","changed_success","default_success","first_grasp","default_ever"),
-                       LEGACY:("first_grasp",)}.get(condition,("official",))
+            metrics = (("first_grasp",) if condition == LEGACY or condition == "reorder" and task == RGB
+                       else ("official","changed_success","default_success","first_grasp","default_ever")
+                       if condition in ("reorder",DIRECTIONAL) else ("official",))
             for metric in metrics:
                 diff = [value(b[i],metric)-value(p[i],metric) for i in common]
                 comparisons.append(dict(condition=condition,task=task,metric=metric,
@@ -103,25 +113,29 @@ def summary():
         common = sorted(set.intersection(*(set(g) for g in groups)))
         for i in common:
             assert len({g[i]["seed"] for g in groups})==1
-        diff = [value(groups[0][i],"official")-value(groups[1][i],"official")
-                -value(groups[2][i],"official")+value(groups[3][i],"official") for i in common]
-        interactions.append(dict(task=task,episodes=common,**paired(diff)))
+        gaps = [[value(b[i],"official")-value(p[i],"official") for i in common]
+                for b,p in (groups[:2],groups[2:])]
+        counts = [sum(value(group[i],"official") for i in common) for group in groups]
+        diff = [goal-taskcmd for goal,taskcmd in zip(*gaps)]
+        interactions.append(dict(task=task, episodes=common, goalstep=paired(gaps[0]), taskcmd=paired(gaps[1]),
+                                 counts=dict(zip(("goal_bn","goal_plain","task_bn","task_plain"),counts)), **paired(diff)))
     common_totals = {}
-    for condition, metric in [(LEGACY,"first_grasp"),("reorder","changed_success")]:
-        counts = dict.fromkeys(MODELS,0)
+    for key, metric, models in [(LEGACY,"first_grasp",MODELS),("semantic_cf_reorder","changed_success",MODELS[1:])]:
+        counts = dict.fromkeys(models,0)
         total = 0
         for task in BLOCKS:
-            groups = [raw[condition,m,task] for m in MODELS]
+            condition = LEGACY if key == LEGACY else DIRECTIONAL if task == RGB else "reorder"
+            groups = [raw[condition,m,task] for m in models]
             ids = set.intersection(*(set(g) for g in groups))
             total += len(ids)
-            for model,group in zip(MODELS,groups):
-                for ep in ids:
-                    assert len({g[ep]["seed"] for g in groups}) == 1
+            for ep in ids:
+                assert len({g[ep]["seed"] for g in groups}) == 1
+                for model,group in zip(models,groups):
                     counts[model] += value(group[ep],metric)
-        common_totals[condition] = dict(n=total, successes=counts, metric=metric)
+        common_totals[key] = dict(n=total, successes=counts, metric=metric)
     offline = read(OUT/"OFFLINE_REPORT.json")
     diagnostics = optional_compound_stalls(raw)
-    return dict(**diagnostics, utc=now(), planned_per_cell=50, rows=rows,comparisons=comparisons,common_totals=common_totals,
+    return dict(**diagnostics, green_geometry=paired_geometry_status(raw), utc=now(), planned_per_cell=50, rows=rows,comparisons=comparisons,common_totals=common_totals,
                 interaction_goalstep_minus_taskcmd=interactions, bootstrap=dict(unit="matched scene",draws=REPS,seed=20261118),
                 legacy_validity={"first_grasp":"formal", "changed_success":"旧切换器，无效",
                                  "stepcmd500":"绝对位姿切换器，原始500场仅作离线核对"},
@@ -129,13 +143,32 @@ def summary():
                 offline={k:offline[k] for k in ("utc","status","available","terminal_by_cell") if k in offline})
 
 
+def paired_geometry_status(raw):
+    task = "stack_blocks_three"
+    counts = {m:len(raw["reorder",m,task]) for m in MODELS[1:]}
+    path = OUT / "STACK_GEOMETRY_PAIRED30.json"
+    if path.exists():
+        return read(path)
+    if min(counts.values()) < 30:
+        return dict(status="waiting", counts=counts)
+    try:
+        sys.path.insert(0,str(E/"eval"))
+        import eae_launch
+        subprocess.run([str(eae_launch.SIM), "-B", str(HERE/"paired_stack.py")],
+                             capture_output=True, text=True, check=True)
+        return read(path)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        return dict(status="error",counts=counts,error=(getattr(exc,"stderr",None) or str(exc))[-1500:])
+
+
 def compound_stalls(raw):
     # Load just the terminal compound steps; immutable per-episode measurements are cached.
     candidates = {}
     for (condition, model, task), trials in raw.items():
-        if condition not in ("reorder", "goalstep"):
+        if (model == "B0" or condition not in ("reorder", DIRECTIONAL, "goalstep")
+                or condition == "reorder" and task == RGB):
             continue
-        metric = "changed_success" if condition == "reorder" else "official"
+        metric = "official" if condition == "goalstep" else "changed_success"
         for ep, row in trials.items():
             blocked = row["blocked_step"]
             if value(row, metric) or not blocked or len(blocked["frames"]) < 2:
@@ -193,20 +226,57 @@ def table(rows, header):
 
 def write_markdown(report):
     rows=report["rows"]
-    lines=table([(r["task"],LABELS[r["model"]],rate(r,"first_grasp"),f"{r['completed']}/50","旧切换器，无效")
-                 for r in rows if r["condition"]==LEGACY],
-                ["旧改序·接触修复批","模型","首次抓对／已完成","进度","changed_success"])
     stamp=datetime.fromisoformat(report["utc"]).astimezone(timezone(timedelta(hours=8)))
-    lines += [f"北京时间 {stamp:%Y-%m-%d %H:%M}。首次抓对要求指定手和物体同时正确，分母为所有已完成的场景。","",
-              "### 语义切换器下的模型表现",""]
-    lines += table([(r["task"],LABELS[r["model"]],rate(r,"official"),rate(r,"first_grasp"),rate(r,"changed_success"),
-                     rate(r,"default_success"),rate(r,"default_ever"),rate(r,"grasp_compliant","planned_grasp_events"),f"{r['completed']}/50")
-                    for r in rows if r["condition"]=="reorder"],
-                   ["改序任务","模型","官方成功","first_grasp","changed_success","default_success（终态）","default_ever（曾做到）","逐步抓对／计划抓取","进度"])
-    lines += ["RGB 改序原批次的后两条摆放命令只说「放在旁边」，终局按蓝、绿、红从左到右判分。首抓单列；终局分数包含对未明说摆放方向的推断。方向明确版使用独立批次。",""]
-    lines += table([(r["condition"],r["task"],LABELS[r["model"]],rate(r,"official"),f"{r['completed']}/50",r["reused_reference"])
-                    for r in rows if r["condition"] in ("taskcmd","goalstep")],
-                   ["指令条件","任务","模型","官方成功／已完成","进度","复用原 taskcmd 场次"])
+    lines=[f"## 整任务指令加当前步骤，更新于北京时间 {stamp:%Y-%m-%d %H:%M}", ""]
+    def estimate(stats):
+        if not stats["n"]:
+            return "—"
+        return f"{stats['delta_pp']:+.1f} [{stats['ci95_pp'][0]:+.1f}, {stats['ci95_pp'][1]:+.1f}]"
+    main=[]
+    side=[]
+    for item in report["interaction_goalstep_minus_taskcmd"]:
+        task=item["task"]
+        p,b=(next(r for r in rows if (r["condition"],r["model"],r["task"])==("goalstep",m,task)) for m in MODELS[1:])
+        cmp=next(c for c in report["comparisons"] if (c["condition"],c["task"],c["metric"])==("goalstep",task,"official"))
+        main.append([task,rate(p,"official"),rate(b,"official"),f"{p['completed']} / {b['completed']}",cmp["n"],estimate(cmp)])
+        n=item["n"]
+        nums=item["counts"]
+        def both(pre):
+            return f"{nums[pre+'_plain']}/{n} · {nums[pre+'_bn']}/{n}" if n else "—"
+        side.append([task,n,both("goal"),estimate(item["goalstep"]),both("task"),estimate(item["taskcmd"]),estimate(item)])
+    lines+=table(main,["任务","扩大普通成功／已测","扩大双路成功／已测","已完成（普通 / 双路，各50）","配对场景","双路减普通 pp [95% CI]"])
+    lines+=["同一场景在两种命令、两种模型均有结果时纳入下表。区间以场景为单位配对 bootstrap。",""]
+    lines+=table(side,["任务","四组共同场景","逐步命令 普通 · 双路","逐步差 pp [95% CI]","整任务命令 普通 · 双路","整任务差 pp [95% CI]","逐步差减整任务差 pp [95% CI]"])
+    goal_rows=[r for r in rows if r["condition"]=="goalstep"]
+    effects=[r for r in report["interaction_goalstep_minus_taskcmd"] if r["task"]!="click_bell"]
+    if all(r["completed"]==r["planned"] for r in goal_rows) and all(r["n"] for r in effects):
+        # The four registered loss tasks get equal weight; the positive control stays in its own row.
+        before=mean(r["taskcmd"]["delta_pp"] for r in effects)
+        after=mean(r["goalstep"]["delta_pp"] for r in effects)
+        difference=abs(after)-abs(before)
+        direction="收窄" if difference < -1e-8 else "扩大" if difference > 1e-8 else "持平"
+        lines += [f"四个掉点任务按任务等权，双路减普通由 {before:+.1f} pp 变为 {after:+.1f} pp，差距{direction}。",""]
+    lines+=["### 改序闭环",""]
+    lines+=table([(r["condition"],r["task"],LABELS[r["model"]],rate(r,"official"),rate(r,"first_grasp"),rate(r,"changed_success"),
+                   rate(r,"default_success"),rate(r,"grasp_compliant","planned_grasp_events"),f"{r['completed']}/50")
+                  for r in rows if "changed_success" in r],
+                 ["批次","任务","模型","官方成功","首次抓对","改序成功","默认序列成功","遵从抓取／计划抓取","进度"])
+    lines+=["### 只计首次抓取的历史批次",""]
+    lines+=table([(r["condition"],r["task"],LABELS[r["model"]],rate(r,"first_grasp"),r["completed"],r["use"])
+                  for r in rows if r["use"]!="正式"],["批次","任务","模型","首次抓对／已测","原始完成数","口径"])
+    lines+=["旧接触批的 changed_success 标为「旧切换器，无效」。原语义 RGB 使用「旁边」措辞。方向明确的 RGB 使用独立批次。",""]
+    g=report["green_geometry"]
+    lines+=["### 同场景叠块几何",""]
+    if g["status"]=="complete":
+        lines += [f"两模型共同完成 {g['shared']} 场，其中两边首抓均为指定蓝块 {g['both_blue_first']} 场。", ""]
+        lines+=table([(LABELS[m],x["cohort"],x["green_step_entered"],x["green_grasped"],x["green_placed"],x["sequence_success"])
+                      for m,x in g["stages"].items()],["模型","两边均先抓对蓝块","进入抓绿步骤","抓对绿块","绿块叠放到蓝块","改序终局成功"])
+        lines+=table([(v["label"],v["n"],v["plain_median_cm"],v["bn_median_cm"],v["paired_delta_median_cm"])
+                      for v in g["paired_distances"]],["量","双侧有测量的场景","普通中位 cm","双路中位 cm","逐场双路减普通中位 cm"])
+    elif g["status"]=="waiting":
+        lines += [f"等待扩大普通与扩大双路分别达到 30 场。当前已完成 {g['counts']['expanded_plain']} 和 {g['counts']['expanded_bn']} 场。",""]
+    else:
+        lines += [g["error"],""]
     comp_rows=[]
     for c in [*report["comparisons"], *(dict(i,condition="goalstep−taskcmd",metric="交互项") for i in report["interaction_goalstep_minus_taskcmd"])]:
         if not c["n"]:
@@ -251,11 +321,11 @@ def write_markdown(report):
                    ["旧批","任务","模型","轨迹","旧末步卡住、新谓词真","旧末步卡住、新谓词假","测量缺失","无停留末步"])
     lines += ["每场全部步骤的提前满足次数见 [离线复判](../validation/semantic_step_gate_20261118/OFFLINE_REPORT.md)。",""]
     lines += ["### 当前读数",""]
-    for control, label in [(LEGACY,"旧改序首抓正确"),("reorder","语义切换器改序成功")]:
+    for control, label in [(LEGACY,"旧改序首抓正确"),("semantic_cf_reorder","语义切换器改序成功")]:
         totals=report["common_totals"][control]
         if totals["n"]:
-            parts=[f"{LABELS[m]} {totals['successes'][m]}/{totals['n']}" for m in MODELS]
-            lines += [label+"，积木两任务三模型共同场景为"+"、".join(parts)+"。",""]
+            parts=[f"{LABELS[m]} {totals['successes'][m]}/{totals['n']}" for m in totals["successes"]]
+            lines += [label+"，积木两任务对应模型共同场景为"+"、".join(parts)+"。",""]
     dest=E/"docs/SEMANTIC_STEP_GATE_20261118.md"
     tmp=dest.with_name(dest.name+f".{os.getpid()}.tmp")
     tmp.write_text("\n".join(lines),encoding="utf-8")
