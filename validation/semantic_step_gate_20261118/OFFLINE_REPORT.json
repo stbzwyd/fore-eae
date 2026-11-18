@@ -1,6 +1,6 @@
 {
  "status": "SNAPSHOT_COMPLETE",
- "utc": "2026-11-18T06:01:40Z",
+ "utc": "2026-11-18T06:15:59Z",
  "version": "semantic_step_gate_20261118_v1",
  "predicate_sha256": "58cfeec61afdd7629ecebf7813ab4f665a3f05e5b89c1a3612492e7cb12196af",
  "expected": {
@@ -9,27 +9,27 @@
  },
  "available": {
   "stepcmd500": 500,
-  "reorder_contact_v2": 96
+  "reorder_contact_v2": 106
  },
  "terminal_by_cell": [
   {
    "source": "reorder_contact_v2",
    "task": "blocks_ranking_rgb",
    "model": "B0",
-   "scenes": 17,
-   "unknown": 15,
-   "any_step_positive_scenes": 1,
-   "true": 1,
+   "scenes": 19,
+   "unknown": 16,
+   "any_step_positive_scenes": 2,
+   "true": 2,
    "no_observed_terminal_stall": 1
   },
   {
    "source": "reorder_contact_v2",
    "task": "blocks_ranking_rgb",
    "model": "expanded_bn",
-   "scenes": 16,
+   "scenes": 17,
    "true": 6,
    "any_step_positive_scenes": 7,
-   "false": 7,
+   "false": 8,
    "unknown": 2,
    "no_observed_terminal_stall": 1
   },
@@ -37,18 +37,18 @@
    "source": "reorder_contact_v2",
    "task": "blocks_ranking_rgb",
    "model": "expanded_plain",
-   "scenes": 16,
+   "scenes": 17,
    "true": 11,
-   "any_step_positive_scenes": 13,
-   "false": 4,
+   "any_step_positive_scenes": 14,
+   "false": 5,
    "unknown": 1
   },
   {
    "source": "reorder_contact_v2",
    "task": "stack_blocks_three",
    "model": "B0",
-   "scenes": 16,
-   "unknown": 15,
+   "scenes": 18,
+   "unknown": 17,
    "any_step_positive_scenes": 1,
    "true": 1
   },
@@ -56,9 +56,9 @@
    "source": "reorder_contact_v2",
    "task": "stack_blocks_three",
    "model": "expanded_bn",
-   "scenes": 15,
-   "true": 13,
-   "any_step_positive_scenes": 14,
+   "scenes": 17,
+   "true": 15,
+   "any_step_positive_scenes": 16,
    "false": 1,
    "unknown": 1
   },
@@ -66,9 +66,9 @@
    "source": "reorder_contact_v2",
    "task": "stack_blocks_three",
    "model": "expanded_plain",
-   "scenes": 16,
-   "true": 13,
-   "any_step_positive_scenes": 15,
+   "scenes": 18,
+   "true": 15,
+   "any_step_positive_scenes": 17,
    "unknown": 1,
    "false": 1,
    "no_observed_terminal_stall": 1
@@ -196,18 +196,18 @@
    "source": "reorder_contact_v2",
    "task": "blocks_ranking_rgb",
    "terminal_verb": "lift",
-   "scenes": 26,
-   "unknown": 15,
-   "any_step_positive_scenes": 1,
-   "false": 11
+   "scenes": 29,
+   "unknown": 16,
+   "any_step_positive_scenes": 2,
+   "false": 13
   },
   {
    "source": "reorder_contact_v2",
    "task": "blocks_ranking_rgb",
    "terminal_verb": "place",
-   "scenes": 17,
-   "true": 17,
-   "any_step_positive_scenes": 17
+   "scenes": 18,
+   "true": 18,
+   "any_step_positive_scenes": 18
   },
   {
    "source": "reorder_contact_v2",
@@ -237,8 +237,8 @@
    "source": "reorder_contact_v2",
    "task": "stack_blocks_three",
    "terminal_verb": "lift",
-   "scenes": 13,
-   "unknown": 11,
+   "scenes": 15,
+   "unknown": 13,
    "any_step_positive_scenes": 0,
    "false": 2
   },
@@ -246,17 +246,17 @@
    "source": "reorder_contact_v2",
    "task": "stack_blocks_three",
    "terminal_verb": "place",
-   "scenes": 26,
-   "true": 26,
-   "any_step_positive_scenes": 26
+   "scenes": 29,
+   "true": 29,
+   "any_step_positive_scenes": 29
   },
   {
    "source": "reorder_contact_v2",
    "task": "stack_blocks_three",
    "terminal_verb": "raise",
-   "scenes": 1,
-   "true": 1,
-   "any_step_positive_scenes": 1
+   "scenes": 2,
+   "true": 2,
+   "any_step_positive_scenes": 2
   },
   {
    "source": "stepcmd500",
@@ -27193,6 +27193,92 @@
   {
    "source": "reorder_contact_v2",
    "model": "B0",
+   "task": "blocks_ranking_rgb",
+   "episode": 17,
+   "seed": 100017,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/B0/blocks_ranking_rgb/stepcmd/episodes/blocks_ranking_rgb/episode017",
+   "original_goal_success": false,
+   "last_old_step_index": 2,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "place",
+   "terminal_new_while_old_held": "true",
+   "earlier_or_terminal_steps": {
+    "false": 2,
+    "true": 1
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 61,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 61,
+     "old_advance_command": 80,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 2,
+     "verb": "place",
+     "entry_command": 80,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": 132,
+     "unknown_command_count": 0,
+     "new_while_old_held": "true"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "B0",
+   "task": "blocks_ranking_rgb",
+   "episode": 18,
+   "seed": 100018,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/B0/blocks_ranking_rgb/stepcmd/episodes/blocks_ranking_rgb/episode018",
+   "original_goal_success": false,
+   "last_old_step_index": 1,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "lift",
+   "terminal_new_while_old_held": "unknown",
+   "earlier_or_terminal_steps": {
+    "unknown": 2
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 291,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 72,
+     "new_while_old_held": "unknown"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 291,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 31,
+     "new_while_old_held": "unknown"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "B0",
    "task": "stack_blocks_three",
    "episode": 0,
    "seed": 100000,
@@ -27769,6 +27855,82 @@
      "first_proven_true_while_old_held": 140,
      "unknown_command_count": 0,
      "new_while_old_held": "true"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "B0",
+   "task": "stack_blocks_three",
+   "episode": 16,
+   "seed": 100018,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/B0/stack_blocks_three/stepcmd/episodes/stack_blocks_three/episode016",
+   "original_goal_success": false,
+   "last_old_step_index": 1,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "lift",
+   "terminal_new_while_old_held": "unknown",
+   "earlier_or_terminal_steps": {
+    "unknown": 2
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 356,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 58,
+     "new_while_old_held": "unknown"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 356,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 46,
+     "new_while_old_held": "unknown"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "B0",
+   "task": "stack_blocks_three",
+   "episode": 17,
+   "seed": 100019,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/B0/stack_blocks_three/stepcmd/episodes/stack_blocks_three/episode017",
+   "original_goal_success": false,
+   "last_old_step_index": 1,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "lift",
+   "terminal_new_while_old_held": "unknown",
+   "earlier_or_terminal_steps": {
+    "unknown": 2
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 371,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 72,
+     "new_while_old_held": "unknown"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 371,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 29,
+     "new_while_old_held": "unknown"
     }
    ],
    "replay_status": null
@@ -28704,6 +28866,81 @@
   {
    "source": "reorder_contact_v2",
    "model": "expanded_plain",
+   "task": "blocks_ranking_rgb",
+   "episode": 16,
+   "seed": 100016,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/expanded_plain/blocks_ranking_rgb/stepcmd/episodes/blocks_ranking_rgb/episode016",
+   "original_goal_success": false,
+   "last_old_step_index": 5,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "lift",
+   "terminal_new_while_old_held": "false",
+   "earlier_or_terminal_steps": {
+    "false": 5,
+    "true": 1
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 63,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 63,
+     "old_advance_command": 77,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 2,
+     "verb": "place",
+     "entry_command": 77,
+     "old_advance_command": 242,
+     "first_proven_true_while_old_held": 95,
+     "unknown_command_count": 0,
+     "new_while_old_held": "true"
+    },
+    {
+     "step": 3,
+     "verb": "raise",
+     "entry_command": 242,
+     "old_advance_command": 243,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 4,
+     "verb": "grasp",
+     "entry_command": 243,
+     "old_advance_command": 250,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 5,
+     "verb": "lift",
+     "entry_command": 250,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "expanded_plain",
    "task": "stack_blocks_three",
    "episode": 0,
    "seed": 100000,
@@ -29589,6 +29826,183 @@
      "entry_command": 84,
      "old_advance_command": null,
      "first_proven_true_while_old_held": 103,
+     "unknown_command_count": 0,
+     "new_while_old_held": "true"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "expanded_plain",
+   "task": "stack_blocks_three",
+   "episode": 16,
+   "seed": 100018,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/expanded_plain/stack_blocks_three/stepcmd/episodes/stack_blocks_three/episode016",
+   "original_goal_success": false,
+   "last_old_step_index": 2,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "place",
+   "terminal_new_while_old_held": "true",
+   "earlier_or_terminal_steps": {
+    "false": 2,
+    "true": 1
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 65,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 65,
+     "old_advance_command": 81,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 2,
+     "verb": "place",
+     "entry_command": 81,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": 101,
+     "unknown_command_count": 0,
+     "new_while_old_held": "true"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "expanded_plain",
+   "task": "stack_blocks_three",
+   "episode": 17,
+   "seed": 100019,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/expanded_plain/stack_blocks_three/stepcmd/episodes/stack_blocks_three/episode017",
+   "original_goal_success": false,
+   "last_old_step_index": 11,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "raise",
+   "terminal_new_while_old_held": "true",
+   "earlier_or_terminal_steps": {
+    "false": 9,
+    "true": 3
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 64,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 64,
+     "old_advance_command": 79,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 2,
+     "verb": "place",
+     "entry_command": 79,
+     "old_advance_command": 121,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 3,
+     "verb": "raise",
+     "entry_command": 121,
+     "old_advance_command": 180,
+     "first_proven_true_while_old_held": 151,
+     "unknown_command_count": 0,
+     "new_while_old_held": "true"
+    },
+    {
+     "step": 4,
+     "verb": "grasp",
+     "entry_command": 180,
+     "old_advance_command": 231,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 5,
+     "verb": "lift",
+     "entry_command": 231,
+     "old_advance_command": 247,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 6,
+     "verb": "place",
+     "entry_command": 247,
+     "old_advance_command": 294,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 7,
+     "verb": "raise",
+     "entry_command": 294,
+     "old_advance_command": 395,
+     "first_proven_true_while_old_held": 324,
+     "unknown_command_count": 0,
+     "new_while_old_held": "true"
+    },
+    {
+     "step": 8,
+     "verb": "grasp+retract",
+     "entry_command": 395,
+     "old_advance_command": 466,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 9,
+     "verb": "lift",
+     "entry_command": 466,
+     "old_advance_command": 482,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 10,
+     "verb": "place",
+     "entry_command": 482,
+     "old_advance_command": 555,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 11,
+     "verb": "raise",
+     "entry_command": 555,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": 585,
      "unknown_command_count": 0,
      "new_while_old_held": "true"
     }
@@ -30675,6 +31089,80 @@
   {
    "source": "reorder_contact_v2",
    "model": "expanded_bn",
+   "task": "blocks_ranking_rgb",
+   "episode": 16,
+   "seed": 100016,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/expanded_bn/blocks_ranking_rgb/stepcmd/episodes/blocks_ranking_rgb/episode016",
+   "original_goal_success": false,
+   "last_old_step_index": 5,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "lift",
+   "terminal_new_while_old_held": "false",
+   "earlier_or_terminal_steps": {
+    "false": 6
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 66,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 66,
+     "old_advance_command": 82,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 2,
+     "verb": "place",
+     "entry_command": 82,
+     "old_advance_command": 131,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 3,
+     "verb": "raise",
+     "entry_command": 131,
+     "old_advance_command": 132,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 4,
+     "verb": "grasp",
+     "entry_command": 132,
+     "old_advance_command": 135,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 5,
+     "verb": "lift",
+     "entry_command": 135,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "expanded_bn",
    "task": "stack_blocks_three",
    "episode": 0,
    "seed": 100000,
@@ -31441,6 +31929,102 @@
      "entry_command": 76,
      "old_advance_command": null,
      "first_proven_true_while_old_held": 131,
+     "unknown_command_count": 0,
+     "new_while_old_held": "true"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "expanded_bn",
+   "task": "stack_blocks_three",
+   "episode": 15,
+   "seed": 100017,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/expanded_bn/stack_blocks_three/stepcmd/episodes/stack_blocks_three/episode015",
+   "original_goal_success": false,
+   "last_old_step_index": 2,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "place",
+   "terminal_new_while_old_held": "true",
+   "earlier_or_terminal_steps": {
+    "false": 2,
+    "true": 1
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 65,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 65,
+     "old_advance_command": 81,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 2,
+     "verb": "place",
+     "entry_command": 81,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": 127,
+     "unknown_command_count": 0,
+     "new_while_old_held": "true"
+    }
+   ],
+   "replay_status": null
+  },
+  {
+   "source": "reorder_contact_v2",
+   "model": "expanded_bn",
+   "task": "stack_blocks_three",
+   "episode": 16,
+   "seed": 100018,
+   "path": "validation/reorder_closedloop_20261117/runs_contact_v2/expanded_bn/stack_blocks_three/stepcmd/episodes/stack_blocks_three/episode016",
+   "original_goal_success": false,
+   "last_old_step_index": 2,
+   "total_steps": 12,
+   "old_terminal_stall": true,
+   "terminal_verb": "place",
+   "terminal_new_while_old_held": "true",
+   "earlier_or_terminal_steps": {
+    "false": 2,
+    "true": 1
+   },
+   "steps": [
+    {
+     "step": 0,
+     "verb": "grasp",
+     "entry_command": 0,
+     "old_advance_command": 69,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 1,
+     "verb": "lift",
+     "entry_command": 69,
+     "old_advance_command": 86,
+     "first_proven_true_while_old_held": null,
+     "unknown_command_count": 0,
+     "new_while_old_held": "false"
+    },
+    {
+     "step": 2,
+     "verb": "place",
+     "entry_command": 86,
+     "old_advance_command": null,
+     "first_proven_true_while_old_held": 137,
      "unknown_command_count": 0,
      "new_while_old_held": "true"
     }

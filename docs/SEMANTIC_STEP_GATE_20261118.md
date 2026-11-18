@@ -1,19 +1,19 @@
 | 旧改序·接触修复批 | 模型 | 首次抓对／已完成 | 进度 | changed_success |
 |---|---|---|---|---|
-| stack_blocks_three | B0 | 1/16 | 16/50 | 旧切换器，无效 |
-| stack_blocks_three | 扩大普通 | 16/16 | 16/50 | 旧切换器，无效 |
-| stack_blocks_three | 扩大双路 | 15/15 | 15/50 | 旧切换器，无效 |
-| blocks_ranking_rgb | B0 | 2/17 | 17/50 | 旧切换器，无效 |
-| blocks_ranking_rgb | 扩大普通 | 16/16 | 16/50 | 旧切换器，无效 |
-| blocks_ranking_rgb | 扩大双路 | 16/16 | 16/50 | 旧切换器，无效 |
+| stack_blocks_three | B0 | 1/18 | 18/50 | 旧切换器，无效 |
+| stack_blocks_three | 扩大普通 | 18/18 | 18/50 | 旧切换器，无效 |
+| stack_blocks_three | 扩大双路 | 17/17 | 17/50 | 旧切换器，无效 |
+| blocks_ranking_rgb | B0 | 3/19 | 19/50 | 旧切换器，无效 |
+| blocks_ranking_rgb | 扩大普通 | 17/17 | 17/50 | 旧切换器，无效 |
+| blocks_ranking_rgb | 扩大双路 | 18/18 | 18/50 | 旧切换器，无效 |
 
-北京时间 2026-11-18 14:02。首次抓对要求指定手和物体同时正确，分母为所有已完成的场景。
+北京时间 2026-11-18 14:16。首次抓对要求指定手和物体同时正确，分母为所有已完成的场景。
 
 ### 语义切换器下的模型表现
 
 | 改序任务 | 模型 | 官方成功 | first_grasp | changed_success | default_success | 逐步抓对／计划抓取 | 进度 |
 |---|---|---|---|---|---|---|---|
-| stack_blocks_three | B0 | — | — | — | — | — | 0/50 |
+| stack_blocks_three | B0 | 0/1 | 0/1 | 0/1 | 0/1 | 1/3 | 1/50 |
 | stack_blocks_three | 扩大普通 | — | — | — | — | — | 0/50 |
 | stack_blocks_three | 扩大双路 | — | — | — | — | — | 0/50 |
 | blocks_ranking_rgb | B0 | — | — | — | — | — | 0/50 |
@@ -47,8 +47,8 @@
 
 | 条件 | 任务 | 指标 | 共同场景 | 配对差 pp | 场景 bootstrap 95% CI，pp |
 |---|---|---|---|---|---|
-| reorder_contact_v2 | stack_blocks_three | first_grasp | 15 | +0.0 | [+0.0, +0.0] |
-| reorder_contact_v2 | blocks_ranking_rgb | first_grasp | 16 | +0.0 | [+0.0, +0.0] |
+| reorder_contact_v2 | stack_blocks_three | first_grasp | 17 | +0.0 | [+0.0, +0.0] |
+| reorder_contact_v2 | blocks_ranking_rgb | first_grasp | 17 | +0.0 | [+0.0, +0.0] |
 | taskcmd | stack_blocks_three | official | 20 | -10.0 | [-35.0, +15.0] |
 | taskcmd | blocks_ranking_rgb | official | 20 | -20.0 | [-45.0, +5.0] |
 | taskcmd | pick_diverse_bottles | official | 20 | -20.0 | [-45.0, +0.0] |
@@ -59,6 +59,7 @@
 
 | 条件 | 任务 | 模型 | 失败场次 | 终点动词（同一步的动词合并） |
 |---|---|---|---|---|
+| reorder | stack_blocks_three | B0 | 1 | grasp+retract 1 |
 
 改序按改后序列成功统计失败。taskcmd 全程使用固定指令，停步动词为 n/a。
 
@@ -72,12 +73,12 @@
 
 | 旧批 | 任务 | 模型 | 轨迹 | 旧末步卡住、新谓词真 | 旧末步卡住、新谓词假 | 测量缺失 | 无停留末步 |
 |---|---|---|---|---|---|---|---|
-| reorder_contact_v2 | blocks_ranking_rgb | B0 | 17 | 1 | 0 | 15 | 1 |
-| reorder_contact_v2 | blocks_ranking_rgb | expanded_bn | 16 | 6 | 7 | 2 | 1 |
-| reorder_contact_v2 | blocks_ranking_rgb | expanded_plain | 16 | 11 | 4 | 1 | 0 |
-| reorder_contact_v2 | stack_blocks_three | B0 | 16 | 1 | 0 | 15 | 0 |
-| reorder_contact_v2 | stack_blocks_three | expanded_bn | 15 | 13 | 1 | 1 | 0 |
-| reorder_contact_v2 | stack_blocks_three | expanded_plain | 16 | 13 | 1 | 1 | 1 |
+| reorder_contact_v2 | blocks_ranking_rgb | B0 | 19 | 2 | 0 | 16 | 1 |
+| reorder_contact_v2 | blocks_ranking_rgb | expanded_bn | 17 | 6 | 8 | 2 | 1 |
+| reorder_contact_v2 | blocks_ranking_rgb | expanded_plain | 17 | 11 | 5 | 1 | 0 |
+| reorder_contact_v2 | stack_blocks_three | B0 | 18 | 1 | 0 | 17 | 0 |
+| reorder_contact_v2 | stack_blocks_three | expanded_bn | 17 | 15 | 1 | 1 | 0 |
+| reorder_contact_v2 | stack_blocks_three | expanded_plain | 18 | 15 | 1 | 1 | 1 |
 | stepcmd500 | blocks_ranking_rgb | expanded_bn | 50 | 18 | 19 | 10 | 3 |
 | stepcmd500 | blocks_ranking_rgb | expanded_plain | 50 | 30 | 11 | 8 | 1 |
 | stepcmd500 | click_bell | expanded_bn | 50 | 0 | 0 | 0 | 50 |
@@ -93,4 +94,4 @@
 
 ### 当前读数
 
-旧改序首抓正确，积木两任务三模型共同场景为B0 2/31、扩大普通 31/31、扩大双路 31/31。
+旧改序首抓正确，积木两任务三模型共同场景为B0 3/34、扩大普通 34/34、扩大双路 34/34。

@@ -12296,3 +12296,8 @@ A100-2 GPU7 开始三任务各十场专家回放，运行回执 validation/seman
 <!-- gpt-semantic-step-expert-pass-20261118 -->
 
 stack_blocks_three 10/10 场（要求 10），blocks_ranking_rgb 10/10 场（要求 10），pick_diverse_bottles 10/10 场（要求 10）。逐动作判定、旧轨迹复判和模型派工见 docs/SEMANTIC_STEP_GATE_20261118.md。
+
+## 语义改序正式首场 2026-11-18 14:15 北京
+<!-- gpt-semantic-step-first-rollout-20261118 -->
+
+A100-2 GPU7 的 B0 叠三块 episode000，实际执行1200动作、28次调用。第60动作首次左手夹红块（目标蓝块），第122动作左手夹中蓝块。共推进4/12步，最后停在索引4的右手抓绿块＋左手退回；右手双指接触数0，左手退回条件满足。官方成功0、改序成功0、默认成功0，逐步抓取遵从1/3。完整回执及视频在 validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode000/。旧批6格继续。

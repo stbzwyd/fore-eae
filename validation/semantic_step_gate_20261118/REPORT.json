@@ -1,12 +1,12 @@
 {
-  "utc": "2026-11-18T06:02:35.241462+00:00",
+  "utc": "2026-11-18T06:16:04.488891+00:00",
   "planned_per_cell": 50,
   "rows": [
     {
       "condition": "reorder_contact_v2",
       "model": "B0",
       "task": "stack_blocks_three",
-      "completed": 16,
+      "completed": 18,
       "planned": 50,
       "reused_reference": 0,
       "episodes": [
@@ -25,7 +25,9 @@
         12,
         13,
         14,
-        15
+        15,
+        16,
+        17
       ],
       "first_grasp": 1
     },
@@ -33,7 +35,7 @@
       "condition": "reorder_contact_v2",
       "model": "expanded_plain",
       "task": "stack_blocks_three",
-      "completed": 16,
+      "completed": 18,
       "planned": 50,
       "reused_reference": 0,
       "episodes": [
@@ -52,15 +54,17 @@
         12,
         13,
         14,
-        15
+        15,
+        16,
+        17
       ],
-      "first_grasp": 16
+      "first_grasp": 18
     },
     {
       "condition": "reorder_contact_v2",
       "model": "expanded_bn",
       "task": "stack_blocks_three",
-      "completed": 15,
+      "completed": 17,
       "planned": 50,
       "reused_reference": 0,
       "episodes": [
@@ -78,13 +82,45 @@
         11,
         12,
         13,
-        14
+        14,
+        15,
+        16
       ],
-      "first_grasp": 15
+      "first_grasp": 17
     },
     {
       "condition": "reorder_contact_v2",
       "model": "B0",
+      "task": "blocks_ranking_rgb",
+      "completed": 19,
+      "planned": 50,
+      "reused_reference": 0,
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "first_grasp": 3
+    },
+    {
+      "condition": "reorder_contact_v2",
+      "model": "expanded_plain",
       "task": "blocks_ranking_rgb",
       "completed": 17,
       "planned": 50,
@@ -108,40 +144,13 @@
         15,
         16
       ],
-      "first_grasp": 2
-    },
-    {
-      "condition": "reorder_contact_v2",
-      "model": "expanded_plain",
-      "task": "blocks_ranking_rgb",
-      "completed": 16,
-      "planned": 50,
-      "reused_reference": 0,
-      "episodes": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ],
-      "first_grasp": 16
+      "first_grasp": 17
     },
     {
       "condition": "reorder_contact_v2",
       "model": "expanded_bn",
       "task": "blocks_ranking_rgb",
-      "completed": 16,
+      "completed": 18,
       "planned": 50,
       "reused_reference": 0,
       "episodes": [
@@ -160,25 +169,31 @@
         12,
         13,
         14,
-        15
+        15,
+        16,
+        17
       ],
-      "first_grasp": 16
+      "first_grasp": 18
     },
     {
       "condition": "reorder",
       "model": "B0",
       "task": "stack_blocks_three",
-      "completed": 0,
+      "completed": 1,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0
+      ],
       "official": 0,
       "first_grasp": 0,
       "changed_success": 0,
       "default_success": 0,
-      "grasp_compliant": 0,
-      "planned_grasp_events": 0,
-      "failure_verbs": {}
+      "grasp_compliant": 1,
+      "planned_grasp_events": 3,
+      "failure_verbs": {
+        "grasp+retract": 1
+      }
     },
     {
       "condition": "reorder",
@@ -701,9 +716,11 @@
         11,
         12,
         13,
-        14
+        14,
+        15,
+        16
       ],
-      "n": 15,
+      "n": 17,
       "delta_pp": 0,
       "ci95_pp": [
         0,
@@ -730,9 +747,10 @@
         12,
         13,
         14,
-        15
+        15,
+        16
       ],
-      "n": 16,
+      "n": 17,
       "delta_pp": 0,
       "ci95_pp": [
         0,
@@ -1024,11 +1042,11 @@
   ],
   "common_totals": {
     "reorder_contact_v2": {
-      "n": 31,
+      "n": 34,
       "successes": {
-        "B0": 2,
-        "expanded_plain": 31,
-        "expanded_bn": 31
+        "B0": 3,
+        "expanded_plain": 34,
+        "expanded_bn": 34
       },
       "metric": "first_grasp"
     },
@@ -1396,31 +1414,31 @@
     }
   },
   "offline": {
-    "utc": "2026-11-18T06:01:40Z",
+    "utc": "2026-11-18T06:15:59Z",
     "status": "SNAPSHOT_COMPLETE",
     "available": {
       "stepcmd500": 500,
-      "reorder_contact_v2": 96
+      "reorder_contact_v2": 106
     },
     "terminal_by_cell": [
       {
         "source": "reorder_contact_v2",
         "task": "blocks_ranking_rgb",
         "model": "B0",
-        "scenes": 17,
-        "unknown": 15,
-        "any_step_positive_scenes": 1,
-        "true": 1,
+        "scenes": 19,
+        "unknown": 16,
+        "any_step_positive_scenes": 2,
+        "true": 2,
         "no_observed_terminal_stall": 1
       },
       {
         "source": "reorder_contact_v2",
         "task": "blocks_ranking_rgb",
         "model": "expanded_bn",
-        "scenes": 16,
+        "scenes": 17,
         "true": 6,
         "any_step_positive_scenes": 7,
-        "false": 7,
+        "false": 8,
         "unknown": 2,
         "no_observed_terminal_stall": 1
       },
@@ -1428,18 +1446,18 @@
         "source": "reorder_contact_v2",
         "task": "blocks_ranking_rgb",
         "model": "expanded_plain",
-        "scenes": 16,
+        "scenes": 17,
         "true": 11,
-        "any_step_positive_scenes": 13,
-        "false": 4,
+        "any_step_positive_scenes": 14,
+        "false": 5,
         "unknown": 1
       },
       {
         "source": "reorder_contact_v2",
         "task": "stack_blocks_three",
         "model": "B0",
-        "scenes": 16,
-        "unknown": 15,
+        "scenes": 18,
+        "unknown": 17,
         "any_step_positive_scenes": 1,
         "true": 1
       },
@@ -1447,9 +1465,9 @@
         "source": "reorder_contact_v2",
         "task": "stack_blocks_three",
         "model": "expanded_bn",
-        "scenes": 15,
-        "true": 13,
-        "any_step_positive_scenes": 14,
+        "scenes": 17,
+        "true": 15,
+        "any_step_positive_scenes": 16,
         "false": 1,
         "unknown": 1
       },
@@ -1457,9 +1475,9 @@
         "source": "reorder_contact_v2",
         "task": "stack_blocks_three",
         "model": "expanded_plain",
-        "scenes": 16,
-        "true": 13,
-        "any_step_positive_scenes": 15,
+        "scenes": 18,
+        "true": 15,
+        "any_step_positive_scenes": 17,
         "unknown": 1,
         "false": 1,
         "no_observed_terminal_stall": 1

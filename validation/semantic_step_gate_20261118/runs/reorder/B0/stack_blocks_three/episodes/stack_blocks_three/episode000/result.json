@@ -1,0 +1,438 @@
+{
+  "task": "stack_blocks_three",
+  "episode": 0,
+  "seed": 100000,
+  "language": "Place red block beneath green block and green block beneath blue block in one centered tower.",
+  "max_k": 4,
+  "total_steps": 12,
+  "step_events": [
+    {
+      "step": 0,
+      "commands": 122,
+      "caption": "grasp the blue block with the left arm",
+      "checks": [
+        {
+          "verb": "grasp",
+          "arm": "left",
+          "object": "block3",
+          "finger_count": 2,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "commands": 825,
+      "caption": "lift the blue block with the left arm",
+      "checks": [
+        {
+          "verb": "lift",
+          "arm": "left",
+          "object": "block3",
+          "finger_count": 2,
+          "object_dz_m": 0.04934573173522949,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true,
+            "lifted_4cm": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "commands": 881,
+      "caption": "place the blue block in the middle of the table with the left arm",
+      "checks": [
+        {
+          "verb": "place",
+          "arm": "left",
+          "object": "block3",
+          "z_from_scene_start_m": -5.960464477539063e-08,
+          "consecutive_still_actions": 5,
+          "checks": {
+            "released": true,
+            "on_table": true,
+            "five_still_actions": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "commands": 891,
+      "caption": "raise the left arm",
+      "checks": [
+        {
+          "verb": "raise",
+          "arm": "left",
+          "object": "block3",
+          "opened": true,
+          "end_effector_dz_m": 0.04030543565750122,
+          "age_actions": 10,
+          "timeout_reached": false,
+          "checks": {
+            "released_and_raised_or_timeout": true
+          },
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "blocked_step": {
+    "index": 4,
+    "caption": "grasp the green block with the right arm and move the left arm back",
+    "frames": [
+      {
+        "arm": "right",
+        "obj": "block2",
+        "verb": "grasp"
+      },
+      {
+        "arm": "left",
+        "obj": null,
+        "verb": "retract"
+      }
+    ],
+    "checks": [
+      {
+        "verb": "grasp",
+        "arm": "right",
+        "object": "block2",
+        "finger_count": 0,
+        "checks": {
+          "closed": false,
+          "both_fingers_touch": false
+        },
+        "ready": false
+      },
+      {
+        "verb": "retract",
+        "arm": "left",
+        "object": null,
+        "opened": true,
+        "end_effector_dz_m": 0.041970252990722656,
+        "age_actions": 309,
+        "timeout_reached": true,
+        "checks": {
+          "released_and_raised_or_timeout": true
+        },
+        "ready": true
+      }
+    ],
+    "elapsed_actions": 309
+  },
+  "gate_version": "semantic_step_gate_20261118_v1",
+  "contact_version": "contact_entities_v2",
+  "complete": true,
+  "success": false,
+  "native_success": false,
+  "runner_terminal_success": false,
+  "semantic": {
+    "semantics_version": "contact_entities_v2",
+    "changed_sequence_success": false,
+    "default_sequence_success": false,
+    "changed_ever": false,
+    "default_ever": false,
+    "last_sole_holder": null,
+    "grasp_events": [
+      {
+        "step": 0,
+        "command": 122,
+        "arm": "left",
+        "object": "block3",
+        "correct_contact": true,
+        "other_block_contact": false,
+        "compliant": true
+      }
+    ],
+    "first_grasp": {
+      "command": 60,
+      "observed": [
+        {
+          "arm": "left",
+          "object": "block1"
+        }
+      ],
+      "expected": [
+        {
+          "arm": "left",
+          "object": "block3"
+        }
+      ],
+      "compliant": false,
+      "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+    },
+    "grasp_applicable": true,
+    "planned_grasp_events": 3
+  },
+  "model": "B0",
+  "interface": "base",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/checkpoints/pi05_aloha_full_base/robotwin2_clean50x50_seed42_50k/30000",
+  "actual_host": "deepx-a100-40g-2",
+  "condition": "reorder",
+  "replicate": 0,
+  "steps": 1200,
+  "calls": [
+    {
+      "instruction": "grasp the blue block with the left arm",
+      "step_index": 0,
+      "command_index": 0,
+      "noise_sha256": "3b24019bbd513fc2c1932a5b268fe0814cf2a75334972c5fe321c5388b791fed"
+    },
+    {
+      "instruction": "grasp the blue block with the left arm",
+      "step_index": 0,
+      "command_index": 50,
+      "noise_sha256": "4fe873dc0bb4da81b8ee8c1594f5a1d073994ba1138e5b1f4e6ca91c24ea4e02"
+    },
+    {
+      "instruction": "grasp the blue block with the left arm",
+      "step_index": 0,
+      "command_index": 100,
+      "noise_sha256": "afe49261a950e20b07b4557d4a3ecfd9af2542027d10d97dfcb108139364fa72",
+      "replan_at_command": 122,
+      "discarded_tail": 28
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 122,
+      "noise_sha256": "3c629bf62ba79681065bd7dda71ebcc5d7f782f5292e70c45d70cb50cce1ccd9"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 172,
+      "noise_sha256": "8f145b93a4a4e6a9973de6117d5da740f6bb511cababa84823b67963307fbbd8"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 222,
+      "noise_sha256": "087f84d7f8b4dfaf0858713512d2bca03014c62d8d6929c9ac3b9509cdc37a29"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 272,
+      "noise_sha256": "08da9ec0224b8defa16d2bce28ead19421d416776292ac4f9113f2a90118b3e6"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 322,
+      "noise_sha256": "b0f1ba021881609767b96fb529d501c541c06194a28b89b528f2ea82716086f9"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 372,
+      "noise_sha256": "4b64ad08ff75bc98ff40feea66fbaca0a743c6cc04f404fe70276b2efc9ab7bf"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 422,
+      "noise_sha256": "6ea4b71246189d8146746971ae9e9e0b748eba3af7d22f2f654c258363532dbb"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 472,
+      "noise_sha256": "630491120ce441c6df489fcbaa736e5c9664521d6c5bd09109137dbf3825a985"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 522,
+      "noise_sha256": "f48c3e4b875a2a1d14a9ddc04fe765a3175657f3e036b03c42232820f32c8dbe"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 572,
+      "noise_sha256": "9de194fc43193c265b3e1c0a353417b9b88d364c696456b635ba0e44d90dea99"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 622,
+      "noise_sha256": "4fd9eee6e7f5e3c59bb7d082e99b4cf7cadd8d8ac1d917ac24d2e237779e926f"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 672,
+      "noise_sha256": "a70f2db876816c3e076b11e605021099ae5adce26035260bc71c2796ff814599"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 722,
+      "noise_sha256": "7a0a3afde1052a2ec1f0c3799540e9e47a6852039caa3e32cbdf133fc89e4809"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 772,
+      "noise_sha256": "2f0003c6c90771f540eb929cfd3b5aabfaf377782aaec389156b609746d1846d"
+    },
+    {
+      "instruction": "lift the blue block with the left arm",
+      "step_index": 1,
+      "command_index": 822,
+      "noise_sha256": "05e07f280d7e3b03ecb3850f13757596d9765becab684bd0505086fc1a20f9c1",
+      "replan_at_command": 825,
+      "discarded_tail": 47
+    },
+    {
+      "instruction": "place the blue block in the middle of the table with the left arm",
+      "step_index": 2,
+      "command_index": 825,
+      "noise_sha256": "0c09ce8de6a64aeaa0f03f0e64453ea360aca1597d35e883caa8a8c7b4e23def"
+    },
+    {
+      "instruction": "place the blue block in the middle of the table with the left arm",
+      "step_index": 2,
+      "command_index": 875,
+      "noise_sha256": "6337ebb4232ba0861962375ff7183f226a34b99a6e5c9a6e9794ab17bc6db31e",
+      "replan_at_command": 881,
+      "discarded_tail": 44
+    },
+    {
+      "instruction": "raise the left arm",
+      "step_index": 3,
+      "command_index": 881,
+      "noise_sha256": "d5bce4157e7dc6a788e6b322d3d058af46587c65264295f97ef826f200ee10c1",
+      "replan_at_command": 891,
+      "discarded_tail": 40
+    },
+    {
+      "instruction": "grasp the green block with the right arm and move the left arm back",
+      "step_index": 4,
+      "command_index": 891,
+      "noise_sha256": "e52a5a85ffd34930e59a5d5ff892f0e1189f88646c0a876ac27c87ff2f0ca3c5"
+    },
+    {
+      "instruction": "grasp the green block with the right arm and move the left arm back",
+      "step_index": 4,
+      "command_index": 941,
+      "noise_sha256": "52e7e822861d44355d9d88d7d51311202ba5b1526d39907eb78d885976e331c7"
+    },
+    {
+      "instruction": "grasp the green block with the right arm and move the left arm back",
+      "step_index": 4,
+      "command_index": 991,
+      "noise_sha256": "af74b559680e12a56c5f377eae0f2c4eb804fb0f230941a91ee2bf0ec0cc3cc2"
+    },
+    {
+      "instruction": "grasp the green block with the right arm and move the left arm back",
+      "step_index": 4,
+      "command_index": 1041,
+      "noise_sha256": "4e40e9bdb4bcb74d33166c6399c36b8ebf6ec9d4f5acb981e53ec2598214b6e0"
+    },
+    {
+      "instruction": "grasp the green block with the right arm and move the left arm back",
+      "step_index": 4,
+      "command_index": 1091,
+      "noise_sha256": "98146d71866613a626478b75b016dfb70e4c1c1628431233f5dc749984595837"
+    },
+    {
+      "instruction": "grasp the green block with the right arm and move the left arm back",
+      "step_index": 4,
+      "command_index": 1141,
+      "noise_sha256": "674ca4086a5ac28292c492710f91294e0a7b61d0a0e6c3c2e005b713579b0d8b"
+    },
+    {
+      "instruction": "grasp the green block with the right arm and move the left arm back",
+      "step_index": 4,
+      "command_index": 1191,
+      "noise_sha256": "e486376b79785fa17ca73423bc2adc6387a24021723eed3c9b0c973982b6a736"
+    }
+  ],
+  "policy_call_count": 28,
+  "step": 30000,
+  "execute_steps": 50,
+  "horizon": 50,
+  "denoise_steps": 10,
+  "execution_schedule": "step_advance_immediate_replan_v2",
+  "noise_contract": "numpy_seedsequence_42_scene_episode_call_v1",
+  "video": {
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode000/evaluation.mp4",
+    "sha256": "24f15b8d8dc0af775ead2a345b09d4181a64589e7431774d04c2663be2f548c4",
+    "display_fps": 10,
+    "resolution": [
+      320,
+      240
+    ],
+    "capture": "already_rendered_observations_every_policy_action",
+    "extra_observation_calls": 0,
+    "extra_simulation_steps": 0,
+    "kind": "live_evaluation_recording",
+    "display_rate_is_not_policy_replan_frequency": true
+  },
+  "video_audit": {
+    "passed": true,
+    "probe": {
+      "width": 320,
+      "height": 240,
+      "r_frame_rate": "10/1",
+      "duration": "120.000000",
+      "nb_read_frames": "1200"
+    },
+    "full_decode": true,
+    "expected_frames": 1200
+  },
+  "telemetry_audit": {
+    "passed": true,
+    "command_count": 1200,
+    "physics_ticks": 74139,
+    "finite": true,
+    "commands_preserved": true,
+    "positions_match_recorded_boundaries": true,
+    "recorded_physics_time_s": 296.55601408565417
+  },
+  "physical_trajectory": {
+    "complete": true,
+    "path": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/reorder/B0/stack_blocks_three/episodes/stack_blocks_three/episode000/physical_trajectory.npz",
+    "sha256": "40e350b23895baef855ac5faae8ac72046c23c1047b0ea3826fd58666a30fe42",
+    "command_count": 1200,
+    "physics_steps": 74139,
+    "samples": 74140,
+    "timestep_s": 0.004000000189989805,
+    "physical_duration_s": 296.55601408565417,
+    "joint_order": [
+      "left:fl_joint1",
+      "left:fl_joint2",
+      "left:fl_joint3",
+      "left:fl_joint4",
+      "left:fl_joint5",
+      "left:fl_joint6",
+      "right:fr_joint1",
+      "right:fr_joint2",
+      "right:fr_joint3",
+      "right:fr_joint4",
+      "right:fr_joint5",
+      "right:fr_joint6"
+    ],
+    "drive_target_order": "left6, left gripper, right6, right gripper",
+    "qpos_semantics": "Read actual articulation.get_qpos, mapped by official arm-joint identity",
+    "qvel_semantics": "Read actual articulation.get_qvel, same 12 arm-joint order",
+    "policy_state_semantics": "Original drive targets and normalized gripper commands; unchanged policy input",
+    "sampling": "initial state plus after every existing native scene.step during policy take_action",
+    "extra_simulation_steps": 0,
+    "extra_observations": 0,
+    "extra_renders": 0,
+    "action_or_controller_modification": false,
+    "errors": []
+  },
+  "finished_utc": "2026-11-18T06:15:09.266677+00:00",
+  "registration_sha256": "6d64a9f9c6db62d9afbbad00ff377faef0958e550364c7a45503f95b173116c5"
+}
