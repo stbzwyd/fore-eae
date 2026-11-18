@@ -1,0 +1,91 @@
+{
+  "scene": {
+    "task": "click_bell",
+    "episode": 3,
+    "seed": 100003,
+    "language": "Press down the top of the simple hand bell with black stand using the right arm."
+  },
+  "pass_gate": false,
+  "task_success": true,
+  "official_first_success": {
+    "command": 59,
+    "k_before_action": 1
+  },
+  "k_after_first_success_action": 2,
+  "original_step_limit": 400,
+  "commands": 75,
+  "expert_action_count": 75,
+  "steps_sha256": "5c8f44bc7823680ea2cffbe27a42073e78394d3b3c322fff8d962500c35b9214",
+  "actions_sha256": "4424e56195ede690f96ea5a0adbacd74f81314d3b08bdeea68f779bf899583fe",
+  "max_k": 2,
+  "total_steps": 3,
+  "step_events": [
+    {
+      "step": 0,
+      "commands": 43,
+      "caption": "move the right gripper above the bell",
+      "checks": [
+        {
+          "verb": "hover",
+          "arm": "right",
+          "object": "bell",
+          "xy_m": 2.9105621199390365e-05,
+          "z_above_top_m": 0.10000594775573224,
+          "checks": {
+            "closed": true,
+            "above_bell_xy": true,
+            "at_hover_height": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "commands": 59,
+      "caption": "press the bell with the right arm",
+      "checks": [
+        {
+          "verb": "press",
+          "arm": "right",
+          "object": "bell",
+          "checks": {
+            "this_hand_touched_bell_top": true
+          },
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "blocked_step": {
+    "index": 2,
+    "caption": "raise the right arm",
+    "frames": [
+      {
+        "arm": "right",
+        "obj": "bell",
+        "verb": "raise"
+      }
+    ],
+    "checks": [
+      {
+        "verb": "raise",
+        "arm": "right",
+        "object": "bell",
+        "opened": false,
+        "end_effector_dz_m": 0.030756354331970215,
+        "age_actions": 16,
+        "timeout_reached": false,
+        "checks": {
+          "released_and_raised_or_timeout": false
+        },
+        "ready": false
+      }
+    ],
+    "elapsed_actions": 16
+  },
+  "gate_version": "semantic_step_gate_20261118_v1",
+  "contact_version": "contact_entities_v2",
+  "ordered_named_steps": false,
+  "bell_gate_passed": false
+}

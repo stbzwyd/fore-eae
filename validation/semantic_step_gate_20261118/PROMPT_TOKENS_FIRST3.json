@@ -1,0 +1,139 @@
+{
+  "utc": "2026-11-18T14:29:41.366556+00:00",
+  "protocol": "server_input_transforms_cpu_replay",
+  "selection": "First 3 completed goalstep rollouts ordered by finished_utc; every recorded policy call",
+  "episodes": [
+    {
+      "model": "expanded_plain",
+      "task": "pick_diverse_bottles",
+      "episode": 0,
+      "seed": 100000,
+      "finished_utc": "2026-11-18T12:19:23.860992+00:00",
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/goalstep/expanded_plain/pick_diverse_bottles/episodes/pick_diverse_bottles/episode000/result.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "normalization_sha256": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce",
+      "calls": [
+        {
+          "command": 0,
+          "normalized_state_dimensions": 14,
+          "length": 98,
+          "effective": 98,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 50,
+          "normalized_state_dimensions": 14,
+          "length": 106,
+          "effective": 106,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 61,
+          "normalized_state_dimensions": 14,
+          "length": 104,
+          "effective": 104,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 79,
+          "normalized_state_dimensions": 14,
+          "length": 114,
+          "effective": 114,
+          "limit": 200,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "model": "expanded_bn",
+      "task": "pick_diverse_bottles",
+      "episode": 0,
+      "seed": 100000,
+      "finished_utc": "2026-11-18T12:19:29.397788+00:00",
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/goalstep/expanded_bn/pick_diverse_bottles/episodes/pick_diverse_bottles/episode000/result.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+      "normalization_sha256": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce",
+      "calls": [
+        {
+          "command": 0,
+          "normalized_state_dimensions": 14,
+          "length": 98,
+          "effective": 98,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 50,
+          "normalized_state_dimensions": 14,
+          "length": 106,
+          "effective": 106,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 61,
+          "normalized_state_dimensions": 14,
+          "length": 104,
+          "effective": 104,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 78,
+          "normalized_state_dimensions": 14,
+          "length": 114,
+          "effective": 114,
+          "limit": 200,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "model": "expanded_plain",
+      "task": "pick_dual_bottles",
+      "episode": 0,
+      "seed": 100000,
+      "finished_utc": "2026-11-18T12:19:29.586255+00:00",
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/goalstep/expanded_plain/pick_dual_bottles/episodes/pick_dual_bottles/episode000/result.json",
+      "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+      "normalization_sha256": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce",
+      "calls": [
+        {
+          "command": 0,
+          "normalized_state_dimensions": 14,
+          "length": 96,
+          "effective": 96,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 50,
+          "normalized_state_dimensions": 14,
+          "length": 104,
+          "effective": 104,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 63,
+          "normalized_state_dimensions": 14,
+          "length": 102,
+          "effective": 102,
+          "limit": 200,
+          "truncated": false
+        },
+        {
+          "command": 81,
+          "normalized_state_dimensions": 14,
+          "length": 112,
+          "effective": 112,
+          "limit": 200,
+          "truncated": false
+        }
+      ]
+    }
+  ]
+}

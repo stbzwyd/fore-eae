@@ -1042,6 +1042,19 @@ def render(snapshot, now=None):
                    purpose='核对新指令下的连续执行与整任务成功', progress=f'{count}/50',
                    started=beijing(start['utc']), eta='按实际完成场景更新', observed=beijing(semantic.get('utc')))
         (running if age(semantic.get('utc'), now)<=MAX_AGE else uncertain).append(row)
+    bell = read(semantic_root/'BELL_EXPERT_ACCEPTANCE.json')
+    if bell.get('status') == 'RUNNING':
+        row = dict(host=bell.get('hostname') or bell.get('host') or '见验收回执',
+                   gpu=str(bell.get('gpu','?')), workload='eval', name='按铃专家回放',
+                   purpose='按铃两模型开跑前核对 hover → press → raise 与官方成功',
+                   progress=f"{bell['passed']}/{bell['required']} 通过，已测 {bell['attempted']} 场",
+                   started='见验收回执', eta='待首批实测', observed=beijing(bell.get('utc')))
+        (running if age(bell.get('utc'), now)<=MAX_AGE else uncertain).append(row)
+    elif bell.get('status') in ('WAIT_GPU', 'FAIL'):
+        failed = bell['status'] == 'FAIL'
+        waits.append(['按铃专家回放' if not failed else '按铃两个模型单元',
+                      '等待专家回放用卡' if not failed else '专家验收未通过，已停止这两格',
+                      '普通和双路共用10场验收，其他任务继续', beijing(bell.get('utc'))])
     replay = read(semantic_root/'OFFLINE_REPLAY_STATUS.json')
     if replay.get('status') == 'RUNNING':
         verified = list((semantic_root/'offline_replay').rglob('*.json'))
@@ -1105,9 +1118,20 @@ def render(snapshot, now=None):
     libero_plan = read(E.parent/'20261116_pi05_libero_bottleneck/STATUS.json')
     if libero_plan:
         lines = [line for line in lines if not line.startswith('**当前安排**') and not line.startswith('**实验已冻结**')]
-        protocol = ('整任务加当前步骤优先（普通和双路共500场），随后仅这两模型跑叠块改序和方向明确的RGB改序，原任务指令余量最后补'
-                    if semantic else '分步命令闭环与改序评测')
-        lines[5:5] = ['', '**当前安排**：RoboTwin '+protocol+'。LIBERO 双路从官方 base 训练，复用官方 LIBERO 基线。当前状态 '+str(libero_plan.get('status','待确认'))+'。']
+        protocol = '分步命令闭环与改序评测'
+        if semantic:
+            protocol = '普通、双路优先评四个任务的整任务指令加当前步骤（400 场）'
+            bell_gate = read(E/'validation/semantic_step_gate_20261118/BELL_EXPERT_ACCEPTANCE.json')
+            if bell_gate.get('status') in ('FAIL', 'ERROR'):
+                protocol += '，按铃两格已排除'
+            else:
+                protocol += '，按铃另 100 场须通过专家验收'
+            protocol += '，随后两模型跑叠块和 RGB 改序，原任务指令余量最后补'
+        libero_progress = 'LIBERO 当前状态为 '+str(eval_phase or libero_plan.get('status', '待确认'))
+        if eval_phase == 'COMPLETE':
+            totals = libero_eval['completed']
+            libero_progress = f"标准 LIBERO 已完成，双路 {totals['bottleneck']}/400 场、官方 {totals['official']}/400 场"
+        lines[5:5] = ['', '**当前安排**　RoboTwin '+protocol+'。'+libero_progress+'。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
             row['progress'], row['started'], row['eta'], row['observed']])+' |')

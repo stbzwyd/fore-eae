@@ -18,6 +18,10 @@ def run(condition, model, task, gpu):
         raise RuntimeError('Expert acceptance is not PASS')
     if receipt['monitor_sha256'] != sha(HERE/'semantic_monitor.py'):
         raise RuntimeError('Semantic monitor differs from the accepted expert replay')
+    if condition == "goalstep" and task == "click_bell":
+        from bell_expert_gate import permitted
+        if not permitted():
+            raise RuntimeError("Bell goalstep requires the separate 10/10 expert PASS")
     root = directory(condition,model,task)
     root.mkdir(parents=True,exist_ok=True)
     (root/'logs').mkdir(exist_ok=True)

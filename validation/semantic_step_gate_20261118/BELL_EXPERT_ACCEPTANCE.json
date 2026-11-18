@@ -1,0 +1,524 @@
+{
+  "status": "FAIL",
+  "utc": "2026-11-18T14:37:37.112583+00:00",
+  "host": "deepx-a100-40g-3",
+  "launcher_pid": 1698042,
+  "required": 10,
+  "attempted": 10,
+  "passed": 0,
+  "first_failure": {
+    "episode": 0,
+    "seed": 100000,
+    "passed": false,
+    "task_success": true,
+    "verbs": [
+      [
+        "hover"
+      ],
+      [
+        "press"
+      ]
+    ],
+    "commands": [
+      47,
+      63
+    ],
+    "blocked_step": {
+      "index": 2,
+      "caption": "raise the right arm",
+      "frames": [
+        {
+          "arm": "right",
+          "obj": "bell",
+          "verb": "raise"
+        }
+      ],
+      "checks": [
+        {
+          "verb": "raise",
+          "arm": "right",
+          "object": "bell",
+          "opened": false,
+          "end_effector_dz_m": 0.030830442905426025,
+          "age_actions": 15,
+          "timeout_reached": false,
+          "checks": {
+            "released_and_raised_or_timeout": false
+          },
+          "ready": false
+        }
+      ],
+      "elapsed_actions": 15
+    },
+    "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode000/RESULT.json"
+  },
+  "rows": [
+    {
+      "episode": 0,
+      "seed": 100000,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        47,
+        63
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the right arm",
+        "frames": [
+          {
+            "arm": "right",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "right",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.030830442905426025,
+            "age_actions": 15,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 15
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode000/RESULT.json"
+    },
+    {
+      "episode": 1,
+      "seed": 100001,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        53,
+        69
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the right arm",
+        "frames": [
+          {
+            "arm": "right",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "right",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.03094714879989624,
+            "age_actions": 17,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 17
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode001/RESULT.json"
+    },
+    {
+      "episode": 2,
+      "seed": 100002,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        47,
+        63
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the left arm",
+        "frames": [
+          {
+            "arm": "left",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "left",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.030467212200164795,
+            "age_actions": 15,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 15
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode002/RESULT.json"
+    },
+    {
+      "episode": 3,
+      "seed": 100003,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        43,
+        59
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the right arm",
+        "frames": [
+          {
+            "arm": "right",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "right",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.030756354331970215,
+            "age_actions": 16,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 16
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode003/RESULT.json"
+    },
+    {
+      "episode": 4,
+      "seed": 100004,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        48,
+        64
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the left arm",
+        "frames": [
+          {
+            "arm": "left",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "left",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.03166556358337402,
+            "age_actions": 15,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 15
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode004/RESULT.json"
+    },
+    {
+      "episode": 5,
+      "seed": 100005,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        49,
+        65
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the right arm",
+        "frames": [
+          {
+            "arm": "right",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "right",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.03287559747695923,
+            "age_actions": 15,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 15
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode005/RESULT.json"
+    },
+    {
+      "episode": 6,
+      "seed": 100006,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        49,
+        65
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the right arm",
+        "frames": [
+          {
+            "arm": "right",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "right",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.03227221965789795,
+            "age_actions": 15,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 15
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode006/RESULT.json"
+    },
+    {
+      "episode": 7,
+      "seed": 100007,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        43,
+        59
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the left arm",
+        "frames": [
+          {
+            "arm": "left",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "left",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.029392600059509277,
+            "age_actions": 17,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 17
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode007/RESULT.json"
+    },
+    {
+      "episode": 8,
+      "seed": 100008,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        47,
+        62
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the left arm",
+        "frames": [
+          {
+            "arm": "left",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "left",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.024325191974639893,
+            "age_actions": 16,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 16
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode008/RESULT.json"
+    },
+    {
+      "episode": 9,
+      "seed": 100009,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        48,
+        64
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the right arm",
+        "frames": [
+          {
+            "arm": "right",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "right",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.03104984760284424,
+            "age_actions": 15,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 15
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode009/RESULT.json"
+    }
+  ],
+  "monitor_sha256": "58cfeec61afdd7629ecebf7813ab4f665a3f05e5b89c1a3612492e7cb12196af",
+  "worker_pid": 1698573,
+  "gpu": "0",
+  "current": {
+    "episode": 9,
+    "seed": 100009
+  }
+}

@@ -140,6 +140,8 @@ def summary():
                 legacy_validity={"first_grasp":"formal", "changed_success":"旧切换器，无效",
                                  "stepcmd500":"绝对位姿切换器，原始500场仅作离线核对"},
                 expert=read(OUT/"EXPERT_ACCEPTANCE.json"),
+                bell_expert=read(OUT/"BELL_EXPERT_ACCEPTANCE.json"),
+                prompt_tokens=read(OUT/"PROMPT_TOKENS_FIRST3.json"),
                 offline={k:offline[k] for k in ("utc","status","available","terminal_by_cell") if k in offline})
 
 
@@ -245,17 +247,34 @@ def write_markdown(report):
             return f"{nums[pre+'_plain']}/{n} · {nums[pre+'_bn']}/{n}" if n else "—"
         side.append([task,n,both("goal"),estimate(item["goalstep"]),both("task"),estimate(item["taskcmd"]),estimate(item)])
     lines+=table(main,["任务","扩大普通成功／已测","扩大双路成功／已测","已完成（普通 / 双路，各50）","配对场景","双路减普通 pp [95% CI]"])
+    bell=report["bell_expert"]
+    bell_status=bell.get("status", "PENDING")
+    bell_detail="扩大普通、扩大双路两个按铃模型格均排除。" if bell_status in ("FAIL","ERROR") else ""
+    lines += [f"按铃专家验收 {bell_status}，通过 {bell.get('passed',0)}/{bell.get('attempted',0)} 场"
+              f"（要求 {bell.get('required',10)}/10）。{bell_detail}"
+              " [验收回执](../validation/semantic_step_gate_20261118/BELL_EXPERT_ACCEPTANCE.json)",""]
+    episodes=report["prompt_tokens"].get("episodes", [])
+    if episodes:
+        lengths=[row["calls"] for row in episodes]
+        ranges=["–".join(map(str, (min(c["length"] for c in calls),max(c["length"] for c in calls)))) for calls in lengths]
+        calls=[c for group in lengths for c in group]
+        lines+=[f"按完成时间的前三场共 {len(calls)} 次策略调用，含离散机器人状态的命令输入逐场范围为 {'、'.join(ranges)} token，"
+                f"上限 {calls[0]['limit']}，截断 {sum(c['truncated'] for c in calls)} 次。采用已保存的实际状态与命令在 CPU 复算服务端预处理。"
+                " [逐次读数](../validation/semantic_step_gate_20261118/PROMPT_TOKENS_FIRST3.json)",""]
+    lines+=["taskcmd 固定每 50 个动作调用策略。goalstep 在步骤推进时立即重规划。只有四个掉点任务的正式配对差距明显收窄时，才启用已登记的 taskcmd_replan，在固定指令下按同一语义切换规则重规划。",""]
     lines+=["同一场景在两种命令、两种模型均有结果时纳入下表。区间以场景为单位配对 bootstrap。",""]
     lines+=table(side,["任务","四组共同场景","逐步命令 普通 · 双路","逐步差 pp [95% CI]","整任务命令 普通 · 双路","整任务差 pp [95% CI]","逐步差减整任务差 pp [95% CI]"])
-    goal_rows=[r for r in rows if r["condition"]=="goalstep"]
     effects=[r for r in report["interaction_goalstep_minus_taskcmd"] if r["task"]!="click_bell"]
-    if all(r["completed"]==r["planned"] for r in goal_rows) and all(r["n"] for r in effects):
+    goal_rows=[r for r in rows if r["condition"]=="goalstep" and r["task"]!="click_bell"]
+    if all(r["completed"] == r["planned"] for r in goal_rows) and all(r["n"] for r in effects):
         # The four registered loss tasks get equal weight; the positive control stays in its own row.
         before=mean(r["taskcmd"]["delta_pp"] for r in effects)
         after=mean(r["goalstep"]["delta_pp"] for r in effects)
         difference=abs(after)-abs(before)
         direction="收窄" if difference < -1e-8 else "扩大" if difference > 1e-8 else "持平"
-        lines += [f"四个掉点任务按任务等权，双路减普通由 {before:+.1f} pp 变为 {after:+.1f} pp，差距{direction}。",""]
+        sample_sizes="、".join(f"{r['task']} {r['n']}" for r in effects)
+        lines += [f"四个掉点任务按任务等权，双路减普通由 {before:+.1f} pp 变为 {after:+.1f} pp，差距{direction}。"
+                  f"各任务四组共同场景数为 {sample_sizes}。",""]
     lines+=["### 改序闭环",""]
     lines+=table([(r["condition"],r["task"],LABELS[r["model"]],rate(r,"official"),rate(r,"first_grasp"),rate(r,"changed_success"),
                    rate(r,"default_success"),rate(r,"grasp_compliant","planned_grasp_events"),f"{r['completed']}/50")

@@ -1,5 +1,71 @@
 {
-  "compound_stalls": [],
+  "compound_stalls": [
+    {
+      "condition": "goalstep",
+      "model": "expanded_plain",
+      "task": "blocks_ranking_rgb",
+      "outcomes": {
+        "全程未满足 left grasp": 1
+      },
+      "retreat": {
+        "仅超时放行": 1
+      },
+      "errors": []
+    },
+    {
+      "condition": "goalstep",
+      "model": "expanded_plain",
+      "task": "pick_diverse_bottles",
+      "outcomes": {
+        "全程未满足 right grasp": 6,
+        "全程未满足 left lift": 6,
+        "全程未满足 left grasp": 2,
+        "全程未满足 right lift": 5
+      },
+      "retreat": {},
+      "errors": []
+    },
+    {
+      "condition": "goalstep",
+      "model": "expanded_bn",
+      "task": "pick_diverse_bottles",
+      "outcomes": {
+        "全程未满足 right grasp": 5,
+        "全程未满足 left lift": 6,
+        "全程未满足 right lift": 3,
+        "全程未满足 left grasp": 8,
+        "两手各曾满足，时间未重合": 2
+      },
+      "retreat": {},
+      "errors": []
+    },
+    {
+      "condition": "goalstep",
+      "model": "expanded_plain",
+      "task": "pick_dual_bottles",
+      "outcomes": {
+        "全程未满足 right grasp": 2,
+        "全程未满足 left grasp": 2,
+        "全程未满足 left lift": 2,
+        "两手各曾满足，时间未重合": 1
+      },
+      "retreat": {},
+      "errors": []
+    },
+    {
+      "condition": "goalstep",
+      "model": "expanded_bn",
+      "task": "pick_dual_bottles",
+      "outcomes": {
+        "全程未满足 right lift": 1,
+        "全程未满足 right grasp": 1,
+        "全程未满足 left grasp": 1,
+        "全程未满足 left lift": 1
+      },
+      "retreat": {},
+      "errors": []
+    }
+  ],
   "compound_stall_error": null,
   "green_geometry": {
     "status": "waiting",
@@ -8,7 +74,7 @@
       "expanded_bn": 4
     }
   },
-  "utc": "2026-11-18T12:16:55.747608+00:00",
+  "utc": "2026-11-18T14:38:40.127969+00:00",
   "planned_per_cell": 50,
   "rows": [
     {
@@ -569,97 +635,367 @@
       "condition": "goalstep",
       "model": "expanded_plain",
       "task": "stack_blocks_three",
-      "completed": 0,
+      "completed": 19,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
       "use": "正式",
-      "official": 0,
-      "failure_verbs": {}
+      "official": 9,
+      "failure_verbs": {
+        "place": 5,
+        "lift": 3,
+        "grasp": 2
+      }
     },
     {
       "condition": "goalstep",
       "model": "expanded_bn",
       "task": "stack_blocks_three",
-      "completed": 0,
+      "completed": 14,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
       "use": "正式",
-      "official": 0,
-      "failure_verbs": {}
+      "official": 1,
+      "failure_verbs": {
+        "place": 6,
+        "lift": 5,
+        "grasp": 2
+      }
     },
     {
       "condition": "goalstep",
       "model": "expanded_plain",
       "task": "blocks_ranking_rgb",
-      "completed": 0,
+      "completed": 17,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
       "use": "正式",
-      "official": 0,
-      "failure_verbs": {}
+      "official": 8,
+      "failure_verbs": {
+        "lift": 2,
+        "grasp+retract": 1,
+        "grasp": 4,
+        "走完步骤后任务失败": 2
+      }
     },
     {
       "condition": "goalstep",
       "model": "expanded_bn",
       "task": "blocks_ranking_rgb",
-      "completed": 0,
+      "completed": 18,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
       "use": "正式",
-      "official": 0,
-      "failure_verbs": {}
+      "official": 10,
+      "failure_verbs": {
+        "lift": 2,
+        "走完步骤后任务失败": 3,
+        "grasp": 3
+      }
     },
     {
       "condition": "goalstep",
       "model": "expanded_plain",
       "task": "pick_diverse_bottles",
-      "completed": 0,
+      "completed": 50,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
       "use": "正式",
-      "official": 0,
-      "failure_verbs": {}
+      "official": 31,
+      "failure_verbs": {
+        "grasp": 8,
+        "lift": 11
+      }
     },
     {
       "condition": "goalstep",
       "model": "expanded_bn",
       "task": "pick_diverse_bottles",
-      "completed": 0,
+      "completed": 48,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
       "use": "正式",
-      "official": 0,
-      "failure_verbs": {}
+      "official": 24,
+      "failure_verbs": {
+        "grasp": 13,
+        "lift": 11
+      }
     },
     {
       "condition": "goalstep",
       "model": "expanded_plain",
       "task": "pick_dual_bottles",
-      "completed": 0,
+      "completed": 50,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
       "use": "正式",
-      "official": 0,
-      "failure_verbs": {}
+      "official": 43,
+      "failure_verbs": {
+        "grasp": 4,
+        "lift": 3
+      }
     },
     {
       "condition": "goalstep",
       "model": "expanded_bn",
       "task": "pick_dual_bottles",
-      "completed": 0,
+      "completed": 17,
       "planned": 50,
       "reused_reference": 0,
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
       "use": "正式",
-      "official": 0,
-      "failure_verbs": {}
+      "official": 13,
+      "failure_verbs": {
+        "lift": 2,
+        "grasp": 2
+      }
     },
     {
       "condition": "goalstep",
@@ -1278,37 +1614,149 @@
       "condition": "goalstep",
       "task": "stack_blocks_three",
       "metric": "official",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "n": 14,
+      "delta_pp": -35.714285714285715,
+      "ci95_pp": [
+        -64.28571428571429,
+        0.0
+      ]
     },
     {
       "condition": "goalstep",
       "task": "blocks_ranking_rgb",
       "metric": "official",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "n": 17,
+      "delta_pp": 11.76470588235294,
+      "ci95_pp": [
+        -11.764705882352942,
+        35.294117647058826
+      ]
     },
     {
       "condition": "goalstep",
       "task": "pick_diverse_bottles",
       "metric": "official",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "n": 48,
+      "delta_pp": -10.416666666666668,
+      "ci95_pp": [
+        -27.083333333333332,
+        6.25
+      ]
     },
     {
       "condition": "goalstep",
       "task": "pick_dual_bottles",
       "metric": "official",
-      "episodes": [],
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "n": 17,
+      "delta_pp": -5.88235294117647,
+      "ci95_pp": [
+        -29.41176470588235,
+        17.647058823529413
+      ]
     },
     {
       "condition": "goalstep",
@@ -1507,95 +1955,203 @@
   "interaction_goalstep_minus_taskcmd": [
     {
       "task": "stack_blocks_three",
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
       "goalstep": {
-        "n": 0,
-        "delta_pp": null,
-        "ci95_pp": null
+        "n": 14,
+        "delta_pp": -35.714285714285715,
+        "ci95_pp": [
+          -64.28571428571429,
+          0.0
+        ]
       },
       "taskcmd": {
-        "n": 0,
-        "delta_pp": null,
-        "ci95_pp": null
+        "n": 14,
+        "delta_pp": -21.428571428571427,
+        "ci95_pp": [
+          -50.0,
+          7.142857142857143
+        ]
       },
       "counts": {
-        "goal_bn": 0,
-        "goal_plain": 0,
-        "task_bn": 0,
-        "task_plain": 0
+        "goal_bn": 1,
+        "goal_plain": 6,
+        "task_bn": 2,
+        "task_plain": 5
       },
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "n": 14,
+      "delta_pp": -14.285714285714285,
+      "ci95_pp": [
+        -64.28571428571429,
+        35.714285714285715
+      ]
     },
     {
       "task": "blocks_ranking_rgb",
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
       "goalstep": {
-        "n": 0,
-        "delta_pp": null,
-        "ci95_pp": null
+        "n": 17,
+        "delta_pp": 11.76470588235294,
+        "ci95_pp": [
+          -11.764705882352942,
+          35.294117647058826
+        ]
       },
       "taskcmd": {
-        "n": 0,
-        "delta_pp": null,
-        "ci95_pp": null
+        "n": 17,
+        "delta_pp": -29.411764705882355,
+        "ci95_pp": [
+          -58.8235294117647,
+          0.0
+        ]
       },
       "counts": {
-        "goal_bn": 0,
-        "goal_plain": 0,
-        "task_bn": 0,
-        "task_plain": 0
+        "goal_bn": 10,
+        "goal_plain": 8,
+        "task_bn": 7,
+        "task_plain": 12
       },
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "n": 17,
+      "delta_pp": 41.17647058823529,
+      "ci95_pp": [
+        11.764705882352942,
+        70.58823529411765
+      ]
     },
     {
       "task": "pick_diverse_bottles",
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
       "goalstep": {
-        "n": 0,
-        "delta_pp": null,
-        "ci95_pp": null
+        "n": 20,
+        "delta_pp": -25.0,
+        "ci95_pp": [
+          -50.0,
+          0.0
+        ]
       },
       "taskcmd": {
-        "n": 0,
-        "delta_pp": null,
-        "ci95_pp": null
+        "n": 20,
+        "delta_pp": -20.0,
+        "ci95_pp": [
+          -45.0,
+          0.0
+        ]
       },
       "counts": {
-        "goal_bn": 0,
-        "goal_plain": 0,
-        "task_bn": 0,
-        "task_plain": 0
+        "goal_bn": 7,
+        "goal_plain": 12,
+        "task_bn": 7,
+        "task_plain": 11
       },
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "n": 20,
+      "delta_pp": -5.0,
+      "ci95_pp": [
+        -30.0,
+        25.0
+      ]
     },
     {
       "task": "pick_dual_bottles",
-      "episodes": [],
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
       "goalstep": {
-        "n": 0,
-        "delta_pp": null,
-        "ci95_pp": null
+        "n": 17,
+        "delta_pp": -5.88235294117647,
+        "ci95_pp": [
+          -29.41176470588235,
+          17.647058823529413
+        ]
       },
       "taskcmd": {
-        "n": 0,
-        "delta_pp": null,
-        "ci95_pp": null
+        "n": 17,
+        "delta_pp": -17.647058823529413,
+        "ci95_pp": [
+          -41.1764705882353,
+          5.882352941176471
+        ]
       },
       "counts": {
-        "goal_bn": 0,
-        "goal_plain": 0,
-        "task_bn": 0,
-        "task_plain": 0
+        "goal_bn": 13,
+        "goal_plain": 14,
+        "task_bn": 10,
+        "task_plain": 13
       },
-      "n": 0,
-      "delta_pp": null,
-      "ci95_pp": null
+      "n": 17,
+      "delta_pp": 11.76470588235294,
+      "ci95_pp": [
+        -17.647058823529413,
+        41.1764705882353
+      ]
     },
     {
       "task": "click_bell",
@@ -1936,6 +2492,669 @@
       "episode": 9,
       "seed": 100023
     }
+  },
+  "bell_expert": {
+    "status": "FAIL",
+    "utc": "2026-11-18T14:37:37.112583+00:00",
+    "host": "deepx-a100-40g-3",
+    "launcher_pid": 1698042,
+    "required": 10,
+    "attempted": 10,
+    "passed": 0,
+    "first_failure": {
+      "episode": 0,
+      "seed": 100000,
+      "passed": false,
+      "task_success": true,
+      "verbs": [
+        [
+          "hover"
+        ],
+        [
+          "press"
+        ]
+      ],
+      "commands": [
+        47,
+        63
+      ],
+      "blocked_step": {
+        "index": 2,
+        "caption": "raise the right arm",
+        "frames": [
+          {
+            "arm": "right",
+            "obj": "bell",
+            "verb": "raise"
+          }
+        ],
+        "checks": [
+          {
+            "verb": "raise",
+            "arm": "right",
+            "object": "bell",
+            "opened": false,
+            "end_effector_dz_m": 0.030830442905426025,
+            "age_actions": 15,
+            "timeout_reached": false,
+            "checks": {
+              "released_and_raised_or_timeout": false
+            },
+            "ready": false
+          }
+        ],
+        "elapsed_actions": 15
+      },
+      "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode000/RESULT.json"
+    },
+    "rows": [
+      {
+        "episode": 0,
+        "seed": 100000,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          47,
+          63
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the right arm",
+          "frames": [
+            {
+              "arm": "right",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "right",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.030830442905426025,
+              "age_actions": 15,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 15
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode000/RESULT.json"
+      },
+      {
+        "episode": 1,
+        "seed": 100001,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          53,
+          69
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the right arm",
+          "frames": [
+            {
+              "arm": "right",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "right",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.03094714879989624,
+              "age_actions": 17,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 17
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode001/RESULT.json"
+      },
+      {
+        "episode": 2,
+        "seed": 100002,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          47,
+          63
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the left arm",
+          "frames": [
+            {
+              "arm": "left",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "left",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.030467212200164795,
+              "age_actions": 15,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 15
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode002/RESULT.json"
+      },
+      {
+        "episode": 3,
+        "seed": 100003,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          43,
+          59
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the right arm",
+          "frames": [
+            {
+              "arm": "right",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "right",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.030756354331970215,
+              "age_actions": 16,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 16
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode003/RESULT.json"
+      },
+      {
+        "episode": 4,
+        "seed": 100004,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          48,
+          64
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the left arm",
+          "frames": [
+            {
+              "arm": "left",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "left",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.03166556358337402,
+              "age_actions": 15,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 15
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode004/RESULT.json"
+      },
+      {
+        "episode": 5,
+        "seed": 100005,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          49,
+          65
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the right arm",
+          "frames": [
+            {
+              "arm": "right",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "right",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.03287559747695923,
+              "age_actions": 15,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 15
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode005/RESULT.json"
+      },
+      {
+        "episode": 6,
+        "seed": 100006,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          49,
+          65
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the right arm",
+          "frames": [
+            {
+              "arm": "right",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "right",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.03227221965789795,
+              "age_actions": 15,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 15
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode006/RESULT.json"
+      },
+      {
+        "episode": 7,
+        "seed": 100007,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          43,
+          59
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the left arm",
+          "frames": [
+            {
+              "arm": "left",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "left",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.029392600059509277,
+              "age_actions": 17,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 17
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode007/RESULT.json"
+      },
+      {
+        "episode": 8,
+        "seed": 100008,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          47,
+          62
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the left arm",
+          "frames": [
+            {
+              "arm": "left",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "left",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.024325191974639893,
+              "age_actions": 16,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 16
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode008/RESULT.json"
+      },
+      {
+        "episode": 9,
+        "seed": 100009,
+        "passed": false,
+        "task_success": true,
+        "verbs": [
+          [
+            "hover"
+          ],
+          [
+            "press"
+          ]
+        ],
+        "commands": [
+          48,
+          64
+        ],
+        "blocked_step": {
+          "index": 2,
+          "caption": "raise the right arm",
+          "frames": [
+            {
+              "arm": "right",
+              "obj": "bell",
+              "verb": "raise"
+            }
+          ],
+          "checks": [
+            {
+              "verb": "raise",
+              "arm": "right",
+              "object": "bell",
+              "opened": false,
+              "end_effector_dz_m": 0.03104984760284424,
+              "age_actions": 15,
+              "timeout_reached": false,
+              "checks": {
+                "released_and_raised_or_timeout": false
+              },
+              "ready": false
+            }
+          ],
+          "elapsed_actions": 15
+        },
+        "result": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/bell_expert/episode009/RESULT.json"
+      }
+    ],
+    "monitor_sha256": "58cfeec61afdd7629ecebf7813ab4f665a3f05e5b89c1a3612492e7cb12196af",
+    "worker_pid": 1698573,
+    "gpu": "0",
+    "current": {
+      "episode": 9,
+      "seed": 100009
+    }
+  },
+  "prompt_tokens": {
+    "utc": "2026-11-18T14:29:41.366556+00:00",
+    "protocol": "server_input_transforms_cpu_replay",
+    "selection": "First 3 completed goalstep rollouts ordered by finished_utc; every recorded policy call",
+    "episodes": [
+      {
+        "model": "expanded_plain",
+        "task": "pick_diverse_bottles",
+        "episode": 0,
+        "seed": 100000,
+        "finished_utc": "2026-11-18T12:19:23.860992+00:00",
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/goalstep/expanded_plain/pick_diverse_bottles/episodes/pick_diverse_bottles/episode000/result.json",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+        "normalization_sha256": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce",
+        "calls": [
+          {
+            "command": 0,
+            "normalized_state_dimensions": 14,
+            "length": 98,
+            "effective": 98,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 50,
+            "normalized_state_dimensions": 14,
+            "length": 106,
+            "effective": 106,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 61,
+            "normalized_state_dimensions": 14,
+            "length": 104,
+            "effective": 104,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 79,
+            "normalized_state_dimensions": 14,
+            "length": 114,
+            "effective": 114,
+            "limit": 200,
+            "truncated": false
+          }
+        ]
+      },
+      {
+        "model": "expanded_bn",
+        "task": "pick_diverse_bottles",
+        "episode": 0,
+        "seed": 100000,
+        "finished_utc": "2026-11-18T12:19:29.397788+00:00",
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/goalstep/expanded_bn/pick_diverse_bottles/episodes/pick_diverse_bottles/episode000/result.json",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+        "normalization_sha256": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce",
+        "calls": [
+          {
+            "command": 0,
+            "normalized_state_dimensions": 14,
+            "length": 98,
+            "effective": 98,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 50,
+            "normalized_state_dimensions": 14,
+            "length": 106,
+            "effective": 106,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 61,
+            "normalized_state_dimensions": 14,
+            "length": 104,
+            "effective": 104,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 78,
+            "normalized_state_dimensions": 14,
+            "length": 114,
+            "effective": 114,
+            "limit": 200,
+            "truncated": false
+          }
+        ]
+      },
+      {
+        "model": "expanded_plain",
+        "task": "pick_dual_bottles",
+        "episode": 0,
+        "seed": 100000,
+        "finished_utc": "2026-11-18T12:19:29.586255+00:00",
+        "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/semantic_step_gate_20261118/runs/goalstep/expanded_plain/pick_dual_bottles/episodes/pick_dual_bottles/episode000/result.json",
+        "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_plain_s42/9000",
+        "normalization_sha256": "01c0fdbd578613430bd6bf4f793d1e82c487c7f6723b541eb4a6e4bb885b51ce",
+        "calls": [
+          {
+            "command": 0,
+            "normalized_state_dimensions": 14,
+            "length": 96,
+            "effective": 96,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 50,
+            "normalized_state_dimensions": 14,
+            "length": 104,
+            "effective": 104,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 63,
+            "normalized_state_dimensions": 14,
+            "length": 102,
+            "effective": 102,
+            "limit": 200,
+            "truncated": false
+          },
+          {
+            "command": 81,
+            "normalized_state_dimensions": 14,
+            "length": 112,
+            "effective": 112,
+            "limit": 200,
+            "truncated": false
+          }
+        ]
+      }
+    ]
   },
   "offline": {
     "utc": "2026-11-18T11:42:44Z",

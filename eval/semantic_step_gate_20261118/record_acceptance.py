@@ -35,7 +35,7 @@ def record():
 
 
 def record_finished(report):
-    from suite import atomic
+    from suite import MODELS, TASKS, atomic
     rows = report['rows']
     from rgb_order import DIRECTIONAL
     groups = {
@@ -43,6 +43,19 @@ def record_finished(report):
         'goalstep':[r for r in rows if r['condition']=='goalstep'],
         'confirmed_reorder':[r for r in rows if r['condition'] in ('reorder',DIRECTIONAL) and 'changed_success' in r],
         'taskcmd50':[r for r in rows if r['condition']=='taskcmd']}
+    bell = report.get('bell_expert', {})
+    bell_excluded = []
+    if bell.get('status') in ('FAIL','ERROR'):
+        goal = groups.pop('goalstep')
+        main = [r for r in goal if r['task'] != 'click_bell']
+        expected = {(m,t) for m in MODELS[1:] for t in TASKS if t != 'click_bell'}
+        if {(r['model'],r['task']) for r in main} != expected or len(main) != len(expected):
+            raise ValueError('Incomplete four-task goalstep cell list')
+        bell_excluded = [dict(model=r['model'],task=r['task'],completed=r['completed'],planned=r['planned'],
+                              status='EXCLUDED_BELL_EXPERT') for r in goal if r['task']=='click_bell']
+        if {r['model'] for r in bell_excluded} != set(MODELS[1:]) or len(bell_excluded) != len(MODELS[1:]):
+            raise ValueError('Missing bell model exclusions')
+        groups['goalstep_four_tasks'] = main
     for group, selected in groups.items():
         done = OUT/(group+'.REGISTERED.json')
         if done.exists() or not selected or any(r['completed']!=r['planned'] for r in selected):
@@ -52,7 +65,13 @@ def record_finished(report):
             keys = {(r['condition'],r['task']) for r in selected}
             result = dict(utc=report['utc'], rows=selected, comparisons=[
                 c for c in report['comparisons'] if (c['condition'],c['task']) in keys])
-            if group in ('goalstep','taskcmd50'):
+            if group == 'goalstep_four_tasks':
+                result.update(excluded=bell_excluded, bell_expert={name:bell[name] for name in
+                              ('status','passed','attempted','required','utc','first_failure','error') if name in bell},
+                              bell_expert_source=str(OUT/'BELL_EXPERT_ACCEPTANCE.json'),
+                              interaction_goalstep_minus_taskcmd=[item for item in report['interaction_goalstep_minus_taskcmd']
+                                                                  if item['task'] != 'click_bell'])
+            elif group in ('goalstep','taskcmd50'):
                 result['interaction_goalstep_minus_taskcmd'] = report['interaction_goalstep_minus_taskcmd']
             atomic(snapshot,result)
         sys.path.insert(0,str(E/'eval'))
@@ -70,7 +89,13 @@ def record_finished(report):
             fcntl.flock(f,fcntl.LOCK_EX)
             f.seek(0)
             if marker not in f.read():
-                f.write(f"\n## {group} 全部完成\n{marker}\n\n{len(selected)} 格，每格 50 场。逐任务数字、配对区间和步骤停留分布见 docs/SEMANTIC_STEP_GATE_20261118.md。\n")
+                excluded = ''
+                if group == 'goalstep_four_tasks':
+                    counts = '、'.join(f"{row['model']} {row['task']} 已测 {row['completed']}/{row['planned']}"
+                                      for row in bell_excluded)
+                    excluded = (f"按铃专家验收 {bell['status']}，通过 {bell.get('passed',0)}/{bell.get('attempted',0)} 场。"
+                                f"已排除两格：{counts}。")
+                f.write(f"\n## {group} 全部完成\n{marker}\n\n{len(selected)} 格，每格 50 场。{excluded}逐任务数字、配对区间和步骤停留分布见 docs/SEMANTIC_STEP_GATE_20261118.md。\n")
         atomic(done,dict(utc=now(),snapshot=str(snapshot)))
 
 if __name__=='__main__':

@@ -1,21 +1,27 @@
-## 整任务指令加当前步骤，更新于北京时间 2026-11-18 20:16
+## 整任务指令加当前步骤，更新于北京时间 2026-11-18 22:38
 
 | 任务 | 扩大普通成功／已测 | 扩大双路成功／已测 | 已完成（普通 / 双路，各50） | 配对场景 | 双路减普通 pp [95% CI] |
 |---|---|---|---|---|---|
-| stack_blocks_three | — | — | 0 / 0 | 0 | — |
-| blocks_ranking_rgb | — | — | 0 / 0 | 0 | — |
-| pick_diverse_bottles | — | — | 0 / 0 | 0 | — |
-| pick_dual_bottles | — | — | 0 / 0 | 0 | — |
+| stack_blocks_three | 9/19 | 1/14 | 19 / 14 | 14 | -35.7 [-64.3, +0.0] |
+| blocks_ranking_rgb | 8/17 | 10/18 | 17 / 18 | 17 | +11.8 [-11.8, +35.3] |
+| pick_diverse_bottles | 31/50 | 24/48 | 50 / 48 | 48 | -10.4 [-27.1, +6.2] |
+| pick_dual_bottles | 43/50 | 13/17 | 50 / 17 | 17 | -5.9 [-29.4, +17.6] |
 | click_bell | — | — | 0 / 0 | 0 | — |
+
+按铃专家验收 FAIL，通过 0/10 场（要求 10/10）。扩大普通、扩大双路两个按铃模型格均排除。 [验收回执](../validation/semantic_step_gate_20261118/BELL_EXPERT_ACCEPTANCE.json)
+
+按完成时间的前三场共 12 次策略调用，含离散机器人状态的命令输入逐场范围为 98–114、98–114、96–112 token，上限 200，截断 0 次。采用已保存的实际状态与命令在 CPU 复算服务端预处理。 [逐次读数](../validation/semantic_step_gate_20261118/PROMPT_TOKENS_FIRST3.json)
+
+taskcmd 固定每 50 个动作调用策略。goalstep 在步骤推进时立即重规划。只有四个掉点任务的正式配对差距明显收窄时，才启用已登记的 taskcmd_replan，在固定指令下按同一语义切换规则重规划。
 
 同一场景在两种命令、两种模型均有结果时纳入下表。区间以场景为单位配对 bootstrap。
 
 | 任务 | 四组共同场景 | 逐步命令 普通 · 双路 | 逐步差 pp [95% CI] | 整任务命令 普通 · 双路 | 整任务差 pp [95% CI] | 逐步差减整任务差 pp [95% CI] |
 |---|---|---|---|---|---|---|
-| stack_blocks_three | 0 | — | — | — | — | — |
-| blocks_ranking_rgb | 0 | — | — | — | — | — |
-| pick_diverse_bottles | 0 | — | — | — | — | — |
-| pick_dual_bottles | 0 | — | — | — | — | — |
+| stack_blocks_three | 14 | 6/14 · 1/14 | -35.7 [-64.3, +0.0] | 5/14 · 2/14 | -21.4 [-50.0, +7.1] | -14.3 [-64.3, +35.7] |
+| blocks_ranking_rgb | 17 | 8/17 · 10/17 | +11.8 [-11.8, +35.3] | 12/17 · 7/17 | -29.4 [-58.8, +0.0] | +41.2 [+11.8, +70.6] |
+| pick_diverse_bottles | 20 | 12/20 · 7/20 | -25.0 [-50.0, +0.0] | 11/20 · 7/20 | -20.0 [-45.0, +0.0] | -5.0 [-30.0, +25.0] |
+| pick_dual_bottles | 17 | 14/17 · 13/17 | -5.9 [-29.4, +17.6] | 13/17 · 10/17 | -17.6 [-41.2, +5.9] | +11.8 [-17.6, +41.2] |
 | click_bell | 0 | — | — | — | — | — |
 
 ### 改序闭环
@@ -60,11 +66,19 @@
 | reorder | stack_blocks_three | first_grasp | 3 | +0.0 | [+0.0, +0.0] |
 | reorder | stack_blocks_three | default_ever | 3 | +0.0 | [+0.0, +0.0] |
 | reorder | blocks_ranking_rgb | first_grasp | 3 | +0.0 | [+0.0, +0.0] |
+| goalstep | stack_blocks_three | official | 14 | -35.7 | [-64.3, +0.0] |
+| goalstep | blocks_ranking_rgb | official | 17 | +11.8 | [-11.8, +35.3] |
+| goalstep | pick_diverse_bottles | official | 48 | -10.4 | [-27.1, +6.2] |
+| goalstep | pick_dual_bottles | official | 17 | -5.9 | [-29.4, +17.6] |
 | taskcmd | stack_blocks_three | official | 20 | -10.0 | [-35.0, +15.0] |
 | taskcmd | blocks_ranking_rgb | official | 20 | -20.0 | [-45.0, +5.0] |
 | taskcmd | pick_diverse_bottles | official | 20 | -20.0 | [-45.0, +0.0] |
 | taskcmd | pick_dual_bottles | official | 20 | -15.0 | [-35.0, +5.0] |
 | taskcmd | click_bell | official | 20 | +5.0 | [-10.0, +20.0] |
+| goalstep−taskcmd | stack_blocks_three | 交互项 | 14 | -14.3 | [-64.3, +35.7] |
+| goalstep−taskcmd | blocks_ranking_rgb | 交互项 | 17 | +41.2 | [+11.8, +70.6] |
+| goalstep−taskcmd | pick_diverse_bottles | 交互项 | 20 | -5.0 | [-30.0, +25.0] |
+| goalstep−taskcmd | pick_dual_bottles | 交互项 | 17 | +11.8 | [-17.6, +41.2] |
 
 ### 失败场次最后停留的动词
 
@@ -72,6 +86,22 @@
 |---|---|---|---|---|
 | reorder | stack_blocks_three | 扩大普通 | 3 | place 3 |
 | reorder | stack_blocks_three | 扩大双路 | 4 | grasp 1，lift 1，place 2 |
+| goalstep | stack_blocks_three | 扩大普通 | 10 | grasp 2，lift 3，place 5 |
+| goalstep | stack_blocks_three | 扩大双路 | 13 | grasp 2，lift 5，place 6 |
+| goalstep | blocks_ranking_rgb | 扩大普通 | 9 | grasp 4，grasp+retract 1，lift 2，走完步骤后任务失败 2 |
+| goalstep | blocks_ranking_rgb | 扩大双路 | 8 | grasp 3，lift 2，走完步骤后任务失败 3 |
+| goalstep | pick_diverse_bottles | 扩大普通 | 19 | grasp 8，lift 11 |
+| goalstep | pick_diverse_bottles | 扩大双路 | 24 | grasp 13，lift 11 |
+| goalstep | pick_dual_bottles | 扩大普通 | 7 | grasp 4，lift 3 |
+| goalstep | pick_dual_bottles | 扩大双路 | 4 | grasp 2，lift 2 |
+
+复合步骤逐动作复核。每场在卡住的整步内逐动作检查两只手；退回项分别统计发出开爪指令且末端实际抬高 4 cm，以及仅靠 30 动作超时放行。
+
+- goalstep / blocks_ranking_rgb / 扩大普通：全程未满足 left grasp 1 场。退回判定：仅超时放行 1 场。
+- goalstep / pick_diverse_bottles / 扩大普通：全程未满足 left grasp 2 场；全程未满足 left lift 6 场；全程未满足 right grasp 6 场；全程未满足 right lift 5 场。
+- goalstep / pick_diverse_bottles / 扩大双路：两手各曾满足，时间未重合 2 场；全程未满足 left grasp 8 场；全程未满足 left lift 6 场；全程未满足 right grasp 5 场；全程未满足 right lift 3 场。
+- goalstep / pick_dual_bottles / 扩大普通：两手各曾满足，时间未重合 1 场；全程未满足 left grasp 2 场；全程未满足 left lift 2 场；全程未满足 right grasp 2 场。
+- goalstep / pick_dual_bottles / 扩大双路：全程未满足 left grasp 1 场；全程未满足 left lift 1 场；全程未满足 right grasp 1 场；全程未满足 right lift 1 场。
 
 改序按改后序列成功统计失败。taskcmd 全程使用固定指令，停步动词为 n/a。
 

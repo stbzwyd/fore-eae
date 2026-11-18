@@ -11,6 +11,7 @@ import traceback
 from suite import HERE, E, OUT, REORDER, BLOCKS, MODELS, cells, mandatory_cells, directory, atomic, now, read
 sys.path.insert(0,str(E/'eval'))
 import eae_launch
+from bell_expert_gate import RECEIPT as BELL_RECEIPT, permitted as bell_permitted
 
 def gpu_pool():
     spec = importlib.util.spec_from_file_location('semantic_gpu_leases',E/'eval/coverage_20261109/controller.py')
@@ -41,10 +42,43 @@ def offline_final():
     assert receipt.get('available') == {'stepcmd500':500, 'reorder_contact_v2':300}, receipt.get('available')
     atomic(guard,dict(utc=now(),original_stepcmd=500,legacy_reorder=300,report=str(OUT/'OFFLINE_REPORT.json')))
 
+def ensure_cell_dir(root):
+    # mkdir(exist_ok=True) on the shared mount may observe EEXIST before stat
+    # sees the other machine's newly-created directory.
+    for attempt in range(8):
+        try:
+            root.mkdir(parents=True, exist_ok=True)
+            return
+        except FileExistsError:
+            if root.is_dir():
+                return
+            if attempt == 7:
+                raise
+            time.sleep(0.5)
+
+
+def surviving_worker(cell):
+    receipt = read(directory(*cell) / "STARTED.json")
+    if receipt.get("host") != socket.gethostname() or not receipt.get("pid"):
+        return None
+    from pathlib import Path
+    try:
+        argv = (Path("/proc") / str(receipt["pid"]) / "cmdline").read_bytes().decode().split("\0")
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+    expected = [str(HERE / "run_cell.py"), *cell, str(receipt["gpu"])]
+    return receipt["pid"] if any(argv[i:i+5] == expected for i in range(len(argv))) else None
+
+
+def is_bell(cell):
+    return cell[0] == "goalstep" and cell[2] == "click_bell"
+
+
 def run_stage(ordered_cells, pool, *, spare_only=False):
     pending = [cell for cell in ordered_cells if not read(directory(*cell)/'COMPLETE.json').get('complete')]
     live = {}
     errors = []
+    exclusions = []
     reported = 0
     while pending or live:
         for cell,(proc,fds,log) in list(live.items()):
@@ -60,17 +94,33 @@ def run_stage(ordered_cells, pool, *, spare_only=False):
         if errors:
             pending.clear()
         pending = [cell for cell in pending if not read(directory(*cell)/'COMPLETE.json').get('complete')]
-        for gpu in pool.c.gpu_snapshot()['idle_gpu_indices'] if pending else []:
+        bell = read(BELL_RECEIPT)
+        if bell.get("status") in {"FAIL", "ERROR"}:
+            for cell in list(pending):
+                if is_bell(cell):
+                    pending.remove(cell)
+                    root = directory(*cell)
+                    ensure_cell_dir(root)
+                    atomic(root / "EXCLUDED.json", dict(utc=now(), cell=cell, status="EXCLUDED_BELL_EXPERT",
+                           planned=50, expert_status=bell["status"], evidence=str(BELL_RECEIPT)))
+                    exclusions.append(cell)
+        inherited = {c: pid for c in pending if (pid := surviving_worker(c))}
+        ready = [c for c in pending if c not in inherited and (not is_bell(c) or bell_permitted())]
+        for gpu in pool.c.gpu_snapshot()['idle_gpu_indices'] if ready else []:
             try:
                 fds = pool.gpu_locks(gpu)
             except BlockingIOError:
                 continue
-            for cell in list(pending):
+            for cell in list(ready):
                 root = directory(*cell)
-                root.mkdir(parents=True,exist_ok=True)
+                ensure_cell_dir(root)
                 lock = (root/'cell.lock').open('a')
                 try:
                     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                    if read(root/"COMPLETE.json").get("complete"):
+                        lock.close()
+                        ready.remove(cell)
+                        continue
                     fds.append(lock)
                     break
                 except BlockingIOError:
@@ -80,6 +130,7 @@ def run_stage(ordered_cells, pool, *, spare_only=False):
                     fd.close()
                 break
             pending.remove(cell)
+            ready.remove(cell)
             log = (root/f'launcher.{time.time_ns()}.log').open('w')
             nums = tuple(fd.fileno() for fd in fds)
             try:
@@ -93,7 +144,7 @@ def run_stage(ordered_cells, pool, *, spare_only=False):
                 raise
             live[cell] = (proc,fds,log)
             atomic(root/'STARTED.json',dict(utc=now(),cell=cell,pid=proc.pid,gpu=gpu,host=socket.gethostname()))
-            if not pending:
+            if not ready:
                 break
         if spare_only and pending and not live:
             atomic(OUT/'OPTIONAL_TASKCMD_DEFERRED.json',dict(utc=now(),cells=pending,
@@ -101,7 +152,10 @@ def run_stage(ordered_cells, pool, *, spare_only=False):
             break
         stages = list(dict.fromkeys(cell[0] for cell in (*live, *pending)))
         atomic(OUT/'STATUS.json',dict(utc=now(),status='RUNNING' if not errors else 'DRAINING_AFTER_ERROR',
-               stage=stages[0] if stages else 'stage_complete',running={'/'.join(c):v[0].pid for c,v in live.items()},pending=pending,errors=errors))
+               stage=stages[0] if stages else 'stage_complete',
+               running={**{'/'.join(c):pid for c,pid in inherited.items()}, **{'/'.join(c):v[0].pid for c,v in live.items()}},
+               pending=[c for c in pending if c not in inherited], errors=errors, excluded=exclusions,
+               bell_expert=bell.get('status','PENDING')))
         if time.monotonic()-reported >= 240:
             refresh()
             reported = time.monotonic()
@@ -149,7 +203,9 @@ def run():
         refresh()
         time.sleep(120)
     offline_final()
-    atomic(OUT/'STATUS.json',dict(utc=now(),status='COMPLETE'))
+    excluded = [c for c in mandatory_cells() if (directory(*c)/'EXCLUDED.json').is_file()]
+    atomic(OUT/'STATUS.json',dict(utc=now(),status='COMPLETE_WITH_EXCLUSIONS' if excluded else 'COMPLETE',
+                                 excluded=excluded, bell_expert=read(BELL_RECEIPT).get("status")))
     refresh()
 
 def main():
