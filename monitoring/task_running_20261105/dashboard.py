@@ -1021,7 +1021,7 @@ def render(snapshot, now=None):
                 progress = str(count)+('/10 专家重规划复验' if suffix=='GATE_REPLAN10.json' else '/50 专家场景')
             else:
                 model, task = name.split('__',1)
-                progress_data = read(cr/'runs'/model/task/'STATUS.json')
+                progress_data = read(cr/read(cr/'ACTIVE_RUNS.json').get('directory','runs')/model/task/'STATUS.json')
                 progress = progress_data.get('condition','加载模型')+' '+str(progress_data.get('completed',0))+'/50'
             row = dict(host=cs.get('host','a100-2'),gpu=str(start.get('gpu','?')),name=label+' · '+name,
                 workload='data' if start.get('kind')=='expert' else 'eval',purpose='验证步骤切换和连续命令执行；仅推理不训练',

@@ -1,0 +1,120 @@
+{
+  "utc": "2026-11-18T03:13:36.150226+00:00",
+  "status": "PASS",
+  "rows": [
+    {
+      "task": "blocks_ranking_rgb",
+      "types": {
+        "left": {
+          "active_links": [
+            {
+              "component": "PhysxArticulationLinkComponent",
+              "entity": "Entity",
+              "name": "fl_link7"
+            },
+            {
+              "component": "PhysxArticulationLinkComponent",
+              "entity": "Entity",
+              "name": "fl_link8"
+            }
+          ],
+          "fixed_names": [],
+          "all_names": [
+            "fl_link7",
+            "fl_link8"
+          ]
+        },
+        "right": {
+          "active_links": [
+            {
+              "component": "PhysxArticulationLinkComponent",
+              "entity": "Entity",
+              "name": "fr_link7"
+            },
+            {
+              "component": "PhysxArticulationLinkComponent",
+              "entity": "Entity",
+              "name": "fr_link8"
+            }
+          ],
+          "fixed_names": [],
+          "all_names": [
+            "fr_link7",
+            "fr_link8"
+          ]
+        }
+      },
+      "first_grasp": {
+        "command": 62,
+        "observed": [
+          {
+            "arm": "left",
+            "object": "block3"
+          }
+        ],
+        "expected": [
+          {
+            "arm": "left",
+            "object": "block3"
+          }
+        ],
+        "compliant": true,
+        "criterion": "closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k"
+      },
+      "native_bell_success": false,
+      "new_bell_success": false,
+      "positive_contact_frames": 0,
+      "actions": 472,
+      "version": "contact_entities_v2"
+    },
+    {
+      "task": "click_bell",
+      "types": {
+        "left": {
+          "active_links": [
+            {
+              "component": "PhysxArticulationLinkComponent",
+              "entity": "Entity",
+              "name": "fl_link7"
+            },
+            {
+              "component": "PhysxArticulationLinkComponent",
+              "entity": "Entity",
+              "name": "fl_link8"
+            }
+          ],
+          "fixed_names": [],
+          "all_names": [
+            "fl_link7",
+            "fl_link8"
+          ]
+        },
+        "right": {
+          "active_links": [
+            {
+              "component": "PhysxArticulationLinkComponent",
+              "entity": "Entity",
+              "name": "fr_link7"
+            },
+            {
+              "component": "PhysxArticulationLinkComponent",
+              "entity": "Entity",
+              "name": "fr_link8"
+            }
+          ],
+          "fixed_names": [],
+          "all_names": [
+            "fr_link7",
+            "fr_link8"
+          ]
+        }
+      },
+      "first_grasp": null,
+      "native_bell_success": true,
+      "new_bell_success": true,
+      "positive_contact_frames": 11,
+      "actions": 78,
+      "version": "contact_entities_v2"
+    }
+  ]
+}

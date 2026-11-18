@@ -27,7 +27,7 @@ def run():
    if (W/'STOP_REQUEST.json').exists():return
    todo=[]
    for name,kind,payload in jobs:
-    complete=read(W/'experts'/name/'FEASIBILITY_COMPLETE.json').get('complete',False) if kind=='expert' else read(W/'runs'/payload[0]/payload[1]/'COMPLETE.json').get('complete')
+    complete=read(W/'experts'/name/'FEASIBILITY_COMPLETE.json').get('complete',False) if kind=='expert' else read(W/'runs_contact_v2'/payload[0]/payload[1]/'COMPLETE.json').get('complete')
     if not complete:todo.append((name,kind,payload))
    running={}
    while todo or running:

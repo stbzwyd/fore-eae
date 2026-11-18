@@ -1,24 +1,35 @@
 """Physical entity predicates. Duplicate actor display names never identify objects."""
 import numpy as np
 
-def touches(env,arm,actor):
- entity=actor.actor
- links=[x[0].child_link for x in getattr(env.robot,arm+'_gripper')]
+SEMANTICS_VERSION='contact_entities_v2'
+
+def entity_of(value):
+ # Actor wrappers carry Entity; articulation links/contact bodies carry Components.
+ return getattr(value,'entity',value)
+
+def gripper_entities(env,arm):
+ links=[g[0].child_link for g in getattr(env.robot,arm+'_gripper')]
+ articulation=getattr(env.robot,arm+'_entity',None)
+ for name in getattr(env.robot,arm+'_fix_gripper_name',[]):
+  link=articulation.find_link_by_name(name)
+  if link is not None:links.append(link)
+ result=[]
+ for link in links:
+  entity=entity_of(link)
+  if not any(entity==other for other in result):result.append(entity)
+ return result
+
+def contacting_gripper_entities(env,arm,actor):
+ target=entity_of(actor.actor);links=gripper_entities(env,arm);hit=[]
  for contact in env.scene.get_contacts():
   if not contact.points:continue
-  a,b=[x.entity for x in contact.bodies]
-  other=b if a==entity else a if b==entity else None
-  if any(other==link for link in links):return True
- return False
+  a,b=[entity_of(x) for x in contact.bodies]
+  other=b if a==target else a if b==target else None
+  if any(other==link for link in links) and not any(other==x for x in hit):hit.append(other)
+ return hit
 
-def bell_gripper_links(env,arm):
- # Native RoboTwin bell success includes fixed gripper links as well as finger joints.
- links=[g[0].child_link for g in getattr(env.robot,arm+'_gripper')]
- entity=getattr(env.robot,arm+'_entity')
- for name in getattr(env.robot,arm+'_fix_gripper_name'):
-  link=entity.find_link_by_name(name)
-  if link is not None and not any(link==x for x in links):links.append(link)
- return links
+def touches(env,arm,actor):return bool(contacting_gripper_entities(env,arm,actor))
+def bell_gripper_links(env,arm):return gripper_entities(env,arm)
 
 def block_goal(positions,order,stack,open_grippers):
  p=np.asarray([positions[k] for k in order]);delta=np.diff(p,axis=0)
@@ -43,7 +54,7 @@ class Goals:
    near={a:float(np.linalg.norm(np.asarray(e.get_arm_pose(a))[:3]-point)) for a in closed};closest=min(near,key=near.get)
    hit={a:False for a in closed};links={a:bell_gripper_links(e,a) for a in closed}
    for c in e.scene.get_contacts():
-    x,y=[b.entity for b in c.bodies];other=y if x==e.bell.actor else x if y==e.bell.actor else None
+    x,y=[b.entity for b in c.bodies];other=y if x==entity_of(e.bell.actor) else x if y==entity_of(e.bell.actor) else None
     for a in closed:
      if any(other==link for link in links[a]):
       hit[a]|=any(bool(np.all(np.abs(np.asarray(q.position)-point)<np.array([.025,.025,.03]))) for q in c.points)
@@ -67,16 +78,10 @@ class Goals:
   for arm in ['left','right']:
    if not getattr(self.env,'is_'+arm+'_gripper_close')():continue
    for key in objects:
-    actor=getattr(self.env,key);entity=actor.actor
-    links=[x[0].child_link for x in getattr(self.env.robot,arm+'_gripper')];hit=set()
-    for c in self.env.scene.get_contacts():
-     if not c.points:continue
-     a,b=[x.entity for x in c.bodies];other=b if a==entity else a if b==entity else None
-     for i,link in enumerate(links):
-      if other==link:hit.add(i)
+    actor=getattr(self.env,key);hit=contacting_gripper_entities(self.env,arm,actor)
     if len(hit)>=2:observed.append(dict(arm=arm,object=key))
   if observed:
-   self.first_grasp=dict(command=command,observed=observed,expected=expected,compliant=bool(expected and sorted((x['arm'],x['object']) for x in observed)==sorted((x['arm'],x['object']) for x in expected)),criterion='closed gripper and contact with both finger entities; independent of monitor.k')
+   self.first_grasp=dict(command=command,observed=observed,expected=expected,compliant=bool(expected and sorted((x['arm'],x['object']) for x in observed)==sorted((x['arm'],x['object']) for x in expected)),criterion='closed gripper and contact with at least two distinct configured gripper entities, including fixed links; independent of monitor.k')
  def record_grasp(self,step,frames,command):
   for f in frames:
    if f['verb']!='grasp':continue
@@ -86,4 +91,4 @@ class Goals:
    self.grasps.append(dict(step=step,command=command,arm=arm,object=f['obj'],correct_contact=correct,other_block_contact=wrong,compliant=bool(correct and not wrong)))
  def report(self):
   changed,default=self.sample()
-  return dict(changed_sequence_success=self.changed_seen if self.task=='click_bell' else changed,default_sequence_success=self.default_seen if self.task=='click_bell' else default,changed_ever=self.changed_seen,default_ever=self.default_seen,last_sole_holder=self.last_holder,grasp_events=self.grasps,first_grasp=self.first_grasp,grasp_applicable=self.task!='click_bell')
+  return dict(semantics_version=SEMANTICS_VERSION,changed_sequence_success=self.changed_seen if self.task=='click_bell' else changed,default_sequence_success=self.default_seen if self.task=='click_bell' else default,changed_ever=self.changed_seen,default_ever=self.default_seen,last_sole_holder=self.last_holder,grasp_events=self.grasps,first_grasp=self.first_grasp,grasp_applicable=self.task!='click_bell')

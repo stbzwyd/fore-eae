@@ -9,8 +9,8 @@ def collect():
  for t in TASKS:
   feasible=read(W/'experts'/t/'FEASIBILITY_COMPLETE.json').get('episodes',[])
   for m in MODELS:
-   root=W/'runs'/m/t/'stepcmd'/'episodes'/t;d={int(p.parent.name[7:]):read(p) for p in root.glob('episode*/result.json') if read(p).get('complete')};all_data[t,m]=d
-   control_root=W/'runs'/m/t/'original_stepcmd' if t=='handover_block' else PRIOR/'runs'/m/t/'stepcmd'
+   root=W/'runs_contact_v2'/m/t/'stepcmd'/'episodes'/t;d={int(p.parent.name[7:]):read(p) for p in root.glob('episode*/result.json') if read(p).get('complete')};all_data[t,m]=d
+   control_root=W/'runs_contact_v2'/m/t/'original_stepcmd' if t=='handover_block' else PRIOR/'runs'/m/t/'stepcmd'
    controls=[read(control_root/'episodes'/t/f'episode{ep:03d}'/'result.json') for ep in sorted(d)]
    paired_control=[r for r in controls if r.get('complete')]
    grasp=[x for r in d.values() for x in r['semantic']['grasp_events']]
@@ -23,5 +23,5 @@ def collect():
   for a,b in [('expanded_bn','expanded_plain'),('expanded_plain','B0')]:
    aa=all_data[t,a];bb=all_data[t,b];ep=sorted(aa.keys()&bb.keys());ds=[int(aa[e]['semantic']['changed_sequence_success'])-int(bb[e]['semantic']['changed_sequence_success']) for e in ep]
    comparisons.append(dict(task=t,comparison=a+'-'+b,n=len(ds),delta_pp=100*sum(ds)/len(ds) if ds else None,ci95=ci([ds]) if ds else None))
- atomic(W/'REPORT.json',dict(utc=now(),status=read(W/'STATUS.json'),rows=rows,comparisons=comparisons,videos=examples,selection='first three successes/failures by episode; no cherry picking',missing_original_control=[]))
+ atomic(W/'REPORT.json',dict(utc=now(),technical_history=dict(previous_directory=str(W/'runs'),invalid_previous_fields=['grasp_events','first_grasp','bell_contact_feasibility'],old_block_final_order_retained=True),status=read(W/'STATUS.json'),rows=rows,comparisons=comparisons,videos=examples,selection='first three successes/failures by episode; no cherry picking',missing_original_control=[]))
 if __name__=='__main__':collect()

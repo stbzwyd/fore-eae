@@ -6,6 +6,8 @@ sys.path.insert(0,str(E/'eval'));import eae_launch
 def run(model,task,gpu,phase="primary"):
  conditions={"primary":["taskcmd","stepcmd"],"b0_step":["stepcmd"],"taskcmd_tail":["taskcmd"]}[phase]
  p=panel();root=W/'runs'/model/task;root.mkdir(parents=True,exist_ok=True);(root/'logs').mkdir(exist_ok=True)
+ if phase=='b0_step' and task=='click_bell' and (W/'INVALID_STEPCMD_PANELS.json').exists():
+  atomic(root/'B0_STEP_COMPLETE.json',dict(utc=now(),complete=True,skipped=True,reason='Known press early-transition artifact; no model score generated'));return
  fds=tuple(int(x) for x in os.environ['CRAFT_LOCK_FDS'].split(',') if x)
  job=dict(p['models'][model],model=model,task=task,port=28170+gpu,host=socket.gethostname(),runtime=str(root),step=30000 if model=='B0' else 9000,episodes=list(range(50)),condition='taskcmd',out=str(root/'taskcmd'))
  assert read(W/'experts'/task/'VALIDATION_LATCH.json').get('status')=='PASS','Expert gate not passed'
