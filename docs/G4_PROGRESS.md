@@ -12212,3 +12212,82 @@ stepcmd普通/双路：RGB8/4，叠三块12/4，多样瓶29/17，双瓶31/25，�
 ### 接触修复真实验证通过并恢复（2026-11-18 11:13北京）
 实际SAPIEN两个任务回放通过：反序RGB第62动作正确识别left/block3首次夹持；按铃原生成功与新语义均true、11帧接触。实测每侧有两个手指组件，fixed列表为空；外部复核“只有一个主动指”的说法不适用本实例，核心Entity/Component错误确实存在。CONTACT_SIM_CHECK.json保存类型/名称/事件。
 新调度器1907149已在A100-2启动六个改顺序积木模型任务和按铃专家复验，使用runs_contact_v2；旧38场及原500场完整保留，报告加有效性标签。此前只补fixed_links没修entity根因，已更正。不重启LIBERO、不增加训练、不整批重跑stepcmd。
+
+## Claude 决策 2026-11-18：stepcmd 只给步骤命令不成立，改为"目标 + 当前步骤"重跑核心 4 任务
+<!-- claude-stepcmd-goal-plus-step-20261118 -->
+
+**读数（我核对 docs/STEPCMD_MAIN500_20261118.md 和新 runner 前 20 场）**
+- 在这个 runner 里，只给当前步骤的 caption，两个模型都比整任务指令差很多（同 20 场：RGB 普通 13→4、双路 9→2；叠三块 7→4、5→1；多样瓶 11→9、7→5；双瓶 15→11、12→9；按铃 13→0、14→1）。
+- 所以这一步测出来的不是"规划器能不能救双路"，而是"只给当前步骤、不给目标"这种指令本身对所有模型都不够用。两个原因都已经查清：按铃按下只有 3.8 cm、小于判定阈值 4 cm，命令提前切换；积木的步骤命令和场景条件混淆。原 500 场保留，但不用它下任何结论。
+- 新 runner 里整任务指令组的差距方向和主表一致（RGB 13/20 vs 9/20，双瓶 15/20 vs 12/20），这是第三份独立复核。
+
+**改法（这是修正已批准的实验，不是新方向）**
+1. 新条件 goalstep：指令 = 任务原指令 + " Current step: <当前步骤 caption>"。真实规划器本来就会同时给目标和步骤。
+2. 任务：blocks_ranking_rgb、stack_blocks_three、pick_diverse_bottles、pick_dual_bottles。模型：expanded_plain、expanded_bn。每任务 50 场 = 400 场。
+3. 判定阈值不动，但 press、raise 这类步骤改成"必须真实接触物体或 check_success 为真才算完成"，不再用 4 cm 位移。这一条也用来复核按铃。
+4. 按铃在 goalstep 下另跑 2 模型 × 50 = 100 场。
+5. 立即重规划、逐动作锁存、执行 50 步、r0 噪声、主表同场景，都沿用已批准的设置。
+
+**砍掉的场次**
+- B0 的 stepcmd 和 goalstep 全部不做（B0 跟随能力已由 reorder 和 E0 覆盖）。B0 的 taskcmd 只保留前 20 场用来核对主表。
+- 改顺序的交接积木已确认剔除。
+
+**优先级（A100-2 七卡，A100-3 跑 LIBERO）**
+1. 正在跑的改顺序积木（6 个模型任务）；
+2. goalstep 400 + 按铃 100；
+3. taskcmd 每格补到 50；
+4. LIBERO 训练结束后，A100-3 八卡做 LIBERO 评测：官方 base 和双路各 40 任务 × 10 场，同协议同场景，先 base 后双路。
+
+**读法（预先写定）**
+- goalstep 下双路差距比 taskcmd 明显收窄（交互项 CI 不含 0）：掉点靠外部步骤调度可缓解，论文写"长程隐式规划是短板，接规划器可补"。
+- 差距不变：短板在执行链路里，不在规划，局限如实写。
+- 两个模型在 goalstep 下都远差于 taskcmd：说明步骤级命令对两个模型都是分布外，这一步的结论只写"只追加步骤命令不改善执行"，不写成规划器的价值。
+
+**收口**：本批之后不再新增机制实验，直接重定论文主线和写正文。
+
+## Claude 2026-11-18：步骤切换器按专家绝对位姿判定是根本缺陷，改为语义判定
+<!-- claude-semantic-step-gate-20261118 -->
+
+**核对结果（runs_contact_v2 前约 12 场 + stepcmd 原 500 场，Claude 直接读 result.json / step_state_trace.json）**
+- 改顺序 first_grasp 可信，不受 k 影响，分母就是全部完成场次，没有抓空：
+  - 叠三块：B0 0/12，普通 12/12，双路 11/11。B0 的 12 次全部抓错，其中 9 次抓的是红块（默认第一块）。
+  - RGB：B0 2/13，普通 12/12，双路 12/12。B0 有 10 次抓红块。
+- 但 changed_success 三个模型都接近 0。CF 模型几乎都卡在 k=2，也就是"place the blue block in the middle of the table"。蓝块离专家放的绝对位置差 4.0–27 cm，中位约 8 cm，而 TOL 是 4 cm。叠放和排序只要求块之间的相对位置，把底块放偏 8 cm，任务语义上完全没问题，可切换器不放行，后面整串命令都发不出去，所以 changed_success 结构性地只能是 0。
+- stepcmd 原 500 场也是同一个问题。失败场次卡住的步骤：
+  - 积木：place 20–32 场、lift 9–19 场；
+  - 瓶子：grasp 17–28 场。按 step_success，物体没移动时，抓取要求末端距离专家末端 4 cm 以内，在瓶身别的高度抓住也算失败。
+  切换器一卡住，模型就一直拿着过期的命令。这就是 stepcmd 远低于 taskcmd 的主要原因。taskcmd 不经过切换器，不受影响。
+
+**改法：切换只看语义谓词，不再比专家的绝对位姿**（复用 semantics.py contact_entities_v2）
+- grasp X（arm A）：A 夹爪闭合，并且 A 的两个手指实体都接触 X。
+- lift X：X 被 A 夹持，并且 z 比本步开始时高 ≥ 4 cm。
+- place X on Y：X 在 Y 正上方（xy < 3 cm，z 高出约一个块高），A 已松开。
+- place X next to Y / in the middle：X 放在桌面上（z 在桌面块高 ±1 cm），A 已松开，X 静止。"in the middle"只要求 |x| < 0.12，"next to" 只要求与 Y 的 xy 距离 < 15 cm。
+- raise / move back：A 已松开，末端 z 比本步开始时高 ≥ 4 cm；或者 30 个动作以内自动放行。
+- press 铃：按 claude-stepcmd-goal-plus-step-20261118 的真实接触判定。
+- 双瓶类同一步里有两只手：两只手的 grasp 都满足才前进。
+- 最终成功不变，仍然是 check_success，或者改顺序用 changed_sequence_success。
+
+**验收**
+- 专家回放每任务 10 场，必须全部走完。
+- 再拿现有的模型轨迹离线核对一遍：每场记录"旧判定卡住、但新谓词为真"的步数。这只用来描述，不用来改成绩。
+
+**派工**
+- 改顺序当前批次继续跑到 50 场，first_grasp 作为正式结果。旧切换器下的 changed_success 标为无效，保留原件。
+- 改顺序（积木两任务 × 3 模型）和 goalstep（4 任务 × 普通 / 双路 + 按铃）都换成语义切换器后再跑。原来的 stepcmd 500 场保留，标为"绝对位姿切换器"，不进论文。
+- goalstep 等语义切换器通过验收后再开。LIBERO 不动。
+
+## Claude 2026-11-18：语义切换器两处补充
+<!-- claude-semantic-step-gate-addendum-20261118 -->
+- "place X next to Y / in the middle"：不再限制区域，只要求 X 落在桌面上（z 以本场 X 的初始 z 为基准 ±1.5 cm）、A 已松开、X 静止。放得对不对由最终语义判定，切换器只负责判断"这一步做完了"。这条替代原来的 |x|<0.12 和"距离 Y < 15 cm"。
+- 所有和高度有关的阈值（lift 的 Δz、桌面高度），都以本场景的初始值或本步开始时的快照为基准，不写死绝对 z。
+- 其余按 claude-semantic-step-gate-20261118 执行。
+
+## 2026-11-18 语义切换器实现与派工
+<!-- gpt-semantic-step-implementation-20261118 -->
+
+新代码 eval/semantic_step_gate_20261118。旧 runs_contact_v2 六格继续跑满，每格 50 场，仅 first_grasp 有效。旧 changed_success 标为“旧切换器，无效”；原 stepcmd 500 场为绝对位姿切换器。旧排队中的 B0 stepcmd 已撤销，正在跑的六个模型 worker 未收信号。
+
+A100-2 GPU7 开始三任务各十场专家回放，运行回执 validation/semantic_step_gate_20261118/EXPERT_STARTED.json。每个命令片段最多 50 动作，每推进一步即重规划；goalstep 同时给原目标和当前步骤，taskcmd 固定 50。两瓶末步 move_onto 沿用持物到位，按铃 hover 按指定手接近铃顶；正式按铃完成要求指定手真实触顶。专家不过即停新模型派工；通过后依次派新改序、goalstep、taskcmd，已有 taskcmd 每格 20 场复用。LIBERO 原队列继续。
+
+当前模型、专家、场景配对区间与失效标记见 docs/SEMANTIC_STEP_GATE_20261118.md；逐场离线判定及缺证见 validation/semantic_step_gate_20261118/OFFLINE_REPORT.json。
