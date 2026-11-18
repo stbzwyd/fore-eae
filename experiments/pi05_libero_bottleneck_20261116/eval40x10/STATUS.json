@@ -1,15 +1,19 @@
 {
   "status": "WAIT_TRAINING_COMPLETE",
   "model": null,
+  "dispatch_order": [
+    "bottleneck",
+    "official"
+  ],
   "completed": {
-    "official": 0,
-    "bottleneck": 0
+    "bottleneck": 0,
+    "official": 0
   },
   "successes": {
-    "official": 0,
-    "bottleneck": 0
+    "bottleneck": 0,
+    "official": 0
   },
   "worker_pids": {},
-  "controller_pid": 1589243,
-  "utc": "2026-11-18T12:23:53.967208+00:00"
+  "controller_pid": 1605824,
+  "utc": "2026-11-18T12:45:07.592806+00:00"
 }

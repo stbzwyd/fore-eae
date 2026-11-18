@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-18T12:43:07.450405+00:00",
+  "status": "WAIT_TRAINING_COMPLETE",
+  "prior_pid": 1589243,
+  "controller_pid": 1605824,
+  "prior_order": [
+    "official",
+    "bottleneck"
+  ],
+  "dispatch_order": [
+    "bottleneck",
+    "official"
+  ],
+  "completed": {
+    "bottleneck": 0,
+    "official": 0
+  },
+  "comparison_report_after_each_arm": "eval40x10/RESULTS.md",
+  "official_checkpoint": "/data/yandong.wang/workspace/fore/checkpoints/pi05_libero_official"
+}

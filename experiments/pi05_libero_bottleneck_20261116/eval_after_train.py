@@ -1,4 +1,4 @@
-"""Finite 40x10 LIBERO handoff on A100-3. Eight shards, official then bottleneck."""
+"""Finite 40x10 LIBERO handoff on A100-3. Eight shards, bottleneck then official."""
 import dataclasses
 from datetime import datetime, timezone
 import fcntl
@@ -14,7 +14,7 @@ import time
 from finite_chain import HERE, PYTHON, acquire, read
 
 OUT = HERE / 'eval40x10'
-MODELS = ('official', 'bottleneck')
+MODELS = ('bottleneck', 'official')
 SIM_PYTHON = HERE.parents[3] / 'shared/envs/libero-a100/bin/python'
 FINAL = HERE / 'checkpoints/pi05_libero_bottleneck/bn32x32_base_s42_30k/30000'
 
@@ -25,7 +25,7 @@ def status(stage, model=None, workers=None, **extra):
         completed[name] = len(rows)
         successes[name] = sum(row['success'] for row in rows)
     workers = workers or {}
-    value = dict(status=stage, model=model, completed=completed, successes=successes,
+    value = dict(status=stage, model=model, dispatch_order=list(MODELS), completed=completed, successes=successes,
                  worker_pids={gpu: job.pid for gpu,job in workers.items() if job.poll() is None},
                  controller_pid=os.getpid(), utc=datetime.now(timezone.utc).isoformat(), **extra)
     tmp = OUT / 'STATUS.tmp'
@@ -111,8 +111,11 @@ def wait_for_training():
         raise FileNotFoundError(FINAL/'_CHECKPOINT_METADATA')
 
 def evaluate(handles):
+    from eval_libero_scores import write
+
     for model in MODELS:
         if status('RUNNING',model)[model] == 400:
+            write(out=OUT)
             continue
         jobs = {}
         for gpu in range(8):
@@ -130,6 +133,7 @@ def evaluate(handles):
         failed = {g:p.returncode for g,p in jobs.items() if p.returncode}
         if failed or status('RUNNING',model)[model] != 400:
             raise RuntimeError(f'{model} incomplete. Exit codes {failed}. See per-shard logs.')
+        write(out=OUT)
     status('COMPLETE')
 
 def watch():

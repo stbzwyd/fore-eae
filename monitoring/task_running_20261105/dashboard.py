@@ -950,16 +950,16 @@ def render(snapshot, now=None):
                 started='见本轮日志', eta='待实测步速', observed=beijing(ls.get('utc'))))
     libero_eval = read(libero_root/'eval40x10/STATUS.json')
     eval_phase = libero_eval.get('status')
-    title = 'LIBERO 标准评测 · 官方 π0.5 与双路'
+    title = 'LIBERO 标准评测 · 双路优先，随后官方 π0.5'
     if eval_phase in ('WAIT_TRAINING_COMPLETE', 'WAIT_EIGHT_FREE_A100'):
         why = ('等待双路训练写出最终 checkpoint' if eval_phase == 'WAIT_TRAINING_COMPLETE'
                else '训练已结束，等待 A100-3 八张卡释放')
-        waits.append([title, why, '两模型同场景，各40任务×10场', beijing(libero_eval.get('utc'))])
+        waits.append([title, why, '双路400场出公开分数对照，随后官方权重复测同400场', beijing(libero_eval.get('utc'))])
     elif eval_phase == 'RUNNING':
         done = libero_eval.get('completed', {})
         row = dict(host='a100-3', gpu='0,1,2,3,4,5,6,7', workload='eval', name=title,
                    purpose='同一批初始状态、同一执行协议比较标准任务成功率',
-                   progress=f"官方 {done.get('official', 0)}/400，双路 {done.get('bottleneck', 0)}/400",
+                   progress=f"双路 {done.get('bottleneck', 0)}/400，官方 {done.get('official', 0)}/400",
                    started='见评测回执', eta='按实际完成场景更新', observed=beijing(libero_eval.get('utc')))
         (running if age(libero_eval.get('utc'), now)<=MAX_AGE else uncertain).append(row)
     elif eval_phase == 'FAILED':
