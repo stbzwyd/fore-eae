@@ -193,6 +193,8 @@ def collect():
     report=summary()
     atomic(OUT/"REPORT.json",report)
     write_markdown(report)
+    from record_acceptance import record_finished
+    record_finished(report)
     return report
 
 

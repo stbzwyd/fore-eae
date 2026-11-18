@@ -1,0 +1,274 @@
+{
+  "scene": {
+    "task": "blocks_ranking_rgb",
+    "episode": 4,
+    "seed": 100004,
+    "language": "Pick up red block, green block, and blue block in sequence and position them in a left-to-right row."
+  },
+  "pass_gate": true,
+  "task_success": true,
+  "official_first_success": {
+    "command": 414,
+    "k_before_action": 10
+  },
+  "k_after_first_success_action": 10,
+  "original_step_limit": 1200,
+  "commands": 436,
+  "expert_action_count": 436,
+  "steps_sha256": "ca93ca2803cf912dad2744b06ea0028b9687c3b89529f5a46c55f6a286f829c9",
+  "actions_sha256": "1ec3bdbb75ac1ea0bc5c33cfa4792ed503e84dc62a3176e42c6aa2a35dd6da1e",
+  "max_k": 12,
+  "total_steps": 12,
+  "step_events": [
+    {
+      "step": 0,
+      "commands": 61,
+      "caption": "grasp the red block with the left arm",
+      "checks": [
+        {
+          "verb": "grasp",
+          "arm": "left",
+          "object": "block1",
+          "finger_count": 2,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "commands": 79,
+      "caption": "lift the red block with the left arm",
+      "checks": [
+        {
+          "verb": "lift",
+          "arm": "left",
+          "object": "block1",
+          "finger_count": 2,
+          "object_dz_m": 0.04650437831878662,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true,
+            "lifted_4cm": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "commands": 127,
+      "caption": "place the red block in the middle of the table with the left arm",
+      "checks": [
+        {
+          "verb": "place",
+          "arm": "left",
+          "object": "block1",
+          "z_from_scene_start_m": 0.0,
+          "consecutive_still_actions": 5,
+          "checks": {
+            "released": true,
+            "on_table": true,
+            "five_still_actions": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "commands": 142,
+      "caption": "raise the left arm",
+      "checks": [
+        {
+          "verb": "raise",
+          "arm": "left",
+          "object": "block1",
+          "opened": true,
+          "end_effector_dz_m": 0.04555541276931763,
+          "age_actions": 15,
+          "timeout_reached": false,
+          "checks": {
+            "released_and_raised_or_timeout": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "commands": 209,
+      "caption": "grasp the green block with the right arm and move the left arm back",
+      "checks": [
+        {
+          "verb": "grasp",
+          "arm": "right",
+          "object": "block2",
+          "finger_count": 2,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true
+          },
+          "ready": true
+        },
+        {
+          "verb": "retract",
+          "arm": "left",
+          "object": null,
+          "opened": true,
+          "end_effector_dz_m": -0.019230544567108154,
+          "age_actions": 67,
+          "timeout_reached": true,
+          "checks": {
+            "released_and_raised_or_timeout": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "commands": 227,
+      "caption": "lift the green block with the right arm",
+      "checks": [
+        {
+          "verb": "lift",
+          "arm": "right",
+          "object": "block2",
+          "finger_count": 2,
+          "object_dz_m": 0.04920399188995361,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true,
+            "lifted_4cm": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "commands": 277,
+      "caption": "place the green block next to the red block with the right arm",
+      "checks": [
+        {
+          "verb": "place",
+          "arm": "right",
+          "object": "block2",
+          "z_from_scene_start_m": -1.7881393432617188e-07,
+          "consecutive_still_actions": 5,
+          "checks": {
+            "released": true,
+            "on_table": true,
+            "five_still_actions": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "commands": 292,
+      "caption": "raise the right arm",
+      "checks": [
+        {
+          "verb": "raise",
+          "arm": "right",
+          "object": "block2",
+          "opened": true,
+          "end_effector_dz_m": 0.048580825328826904,
+          "age_actions": 15,
+          "timeout_reached": false,
+          "checks": {
+            "released_and_raised_or_timeout": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "commands": 346,
+      "caption": "grasp the blue block with the right arm",
+      "checks": [
+        {
+          "verb": "grasp",
+          "arm": "right",
+          "object": "block3",
+          "finger_count": 2,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "commands": 363,
+      "caption": "lift the blue block with the right arm",
+      "checks": [
+        {
+          "verb": "lift",
+          "arm": "right",
+          "object": "block3",
+          "finger_count": 2,
+          "object_dz_m": 0.040224432945251465,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true,
+            "lifted_4cm": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "commands": 417,
+      "caption": "place the blue block next to the green block with the right arm",
+      "checks": [
+        {
+          "verb": "place",
+          "arm": "right",
+          "object": "block3",
+          "z_from_scene_start_m": 2.384185791015625e-07,
+          "consecutive_still_actions": 5,
+          "checks": {
+            "released": true,
+            "on_table": true,
+            "five_still_actions": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "commands": 432,
+      "caption": "raise the right arm",
+      "checks": [
+        {
+          "verb": "raise",
+          "arm": "right",
+          "object": "block3",
+          "opened": true,
+          "end_effector_dz_m": 0.04940652847290039,
+          "age_actions": 15,
+          "timeout_reached": false,
+          "checks": {
+            "released_and_raised_or_timeout": true
+          },
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "blocked_step": null,
+  "gate_version": "semantic_step_gate_20261118_v1",
+  "contact_version": "contact_entities_v2"
+}

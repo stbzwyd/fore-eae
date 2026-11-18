@@ -12291,3 +12291,8 @@ stepcmd普通/双路：RGB8/4，叠三块12/4，多样瓶29/17，双瓶31/25，�
 A100-2 GPU7 开始三任务各十场专家回放，运行回执 validation/semantic_step_gate_20261118/EXPERT_STARTED.json。每个命令片段最多 50 动作，每推进一步即重规划；goalstep 同时给原目标和当前步骤，taskcmd 固定 50。两瓶末步 move_onto 沿用持物到位，按铃 hover 按指定手接近铃顶；正式按铃完成要求指定手真实触顶。专家不过即停新模型派工；通过后依次派新改序、goalstep、taskcmd，已有 taskcmd 每格 20 场复用。LIBERO 原队列继续。
 
 当前模型、专家、场景配对区间与失效标记见 docs/SEMANTIC_STEP_GATE_20261118.md；逐场离线判定及缺证见 validation/semantic_step_gate_20261118/OFFLINE_REPORT.json。
+
+## 语义步骤切换器专家回放 PASS
+<!-- gpt-semantic-step-expert-pass-20261118 -->
+
+stack_blocks_three 10/10 场（要求 10），blocks_ranking_rgb 10/10 场（要求 10），pick_diverse_bottles 10/10 场（要求 10）。逐动作判定、旧轨迹复判和模型派工见 docs/SEMANTIC_STEP_GATE_20261118.md。

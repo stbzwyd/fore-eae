@@ -86,6 +86,8 @@ def rollout(env, video, official, client, meta, config, scene, out):
                     call.update(replan_at_command=len(commands),
                                 discarded_tail=50 - (len(commands)-call['command_index']))
                     break
+            atomic(root/'PROGRESS.json',dict(utc=now(),task=task,model=model,condition=condition,
+                   episode=episode,executed_actions=len(commands),calls=len(calls),step_index=monitor.k))
         movie = recorder.finish(out/'evaluation.mp4')
         recorder = None
     finally:

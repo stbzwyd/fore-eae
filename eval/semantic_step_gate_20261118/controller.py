@@ -45,6 +45,7 @@ def run_stage(condition, pool):
     pending = [cell for cell in cells(condition) if not read(directory(*cell)/'COMPLETE.json').get('complete')]
     live = {}
     errors = []
+    reported = 0
     while pending or live:
         for cell,(proc,fds,log) in list(live.items()):
             code = proc.poll()
@@ -96,6 +97,9 @@ def run_stage(condition, pool):
                 break
         atomic(OUT/'STATUS.json',dict(utc=now(),status='RUNNING' if not errors else 'DRAINING_AFTER_ERROR',
                stage=condition,running={'/'.join(c):v[0].pid for c,v in live.items()},pending=pending,errors=errors))
+        if time.monotonic()-reported >= 240:
+            refresh()
+            reported = time.monotonic()
         if legacy_done():
             offline_final()
         if live or pending:

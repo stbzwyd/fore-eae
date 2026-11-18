@@ -1,0 +1,120 @@
+{
+  "scene": {
+    "task": "pick_diverse_bottles",
+    "episode": 9,
+    "seed": 100023,
+    "language": "Take the green bottle and the red bottle together, one per arm."
+  },
+  "pass_gate": true,
+  "task_success": true,
+  "official_first_success": {
+    "command": 107,
+    "k_before_action": 2
+  },
+  "k_after_first_success_action": 3,
+  "original_step_limit": 400,
+  "commands": 124,
+  "expert_action_count": 124,
+  "steps_sha256": "2b9d611df2359fa91a5a9126d891b116fe31a12366287d3573c7679e4705334b",
+  "actions_sha256": "ad8790f61e7a2121b4d405164e5a2aea69e64580f21d53c277c06dbfa3a87223",
+  "max_k": 3,
+  "total_steps": 3,
+  "step_events": [
+    {
+      "step": 0,
+      "commands": 69,
+      "caption": "grasp the left bottle with the left arm and grasp the right bottle with the right arm",
+      "checks": [
+        {
+          "verb": "grasp",
+          "arm": "left",
+          "object": "bottle1",
+          "finger_count": 2,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true
+          },
+          "ready": true
+        },
+        {
+          "verb": "grasp",
+          "arm": "right",
+          "object": "bottle2",
+          "finger_count": 2,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "commands": 86,
+      "caption": "lift the left bottle with the left arm and lift the right bottle with the right arm",
+      "checks": [
+        {
+          "verb": "lift",
+          "arm": "left",
+          "object": "bottle1",
+          "finger_count": 2,
+          "object_dz_m": 0.0412367582321167,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true,
+            "lifted_4cm": true
+          },
+          "ready": true
+        },
+        {
+          "verb": "lift",
+          "arm": "right",
+          "object": "bottle2",
+          "finger_count": 2,
+          "object_dz_m": 0.05238825082778931,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true,
+            "lifted_4cm": true
+          },
+          "ready": true
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "commands": 107,
+      "caption": "move the left bottle to the middle of the table with the left arm and move the right bottle to the middle of the table with the right arm",
+      "checks": [
+        {
+          "verb": "move_onto",
+          "arm": "left",
+          "object": "bottle1",
+          "finger_count": 2,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true,
+            "bottles_at_native_goal": true
+          },
+          "ready": true
+        },
+        {
+          "verb": "move_onto",
+          "arm": "right",
+          "object": "bottle2",
+          "finger_count": 2,
+          "checks": {
+            "closed": true,
+            "both_fingers_touch": true,
+            "bottles_at_native_goal": true
+          },
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "blocked_step": null,
+  "gate_version": "semantic_step_gate_20261118_v1",
+  "contact_version": "contact_entities_v2"
+}

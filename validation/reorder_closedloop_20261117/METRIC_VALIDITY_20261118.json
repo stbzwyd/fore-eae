@@ -1,0 +1,18 @@
+{
+  "source": "claude-semantic-step-gate-20261118",
+  "applies_to": "runs_contact_v2",
+  "tasks": [
+    "stack_blocks_three",
+    "blocks_ranking_rgb"
+  ],
+  "formal_metrics": [
+    "first_grasp"
+  ],
+  "denominator": "all completed episodes, including episodes with no observed first grasp",
+  "changed_sequence_success": {
+    "label": "旧切换器，无效",
+    "use_for_model_comparison": false
+  },
+  "raw_results": "retained",
+  "current_report": "../../docs/SEMANTIC_STEP_GATE_20261118.md"
+}

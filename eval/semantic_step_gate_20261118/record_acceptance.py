@@ -32,5 +32,37 @@ def record():
         f.seek(0)
         if marker not in f.read():
             f.write(f"\n## 语义步骤切换器专家回放 {verdict}\n{marker}\n\n{counts}{reason}。逐动作判定、旧轨迹复判和模型派工见 docs/SEMANTIC_STEP_GATE_20261118.md。\n")
+
+
+def record_finished(report):
+    from suite import atomic
+    rows = report['rows']
+    for group, selected in [('legacy_first_grasp',[r for r in rows if r['condition']=='reorder_contact_v2']),
+                            ('semantic_suite',[r for r in rows if r['condition']!='reorder_contact_v2'])]:
+        done = OUT/(group+'.REGISTERED.json')
+        if done.exists() or not selected or any(r['completed']!=r['planned'] for r in selected):
+            continue
+        snapshot = OUT/(group+'.FINAL.json')
+        if not snapshot.exists():
+            conditions = {r['condition'] for r in selected}
+            atomic(snapshot, dict(utc=report['utc'],rows=selected,comparisons=[c for c in report['comparisons'] if c['condition'] in conditions]))
+        sys.path.insert(0,str(E/'eval'))
+        import results_ledger_20261030 as ledger
+        inputs = [dict(evaluation_id=f"semantic-20261118-{r['condition']}-{r['model']}-{r['task']}",
+                       name=f"{r['condition']} {r['model']} {r['task']}",status='COMPLETE',seed='r0',
+                       eval_machine='A100-2',eval_batch=group,eval_set_n=f"{r['completed']}/50",
+                       data_change=r['condition'],sources=[str(snapshot)],
+                       whole={k:r[k] for k in ('official','first_grasp','changed_success','default_success','grasp_compliant','planned_grasp_events') if k in r},
+                       verdict='旧批只计 first_grasp，changed_success 旧切换器无效' if group=='legacy_first_grasp' else '语义门限与同场景配对报告见总表',
+                       observed_utc=report['utc']) for r in selected]
+        ledger.append(inputs)
+        marker = '<!-- gpt-semantic-final-'+group+'-20261118 -->'
+        with (E/'docs/G4_PROGRESS.md').open('a+') as f:
+            fcntl.flock(f,fcntl.LOCK_EX)
+            f.seek(0)
+            if marker not in f.read():
+                f.write(f"\n## {group} 全部完成\n{marker}\n\n{len(selected)} 格，每格 50 场。逐任务数字、配对区间和步骤停留分布见 docs/SEMANTIC_STEP_GATE_20261118.md。\n")
+        atomic(done,dict(utc=now(),snapshot=str(snapshot)))
+
 if __name__=='__main__':
     record()
