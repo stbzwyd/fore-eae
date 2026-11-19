@@ -1248,10 +1248,17 @@ def once():
         value = collect()
         atomic(RUNTIME/'SNAPSHOT.json', value)
         atomic(BOARD, render(value))
+        try:
+            from sync_fore_log import refresh
+            log_refresh = {'documents': refresh()}
+        except Exception as exc:
+            # Keep the operations board available if a report fails to publish.
+            log_refresh = {'error': str(exc)}
+            print(f'FORE document refresh failed: {exc}', file=sys.stderr, flush=True)
         old = read(RUNTIME/'REFRESH.json')
         receipt = dict(status='REFRESHED', utc=utc(), sequence=old.get('sequence', 0)+1,
                        path=str(BOARD), interval_seconds=INTERVAL, pid=os.getpid(),
-                       remote_calls_per_refresh=1, gpu_jobs_started=0)
+                       remote_calls_per_refresh=1, gpu_jobs_started=0, fore_log=log_refresh)
         atomic(RUNTIME/'REFRESH.json', receipt)
         with (RUNTIME/'REFRESHES.jsonl').open('a') as stream:
             stream.write(json.dumps(receipt)+'\n')
