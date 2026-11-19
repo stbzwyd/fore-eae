@@ -19,6 +19,7 @@ INTERVAL = 300
 MAX_AGE = 600
 sys.path.insert(0, str(E/'eval/gpu_pool_20261104'))
 import admission
+import status_transport
 import probe
 import coverage_probe
 
@@ -131,8 +132,8 @@ def eta(job, now):
 
 
 def get_remote():
-    # Reuse the single existing SSH request; the new shared-data probe does not
-    # spawn another connection, execute nvidia-smi, or launch any workloads.
+    # Collect native and shared task files in one target payload. Transport
+    # fallback is handled separately; this probe never launches GPU workloads.
     code = ('import json\n'
         "native = {'__name__': 'native_dashboard_probe'}\n"
         'exec('+repr((HERE/'probe.py').read_text())+', native)\n'
@@ -151,10 +152,8 @@ def get_remote():
         repr('/home/yandong.wang/a100root'+str(E))+', rel="training/nocf_20261110")\n'
         'print(json.dumps(result, ensure_ascii=False))\n')
     command = ['python3', '-c', code]
-    argv = ['/home/yandong.wang/.local/bin/fore-remote', 'h20-4', '--purpose', 'status',
-            '--command', shlex.join(command)]
     try:
-        result = subprocess.run(argv, capture_output=True, text=True, timeout=45)
+        result = status_transport.run_status('h20-4', command, timeout=45)
         if result.returncode:
             raise RuntimeError(result.stderr[-800:])
         value = json.loads(result.stdout)
@@ -672,7 +671,7 @@ def render(snapshot, now=None):
     coverage = {}
     for host, native in snapshot.get('native', {}).items():
         fresh = age(native.get('observed_utc'), now) <= MAX_AGE and not native.get('connection_error')
-        coverage[host] = ('实时读取' if fresh else '读取失败/过期；不能确认任务仍在运行')
+        coverage[host] = ('任务文件读取成功' if fresh else '任务文件读取失败/过期') + '（最近成功 '+beijing(native.get('observed_utc'))+'）'
         for job in native.get('jobs', []):
             p = job.get('progress', {})
             if job.get('status') != 'RUNNING' or p.get('complete') is True:
@@ -983,6 +982,25 @@ def render(snapshot, now=None):
             (running if workers and age(stamp, now) <= MAX_AGE else uncertain).append(row)
         elif stage != 'COMPLETE':
             waits.append([title, stage, plus.get('error') or plus_progress, beijing(stamp)])
+    wrist = read(E/'training/supplement_20261119/runtime/QUEUE_STATUS.json')
+    if wrist:
+        status, stage, stamp = wrist['status'], wrist['stage'], wrist['utc']
+        title = '腕部视觉补充 · ' + stage
+        if status == 'RUNNING':
+            step = wrist.get('metrics', {}).get('step', 0)
+            target = 50 if stage == 'T3_smoke' else 3000
+            progress = f"{step}/{target} 步" if step else "初始化、首批数据与编译"
+            if stage == 'T1_T2':
+                progress = '固定观测恒等和腕部切片检查'
+            estimated = eta(dict(started_utc=wrist['start_utc'], progress=dict(episodes=step, expected=target)), now) if step >= 100 else '等待实测步速'
+            row = dict(host='a100-1', gpu=','.join(map(str, wrist['cards'])), name=title,
+                       workload='诊断' if stage in ('T1_T2','T3_smoke') else 'train',
+                       purpose='检验腕部图像能否改善双路的相对放置，对照使用同配方续训',
+                       progress=progress, started=beijing(wrist['start_utc']), eta=estimated,
+                       observed=beijing(stamp))
+            (running if age(stamp, now) <= MAX_AGE else uncertain).append(row)
+        elif status in ('FAILED','WAIT_FREE_GPU'):
+            waits.append([title, status, wrist.get('error',''), beijing(stamp)])
     # User-authorized inference batches, shared A100 receipts (2026-11-16).
     for area in ('bigdiff_rep1_20261116', 'sibling_swap_probe_20261116'):
         root = E/'validation'/area
@@ -1198,15 +1216,25 @@ def render(snapshot, now=None):
     if download_rows:
         lines += ['', '## 正在进行的模型下载', '', '| 集群 | 模型 | 状态 | 进度 | 目的 | 心跳（北京） |', '|---|---|---|---|---|---|']
         for row in download_rows:lines.append('| '+' | '.join(esc(v) for v in row)+' |')
-    lines += ['', '## 七台机器的读取状态', '', '| 机器 | 新作业时段（北京） | 空卡快照 | 最近读取（北京） | 读取状态 |', '|---|---|---|---|---|']
+    lines += ['', '## 七台机器的读取状态', '', '| 机器 | 新作业时段（北京） | 空卡快照 | 最近探测（北京） | 读取状态 |', '|---|---|---|---|---|']
     for host in admission.HOSTS:
         value = fleet.get('hosts', {}).get(host, {})
-        fresh = value.get('status') == 'OK' and age(value.get('utc'), now) <= MAX_AGE
-        idle = value.get('gpu', {}).get('idle_gpu_indices')
+        gpu = value.get('gpu', {})
+        idle = gpu.get('idle_gpu_indices')
+        sampled = gpu.get('utc') or value.get('utc')
+        # Fleet validates the host and GPU/process sample before publishing OK.
+        # Older snapshots need not contain a redundant full card list here.
+        valid = (value.get('status') == 'OK' and isinstance(idle, list)
+                 and gpu.get('validated') is not False and gpu.get('process_query_ok') is not False)
+        fresh = valid and age(sampled, now) <= MAX_AGE and age(value.get('utc'), now) <= MAX_AGE
         mode = admission.decision(host_key=host).get('mode')
-        text = coverage.get(host, '节点快照正常' if fresh else '过期/连接失败，不能判断空卡')
+        text = 'GPU读取成功' if fresh else 'GPU快照过期，空卡未知' if valid else 'GPU读取未确认，空卡未知'
+        if not valid and 'Agent handshake timeout' in value.get('stderr', ''):
+            text = 'SSH 通道握手超时，空卡未知'
+        if host in coverage:
+            text += '；'+coverage[host]
         lines.append('| '+' | '.join(esc(v) for v in [host, '全天' if mode=='all_day' else '暂停新派工' if mode=='paused' else '22:00–08:00',
-            (','.join(map(str,idle)) or '无') if fresh and idle is not None else '未知', beijing(value.get('utc')),text])+' |')
+            (','.join(map(str,idle)) or '无') if fresh else '未知', beijing(sampled),text])+' |')
     lines += ['', '空卡仅指没有GPU计算进程且显存≤256MiB；低利用率不等于空闲。均速结束时间只作排期参考，后续任务复杂度可能改变耗时。', '',
               '历史记录：[实验总账](https://github.com/stbzwyd/fore-eae/blob/main/docs/RESULTS_LEDGER.md) · [运行与决策日志](https://github.com/stbzwyd/fore-eae/blob/main/docs/G4_PROGRESS.md)。', '',
               '生成器：`monitoring/task_running_20261105/dashboard.py`。本文件不是启动/停止任务的控制文件。', '']

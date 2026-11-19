@@ -1,0 +1,211 @@
+{
+  "status": "REGISTERED",
+  "machine": "a100-1",
+  "arms": [
+    "sup_s42",
+    "ctrl_s42"
+  ],
+  "source_model": "scaleup_20261104_bottleneck_s42/9000",
+  "final_checkpoint_step": 3000,
+  "whole_task": {
+    "replicate": 0,
+    "episode_indices": [
+      0,
+      99
+    ],
+    "task_count": 12,
+    "scenes_per_task": 100,
+    "total_across_two_arms": 2400,
+    "source_contract": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/official_eval_contract.json",
+    "source_contract_sha256": "2a632413ff3f2edcb9715a63eabed512757aaaf717e4845863003cdf919aebd3",
+    "action_horizon": 50,
+    "execute_steps": 50,
+    "denoise_steps": 10,
+    "tasks": {
+      "stack_blocks_three": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/stack_blocks_three.json",
+        "sha256": "d08bbe136174578af5202584b44b52961ad44a43aeb7b7d84585df0780e714dc",
+        "historical_r0": {
+          "B0": 60,
+          "expanded_plain": 55,
+          "expanded_bn": 24
+        }
+      },
+      "blocks_ranking_rgb": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/blocks_ranking_rgb.json",
+        "sha256": "f0a77b6d138418690a6ed5186d50a52ff7c84e4fecc81253952cb8c4fdabd48b",
+        "historical_r0": {
+          "B0": 77,
+          "expanded_plain": 71,
+          "expanded_bn": 44
+        }
+      },
+      "pick_diverse_bottles": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/pick_diverse_bottles.json",
+        "sha256": "2ccf8fc83bbdffb7d9e79f216abc3f305ec1b4a42d09fcacf401715abfbf28bf",
+        "historical_r0": {
+          "B0": 59,
+          "expanded_plain": 72,
+          "expanded_bn": 51
+        }
+      },
+      "stack_blocks_two": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/stack_blocks_two.json",
+        "sha256": "a03d1e62e3f4abad98151678fffec835d771e751ac076cba59221c0cee310558",
+        "historical_r0": {
+          "B0": 90,
+          "expanded_plain": 89,
+          "expanded_bn": 70
+        }
+      },
+      "pick_dual_bottles": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/pick_dual_bottles.json",
+        "sha256": "aa1f18bbf7160306a7d87a5969cf0a36f594d75a5233179475751a9adc56fd2b",
+        "historical_r0": {
+          "B0": 68,
+          "expanded_plain": 81,
+          "expanded_bn": 64
+        }
+      },
+      "move_pillbottle_pad": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/move_pillbottle_pad.json",
+        "sha256": "99e4b389490f127d28e3acbff7a50e9e759ee0998a1c7239ed3dca735415241e",
+        "historical_r0": {
+          "B0": 46,
+          "expanded_plain": 56,
+          "expanded_bn": 42
+        }
+      },
+      "handover_block": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/handover_block.json",
+        "sha256": "289abada2c8a1a7112481244ced90eb34af7f6c47c68cf004469c7124a0795d8",
+        "historical_r0": {
+          "B0": 53,
+          "expanded_plain": 64,
+          "expanded_bn": 51
+        }
+      },
+      "handover_mic": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/handover_mic.json",
+        "sha256": "1c390aac708453d63f07fa5a6d1a95298e6e8370de7bdcbdd59cac6a0e4534ef",
+        "historical_r0": {
+          "B0": 98,
+          "expanded_plain": 96,
+          "expanded_bn": 84
+        }
+      },
+      "click_bell": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/click_bell.json",
+        "sha256": "bc7a3e88816a69e00f2c697afa68413eecfe0c0ff673546d542f9d74f968fbda",
+        "historical_r0": {
+          "B0": 48,
+          "expanded_plain": 37,
+          "expanded_bn": 66
+        }
+      },
+      "place_cans_plasticbox": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/place_cans_plasticbox.json",
+        "sha256": "a4a2a4ab89d1a967ac32c6850baf534c6251c7e090adddb0af116be87a9e3add",
+        "historical_r0": {
+          "B0": 48,
+          "expanded_plain": 33,
+          "expanded_bn": 72
+        }
+      },
+      "press_stapler": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/press_stapler.json",
+        "sha256": "85074cb6896311ec14d25144b5d1d80f3492dad5d510df0f3c0f814b96163e72",
+        "historical_r0": {
+          "B0": 85,
+          "expanded_plain": 71,
+          "expanded_bn": 83
+        }
+      },
+      "stack_bowls_three": {
+        "panel_path": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/evaluation/checkpoint030000_all50_100/scene_panels/clean/stack_bowls_three.json",
+        "sha256": "202fc80d177ba1062a39b95325563c526e95dfc6ed870ea3b392dcd3900fd9af",
+        "historical_r0": {
+          "B0": 77,
+          "expanded_plain": 60,
+          "expanded_bn": 70
+        }
+      }
+    }
+  },
+  "held8": {
+    "replicate": 0,
+    "panels": [
+      "arm",
+      "object_endpoint",
+      "grasp_push"
+    ],
+    "historical_plain_fractions": {
+      "arm": 1.0,
+      "object_endpoint": 0.5769230769230769,
+      "grasp_push": 0.44545454545454544
+    },
+    "descriptors": {
+      "adjust_bottle": {
+        "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_plain_adjust_bottle_r0.json",
+        "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_bn_adjust_bottle_r0.json"
+      },
+      "place_shoe": {
+        "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_plain_place_shoe_r0.json",
+        "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_bn_place_shoe_r0.json"
+      },
+      "place_object_stand": {
+        "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_plain_place_object_stand_r0.json",
+        "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_bn_place_object_stand_r0.json"
+      },
+      "stack_blocks_three": {
+        "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_plain_stack_blocks_three_r0.json",
+        "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_bn_stack_blocks_three_r0.json"
+      },
+      "stack_bowls_two": {
+        "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_plain_stack_bowls_two_r0.json",
+        "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_bn_stack_bowls_two_r0.json"
+      },
+      "shake_bottle": {
+        "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_plain_shake_bottle_r0.json",
+        "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_bn_shake_bottle_r0.json"
+      },
+      "rotate_qrcode": {
+        "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_plain_rotate_qrcode_r0.json",
+        "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_bn_rotate_qrcode_r0.json"
+      },
+      "move_playingcard_away": {
+        "expanded_plain": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_plain_move_playingcard_away_r0.json",
+        "expanded_bn": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/descriptors/unseen1106_expanded_bn_move_playingcard_away_r0.json"
+      }
+    },
+    "reference": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/unseen_e0_20261106/reports/r0_eab1dfcef033/SIX_PANEL.json",
+    "reference_sha256": "4187aa337678a6ed6a2d3d7ac3f3ec31a0231fbe59a77132db63793601c75be7"
+  },
+  "gates": {
+    "G1": {
+      "tasks": [
+        "stack_blocks_three",
+        "blocks_ranking_rgb",
+        "pick_diverse_bottles",
+        "pick_dual_bottles"
+      ],
+      "minimum_sup_successes": 231,
+      "require_strictly_more_than_ctrl": true,
+      "report": "paired difference with within-task scene bootstrap 95% CI"
+    },
+    "G2": {
+      "tasks": [
+        "click_bell",
+        "place_cans_plasticbox",
+        "press_stapler"
+      ],
+      "minimum_sup_successes": 206
+    },
+    "G3": {
+      "macro_average_of_three_panels": true,
+      "minimum_relative_to_plain_pp": -5
+    }
+  },
+  "on_G1_failure": "STOP, retain negative result",
+  "on_all_three_pass": "50 tasks x 100 scenes"
+}

@@ -1,0 +1,170 @@
+{
+  "host": "deepx-a100-40g-1",
+  "device_mask": "0",
+  "started_utc": "2026-11-19T02:54:31.925333+00:00",
+  "status": "PASS",
+  "checkpoint": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/checkpoints/pi05_aloha_full_base/scaleup_20261104_bottleneck_s42/9000",
+  "devices": [
+    "cuda:0"
+  ],
+  "baseline_class": "CraftObjectiveFixPi0",
+  "supplement_class": "SupplementPi0",
+  "supp_alpha": 0.0,
+  "T1": [
+    {
+      "task": "blocks_ranking_rgb",
+      "scene_seed": 100000,
+      "frame": 0,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/blocks_ranking_rgb/episode000/observations.npz",
+      "noise_sha256": "c1d811cb3332dc448e97576c77237f6ae7132db0edced5d2d11749578ddb8b66",
+      "output_shape": [
+        1,
+        50,
+        32
+      ],
+      "max_abs_diff": 0.0,
+      "exactly_equal": true
+    },
+    {
+      "task": "blocks_ranking_size",
+      "scene_seed": 100000,
+      "frame": 0,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/blocks_ranking_size/episode000/observations.npz",
+      "noise_sha256": "808afbe4d6de65a6b113d1c6601d60709d2424a439916ce25e6fa6eb2a1f5d76",
+      "output_shape": [
+        1,
+        50,
+        32
+      ],
+      "max_abs_diff": 0.0,
+      "exactly_equal": true
+    },
+    {
+      "task": "click_alarmclock",
+      "scene_seed": 100000,
+      "frame": 0,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/click_alarmclock/episode000/observations.npz",
+      "noise_sha256": "f807336b17ab615a59336022231cac8663b0cd9650d940dce2d9ab5e6dd85311",
+      "output_shape": [
+        1,
+        50,
+        32
+      ],
+      "max_abs_diff": 0.0,
+      "exactly_equal": true
+    },
+    {
+      "task": "click_bell",
+      "scene_seed": 100000,
+      "frame": 0,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/click_bell/episode000/observations.npz",
+      "noise_sha256": "2b4c1a21f465ba502af94ad22eb0c4e9fddccfe45e69906048e784cc1a668385",
+      "output_shape": [
+        1,
+        50,
+        32
+      ],
+      "max_abs_diff": 0.0,
+      "exactly_equal": true
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "scene_seed": 100000,
+      "frame": 0,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/pick_diverse_bottles/episode000/observations.npz",
+      "noise_sha256": "a3cbc74251e45d1c69e85d4a32f053fc26a63939e8a57599849fbfaa04c5e015",
+      "output_shape": [
+        1,
+        50,
+        32
+      ],
+      "max_abs_diff": 0.0,
+      "exactly_equal": true
+    },
+    {
+      "task": "pick_dual_bottles",
+      "scene_seed": 100000,
+      "frame": 0,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/pick_dual_bottles/episode000/observations.npz",
+      "noise_sha256": "12faa927a4cfdf112953ab3e2d245969673527021e4d57662c511760c63bb7bf",
+      "output_shape": [
+        1,
+        50,
+        32
+      ],
+      "max_abs_diff": 0.0,
+      "exactly_equal": true
+    },
+    {
+      "task": "stack_blocks_three",
+      "scene_seed": 100000,
+      "frame": 0,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/stack_blocks_three/episode000/observations.npz",
+      "noise_sha256": "11289fb0b97ce7b668dbec6fd300af19d2d84bbf14444336896def59906f874f",
+      "output_shape": [
+        1,
+        50,
+        32
+      ],
+      "max_abs_diff": 0.0,
+      "exactly_equal": true
+    },
+    {
+      "task": "stack_blocks_two",
+      "scene_seed": 100000,
+      "frame": 0,
+      "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/stack_blocks_two/episode000/observations.npz",
+      "noise_sha256": "05520129905805161ca2b2ee110e890b609138b40516a1bf1d1ff7b691f26780",
+      "output_shape": [
+        1,
+        50,
+        32
+      ],
+      "max_abs_diff": 0.0,
+      "exactly_equal": true
+    }
+  ],
+  "T2": {
+    "source": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/validation/sibling_swap_probe_20261116/inputs/blocks_ranking_rgb/episode000/observations.npz",
+    "camera_order": [
+      "base_0_rgb",
+      "left_wrist_0_rgb",
+      "right_wrist_0_rgb"
+    ],
+    "selected": [
+      "left_wrist_0_rgb",
+      "right_wrist_0_rgb"
+    ],
+    "lengths": {
+      "base_0_rgb": 256,
+      "left_wrist_0_rgb": 256,
+      "right_wrist_0_rgb": 256
+    },
+    "joint_key_shape": [
+      18,
+      1,
+      512,
+      1,
+      256
+    ],
+    "changes": {
+      "both_wrists": {
+        "raw_camera_max_abs": {
+          "base_0_rgb": 0.0,
+          "left_wrist_0_rgb": 32.5,
+          "right_wrist_0_rgb": 39.5
+        },
+        "wrist_kv_max_abs": 40.78125
+      },
+      "head_only": {
+        "raw_camera_max_abs": {
+          "base_0_rgb": 43.5,
+          "left_wrist_0_rgb": 0.0,
+          "right_wrist_0_rgb": 0.0
+        },
+        "wrist_kv_max_abs": 26.4375
+      }
+    }
+  },
+  "finished_utc": "2026-11-19T02:57:19.324351+00:00"
+}

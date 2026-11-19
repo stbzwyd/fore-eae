@@ -12391,3 +12391,65 @@ A100-3 上 LIBERO 八卡训练保持原样。单独的 CPU 接力已启动，等
 <!-- gpt-libero-plus-zero-shot-20261119 -->
 
 A100-3 八卡已开始双路 30000 步模型的真实 rollout 并写出首场结果，随后自动切换官方已在标准 LIBERO 微调的 π0.5。两模型各 10030 场，使用相同变体、同一初态和动作噪声，每 5 个动作重新规划。四套的变体数分别为 2402、2518、2591、2519，其中语言扰动 1537 场。正式指令取固定发行版 task.language。总分为逐变体成功比例，另报七类扰动与四套分项。机器状态与逐场进度见同级 LIBERO 实验的 eval_plus/STATUS.json；评测冻结回执、首场记录分别见 eval_plus/PANEL_READY.json 和 eval_plus/STARTED.json。
+
+## Claude 决策 2026-11-19：腕部门控补充通路（用户已批准 A+B 并行）
+<!-- claude-wrist-supplement-arm-20261119 -->
+
+**依据**：goalstep、改顺序、叠块几何三项排除了"不听指令 / 选错物体 / 不会规划 / 碰飞邻块"四种解释；双路剩下的短板是闭环里的物体间相对放置（同场景叠绿到蓝 普通 9/30 对双路 2/30）。双路的动作专家只能读 64 个 query，不能直接读图像 token。这一臂把直接读图的能力以零初始化的方式补回来，只读腕部相机、不读指令。
+
+**一、模型（新目录 training/supplement_20261119/，不改旧文件）**
+1. 新建 `SupplementPi0`，继承扩大双路所用的模型类（ScaleModelConfig(scale_interface='bottleneck') → CraftObjectiveFixConfig.create 实际创建的类，先打印确认）。新增一个标量参数 `supp_alpha`，初值 0.0。
+2. `_query_kv(..., text=False)`（状态 query 那一遍）已经算出了 prefix_kv。把它也返回：这一遍的 prompt 只有离散化状态，没有指令，所以其中图像 token 的 K/V 是无指令的。注意 CraftMemoryPi0 外面套了 jax.checkpoint，返回值要一起带出来。
+3. 从这份 prefix_kv 里切出两个腕部相机的图像 token。按 embed_prefix 的实际图像顺序和每张图的 token 数计算切片，不要写死；断言切出来的确实是 left_wrist_0_rgb 和 right_wrist_0_rgb 两段（预计各 256 个）。头部相机 base_0_rgb 不读。
+4. `_velocity` 跑两遍动作专家，权重共享：
+   - v_base：和现在完全一样，KV = [skill 32, state 32]；
+   - v_sup：KV = [skill 32, state 32, wrist 512]，attention mask 对新增的 key 全部置 1；
+   - v = v_base + tanh(supp_alpha) · (v_sup − v_base)。
+   推理时每个去噪步也跑两遍。
+5. 加载 scaleup_20261104_bottleneck_s42/9000 时，supp_alpha 不在 checkpoint 里，单独初始化为 0，其余参数严格匹配，不许丢参数。
+
+**二、训练前必须通过的检查**
+- T1 恒等：supp_alpha=0 时，8 个固定观测 × 固定噪声，新模型的 sample_actions 和现在服务端的扩大双路逐元素一致（max abs diff ≤ 1e-6）。
+- T2 切片：把两个腕部相机图像置零，只有 wrist KV 变化；把头部相机置零，wrist KV 变化来自 prefix 内部注意力，这是预期的，记录数值即可。
+- T3 冒烟：8 卡 50 步，loss 有限，记录 supp_alpha。
+
+**三、两个训练臂（A100-3 八卡全空时开，依次训练，同一台机器）**
+- sup_s42：新模型。
+- ctrl_s42：和 sup_s42 完全相同的续训，但不加新通路，用来扣除"多训几千步"本身的效果。
+- 共同配置：从 scaleup_20261104_bottleneck_s42/9000 起训；3000 步；batch 64；warmup 200，峰值 2.5e-5，余弦衰减到 1e-6；EMA 0.99；seed 42；FM only；数据绑定当前 DATA_READY 包（标准 75% / CF 25%）。
+- 注意学习率：supp_alpha 必须单独一个参数组，lr 5e-3、weight decay 0（optax.multi_transform 按参数路径分组）。如果它和主干一样用 2.5e-5，Adam 每步最多移动约一个 lr，3000 步后 |α| ≤ 0.075，补充通路相当于没开。
+- 每 100 步记录 tanh(supp_alpha)。第 1000 步如果 |tanh α| < 0.05，照常训完，但写进报告。
+- 只保存最终 3000 步的权重用于评测，不按评测结果挑 checkpoint。
+
+**四、评测（主表同协议：执行 50 步、r0 噪声、scaleup50_x100 同场景 ep0–99）**
+- 12 个大差异任务 × 100 场 × 2 个模型 = 2400 场。12 个任务就是 bigdiff_rep1 的那 12 个。
+- held8 r0 步骤跟随面板（换手、换物体、抓改推），两个模型都跑，和扩大普通、扩大双路的历史值同面板比较。
+- 优先用 A100-3 训完后的空卡和 A100-2 的空卡；不抢其他进程。
+
+**五、预先登记的门槛（以主表 r0 为参照：掉点 4 任务双路 183/400、普通 279/400；涨点 3 任务双路 221/300）**
+- G1：sup 在叠三块 + RGB 排序 + 多样瓶子 + 双瓶上 ≥ 231/400（补回一半掉分），并且 sup 高于 ctrl（报配对差和场景 bootstrap CI）。
+- G2：sup 在按铃 + 放罐子 + 订书机上 ≥ 206/300。
+- G3：sup 的 held8 平均跟随不比扩大普通低 5pp 以上。
+- 三条都过，才对 sup 做 50 任务 × 100 场。
+- G1 不过就停止，作为负结果放进附录。不调 α、不换相机、不加辅助损失，不开第二个变体。
+
+**六、汇报格式**：12 任务逐任务成功数 /100（sup、ctrl、历史 bn、历史 plain 并列）；G1–G3 各一行，写"过 / 不过"；tanh(α) 曲线一张。结论最多三句。
+
+## Claude 2026-11-19：B 臂改在 A100-1 跑，LIBERO-Plus 不动
+<!-- claude-supplement-on-a1001-20261119 -->
+- 用户指出 A100-1 有空卡。claude-wrist-supplement-arm-20261119 的两个训练臂（sup_s42、ctrl_s42）改为在 A100-1 上训练，不等 A100-3。A100-3 上的 LIBERO-Plus 评测照常跑完，不暂停。
+- 先查 A100-1 的真实空卡（显存占用 < 1 GB 且没有别人的进程）。8 卡全空就两臂依次各用 8 卡；只有 4 张以上空卡时，两臂并行各用 4 卡，global batch 保持 64，两臂的卡数必须相同。不到 4 张空卡就先报告，不抢别人的卡。
+- 两臂在同一台机器上训练，评测也尽量在同一台机器上完成。T1–T3 检查照旧，必须先通过。
+- 其余内容（配置、α 单独的学习率组、评测范围、门槛 G1–G3、"G1 不过就停"）都不变。
+
+## 11 月 19 日 A100-1 腕部补充通路开训验收
+<!-- gpt-supplement-actual-preflight-20261119 -->
+
+10:51 北京时间实测 A100-1 GPU0–7 空闲，两臂选择等卡数八卡串行，global batch 64。T1 使用 8 个任务的真实观测和固定噪声，比较 10 次去噪后的整块 50×32 动作，8/8 逐元素最大绝对差为 0。T2 实测腕部 K/V 形状 [18,1,512,1,256]，左腕、右腕各 256 个 token。单独置零头图时，腕部原始 token 差为 0，上下文化后的腕部 KV 最大变化 26.4375。10:57 北京时间 T3 八卡 50 步冒烟已启动。T1/T2 回执位于 /data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/supplement_20261119/runtime/T1_T2/20261119T025429Z/PREFLIGHT.json。
+
+两次正式续训均从扩大双路 /9000 的 EMA 起步，使用相同的 75% 标准、25% CF 数据和 3000 次更新。参照臂保持原双路结构。12 任务的 ep0–99、r0 噪声和 held8 原面板固定在 training/supplement_20261119/EVAL_CONTRACT.json。优先比较四个掉点任务，按 G1 不过即停执行。A100-3 的 LIBERO-Plus 继续独立运行。
+
+## 腕部补充通路正式续训
+<!-- gpt-supplement-a1001-formal-train-20261119 -->
+
+北京时间 11-19 11:23:02，A100-1 八卡从扩大双路 9000 步权重启动 sup_s42 的 3000 步正式训练，PID 4160404。50 步独立冒烟全部更新有限，末步 tanh(α) = 0.043785。ctrl_s42 已接在同一台机器的第二阶段。两臂最终权重齐备后，先做 G1 的配对评测。运行证据见 training/supplement_20261119/runtime/SUP_TRAIN_STARTED.json。

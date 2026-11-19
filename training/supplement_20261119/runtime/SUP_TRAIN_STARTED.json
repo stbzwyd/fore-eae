@@ -1,0 +1,53 @@
+{
+  "status": "RUNNING",
+  "stage": "sup_s42",
+  "utc": "2026-11-19T03:23:02.248212+00:00",
+  "host": "deepx-a100-40g-1",
+  "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "batch": 64,
+  "steps": 3000,
+  "worker": {
+    "pid": 4160404,
+    "start_ticks": 569215465
+  },
+  "attempt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/supplement_20261119/runtime/sup_s42/20261119T032302Z",
+  "T1_T2_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/supplement_20261119/runtime/T1_T2/20261119T025429Z/PREFLIGHT.json",
+  "T3_receipt": "/data/yandong.wang/workspace/fore/v2/runs/20261020_eae/training/supplement_20261119/runtime/T3_smoke/20261119T025725Z/FINISHED.json",
+  "T3_step50": {
+    "step": 50,
+    "finite": true,
+    "metrics": {
+      "fm_loss": 0.0009854475501924753,
+      "grad_norm": 0.026363501325249672,
+      "loss": 0.0009854475501924753,
+      "param_norm": 1807.8753662109375,
+      "tanh_supp_alpha": 0.041486870497465134
+    },
+    "checked_leaves": 576,
+    "groups": [
+      "params_before",
+      "opt_state_before",
+      "ema_before",
+      "grads",
+      "updates",
+      "opt_state_after",
+      "params_after",
+      "ema_after"
+    ],
+    "first_nonfinite_leaf": null,
+    "nonfinite_leaves": [],
+    "nonfinite_metrics": {},
+    "utc": "2026-11-19T03:22:42.244893+00:00"
+  },
+  "T3_tanh_supp_alpha": 0.043785293587709974,
+  "control_follows": true
+}

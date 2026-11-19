@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-19T02:59:31.203685+00:00",
+  "status": "PASS",
+  "host": "deepx-a100-40g-1",
+  "python": "/data/yandong.wang/workspace/shared/envs/openpi-fore-v2/bin/python",
+  "standard_frames": 549787,
+  "standard_episodes": 2500,
+  "cf_segments": 6997,
+  "cf_arrays": {
+    "state.npy": {
+      "shape": [
+        342866,
+        14
+      ],
+      "first": "0.0",
+      "last": "1.0"
+    },
+    "images.npy": {
+      "shape": [
+        342866,
+        3,
+        240,
+        320,
+        3
+      ],
+      "first": "233",
+      "last": "255"
+    }
+  },
+  "raw_parquet": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/official_data/lerobot/fore/robotwin2_clean50x50_official_pi05/data/chunk-002/episode_002499.parquet",
+  "raw_row_col": "action",
+  "raw_value": [
+    0.0,
+    0.0,
+    9.999999747378752e-06,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "hf_cache": "/data/yandong.wang/workspace/fore/v2/runs/20261019_pi05_control_confirmation/official_data/hf_datasets_cache/parquet/default-78eb64f9ca48901e/0.0.0/9c460aabd2aa27d1496e5e38d2060760561f0ac2cd6a110134eefa5b3f153b8d/parquet-train-00295-of-00296.arrow",
+  "hf_batch_rows": 100,
+  "hf_has_action": true,
+  "steps_bytes": 27239957,
+  "lowdim_keys": [
+    "state",
+    "action",
+    "episode"
+  ]
+}
