@@ -4,6 +4,7 @@
 
 | 实验或记录 | 仓库文档 |
 |---|---|
+| 这项研究在解决什么、各实验怎么实现、下个结果怎么判断 | **[研究主线与实验对照](IDEA_REVIEW.md)** |
 | LIBERO-Plus 背景纹理、机器人初始姿态 | [Spatial 对照](LIBERO_PLUS_SPATIAL_COMPARE.md) · [评测登记](../experiments/pi05_libero_bottleneck_20261116/eval_plus/REGISTRATION.json) |
 | 标准 LIBERO | [40 个任务 × 10 场](../experiments/pi05_libero_bottleneck_20261116/eval40x10/RESULTS.md) |
 | RoboTwin 50 个任务 | [逐任务结果](../docs/ALL_TASK_RESULTS_20261112.md) |
