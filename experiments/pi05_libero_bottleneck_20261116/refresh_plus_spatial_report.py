@@ -1,5 +1,7 @@
 """Refresh the central Spatial comparison from completed rollouts on the frozen panel."""
 import json
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -11,7 +13,12 @@ REPORT = FORE / "log" / "LIBERO_PLUS_SPATIAL_COMPARE.md"
 MODELS = ("bottleneck", "official")
 REFERENCES = {
     "Background Textures": ("背景纹理", 95.7),
+    "Camera Viewpoints": ("相机视角", 79.3),
+    "Language Instructions": ("指令措辞", 90.0),
+    "Light Conditions": ("光照", 94.5),
+    "Objects Layout": ("物体布局", 97.9),
     "Robot Initial States": ("机器人初始姿态", 82.6),
+    "Sensor Noise": ("传感器噪声", 91.2),
 }
 
 
@@ -25,30 +32,43 @@ def cell(successes, count, total):
 
 def main():
     panel = json.loads((EVAL / "scenes.json").read_text())
-    rows = []
+    scenes = {s["task_index"]: s for s in panel if s["suite"] == "libero_spatial"}
+    totals = Counter(s["category"] for s in scenes.values())
+    if len(scenes) != 2402 or set(totals) != set(REFERENCES):
+        raise ValueError("Unexpected Spatial panel")
+
+    def read_rollout(path):
+        record = json.loads(path.read_text())
+        scene = scenes[int(path.stem)]
+        if (record["model"] != path.parent.parent.name or record["suite"] != scene["suite"]
+                or record["task_index"] != scene["task_index"] or record["task"] != scene["task"]
+                or record["category"] != scene["category"]
+                or record["initial_state_sha256"] != scene["initial_state_sha256"][0]
+                or type(record["success"]) is not bool):
+            raise ValueError(f"Result does not match panel: {path}")
+        return record
+
+    successes = Counter()
+    measured = Counter()
     timestamps = []
-    for category, (label, reference) in REFERENCES.items():
-        scenes = [s for s in panel if s["suite"] == "libero_spatial" and s["category"] == category]
-        if not scenes:
-            raise ValueError(f"No Spatial variants for {category}")
-        total = len(scenes)
-        counts = []
-        for model in MODELS:
-            n = hits = 0
-            for s in scenes:
-                path = EVAL / model / s["suite"] / f"{s['task_index']}.json"
-                if not path.is_file():
-                    continue
-                r = json.loads(path.read_text())
-                if (r["model"] != model or r["task"] != s["task"] or r["category"] != category
-                        or r["initial_state_sha256"] != s["initial_state_sha256"][0]
-                        or type(r["success"]) is not bool):
-                    raise ValueError(f"Result does not match panel: {path}")
-                n += 1
-                hits += int(r["success"])
+    paired_settings = {}
+    for model in MODELS:
+        paths = (EVAL / model / "libero_spatial").glob("[0-9]*.json")
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            for r in pool.map(read_rollout, paths):
+                for group in (r["category"], "total"):
+                    measured[model, group] += 1
+                    successes[model, group] += int(r["success"])
                 timestamps.append(datetime.fromisoformat(r["finished_utc"]))
-            counts.append((hits, n))
-        bn, official = counts
+                settings = (r["reset_seed"], r["noise_seed"], r["renderer"], r["replan_steps"])
+                if paired_settings.setdefault(r["task_index"], settings) != settings:
+                    raise ValueError(f"Unpaired rollout settings on task {r['task_index']}")
+
+    rows = []
+    totals["total"] = len(scenes)
+    for category, (label, reference) in {**REFERENCES, "total": ("Spatial 全部", 89.8)}.items():
+        total = totals[category]
+        bn, official = [(successes[model, category], measured[model, category]) for model in MODELS]
         diff = f"{100 * (bn[0] - official[0]) / total:+.1f}" if bn[1] == official[1] == total else "待两组跑满"
         paper_diff = f"{100 * bn[0] / total - reference:+.1f}" if bn[1] == total else "待双路跑满"
         rows.append(f"| {label} | {total} | {cell(*bn, total)} | {cell(*official, total)} | {diff} | {reference:.1f}% | {paper_diff} |")
@@ -67,10 +87,18 @@ def main():
         "两者均零样本评测 Plus。[本轮评测登记](../v2/runs/20261116_pi05_libero_bottleneck/eval_plus/REGISTRATION.json)",
         "",
         "论文参照取《Seeing Realism from Simulation》表 3 的 π0.5「Ori.」列。作者用原始 LIBERO 数据微调 30,000 步，"
-        "在 Spatial 的 2,402 个变体上测试。最后一列是与论文百分比的算术差。"
+        "在 Spatial 的 2,402 个变体上测试。双路总计按场次汇总，论文总计取原表报告的 89.8%。最后一列是与论文百分比的算术差。"
         "[原论文表 3](https://arxiv.org/html/2605.02757v1#S4.T3)",
         "",
-        "LIBERO-Plus 官方榜列出了 π0 和 π0-FAST，π0.5 的这两项采用上表的同场实测作对照。"
+        "《ELAN4D》表 1 另报 π0.5 在 Spatial、Object、Goal、Long 四套件的成功率依次为 "
+        "79.9%、87.8%、69.0%、64.9%。Spatial 的 79.9% 和上表 89.8% 来自两篇独立论文。"
+        "[ELAN4D 表 1](https://arxiv.org/html/2605.30484v1#S4.T1) · [本机分套件汇总](LIBERO_PLUS_RESULTS.md)",
+        "",
+        "完整四套件共 10,030 个变体。《Do World Action Models Generalize Better than VLAs?》"
+        "表 4 用官方公开 JAX π0.5 权重测得全套件成功率 85.7%。"
+        "[原论文表 4](https://arxiv.org/html/2603.22078v5#S3.T4)",
+        "",
+        "LIBERO-Plus 官方榜给出 π0 的全套件成绩 53.6%、π0-FAST 的成绩 61.6%。榜上未列 π0.5。"
         "[LIBERO-Plus 官方榜](https://github.com/sylvestf/LIBERO-plus#-libero-plus-benchmark-leaderboard)",
         "",
     ]
