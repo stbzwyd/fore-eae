@@ -1,0 +1,30 @@
+{
+  "batch": "libero-plus-10030-20261119",
+  "requested": "2026-11-19，用户要求启动 LIBERO-Plus",
+  "machine": "A100-3",
+  "models": [
+    "bottleneck",
+    "official"
+  ],
+  "model_paths": {
+    "bottleneck": "/data/yandong.wang/workspace/fore/v2/runs/20261116_pi05_libero_bottleneck/checkpoints/pi05_libero_bottleneck/bn32x32_base_s42_30k/30000",
+    "official": "/data/yandong.wang/workspace/fore/checkpoints/pi05_libero_official"
+  },
+  "target_per_model": 10030,
+  "training": false,
+  "init_index": 0,
+  "reset_seed": 7,
+  "replan_steps": 5,
+  "prompt_source": "released Plus task.language",
+  "paired_policy_noise": "[7, ordered_variant_index, 0]",
+  "base_training_panel": "eval40x10",
+  "category_source": "task_classification.json",
+  "aggregate": "successes / 10030; rates reported separately for each perturbation dimension",
+  "actuation": "10 initial settling actions, then capped at spatial 220, object 280, goal 300, long 520",
+  "terminal_outputs": [
+    "RESULTS.md",
+    "bottleneck_FINAL.json",
+    "official_FINAL.json",
+    "PAIRED_EPISODES.csv"
+  ]
+}

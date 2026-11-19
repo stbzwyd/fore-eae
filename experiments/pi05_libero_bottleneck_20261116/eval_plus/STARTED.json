@@ -1,0 +1,47 @@
+{
+  "status": "RUNNING",
+  "registered": "libero-plus-10030-20261119",
+  "utc": "2026-11-19T02:09:55.430560+00:00",
+  "stage_started_utc": "2026-11-19T02:03:43.589602+00:00",
+  "controller_pid": 2032521,
+  "worker_pids": {
+    "0": 2036046,
+    "1": 2036047,
+    "2": 2036048,
+    "3": 2036049,
+    "4": 2036050,
+    "5": 2036051,
+    "6": 2036052,
+    "7": 2036053
+  },
+  "panel_sha256": "d1f236066ac9a6f6b77c50f13e5490654945a64b96bf1736ec8ca0fb3d4be5c5",
+  "host": "deepx-a100-40g-3",
+  "planned_per_model": 10030,
+  "completed_at_receipt": {
+    "bottleneck": 8,
+    "official": 0
+  },
+  "first_record": {
+    "protocol": "libero_plus_released_pi05_r0",
+    "model": "bottleneck",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_table_10",
+    "suite": "libero_spatial",
+    "task_index": 1,
+    "episode": 0,
+    "category": "Background Textures",
+    "prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate table 10",
+    "prompt_sha256": "ad5df389e1e0c42e2284486329d77b05914e657224204efa64c99d931c9a9b1a",
+    "initial_state_sha256": "4e3eaf7a315bc3bafb6db4837c8eef0e5f8aea717782a2a3ea33139392d966ed",
+    "reset_seed": 7,
+    "noise_seed": [
+      7,
+      1,
+      0
+    ],
+    "renderer": "nvidia-egl",
+    "replan_steps": 5,
+    "success": true,
+    "actions": 81,
+    "finished_utc": "2026-11-19T02:09:51.898751+00:00"
+  }
+}

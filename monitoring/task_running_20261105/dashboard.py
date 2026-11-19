@@ -965,6 +965,24 @@ def render(snapshot, now=None):
     elif eval_phase == 'FAILED':
         waits.append([title, '评测中断', str(libero_eval.get('error', '见 eval40x10/STATUS.json')),
                       beijing(libero_eval.get('utc'))])
+    plus = read(libero_root/'eval_plus/STATUS.json')
+    if plus:
+        stage = plus['status']
+        stamp = plus.get('utc')
+        done = plus.get('completed', {})
+        plus_progress = f"双路 {done.get('bottleneck', 0)}/10030，官方 {done.get('official', 0)}/10030"
+        title = 'LIBERO-Plus 零样本评测'
+        if stage in ('STARTING_WORKERS', 'RUNNING'):
+            workers = plus.get('worker_pids', {})
+            row = dict(host='a100-3', gpu=','.join(map(str, sorted(workers))) or '—',
+                       workload='eval', name=title, purpose='在相同扰动场景下比较双路和官方权重',
+                       progress=('加载模型与仿真，' if stage == 'STARTING_WORKERS' else '') + plus_progress,
+                       started=beijing(plus.get('stage_started_utc')),
+                       eta=beijing(plus['stage_eta_utc']) if plus.get('stage_eta_utc') else '按逐场完成速度更新',
+                       observed=beijing(stamp))
+            (running if workers and age(stamp, now) <= MAX_AGE else uncertain).append(row)
+        elif stage != 'COMPLETE':
+            waits.append([title, stage, plus.get('error') or plus_progress, beijing(stamp)])
     # User-authorized inference batches, shared A100 receipts (2026-11-16).
     for area in ('bigdiff_rep1_20261116', 'sibling_swap_probe_20261116'):
         root = E/'validation'/area
@@ -1131,6 +1149,8 @@ def render(snapshot, now=None):
         if eval_phase == 'COMPLETE':
             totals = libero_eval['completed']
             libero_progress = f"标准 LIBERO 已完成，双路 {totals['bottleneck']}/400 场、官方 {totals['official']}/400 场"
+        if plus:
+            libero_progress += f"。LIBERO-Plus {plus['status']}，{plus_progress}"
         lines[5:5] = ['', '**当前安排**　RoboTwin '+protocol+'。'+libero_progress+'。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
