@@ -1001,6 +1001,29 @@ def render(snapshot, now=None):
             (running if age(stamp, now) <= MAX_AGE else uncertain).append(row)
         elif status in ('FAILED','WAIT_FREE_GPU'):
             waits.append([title, status, wrist.get('error',''), beijing(stamp)])
+    full_wrist = E/'training/supplement_20261119/full50_20261120'
+    full_registered = (full_wrist/'REGISTRATION.json').is_file()
+    wrist_progress = read(full_wrist/'PROGRESS.json') if full_registered else {}
+    if full_registered and not wrist_progress.get('full_complete'):
+        per_task = wrist_progress.get('completed_by_task', {})
+        for path in sorted((full_wrist/'runtime').glob('*/STATUS.json')):
+            receipt = read(path)
+            stamp = receipt.get('utc')
+            if receipt.get('status') in ('WAITING', 'ERROR'):
+                why = '等待空卡或等待其它主机完成已领取任务'
+                if receipt['status'] == 'ERROR':
+                    why = (str(receipt.get('error') or '').strip() or '见调度器回执').splitlines()[-1]
+                waits.append([receipt.get('host', path.parent.name)+' 腕部全量补评',
+                              receipt['status'], why, beijing(stamp)])
+            for worker in receipt.get('active', []):
+                task = worker['task']
+                row = dict(host=receipt['host'], gpu=str(worker['gpu']), workload='eval',
+                           name='腕部双路 50×100 · '+task,
+                           purpose='补齐其余 46 个任务，比较腕部与扩大普通及原双路',
+                           progress=f"{per_task.get(task, 0)}/100 场",
+                           started=beijing(worker.get('started_utc')), observed=beijing(stamp),
+                           eta='随本任务逐场进度更新')
+                (running if age(stamp, now) <= MAX_AGE else uncertain).append(row)
     # User-authorized inference batches, shared A100 receipts (2026-11-16).
     for area in ('bigdiff_rep1_20261116', 'sibling_swap_probe_20261116'):
         root = E/'validation'/area
@@ -1170,6 +1193,10 @@ def render(snapshot, now=None):
         if plus:
             libero_progress += f"。LIBERO-Plus {plus['status']}，{plus_progress}"
         lines[5:5] = ['', '**当前安排**　RoboTwin '+protocol+'。'+libero_progress+'。']
+    if full_registered and not wrist_progress.get('full_complete'):
+        lines = [line for line in lines if not line.startswith(('**当前安排**', '**实验已冻结**'))]
+        new_episodes = wrist_progress.get('new_episodes', 0)
+        lines[5:5] = ['', f'**当前安排**　腕部双路 clean 50×100 补评。复用 400 场，新补 {new_episodes}/4600 场，沿用主表 execute50、r0。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
             row['progress'], row['started'], row['eta'], row['observed']])+' |')

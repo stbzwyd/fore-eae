@@ -39,12 +39,12 @@ def frozen_task(config, arm, task):
     return {'panel_path': source['path'], 'sha256': source['sha256']}
 
 
-def child(role):
+def child(role, *, task_lookup=frozen_task):
     sys.path.insert(0, str(NATIVE))
     import common50 as native
     job = native.JOB
     cfg = load(HERE / 'EVAL_CONTRACT.json')['whole_task']
-    panel = frozen_task(cfg,job['model'],job['task'])
+    panel = task_lookup(cfg,job['model'],job['task'])
     def check_sources():
         if sha(cfg['source_contract']) != cfg['source_contract_sha256'] or sha(panel['panel_path']) != panel['sha256']:
             raise ValueError('Frozen evaluation panel changed')
@@ -70,7 +70,7 @@ def child(role):
     native_identity = worker.identity
     def identity(scene, registration):
         row = native_identity(scene, registration)
-        row['comparison_scope'] = 'wrist supplement vs matched continuation, fixed 12 tasks, r0'
+        row['comparison_scope'] = job.get('comparison_scope', 'wrist supplement vs matched continuation, fixed 12 tasks, r0')
         return row
     worker.identity = identity
     def existing(scene, registration):
@@ -88,12 +88,13 @@ def child(role):
     worker.main()
 
 
-def evaluate(args):
-    if socket.gethostname() != 'deepx-a100-40g-1':
+def evaluate(args, *, hosts=('deepx-a100-40g-1',), task_lookup=frozen_task,
+             entrypoint=__file__, port_base=57000, comparison_scope=None, lock_fds=()):
+    if socket.gethostname() not in hosts:
         raise RuntimeError('Evaluation was assigned to A100-1')
     config = load(HERE/'EVAL_CONTRACT.json')['whole_task']
     task = args.task
-    frozen_task(config,args.arm,task)
+    task_lookup(config,args.arm,task)
     if args.checkpoint.name != '3000' or args.checkpoint.parent.name != 'wrist_supplement_20261119_'+args.arm:
         raise ValueError('Require a registered task and final 3000-step checkpoint')
     root = args.out.resolve()
@@ -102,6 +103,8 @@ def evaluate(args):
                checkpoint=str(args.checkpoint.resolve()), step=3000,total_optimizer_updates=13000, replicate=0,
                host=socket.gethostname(),historical_contract=config['source_contract'],task=task,episodes=list(range(100)),
                out=str(root),noise_contract=R0,stage='all',historical_contract_sha256=config['source_contract_sha256'])
+    if comparison_scope is not None:
+        job['comparison_scope'] = comparison_scope
     root.mkdir(exist_ok=True,parents=True)
     if pin.exists() and load(pin)!=job:
         raise ValueError(f'Incompatible registration {pin}')
@@ -110,7 +113,7 @@ def evaluate(args):
     runtime=root/'attempts'/str(time.time_ns())
     runtime.mkdir(exist_ok=False,parents=True)
     (runtime/'logs').mkdir()
-    port=57000+args.gpu
+    port=port_base+args.gpu
     job.update(port=port,runtime=str(runtime),immutable_descriptor_sha256=sha(pin))
     eae_launch.atomic(runtime/'JOB.json',job)
     norm=args.checkpoint/'assets/fore/robotwin2_clean50x50_official_pi05/norm_stats.json'
@@ -122,9 +125,9 @@ def evaluate(args):
         raise InterruptedError('Owned wrist evaluation stopped')
     signal.signal(signal.SIGTERM,stop_signal)
     with (runtime/'server.log').open('a') as log, (runtime/'worker.log').open('a') as simlog:
-        server=subprocess.Popen([str(eae_launch.JAX),'-Bu',__file__,'serve','--checkpoint',job['checkpoint'],'--port',str(port),'--ready',str(ready)],
+        server=subprocess.Popen([str(eae_launch.JAX),'-Bu',entrypoint,'serve','--checkpoint',job['checkpoint'],'--port',str(port),'--ready',str(ready)],
                                 env=dict(env,CUDA_VISIBLE_DEVICES=str(args.gpu),JAX_PLATFORMS='cuda',XLA_PYTHON_CLIENT_PREALLOCATE='false'),
-                                stdout=log,stderr=subprocess.STDOUT,cwd=E)
+                                stdout=log,stderr=subprocess.STDOUT,cwd=E,pass_fds=lock_fds)
         sim=None
         try:
             started=time.monotonic()
@@ -132,8 +135,8 @@ def evaluate(args):
                 if server.poll() is not None or time.monotonic()-started>3600:
                     raise RuntimeError(f'Policy failed to start; see {log.name}')
                 time.sleep(3)
-            sim=subprocess.Popen([str(eae_launch.SIM),'-Bu',__file__,'worker','--stage','all','--shard','0','--port',str(port)],
-                                 env=eae_launch.sim_environment(env,args.gpu),stdout=simlog,stderr=subprocess.STDOUT,cwd=E)
+            sim=subprocess.Popen([str(eae_launch.SIM),'-Bu',entrypoint,'worker','--stage','all','--shard','0','--port',str(port)],
+                                 env=eae_launch.sim_environment(env,args.gpu),stdout=simlog,stderr=subprocess.STDOUT,cwd=E,pass_fds=lock_fds)
             while sim.poll() is None:
                 if server.poll() is not None:
                     raise RuntimeError(f'Policy exited before simulation; see {log.name}')

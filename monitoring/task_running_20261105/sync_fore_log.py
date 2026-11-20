@@ -54,6 +54,8 @@ def documents():
         WRIST / 'runtime/QUEUE_STATUS.json': 'status/WRIST_TRAINING_STATUS.json',
         WRIST / 'evaluation/RESULTS.md': 'WRIST_RESULTS.md',
         WRIST / 'evaluation/tanh_alpha.png': 'tanh_alpha.png',
+        WRIST / 'full50_20261120/RESULTS.md': 'WRIST_FULL50_RESULTS.md',
+        WRIST / 'full50_20261120/REGISTRATION.json': 'status/WRIST_FULL50_REGISTRATION.json',
     }
     files.update({src: LOG / dest for src, dest in current.items()})
     return files
@@ -140,6 +142,9 @@ def refresh():
     runtime.mkdir(exist_ok=True)
     with (runtime / 'fore_log.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        wrist_full = WRIST / 'full50_20261120'
+        if (wrist_full / 'REGISTRATION.json').is_file():
+            subprocess.run([sys.executable, '-B', str(wrist_full / 'report.py')], check=True, timeout=120)
         count = publish()
         # The two Spatial cells can only change when a result is added/replaced.
         spatial = LIBERO / 'refresh_plus_spatial_report.py'
