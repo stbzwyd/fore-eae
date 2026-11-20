@@ -137,14 +137,19 @@ def publish():
     return published
 
 
-def refresh():
+def refresh_wrist():
+    wrist_full = WRIST / 'full50_20261120'
+    if (wrist_full / 'REGISTRATION.json').is_file():
+        subprocess.run([sys.executable, '-B', str(wrist_full / 'report.py')], check=True, timeout=120)
+
+
+def refresh(*, update_wrist=True):
     runtime = HERE / 'runtime'
     runtime.mkdir(exist_ok=True)
     with (runtime / 'fore_log.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        wrist_full = WRIST / 'full50_20261120'
-        if (wrist_full / 'REGISTRATION.json').is_file():
-            subprocess.run([sys.executable, '-B', str(wrist_full / 'report.py')], check=True, timeout=120)
+        if update_wrist:
+            refresh_wrist()
         count = publish()
         # The two Spatial cells can only change when a result is added/replaced.
         spatial = LIBERO / 'refresh_plus_spatial_report.py'

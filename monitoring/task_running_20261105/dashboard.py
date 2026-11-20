@@ -1274,10 +1274,14 @@ def once():
         fcntl.flock(lock, fcntl.LOCK_EX)
         value = collect()
         atomic(RUNTIME/'SNAPSHOT.json', value)
+        from sync_fore_log import refresh, refresh_wrist
+        try:
+            refresh_wrist()
+        except Exception as exc:
+            print(f'Wrist result refresh failed: {exc}', file=sys.stderr, flush=True)
         atomic(BOARD, render(value))
         try:
-            from sync_fore_log import refresh
-            log_refresh = {'documents': refresh()}
+            log_refresh = {'documents': refresh(update_wrist=False)}
         except Exception as exc:
             # Keep the operations board available if a report fails to publish.
             log_refresh = {'error': str(exc)}
