@@ -4,6 +4,8 @@
 
 **11 月 20 日结论**　腕部补充在四个 RoboTwin 任务上比原双路续训多成功 26 场，增益主要来自双瓶抓取与 RGB 排序。总计 206/400，距预登记门槛差 25 场，实验在首关收尾。LIBERO-Plus 两组均已跑满 10030 场，本机双路和 OpenPI 权重的成功率为 81.23% 和 84.20%。[腕部结果](WRIST_RESULTS.md) · [Plus 全量同场结果](../experiments/pi05_libero_bottleneck_20261116/eval_plus/RESULTS.md)。
 
+[架构图：π0、π0.5 与我们的双路如何读取机器人状态](PI_STATE_ACTION_PATHS.png) · [矢量版](PI_STATE_ACTION_PATHS.svg)
+
 ## 七个问题与对应实验
 
 11 月 20 日，用户追加腕部模型的 50×100 全任务评测，用于测量它对其余 46 项的影响。复用首关的 400 场，另测 4600 场；首关结论保留。[腕部全任务进度快照与结果](WRIST_FULL50_RESULTS.md)

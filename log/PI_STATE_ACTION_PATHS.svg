@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="992" viewBox="0 0 1180 992" role="img" aria-labelledby="title desc"><title id="title">机器人当前状态在 π0、π0.5 和双路 π0.5 中的输入路径</title><desc id="desc">π0 把连续本体状态投影到动作专家。π0.5 把离散状态写入视觉语言前缀。双路使用带指令与去指令的两组 query；带噪动作直接输入动作专家。</desc><rect width="100%" height="100%" fill="#f7f8fa"/>
+<text x="34" y="46" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="38" fill="#17283a">机器人当前状态从哪里进入动作模型？</text>
+<rect x="37" y="91" width="12" height="12" rx="3" fill="#0a715e" stroke="#0a715e"/>
+<text x="57" y="97" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="16" fill="#506475">当前状态 s：传感器测到的关节角、夹爪开合</text>
+<rect x="551" y="91" width="12" height="12" rx="3" fill="#97500b" stroke="#97500b"/>
+<text x="571" y="97" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="16" fill="#506475">带噪动作 x(t)：模型正在去噪的未来动作块</text>
+<rect x="26" y="133" width="1128" height="194" rx="14" fill="#ffffff" stroke="#d6dfe5"/>
+<text x="51" y="164" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="25" fill="#17283a">π0  ·  连续状态直接送入动作专家</text>
+<rect x="52" y="194" width="285" height="41" rx="8" fill="#f2f5f8" stroke="#d6dfe5"/>
+<text x="194.5" y="213.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="19" fill="#17283a">相机图像 ＋ 任务指令</text>
+<rect x="52" y="256" width="285" height="41" rx="8" fill="#e5f4ef" stroke="#a6d6c6"/>
+<text x="194.5" y="275.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="19" fill="#0a715e">连续机器人状态 s</text>
+<rect x="397" y="194" width="271" height="41" rx="8" fill="#f2f5f8" stroke="#d6dfe5"/>
+<text x="532.5" y="213.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="19" fill="#17283a">视觉语言模型 VLM</text>
+<rect x="397" y="256" width="271" height="41" rx="8" fill="#e5f4ef" stroke="#a6d6c6"/>
+<text x="532.5" y="275.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="17" fill="#0a715e">状态线性投影  state_proj</text>
+<rect x="831" y="203" width="292" height="68" rx="10" fill="#e9eff6" stroke="#afc1d2"/>
+<text x="977" y="225" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="22" fill="#17283a">动作专家</text>
+<text x="977" y="251" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="15" fill="#506475">读完整前缀，也读状态 token</text>
+<polyline points="338,215 396,215" fill="none" stroke="#687d8f" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="396.00,215.00 387.00,219.50 387.00,210.50" fill="#687d8f"/>
+<polyline points="338,277 396,277" fill="none" stroke="#0a715e" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="396.00,277.00 387.00,281.50 387.00,272.50" fill="#0a715e"/>
+<polyline points="669,215 830,215" fill="none" stroke="#687d8f" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="830.00,215.00 821.00,219.50 821.00,210.50" fill="#687d8f"/>
+<text x="750" y="198" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="14" fill="#506475">完整前缀 K/V</text>
+<polyline points="669,277 753,277 753,259 830,259" fill="none" stroke="#0a715e" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="830.00,259.00 821.00,263.50 821.00,254.50" fill="#0a715e"/>
+<rect x="836" y="286" width="282" height="35" rx="8" fill="#fff1dd" stroke="#eed0a4"/>
+<text x="977.0" y="302.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="16" fill="#97500b">带噪动作块 x(t)  ＋  去噪时间 t</text>
+<polyline points="978,286 978,272" fill="none" stroke="#97500b" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="978.00,272.00 982.50,281.00 973.50,281.00" fill="#97500b"/>
+<rect x="26" y="341" width="1128" height="194" rx="14" fill="#ffffff" stroke="#d6dfe5"/>
+<text x="51" y="372" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="25" fill="#17283a">π0.5  ·  状态离散化后写入 VLM 前缀</text>
+<rect x="52" y="400" width="285" height="41" rx="8" fill="#f2f5f8" stroke="#d6dfe5"/>
+<text x="194.5" y="419.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="19" fill="#17283a">相机图像</text>
+<rect x="52" y="465" width="285" height="41" rx="8" fill="#e5f4ef" stroke="#a6d6c6"/>
+<text x="194.5" y="484.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="19" fill="#0a715e">任务指令 ＋ 离散状态 s</text>
+<rect x="397" y="418" width="271" height="65" rx="8" fill="#f2f5f8" stroke="#d6dfe5"/>
+<text x="532.5" y="449.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="19" fill="#17283a">视觉语言模型 VLM</text>
+<rect x="831" y="415" width="292" height="68" rx="10" fill="#e9eff6" stroke="#afc1d2"/>
+<text x="977" y="437" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="22" fill="#17283a">动作专家</text>
+<text x="977" y="463" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="15" fill="#506475">通过完整前缀 K/V 读取状态</text>
+<polyline points="338,421 366,421 366,439 396,439" fill="none" stroke="#687d8f" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="396.00,439.00 387.00,443.50 387.00,434.50" fill="#687d8f"/>
+<polyline points="338,486 366,486 366,465 396,465" fill="none" stroke="#0a715e" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="396.00,465.00 387.00,469.50 387.00,460.50" fill="#0a715e"/>
+<polyline points="669,449 830,449" fill="none" stroke="#687d8f" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="830.00,449.00 821.00,453.50 821.00,444.50" fill="#687d8f"/>
+<text x="750" y="431" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="14" fill="#506475">完整前缀 K/V</text>
+<rect x="836" y="497" width="282" height="35" rx="8" fill="#fff1dd" stroke="#eed0a4"/>
+<text x="977.0" y="513.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="16" fill="#97500b">带噪动作块 x(t)  ＋  去噪时间 t</text>
+<polyline points="978,497 978,484" fill="none" stroke="#97500b" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="978.00,484.00 982.50,493.00 973.50,493.00" fill="#97500b"/>
+<rect x="26" y="549" width="1128" height="270" rx="14" fill="#ffffff" stroke="#d6dfe5"/>
+<text x="51" y="580" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="25" fill="#17283a">我们的双路 π0.5  ·  两组 query 汇入同一个动作专家</text>
+<rect x="379" y="608" width="311" height="157" rx="11" fill="#fbf9fd" stroke="#cfc2e6"/>
+<text x="535" y="626" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="16" fill="#614592">同一个 VLM，两路共享参数</text>
+<rect x="52" y="648" width="285" height="42" rx="8" fill="#e5f4ef" stroke="#a6d6c6"/>
+<text x="194.5" y="668.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="18" fill="#0a715e">图像 ＋ 状态 s ＋ 任务指令</text>
+<rect x="52" y="707" width="285" height="42" rx="8" fill="#e5f4ef" stroke="#a6d6c6"/>
+<text x="194.5" y="727.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="17" fill="#0a715e">同样的图像 ＋ 同样的状态 s</text>
+<rect x="396" y="648" width="277" height="42" rx="8" fill="#f1ecfa" stroke="#cfc2e6"/>
+<text x="534.5" y="668.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="18" fill="#614592">32 个指令条件 query</text>
+<rect x="396" y="707" width="277" height="42" rx="8" fill="#f1ecfa" stroke="#cfc2e6"/>
+<text x="534.5" y="727.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="18" fill="#614592">32 个状态 query</text>
+<polyline points="338,669 395,669" fill="none" stroke="#0a715e" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="395.00,669.00 386.00,673.50 386.00,664.50" fill="#0a715e"/>
+<polyline points="338,728 395,728" fill="none" stroke="#0a715e" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="395.00,728.00 386.00,732.50 386.00,723.50" fill="#0a715e"/>
+<rect x="831" y="663" width="292" height="68" rx="10" fill="#e9eff6" stroke="#afc1d2"/>
+<text x="977" y="685" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="22" fill="#17283a">动作专家</text>
+<text x="977" y="711" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="15" fill="#506475">每层读取 32 ＋ 32 个 K/V 位置</text>
+<polyline points="674,669 724,669 724,697" fill="none" stroke="#614592" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="674,728 724,728 724,697" fill="none" stroke="#614592" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="724,697 830,697" fill="none" stroke="#614592" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="830.00,697.00 821.00,701.50 821.00,692.50" fill="#614592"/>
+<text x="774" y="681" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="14" fill="#614592">64 个位置</text>
+<rect x="836" y="752" width="282" height="35" rx="8" fill="#fff1dd" stroke="#eed0a4"/>
+<text x="977.0" y="768.5" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="16" fill="#97500b">带噪动作块 x(t)  ＋  去噪时间 t</text>
+<polyline points="978,752 978,732" fill="none" stroke="#97500b" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="978.00,732.00 982.50,741.00 973.50,741.00" fill="#97500b"/>
+<text x="53" y="790" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="17" fill="#506475">换手指令改变时，上路收到新指令；在同一观测下，下路的图像和状态保持相同。</text>
+<rect x="26" y="835" width="1128" height="129" rx="12" fill="#edf3f5" stroke="#d4dfe3"/>
+<text x="51" y="864" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="20" fill="#17283a">动作输出</text>
+<text x="183" y="864" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="17" fill="#17283a">动作专家每次预测一个更新量；多次更新 x(t) 后，给出连续动作块（本项目为 50 步）。</text>
+<text x="51" y="906" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="700" font-size="20" fill="#17283a">腕部变体</text>
+<text x="183" y="903" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="17" fill="#17283a">在双路基础上，动作专家分别读 64 个位置，以及 64 ＋ 512 个位置（左右腕各 256）。</text>
+<text x="183" y="931" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-weight="400" font-size="17" fill="#506475">两个预测使用同一组动作专家参数，最后用可学习的门控混合。</text>
+</svg>
