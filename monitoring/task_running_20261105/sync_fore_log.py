@@ -41,6 +41,11 @@ def documents():
     for name in primary:
         files[E / 'docs' / name] = LOG / name
     current = {
+        E / 'training/relation_cf_20261124/README.md': 'RELATION_CF_PILOT.md',
+        E / 'training/relation_cf_20261124/runtime/PIPELINE.json': 'status/RELATION_CF_PIPELINE.json',
+        E / 'training/relation_cf_20261124/runtime/DATA_GATE.json': 'status/RELATION_CF_DATA_GATE.json',
+        E / 'training/relation_cf_20261124/evaluation/RESULTS.json': 'status/RELATION_CF_RESULTS.json',
+        E / 'validation/adaptive_horizon_judgment_20261124/REPORT.md': 'EXEC25_JUDGMENT.md',
         E / 'task_runing.md': 'task_runing.md',
         E / 'validation/interface_diagnosis_20261117/VIDEO_INDEX.md': 'VIDEO_INDEX.md',
         E / 'validation/semantic_step_gate_20261118/OFFLINE_REPORT.md': 'SEMANTIC_OFFLINE_REPORT.md',

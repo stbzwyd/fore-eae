@@ -1148,6 +1148,32 @@ def render(snapshot, now=None):
                 workload='data' if start.get('kind')=='expert' else 'eval',purpose='验证步骤切换和连续命令执行；仅推理不训练',
                 progress=progress,started=beijing(start.get('utc')),eta='按实际完成场景更新',observed=beijing(cs.get('utc')))
             (running if age(cs.get('utc'),now)<=MAX_AGE else uncertain).append(row)
+    judgment = E/'validation/adaptive_horizon_judgment_20261124'
+    judgment_report = read(judgment/'REPORT.json')
+    pilot = E/'training/relation_cf_20261124'
+    pilot_stage = read(pilot/'runtime/PIPELINE.json')
+    if judgment_report and not judgment_report.get('complete'):
+        for receipt in sorted((judgment/'dispatch').glob('a100-*/STATUS.json')):
+            machine = receipt.parent.name
+            status = read(receipt)
+            for item in status.get('active', []):
+                task, interval = item['job'].split('__')
+                lo, hi = map(int, interval.split('_'))
+                episodes = judgment/'results/episodes'/task
+                finished = sum((episodes/f'episode{i:03d}/result.json').is_file() for i in range(lo,hi+1))
+                row = dict(host=machine, gpu=str(item['gpu']), name=f'双路固定执行25步 · {task} {interval}',
+                           purpose='和固定50步比较，检验执行长度对同场景成功率的影响',
+                           workload='eval', progress=f'{finished}/{hi-lo+1} 场',
+                           started=beijing(read(receipt.parent/'STARTED.json').get('utc')),
+                           eta='待实测速率', observed=beijing(status.get('utc')))
+                (running if age(status.get('utc'),now) <= MAX_AGE else uncertain).append(row)
+    stage = pilot_stage.get('phase')
+    if stage and stage != 'COMPLETE':
+        completed = sum(1 for _ in (pilot/'runtime/raw').glob('seed*/result.json'))
+        detail = {'WAIT_PRIORITY_JUDGMENT':'前置判定 1200 场齐后开始专家采集',
+                  'STOPPED_DATA_GATE':'已停在数据门槛，详见 DATA_GATE.json',
+                  'TECHNICAL_ERROR':pilot_stage.get('error', '详见 PIPELINE.json')}.get(stage, f'已有 {completed}/150 场专家回执')
+        waits.append(['空间关系反事实示范', stage, detail, beijing(pilot_stage.get('utc'))])
     training_count = sum(row.get('workload') == 'train' for row in running)
     initializing_count = sum(row.get('workload') == 'train_init' for row in running)
     eval_count = sum(row.get('workload') == 'eval' for row in running)
@@ -1197,6 +1223,9 @@ def render(snapshot, now=None):
         lines = [line for line in lines if not line.startswith(('**当前安排**', '**实验已冻结**'))]
         new_episodes = wrist_progress.get('new_episodes', 0)
         lines[5:5] = ['', f'**当前安排**　腕部双路 clean 50×100 补评。复用 400 场，新补 {new_episodes}/4600 场，沿用主表 execute50、r0。']
+    if stage and stage not in ('COMPLETE', 'STOPPED_DATA_GATE', 'TECHNICAL_ERROR'):
+        lines = [line for line in lines if not line.startswith(('**当前安排**', '**实验已冻结**'))]
+        lines[5:5] = ['', '**当前安排**　先完成双路固定执行长度判定，再采集 150 场同场景空间关系配对示范；数据验收通过后自动续训。']
     for row in sorted(running, key=lambda x:(str(x['host']), x['gpu'], x['name'])):
         lines.append('| '+' | '.join(esc(v) for v in [row['host']+' / '+row['gpu'], row['name'], row['purpose'],
             row['progress'], row['started'], row['eta'], row['observed']])+' |')
