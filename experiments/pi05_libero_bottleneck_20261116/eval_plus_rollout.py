@@ -42,7 +42,8 @@ def plus_environment(base_env):
     return env
 
 
-def episode(env, state, prompt, limit, connection, noise_seed):
+def episode(env, state, prompt, limit, connection, noise_seed, action_horizon=10,
+            replan_steps=REPLAN_STEPS):
     import numpy as np
     from openpi_client import image_tools, msgpack_numpy
     from robosuite.utils.transform_utils import quat2axisangle
@@ -65,19 +66,21 @@ def episode(env, state, prompt, limit, connection, noise_seed):
                                    ('observation/wrist_image', 'robot0_eye_in_hand_image')]:
                 image = np.ascontiguousarray(obs[image_key][::-1, ::-1])
                 element[key] = image_tools.convert_to_uint8(image_tools.resize_with_pad(image, 224, 224))
-            request = {'observation': element, 'noise': noise.standard_normal((10, 32), dtype=np.float32)}
+            request = {'observation': element,
+                       'noise': noise.standard_normal((action_horizon, 32), dtype=np.float32)}
             connection.send_bytes(msgpack_numpy.packb(request))
             chunk = msgpack_numpy.unpackb(connection.recv_bytes())
-            if chunk.shape != (10, 7) or not np.isfinite(chunk).all():
+            if chunk.shape != (action_horizon, 7) or not np.isfinite(chunk).all():
                 raise ValueError(f'Invalid Plus policy response: shape={chunk.shape}')
-            actions.extend(chunk[:REPLAN_STEPS])
+            actions.extend(chunk[:replan_steps])
         obs, _, done, _ = env.step(actions.popleft().tolist())
         if done:
             return True, step
     return False, limit
 
 
-def simulate(model, shard, fd, shards, limit):
+def simulate(model, shard, fd, shards, limit, *, out=OUT, action_horizon=10,
+             replan_steps=REPLAN_STEPS):
     import numpy as np
     import libero.libero as libero
     from libero.libero import benchmark
@@ -88,7 +91,7 @@ def simulate(model, shard, fd, shards, limit):
         raise RuntimeError(f'Expected the Plus simulator, imported {libero.__file__}')
     if Path(libero.get_libero_path('bddl_files')).resolve() != PLUS / 'libero/libero/bddl_files':
         raise RuntimeError('Active simulator configuration points outside the Plus benchmark')
-    manifest = json.loads((OUT / 'scenes.json').read_text())
+    manifest = json.loads((out / 'scenes.json').read_text())
     if len(manifest) != 10030 or not 0 <= shard < shards:
         raise ValueError(f'Invalid Plus panel or shard: {len(manifest)}, {shard}/{shards}')
     suites = {}
@@ -97,7 +100,7 @@ def simulate(model, shard, fd, shards, limit):
         for index in range(shard, len(manifest), shards):
             row = manifest[index]
             suite_name, tid, task_name = row['suite'], row['task_index'], row['task']
-            output = OUT / model / suite_name / f'{tid}.json'
+            output = out / model / suite_name / f'{tid}.json'
             prompt = row['prompt']
             digest, = row['initial_state_sha256']
             noise_seed = [RESET_SEED, index, 0]
@@ -105,7 +108,10 @@ def simulate(model, shard, fd, shards, limit):
                             task_index=tid, episode=0, category=row['category'], prompt=prompt,
                             prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                             initial_state_sha256=digest, reset_seed=RESET_SEED, noise_seed=noise_seed,
-                            renderer=os.environ['LIBERO_EVAL_RENDERER'], replan_steps=REPLAN_STEPS)
+                            renderer=os.environ['LIBERO_EVAL_RENDERER'], replan_steps=replan_steps)
+            if (action_horizon, replan_steps) != (10, REPLAN_STEPS):
+                identity['action_horizon'] = action_horizon
+                identity['protocol'] = f'libero_plus_pi05_h{action_horizon}_exec{replan_steps}_r0'
             if output.is_file():
                 existing = json.loads(output.read_text())
                 if (any(existing.get(k) != v for k, v in identity.items())
@@ -132,7 +138,8 @@ def simulate(model, shard, fd, shards, limit):
             try:
                 if 'bddl_prompt' in row and row['bddl_prompt'] != env.language_instruction:
                     raise ValueError(f'BDDL language differs: {suite_name}/{tid}')
-                success, steps = episode(env, state, prompt, SUITE_STEPS[suite_name], connection, noise_seed)
+                success, steps = episode(env, state, prompt, SUITE_STEPS[suite_name], connection,
+                                         noise_seed, action_horizon, replan_steps)
             finally:
                 env.close()
             result = dict(**identity, success=success, actions=steps,

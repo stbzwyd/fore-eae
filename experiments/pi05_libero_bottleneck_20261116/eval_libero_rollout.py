@@ -58,7 +58,7 @@ def convert_image(image):
     return image_tools.convert_to_uint8(image_tools.resize_with_pad(image, 224, 224))
 
 
-def episode(env, prompt, state, limit, connection, noise_rng):
+def episode(env, prompt, state, limit, connection, noise_rng, action_horizon=10, replan_steps=5):
     # LIBERO uses numpy during reset even when the following physics state is fixed.
     env.seed(7)
     np.random.seed(7)
@@ -74,25 +74,25 @@ def episode(env, prompt, state, limit, connection, noise_rng):
                        'observation/state': np.concatenate((obs['robot0_eef_pos'],
                            example._quat2axisangle(obs['robot0_eef_quat']), obs['robot0_gripper_qpos'])),
                        'prompt': prompt}
-            noise = noise_rng.standard_normal((10,32), dtype=np.float32)
+            noise = noise_rng.standard_normal((action_horizon, 32), dtype=np.float32)
             connection.send_bytes(msgpack_numpy.packb({'observation': element, 'noise': noise}))
             actions = msgpack_numpy.unpackb(connection.recv_bytes())
-            if actions.shape != (10,7) or not np.isfinite(actions).all():
+            if actions.shape != (action_horizon, 7) or not np.isfinite(actions).all():
                 raise ValueError(f'Invalid LIBERO policy actions {actions.shape}')
-            plan.extend(actions[:5])
+            plan.extend(actions[:replan_steps])
         obs, _, done, _ = env.step(plan.popleft().tolist())
         if done:
             return True, step
     return False, limit
 
 
-def simulate(model, shard, fd):
+def simulate(model, shard, fd, *, out=OUT, action_horizon=10, replan_steps=5):
     connection = Connection(fd)
-    metadata = json.loads((OUT / 'scenes.json').read_text())
+    metadata = json.loads((out / 'scenes.json').read_text())
     for index, row in enumerate(metadata):
         if index % 8 != shard:
             continue
-        task_dir = OUT / model / row['suite'] / str(row['task_index'])
+        task_dir = out / model / row['suite'] / str(row['task_index'])
         task_dir.mkdir(parents=True, exist_ok=True)
         suite = benchmark.get_benchmark_dict()[row['suite']]()
         task, states = task_rows(suite, row['task_index'])
@@ -108,16 +108,20 @@ def simulate(model, shard, fd):
                     raise ValueError('Initial state differs from the evaluation manifest')
                 if output.exists():
                     prior = json.loads(output.read_text())
-                    if prior['initial_state_sha256'] != digest or prior['model'] != model:
+                    if (prior['initial_state_sha256'] != digest or prior['model'] != model
+                            or prior.get('action_horizon', 10) != action_horizon
+                            or prior.get('replan_steps', 5) != replan_steps):
                         raise ValueError(f'Incompatible earlier result: {output}')
                     continue
                 noise_seed = [7, index, ordinal]
                 success, steps = episode(env, prompt, states[ordinal], SUITES[row['suite']],
-                                         connection, np.random.default_rng(noise_seed))
+                                         connection, np.random.default_rng(noise_seed),
+                                         action_horizon, replan_steps)
                 result = dict(model=model, suite=row['suite'], task=task.name, task_index=row['task_index'],
                               episode=ordinal, initial_state_sha256=digest, reset_seed=7, noise_seed=noise_seed,
                               renderer=os.environ['LIBERO_EVAL_RENDERER'],
-                              success=success, actions=steps)
+                              success=success, actions=steps, action_horizon=action_horizon,
+                              replan_steps=replan_steps)
                 temp = output.with_suffix('.tmp')
                 temp.write_text(json.dumps(result))
                 temp.replace(output)

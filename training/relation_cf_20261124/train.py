@@ -84,6 +84,15 @@ def main():
     native.eae_config.build_config = build
     native.install_observation_adapter()
     native.install_data_adapter()
+    extra_py = [
+        str(HERE),
+        str(E / 'training/scaleup_20261104'),
+        str(E / 'training/dependencies'),
+        str(E / 'code/pi05/src'),
+        str(E / 'code/pi05/packages/openpi-client/src'),
+    ]
+    existing_py = [p for p in os.environ.get('PYTHONPATH', '').split(os.pathsep) if p]
+    os.environ['PYTHONPATH'] = os.pathsep.join(extra_py + [p for p in existing_py if p not in extra_py])
     from train_data import RelationCFMix
     from openpi.training import data_loader
     data_loader.CfDemoDataset = RelationCFMix

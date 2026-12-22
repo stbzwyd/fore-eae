@@ -60,7 +60,7 @@ def random_batch(model_cfg, rng):
 
     obs = jax.tree.map(make, obs_spec)
     # sample 0: step prompt with every negative; sample 1: task prompt, no counterfactual instruction
-    labels = jnp.array([[1.0, 0.3, 1.0, 1.0, 1.0], [0.0, 0.0, 0.0, 0.0, 1.0]])
+    labels = jnp.array([[1.0, 0.3, 1.0, 1.0, 1.0, 0.0], [0.0, 0.0, 0.0, 0.0, 1.0, 0.0]])
     obs = dataclasses.replace(obs, ck_labels=labels)
     actions = jnp.cumsum(0.05 * jax.random.normal(next(keys), act_spec.shape), axis=1)
     return obs, actions
